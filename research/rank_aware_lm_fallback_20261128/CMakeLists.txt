@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+project(RankAwareFallbackInstalledConsumer LANGUAGES CXX)
+find_package(Genetik CONFIG REQUIRED PATHS "${GENETIK_PREFIX}/lib/cmake/Genetik" NO_DEFAULT_PATH)
+add_executable(installed_fallback_consumer installed_fallback_consumer.cpp)
+target_link_libraries(installed_fallback_consumer PRIVATE Genetik::Genetik)

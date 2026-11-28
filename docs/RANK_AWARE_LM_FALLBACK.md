@@ -130,7 +130,9 @@ The formal 32-search comparison is unavailable. Although the revised
 synthetic rehearsal passed, the required pre-freeze ordering was broken by
 that one ad hoc target search. Zero of 32 searches ran through an admitted
 package; one ad hoc training-only search occurred and is disclosed above.
-There are no held-out outcomes or paired recovery counts, so this evidence
+The per-seed availability of all 32 planned entries, including the one
+ad-hoc attempt marker, is enumerated in
+[`admission-v3/target-run-status.json`](../research/rank_aware_lm_fallback_20261128/admission-v3/target-run-status.json). There are no held-out outcomes or paired recovery counts, so this evidence
 cannot support a recommendation about final-winner recovery or computational
 cost. No package was frozen and no lifetime-ledger reservation was created.
 

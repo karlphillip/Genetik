@@ -124,12 +124,12 @@ inline bool checkedWorkspaceProduct(std::size_t a, std::size_t b, std::size_t el
     return true;
 }
 }
-inline LMResult levenbergMarquardt(std::span<const double> initial,
-    std::span<const double> lower,std::span<const double> upper,
-    const LMResidualFunction& evaluate,const LMConfig& c={},
-    const std::atomic<bool>* cancelled=nullptr,
-    const std::function<void(std::span<const double>)>& accepted={},
-    std::size_t* iterationCount=nullptr) {
+inline LMResult
+levenbergMarquardt(std::span<const double> initial, std::span<const double> lower,
+                   std::span<const double> upper, const LMResidualFunction& evaluate,
+                   const LMConfig& c = {}, const std::atomic<bool>* cancelled = nullptr,
+                   const std::function<void(std::span<const double>)>& accepted = {},
+                   std::size_t* iterationCount = nullptr) {
     using clock=std::chrono::steady_clock;const auto started=clock::now();
     genetik_detail::validateLevenbergMarquardtConfig(c);
     if (initial.empty() || initial.size() > c.maxParameters || lower.size() != initial.size() ||
@@ -230,7 +230,17 @@ inline LMResult levenbergMarquardt(std::span<const double> initial,
     const auto parameterCapacityBytes = vectorBytes(out.parameters);
     std::size_t persistentWorkspace = parameterCapacityBytes;
     out.stop=LMStop::IterationLimit;
-    for(std::size_t iter=0;iter<c.maxIterations;++iter){if(cancelled&&cancelled->load(std::memory_order_relaxed)){out.stop=LMStop::Cancelled;break;}if(loss<=c.lossTolerance){out.stop=LMStop::LossTolerance;break;}if(iterationCount)++*iterationCount;
+    for (std::size_t iter = 0; iter < c.maxIterations; ++iter) {
+        if (cancelled && cancelled->load(std::memory_order_relaxed)) {
+            out.stop = LMStop::Cancelled;
+            break;
+        }
+        if (loss <= c.lossTolerance) {
+            out.stop = LMStop::LossTolerance;
+            break;
+        }
+        if (iterationCount)
+            ++*iterationCount;
         // The callback may return larger capacities on later iterations.
         // Account for its current outputs, parameter storage, normal matrix,
         // gradient, and rank-check copy before allocating any normal-system

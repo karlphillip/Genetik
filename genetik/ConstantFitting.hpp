@@ -1047,9 +1047,8 @@ inline ConstantFitResult fitWithRankAwareFallback(const Expression& input,
                                                   const ConstantFitConfig& config) {
     ConstantFitConfig ordinaryConfig = config;
     ordinaryConfig.rankAwareFallback = false;
-    auto ordinary =
-        fitSelectedConstantsLevenbergMarquardt(input, objective, parameters, ordinaryConfig,
-                                               true, true);
+    auto ordinary = fitSelectedConstantsLevenbergMarquardt(input, objective, parameters,
+                                                           ordinaryConfig, true, true);
     ordinary.ordinaryOptimizerStop = ordinary.optimizerStop;
     ordinary.ordinaryPhaseLossAttempts = ordinary.lossAttempts;
     ordinary.ordinaryPhaseOptimizerWork = ordinary.optimizerWork;
@@ -1084,18 +1083,20 @@ inline ConstantFitResult fitWithRankAwareFallback(const Expression& input,
     const auto jacobianLimit = config.levenbergMarquardt.maxJacobianEvaluations;
     const auto iterationLimit = config.levenbergMarquardt.maxIterations;
     const auto operationLimit = config.levenbergMarquardt.maxMathematicalOperations;
-    const auto objectiveRemaining = objectiveLimit > ordinary.optimizerWork.objectiveEvaluations
-                                        ? objectiveLimit - ordinary.optimizerWork.objectiveEvaluations
-                                        : 0;
+    const auto objectiveRemaining =
+        objectiveLimit > ordinary.optimizerWork.objectiveEvaluations
+            ? objectiveLimit - ordinary.optimizerWork.objectiveEvaluations
+            : 0;
     const auto jacobianRemaining = jacobianLimit > ordinary.optimizerWork.jacobianEvaluations
                                        ? jacobianLimit - ordinary.optimizerWork.jacobianEvaluations
                                        : 0;
     const auto iterationRemaining = iterationLimit > ordinary.optimizerIterations
                                         ? iterationLimit - ordinary.optimizerIterations
                                         : 0;
-    const auto operationRemaining = operationLimit > ordinary.optimizerWork.mathematicalOperations
-                                        ? operationLimit - ordinary.optimizerWork.mathematicalOperations
-                                        : 0;
+    const auto operationRemaining =
+        operationLimit > ordinary.optimizerWork.mathematicalOperations
+            ? operationLimit - ordinary.optimizerWork.mathematicalOperations
+            : 0;
     const auto selectorAndRetryJacobians = selectorDerivativeLimit + 1;
     if (localRemaining < minimumRetryUnits || objective.remaining() < minimumRetryUnits ||
         objectiveRemaining < minimumRetryUnits || jacobianRemaining < selectorAndRetryJacobians ||

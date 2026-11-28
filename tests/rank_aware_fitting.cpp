@@ -65,8 +65,7 @@ static Expression fullRank() {
 }
 static Expression affineRedundant() {
     const auto x = Expression::variable(0);
-    const auto sum = Expression::binary(ExpressionKind::Add,
-                                        Expression::constant(.5, 1),
+    const auto sum = Expression::binary(ExpressionKind::Add, Expression::constant(.5, 1),
                                         Expression::constant(.5, 1));
     const auto slope = Expression::binary(ExpressionKind::Multiply, sum, x);
     return Expression::binary(ExpressionKind::Add, slope, Expression::constant(0, 1));
@@ -93,9 +92,18 @@ static ConstantFitConfig lm(bool rank, std::uint64_t cap = 512) {
     return f;
 }
 static void directFixtures() {
-    ConstantFitConfig positional{-8, 8, 1, 1e-8, 256, 128, 8192, std::nullopt,
-                                ConstantFitMethod::LevenbergMarquardt, LMConfig{}, false,
-                                1e-7};
+    ConstantFitConfig positional{-8,
+                                 8,
+                                 1,
+                                 1e-8,
+                                 256,
+                                 128,
+                                 8192,
+                                 std::nullopt,
+                                 ConstantFitMethod::LevenbergMarquardt,
+                                 LMConfig{},
+                                 false,
+                                 1e-7};
     check(positional.rankTolerance == 1e-7 && !positional.rankAwareFallback,
           "historical positional aggregate retains rank tolerance and disables fallback");
     const std::array trainX{-3., -2., -1., 0., 1., 2., 3.};
@@ -528,13 +536,12 @@ static void rankAwareFallback() {
     std::vector<RegressionRow> capRows;
     for (const double x : capX)
         capRows.push_back({{x}, 3 * x - 2});
-    auto capProblem = RegressionProblem::create(std::move(capRows), {64, 12, 32});
+    auto capProblem = RegressionProblem::create(capRows, {64, 12, 32});
     auto bounded = fallbackConfig;
     bounded.levenbergMarquardt.maxObjectiveEvaluations = 1;
     TrainingObjective oneObjective(capProblem, 1000);
     const auto one = fitConstants(affineRedundant(), oneObjective, bounded);
-    check(one.ordinaryOptimizerStop == LMStop::SingularSystem &&
-              !one.rankAwareFallbackAttempted &&
+    check(one.ordinaryOptimizerStop == LMStop::SingularSystem && !one.rankAwareFallbackAttempted &&
               one.optimizerWork.objectiveEvaluations == 1 &&
               one.optimizerWork.objectiveEvaluations <=
                   bounded.levenbergMarquardt.maxObjectiveEvaluations,
@@ -578,8 +585,7 @@ static void rankAwareFallback() {
               score(*capProblem, sufficient.expression) < 1e-20 &&
               sufficient.optimizerWork.objectiveEvaluations <=
                   bounded.levenbergMarquardt.maxObjectiveEvaluations &&
-              sufficient.totalBudgetUnits <=
-                  bounded.levenbergMarquardt.maxObjectiveEvaluations &&
+              sufficient.totalBudgetUnits <= bounded.levenbergMarquardt.maxObjectiveEvaluations &&
               sufficient.optimizerWork.jacobianEvaluations +
                       sufficient.rankSelectionWork.derivativeEvaluations <=
                   bounded.levenbergMarquardt.maxJacobianEvaluations &&

@@ -1,0 +1,32 @@
+{
+  "target_comparison": {
+    "pre_admission_training_searches": 1,
+    "admitted_searches": 0,
+    "heldout_target_scores": 0,
+    "paired_target_outcomes": 0,
+    "preserved_ad_hoc_seed": 91001,
+    "rerun_or_scored": false
+  },
+  "synthetic_bounded_pipeline": {
+    "status": "passed",
+    "equations": {
+      "ordinary_lm": "x0",
+      "ordinary_lm_rank_fallback": "x0"
+    },
+    "heldout_mse": {
+      "ordinary_lm": 0.0,
+      "ordinary_lm_rank_fallback": 0.0
+    },
+    "paired_recovery": {
+      "gains": 0,
+      "ties": 1,
+      "losses": 0
+    },
+    "rejected_cases": [
+      "swapped method label",
+      "duplicate candidate run ID",
+      "missing candidate arm"
+    ],
+    "missing_score_pair_status": "incomplete"
+  }
+}

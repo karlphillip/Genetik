@@ -101,17 +101,18 @@ to 512 MiB and leaves other limits and study terms unchanged. The revision is
 recorded in
 [`admission/revision-v2.md`](../research/rank_aware_lm_fallback_20261128/admission/revision-v2.md).
 
-The revised synthetic chain passed in
+The revised v3 rehearsal is preserved in
 [`admission-v3`](../research/rank_aware_lm_fallback_20261128/admission-v3/).
-`protocol_binding()` matched the revised protocol and spec. The receipt pins
-the compiled Genetik benchmark, Python runner, verifier, scorer, aggregator,
-and all stage output hashes. All 32 synthetic task/arm/seed entries traversed
-the real C++ executable and stage chain. The runner saw training inputs only;
-the verifier independently recalculated training loss; the scorer evaluated
-frozen equations on synthetic held-out rows. Both arms returned `x0`. On the
-affine synthetic control, inputs `[-2,0,2]` yield predictions `[-2,0,2]`; a
-literal-zero runner would fail both the independent training and held-out
-checks. The planned 39 total
+`protocol_binding()` matched the revised protocol and spec. Its receipt pins
+the compiled Genetik benchmark, `pipeline_stage.py`, and `bounded_stage.py` as
+an identity dependency. The rehearsal actually invoked `pipeline_stage.py`,
+which launched the real C++ executable; it did **not** invoke the stage
+commands in `bounded_stage.py`. Therefore the v3 receipt did not establish
+bounded verifier, scorer, or aggregator behavior. The old stage source accepted
+two candidates whose run IDs and training evidence were valid while their
+method labels were swapped.
+
+The planned 39 total
 invocations fit the 40-invocation ceiling; at 120 seconds plus 3 seconds of
 supervisor allowance apiece, the aggregate is 4,797 of 5,000 CPU/wall seconds.
 Each invocation is capped at 512 MiB address space and 1 MiB output.
@@ -126,15 +127,40 @@ held-out data, and is not included as a study result. Its occurrence and the
 reason for stopping are recorded additively in
 [`admission-v3/revision-v3.md`](../research/rank_aware_lm_fallback_20261128/admission-v3/revision-v3.md).
 
-The formal 32-search comparison is unavailable. Although the revised
-synthetic rehearsal passed, the required pre-freeze ordering was broken by
-that one ad hoc target search. Zero of 32 searches ran through an admitted
-package; one ad hoc training-only search occurred and is disclosed above.
+The formal 32-search comparison is unavailable. Exact accounting is one
+pre-admission ordinary-LM training search, zero admitted searches, zero
+held-out target scores, and zero paired target outcomes. The seed-91001
+equation and training-only metrics above are preserved; that attempt is not
+rerun or scored. The required pre-freeze ordering was broken by that ad hoc
+search. No replacement campaign is part of this correction.
 The per-seed availability of all 32 planned entries, including the one
 ad-hoc attempt marker, is enumerated in
 [`admission-v3/target-run-status.json`](../research/rank_aware_lm_fallback_20261128/admission-v3/target-run-status.json). There are no held-out outcomes or paired recovery counts, so this evidence
 cannot support a recommendation about final-winner recovery or computational
 cost. No package was frozen and no lifetime-ledger reservation was created.
+
+## Bounded pipeline binding correction
+
+The corrected bounded command-line stages are copied into
+[`admission-v4`](../research/rank_aware_lm_fallback_20261128/admission-v4/).
+The verifier now requires exactly one candidate per manifest run and checks
+the run ID, control ID, method, and seed before writing receipts. The scorer
+rechecks candidate and receipt bindings; scores carry a binding digest; and
+the paired aggregator validates those bindings and enumerates incomplete
+pairs. On the synthetic swapped-label case, the a49999a verifier issued a
+receipt (exit 0); the corrected verifier rejects it (exit 1) and issues no
+receipt. Duplicate candidates and a missing arm are also rejected. The
+synthetic affine pair produced `x0` in both arms, held-out MSE 0 in each, and
+paired recovery counts of 0 gains, 1 tie, 0 losses. Removing one score yields
+an explicit incomplete-pair record with the fallback arm missing.
+
+The v4 rehearsal runs the bounded runner, verifier, scorer, and paired
+aggregator by their production stage command lines. The runner launches the
+actual Genetik benchmark executable. Training and assessment fixtures are
+generated synthetic files in the rehearsal directory; no target training
+data is copied there. Commands, candidate outputs, receipts, scores, reports,
+and checksums are published alongside the scripts. The v3 receipt and its
+original files remain unchanged.
 
 ## Follow-up: public compatibility
 
@@ -148,7 +174,15 @@ success against base `b82f76323bbf041558a8b54215b113172dd737f1` and the candidat
 it checks a function-pointer assignment and reads `initializerWorkUnits == 37`
 in both builds. Existing fallback budget regressions remain passing.
 
-At the current head, focused Release fitting contracts pass 2/2, focused
-ASan/UBSan fitting contracts pass 2/2, and the installed `Genetik::Genetik`
-consumer builds and runs from a fresh install prefix. Hosted CI status is
-reported in the PR check suite.
+At the final corrected head, the Release CTest selection passes 3/3: ordinary
+fitting, rank-aware fitting, and the new bounded-pipeline command-line
+contract. The same three contracts pass under ASan/UBSan. The new test runs
+the actual benchmark executable through runner, verifier, scorer, and paired
+aggregator commands. The standalone installed `Genetik::Genetik` consumer
+builds and runs from a fresh install prefix; the base/candidate compatibility
+consumers also retain their checks. The offline scientific-pipeline preflight
+suite passes 43/43. A separate 55-test research-execution run completed 54
+tests and failed `test_cumulative_budget_and_unique_evidence`: elapsed solver
+wall time exhausted that test's aggregate budget. The contract had passed on
+the prior qualification run, and it is outside the bounded-pipeline change.
+Both hosted CI workflows pass on the corrected head.

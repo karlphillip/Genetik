@@ -124,12 +124,15 @@ inline bool checkedWorkspaceProduct(std::size_t a, std::size_t b, std::size_t el
     return true;
 }
 }
+namespace genetik_detail {
 inline LMResult
-levenbergMarquardt(std::span<const double> initial, std::span<const double> lower,
-                   std::span<const double> upper, const LMResidualFunction& evaluate,
-                   const LMConfig& c = {}, const std::atomic<bool>* cancelled = nullptr,
-                   const std::function<void(std::span<const double>)>& accepted = {},
-                   std::size_t* iterationCount = nullptr) {
+levenbergMarquardtWithIterations(std::span<const double> initial,
+                                 std::span<const double> lower,
+                                 std::span<const double> upper,
+                                 const LMResidualFunction& evaluate, const LMConfig& c,
+                                 const std::atomic<bool>* cancelled,
+                                 const std::function<void(std::span<const double>)>& accepted,
+                                 std::size_t* iterationCount) {
     using clock=std::chrono::steady_clock;const auto started=clock::now();
     genetik_detail::validateLevenbergMarquardtConfig(c);
     if (initial.empty() || initial.size() > c.maxParameters || lower.size() != initial.size() ||
@@ -472,6 +475,16 @@ levenbergMarquardt(std::span<const double> initial, std::span<const double> lowe
     }
     out.work.seconds=std::chrono::duration<double>(clock::now()-started).count();
     return out;
+}
+} // namespace genetik_detail
+
+inline LMResult
+levenbergMarquardt(std::span<const double> initial, std::span<const double> lower,
+                   std::span<const double> upper, const LMResidualFunction& evaluate,
+                   const LMConfig& c = {}, const std::atomic<bool>* cancelled = nullptr,
+                   const std::function<void(std::span<const double>)>& accepted = {}) {
+    return genetik_detail::levenbergMarquardtWithIterations(
+        initial, lower, upper, evaluate, c, cancelled, accepted, nullptr);
 }
 
 struct LMExpressionObservation { std::vector<double> inputs; double target=0; };

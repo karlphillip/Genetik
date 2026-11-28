@@ -2,6 +2,7 @@
 #include <array>
 #include <cmath>
 #include <iostream>
+#include <type_traits>
 
 static void check(bool ok, const char* message) {
     if (!ok)
@@ -92,6 +93,24 @@ static ConstantFitConfig lm(bool rank, std::uint64_t cap = 512) {
     return f;
 }
 static void directFixtures() {
+    using LegacyLMFunction =
+        LMResult (*)(std::span<const double>, std::span<const double>, std::span<const double>,
+                     const LMResidualFunction&, const LMConfig&, const std::atomic<bool>*,
+                     const std::function<void(std::span<const double>)>&);
+    LegacyLMFunction legacyFunction = &levenbergMarquardt;
+    (void)legacyFunction;
+#if defined(__GNUC__) || defined(__clang__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wmissing-field-initializers"
+#endif
+    SymbolicRegressionResult historicalAggregate{{}, {}, {}, {}, 0,  0,  0,
+                                                 {}, {}, {}, {}, {}, {}, 37};
+#if defined(__GNUC__) || defined(__clang__)
+#pragma GCC diagnostic pop
+#endif
+    check(historicalAggregate.initializerWorkUnits == 37,
+          "historical SymbolicRegressionResult positional initializer retains initializer work");
+
     ConstantFitConfig positional{-8,
                                  8,
                                  1,

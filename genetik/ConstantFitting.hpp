@@ -571,7 +571,7 @@ inline ConstantFitResult fitSelectedConstantsLevenbergMarquardt(
     auto lm=config.levenbergMarquardt;lm.maxObjectiveEvaluations=std::min<std::uint64_t>(lm.maxObjectiveEvaluations,std::min(config.maxLossAttempts,objective.remaining()));
     if(!lm.maxObjectiveEvaluations)throw TrainingLossBudgetExceeded();
     std::size_t optimizerIterations = 0;
-    const auto fit = levenbergMarquardt(
+    const auto fit = genetik_detail::levenbergMarquardtWithIterations(
         initial, lower, upper, measured, lm, nullptr,
         [&](std::span<const double>) { acceptedScore = latestScore; }, &optimizerIterations);
     result.expression=input;for(std::size_t i=0;i<selected.size();++i)result.expression=result.expression.withConstant(selected[i],fit.parameters[i]);

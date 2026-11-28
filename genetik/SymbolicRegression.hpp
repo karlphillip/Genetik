@@ -84,7 +84,6 @@ struct SymbolicRegressionResult {
     LMWork optimizerWork;
     RankSelectionWork rankSelectionWork{};
     PreparationStatistics preparationWork;
-    RankAwareFallbackStatistics rankAwareFallbackWork;
     std::uint64_t initializerWorkUnits = 0;
     std::string initializerStatus = "disabled", initializerDetail;
     TrainingWork initialWork;
@@ -106,6 +105,7 @@ struct SymbolicRegressionResult {
     std::optional<long double> bestConfiguredComplexity;
     ParetoSelectionWork paretoWork;
     std::vector<SymbolicParetoPoint> paretoFrontier;
+    RankAwareFallbackStatistics rankAwareFallbackWork;
 };
 
 namespace genetik_detail {

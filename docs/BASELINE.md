@@ -1435,6 +1435,25 @@ support it. Checkpointed `ScalarMathematicsRun` rejects this mode because its
 existing work codec has no selector counter. Synthetic outcomes and selected
 directions are recorded in `RANK_AWARE_REFINEMENT.md`.
 
+An additive `rankAwareFallback` policy now runs ordinary LM first and retries
+once through that selector only after a valid unchanged `SingularSystem` stop
+with sufficient remaining local and search-wide allowance. Objective calls,
+selector derivatives, LM Jacobians, iterations and mathematical operations
+share their configured per-fit ceilings across both phases; checked arithmetic
+pre-admission also prevents an ordinary phase overrun. The fallback member is
+appended after `rankTolerance`, preserving positional aggregate callers. Tests
+cover redundant and full-rank direct fits, hard caps, other stops,
+insufficient/exhausted retry work, ordinary symbolic search, and installed
+consumption. The default and always-rank-aware policy are unchanged; checkpoint
+and parallel restrictions match the existing rank-aware mode. The requested
+prospective paired search comparison remains unavailable: the saved synthetic
+admission refused, the canonical binding differs, no program package or ledger
+exists for this study, the 2 GiB per-run ceiling exceeds the effective 512 MiB
+coordinator ceiling, and the saved zero-only adapter does not exercise the
+benchmark executable. The full protocol and refusal are retained in
+`research/rank_aware_lm_fallback_20261128/` and summarized in
+`RANK_AWARE_LM_FALLBACK.md`.
+
 ## Bounded Pareto objective vectors (2026-11)
 
 Pareto selection now accepts a callback returning up to four finite objectives

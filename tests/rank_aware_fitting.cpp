@@ -1,7 +1,8 @@
-#include <SymbolicRegression.hpp>
+#include <ScalarMathematicsRun.hpp>
 #include <array>
 #include <cmath>
 #include <iostream>
+#include <type_traits>
 
 static void check(bool ok, const char* message) {
     if (!ok)
@@ -63,6 +64,13 @@ static Expression redundant() {
 static Expression fullRank() {
     return bin(K::Add, bin(K::Multiply, c(1), v()), c(0));
 }
+static Expression affineRedundant() {
+    const auto x = Expression::variable(0);
+    const auto sum = Expression::binary(ExpressionKind::Add, Expression::constant(.5, 1),
+                                        Expression::constant(.5, 1));
+    const auto slope = Expression::binary(ExpressionKind::Multiply, sum, x);
+    return Expression::binary(ExpressionKind::Add, slope, Expression::constant(0, 1));
+}
 static std::vector<RegressionRow> affineRows(std::span<const double> xs) {
     std::vector<RegressionRow> out;
     for (const double x : xs)
@@ -85,6 +93,38 @@ static ConstantFitConfig lm(bool rank, std::uint64_t cap = 512) {
     return f;
 }
 static void directFixtures() {
+    using LegacyLMFunction =
+        LMResult (*)(std::span<const double>, std::span<const double>, std::span<const double>,
+                     const LMResidualFunction&, const LMConfig&, const std::atomic<bool>*,
+                     const std::function<void(std::span<const double>)>&);
+    LegacyLMFunction legacyFunction = &levenbergMarquardt;
+    (void)legacyFunction;
+#if defined(__GNUC__) || defined(__clang__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wmissing-field-initializers"
+#endif
+    SymbolicRegressionResult historicalAggregate{{}, {}, {}, {}, 0,  0,  0,
+                                                 {}, {}, {}, {}, {}, {}, 37};
+#if defined(__GNUC__) || defined(__clang__)
+#pragma GCC diagnostic pop
+#endif
+    check(historicalAggregate.initializerWorkUnits == 37,
+          "historical SymbolicRegressionResult positional initializer retains initializer work");
+
+    ConstantFitConfig positional{-8,
+                                 8,
+                                 1,
+                                 1e-8,
+                                 256,
+                                 128,
+                                 8192,
+                                 std::nullopt,
+                                 ConstantFitMethod::LevenbergMarquardt,
+                                 LMConfig{},
+                                 false,
+                                 1e-7};
+    check(positional.rankTolerance == 1e-7 && !positional.rankAwareFallback,
+          "historical positional aggregate retains rank tolerance and disables fallback");
     const std::array trainX{-3., -2., -1., 0., 1., 2., 3.};
     auto train = RegressionProblem::create(rows(trainX), {64, 12, 32});
     auto test = RegressionProblem::create(heldout(), {64, 12, 32});
@@ -467,8 +507,261 @@ static void ordinarySearch() {
               << " stop=" << searchStopName(found.stoppingReason)
               << " equation=" << found.best->text() << '\n';
 }
+static void rankAwareFallback() {
+    const std::array trainX{-3., -2., -1., 0., 1., 2., 3.};
+    auto train = RegressionProblem::create(rows(trainX), {64, 12, 32});
+    auto test = RegressionProblem::create(heldout(), {64, 12, 32});
+
+    auto fallbackConfig = lm(false);
+    fallbackConfig.rankAwareFallback = true;
+    auto refinementObjective = std::make_shared<TrainingObjective>(train, 1000);
+    ConstantRefinement refinement(refinementObjective, fallbackConfig);
+    check(!refinement.parallelEvaluationSafe(),
+          "fallback preparation declares the existing rank-selector serial restriction");
+    bool refinementForkRejected = false;
+    try {
+        ExecutionContext execution({2});
+        (void)refinement.forkParallel(execution);
+    } catch (const std::invalid_argument&) {
+        refinementForkRejected = true;
+    }
+    check(refinementForkRejected,
+          "fallback refinement cannot bypass the serial-only restriction via a manual fork");
+    TrainingObjective redundantObjective(train, 1000);
+    const auto rescued = fitConstants(redundant(), redundantObjective, fallbackConfig);
+    check(rescued.ordinaryOptimizerStop == LMStop::SingularSystem &&
+              rescued.rankAwareFallbackAttempted && rescued.rankAwareFallbackImproved &&
+              rescued.rankAwareFallbackOutcome == "improved",
+          "unchanged singular ordinary fit receives one successful rank-aware fallback");
+    check(rescued.loss.state() == FitnessState::Valid && rescued.loss.score() < 1e-18 &&
+              score(*train, rescued.expression) < 1e-18 && score(*test, rescued.expression) < 1e-18,
+          "fallback result and independently recomputed scores recover the redundant model");
+    check(rescued.selectedDirections == std::vector<std::size_t>{0, 5} &&
+              rescued.rankAwareFallbackOptimizerStop == LMStop::LossTolerance,
+          "fallback reports selected postfix directions and native retry stop");
+    check(rescued.ordinaryPhaseLossAttempts == 1 && rescued.fallbackPhaseLossAttempts > 0 &&
+              rescued.fallbackPhaseSelectionWork.derivativeEvaluations > 0 &&
+              rescued.totalBudgetUnits ==
+                  rescued.ordinaryPhaseLossAttempts + rescued.fallbackPhaseLossAttempts +
+                      rescued.fallbackPhaseSelectionWork.derivativeEvaluations &&
+              redundantObjective.work().lossAttempts == rescued.lossAttempts,
+          "fallback work is charged to shared per-fit objective allowance");
+    check(rescued.optimizerWork.objectiveEvaluations ==
+              rescued.ordinaryPhaseOptimizerWork.objectiveEvaluations +
+                  rescued.fallbackPhaseOptimizerWork.objectiveEvaluations,
+          "returned optimizer work reconciles both phases");
+
+    const std::array capX{-3., -1., 2., 4.};
+    std::vector<RegressionRow> capRows;
+    for (const double x : capX)
+        capRows.push_back({{x}, 3 * x - 2});
+    auto capProblem = RegressionProblem::create(capRows, {64, 12, 32});
+    auto bounded = fallbackConfig;
+    bounded.levenbergMarquardt.maxObjectiveEvaluations = 1;
+    TrainingObjective oneObjective(capProblem, 1000);
+    const auto one = fitConstants(affineRedundant(), oneObjective, bounded);
+    check(one.ordinaryOptimizerStop == LMStop::SingularSystem && !one.rankAwareFallbackAttempted &&
+              one.optimizerWork.objectiveEvaluations == 1 &&
+              one.optimizerWork.objectiveEvaluations <=
+                  bounded.levenbergMarquardt.maxObjectiveEvaluations,
+          "objective allowance shared with fallback prevents a second LM evaluation");
+
+    bounded = fallbackConfig;
+    bounded.levenbergMarquardt.maxJacobianEvaluations = 1;
+    TrainingObjective oneJacobianObjective(capProblem, 1000);
+    const auto oneJacobian = fitConstants(affineRedundant(), oneJacobianObjective, bounded);
+    check(oneJacobian.ordinaryOptimizerStop == LMStop::SingularSystem &&
+              !oneJacobian.rankAwareFallbackAttempted &&
+              oneJacobian.optimizerWork.jacobianEvaluations == 1 &&
+              oneJacobian.optimizerWork.jacobianEvaluations <=
+                  bounded.levenbergMarquardt.maxJacobianEvaluations,
+          "Jacobian allowance shared with selection and retry prevents another Jacobian");
+
+    bounded = fallbackConfig;
+    bounded.levenbergMarquardt.maxMathematicalOperations = 10;
+    TrainingObjective tenOperationObjective(capProblem, 1000);
+    const auto tenOperations = fitConstants(affineRedundant(), tenOperationObjective, bounded);
+    check(tenOperations.ordinaryOptimizerStop == LMStop::EvaluationLimit &&
+              tenOperations.loss.state() == FitnessState::Invalid &&
+              tenOperations.optimizerWork.mathematicalOperations <=
+                  bounded.levenbergMarquardt.maxMathematicalOperations &&
+              !tenOperations.rankAwareFallbackAttempted,
+          "ordinary and fallback-enabled work never exceed the ten-operation allowance");
+
+    bounded = fallbackConfig;
+    bounded.levenbergMarquardt.maxIterations = 1;
+    TrainingObjective oneIterationObjective(capProblem, 1000);
+    const auto oneIteration = fitConstants(affineRedundant(), oneIterationObjective, bounded);
+    check(oneIteration.optimizerIterations <= bounded.levenbergMarquardt.maxIterations &&
+              !oneIteration.rankAwareFallbackAttempted,
+          "ordinary and fallback iterations share the configured iteration limit");
+
+    bounded = fallbackConfig;
+    TrainingObjective sufficientObjective(capProblem, 1000);
+    const auto sufficient = fitConstants(affineRedundant(), sufficientObjective, bounded);
+    check(sufficient.rankAwareFallbackAttempted && sufficient.rankAwareFallbackImproved &&
+              sufficient.loss.state() == FitnessState::Valid &&
+              score(*capProblem, sufficient.expression) < 1e-20 &&
+              sufficient.optimizerWork.objectiveEvaluations <=
+                  bounded.levenbergMarquardt.maxObjectiveEvaluations &&
+              sufficient.totalBudgetUnits <= bounded.levenbergMarquardt.maxObjectiveEvaluations &&
+              sufficient.optimizerWork.jacobianEvaluations +
+                      sufficient.rankSelectionWork.derivativeEvaluations <=
+                  bounded.levenbergMarquardt.maxJacobianEvaluations &&
+              sufficient.optimizerIterations <= bounded.levenbergMarquardt.maxIterations &&
+              sufficient.optimizerWork.mathematicalOperations <=
+                  bounded.levenbergMarquardt.maxMathematicalOperations,
+          "sufficient shared LM allowances still recover the redundant affine model");
+
+    TrainingObjective fullObjective(train, 1000);
+    const auto full = fitConstants(fullRank(), fullObjective, fallbackConfig);
+    check(full.ordinaryOptimizerStop != LMStop::SingularSystem &&
+              !full.rankAwareFallbackAttempted &&
+              full.rankAwareFallbackOutcome == "ordinary_not_singular" &&
+              full.loss.state() == FitnessState::Valid && score(*test, full.expression) < 1e-18,
+          "full-rank ordinary fit succeeds without invoking fallback");
+
+    auto arithmeticLimited = fallbackConfig;
+    arithmeticLimited.levenbergMarquardt.maxMathematicalOperations = 20;
+    TrainingObjective otherStopObjective(train, 1000);
+    const auto otherStop = fitConstants(redundant(), otherStopObjective, arithmeticLimited);
+    check(otherStop.ordinaryOptimizerStop == LMStop::EvaluationLimit &&
+              !otherStop.rankAwareFallbackAttempted &&
+              otherStop.rankAwareFallbackOutcome == "ordinary_not_singular" &&
+              otherStop.loss.state() == FitnessState::Invalid,
+          "fallback is not attempted after an ordinary non-singular stop");
+
+    auto insufficient = fallbackConfig;
+    insufficient.maxLossAttempts =
+        23; // ordinary baseline plus too little for 21 selector rows and LM
+    TrainingObjective insufficientObjective(train, 1000);
+    const auto retained = fitConstants(redundant(), insufficientObjective, insufficient);
+    check(retained.ordinaryOptimizerStop == LMStop::SingularSystem &&
+              !retained.rankAwareFallbackAttempted &&
+              retained.rankAwareFallbackOutcome == "insufficient_budget" &&
+              retained.loss.state() == FitnessState::Valid && retained.loss.score() == 13 &&
+              retained.expression.sameRepresentation(redundant()) &&
+              retained.totalBudgetUnits == retained.ordinaryPhaseLossAttempts,
+          "insufficient retry budget preserves the ordinary valid incumbent");
+
+    auto arithmeticExhaustedConfig = fallbackConfig;
+    arithmeticExhaustedConfig.levenbergMarquardt.maxMathematicalOperations = 520;
+    TrainingObjective arithmeticExhaustedObjective(train, 1000);
+    const auto arithmeticExhausted =
+        fitConstants(redundant(), arithmeticExhaustedObjective, arithmeticExhaustedConfig);
+    check(arithmeticExhausted.ordinaryOptimizerStop == LMStop::SingularSystem &&
+              arithmeticExhausted.rankAwareFallbackAttempted &&
+              arithmeticExhausted.loss.state() == FitnessState::Valid &&
+              arithmeticExhausted.loss.score() == 13 &&
+              arithmeticExhausted.expression.sameRepresentation(redundant()) &&
+              arithmeticExhausted.totalBudgetUnits ==
+                  arithmeticExhausted.ordinaryPhaseLossAttempts +
+                      arithmeticExhausted.fallbackPhaseLossAttempts +
+                      arithmeticExhausted.fallbackPhaseSelectionWork.derivativeEvaluations &&
+              arithmeticExhausted.preSelectionBaselineOperations +
+                      arithmeticExhausted.fallbackPhaseSelectionWork.derivativeOperations +
+                      arithmeticExhausted.fallbackPhaseSelectionWork.primalOperations +
+                      arithmeticExhausted.fallbackPhaseSelectionWork.linearAlgebraOperations +
+                      arithmeticExhausted.optimizerWork.mathematicalOperations <=
+                  arithmeticExhaustedConfig.levenbergMarquardt.maxMathematicalOperations,
+          "arithmetic-exhausted retry retains the valid ordinary incumbent and reconciles work");
+
+    // Exercise the exact same policy through ordinary symbolic search. The
+    // first population slot is a deterministic supplied regression fixture;
+    // the remaining candidates still use the normal grammar and GA path.
+    SymbolicRegressionConfig search;
+    search.population = 4;
+    search.elites = 1;
+    search.maxGenerationAttempts = 1;
+    search.maxEvaluations = 8;
+    search.maxTrainingLossAttempts = 10000;
+    search.grammar.operators = {K::Add, K::Multiply};
+    search.grammar.continuousProbability = 1;
+    search.grammar.continuousLower = -2;
+    search.grammar.continuousUpper = 2;
+    search.grammar.initialMaxDepth = 2;
+    search.grammar.mutationMaxDepth = 2;
+    search.grammar.proposalLimit = 16;
+    search.fitting = fallbackConfig;
+    search.fitting->lower = -8;
+    search.fitting->upper = 8;
+    search.initialExpressionSlots = 1;
+    search.maximumInitializerWorkUnits = 1;
+    RandomContext random(81723);
+    auto searchResult = symbolicRegression(
+        train, search, random, {}, [](const RegressionProblem&, std::size_t, std::uint64_t) {
+            return InitialExpressionBatch{{redundant()}, 1, "synthetic_fallback_fixture", {}};
+        });
+    check(searchResult.best && searchResult.best->fitness() < 1e-18 &&
+              score(*train, searchResult.best->expression()) < 1e-18,
+          "ordinary search returns a model whose training loss independently recomputes");
+    check(searchResult.rankAwareFallbackWork.ordinarySingularStops > 0 &&
+              searchResult.rankAwareFallbackWork.attempts > 0 &&
+              searchResult.rankAwareFallbackWork.improvedFits > 0 &&
+              searchResult.rankAwareFallbackWork.ordinaryIterations > 0 &&
+              searchResult.rankAwareFallbackWork.fallbackIterations > 0 &&
+              searchResult.trainingWork.lossAttempts +
+                      searchResult.rankSelectionWork.derivativeEvaluations <=
+                  search.maxTrainingLossAttempts &&
+              searchResult.rankAwareFallbackWork.ordinaryLossAttempts +
+                      searchResult.rankAwareFallbackWork.fallbackLossAttempts <=
+                  searchResult.trainingWork.lossAttempts,
+          "ordinary search exercises fallback under its shared search-wide allowance");
+    bool parallelRejected = false;
+    try {
+        ExecutionContext execution({2});
+        RandomContext parallelRandom(81723, execution);
+        auto parallelConfig = search;
+        (void)symbolicRegression(train, parallelConfig, parallelRandom);
+    } catch (const std::invalid_argument&) {
+        parallelRejected = true;
+    }
+    check(parallelRejected,
+          "rank-aware fallback preserves the serial-only candidate-preparation restriction");
+    bool checkpointedRunRejected = false;
+    try {
+        const auto scalarProblem = ScalarMathematicsProblem::scientific(rows(trainX), {64, 12, 32});
+        RandomContext checkpointRandom(81723);
+        (void)ScalarMathematicsRun(scalarProblem, search, checkpointRandom);
+    } catch (const std::invalid_argument&) {
+        checkpointedRunRejected = true;
+    }
+    check(checkpointedRunRejected,
+          "rank-aware fallback preserves checkpointed scalar-run incompatibility");
+    std::cout << "fixture=rank_aware_fallback_direct ordinary_stop="
+              << lmStop(*rescued.ordinaryOptimizerStop)
+              << " attempted=" << rescued.rankAwareFallbackAttempted
+              << " outcome=" << rescued.rankAwareFallbackOutcome
+              << " train=" << rescued.loss.score() << " held=" << score(*test, rescued.expression)
+              << " ordinary_calls=" << rescued.ordinaryPhaseLossAttempts
+              << " fallback_calls=" << rescued.fallbackPhaseLossAttempts << " selector_evaluations="
+              << rescued.fallbackPhaseSelectionWork.derivativeEvaluations
+              << " ordinary_lm_math=" << rescued.ordinaryPhaseOptimizerWork.mathematicalOperations
+              << " fallback_lm_math=" << rescued.fallbackPhaseOptimizerWork.mathematicalOperations
+              << " fallback_stop="
+              << (rescued.rankAwareFallbackOptimizerStop
+                      ? lmStop(*rescued.rankAwareFallbackOptimizerStop)
+                      : "none")
+              << '\n';
+    std::cout << "fixture=rank_aware_fallback_search candidates="
+              << searchResult.candidateEvaluations
+              << " singular=" << searchResult.rankAwareFallbackWork.ordinarySingularStops
+              << " attempts=" << searchResult.rankAwareFallbackWork.attempts
+              << " improved=" << searchResult.rankAwareFallbackWork.improvedFits
+              << " ordinary_calls=" << searchResult.rankAwareFallbackWork.ordinaryLossAttempts
+              << " fallback_calls=" << searchResult.rankAwareFallbackWork.fallbackLossAttempts
+              << " ordinary_lm_math="
+              << searchResult.rankAwareFallbackWork.ordinaryOptimizerWork.mathematicalOperations
+              << " fallback_lm_math="
+              << searchResult.rankAwareFallbackWork.fallbackOptimizerWork.mathematicalOperations
+              << " train=" << searchResult.best->fitness()
+              << " total_calls=" << searchResult.trainingWork.lossAttempts
+              << " selector_evaluations=" << searchResult.rankSelectionWork.derivativeEvaluations
+              << '\n';
+}
 int main() {
     directFixtures();
     actualStartAndWeightedJacobians();
     ordinarySearch();
+    rankAwareFallback();
 }

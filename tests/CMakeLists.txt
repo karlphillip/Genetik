@@ -199,6 +199,15 @@ add_test(NAME genetik_prime_successor_benchmark
     COMMAND ${Python3_EXECUTABLE} -B ${PROJECT_SOURCE_DIR}/tests/test_prime_successor_benchmark.py $<TARGET_FILE:genetik_prime_successor_native>)
 set_tests_properties(genetik_prime_successor_benchmark PROPERTIES TIMEOUT 60)
 add_executable(genetik_research_process_fixture research_process_fixture.cpp)
+add_executable(genetik_rank_fallback_benchmark
+    ${PROJECT_SOURCE_DIR}/research/rank_aware_lm_fallback_20261128/benchmark.cpp)
+target_link_libraries(genetik_rank_fallback_benchmark PRIVATE Genetik::Genetik)
+add_test(NAME genetik_rank_fallback_bounded_pipeline_contracts COMMAND ${CMAKE_COMMAND} -E env
+    "PYTHONDONTWRITEBYTECODE=1"
+    "GENETIK_RANK_FALLBACK_BENCHMARK=$<TARGET_FILE:genetik_rank_fallback_benchmark>"
+    ${Python3_EXECUTABLE} -B
+    ${PROJECT_SOURCE_DIR}/research/rank_aware_lm_fallback_20261128/admission-v4/test_bounded_pipeline.py)
+set_tests_properties(genetik_rank_fallback_bounded_pipeline_contracts PROPERTIES TIMEOUT 60)
 add_executable(genetik_fdi_runner ${PROJECT_SOURCE_DIR}/research/finite_domain_identifiability/runner.cpp)
 target_link_libraries(genetik_fdi_runner PRIVATE Genetik::Genetik)
 add_executable(genetik_fdi_selector_contract_tests

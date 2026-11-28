@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Synthetic rehearsal stages for the pinned Genetik rank-fallback runner."""
+import ast
+import hashlib
+import json
+import math
+import pathlib
+import subprocess
+import sys
+import tempfile
+
+BENCHMARK = pathlib.Path(__file__).resolve().parents[3] / "out/rank-aware-fallback-admission/genetik-rank-fallback"
+EVALUATION_INPUTS = {
+    "affine": [-2.0, 0.0, 2.0],
+    "quadratic": [-3.0, -1.0, 2.0],
+}
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def read(path):
+    return json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+
+
+def write(path, value):
+    pathlib.Path(path).write_bytes(canonical(value) + b"\n")
+
+
+def expression_value(text, x):
+    root = ast.parse(text, mode="eval")
+
+    def visit(node):
+        if isinstance(node, ast.Expression):
+            return visit(node.body)
+        if isinstance(node, ast.Name) and node.id == "x0":
+            return x
+        if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+            return float(node.value)
+        if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Mult)):
+            left, right = visit(node.left), visit(node.right)
+            return left + right if isinstance(node.op, ast.Add) else left * right
+        raise ValueError("expression is outside the rehearsed Add/Multiply grammar")
+
+    value = visit(root)
+    if not math.isfinite(value):
+        raise ValueError("nonfinite candidate prediction")
+    return value
+
+
+def execute_search(method, seed, training_csv):
+    completed = subprocess.run(
+        [str(BENCHMARK.resolve()), method, str(seed), str(training_csv)],
+        check=True, text=True, capture_output=True, timeout=120,
+    )
+    return json.loads(completed.stdout)
+
+
+def train_csv(control, workdir):
+    path = pathlib.Path(control["training"]["path"])
+    training = read(path)
+    csv_path = workdir / (control["id"] + "-training.csv")
+    with csv_path.open("w", encoding="utf-8") as stream:
+        stream.write("x,y\n")
+        for row in training["rows"]:
+            stream.write(f"{row['x']},{row['expected']}\n")
+    return csv_path, training, digest(path.read_bytes())
+
+
+def run_runner(manifest, workdir):
+    controls = {control["id"]: control for control in manifest["controls"]}
+    outputs = []
+    for run in manifest["runs"]:
+        control = controls[run["control_id"]]
+        training_csv, training, training_sha = train_csv(control, workdir)
+        measured = execute_search(run["method"], run["seed"], training_csv)
+        predictions = [expression_value(measured["equation"], x)
+                       for x in EVALUATION_INPUTS[run["control_id"]]]
+        outputs.append({
+            **{key: run[key] for key in ("run_id", "control_id", "method", "seed")},
+            "training_artifact": control["training"]["id"],
+            "training_sha256": training_sha,
+            "equation": measured["equation"],
+            "training_mse": measured["training_mse"],
+            "predictions": predictions,
+            "work": {key: measured[key] for key in (
+                "candidate_evaluations", "objective_calls", "lm_arithmetic",
+                "selector_evaluations", "ordinary_singular_stops", "fallback_attempts",
+                "fits_improved")},
+        })
+    write(workdir / "candidate-outputs.json", outputs)
+
+
+def run_verifier(manifest, workdir):
+    controls = {control["id"]: control for control in manifest["controls"]}
+    outputs = read(workdir / "candidate-outputs.json")
+    receipts = []
+    for output in outputs:
+        control = controls[output["control_id"]]
+        training_path = pathlib.Path(control["training"]["path"])
+        training = read(training_path)
+        if output["training_sha256"] != digest(training_path.read_bytes()):
+            raise ValueError("runner training hash mismatch")
+        errors = [expression_value(output["equation"], row["x"]) - row["expected"]
+                  for row in training["rows"]]
+        mse = sum(value * value for value in errors) / len(errors)
+        if not math.isclose(mse, output["training_mse"], rel_tol=1e-12, abs_tol=1e-12):
+            raise ValueError("independent training verification disagrees with executable score")
+        receipts.append({
+            **{key: output[key] for key in ("run_id", "control_id", "method", "seed")},
+            "candidate_sha256": digest(canonical(output)),
+            "status": "verified",
+        })
+    write(workdir / "verified-receipts.json", receipts)
+
+
+def run_scorer(manifest, workdir):
+    controls = {control["id"]: control for control in manifest["controls"]}
+    outputs = {row["run_id"]: row for row in read(workdir / "candidate-outputs.json")}
+    receipts = {row["run_id"]: row for row in read(workdir / "verified-receipts.json")}
+    scores = []
+    for run in manifest["runs"]:
+        control = controls[run["control_id"]]
+        assessment_path = pathlib.Path(control["assessment"]["path"])
+        assessment = read(assessment_path)
+        output, receipt = outputs[run["run_id"]], receipts[run["run_id"]]
+        if receipt["candidate_sha256"] != digest(canonical(output)):
+            raise ValueError("candidate receipt mismatch")
+        predictions = [expression_value(output["equation"], row["x"])
+                       for row in assessment["rows"]]
+        exact = predictions == [row["expected"] for row in assessment["rows"]]
+        if predictions != output["predictions"]:
+            raise ValueError("runner predictions differ from independent expression evaluation")
+        scores.append({
+            **{key: run[key] for key in ("run_id", "control_id", "method", "seed")},
+            "assessment_artifact": control["assessment"]["id"],
+            "assessment_sha256": digest(assessment_path.read_bytes()),
+            "checked_observations": len(predictions),
+            "predictions": predictions,
+            "exact": exact,
+        })
+    write(workdir / "independent-scores.json", scores)
+
+
+def run_aggregator(manifest, workdir):
+    scores = read(workdir / "independent-scores.json")
+    per_control = {}
+    for row in scores:
+        summary = per_control.setdefault(row["control_id"], {"run_count": 0, "exact_run_count": 0})
+        summary["run_count"] += 1
+        summary["exact_run_count"] += int(row["exact"])
+    write(workdir / "scientific-report.json", {
+        "preflight_id": manifest["preflight_id"],
+        "assessment_source": "synthetic",
+        "run_count": len(manifest["runs"]),
+        "scored_run_count": len(scores),
+        "exact_run_count": sum(row["exact_run_count"] for row in per_control.values()),
+        "per_control": per_control,
+        "status": "passed" if len(scores) == len(manifest["runs"]) else "failed",
+        "run_ids": [row["run_id"] for row in manifest["runs"]],
+        "run_bindings": [{key: row[key] for key in ("run_id", "control_id", "method", "seed")}
+                         for row in manifest["runs"]],
+    })
+
+
+def main():
+    stage, manifest_path, workdir_path = sys.argv[1:]
+    manifest = read(manifest_path)
+    workdir = pathlib.Path(workdir_path)
+    {"runner": run_runner, "verifier": run_verifier,
+     "scorer": run_scorer, "aggregator": run_aggregator}[stage](manifest, workdir)
+    write(workdir / f"{stage}.status.json", {
+        "status": "passed", "preflight_id": manifest["preflight_id"],
+        "run_bindings": [{key: row[key] for key in ("run_id", "control_id", "method", "seed")}
+                         for row in manifest["runs"]],
+    })
+
+
+if __name__ == "__main__":
+    main()

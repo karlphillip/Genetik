@@ -1,0 +1,14 @@
+{
+  "after": {
+    "exit_code": 1,
+    "receipt_issued": false,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/rank-aware-lm-fallback-20261128/research/rank_aware_lm_fallback_20261128/admission-v4/bounded_stage.py\", line 311, in <module>\n    main()\n  File \"/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/rank-aware-lm-fallback-20261128/research/rank_aware_lm_fallback_20261128/admission-v4/bounded_stage.py\", line 297, in main\n    verifier(args)\n  File \"/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/rank-aware-lm-fallback-20261128/research/rank_aware_lm_fallback_20261128/admission-v4/bounded_stage.py\", line 132, in verifier\n    require_binding(candidate, run, \"candidate\")\n  File \"/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/rank-aware-lm-fallback-20261128/research/rank_aware_lm_fallback_20261128/admission-v4/bounded_stage.py\", line 52, in require_binding\n    raise ValueError(f\"{label} manifest binding mismatch: expected {wanted}, got {actual}\")\nValueError: candidate manifest binding mismatch: expected {'run_id': 'synthetic-affine-ordinary_lm-101', 'control_id': 'affine', 'method': 'ordinary_lm', 'seed': 101}, got {'run_id': 'synthetic-affine-ordinary_lm-101', 'control_id': 'affine', 'method': 'ordinary_lm_rank_fallback', 'seed': 101}"
+  },
+  "base_head": "a49999a2ea66a74c37ed13e8a26f8183bb2f5654",
+  "before": {
+    "exit_code": 0,
+    "receipt_issued": true,
+    "stderr": ""
+  },
+  "case": "correct run IDs, hashes, equations, and losses with swapped method labels"
+}

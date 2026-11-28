@@ -63,6 +63,14 @@ static Expression redundant() {
 static Expression fullRank() {
     return bin(K::Add, bin(K::Multiply, c(1), v()), c(0));
 }
+static Expression affineRedundant() {
+    const auto x = Expression::variable(0);
+    const auto sum = Expression::binary(ExpressionKind::Add,
+                                        Expression::constant(.5, 1),
+                                        Expression::constant(.5, 1));
+    const auto slope = Expression::binary(ExpressionKind::Multiply, sum, x);
+    return Expression::binary(ExpressionKind::Add, slope, Expression::constant(0, 1));
+}
 static std::vector<RegressionRow> affineRows(std::span<const double> xs) {
     std::vector<RegressionRow> out;
     for (const double x : xs)
@@ -85,6 +93,11 @@ static ConstantFitConfig lm(bool rank, std::uint64_t cap = 512) {
     return f;
 }
 static void directFixtures() {
+    ConstantFitConfig positional{-8, 8, 1, 1e-8, 256, 128, 8192, std::nullopt,
+                                ConstantFitMethod::LevenbergMarquardt, LMConfig{}, false,
+                                1e-7};
+    check(positional.rankTolerance == 1e-7 && !positional.rankAwareFallback,
+          "historical positional aggregate retains rank tolerance and disables fallback");
     const std::array trainX{-3., -2., -1., 0., 1., 2., 3.};
     auto train = RegressionProblem::create(rows(trainX), {64, 12, 32});
     auto test = RegressionProblem::create(heldout(), {64, 12, 32});
@@ -511,6 +524,70 @@ static void rankAwareFallback() {
                   rescued.fallbackPhaseOptimizerWork.objectiveEvaluations,
           "returned optimizer work reconciles both phases");
 
+    const std::array capX{-3., -1., 2., 4.};
+    std::vector<RegressionRow> capRows;
+    for (const double x : capX)
+        capRows.push_back({{x}, 3 * x - 2});
+    auto capProblem = RegressionProblem::create(std::move(capRows), {64, 12, 32});
+    auto bounded = fallbackConfig;
+    bounded.levenbergMarquardt.maxObjectiveEvaluations = 1;
+    TrainingObjective oneObjective(capProblem, 1000);
+    const auto one = fitConstants(affineRedundant(), oneObjective, bounded);
+    check(one.ordinaryOptimizerStop == LMStop::SingularSystem &&
+              !one.rankAwareFallbackAttempted &&
+              one.optimizerWork.objectiveEvaluations == 1 &&
+              one.optimizerWork.objectiveEvaluations <=
+                  bounded.levenbergMarquardt.maxObjectiveEvaluations,
+          "objective allowance shared with fallback prevents a second LM evaluation");
+
+    bounded = fallbackConfig;
+    bounded.levenbergMarquardt.maxJacobianEvaluations = 1;
+    TrainingObjective oneJacobianObjective(capProblem, 1000);
+    const auto oneJacobian = fitConstants(affineRedundant(), oneJacobianObjective, bounded);
+    check(oneJacobian.ordinaryOptimizerStop == LMStop::SingularSystem &&
+              !oneJacobian.rankAwareFallbackAttempted &&
+              oneJacobian.optimizerWork.jacobianEvaluations == 1 &&
+              oneJacobian.optimizerWork.jacobianEvaluations <=
+                  bounded.levenbergMarquardt.maxJacobianEvaluations,
+          "Jacobian allowance shared with selection and retry prevents another Jacobian");
+
+    bounded = fallbackConfig;
+    bounded.levenbergMarquardt.maxMathematicalOperations = 10;
+    TrainingObjective tenOperationObjective(capProblem, 1000);
+    const auto tenOperations = fitConstants(affineRedundant(), tenOperationObjective, bounded);
+    check(tenOperations.ordinaryOptimizerStop == LMStop::EvaluationLimit &&
+              tenOperations.loss.state() == FitnessState::Invalid &&
+              tenOperations.optimizerWork.mathematicalOperations <=
+                  bounded.levenbergMarquardt.maxMathematicalOperations &&
+              !tenOperations.rankAwareFallbackAttempted,
+          "ordinary and fallback-enabled work never exceed the ten-operation allowance");
+
+    bounded = fallbackConfig;
+    bounded.levenbergMarquardt.maxIterations = 1;
+    TrainingObjective oneIterationObjective(capProblem, 1000);
+    const auto oneIteration = fitConstants(affineRedundant(), oneIterationObjective, bounded);
+    check(oneIteration.optimizerIterations <= bounded.levenbergMarquardt.maxIterations &&
+              !oneIteration.rankAwareFallbackAttempted,
+          "ordinary and fallback iterations share the configured iteration limit");
+
+    bounded = fallbackConfig;
+    TrainingObjective sufficientObjective(capProblem, 1000);
+    const auto sufficient = fitConstants(affineRedundant(), sufficientObjective, bounded);
+    check(sufficient.rankAwareFallbackAttempted && sufficient.rankAwareFallbackImproved &&
+              sufficient.loss.state() == FitnessState::Valid &&
+              score(*capProblem, sufficient.expression) < 1e-20 &&
+              sufficient.optimizerWork.objectiveEvaluations <=
+                  bounded.levenbergMarquardt.maxObjectiveEvaluations &&
+              sufficient.totalBudgetUnits <=
+                  bounded.levenbergMarquardt.maxObjectiveEvaluations &&
+              sufficient.optimizerWork.jacobianEvaluations +
+                      sufficient.rankSelectionWork.derivativeEvaluations <=
+                  bounded.levenbergMarquardt.maxJacobianEvaluations &&
+              sufficient.optimizerIterations <= bounded.levenbergMarquardt.maxIterations &&
+              sufficient.optimizerWork.mathematicalOperations <=
+                  bounded.levenbergMarquardt.maxMathematicalOperations,
+          "sufficient shared LM allowances still recover the redundant affine model");
+
     TrainingObjective fullObjective(train, 1000);
     const auto full = fitConstants(fullRank(), fullObjective, fallbackConfig);
     check(full.ordinaryOptimizerStop != LMStop::SingularSystem &&
@@ -526,8 +603,7 @@ static void rankAwareFallback() {
     check(otherStop.ordinaryOptimizerStop == LMStop::EvaluationLimit &&
               !otherStop.rankAwareFallbackAttempted &&
               otherStop.rankAwareFallbackOutcome == "ordinary_not_singular" &&
-              otherStop.loss.state() == FitnessState::Valid &&
-              otherStop.loss.score() == score(*train, otherStop.expression),
+              otherStop.loss.state() == FitnessState::Invalid,
           "fallback is not attempted after an ordinary non-singular stop");
 
     auto insufficient = fallbackConfig;
@@ -597,6 +673,8 @@ static void rankAwareFallback() {
     check(searchResult.rankAwareFallbackWork.ordinarySingularStops > 0 &&
               searchResult.rankAwareFallbackWork.attempts > 0 &&
               searchResult.rankAwareFallbackWork.improvedFits > 0 &&
+              searchResult.rankAwareFallbackWork.ordinaryIterations > 0 &&
+              searchResult.rankAwareFallbackWork.fallbackIterations > 0 &&
               searchResult.trainingWork.lossAttempts +
                       searchResult.rankSelectionWork.derivativeEvaluations <=
                   search.maxTrainingLossAttempts &&

@@ -323,15 +323,18 @@ fallback. The existing `rankAware = true` option remains the always-rank-aware
 path; both options default to false.
 
 The retry uses the same postfix-pivot selector, rank tolerance and LM solver as
-the always-rank-aware API. Its baseline, selector evaluations and LM calls draw
-from the remaining `ConstantFitConfig::maxLossAttempts` and shared
-`TrainingObjective` allowance. The mathematical-operation cap is reduced by
-the ordinary LM arithmetic already spent before the retry starts. If the retry
+the always-rank-aware API. Before selector work begins, it checks remaining
+objective, Jacobian, iteration, arithmetic, per-fit-call, and shared
+`TrainingObjective` allowances. The baseline, selector evaluations, and retry
+LM calls consume the remaining per-fit objective allowance; selector derivative
+work reserves from the Jacobian allowance; and LM objective/Jacobian calls and
+iterations are capped at the unspent amounts. Checked arithmetic pre-admission
+keeps the ordinary phase within the configured operation ceiling. If the retry
 is invalid, worse, or exhausted, the best valid ordinary-LM result remains in
 place. `ConstantFitResult::ordinaryOptimizerStop` records the primary stop;
 `rankAwareFallbackOutcome`, `rankAwareFallbackOptimizerStop`, and
 `rankAwareFallbackAttempted` describe the retry. Phase loss calls, LM work, and
-selector work are reported separately. Search results aggregate ordinary
+selector work and iteration counts are reported separately. Search results aggregate ordinary
 singular stops, fallback attempts and improved fits in
 `rankAwareFallbackWork`.
 

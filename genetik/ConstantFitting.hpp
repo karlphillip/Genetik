@@ -47,6 +47,7 @@ struct RankAwareFallbackStatistics {
     std::uint64_t ordinaryLossAttempts = 0, fallbackLossAttempts = 0;
     RankSelectionWork selectorWork{};
     LMWork ordinaryOptimizerWork{}, fallbackOptimizerWork{};
+    std::uint64_t ordinaryIterations = 0, fallbackIterations = 0;
     bool operator==(const RankAwareFallbackStatistics&) const = default;
 };
 inline void mergeLMWork(LMWork& a,const LMWork& b){
@@ -279,8 +280,9 @@ struct ConstantFitConfig {
     bool rankAware = false;
     // Try one rank-aware LM retry after an unchanged singular ordinary-LM fit.
     // This is opt-in and is ignored when rankAware (always rank-aware) is set.
-    bool rankAwareFallback = false;
     double rankTolerance = 1e-10;
+    // Appended after the historical aggregate members for source compatibility.
+    bool rankAwareFallback = false;
 };
 inline void validateConstantFitConfigForLimit(const ConstantFitConfig& c, double maximumConstant) {
     if (!std::isfinite(c.lower) || !std::isfinite(c.upper) || c.lower > c.upper ||
@@ -345,6 +347,8 @@ struct ConstantFitResult {
     std::uint64_t ordinaryPhaseLossAttempts = 0, fallbackPhaseLossAttempts = 0;
     LMWork ordinaryPhaseOptimizerWork{}, fallbackPhaseOptimizerWork{};
     RankSelectionWork fallbackPhaseSelectionWork{};
+    std::size_t optimizerIterations = 0;
+    std::size_t ordinaryPhaseIterations = 0, fallbackPhaseIterations = 0;
 };
 // Shared deterministic reference algorithm. Representation adapters enumerate parameters,
 // read one coefficient and construct one checked replacement. No RNG or publication here.
@@ -566,9 +570,10 @@ inline ConstantFitResult fitSelectedConstantsLevenbergMarquardt(
     };
     auto lm=config.levenbergMarquardt;lm.maxObjectiveEvaluations=std::min<std::uint64_t>(lm.maxObjectiveEvaluations,std::min(config.maxLossAttempts,objective.remaining()));
     if(!lm.maxObjectiveEvaluations)throw TrainingLossBudgetExceeded();
-    const auto fit =
-        levenbergMarquardt(initial, lower, upper, measured, lm, nullptr,
-                           [&](std::span<const double>) { acceptedScore = latestScore; });
+    std::size_t optimizerIterations = 0;
+    const auto fit = levenbergMarquardt(
+        initial, lower, upper, measured, lm, nullptr,
+        [&](std::span<const double>) { acceptedScore = latestScore; }, &optimizerIterations);
     result.expression=input;for(std::size_t i=0;i<selected.size();++i)result.expression=result.expression.withConstant(selected[i],fit.parameters[i]);
     result.startingLoss = starting;
     // The solver notifies us only after accepting a point, so a rejected final
@@ -580,6 +585,7 @@ inline ConstantFitResult fitSelectedConstantsLevenbergMarquardt(
     result.lossAttempts = calls;
     result.totalBudgetUnits = result.lossAttempts;
     result.optimizerWork = fit.work;
+    result.optimizerIterations = optimizerIterations;
     result.optimizerStop = fit.stop;
     switch(fit.stop){case LMStop::LossTolerance:result.stop=ConstantFitStop::LossThreshold;break;case LMStop::GradientTolerance:case LMStop::StepTolerance:result.stop=ConstantFitStop::MinimumStep;break;case LMStop::EvaluationLimit:case LMStop::DerivativeLimit:case LMStop::WorkspaceLimit:result.stop=ConstantFitStop::EvaluationLimit;break;case LMStop::IterationLimit:result.stop=ConstantFitStop::SweepLimit;break;default:result.stop=fit.sumSquaredResiduals?ConstantFitStop::MinimumStep:ConstantFitStop::InvalidStart;break;}
     return result;
@@ -1042,10 +1048,12 @@ inline ConstantFitResult fitWithRankAwareFallback(const Expression& input,
     ConstantFitConfig ordinaryConfig = config;
     ordinaryConfig.rankAwareFallback = false;
     auto ordinary =
-        fitSelectedConstantsLevenbergMarquardt(input, objective, parameters, ordinaryConfig);
+        fitSelectedConstantsLevenbergMarquardt(input, objective, parameters, ordinaryConfig,
+                                               true, true);
     ordinary.ordinaryOptimizerStop = ordinary.optimizerStop;
     ordinary.ordinaryPhaseLossAttempts = ordinary.lossAttempts;
     ordinary.ordinaryPhaseOptimizerWork = ordinary.optimizerWork;
+    ordinary.ordinaryPhaseIterations = ordinary.optimizerIterations;
 
     if (!config.rankAwareFallback || config.rankAware ||
         ordinary.optimizerStop != LMStop::SingularSystem || ordinary.improved ||
@@ -1067,26 +1075,43 @@ inline ConstantFitResult fitWithRankAwareFallback(const Expression& input,
     const auto rows = objective.problem()->trainingRows().size();
     if (rows == 0 || parameters.size() > (std::numeric_limits<std::uint64_t>::max() - 2) / rows)
         return ordinary;
-    const auto minimumRetryUnits = static_cast<std::uint64_t>(parameters.size()) * rows + 2;
+    const auto selectorDerivativeLimit = static_cast<std::uint64_t>(parameters.size()) * rows;
+    const auto minimumRetryUnits = selectorDerivativeLimit + 2; // selector baseline and one LM call
     const auto localRemaining = config.maxLossAttempts > ordinary.lossAttempts
                                     ? config.maxLossAttempts - ordinary.lossAttempts
                                     : 0;
-    if (localRemaining < minimumRetryUnits || objective.remaining() < minimumRetryUnits) {
+    const auto objectiveLimit = config.levenbergMarquardt.maxObjectiveEvaluations;
+    const auto jacobianLimit = config.levenbergMarquardt.maxJacobianEvaluations;
+    const auto iterationLimit = config.levenbergMarquardt.maxIterations;
+    const auto operationLimit = config.levenbergMarquardt.maxMathematicalOperations;
+    const auto objectiveRemaining = objectiveLimit > ordinary.optimizerWork.objectiveEvaluations
+                                        ? objectiveLimit - ordinary.optimizerWork.objectiveEvaluations
+                                        : 0;
+    const auto jacobianRemaining = jacobianLimit > ordinary.optimizerWork.jacobianEvaluations
+                                       ? jacobianLimit - ordinary.optimizerWork.jacobianEvaluations
+                                       : 0;
+    const auto iterationRemaining = iterationLimit > ordinary.optimizerIterations
+                                        ? iterationLimit - ordinary.optimizerIterations
+                                        : 0;
+    const auto operationRemaining = operationLimit > ordinary.optimizerWork.mathematicalOperations
+                                        ? operationLimit - ordinary.optimizerWork.mathematicalOperations
+                                        : 0;
+    const auto selectorAndRetryJacobians = selectorDerivativeLimit + 1;
+    if (localRemaining < minimumRetryUnits || objective.remaining() < minimumRetryUnits ||
+        objectiveRemaining < minimumRetryUnits || jacobianRemaining < selectorAndRetryJacobians ||
+        iterationRemaining == 0 || operationRemaining == 0) {
         ordinary.rankAwareFallbackOutcome = "insufficient_budget";
         return ordinary;
     }
 
     ConstantFitConfig retryConfig = config;
     retryConfig.rankAware = true;
-    retryConfig.maxLossAttempts = localRemaining;
-    const auto ordinaryOperations = ordinary.optimizerWork.mathematicalOperations;
-    if (ordinaryOperations >= retryConfig.levenbergMarquardt.maxMathematicalOperations) {
-        ordinary.rankAwareFallbackOutcome = "insufficient_arithmetic_budget";
-        return ordinary;
-    }
-    retryConfig.levenbergMarquardt.maxMathematicalOperations -= ordinaryOperations;
-    retryConfig.levenbergMarquardt.maxObjectiveEvaluations = std::min<std::uint64_t>(
-        retryConfig.levenbergMarquardt.maxObjectiveEvaluations, localRemaining);
+    retryConfig.maxLossAttempts = std::min<std::uint64_t>(localRemaining, objectiveRemaining);
+    retryConfig.levenbergMarquardt.maxObjectiveEvaluations = objectiveRemaining;
+    retryConfig.levenbergMarquardt.maxJacobianEvaluations =
+        jacobianRemaining - selectorDerivativeLimit;
+    retryConfig.levenbergMarquardt.maxIterations = iterationRemaining;
+    retryConfig.levenbergMarquardt.maxMathematicalOperations = operationRemaining;
 
     auto fallback = fitRankAwareSelectedConstants(input, objective, parameters, retryConfig);
     ordinary.rankAwareFallbackAttempted = true;
@@ -1098,6 +1123,7 @@ inline ConstantFitResult fitWithRankAwareFallback(const Expression& input,
     ordinary.fallbackPhaseLossAttempts = fallback.lossAttempts;
     ordinary.fallbackPhaseOptimizerWork = fallback.optimizerWork;
     ordinary.fallbackPhaseSelectionWork = fallback.rankSelectionWork;
+    ordinary.fallbackPhaseIterations = fallback.optimizerIterations;
     ordinary.rankAwareFallbackImproved = fallback.loss.state() == FitnessState::Valid &&
                                          ordinary.loss.state() == FitnessState::Valid &&
                                          fallback.loss.score() < ordinary.loss.score();
@@ -1109,6 +1135,7 @@ inline ConstantFitResult fitWithRankAwareFallback(const Expression& input,
     ordinary.rankSelectionStop = fallback.rankSelectionStop;
     ordinary.preSelectionBaselineOperations = fallback.preSelectionBaselineOperations;
     mergeLMWork(ordinary.optimizerWork, fallback.optimizerWork);
+    ordinary.optimizerIterations += fallback.optimizerIterations;
 
     if (ordinary.rankAwareFallbackImproved) {
         ordinary.rankAwareFallbackOutcome = "improved";
@@ -1228,6 +1255,10 @@ public:
         mergeTrainingCounter(statistics_.completedUnchanged,b.completedUnchanged,overflow);mergeTrainingCounter(statistics_.noConstants,b.noConstants,overflow);
         mergeTrainingCounter(statistics_.invalidStarts,b.invalidStarts,overflow);mergeTrainingCounter(statistics_.abortedFits,b.abortedFits,overflow);
         for(std::size_t i=0;i<b.terminations.size();++i)mergeTrainingCounter(statistics_.terminations[i],b.terminations[i],overflow);
+        mergeTrainingCounter(fallbackStatistics_.ordinaryIterations,
+                             child.fallbackStatistics_.ordinaryIterations, overflow);
+        mergeTrainingCounter(fallbackStatistics_.fallbackIterations,
+                             child.fallbackStatistics_.fallbackIterations, overflow);
         try{mergeLMWork(optimizerWork_,child.optimizerWork_);}catch(...){failure=std::current_exception();}
         mergeRankWork(rankSelectionWork_, child.rankSelectionWork_, overflow);
         if(child.rawInitialBest && (!rawInitialBest || *child.rawInitialBest<*rawInitialBest))rawInitialBest=child.rawInitialBest;
@@ -1314,6 +1345,8 @@ public:
             }
             add(fallbackStatistics_.ordinaryLossAttempts, result.ordinaryPhaseLossAttempts);
             add(fallbackStatistics_.fallbackLossAttempts, result.fallbackPhaseLossAttempts);
+            add(fallbackStatistics_.ordinaryIterations, result.ordinaryPhaseIterations);
+            add(fallbackStatistics_.fallbackIterations, result.fallbackPhaseIterations);
             mergeLMWork(fallbackStatistics_.ordinaryOptimizerWork,
                         result.ordinaryPhaseOptimizerWork);
             mergeLMWork(fallbackStatistics_.fallbackOptimizerWork,

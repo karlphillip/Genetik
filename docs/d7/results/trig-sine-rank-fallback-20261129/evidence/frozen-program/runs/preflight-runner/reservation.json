@@ -1,0 +1,73 @@
+{
+  "command": [
+    "/usr/bin/taskset",
+    "-c",
+    "0",
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/rank-aware-fallback-d7-sine-20261129/research/rank_aware_fallback_d7_sine_20261129/bounded_stage.py",
+    "runner",
+    "--manifest",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/rank-aware-fallback-d7-sine-20261129/research/rank_aware_fallback_d7_sine_20261129/package-inputs/manifests/preflight-runner.json",
+    "--output",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/rank-aware-fallback-d7-sine-20261129/research/rank_aware_fallback_d7_sine_20261129/frozen-package/runs/preflight-runner/outputs/candidate_outputs.json"
+  ],
+  "executable_sha256": "ddd2f16366b29b9887de9185059ceb085fa3fd3952a685047255bca02d6b5c25",
+  "input_slot_hashes": {
+    "run_manifest": "e10391ac2d3b7b7596ef5168d20083e106884e3e08cefa7d6c261641869886d9"
+  },
+  "input_slot_paths": {
+    "run_manifest": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/rank-aware-fallback-d7-sine-20261129/research/rank_aware_fallback_d7_sine_20261129/package-inputs/manifests/preflight-runner.json"
+  },
+  "invocation_id": "000001-32fbfa50649345b6aa63bcefb8a2425f",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 120,
+    "max_file_bytes": 67108864,
+    "max_invocations": 20,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 0,
+    "max_total_cpu_seconds": 1800,
+    "max_total_wall_seconds": 1800,
+    "max_wall_seconds": 120
+  },
+  "output_slot_paths": {
+    "candidate_outputs": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/rank-aware-fallback-d7-sine-20261129/research/rank_aware_fallback_d7_sine_20261129/frozen-package/runs/preflight-runner/outputs/candidate_outputs.json"
+  },
+  "phase_id": "preflight",
+  "protocol_sha256": "db69172e265b4145dfae9cf0509ae4ca2c24279b2a4000b68585dd1432891c58",
+  "reserved_at_unix_ns": 1795960967334815792,
+  "run_id": "preflight-runner",
+  "runtime_files": [
+    {
+      "path": "/usr/bin/python3.12",
+      "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/rank-aware-fallback-d7-sine-20261129/research/rank_aware_fallback_d7_sine_20261129/bounded_stage.py",
+      "sha256": "361f88a1d2a36891a1485cd5d1edb3d984c2ed9a9f2f477fd9d9c55f19682d6e"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/rank-aware-fallback-d7-sine-20261129/research/rank_aware_fallback_d7_sine_20261129/pipeline_stage.py",
+      "sha256": "ca639aeb6f934f427b91a416b094d0f75e7fcf141abc82dcddb72c555427bb38"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/rank-aware-fallback-d7-sine-20261129/out/build/d7-fallback/run_genetik_fallback",
+      "sha256": "a15e2c8dd410cf23b9d38d56d9f793e7d342a818b6004bce03647a185359f752"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/rank-aware-fallback-d7-sine-20261129/docs/d7/assess_results.py",
+      "sha256": "7dc5a6374dbdfbf3deb9639b399be79919404fa9569521bd87b80c60daf72283"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/rank-aware-fallback-d7-sine-20261129/scripts/research_pipeline.py",
+      "sha256": "4ad056725423da1ae31552cecfe2771ca16272b0978eb02602e5f4e1c6848c06"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/rank-aware-fallback-d7-sine-20261129/scripts/bounded_process.py",
+      "sha256": "dcf457a01ba643d03b402ff44103b233ed344d9d14e31859baa01a905e0a26ca"
+    }
+  ],
+  "stage_id": "runner",
+  "stdin_artifact": null,
+  "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

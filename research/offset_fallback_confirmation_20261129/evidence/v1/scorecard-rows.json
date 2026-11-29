@@ -10,7 +10,7 @@
     "fits_improved": 0,
     "heldout_normalized_rmse": 0.0,
     "method": "ordinary_lm",
-    "ordinary_singular_stops": 0,
+    "ordinary_singular_stops": null,
     "process_cpu_seconds": 7.011802,
     "process_status": "completed",
     "process_wall_seconds": 7.026901566,
@@ -23,7 +23,8 @@
     "target_cpu_seconds": 7.124661,
     "target_wall_seconds": 7.214279688952956,
     "threshold_pass": true,
-    "timed_out": false
+    "timed_out": false,
+    "ordinary_singular_stops_status": "unmeasured (counter populated only when rankAwareFallback is enabled)"
   },
   {
     "candidate_evaluations": 163956,
@@ -49,7 +50,8 @@
     "target_cpu_seconds": 113.850048,
     "target_wall_seconds": 114.19275931996526,
     "threshold_pass": true,
-    "timed_out": false
+    "timed_out": false,
+    "ordinary_singular_stops_status": "measured"
   },
   {
     "candidate_evaluations": 34176,
@@ -75,7 +77,8 @@
     "target_cpu_seconds": 19.100155,
     "target_wall_seconds": 19.219571170047857,
     "threshold_pass": true,
-    "timed_out": false
+    "timed_out": false,
+    "ordinary_singular_stops_status": "measured"
   },
   {
     "candidate_evaluations": 355415,
@@ -88,7 +91,7 @@
     "fits_improved": 0,
     "heldout_normalized_rmse": 3.5811585348346603e-16,
     "method": "ordinary_lm",
-    "ordinary_singular_stops": 0,
+    "ordinary_singular_stops": null,
     "process_cpu_seconds": 113.750984,
     "process_status": "completed",
     "process_wall_seconds": 114.002494849,
@@ -101,7 +104,8 @@
     "target_cpu_seconds": 113.868058,
     "target_wall_seconds": 114.1916491779848,
     "threshold_pass": true,
-    "timed_out": false
+    "timed_out": false,
+    "ordinary_singular_stops_status": "unmeasured (counter populated only when rankAwareFallback is enabled)"
   },
   {
     "candidate_evaluations": 76416,
@@ -127,7 +131,8 @@
     "target_cpu_seconds": 47.77308,
     "target_wall_seconds": 47.95756762102246,
     "threshold_pass": true,
-    "timed_out": false
+    "timed_out": false,
+    "ordinary_singular_stops_status": "measured"
   },
   {
     "candidate_evaluations": 110592,
@@ -140,7 +145,7 @@
     "fits_improved": 0,
     "heldout_normalized_rmse": 0.0,
     "method": "ordinary_lm",
-    "ordinary_singular_stops": 0,
+    "ordinary_singular_stops": null,
     "process_cpu_seconds": 74.608703,
     "process_status": "completed",
     "process_wall_seconds": 74.763593653,
@@ -153,7 +158,8 @@
     "target_cpu_seconds": 74.72205000000001,
     "target_wall_seconds": 74.95977490098448,
     "threshold_pass": true,
-    "timed_out": false
+    "timed_out": false,
+    "ordinary_singular_stops_status": "unmeasured (counter populated only when rankAwareFallback is enabled)"
   },
   {
     "candidate_evaluations": 166162,
@@ -166,7 +172,7 @@
     "fits_improved": 0,
     "heldout_normalized_rmse": 1.4931472090937032e-16,
     "method": "ordinary_lm",
-    "ordinary_singular_stops": 0,
+    "ordinary_singular_stops": null,
     "process_cpu_seconds": 113.77518,
     "process_status": "completed",
     "process_wall_seconds": 114.000979858,
@@ -179,7 +185,8 @@
     "target_cpu_seconds": 113.89137699999999,
     "target_wall_seconds": 114.1897247940069,
     "threshold_pass": true,
-    "timed_out": false
+    "timed_out": false,
+    "ordinary_singular_stops_status": "unmeasured (counter populated only when rankAwareFallback is enabled)"
   },
   {
     "candidate_evaluations": 194069,
@@ -205,7 +212,8 @@
     "target_cpu_seconds": 113.85739600000001,
     "target_wall_seconds": 114.1941665239865,
     "threshold_pass": true,
-    "timed_out": false
+    "timed_out": false,
+    "ordinary_singular_stops_status": "measured"
   },
   {
     "candidate_evaluations": 24064,
@@ -218,7 +226,7 @@
     "fits_improved": 0,
     "heldout_normalized_rmse": 0.0,
     "method": "ordinary_lm",
-    "ordinary_singular_stops": 0,
+    "ordinary_singular_stops": null,
     "process_cpu_seconds": 11.205304,
     "process_status": "completed",
     "process_wall_seconds": 11.228356528,
@@ -231,7 +239,8 @@
     "target_cpu_seconds": 11.3214,
     "target_wall_seconds": 11.417512366024312,
     "threshold_pass": true,
-    "timed_out": false
+    "timed_out": false,
+    "ordinary_singular_stops_status": "unmeasured (counter populated only when rankAwareFallback is enabled)"
   },
   {
     "candidate_evaluations": 197192,
@@ -257,7 +266,8 @@
     "target_cpu_seconds": 113.85034200000001,
     "target_wall_seconds": 114.19479241303634,
     "threshold_pass": true,
-    "timed_out": false
+    "timed_out": false,
+    "ordinary_singular_stops_status": "measured"
   },
   {
     "candidate_evaluations": 198420,
@@ -283,7 +293,8 @@
     "target_cpu_seconds": 113.870741,
     "target_wall_seconds": 114.19780319399433,
     "threshold_pass": true,
-    "timed_out": false
+    "timed_out": false,
+    "ordinary_singular_stops_status": "measured"
   },
   {
     "candidate_evaluations": 408697,
@@ -296,7 +307,7 @@
     "fits_improved": 0,
     "heldout_normalized_rmse": 3.6065305285876827e-16,
     "method": "ordinary_lm",
-    "ordinary_singular_stops": 0,
+    "ordinary_singular_stops": null,
     "process_cpu_seconds": 113.744817,
     "process_status": "completed",
     "process_wall_seconds": 114.001197252,
@@ -309,7 +320,8 @@
     "target_cpu_seconds": 113.862685,
     "target_wall_seconds": 114.19490289100213,
     "threshold_pass": true,
-    "timed_out": false
+    "timed_out": false,
+    "ordinary_singular_stops_status": "unmeasured (counter populated only when rankAwareFallback is enabled)"
   },
   {
     "candidate_evaluations": 158317,
@@ -335,7 +347,8 @@
     "target_cpu_seconds": 113.869375,
     "target_wall_seconds": 114.19304746499984,
     "threshold_pass": true,
-    "timed_out": false
+    "timed_out": false,
+    "ordinary_singular_stops_status": "measured"
   },
   {
     "candidate_evaluations": 88832,
@@ -348,7 +361,7 @@
     "fits_improved": 0,
     "heldout_normalized_rmse": 0.0,
     "method": "ordinary_lm",
-    "ordinary_singular_stops": 0,
+    "ordinary_singular_stops": null,
     "process_cpu_seconds": 56.738048,
     "process_status": "completed",
     "process_wall_seconds": 56.853140204,
@@ -361,7 +374,8 @@
     "target_cpu_seconds": 56.850501,
     "target_wall_seconds": 57.04179920098977,
     "threshold_pass": true,
-    "timed_out": false
+    "timed_out": false,
+    "ordinary_singular_stops_status": "unmeasured (counter populated only when rankAwareFallback is enabled)"
   },
   {
     "candidate_evaluations": 127737,
@@ -374,7 +388,7 @@
     "fits_improved": 0,
     "heldout_normalized_rmse": 2.468312295572012e-16,
     "method": "ordinary_lm",
-    "ordinary_singular_stops": 0,
+    "ordinary_singular_stops": null,
     "process_cpu_seconds": 113.787111,
     "process_status": "completed",
     "process_wall_seconds": 114.002889587,
@@ -387,7 +401,8 @@
     "target_cpu_seconds": 113.906947,
     "target_wall_seconds": 114.19819455198012,
     "threshold_pass": true,
-    "timed_out": false
+    "timed_out": false,
+    "ordinary_singular_stops_status": "unmeasured (counter populated only when rankAwareFallback is enabled)"
   },
   {
     "candidate_evaluations": 84864,
@@ -413,6 +428,7 @@
     "target_cpu_seconds": 40.264357999999994,
     "target_wall_seconds": 40.43624621996423,
     "threshold_pass": true,
-    "timed_out": false
+    "timed_out": false,
+    "ordinary_singular_stops_status": "measured"
   }
 ]

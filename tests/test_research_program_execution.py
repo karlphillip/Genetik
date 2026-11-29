@@ -157,6 +157,136 @@ class BoundedProgramExecutionTests(unittest.TestCase):
             self.assertFalse(destination.exists())
             self.assertFalse(ledger.exists())
 
+    def test_freeze_program_validates_historical_role_only_preflight_receipt(self):
+        import copy
+
+        base, _, _ = self._descriptor_pr56_fixture(
+            "-historical-role-receipt", address_space=512 * 1024 * 1024,
+            ledger_root=self.ledger, freeze_fixture=False)
+        historical = Path(__file__).resolve().parents[1] / "research" / "rank_aware_fallback_d7_sine_20261129" / "preflight"
+        preserved_spec = historical / "spec.json"
+        preserved_receipt = historical / "receipt-v7.json"
+        self.assertTrue(preserved_spec.is_file())
+        self.assertTrue(preserved_receipt.is_file())
+
+        def protocol_with_role_receipt(name, *, historical_receipt):
+            protocol = copy.deepcopy(base)
+            program_id = "historical-role-receipt-" + name
+            protocol["protocol_id"] = program_id
+            protocol["program_budget"]["program_id"] = program_id
+            protocol["program_budget"]["ledger_dir"] = str((self.ledger / program_id).resolve())
+            protocol["limits"]["max_address_space_bytes"] = 512 * 1024 * 1024
+            spec_path = self.root / f"{name}-preserved-spec.json"
+            spec_path.write_bytes(preserved_spec.read_bytes())
+            spec = json.loads(spec_path.read_bytes())
+            spec_record = next(row for row in protocol["artifacts"] if row["id"] == "preflight-spec")
+            spec_record["path"] = str(spec_path)
+            spec_record["sha256"] = sha(spec_path)
+            bindings = [{key: row[key] for key in ("run_id", "control_id", "method", "seed")}
+                        for row in spec["runs"]]
+            qualification = protocol["preflight_qualification"]
+            qualification["expected_score_bindings"] = bindings
+            qualification["expected_score_run_ids"] = [row["run_id"] for row in bindings]
+            qualification["expected_control_count"] = len({row["control_id"] for row in bindings})
+
+            receipt_path = self.root / f"{name}-role-only-receipt.json"
+            if historical_receipt:
+                receipt_path.write_bytes(preserved_receipt.read_bytes())
+            else:
+                receipt_path.write_text(json.dumps({
+                    "schema": 1, "status": "passed",
+                    "preflight_id": spec["preflight_id"],
+                    "spec_sha256": sha(spec_path),
+                }, sort_keys=True))
+            protocol["artifacts"].append({
+                "id": "historical-preflight-receipt", "path": str(receipt_path),
+                "sha256": sha(receipt_path), "role": "preflight-receipt",
+            })
+            protocol.pop("admission_preflight", None)
+            return protocol
+
+        stale = protocol_with_role_receipt("stale", historical_receipt=True)
+        stale_source = self._write_source(stale)
+        stale_destination = self.root / "freeze-role-only-stale"
+        stale_ledger = self.ledger / "historical-role-receipt-stale"
+        result = self.command("freeze-program", "--protocol", stale_source,
+                              "--destination", stale_destination)
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn("exact pinned spec hash", result.stderr)
+        self.assertFalse(stale_destination.exists())
+        self.assertFalse(stale_ledger.exists())
+
+        valid = protocol_with_role_receipt("valid", historical_receipt=False)
+        valid_source = self._write_source(valid)
+        valid_destination = self.root / "freeze-role-only-valid"
+        result = self.command("freeze-program", "--protocol", valid_source,
+                              "--destination", valid_destination)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(valid_destination.is_dir())
+        self.assertTrue((self.ledger / "historical-role-receipt-valid").is_dir())
+
+        both_same = copy.deepcopy(valid)
+        receipt_record = next(row for row in both_same["artifacts"]
+                              if row.get("role") == "preflight-receipt")
+        both_same["admission_preflight"] = {
+            "preflight_id": json.loads(Path(receipt_record["path"]).read_bytes())["preflight_id"],
+            "spec_path": next(row["path"] for row in both_same["artifacts"]
+                              if row["role"] == "preflight-spec"),
+            "spec_sha256": next(row["sha256"] for row in both_same["artifacts"]
+                                 if row["role"] == "preflight-spec"),
+            "receipt_path": receipt_record["path"],
+            "receipt_sha256": receipt_record["sha256"],
+        }
+        both_same["protocol_id"] = "historical-role-receipt-both-same"
+        both_same["program_budget"]["program_id"] = "historical-role-receipt-both-same"
+        both_same["program_budget"]["ledger_dir"] = str((self.ledger / "historical-role-receipt-both-same").resolve())
+        same_source = self._write_source(both_same)
+        same_destination = self.root / "freeze-role-only-and-explicit-same"
+        result = self.command("freeze-program", "--protocol", same_source,
+                              "--destination", same_destination)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(same_destination.is_dir())
+
+        both_different = copy.deepcopy(both_same)
+        conflicting_receipt = self.root / "conflicting-explicit-receipt.json"
+        conflicting_receipt.write_text(json.dumps({
+            "schema": 1, "status": "passed",
+            "preflight_id": both_same["admission_preflight"]["preflight_id"],
+            "spec_sha256": both_same["admission_preflight"]["spec_sha256"],
+            "extra": "different pinned artifact",
+        }, sort_keys=True))
+        both_different["artifacts"].append({
+            "id": "conflicting-explicit-receipt", "path": str(conflicting_receipt),
+            "sha256": sha(conflicting_receipt), "role": "admission_preflight_receipt",
+        })
+        both_different["admission_preflight"]["receipt_path"] = str(conflicting_receipt)
+        both_different["admission_preflight"]["receipt_sha256"] = sha(conflicting_receipt)
+        both_different["protocol_id"] = "historical-role-receipt-both-different"
+        both_different["program_budget"]["program_id"] = "historical-role-receipt-both-different"
+        both_different["program_budget"]["ledger_dir"] = str((self.ledger / "historical-role-receipt-both-different").resolve())
+        different_source = self._write_source(both_different)
+        different_destination = self.root / "freeze-role-only-and-explicit-different"
+        result = self.command("freeze-program", "--protocol", different_source,
+                              "--destination", different_destination)
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn("different pinned artifacts", result.stderr)
+        self.assertFalse(different_destination.exists())
+        self.assertFalse((self.ledger / "historical-role-receipt-both-different").exists())
+
+        receipt_free = copy.deepcopy(valid)
+        receipt_free["protocol_id"] = "historical-role-receipt-free"
+        receipt_free["program_budget"]["program_id"] = "historical-role-receipt-free"
+        receipt_free["program_budget"]["ledger_dir"] = str((self.ledger / "historical-role-receipt-free").resolve())
+        receipt_free["artifacts"] = [row for row in receipt_free["artifacts"]
+                                      if row.get("role") != "preflight-receipt"]
+        free_source = self._write_source(receipt_free)
+        free_destination = self.root / "freeze-role-only-absent"
+        result = self.command("freeze-program", "--protocol", free_source,
+                              "--destination", free_destination)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(free_destination.is_dir())
+        self.assertTrue((self.ledger / "historical-role-receipt-free").is_dir())
+
     def test_unused_ledger_accepts_one_hash_chained_software_successor(self):
         import research_execution
         from research_execution import read_frozen_program, resolve_active_successor_program

@@ -2676,35 +2676,7 @@ def freeze_program_protocol(source: Path, destination: Path) -> str:
             if declared_bindings != expected_bindings:
                 raise GateError("pinned preflight run matrix differs from the frozen ordered qualification bindings")
 
-        # A receipt is optional for bounded-program protocols whose preflight
-        # is performed after freeze. When supplied, it must attest to these
-        # exact spec bytes rather than a same-ID or same-path replacement.
-        admission = protocol.get("admission_preflight")
-        if admission is not None:
-            required = {"preflight_id", "spec_path", "spec_sha256", "receipt_path", "receipt_sha256"}
-            if not isinstance(admission, dict) or not required.issubset(admission):
-                raise GateError("pinned preflight receipt declaration is incomplete")
-            pinned_spec_path = Path(admission["spec_path"]).resolve()
-            if (pinned_spec_path != Path(spec_artifact["path"]).resolve()
-                    or admission["spec_sha256"] != sha256_bytes(spec_bytes)):
-                raise GateError("pinned preflight receipt spec identity differs from exact frozen spec bytes")
-            receipt_path = Path(admission["receipt_path"]).resolve()
-            receipt_record = next((item for item in config["artifacts"].values()
-                                   if item.get("role") == "admission_preflight_receipt"
-                                   and Path(item["path"]).resolve() == receipt_path), None)
-            if receipt_record is None or receipt_record["sha256"] != admission["receipt_sha256"]:
-                raise GateError("pinned preflight receipt is not a hash-pinned protocol artifact")
-            try:
-                receipt_bytes = receipt_path.read_bytes()
-                receipt = json.loads(receipt_bytes)
-            except (OSError, ValueError) as error:
-                raise GateError(f"pinned preflight receipt cannot be read: {error}") from error
-            if sha256_bytes(receipt_bytes) != admission["receipt_sha256"]:
-                raise GateError("pinned preflight receipt hash mismatch")
-            if (receipt.get("status") != "passed"
-                    or receipt.get("preflight_id") != admission["preflight_id"]
-                    or receipt.get("spec_sha256") != sha256_bytes(spec_bytes)):
-                raise GateError("pinned preflight receipt does not attest to the exact pinned spec hash")
+        _validate_supplied_preflight_receipt(protocol, config, spec_artifact, spec_bytes, spec)
     if (config["ledger_dir"] / "protocol-successor.json").exists():
         raise GateError("program ledger already has an active successor; use its registered frozen package")
     _initialize_process_ledger(config)
@@ -2716,6 +2688,62 @@ def freeze_program_protocol(source: Path, destination: Path) -> str:
     write_exclusive(destination / "PROGRAM.sha256", f"{digest}  program.json\n".encode())
     _fsync_directory(destination)
     return digest
+
+
+def _validate_supplied_preflight_receipt(protocol: dict, config: dict,
+                                         spec_artifact: dict, spec_bytes: bytes,
+                                         spec: dict) -> None:
+    """Validate either supported pinned-receipt declaration before freeze writes."""
+    admission = protocol.get("admission_preflight")
+    explicit = admission is not None
+    required = {"preflight_id", "spec_path", "spec_sha256", "receipt_path", "receipt_sha256"}
+    if explicit and (not isinstance(admission, dict) or not required.issubset(admission)):
+        raise GateError("pinned preflight receipt declaration is incomplete")
+
+    artifacts = list(config["artifacts"].values())
+    historical = [item for item in artifacts if item.get("role") == "preflight-receipt"]
+    if len(historical) > 1:
+        raise GateError("multiple historical preflight-receipt artifacts are ambiguous")
+    role_record = historical[0] if historical else None
+    if not explicit and role_record is None:
+        # Receipt-free protocols are valid: qualification may run after freeze.
+        return
+
+    spec_sha = sha256_bytes(spec_bytes)
+    spec_path = Path(spec_artifact["path"]).resolve()
+    role_path = Path(role_record["path"]).resolve() if role_record is not None else None
+    if explicit:
+        declared_spec_path = Path(admission["spec_path"]).resolve()
+        if declared_spec_path != spec_path or admission["spec_sha256"] != spec_sha:
+            raise GateError("pinned preflight receipt spec identity differs from exact frozen spec bytes")
+        receipt_path = Path(admission["receipt_path"]).resolve()
+        receipt_record = next((item for item in artifacts
+                               if item.get("role") in {"admission_preflight_receipt", "preflight-receipt"}
+                               and Path(item["path"]).resolve() == receipt_path), None)
+        if receipt_record is None or receipt_record["sha256"] != admission["receipt_sha256"]:
+            raise GateError("pinned preflight receipt is not a hash-pinned protocol artifact")
+        if role_record is not None and (
+                receipt_path != role_path or receipt_record["sha256"] != role_record["sha256"]):
+            raise GateError("preflight receipt declarations identify different pinned artifacts")
+        expected_receipt_sha = admission["receipt_sha256"]
+        expected_preflight_id = admission["preflight_id"]
+    else:
+        receipt_record = role_record
+        receipt_path = role_path
+        expected_receipt_sha = receipt_record["sha256"]
+        expected_preflight_id = spec.get("preflight_id")
+
+    try:
+        receipt_bytes = receipt_path.read_bytes()
+        receipt = json.loads(receipt_bytes)
+    except (OSError, ValueError) as error:
+        raise GateError(f"pinned preflight receipt cannot be read: {error}") from error
+    if sha256_bytes(receipt_bytes) != expected_receipt_sha:
+        raise GateError("pinned preflight receipt hash mismatch")
+    if (receipt.get("status") != "passed"
+            or receipt.get("preflight_id") != expected_preflight_id
+            or receipt.get("spec_sha256") != spec_sha):
+        raise GateError("pinned preflight receipt does not attest to the exact pinned spec hash")
 
 
 _SUCCESSOR_CODE_ROLES = {"pipeline-executable", "pipeline-dependency", "coordinator-entrypoint"}

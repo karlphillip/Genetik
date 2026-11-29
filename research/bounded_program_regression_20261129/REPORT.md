@@ -103,3 +103,31 @@ python3 scripts/research_execution.py freeze-program \
 ```
 
 The frozen v7 outputs and exact command/receipt identities are retained in `evidence/v7`; do not reuse its one-shot run IDs for another execution.
+
+## Additive correction: historical role-only receipt validation
+
+The production `freeze-program` path previously inspected only the top-level
+`admission_preflight` declaration. The historical package form instead pins a
+receipt artifact with role `preflight-receipt` and has no top-level declaration;
+on the prior head this let the stale #82 spec/receipt pair freeze and create its
+ledger when the qualification bindings were aligned.
+
+Freeze now sends both declaration forms through one exact-byte validator. A
+role-only receipt is resolved from its hash-pinned protocol artifact and must
+be a passed receipt whose preflight ID matches the pinned specification and
+whose `spec_sha256` equals the SHA-256 of the exact pinned spec bytes. The
+explicit form checks the same receipt/spec relationship. If both forms are
+present, they must identify the same receipt artifact. Receipt-free protocols
+remain supported.
+
+The historical fixture copied the preserved #82 spec
+(`ca470502bef4c0338e5f00c927682dd6f077670b2291f4b2a0ed870f2460cc2a`) and
+receipt (`c0948a82aaf7c6df1972eca27c2fb4c95715dd6568a4a2ffded828e11393858c`)
+byte-for-byte into a disposable directory. Its four declared run bindings
+were used unchanged for the qualification contract so the test isolates the
+stale receipt. The CLI rejected it before creating either package or ledger.
+A generated receipt bound to those same spec bytes passed. The real CLI also
+passed the receipt-free and explicit-declaration controls, accepted matching
+dual declarations, and rejected conflicting declarations before writes.
+These are deterministic freeze regressions; the v19 active deadline
+qualification and the closed D7 ledger were not rerun or changed.

@@ -1,0 +1,13 @@
+8a8d01dc3cc535628216654ca357130b405bd801f621e4702df90601869a57f1  docs/d7/results/trig-sine-rank-fallback-20261129/REPORT.md
+db69172e265b4145dfae9cf0509ae4ca2c24279b2a4000b68585dd1432891c58  docs/d7/results/trig-sine-rank-fallback-20261129/evidence/bounded-program-protocol.json
+e63c4fabfc5fb3e9ec57a19af2efbd897542cfedfa404316e5f36f9c36a4d760  docs/d7/results/trig-sine-rank-fallback-20261129/evidence/frozen-program/PROGRAM.sha256
+db69172e265b4145dfae9cf0509ae4ca2c24279b2a4000b68585dd1432891c58  docs/d7/results/trig-sine-rank-fallback-20261129/evidence/frozen-program/program.json
+f8b8a0d4f3877fbbf70a0e866d74487b485a7d0472e428912af41b648a57c267  docs/d7/results/trig-sine-rank-fallback-20261129/evidence/frozen-program/runs/preflight-runner/receipt.json
+545655f26cea486dc5e119f6ad189251853b65476859469e3550efdfef71bdd6  docs/d7/results/trig-sine-rank-fallback-20261129/evidence/frozen-program/runs/preflight-runner/reservation.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  docs/d7/results/trig-sine-rank-fallback-20261129/evidence/frozen-program/runs/preflight-runner/stderr.bin
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  docs/d7/results/trig-sine-rank-fallback-20261129/evidence/frozen-program/runs/preflight-runner/stdout.bin
+8b13c86ce65396ef5562edafd3cab99e31488aee284aedccd0ea7e592413f9fa  docs/d7/results/trig-sine-rank-fallback-20261129/evidence/ledger/process-budget.json
+9c4d8f8978d81c871b0aa650a887ae179434ba01c95803fb4fd5af7c125f71d3  docs/d7/results/trig-sine-rank-fallback-20261129/evidence/ledger/process-events.jsonl
+c0948a82aaf7c6df1972eca27c2fb4c95715dd6568a4a2ffded828e11393858c  docs/d7/results/trig-sine-rank-fallback-20261129/evidence/scientific-preflight-receipt-v7.json
+ca470502bef4c0338e5f00c927682dd6f077670b2291f4b2a0ed870f2460cc2a  docs/d7/results/trig-sine-rank-fallback-20261129/evidence/scientific-preflight-spec.json
+1ccfcb96cb6698af7d8aec1847c1444240557295b8a6baea28b663ee9f33275c  docs/d7/results/trig-sine-rank-fallback-20261129/verify_evidence.py

@@ -1,0 +1,1 @@
+{"control_id":"trig_sine","role":"assessment","rows":[{"expected":-1.25,"inputs":[-1.5]},{"expected":-0.25,"inputs":[-0.5]},{"expected":0.75,"inputs":[0.5]},{"expected":1.75,"inputs":[1.5]}]}

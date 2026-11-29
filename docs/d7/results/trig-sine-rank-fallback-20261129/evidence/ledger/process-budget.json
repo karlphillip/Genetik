@@ -1,0 +1,17 @@
+{
+  "accounting_scope": "program_lifetime",
+  "cpu_seconds_charged": 23.0,
+  "event_count": 3,
+  "frozen_protocol_sha256": "db69172e265b4145dfae9cf0509ae4ca2c24279b2a4000b68585dd1432891c58",
+  "invocations_reserved": 1,
+  "kind": "bounded_program_ledger",
+  "ledger_head": "c81921d056bed4c7d4da42daaca7d3b193ebd631de90f55c56bd0e192bc5ea9a",
+  "max_lifetime_cpu_seconds": 1800,
+  "max_lifetime_invocations": 20,
+  "max_lifetime_wall_seconds": 1800,
+  "pending": null,
+  "program_id": "d7-sine-rank-fallback-20261129",
+  "qualification_status": "preflight_pending",
+  "schema": 1,
+  "wall_seconds_charged": 23.0
+}

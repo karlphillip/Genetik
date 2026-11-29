@@ -1,0 +1,77 @@
+{
+  "runs": [
+    {
+      "control_id": "trig_sine",
+      "method": "ordinary_lm",
+      "run_id": "trig_sine-93001-ordinary_lm",
+      "seed": 93001
+    },
+    {
+      "control_id": "trig_sine",
+      "method": "ordinary_lm_rank_fallback",
+      "run_id": "trig_sine-93001-ordinary_lm_rank_fallback",
+      "seed": 93001
+    },
+    {
+      "control_id": "trig_sine",
+      "method": "ordinary_lm_rank_fallback",
+      "run_id": "trig_sine-93002-ordinary_lm_rank_fallback",
+      "seed": 93002
+    },
+    {
+      "control_id": "trig_sine",
+      "method": "ordinary_lm",
+      "run_id": "trig_sine-93002-ordinary_lm",
+      "seed": 93002
+    },
+    {
+      "control_id": "trig_sine",
+      "method": "ordinary_lm",
+      "run_id": "trig_sine-93003-ordinary_lm",
+      "seed": 93003
+    },
+    {
+      "control_id": "trig_sine",
+      "method": "ordinary_lm_rank_fallback",
+      "run_id": "trig_sine-93003-ordinary_lm_rank_fallback",
+      "seed": 93003
+    },
+    {
+      "control_id": "trig_sine",
+      "method": "ordinary_lm_rank_fallback",
+      "run_id": "trig_sine-93004-ordinary_lm_rank_fallback",
+      "seed": 93004
+    },
+    {
+      "control_id": "trig_sine",
+      "method": "ordinary_lm",
+      "run_id": "trig_sine-93004-ordinary_lm",
+      "seed": 93004
+    },
+    {
+      "control_id": "trig_sine",
+      "method": "ordinary_lm",
+      "run_id": "trig_sine-93005-ordinary_lm",
+      "seed": 93005
+    },
+    {
+      "control_id": "trig_sine",
+      "method": "ordinary_lm_rank_fallback",
+      "run_id": "trig_sine-93005-ordinary_lm_rank_fallback",
+      "seed": 93005
+    },
+    {
+      "control_id": "trig_sine",
+      "method": "ordinary_lm_rank_fallback",
+      "run_id": "trig_sine-93006-ordinary_lm_rank_fallback",
+      "seed": 93006
+    },
+    {
+      "control_id": "trig_sine",
+      "method": "ordinary_lm",
+      "run_id": "trig_sine-93006-ordinary_lm",
+      "seed": 93006
+    }
+  ],
+  "schema": 1
+}

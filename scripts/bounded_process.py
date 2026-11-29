@@ -24,6 +24,11 @@ from typing import Any
 
 _INVOCATION_LOCK = threading.Lock()
 DEFAULT_ISOLATED_SUPERVISOR_CPU_SECONDS = 3
+# Keep the polling loop at the same bounded cadence as process-group sampling.
+# A 10 ms loop made an idle long-running target consume several supervisor CPU
+# seconds while repeatedly checking wait4 and /proc state that is sampled every
+# 50 ms anyway.
+PROCESS_POLL_INTERVAL_SECONDS = 0.05
 
 
 def _set_child_limits(limits: dict[str, Any]) -> None:
@@ -190,10 +195,10 @@ def _resource_sampler(pid: int, limits: dict[str, Any], stop: threading.Event,
                       result: dict[str, Any], baseline_children: set[int]) -> None:
     tick_rate = os.sysconf("SC_CLK_TCK")
     root = Path("/proc")
-    # Procfs tree discovery is comparatively expensive on hosts with many
-    # processes. A 50 ms accounting cadence preserves bounded overrun while
-    # avoiding a busy sampler that can consume the worker's reserved CPU.
-    refresh_interval = 0.05
+    # Procfs tree discovery dominates supervisor CPU on long-lived targets.
+    # A 250 ms cadence bounds aggregate RSS/CPU detection latency while per-
+    # process RLIMIT_AS/RLIMIT_CPU and the outer wall watchdog remain active.
+    refresh_interval = 0.25
     last_refresh = 0.0
     known_pids: set[int] = {pid}
     while not stop.is_set():
@@ -482,7 +487,9 @@ def _run_bounded_process_locked(
             else:
                 close_deadline = None
 
-            timeout = min(0.01, max(0.0, deadline - time.monotonic())) if returncode is None else 0.01
+            timeout = (min(PROCESS_POLL_INTERVAL_SECONDS,
+                           max(0.0, deadline - time.monotonic()))
+                       if returncode is None else PROCESS_POLL_INTERVAL_SECONDS)
             if close_deadline is not None:
                 timeout = min(timeout, max(0.0, close_deadline - time.monotonic()))
                 if time.monotonic() >= close_deadline:

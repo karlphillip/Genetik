@@ -1428,7 +1428,7 @@ class BoundedProgramExecutionTests(unittest.TestCase):
         self.assertEqual(result["status"], "completed", result.get("harness_diagnostic"))
         self.assertGreaterEqual(result["target_cpu_seconds"], 3.0)
         self.assertGreaterEqual(result["waited_child_cpu_seconds"], 3.0)
-        self.assertLess(result["supervisor_cpu_seconds"], 3.0)
+        self.assertLess(result["supervisor_cpu_seconds"], 2.0)
 
     def test_isolated_supervisor_can_monitor_a_long_bounded_wait(self):
         from bounded_process import run_bounded_process
@@ -1441,6 +1441,7 @@ class BoundedProgramExecutionTests(unittest.TestCase):
             {"PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C"}, self.root, limits)
         self.assertEqual(result["status"], "completed", result.get("harness_diagnostic"))
         self.assertIn(b"done", result["stdout"])
+        self.assertLess(result["supervisor_cpu_seconds"], 2.0)
         self.assertLess(result["worker_process_tree_cpu_seconds"], 8.0)
 
     def test_target_cpu_exhaustion_remains_distinct_from_supervisor_cpu_limit(self):

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "study": "rank-aware-lm-fallback-prospective-20261128",
+  "base_sha": "1922403b98da8c40c2b95dc67452d9c656601ebd",
+  "frozen_program_sha256": "aadd21e843d6a9c5364c4fa41a9c9e1d9653257502a9dfaa374ddff102de1d97",
+  "admission": {
+    "status": "failed_before_target_phase",
+    "failed_stage": "bounded-program preflight runner launch",
+    "failure": "run-program could not create runs/preflight-runner; FileNotFoundError before stage exec",
+    "preflight_invocations_reserved": 1,
+    "target_searches_started": 0,
+    "target_training_files_passed_to_genetik": 0,
+    "heldout_target_scores": 0,
+    "paired_target_outcomes": 0,
+    "qualification_status": "preflight_pending",
+    "charged_cpu_seconds": 123.0,
+    "charged_wall_seconds": 123.0,
+    "receipt_sha256": "bb114fb0ab8c5d411e4ea421697f45937637d4236712b14dd5d895ca29b68887"
+  },
+  "historical_seed_91001": {
+    "count": 1,
+    "status": "pre-admission training-only search in the closed v3 study",
+    "included_in_new_target_run_count": false,
+    "heldout_scored": false
+  },
+  "synthetic_rehearsal": {
+    "status": "passed_direct_cli_rehearsal",
+    "arms": 2,
+    "ordinary_equation": "x0",
+    "fallback_equation": "x0",
+    "ordinary_heldout_mse": 0.0,
+    "fallback_heldout_mse": 0.0,
+    "paired_gains": 0,
+    "paired_ties": 1,
+    "paired_losses": 0,
+    "fallback_attempts": 1,
+    "fits_improved": 1,
+    "swapped_labels_rejected": true,
+    "duplicate_candidate_rejected": true,
+    "missing_arm_rejected": true,
+    "incomplete_pair_reported": true
+  },
+  "tasks": [
+    {"task": "affine y=1.5*x-0.75", "planned_pairs": 7, "completed_pairs": 0, "recovery_gains": null, "both_recovered_ties": null, "both_missed_ties": null, "recovery_losses": null, "outcome": "unavailable_no_admitted_searches"},
+    {"task": "quadratic y=0.5*x^2+1.25*x-0.75", "planned_pairs": 7, "completed_pairs": 0, "recovery_gains": null, "both_recovered_ties": null, "both_missed_ties": null, "recovery_losses": null, "outcome": "unavailable_no_admitted_searches"}
+  ],
+  "recommendation": "No recommendation for autonomous-search use can be drawn from target results because no target pair was admitted or executed. Production default remains ordinary LM. The synthetic rehearsal showed one rescued candidate, but it did not change the selected winner."
+}

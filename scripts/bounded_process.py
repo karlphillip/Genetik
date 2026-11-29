@@ -189,7 +189,10 @@ def _resource_sampler(pid: int, limits: dict[str, Any], stop: threading.Event,
                       result: dict[str, Any], baseline_children: set[int]) -> None:
     tick_rate = os.sysconf("SC_CLK_TCK")
     root = Path("/proc")
-    refresh_interval = 0.005
+    # Procfs tree discovery is comparatively expensive on hosts with many
+    # processes. A 50 ms accounting cadence preserves bounded overrun while
+    # avoiding a busy sampler that can consume the worker's full 3 s envelope.
+    refresh_interval = 0.05
     last_refresh = 0.0
     known_pids: set[int] = {pid}
     while not stop.is_set():
@@ -229,7 +232,7 @@ def _resource_sampler(pid: int, limits: dict[str, Any], stop: threading.Event,
                 except ProcessLookupError:
                     pass
                 break
-        stop.wait(0.005)
+        stop.wait(refresh_interval)
 
 
 def _kill_group(pgid: int, sig: int) -> bool:

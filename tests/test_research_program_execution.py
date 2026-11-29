@@ -76,12 +76,12 @@ class BoundedProgramExecutionTests(unittest.TestCase):
             ],
         }
 
-    def command(self, *args):
+    def command(self, *args, cwd=None):
         env = os.environ.copy()
         env["GENETIK_RESEARCH_PROCESS_LEDGER_ROOT"] = str(self.ledger)
         env["GENETIK_RESEARCH_LEDGER_ROOT"] = str(self.solver_ledger)
         return subprocess.run([sys.executable, str(HARNESS), *map(str, args)],
-            env=env, text=True, capture_output=True, timeout=10)
+            cwd=cwd, env=env, text=True, capture_output=True, timeout=10)
 
     def freeze(self, protocol=None, destination=None):
         protocol = protocol or self.protocol()
@@ -1445,6 +1445,101 @@ class BoundedProgramExecutionTests(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stderr)
         again = self.command("run-program", "--protocol-dir", frozen, "--run-id", "preflight-unit")
         self.assertEqual(again.returncode, 3)
+
+    def test_public_freeze_and_run_program_preserve_relative_and_absolute_paths(self):
+        self._write_program(
+            "import os,pathlib\n"
+            "pathlib.Path('child-cwd.txt').write_text(os.getcwd())\n"
+            "print('EXPECTED:'+os.getcwd())\n"
+        )
+        for mode in ("relative", "absolute"):
+            with self.subTest(mode=mode):
+                protocol = self.protocol()
+                protocol["protocol_id"] = "program-cwd-" + mode
+                protocol["program_budget"]["program_id"] = "cwd-" + mode
+                protocol["program_budget"]["ledger_dir"] = str(self.ledger / ("cwd-" + mode))
+                protocol["runs"][0]["stdin_artifact"] = None
+                protocol["command"]["args"] = [str(self.script)]
+                protocol["command"]["runtime_files"] = [{"path": str(self.script), "sha256": sha(self.script)}]
+                source = self.root / ("protocol-" + mode + ".json")
+                source.write_text(json.dumps(protocol, sort_keys=True))
+                package_name = "package-" + mode
+                package_arg = package_name if mode == "relative" else str(self.root / package_name)
+                frozen = self.command("freeze-program", "--protocol", source.name,
+                                      "--destination", package_arg, cwd=self.root)
+                self.assertEqual(frozen.returncode, 0, frozen.stderr)
+                launched = self.command("run-program", "--protocol-dir", package_arg,
+                                        "--run-id", "preflight-unit", cwd=self.root)
+                self.assertEqual(launched.returncode, 0, launched.stderr)
+                package = self.root / package_name
+                expected_cwd = str((package / "runs/preflight-unit").resolve())
+                receipt = json.loads((package / "runs/preflight-unit/receipt.json").read_text())
+                self.assertEqual(receipt["status"], "completed", receipt.get("harness_diagnostic"))
+                self.assertEqual((package / "runs/preflight-unit/stdout.bin").read_text().strip(),
+                                 "EXPECTED:" + expected_cwd)
+                self.assertEqual((package / "runs/preflight-unit/child-cwd.txt").read_text(), expected_cwd)
+                verified = self.command("verify-program", "--protocol-dir", package_arg, cwd=self.root)
+                self.assertEqual(verified.returncode, 0, verified.stderr)
+                self.assertEqual(json.loads(verified.stdout)["status"], "valid")
+
+    def test_relative_supervisor_runs_synthetic_runner_verifier_scorer_aggregator(self):
+        pipeline = self.root / "synthetic-chain.py"
+        pipeline.write_text(
+            "import json,pathlib,subprocess,sys\n"
+            "from pathlib import Path\n"
+            "root=Path.cwd(); stage=sys.argv[1] if len(sys.argv)>1 else None\n"
+            "if stage is None:\n"
+            " rows=json.load(sys.stdin); (root/'training.json').write_text(json.dumps(rows))\n"
+            " for name in ('runner','verifier','scorer','aggregator'):\n"
+            "  subprocess.run([sys.executable,str(Path(__file__).resolve()),name],check=True)\n"
+            " print((root/'aggregate.json').read_text())\n"
+            "elif stage=='runner':\n"
+            " rows=json.loads((root/'training.json').read_text())\n"
+            " (root/'candidate.json').write_text(json.dumps({'equation':'3*x-2','rows':len(rows)}))\n"
+            "elif stage=='verifier':\n"
+            " model=json.loads((root/'candidate.json').read_text()); rows=json.loads((root/'training.json').read_text())\n"
+            " assert model['rows']==len(rows) and all(3*r['x']-2==r['y'] for r in rows)\n"
+            " (root/'verified.json').write_text(json.dumps({'status':'verified'}))\n"
+            "elif stage=='scorer':\n"
+            " import os\n"
+            " assert json.loads((root/'verified.json').read_text())['status']=='verified'\n"
+            " assessment=json.loads(pathlib.Path(os.environ['SYNTHETIC_ASSESSMENT']).read_text())\n"
+            " mse=sum((3*r['x']-2-r['y'])**2 for r in assessment)/len(assessment)\n"
+            " (root/'scores.json').write_text(json.dumps({'equation':'3*x-2','heldout_mse':mse}))\n"
+            "elif stage=='aggregator':\n"
+            " score=json.loads((root/'scores.json').read_text())\n"
+            " (root/'aggregate.json').write_text(json.dumps({'status':'passed',**score}))\n"
+        )
+        pipeline.chmod(0o755)
+        training = self.root / "chain-training.json"
+        assessment = self.root / "chain-assessment.json"
+        training.write_text(json.dumps([{"x": x, "y": 3*x-2} for x in (-2, -1, 0, 1, 2)]))
+        assessment.write_text(json.dumps([{"x": x/2, "y": 3*(x/2)-2} for x in (-3, -1, 1, 3)]))
+        protocol = self.protocol()
+        protocol["protocol_id"] = "program-relative-synthetic-chain"
+        protocol["program_budget"]["program_id"] = "relative-synthetic-chain"
+        protocol["program_budget"]["ledger_dir"] = str(self.ledger / "relative-synthetic-chain")
+        protocol["command"].update({"args": [str(pipeline)],
+            "environment": {"PATH":"/usr/bin:/bin", "LANG":"C", "LC_ALL":"C",
+                            "SYNTHETIC_ASSESSMENT":str(assessment)},
+            "runtime_files": [{"path":str(pipeline), "sha256":sha(pipeline)}]})
+        protocol["artifacts"] = [{"id":"training", "path":str(training), "sha256":sha(training), "role":"input"},
+                                 {"id":"assessment", "path":str(assessment), "sha256":sha(assessment), "role":"assessment"}]
+        protocol["runs"][0]["stdin_artifact"] = "training"
+        source = self.root / "relative-chain-protocol.json"
+        source.write_text(json.dumps(protocol, sort_keys=True))
+        package_arg = "relative-chain-package"
+        frozen = self.command("freeze-program", "--protocol", source.name,
+                              "--destination", package_arg, cwd=self.root)
+        self.assertEqual(frozen.returncode, 0, frozen.stderr)
+        launched = self.command("run-program", "--protocol-dir", package_arg,
+                                "--run-id", "preflight-unit", cwd=self.root)
+        self.assertEqual(launched.returncode, 0, launched.stderr)
+        result = json.loads((self.root / package_arg / "runs/preflight-unit/stdout.bin").read_text())
+        self.assertEqual(result, {"status":"passed", "equation":"3*x-2", "heldout_mse":0.0})
+        verified = self.command("verify-program", "--protocol-dir", package_arg, cwd=self.root)
+        self.assertEqual(verified.returncode, 0, verified.stderr)
+        self.assertEqual(json.loads(verified.stdout)["status"], "valid")
 
     def test_coordinator_freeze_rejects_incompatible_address_space_before_writes(self):
         import research_execution

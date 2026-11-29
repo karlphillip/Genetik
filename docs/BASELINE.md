@@ -1464,3 +1464,13 @@ selection quickstart demonstrates MSE and maximum absolute error. A public
 symbolic-search contract returns the hand-computed nondominated set
 `(0,4)`, `(1,1)`, `(4,0)` and rejects vector overflow. Callback code is not
 serialized; a generic checkpoint resume must recreate the identical callback.
+
+## Bounded supervisor working-directory handoff
+
+The bounded-process caller resolves its requested working directory before
+passing it to the isolated worker. Relative `run-program` package paths retain
+their caller-relative meaning after the worker changes into its private
+temporary directory; absolute paths, process isolation, one-shot reservations,
+and resource charging are unchanged. Public `freeze-program`/`run-program`
+tests cover both path forms, and a synthetic runner-verifier-scorer-aggregator
+chain executes beneath the bounded supervisor with a relative package path.

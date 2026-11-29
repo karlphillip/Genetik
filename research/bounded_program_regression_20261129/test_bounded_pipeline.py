@@ -145,6 +145,18 @@ def main():
                "--verified-output", receipts, "--assessment-bundle", wrong_bundle,
                "--output", unpublished, success=False)
         assert not unpublished.exists()
+        altered_bytes = root / "changed-affine-assessment.json"
+        write(altered_bytes, {"id": "synthetic-affine-assessment",
+                              "rows": [{"x": x, "expected": x + 0.25} for x in (-2, 0, 2)]})
+        changed_bundle = root / "changed-bytes-bundle.json"
+        changed = read(assessment_bundle)
+        changed["controls"]["affine"]["path"] = str(altered_bytes)
+        write(changed_bundle, changed)
+        unpublished_bytes = root / "changed-bytes-scores.json"
+        invoke("scorer", campaign_manifest, "--candidate-output", candidates,
+               "--verified-output", receipts, "--assessment-bundle", changed_bundle,
+               "--output", unpublished_bytes, success=False)
+        assert not unpublished_bytes.exists()
 
         report_path = root / "paired-report.json"
         invoke("aggregator", manifest, "--scores-input", scores, "--output", report_path)
@@ -245,7 +257,9 @@ def main():
             "benchmark_executable_sha256": sha(BENCHMARK),
             "expected_paired_counts": {"affine": {"gains": 0, "ties": 1, "losses": 0},
                                        "quadratic": {"gains": 0, "ties": 1, "losses": 0}},
-            "negative_cases": ["wrong_assessment_prediction", "swapped_arm_labels", "duplicate_candidate", "missing_arm"],
+            "negative_cases": ["wrong_assessment_prediction", "swapped_assessment_artifact",
+                               "assessment_bytes_changed", "swapped_arm_labels",
+                               "duplicate_candidate", "missing_arm"],
         })
         print(json.dumps({
             "status": "passed",

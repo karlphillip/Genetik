@@ -5,7 +5,7 @@ import hashlib, json, os, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HERE = pathlib.Path(__file__).resolve().parent
-OUT = pathlib.Path(os.environ.get("GENETIK_SYNTHETIC_PACKAGE_OUT", ROOT / "out/bounded-program-synthetic-qualification-v16")).resolve()
+OUT = pathlib.Path(os.environ.get("GENETIK_SYNTHETIC_PACKAGE_OUT", ROOT / "out/bounded-program-synthetic-qualification-v17")).resolve()
 PACKAGE = OUT / "frozen"
 LEDGER = OUT / "ledger"
 METHODS = ("ordinary_lm", "ordinary_lm_rank_fallback")
@@ -158,7 +158,7 @@ def build():
             {"id":assess_id,"path":str(assess_file.resolve()),"sha256":sha(assess_file),"role":"preflight-input"},
         ])
 
-    spec = {"schema":1,"preflight_id":"bounded-synthetic-qualification-20261129-v16",
+    spec = {"schema":1,"preflight_id":"bounded-synthetic-qualification-20261129-v17",
             "expected_run_count":len(matrix),"controls":pf_controls,
             "runs":matrix,"limits":{"wall_seconds":10,"cpu_seconds":10,
                 "address_space_bytes":512*1024*1024,"output_bytes":8*1024*1024}}
@@ -172,8 +172,10 @@ def build():
     for row in matrix:
         control = next(item for item in scorer_controls if item["id"] == row["control_id"])
         preflight_scorer_runs.append({**row,
+            "training_artifact": control["training"]["id"],
             "assessment_artifact": control["assessment"]["id"],
             "assessment_sha256": control["assessment"]["sha256"]})
+    spec["runs"] = preflight_scorer_runs
     scorer_manifest={"preflight_id":spec["preflight_id"],"controls":scorer_controls,
                      "runs":preflight_scorer_runs}
     verifier_manifest=runner_manifest
@@ -302,10 +304,10 @@ def build():
     for control in CONTROLS:
         controls.append({"id":control,"training_artifact":f"{control}-training-v1","training_sha256":training_hashes[control],
             "assessment_artifact":f"{control}-assessment-v1","assessment_sha256":assessment_hashes[control]})
-    protocol={"schema":1,"kind":"bounded_program","protocol_id":"synthetic-bounded-regression-v16",
+    protocol={"schema":1,"kind":"bounded_program","protocol_id":"synthetic-bounded-regression-v17",
       "source_commit":os.popen("git -C '"+str(ROOT)+"' rev-parse HEAD").read().strip(),
       "execution_program_dir":str(PACKAGE.resolve()),
-      "program_budget":{"program_id":"bounded-synthetic-qualification-20261129-v16","ledger_dir":str((LEDGER/"bounded-synthetic-qualification-20261129-v16").resolve()),
+      "program_budget":{"program_id":"bounded-synthetic-qualification-20261129-v17","ledger_dir":str((LEDGER/"bounded-synthetic-qualification-20261129-v17").resolve()),
           "max_lifetime_invocations":len(phase_runs),"max_lifetime_cpu_seconds":300,"max_lifetime_wall_seconds":300},
       "limits":{"max_invocations":len(phase_runs),"max_total_cpu_seconds":300,"max_total_wall_seconds":300,
           "max_cpu_seconds":117,"max_wall_seconds":117,"max_address_space_bytes":512*1024*1024,
@@ -319,7 +321,9 @@ def build():
     # role/hash identities and complete bounded phase plan. This bounded-program
     # mode obtains its verified receipt after the admitted preflight stages; a
     # pre-existing receipt is intentionally optional for this supported mode.
-    assert spec["runs"]==matrix
+    binding_keys=("run_id","control_id","method","seed")
+    assert [{k:r[k] for k in binding_keys} for r in spec["runs"]]==[
+      {k:r[k] for k in binding_keys} for r in matrix]
     for row in runner_specs + [deadline_runner_run]:
         encoded = json.dumps(row, sort_keys=True).lower()
         assert "assessment" not in encoded, "runner-visible manifest leaked assessment metadata"
@@ -327,8 +331,6 @@ def build():
       {**{k:r[k] for k in ("run_id","control_id","method","seed")},
        "training_artifact":next(c["training"]["id"] for c in pf_controls if c["id"]==r["control_id"])} for r in matrix]
     assert all("assessment" not in key.lower() for key in json.dumps(runner_manifest).lower().split('"'))
-    assert [tuple(r[k] for k in ("run_id","control_id","method","seed")) for r in spec["runs"]]==[
-       tuple(r[k] for k in ("run_id","control_id","method","seed")) for r in matrix]
     import research_execution
     checked=research_execution._validate_bounded_program(protocol)
     assert checked["preflight_qualification"]["expected_score_bindings"]==expected

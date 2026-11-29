@@ -1,0 +1,116 @@
+{
+  "command": [
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/research/offset_fallback_confirmation_20261129/bounded_stage.py",
+    "scorer",
+    "--manifest",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/manifests/campaign-scorer.json",
+    "--candidate-output",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_A-94001-ordinary_lm/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_A-94001-ordinary_lm_rank_fallback/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_B-94001-ordinary_lm_rank_fallback/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_B-94001-ordinary_lm/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_A-94002-ordinary_lm_rank_fallback/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_A-94002-ordinary_lm/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_B-94002-ordinary_lm/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_B-94002-ordinary_lm_rank_fallback/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_A-94003-ordinary_lm/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_A-94003-ordinary_lm_rank_fallback/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_B-94003-ordinary_lm_rank_fallback/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_B-94003-ordinary_lm/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_A-94004-ordinary_lm_rank_fallback/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_A-94004-ordinary_lm/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_B-94004-ordinary_lm/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_B-94004-ordinary_lm_rank_fallback/outputs/candidate_outputs.json",
+    "--verified-output",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-verifier/outputs/verified_receipts.json",
+    "--assessment-bundle",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/campaign-assessment-bundle.json",
+    "--output",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-scorer/outputs/scores_output.json"
+  ],
+  "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+  "input_slot_hashes": {
+    "assessment_bundle": "f3e79f38de1fd9ba5398c5df564ac08275fc2ae6e96cbccf4ae9b9e14ad33818",
+    "candidate_outputs": [
+      "41ed8f7985eb4d04a9be72304270381de996724c022ecce8e9fbf8007e66388f",
+      "1c89bee8a55029916abce5c7409c7661f711a436077ad1d1406b79c4208adbaf",
+      "b7be292e9202890f0c73f4a44c7fb0911aa30587ea20e1c545aa9bf550cdd1bf",
+      "cbb61fc3a2018ea8c423253e230c01edca8445954c68727dd2dc7bdacdad6637",
+      "722124d42be941fea6043861a96ebe961a8fe74bb10bb6b4c50ddb62324f3396",
+      "9570750450fafacad54759ce3cac26befd6217cb5fd412bcdd5a36ca27f1ff35",
+      "2d8c686a76e60bf42af2f61c842079b9119b958a4eeaeceb526663e1dac10bb1",
+      "1ab760a1820c7adf95bf5873647f607c644dcfc958262bb02bec92ca414e90a1",
+      "648457f6182e74f0623c0df5d95653296fd86875fc4c002bab0ced1057ada265",
+      "8e4ee16c0007210fc1a0f310187d7c3d0c32a5d2acd79401a43eea1382706157",
+      "f6ee42c61ccc5b34cdb9716b6bb517a0f8e8ced610a1f26d38fe4208c0edde5e",
+      "07700900d11a189c4c2bcde2f2481c5a6c2d912a73ad76983de80f05a522684d",
+      "92fb260da77c26119780d7ce6a65e212508bb050f7f5919a36a3906003cec4d5",
+      "5cec7f65e28ce72cdb210a020be5183b4ddb7c2a06133f3c167e6fb49a0bcf8d",
+      "43cca449ab7f18ac8ac136654d4e289f7ffdddba56f27a527c2db6f177be6755",
+      "965b16b196c8758a829d4a8f2c9ee6aa66dcbbeb8458ad4ffc896e66ea3467cc"
+    ],
+    "run_manifest": "fa69f26e917da850ea619118836db16e8fde4682c5c99e86eed03d39e9b2ae5f",
+    "verified_receipts": "68ab5d79acca136588a51d1ace350d017da505a96cf0e3e3468508b7c505dd60"
+  },
+  "input_slot_paths": {
+    "assessment_bundle": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/campaign-assessment-bundle.json",
+    "candidate_outputs": [
+      "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_A-94001-ordinary_lm/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_A-94001-ordinary_lm_rank_fallback/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_B-94001-ordinary_lm_rank_fallback/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_B-94001-ordinary_lm/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_A-94002-ordinary_lm_rank_fallback/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_A-94002-ordinary_lm/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_B-94002-ordinary_lm/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_B-94002-ordinary_lm_rank_fallback/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_A-94003-ordinary_lm/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_A-94003-ordinary_lm_rank_fallback/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_B-94003-ordinary_lm_rank_fallback/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_B-94003-ordinary_lm/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_A-94004-ordinary_lm_rank_fallback/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_A-94004-ordinary_lm/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_B-94004-ordinary_lm/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-task_B-94004-ordinary_lm_rank_fallback/outputs/candidate_outputs.json"
+    ],
+    "run_manifest": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/manifests/campaign-scorer.json",
+    "verified_receipts": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-verifier/outputs/verified_receipts.json"
+  },
+  "invocation_id": "000022-b1b9d262bd044fadb8985ef92ba988fe",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 117,
+    "max_file_bytes": 16777216,
+    "max_invocations": 24,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 2200,
+    "max_total_wall_seconds": 2100,
+    "max_wall_seconds": 117
+  },
+  "max_supervisor_cpu_seconds": 3.0,
+  "output_slot_paths": {
+    "scores_output": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/target/frozen/runs/campaign-scorer/outputs/scores_output.json"
+  },
+  "phase_id": "scoring",
+  "protocol_sha256": "6eb1b46e4c588c779e40e09ba15bf4db3eb0e86aeef81d7a35e2e72255684106",
+  "reserved_at_unix_ns": 1795991877070497811,
+  "run_id": "campaign-scorer",
+  "runtime_files": [
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/research/offset_fallback_confirmation_20261129/bounded_stage.py",
+      "sha256": "e240b5aba98b7317cdb10f4c49ef636f83a97320d3f5d58bd361a21cf1ddda53"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/research/offset_fallback_confirmation_20261129/pipeline_stage.py",
+      "sha256": "4a257afb7d9ff32a8bb9e73259cc40b7f51c135e964c6898818dd6515fdfd103"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/genetik-rank-fallback",
+      "sha256": "26fd014e0e858dc986c6b60f35142249b9598f430cf4f7b573b9abd8d24466bb"
+    }
+  ],
+  "stage_id": "scorer",
+  "stdin_artifact": null,
+  "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

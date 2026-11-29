@@ -1,0 +1,5 @@
+The evidence package's runner binary was built on the recorded Jetson/GCC environment with:
+
+g++ -std=c++20 -O2 -fno-fast-math -ffp-contract=off -pthread -I genetik research/offset_fallback_confirmation_20261129/run_genetik_fallback.cpp -o genetik-rank-fallback
+
+The uncompressed executable SHA-256 is recorded in each version's EXECUTABLE.sha256. The compressed evidence artifact is lossless (gzip -n) and may be checked by decompressing it and comparing that hash.

@@ -55,6 +55,7 @@ PORTABLE = {
     'genetik_strict_arithmetic', 'genetik_multivariate_contracts',
     'genetik_fitting_contracts', 'genetik_rank_aware_fitting_contracts', 'genetik_symbolic_contracts',
     'genetik_rank_fallback_bounded_pipeline_contracts',
+    'genetik_bounded_study_pipeline_contracts',
     'genetik_lm_rational_fit_regression',
     'genetik_objective_regression_contracts', 'genetik_objectives_quickstart',
     'genetik_minimum_description_length_contracts', 'genetik_polynomial_bounds_contracts',

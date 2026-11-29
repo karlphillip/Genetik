@@ -1,0 +1,17 @@
+{
+  "accounting_scope": "program_lifetime",
+  "cpu_seconds_charged": 123.0,
+  "event_count": 3,
+  "frozen_protocol_sha256": "aadd21e843d6a9c5364c4fa41a9c9e1d9653257502a9dfaa374ddff102de1d97",
+  "invocations_reserved": 1,
+  "kind": "bounded_program_ledger",
+  "ledger_head": "1a568667bdb98b606ceea27281ef4d730542786da14fd300475f377b2e5e4d9d",
+  "max_lifetime_cpu_seconds": 4500,
+  "max_lifetime_invocations": 35,
+  "max_lifetime_wall_seconds": 4500,
+  "pending": null,
+  "program_id": "rank-aware-lm-fallback-prospective-20261128",
+  "qualification_status": "preflight_pending",
+  "schema": 1,
+  "wall_seconds_charged": 123.0
+}

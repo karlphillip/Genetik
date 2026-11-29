@@ -5,7 +5,7 @@ import hashlib, json, os, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HERE = pathlib.Path(__file__).resolve().parent
-OUT = pathlib.Path(os.environ.get("GENETIK_SYNTHETIC_PACKAGE_OUT", ROOT / "out/bounded-program-synthetic-qualification-v7")).resolve()
+OUT = pathlib.Path(os.environ.get("GENETIK_SYNTHETIC_PACKAGE_OUT", ROOT / "out/bounded-program-synthetic-qualification-v15")).resolve()
 PACKAGE = OUT / "frozen"
 LEDGER = OUT / "ledger"
 METHODS = ("ordinary_lm", "ordinary_lm_rank_fallback")
@@ -86,8 +86,8 @@ def build():
         "assessment_artifact": "deadline-assessment-v1",
         "training_sha256": sha(deadline_train), "assessment_sha256": sha(deadline_assess),
         "training_data_path": str(deadline_train.resolve()),
-        "assessment_data_path": str(deadline_assess.resolve()), "internal_wall_seconds": 0.6,
-        "external_wall_timeout_seconds": 28.0, "population": 8}
+        "assessment_data_path": str(deadline_assess.resolve()), "internal_wall_seconds": 114.0,
+        "external_wall_timeout_seconds": 117.0, "population": 128}
     artifacts.extend([
         {"id":"deadline-training-v1", "path":str(deadline_train.resolve()), "sha256":sha(deadline_train), "role":"training", "control_id":"deadline"},
         {"id":"deadline-assessment-v1", "path":str(deadline_assess.resolve()), "sha256":sha(deadline_assess), "role":"assessment", "control_id":"deadline"},
@@ -116,7 +116,7 @@ def build():
                   "assessment_sha256": assessment_hashes[row["control_id"]],
                   "training_data_path": str(training_paths[row["control_id"]]),
                   "internal_wall_seconds": 0.5,
-                  "assessment_data_path": str(assessment_paths[control].resolve())}
+                  "assessment_data_path": str(assessment_paths[row["control_id"]].resolve())}
                  for row in matrix]
     manifests = OUT / "manifests"
     runner_specs = [{k: row[k] for k in ("run_id", "control_id", "method", "seed", "training_artifact", "training_sha256", "training_data_path", "internal_wall_seconds")} for row in run_specs]
@@ -156,7 +156,7 @@ def build():
             {"id":assess_id,"path":str(assess_file.resolve()),"sha256":sha(assess_file),"role":"preflight-input"},
         ])
 
-    spec = {"schema":1,"preflight_id":"bounded-synthetic-qualification-20261129-v7",
+    spec = {"schema":1,"preflight_id":"bounded-synthetic-qualification-20261129-v15",
             "expected_run_count":len(matrix),"controls":pf_controls,
             "runs":matrix,"limits":{"wall_seconds":10,"cpu_seconds":10,
                 "address_space_bytes":512*1024*1024,"output_bytes":8*1024*1024}}
@@ -257,7 +257,7 @@ def build():
         rid="campaign-"+run["run_id"]; campaign_ids.append(rid)
         stage_run(rid,"campaign","runner",{"run_manifest":{"kind":"artifact","artifact_id":f"manifest-{run['run_id']}"}},3,8)
     stage_run("campaign-deadline-capture","campaign","runner",
-      {"run_manifest":{"kind":"artifact","artifact_id":"manifest-deadline-capture"}},20,30,8)
+      {"run_manifest":{"kind":"artifact","artifact_id":"manifest-deadline-capture"}},117,117,8)
     stage_run("campaign-verifier","verification","verifier",{
       "run_manifest":{"kind":"artifact","artifact_id":"campaign-verifier-manifest"},
       "candidate_outputs":[{"kind":"run_output","run_id":"campaign-"+r["run_id"],"slot":"candidate_outputs"} for r in run_specs]},3,8)
@@ -291,13 +291,13 @@ def build():
     for control in CONTROLS:
         controls.append({"id":control,"training_artifact":f"{control}-training-v1","training_sha256":training_hashes[control],
             "assessment_artifact":f"{control}-assessment-v1","assessment_sha256":assessment_hashes[control]})
-    protocol={"schema":1,"kind":"bounded_program","protocol_id":"synthetic-bounded-regression-v7",
+    protocol={"schema":1,"kind":"bounded_program","protocol_id":"synthetic-bounded-regression-v15",
       "source_commit":os.popen("git -C '"+str(ROOT)+"' rev-parse HEAD").read().strip(),
       "execution_program_dir":str(PACKAGE.resolve()),
-      "program_budget":{"program_id":"bounded-synthetic-qualification-20261129-v7","ledger_dir":str((LEDGER/"bounded-synthetic-qualification-20261129-v7").resolve()),
-          "max_lifetime_invocations":len(phase_runs),"max_lifetime_cpu_seconds":200,"max_lifetime_wall_seconds":200},
-      "limits":{"max_invocations":len(phase_runs),"max_total_cpu_seconds":200,"max_total_wall_seconds":200,
-          "max_cpu_seconds":20,"max_wall_seconds":30,"max_address_space_bytes":512*1024*1024,
+      "program_budget":{"program_id":"bounded-synthetic-qualification-20261129-v15","ledger_dir":str((LEDGER/"bounded-synthetic-qualification-20261129-v15").resolve()),
+          "max_lifetime_invocations":len(phase_runs),"max_lifetime_cpu_seconds":300,"max_lifetime_wall_seconds":300},
+      "limits":{"max_invocations":len(phase_runs),"max_total_cpu_seconds":300,"max_total_wall_seconds":300,
+          "max_cpu_seconds":117,"max_wall_seconds":117,"max_address_space_bytes":512*1024*1024,
           "max_stdin_bytes":1024*1024,"max_output_bytes":8*1024*1024,"max_file_bytes":16*1024*1024},
       "artifacts":artifacts,"pipeline_descriptor":descriptor,"preflight_qualification":qualification,
       "controls":controls,"run_matrix":matrix,"runs":phase_runs,"phase_plan":phase_plan,

@@ -63,21 +63,31 @@ def main():
     with context as location:
         root = pathlib.Path(location)
         # These fixtures are generated here and do not reference the target study data.
-        training = root / "synthetic-training.json"
-        assessment = root / "synthetic-assessment.json"
+        training = root / "synthetic-affine-training.json"
+        quadratic_training = root / "synthetic-quadratic-training.json"
+        assessment = root / "synthetic-affine-assessment.json"
+        quadratic_assessment = root / "synthetic-quadratic-assessment.json"
         write(training, {"id": "synthetic-affine-training",
                          "rows": [{"x": x, "expected": x} for x in (-2, -1, 0, 1, 2)]})
+        write(quadratic_training, {"id": "synthetic-quadratic-training",
+                         "rows": [{"x": x, "expected": x*x} for x in (-2, -1, 0, 1, 2)]})
         write(assessment, {"id": "synthetic-affine-assessment",
                            "rows": [{"x": x, "expected": x} for x in (-2, 0, 2)]})
-        runs = [
-            {"run_id": f"synthetic-affine-{method}-101", "control_id": "affine",
-             "method": method, "seed": 101, "training_artifact": "synthetic-affine-training"}
-            for method in ("ordinary_lm", "ordinary_lm_rank_fallback")
-        ]
+        write(quadratic_assessment, {"id": "synthetic-quadratic-assessment",
+                           "rows": [{"x": x, "expected": x*x} for x in (-3, -1, 2)]})
+        methods = ("ordinary_lm", "ordinary_lm_rank_fallback")
+        run_specs = [(control, method, seed, artifact) for control, seed, artifact in (
+            ("affine", 93091, "synthetic-affine-training"),
+            ("quadratic", 93092, "synthetic-quadratic-training")) for method in methods]
+        runs = [{"run_id": f"synthetic-{control}-{method}-{seed}", "control_id": control,
+                 "method": method, "seed": seed, "training_artifact": artifact}
+                for control, method, seed, artifact in run_specs]
         manifest_data = {
             "preflight_id": "rank-fallback-bounded-regression-synthetic-only",
-            "controls": [{"id": "affine",
-                          "training": {"id": "synthetic-affine-training", "path": str(training)}}],
+            "controls": [
+                {"id": "affine", "training": {"id": "synthetic-affine-training", "path": str(training)}},
+                {"id": "quadratic", "training": {"id": "synthetic-quadratic-training", "path": str(quadratic_training)}},
+            ],
             "runs": runs,
         }
         manifest = root / "manifest.json"
@@ -87,7 +97,7 @@ def main():
         candidates = root / "candidates.json"
         invoke("runner", manifest, "--output", candidates)
         valid_candidates = read(candidates)
-        assert len(valid_candidates) == 2
+        assert len(valid_candidates) == 4
         assert {row["method"] for row in valid_candidates} == {
             "ordinary_lm", "ordinary_lm_rank_fallback"}
         assert all(row["equation"] != "0" for row in valid_candidates)
@@ -95,29 +105,46 @@ def main():
         receipts = root / "receipts.json"
         invoke("verifier", manifest, "--candidate-output", candidates, "--output", receipts)
         verified = read(receipts)
-        assert len(verified) == 2 and all(row["status"] == "verified" for row in verified)
+        assert len(verified) == 4 and all(row["status"] == "verified" for row in verified)
 
         # Campaign scorer uses the builder's manifest shape: a run list with no
         # top-level controls. Assessment data arrives only through its bound bundle.
         campaign_runs = []
+        assessment_entries = {
+            "affine": (assessment, "synthetic-affine-assessment"),
+            "quadratic": (quadratic_assessment, "synthetic-quadratic-assessment"),
+        }
+        training_entries = {"affine": training, "quadratic": quadratic_training}
         for run in runs:
-            campaign_runs.append({**run, "training_data_path": str(training),
-                "assessment_data_path": str(assessment), "training_sha256": sha(training),
-                "assessment_artifact": "synthetic-affine-assessment",
-                "assessment_sha256": sha(assessment)})
+            assessment_path, assessment_id = assessment_entries[run["control_id"]]
+            training_path = training_entries[run["control_id"]]
+            campaign_runs.append({**run, "training_data_path": str(training_path),
+                "assessment_data_path": str(assessment_path), "training_sha256": sha(training_path),
+                "assessment_artifact": assessment_id, "assessment_sha256": sha(assessment_path)})
         campaign_manifest = root / "campaign-manifest.json"
         write(campaign_manifest, {"runs": campaign_runs})
         assert "controls" not in read(campaign_manifest)
         scores = root / "scores.json"
         assessment_bundle = root / "assessment-bundle.json"
-        write(assessment_bundle, {"controls": {"affine": {"id":"synthetic-affine-assessment",
-            "path":str(assessment), "sha256":sha(assessment)}}})
+        write(assessment_bundle, {"controls": {
+            "affine": {"id":"synthetic-affine-assessment", "path":str(assessment), "sha256":sha(assessment)},
+            "quadratic": {"id":"synthetic-quadratic-assessment", "path":str(quadratic_assessment), "sha256":sha(quadratic_assessment)},
+        }})
         invoke("scorer", campaign_manifest, "--candidate-output", candidates,
                "--verified-output", receipts, "--assessment-bundle", assessment_bundle,
                "--output", scores)
         score_rows = read(scores)
-        assert len(score_rows) == 2
+        assert len(score_rows) == 4
         assert all(row["run_id"] in {run["run_id"] for run in runs} for row in score_rows)
+        wrong_bundle = root / "quadratic-for-affine-bundle.json"
+        substituted = read(assessment_bundle)
+        substituted["controls"]["affine"] = substituted["controls"]["quadratic"]
+        write(wrong_bundle, substituted)
+        unpublished = root / "substituted-scores.json"
+        invoke("scorer", campaign_manifest, "--candidate-output", candidates,
+               "--verified-output", receipts, "--assessment-bundle", wrong_bundle,
+               "--output", unpublished, success=False)
+        assert not unpublished.exists()
 
         report_path = root / "paired-report.json"
         invoke("aggregator", manifest, "--scores-input", scores, "--output", report_path)
@@ -125,10 +152,14 @@ def main():
         # Both actual executable outputs recover the held-out identity fixture.
         assert all(row["exact"] for row in score_rows)
         assert all(row["stop"] is not None for row in score_rows)
-        assert report["exact_run_count"] == 2
+        assert report["exact_run_count"] == 4
         assert report["paired_recovery"]["affine"]["gains"] == 0
         assert report["paired_recovery"]["affine"]["ties"] == 1
         assert report["paired_recovery"]["affine"]["losses"] == 0
+        assert report["paired_recovery"]["quadratic"]["gains"] == 0
+        assert report["paired_recovery"]["quadratic"]["ties"] == 1
+        assert report["paired_recovery"]["quadratic"]["losses"] == 0
+        assert all(row["heldout_mse"] == 0.0 for row in score_rows)
         assert report["incomplete_pairs"] == [] and report["status"] == "passed"
 
         # A correct training fit with a deliberately wrong assessment equation
@@ -139,8 +170,6 @@ def main():
         write(wrong_candidates, [wrong])
         wrong_manifest = root / "wrong-manifest.json"
         wrong_run = dict(campaign_runs[0])
-        wrong_run["assessment_artifact"] = "synthetic-affine-assessment"
-        wrong_run["assessment_sha256"] = sha(assessment)
         write(wrong_manifest, {"runs":[wrong_run]})
         wrong_receipts = root / "wrong-receipts.json"
         # Independently verify the altered expression's training score (this
@@ -196,23 +225,26 @@ def main():
                "--output", incomplete_report_path)
         incomplete_report = read(incomplete_report_path)
         assert incomplete_report["status"] == "incomplete"
-        assert incomplete_report["incomplete_pairs"] == [{
-            "control_id": "affine", "seed": 101,
-            "present_methods": ["ordinary_lm"],
-            "missing_methods": ["ordinary_lm_rank_fallback"],
-            "status": "incomplete",
-        }]
+        assert incomplete_report["incomplete_pairs"] == [
+            {"control_id": "affine", "seed": 93091,
+             "present_methods": ["ordinary_lm"],
+             "missing_methods": ["ordinary_lm_rank_fallback"], "status": "incomplete"},
+            {"control_id": "quadratic", "seed": 93092,
+             "present_methods": [],
+             "missing_methods": ["ordinary_lm", "ordinary_lm_rank_fallback"], "status": "incomplete"},
+        ]
         from pipeline_stage import BENCHMARK
         write(root / "pipeline-commands.json", COMMANDS)
         write(root / "rehearsal-record.json", {
             "synthetic_only": True,
             "training_fixture_sha256": sha(training),
-            "assessment_fixture_sha256": sha(assessment),
+            "assessment_fixture_sha256": {"affine": sha(assessment), "quadratic": sha(quadratic_assessment)},
             "runner_sha256": sha(STAGE),
             "shared_pipeline_helper_sha256": sha(HERE / "pipeline_stage.py"),
             "benchmark_executable_path": str(BENCHMARK.resolve()),
             "benchmark_executable_sha256": sha(BENCHMARK),
-            "expected_paired_counts": {"gains": 0, "ties": 1, "losses": 0},
+            "expected_paired_counts": {"affine": {"gains": 0, "ties": 1, "losses": 0},
+                                       "quadratic": {"gains": 0, "ties": 1, "losses": 0}},
             "negative_cases": ["wrong_assessment_prediction", "swapped_arm_labels", "duplicate_candidate", "missing_arm"],
         })
         print(json.dumps({
@@ -221,10 +253,10 @@ def main():
             "runner_executable": str(BENCHMARK.resolve()),
             "run_ids": [row["run_id"] for row in runs],
             "equations": {row["method"]: row["equation"] for row in valid_candidates},
-            "heldout_mse": {row["method"]: row["heldout_mse"] for row in score_rows},
-            "paired_recovery": report["paired_recovery"]["affine"],
+            "heldout_mse": {row["run_id"]: row["heldout_mse"] for row in score_rows},
+            "paired_recovery": report["paired_recovery"],
             "negative_cases": ["wrong_assessment_prediction", "assessment_bundle_mismatch", "swapped_labels", "duplicate_candidate", "missing_arm"],
-            "incomplete_pair": incomplete_report["incomplete_pairs"][0],
+            "incomplete_pairs": incomplete_report["incomplete_pairs"],
         }, sort_keys=True))
 
 

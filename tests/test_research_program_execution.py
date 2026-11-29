@@ -92,6 +92,71 @@ class BoundedProgramExecutionTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return dest
 
+    def test_freeze_program_checks_optional_receipt_and_ordered_run_matrix_before_writes(self):
+        import copy
+
+        base, _, _ = self._descriptor_pr56_fixture(
+            "-freeze-matrix", address_space=512 * 1024 * 1024,
+            ledger_root=self.ledger, freeze_fixture=False)
+
+        def make_protocol(suffix, *, wrong_seed=False, stale_receipt=False):
+            protocol = copy.deepcopy(base)
+            program_id = "freeze-matrix-" + suffix
+            protocol["protocol_id"] = "freeze-matrix-" + suffix
+            protocol["program_budget"]["program_id"] = program_id
+            protocol["program_budget"]["ledger_dir"] = str((self.ledger / program_id).resolve())
+            protocol["limits"]["max_address_space_bytes"] = 512 * 1024 * 1024
+            spec_record = next(row for row in protocol["artifacts"] if row["id"] == "preflight-spec")
+            spec = json.loads(Path(spec_record["path"]).read_text())
+            spec["runs"] = copy.deepcopy(protocol["preflight_qualification"]["expected_score_bindings"])
+            if wrong_seed:
+                spec["runs"][0]["seed"] += 1
+            spec_path = self.root / f"{suffix}-spec.json"
+            spec_path.write_text(json.dumps(spec, sort_keys=True))
+            spec_record["path"] = str(spec_path)
+            spec_record["sha256"] = sha(spec_path)
+            if stale_receipt:
+                receipt_path = self.root / f"{suffix}-receipt.json"
+                receipt_path.write_text(json.dumps({
+                    "status": "passed", "preflight_id": "synthetic-freeze-preflight",
+                    "spec_sha256": "0" * 64,
+                }, sort_keys=True))
+                protocol["artifacts"].append({"id": "pinned-preflight-receipt",
+                    "path": str(receipt_path), "sha256": sha(receipt_path),
+                    "role": "admission_preflight_receipt"})
+                protocol["admission_preflight"] = {
+                    "preflight_id": "synthetic-freeze-preflight",
+                    "spec_path": str(spec_path), "spec_sha256": sha(spec_path),
+                    "receipt_path": str(receipt_path), "receipt_sha256": sha(receipt_path),
+                }
+            return protocol
+
+        # Existing bounded protocols may perform qualification after freeze and
+        # therefore omit a pre-existing admission receipt.
+        passing = make_protocol("no-receipt")
+        passing_source = self._write_source(passing)
+        passing_destination = self.root / "freeze-no-receipt"
+        result = self.command("freeze-program", "--protocol", passing_source,
+                              "--destination", passing_destination)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(passing_destination.is_dir())
+        self.assertTrue((self.ledger / "freeze-matrix-no-receipt").is_dir())
+
+        for suffix, kwargs, diagnostic in (
+            ("wrong-seed", {"wrong_seed": True}, "ordered qualification bindings"),
+            ("stale-receipt", {"stale_receipt": True}, "exact pinned spec hash"),
+        ):
+            protocol = make_protocol(suffix, **kwargs)
+            source = self._write_source(protocol)
+            destination = self.root / f"freeze-{suffix}"
+            ledger = self.ledger / f"freeze-matrix-{suffix}"
+            result = self.command("freeze-program", "--protocol", source,
+                                  "--destination", destination)
+            self.assertNotEqual(result.returncode, 0, result.stdout)
+            self.assertIn(diagnostic, result.stderr)
+            self.assertFalse(destination.exists())
+            self.assertFalse(ledger.exists())
+
     def test_unused_ledger_accepts_one_hash_chained_software_successor(self):
         import research_execution
         from research_execution import read_frozen_program, resolve_active_successor_program
@@ -272,7 +337,7 @@ class BoundedProgramExecutionTests(unittest.TestCase):
         return protocol, predecessor, refusal
 
     def _descriptor_pr56_fixture(self, suffix="", address_space=3 * 1024 * 1024 * 1024,
-                                 ledger_root=None):
+                                 ledger_root=None, freeze_fixture=True):
         """Build a descriptor-backed synthetic PR #56-shaped predecessor."""
         import research_pipeline
 
@@ -360,10 +425,13 @@ class BoundedProgramExecutionTests(unittest.TestCase):
         source = self.root / f"descriptor-source{suffix}.json"
         source.write_text(json.dumps(protocol, sort_keys=True))
         predecessor = self.root / f"descriptor-pr56{suffix}"
-        with (mock.patch.object(research_execution, "PROCESS_LEDGER_ROOT", ledger_root.resolve()),
-              mock.patch.object(research_execution, "effective_coordinator_address_space_limit",
-                                return_value=max(address_space, 4 * 1024 * 1024 * 1024))):
-            research_execution.freeze_program_protocol(source, predecessor)
+        if freeze_fixture:
+            with (mock.patch.object(research_execution, "PROCESS_LEDGER_ROOT", ledger_root.resolve()),
+                  mock.patch.object(research_execution, "effective_coordinator_address_space_limit",
+                                    return_value=max(address_space, 4 * 1024 * 1024 * 1024))):
+                research_execution.freeze_program_protocol(source, predecessor)
+        else:
+            return protocol, predecessor, None
         predecessor_sha = (predecessor / "PROGRAM.sha256").read_text().split()[0]
         refusal = self.root / f"descriptor-refusal{suffix}.md"
         refusal.write_text(

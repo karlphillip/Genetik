@@ -244,23 +244,26 @@ def scorer(args):
         if receipt["candidate_sha256"] != digest(canonical(candidate)):
             raise ValueError("scorer candidate receipt mismatch")
         assessment = controls.get(run["control_id"], {}).get("assessment")
+        declared_id = run.get("assessment_artifact") or (assessment or {}).get("id")
+        declared_sha = run.get("assessment_sha256") or (assessment or {}).get("sha256")
         if assessment_bundle is not None:
             bundled = assessment_bundle.get(run["control_id"])
             if not isinstance(bundled, dict):
                 raise ValueError("assessment bundle is missing the run control")
-            if assessment is not None and (bundled.get("id") != assessment.get("id")
-                    or bundled.get("sha256") != assessment.get("sha256")):
+            if (bundled.get("id") != declared_id or bundled.get("sha256") != declared_sha):
                 raise ValueError("assessment bundle identity mismatch")
             assessment = {**(assessment or {}), **bundled}
         elif assessment is None:
             assessment = {"path": args.assessment_data or run.get("assessment_data_path"),
-                          "id": run.get("assessment_artifact"),
-                          "sha256": run.get("assessment_sha256")}
+                          "id": declared_id,
+                          "sha256": declared_sha}
         if not isinstance(assessment, dict) or not assessment.get("path"):
             raise ValueError("scorer has no assessment input for this run")
+        if assessment.get("id") != declared_id or assessment.get("sha256") != declared_sha:
+            raise ValueError("assessment input identity differs from the run declaration")
         rows, assessment_sha, _ = read_rows(assessment["path"])
         artifact_id = assessment["id"]
-        if assessment_sha != assessment["sha256"]:
+        if assessment_sha != declared_sha:
             raise ValueError("assessment artifact identity mismatch")
         predictions = [expression_value(candidate["equation"], row["x"]) for row in rows]
         if not all(math.isfinite(value) for value in predictions):

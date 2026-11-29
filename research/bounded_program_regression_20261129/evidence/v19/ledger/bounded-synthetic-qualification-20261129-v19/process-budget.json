@@ -1,0 +1,17 @@
+{
+  "accounting_scope": "program_lifetime",
+  "cpu_seconds_charged": 120.63952100000002,
+  "event_count": 32,
+  "frozen_protocol_sha256": "b60e85e8b635e9d69422a7283c0abbe77ee8d2a7fdcbc207e6132ac951c7a44b",
+  "invocations_reserved": 15,
+  "kind": "bounded_program_ledger",
+  "ledger_head": "0e39231bd2c1f8111f634f9324fecef65816bfa28281f30f40daf0f3cee7609a",
+  "max_lifetime_cpu_seconds": 300,
+  "max_lifetime_invocations": 15,
+  "max_lifetime_wall_seconds": 300,
+  "pending": null,
+  "program_id": "bounded-synthetic-qualification-20261129-v19",
+  "qualification_status": "qualified",
+  "schema": 1,
+  "wall_seconds_charged": 164.232368501951
+}

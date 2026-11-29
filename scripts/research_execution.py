@@ -64,10 +64,12 @@ PROCESS_LEDGER_ROOT = Path(
     )
 ).expanduser().resolve()
 
-# The per-invocation isolated supervisor has a hard wall deadline of target
-# allowance plus three seconds. Reserve the same worst-case CPU/wall envelope
-# during protocol admission so orchestration overhead cannot overrun a budget.
+# Preserve the historical default supervisor allowance. A run may explicitly
+# reserve a larger supervisor CPU allowance when its measured monitoring work
+# needs it; the frozen phase plan and ledger charge that amount separately.
 BOUNDED_SUPERVISOR_CPU_ALLOWANCE_SECONDS = 3.0
+# The per-invocation isolated supervisor has a hard wall deadline of target
+# allowance plus three seconds; reserve that fixed worst-case wall envelope.
 BOUNDED_SUPERVISOR_WALL_ALLOWANCE_SECONDS = 3.0
 
 _ACTIVE_COORDINATOR_GUARD: dict | None = None
@@ -1171,11 +1173,18 @@ def _validate_bounded_program(protocol: object, *, allow_legacy_predecessor: boo
             raise GateError(f"run {run_id} args must be a string array")
         run_cpu = item.get("max_cpu_seconds", limits["max_cpu_seconds"])
         run_wall = item.get("max_wall_seconds", limits["max_wall_seconds"])
+        supervisor_cpu = item.get("max_supervisor_cpu_seconds", BOUNDED_SUPERVISOR_CPU_ALLOWANCE_SECONDS)
         for name, number, cap in (("max_cpu_seconds", run_cpu, limits["max_cpu_seconds"]),
                                   ("max_wall_seconds", run_wall, limits["max_wall_seconds"])):
             if isinstance(number, bool) or not isinstance(number, (int, float)) or not math.isfinite(number) or number <= 0 or number > cap:
                 raise GateError(f"run {run_id} {name} must be positive and no greater than the protocol per-run cap")
-        planned_cpu += float(run_cpu) + BOUNDED_SUPERVISOR_CPU_ALLOWANCE_SECONDS
+        if (isinstance(supervisor_cpu, bool) or not isinstance(supervisor_cpu, (int, float))
+                or not math.isfinite(supervisor_cpu)
+                or not float(supervisor_cpu).is_integer()
+                or supervisor_cpu < BOUNDED_SUPERVISOR_CPU_ALLOWANCE_SECONDS
+                or supervisor_cpu > 8.0):
+            raise GateError(f"run {run_id} max_supervisor_cpu_seconds must be an integer between the default 3 and the 8 second policy ceiling")
+        planned_cpu += float(run_cpu) + float(supervisor_cpu)
         planned_wall += float(run_wall) + BOUNDED_SUPERVISOR_WALL_ALLOWANCE_SECONDS
     phase_plan = protocol.get("phase_plan")
     flattened = []
@@ -2653,6 +2662,21 @@ def freeze_program_protocol(source: Path, destination: Path) -> str:
             validate_runtime_limits(spec)
         except (ValueError, PreflightError) as error:
             raise GateError(f"pinned synthetic preflight specification has invalid runtime limits: {error}") from error
+        expected_bindings = config["preflight_qualification"].get("expected_score_bindings")
+        if "runs" in spec:
+            declared_runs = spec["runs"]
+            if (not isinstance(declared_runs, list)
+                    or not isinstance(expected_bindings, list)):
+                raise GateError("pinned preflight run matrix must be an ordered array")
+            binding_keys = ("run_id", "control_id", "method", "seed")
+            if any(not isinstance(row, dict) or any(key not in row for key in binding_keys)
+                   for row in declared_runs):
+                raise GateError("pinned preflight run matrix has incomplete run/control/method/seed bindings")
+            declared_bindings = [{key: row[key] for key in binding_keys} for row in declared_runs]
+            if declared_bindings != expected_bindings:
+                raise GateError("pinned preflight run matrix differs from the frozen ordered qualification bindings")
+
+        _validate_supplied_preflight_receipt(protocol, config, spec_artifact, spec_bytes, spec)
     if (config["ledger_dir"] / "protocol-successor.json").exists():
         raise GateError("program ledger already has an active successor; use its registered frozen package")
     _initialize_process_ledger(config)
@@ -2664,6 +2688,62 @@ def freeze_program_protocol(source: Path, destination: Path) -> str:
     write_exclusive(destination / "PROGRAM.sha256", f"{digest}  program.json\n".encode())
     _fsync_directory(destination)
     return digest
+
+
+def _validate_supplied_preflight_receipt(protocol: dict, config: dict,
+                                         spec_artifact: dict, spec_bytes: bytes,
+                                         spec: dict) -> None:
+    """Validate either supported pinned-receipt declaration before freeze writes."""
+    admission = protocol.get("admission_preflight")
+    explicit = admission is not None
+    required = {"preflight_id", "spec_path", "spec_sha256", "receipt_path", "receipt_sha256"}
+    if explicit and (not isinstance(admission, dict) or not required.issubset(admission)):
+        raise GateError("pinned preflight receipt declaration is incomplete")
+
+    artifacts = list(config["artifacts"].values())
+    historical = [item for item in artifacts if item.get("role") == "preflight-receipt"]
+    if len(historical) > 1:
+        raise GateError("multiple historical preflight-receipt artifacts are ambiguous")
+    role_record = historical[0] if historical else None
+    if not explicit and role_record is None:
+        # Receipt-free protocols are valid: qualification may run after freeze.
+        return
+
+    spec_sha = sha256_bytes(spec_bytes)
+    spec_path = Path(spec_artifact["path"]).resolve()
+    role_path = Path(role_record["path"]).resolve() if role_record is not None else None
+    if explicit:
+        declared_spec_path = Path(admission["spec_path"]).resolve()
+        if declared_spec_path != spec_path or admission["spec_sha256"] != spec_sha:
+            raise GateError("pinned preflight receipt spec identity differs from exact frozen spec bytes")
+        receipt_path = Path(admission["receipt_path"]).resolve()
+        receipt_record = next((item for item in artifacts
+                               if item.get("role") in {"admission_preflight_receipt", "preflight-receipt"}
+                               and Path(item["path"]).resolve() == receipt_path), None)
+        if receipt_record is None or receipt_record["sha256"] != admission["receipt_sha256"]:
+            raise GateError("pinned preflight receipt is not a hash-pinned protocol artifact")
+        if role_record is not None and (
+                receipt_path != role_path or receipt_record["sha256"] != role_record["sha256"]):
+            raise GateError("preflight receipt declarations identify different pinned artifacts")
+        expected_receipt_sha = admission["receipt_sha256"]
+        expected_preflight_id = admission["preflight_id"]
+    else:
+        receipt_record = role_record
+        receipt_path = role_path
+        expected_receipt_sha = receipt_record["sha256"]
+        expected_preflight_id = spec.get("preflight_id")
+
+    try:
+        receipt_bytes = receipt_path.read_bytes()
+        receipt = json.loads(receipt_bytes)
+    except (OSError, ValueError) as error:
+        raise GateError(f"pinned preflight receipt cannot be read: {error}") from error
+    if sha256_bytes(receipt_bytes) != expected_receipt_sha:
+        raise GateError("pinned preflight receipt hash mismatch")
+    if (receipt.get("status") != "passed"
+            or receipt.get("preflight_id") != expected_preflight_id
+            or receipt.get("spec_sha256") != spec_sha):
+        raise GateError("pinned preflight receipt does not attest to the exact pinned spec hash")
 
 
 _SUCCESSOR_CODE_ROLES = {"pipeline-executable", "pipeline-dependency", "coordinator-entrypoint"}
@@ -3417,7 +3497,9 @@ def _authorize_program_run(directory: Path, config: dict, protocol_sha: str, run
         local_cpu = sum(float(e["charged_cpu_seconds"]) for e in completed)
         local_wall = sum(float(e["charged_wall_seconds"]) for e in completed)
         limits = config["limits"]
-        remaining_cpu = sum(float(x.get("max_cpu_seconds", limits["max_cpu_seconds"])) + BOUNDED_SUPERVISOR_CPU_ALLOWANCE_SECONDS for x in remaining)
+        remaining_cpu = sum(float(x.get("max_cpu_seconds", limits["max_cpu_seconds"]))
+                            + float(x.get("max_supervisor_cpu_seconds", BOUNDED_SUPERVISOR_CPU_ALLOWANCE_SECONDS))
+                            for x in remaining)
         remaining_wall = sum(float(x.get("max_wall_seconds", limits["max_wall_seconds"])) + BOUNDED_SUPERVISOR_WALL_ALLOWANCE_SECONDS for x in remaining)
         if (local_cpu + remaining_cpu > limits["max_total_cpu_seconds"]
                 or state["cpu_seconds_charged"] + remaining_cpu > state_cpu_cap):
@@ -3549,7 +3631,8 @@ def _nonnegative_measurement(value: object) -> float:
     return max(0.0, float(value))
 
 
-def charged_program_resources(outcome: dict, status: str, max_cpu: float, max_wall: float) -> tuple[bool, float, float]:
+def charged_program_resources(outcome: dict, status: str, max_cpu: float, max_wall: float,
+                              supervisor_cpu_allowance: float = BOUNDED_SUPERVISOR_CPU_ALLOWANCE_SECONDS) -> tuple[bool, float, float]:
     """Reserve supervisor capacity without discarding measured consumption."""
     consume_full = (
         status in {"timed_out", "cpu_limit", "memory_limit", "output_limit",
@@ -3565,10 +3648,10 @@ def charged_program_resources(outcome: dict, status: str, max_cpu: float, max_wa
         _nonnegative_measurement(outcome.get("worker_process_tree_cpu_seconds")),
     )
     observed_wall = _nonnegative_measurement(outcome.get("wall_seconds"))
-    charged_cpu = max(target_cpu + BOUNDED_SUPERVISOR_CPU_ALLOWANCE_SECONDS, observed_cpu)
+    charged_cpu = max(target_cpu + supervisor_cpu_allowance, observed_cpu)
     charged_wall = max(target_wall + BOUNDED_SUPERVISOR_WALL_ALLOWANCE_SECONDS, observed_wall)
     if consume_full:
-        charged_cpu = max(charged_cpu, max_cpu + BOUNDED_SUPERVISOR_CPU_ALLOWANCE_SECONDS)
+        charged_cpu = max(charged_cpu, max_cpu + supervisor_cpu_allowance)
         charged_wall = max(charged_wall, max_wall + BOUNDED_SUPERVISOR_WALL_ALLOWANCE_SECONDS)
     return consume_full, charged_cpu, charged_wall
 
@@ -3689,7 +3772,9 @@ def run_program(directory: Path, run_id: str) -> dict:
         continuation_max_wall = state_wall_cap
         if state["invocations_reserved"] + len(remaining_runs) > invocation_cap:
             raise GateError("complete remaining phase plan does not fit the persistent authorized invocation budget")
-        remaining_cpu = sum(float(item.get("max_cpu_seconds", limits["max_cpu_seconds"])) + BOUNDED_SUPERVISOR_CPU_ALLOWANCE_SECONDS for item in remaining_runs)
+        remaining_cpu = sum(float(item.get("max_cpu_seconds", limits["max_cpu_seconds"]))
+                            + float(item.get("max_supervisor_cpu_seconds", BOUNDED_SUPERVISOR_CPU_ALLOWANCE_SECONDS))
+                            for item in remaining_runs)
         remaining_wall = sum(float(item.get("max_wall_seconds", limits["max_wall_seconds"])) + BOUNDED_SUPERVISOR_WALL_ALLOWANCE_SECONDS for item in remaining_runs)
         if local_cpu + remaining_cpu > limits["max_total_cpu_seconds"] or state["cpu_seconds_charged"] + remaining_cpu > state_cpu_cap:
             raise GateError("remaining bounded-program phase-plan CPU allowance does not fit aggregate/lifetime budget")
@@ -3697,6 +3782,8 @@ def run_program(directory: Path, run_id: str) -> dict:
             raise GateError("remaining bounded-program phase-plan wall allowance does not fit aggregate/lifetime budget")
         max_cpu = float(run.get("max_cpu_seconds", limits["max_cpu_seconds"]))
         max_wall = float(run.get("max_wall_seconds", limits["max_wall_seconds"]))
+        supervisor_cpu_allowance = float(run.get(
+            "max_supervisor_cpu_seconds", BOUNDED_SUPERVISOR_CPU_ALLOWANCE_SECONDS))
         effective_max_wall = max_wall
         if continuation is not None:
             phase_start = state.get("active_coordinator_phase")
@@ -3763,6 +3850,7 @@ def run_program(directory: Path, run_id: str) -> dict:
                        "executable_sha256": command_config["sha256"],
                        "runtime_files": command_config["runtime_files"],
                        "stdin_artifact": run["stdin_artifact"], "stdin_sha256": sha256_bytes(input_bytes),
+                       "max_supervisor_cpu_seconds": supervisor_cpu_allowance,
                        "input_slot_hashes": input_hashes,
                        "input_slot_paths": input_paths,
                        "output_slot_paths": output_paths,
@@ -3781,6 +3869,7 @@ def run_program(directory: Path, run_id: str) -> dict:
 
         exec_limits = {"max_cpu_seconds": max_cpu,
                        "max_wall_seconds": effective_max_wall,
+                       "supervisor_cpu_seconds": int(supervisor_cpu_allowance),
                        "max_address_space_bytes": limits["max_address_space_bytes"],
                        "max_stdin_bytes": limits["max_stdin_bytes"],
                        "max_output_bytes": limits["max_output_bytes"],
@@ -3839,7 +3928,8 @@ def run_program(directory: Path, run_id: str) -> dict:
                     break
                 path.chmod(0o444)
                 output_records[slot] = {"path": str(path), "sha256": sha256_file(path), "bytes": path.stat().st_size}
-        consume_full, charged_cpu, charged_wall = charged_program_resources(outcome, status, max_cpu, max_wall)
+        consume_full, charged_cpu, charged_wall = charged_program_resources(
+            outcome, status, max_cpu, max_wall, supervisor_cpu_allowance)
         receipt = {**reservation, **outcome, "status": status,
                    "output_slots": output_records,
                    "stdout_sha256": sha256_bytes(stdout), "stderr_sha256": sha256_bytes(stderr),

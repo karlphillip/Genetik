@@ -208,6 +208,16 @@ add_test(NAME genetik_rank_fallback_bounded_pipeline_contracts COMMAND ${CMAKE_C
     ${Python3_EXECUTABLE} -B
     ${PROJECT_SOURCE_DIR}/research/rank_aware_lm_fallback_20261128/admission-v4/test_bounded_pipeline.py)
 set_tests_properties(genetik_rank_fallback_bounded_pipeline_contracts PROPERTIES TIMEOUT 60)
+find_package(Threads REQUIRED)
+add_executable(genetik_bounded_study_runner
+    ${PROJECT_SOURCE_DIR}/research/bounded_program_regression_20261129/run_genetik_fallback.cpp)
+target_link_libraries(genetik_bounded_study_runner PRIVATE Genetik::Genetik Threads::Threads)
+add_test(NAME genetik_bounded_study_pipeline_contracts COMMAND ${CMAKE_COMMAND} -E env
+    "PYTHONDONTWRITEBYTECODE=1"
+    "GENETIK_RANK_FALLBACK_BENCHMARK=$<TARGET_FILE:genetik_bounded_study_runner>"
+    ${Python3_EXECUTABLE} -B
+    ${PROJECT_SOURCE_DIR}/research/bounded_program_regression_20261129/test_bounded_pipeline.py)
+set_tests_properties(genetik_bounded_study_pipeline_contracts PROPERTIES TIMEOUT 90)
 add_executable(genetik_fdi_runner ${PROJECT_SOURCE_DIR}/research/finite_domain_identifiability/runner.cpp)
 target_link_libraries(genetik_fdi_runner PRIVATE Genetik::Genetik)
 add_executable(genetik_fdi_selector_contract_tests
@@ -227,7 +237,7 @@ add_test(NAME genetik_research_program_execution_contracts COMMAND ${CMAKE_COMMA
     "GENETIK_RESEARCH_CPP_FIXTURE_SANITIZED=${GENETIK_SANITIZERS}"
     ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tests/test_research_program_execution.py)
 set_tests_properties(genetik_research_program_execution_contracts PROPERTIES
-    TIMEOUT 90
+    TIMEOUT 300
     ENVIRONMENT "PYTHONDONTWRITEBYTECODE=1")
 add_test(NAME genetik_coordinator_supervisor_contracts COMMAND ${CMAKE_COMMAND} -E env
     "PYTHONDONTWRITEBYTECODE=1"

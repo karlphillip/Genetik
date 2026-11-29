@@ -23,6 +23,12 @@ from typing import Any
 
 
 _INVOCATION_LOCK = threading.Lock()
+DEFAULT_ISOLATED_SUPERVISOR_CPU_SECONDS = 3
+# Keep the polling loop at the same bounded cadence as process-group sampling.
+# A 10 ms loop made an idle long-running target consume several supervisor CPU
+# seconds while repeatedly checking wait4 and /proc state that is sampled every
+# 50 ms anyway.
+PROCESS_POLL_INTERVAL_SECONDS = 0.05
 
 
 def _set_child_limits(limits: dict[str, Any]) -> None:
@@ -189,7 +195,10 @@ def _resource_sampler(pid: int, limits: dict[str, Any], stop: threading.Event,
                       result: dict[str, Any], baseline_children: set[int]) -> None:
     tick_rate = os.sysconf("SC_CLK_TCK")
     root = Path("/proc")
-    refresh_interval = 0.005
+    # Procfs tree discovery dominates supervisor CPU on long-lived targets.
+    # A 250 ms cadence bounds aggregate RSS/CPU detection latency while per-
+    # process RLIMIT_AS/RLIMIT_CPU and the outer wall watchdog remain active.
+    refresh_interval = 0.25
     last_refresh = 0.0
     known_pids: set[int] = {pid}
     while not stop.is_set():
@@ -229,7 +238,7 @@ def _resource_sampler(pid: int, limits: dict[str, Any], stop: threading.Event,
                 except ProcessLookupError:
                     pass
                 break
-        stop.wait(0.005)
+        stop.wait(refresh_interval)
 
 
 def _kill_group(pgid: int, sig: int) -> bool:
@@ -248,7 +257,7 @@ def _signal_pids(pids: set[int], sig: int) -> None:
             pass
 
 
-def _enable_child_subreaper() -> None:
+def _enable_child_subreaper(cpu_seconds: int) -> None:
     """Adopt orphaned descendants inside the isolated invocation worker."""
     if not (os.path.exists("/proc/self/stat") and os.uname().sysname == "Linux"):
         raise RuntimeError("bounded descendant cleanup requires Linux child-subreaper support")
@@ -256,9 +265,9 @@ def _enable_child_subreaper() -> None:
     if libc.prctl(36, 1, 0, 0, 0) != 0:  # PR_SET_CHILD_SUBREAPER
         error = ctypes.get_errno()
         raise OSError(error, os.strerror(error))
-    # The parent reserves this exact CPU envelope and resets child limits to
-    # their separately declared target allowance before exec.
-    resource.setrlimit(resource.RLIMIT_CPU, (3, resource.RLIM_INFINITY))
+    # The parent reserves this exact supervisor CPU envelope and resets child
+    # limits to their separately declared target allowance before exec.
+    resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, resource.RLIM_INFINITY))
 
 
 def _direct_children(parent_pid: int) -> set[int]:
@@ -362,7 +371,8 @@ def _run_bounded_process_locked(
     baseline_children: set[int] = set()
 
     try:
-        _enable_child_subreaper()
+        _enable_child_subreaper(int(limits.get(
+            "supervisor_cpu_seconds", DEFAULT_ISOLATED_SUPERVISOR_CPU_SECONDS)))
         baseline_children = _direct_children(os.getpid())
         proc = subprocess.Popen(
             argv,
@@ -477,7 +487,9 @@ def _run_bounded_process_locked(
             else:
                 close_deadline = None
 
-            timeout = min(0.01, max(0.0, deadline - time.monotonic())) if returncode is None else 0.01
+            timeout = (min(PROCESS_POLL_INTERVAL_SECONDS,
+                           max(0.0, deadline - time.monotonic()))
+                       if returncode is None else PROCESS_POLL_INTERVAL_SECONDS)
             if close_deadline is not None:
                 timeout = min(timeout, max(0.0, close_deadline - time.monotonic()))
                 if time.monotonic() >= close_deadline:

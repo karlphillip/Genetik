@@ -1,0 +1,1 @@
+Release executable copied from build/release/tests/genetik_bounded_study_runner; compiler/build details retained in build log by CMake.

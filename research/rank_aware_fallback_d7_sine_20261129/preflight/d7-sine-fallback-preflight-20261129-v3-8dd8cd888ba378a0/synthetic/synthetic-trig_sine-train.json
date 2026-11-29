@@ -1,0 +1,1 @@
+{"control_id":"trig_sine","role":"training","rows":[{"expected":-1.75,"inputs":[-2]},{"expected":-0.75,"inputs":[-1]},{"expected":0.25,"inputs":[0]},{"expected":1.25,"inputs":[1]},{"expected":2.25,"inputs":[2]}]}

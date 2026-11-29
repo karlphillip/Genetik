@@ -1,0 +1,30 @@
+{
+  "preflight_id": "bounded-d7-sine-fallback-v1",
+  "runs": [
+    {
+      "control_id": "affine",
+      "method": "ordinary_lm",
+      "run_id": "synthetic-affine-ordinary_lm",
+      "seed": 93091
+    },
+    {
+      "control_id": "affine",
+      "method": "ordinary_lm_rank_fallback",
+      "run_id": "synthetic-affine-ordinary_lm_rank_fallback",
+      "seed": 93091
+    },
+    {
+      "control_id": "quadratic",
+      "method": "ordinary_lm",
+      "run_id": "synthetic-quadratic-ordinary_lm",
+      "seed": 93092
+    },
+    {
+      "control_id": "quadratic",
+      "method": "ordinary_lm_rank_fallback",
+      "run_id": "synthetic-quadratic-ordinary_lm_rank_fallback",
+      "seed": 93092
+    }
+  ],
+  "schema": 1
+}

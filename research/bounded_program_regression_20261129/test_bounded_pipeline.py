@@ -78,9 +78,14 @@ def main():
         methods = ("ordinary_lm", "ordinary_lm_rank_fallback")
         run_specs = [(control, method, seed, artifact) for control, seed, artifact in (
             ("affine", 93091, "synthetic-affine-training"),
-            ("quadratic", 93092, "synthetic-quadratic-training")) for method in methods]
+            ("quadratic", 93091, "synthetic-quadratic-training")) for method in methods]
         runs = [{"run_id": f"synthetic-{control}-{method}-{seed}", "control_id": control,
-                 "method": method, "seed": seed, "training_artifact": artifact}
+                 "method": method, "seed": seed, "training_artifact": artifact,
+                 # This command-line contract tests stage wiring, not deadline
+                 # capture. Keep its search bounded; the separate frozen v19
+                 # qualification exercises the full 114-second cancellation.
+                 "internal_wall_seconds": 2.0,
+                 "population": 4 if control == "affine" else 8}
                 for control, method, seed, artifact in run_specs]
         manifest_data = {
             "preflight_id": "rank-fallback-bounded-regression-synthetic-only",
@@ -241,7 +246,7 @@ def main():
             {"control_id": "affine", "seed": 93091,
              "present_methods": ["ordinary_lm"],
              "missing_methods": ["ordinary_lm_rank_fallback"], "status": "incomplete"},
-            {"control_id": "quadratic", "seed": 93092,
+            {"control_id": "quadratic", "seed": 93091,
              "present_methods": [],
              "missing_methods": ["ordinary_lm", "ordinary_lm_rank_fallback"], "status": "incomplete"},
         ]

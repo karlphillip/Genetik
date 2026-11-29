@@ -6,13 +6,16 @@
   "admission": {
     "status": "failed_before_target_phase",
     "failed_stage": "bounded-program preflight runner launch",
-    "failure": "run-program could not create runs/preflight-runner; FileNotFoundError before stage exec",
+    "failure": "coordinator created runs/preflight-runner and reservation; isolated worker started in a temporary directory and could not resolve the caller's relative child working directory; FileNotFoundError before stage exec",
     "preflight_invocations_reserved": 1,
     "target_searches_started": 0,
     "target_training_files_passed_to_genetik": 0,
     "heldout_target_scores": 0,
     "paired_target_outcomes": 0,
     "qualification_status": "preflight_pending",
+    "measured_supervisor_cpu_seconds": 0.109267,
+    "measured_total_invocation_wall_seconds": 0.14936699502868578,
+    "measured_target_child_wall_seconds": 0.01276405603857711,
     "charged_cpu_seconds": 123.0,
     "charged_wall_seconds": 123.0,
     "receipt_sha256": "bb114fb0ab8c5d411e4ea421697f45937637d4236712b14dd5d895ca29b68887"

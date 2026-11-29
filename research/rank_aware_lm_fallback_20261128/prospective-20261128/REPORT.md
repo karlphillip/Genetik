@@ -35,7 +35,9 @@ Frozen run `preflight-runner` was reserved once. The bounded supervisor returned
 
 `FileNotFoundError: .../out/frozen/rank-aware-lm-fallback-prospective-20261128/runs/preflight-runner`
 
-The launch failed while preparing the run directory; the stage process did not start (`returncode=null`, target CPU and wall work 0, no candidate output). The supervisor recorded 0.109267 CPU seconds and 0.149367 wall seconds, but charged the full 123-second per-invocation envelope because process-group RSS could not be measured. The canonical ledger now records one reservation, 123 CPU seconds charged, 123 wall seconds charged, and qualification status `preflight_pending`. The failed stage cannot be retried under this frozen protocol. No campaign invocation was reserved.
+The coordinator created `runs/preflight-runner` and wrote its reservation. The isolated worker then started in its temporary directory and attempted to resolve the runner's relative child working directory there. That relative path did not exist from the worker's current directory, so launch failed before the stage process or Genetik executable started (`returncode=null`, target CPU and wall work 0, no candidate output). This was a caller-to-worker working-directory handoff defect, not a failure to create the reserved run directory.
+
+The receipt measured 0.109267 CPU seconds and 0.149367 wall seconds for the supervisor invocation (the receipt's target child wall time was 0.012764 seconds). These are measured times. The ledger separately charged the full 123 CPU seconds and 123 wall seconds for the per-invocation envelope because process-group RSS was unavailable. The canonical ledger records one reservation and qualification status `preflight_pending`. The failed stage cannot be retried under this frozen protocol. No campaign invocation was reserved.
 
 Consequently, all per-seed equations, errors, recovery decisions, fallback counts, pair outcomes, and target computational-work differences are unavailable. The frozen package itself is retained for diagnosis; it is not a qualified comparison.
 

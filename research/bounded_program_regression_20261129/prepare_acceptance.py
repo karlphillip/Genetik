@@ -5,7 +5,7 @@ import hashlib, json, os, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HERE = pathlib.Path(__file__).resolve().parent
-OUT = pathlib.Path(os.environ.get("GENETIK_SYNTHETIC_PACKAGE_OUT", ROOT / "out/bounded-program-synthetic-qualification-v17")).resolve()
+OUT = pathlib.Path(os.environ.get("GENETIK_SYNTHETIC_PACKAGE_OUT", ROOT / "out/bounded-program-synthetic-qualification-v18")).resolve()
 PACKAGE = OUT / "frozen"
 LEDGER = OUT / "ledger"
 METHODS = ("ordinary_lm", "ordinary_lm_rank_fallback")
@@ -158,12 +158,10 @@ def build():
             {"id":assess_id,"path":str(assess_file.resolve()),"sha256":sha(assess_file),"role":"preflight-input"},
         ])
 
-    spec = {"schema":1,"preflight_id":"bounded-synthetic-qualification-20261129-v17",
+    spec = {"schema":1,"preflight_id":"bounded-synthetic-qualification-20261129-v18",
             "expected_run_count":len(matrix),"controls":pf_controls,
             "runs":matrix,"limits":{"wall_seconds":10,"cpu_seconds":10,
                 "address_space_bytes":512*1024*1024,"output_bytes":8*1024*1024}}
-    spec_path=preflight_dir/"spec.json"; dump(spec_path,spec)
-    artifacts.append({"id":"synthetic-preflight-spec","path":str(spec_path.resolve()),"sha256":sha(spec_path),"role":"preflight-spec"})
     runner_manifest={"preflight_id":spec["preflight_id"],"controls":runner_controls,
                      "runs":[{k:r[k] for k in ("run_id","control_id","method","seed")} |
                              {"training_artifact":next(c["training"]["id"] for c in pf_controls if c["id"]==r["control_id"])}
@@ -176,6 +174,8 @@ def build():
             "assessment_artifact": control["assessment"]["id"],
             "assessment_sha256": control["assessment"]["sha256"]})
     spec["runs"] = preflight_scorer_runs
+    spec_path=preflight_dir/"spec.json"; dump(spec_path,spec)
+    artifacts.append({"id":"synthetic-preflight-spec","path":str(spec_path.resolve()),"sha256":sha(spec_path),"role":"preflight-spec"})
     scorer_manifest={"preflight_id":spec["preflight_id"],"controls":scorer_controls,
                      "runs":preflight_scorer_runs}
     verifier_manifest=runner_manifest
@@ -304,10 +304,10 @@ def build():
     for control in CONTROLS:
         controls.append({"id":control,"training_artifact":f"{control}-training-v1","training_sha256":training_hashes[control],
             "assessment_artifact":f"{control}-assessment-v1","assessment_sha256":assessment_hashes[control]})
-    protocol={"schema":1,"kind":"bounded_program","protocol_id":"synthetic-bounded-regression-v17",
+    protocol={"schema":1,"kind":"bounded_program","protocol_id":"synthetic-bounded-regression-v18",
       "source_commit":os.popen("git -C '"+str(ROOT)+"' rev-parse HEAD").read().strip(),
       "execution_program_dir":str(PACKAGE.resolve()),
-      "program_budget":{"program_id":"bounded-synthetic-qualification-20261129-v17","ledger_dir":str((LEDGER/"bounded-synthetic-qualification-20261129-v17").resolve()),
+      "program_budget":{"program_id":"bounded-synthetic-qualification-20261129-v18","ledger_dir":str((LEDGER/"bounded-synthetic-qualification-20261129-v18").resolve()),
           "max_lifetime_invocations":len(phase_runs),"max_lifetime_cpu_seconds":300,"max_lifetime_wall_seconds":300},
       "limits":{"max_invocations":len(phase_runs),"max_total_cpu_seconds":300,"max_total_wall_seconds":300,
           "max_cpu_seconds":117,"max_wall_seconds":117,"max_address_space_bytes":512*1024*1024,

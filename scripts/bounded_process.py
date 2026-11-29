@@ -667,6 +667,10 @@ def run_bounded_process(
     # The isolated worker is the invocation's subreaper and owns no unrelated
     # children. Result transfer uses an atomic file so a partial framed read
     # cannot outlive the hard deadline.
+    # Resolve cwd while still in the caller's directory. The isolated worker
+    # changes to its own temporary directory before it launches the child, so
+    # serializing a relative path would silently change that path's meaning.
+    cwd = Path(cwd).resolve()
     with _INVOCATION_LOCK:
         with tempfile.TemporaryDirectory(prefix="genetik-bounded-worker-") as directory:
             temp_dir = Path(directory)

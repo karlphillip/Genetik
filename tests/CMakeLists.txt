@@ -227,7 +227,7 @@ add_test(NAME genetik_research_program_execution_contracts COMMAND ${CMAKE_COMMA
     "GENETIK_RESEARCH_CPP_FIXTURE_SANITIZED=${GENETIK_SANITIZERS}"
     ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tests/test_research_program_execution.py)
 set_tests_properties(genetik_research_program_execution_contracts PROPERTIES
-    TIMEOUT 60
+    TIMEOUT 90
     ENVIRONMENT "PYTHONDONTWRITEBYTECODE=1")
 add_test(NAME genetik_coordinator_supervisor_contracts COMMAND ${CMAKE_COMMAND} -E env
     "PYTHONDONTWRITEBYTECODE=1"

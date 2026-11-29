@@ -70,13 +70,16 @@ def expression_value(text, x):
     return value
 
 
-def execute_search(method, seed, training_csv, wall_seconds=0.4, population=None):
+def execute_search(method, seed, training_csv, wall_seconds=0.4, population=None,
+                   external_wall_timeout_seconds=None):
     command = [str(BENCHMARK.resolve()), method, str(seed), str(training_csv), str(wall_seconds)]
     if population is not None:
         command.append(str(population))
+    timeout = (wall_seconds + 10.0 if external_wall_timeout_seconds is None
+               else external_wall_timeout_seconds)
     completed = subprocess.run(
         command,
-        check=True, text=True, capture_output=True, timeout=wall_seconds + 10.0,
+        check=True, text=True, capture_output=True, timeout=timeout,
     )
     return json.loads(completed.stdout)
 

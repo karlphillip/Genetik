@@ -1,0 +1,102 @@
+{
+  "charged_cpu_seconds": 3.114465,
+  "charged_wall_seconds": 3.1515120649710298,
+  "combined_output_bytes": 0,
+  "command": [
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/bounded-study-synthetic-qualification-20261129/research/bounded_program_regression_20261129/bounded_stage.py",
+    "verifier",
+    "--manifest",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/bounded-study-synthetic-qualification-20261129/out/bounded-program-synthetic-qualification-v13/preflight/verifier.json",
+    "--candidate-output",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/bounded-study-synthetic-qualification-20261129/out/bounded-program-synthetic-qualification-v13/frozen/runs/preflight-runner/outputs/candidate_outputs.json",
+    "--output",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/bounded-study-synthetic-qualification-20261129/out/bounded-program-synthetic-qualification-v13/frozen/runs/preflight-verifier/outputs/verified_receipts.json"
+  ],
+  "completed_at_unix_ns": 1795970741554517970,
+  "cpu_limit_reached": false,
+  "cpu_seconds": 0.267077,
+  "estimated_combined_peak_rss_bytes": 64282624,
+  "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+  "harness_diagnostic": null,
+  "input_slot_hashes": {
+    "candidate_outputs": "bde1008f70c04695f1a0c2e2d21100a5badcb14876221a50b2789b5b5a4bfe20",
+    "run_manifest": "94c097eb20ac49d61c54e91f2d1f8cd0246b9c0cda0fa06b58539ea9edef7c41"
+  },
+  "input_slot_paths": {
+    "candidate_outputs": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/bounded-study-synthetic-qualification-20261129/out/bounded-program-synthetic-qualification-v13/frozen/runs/preflight-runner/outputs/candidate_outputs.json",
+    "run_manifest": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/bounded-study-synthetic-qualification-20261129/out/bounded-program-synthetic-qualification-v13/preflight/verifier.json"
+  },
+  "invocation_id": "000002-605b7569d38e405fb460802ac5ce32e0",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 20,
+    "max_file_bytes": 16777216,
+    "max_invocations": 15,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 200,
+    "max_total_wall_seconds": 200,
+    "max_wall_seconds": 30
+  },
+  "max_supervisor_cpu_seconds": 3.0,
+  "memory_limit_reached": false,
+  "orphaned_process_group": false,
+  "output_limit_reached": false,
+  "output_slot_paths": {
+    "verified_receipts": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/bounded-study-synthetic-qualification-20261129/out/bounded-program-synthetic-qualification-v13/frozen/runs/preflight-verifier/outputs/verified_receipts.json"
+  },
+  "output_slots": {
+    "verified_receipts": {
+      "bytes": 878,
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/bounded-study-synthetic-qualification-20261129/out/bounded-program-synthetic-qualification-v13/frozen/runs/preflight-verifier/outputs/verified_receipts.json",
+      "sha256": "abcd463dfbdd8768570d612a5c465b03d8f6feaeee3dc728b4a105ddd96e80b6"
+    }
+  },
+  "peak_process_group_rss_bytes": 17563648,
+  "phase_id": "preflight",
+  "process_group_cpu_seconds": 0.07,
+  "process_group_rss_available": true,
+  "protocol_sha256": "e8fa33a36ab67819fdcc83c96310aa06462751efdf03c377f0df2a2f090efb94",
+  "reserved_at_unix_ns": 1795970741259180607,
+  "returncode": 0,
+  "run_id": "preflight-verifier",
+  "runtime_files": [
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/bounded-study-synthetic-qualification-20261129/research/bounded_program_regression_20261129/bounded_stage.py",
+      "sha256": "1ee46c98fcc5021da495e61e3364258097fa8cb8ce843793c6f29cc038455207"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/bounded-study-synthetic-qualification-20261129/research/bounded_program_regression_20261129/pipeline_stage.py",
+      "sha256": "6293032b5b7cfe953f819446c7d69df039c256f82bf2bfd448231af48cd7b747"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/bounded-study-synthetic-qualification-20261129/out/rank-aware-fallback-admission/genetik-rank-fallback",
+      "sha256": "26fd014e0e858dc986c6b60f35142249b9598f430cf4f7b573b9abd8d24466bb"
+    }
+  ],
+  "stage_id": "verifier",
+  "status": "completed",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdin_artifact": null,
+  "stdin_bytes_sent": 0,
+  "stdin_bytes_total": 0,
+  "stdin_delivery_complete": true,
+  "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "supervisor_cpu_is_lower_bound": true,
+  "supervisor_cpu_seconds": 0.152612,
+  "supervisor_peak_rss_bytes": 46718976,
+  "supervisor_wall_seconds": 0.1355291400104761,
+  "target_cpu_seconds": 0.114465,
+  "target_wall_seconds": 0.15151206497102976,
+  "timed_out": false,
+  "total_invocation_wall_seconds": 0.28704120498150587,
+  "waited_child_cpu_seconds": 0.114465,
+  "waited_child_peak_rss_bytes": 18743296,
+  "wall_seconds": 0.28704120498150587,
+  "worker_process_tree_cpu_seconds": 0.298718,
+  "worker_process_tree_peak_rss_bytes": 46718976
+}

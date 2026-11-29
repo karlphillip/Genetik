@@ -23,6 +23,7 @@ from typing import Any
 
 
 _INVOCATION_LOCK = threading.Lock()
+DEFAULT_ISOLATED_SUPERVISOR_CPU_SECONDS = 3
 
 
 def _set_child_limits(limits: dict[str, Any]) -> None:
@@ -191,7 +192,7 @@ def _resource_sampler(pid: int, limits: dict[str, Any], stop: threading.Event,
     root = Path("/proc")
     # Procfs tree discovery is comparatively expensive on hosts with many
     # processes. A 50 ms accounting cadence preserves bounded overrun while
-    # avoiding a busy sampler that can consume the worker's full 3 s envelope.
+    # avoiding a busy sampler that can consume the worker's reserved CPU.
     refresh_interval = 0.05
     last_refresh = 0.0
     known_pids: set[int] = {pid}
@@ -251,7 +252,7 @@ def _signal_pids(pids: set[int], sig: int) -> None:
             pass
 
 
-def _enable_child_subreaper() -> None:
+def _enable_child_subreaper(cpu_seconds: int) -> None:
     """Adopt orphaned descendants inside the isolated invocation worker."""
     if not (os.path.exists("/proc/self/stat") and os.uname().sysname == "Linux"):
         raise RuntimeError("bounded descendant cleanup requires Linux child-subreaper support")
@@ -259,9 +260,9 @@ def _enable_child_subreaper() -> None:
     if libc.prctl(36, 1, 0, 0, 0) != 0:  # PR_SET_CHILD_SUBREAPER
         error = ctypes.get_errno()
         raise OSError(error, os.strerror(error))
-    # The parent reserves this exact CPU envelope and resets child limits to
-    # their separately declared target allowance before exec.
-    resource.setrlimit(resource.RLIMIT_CPU, (3, resource.RLIM_INFINITY))
+    # The parent reserves this exact supervisor CPU envelope and resets child
+    # limits to their separately declared target allowance before exec.
+    resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, resource.RLIM_INFINITY))
 
 
 def _direct_children(parent_pid: int) -> set[int]:
@@ -365,7 +366,8 @@ def _run_bounded_process_locked(
     baseline_children: set[int] = set()
 
     try:
-        _enable_child_subreaper()
+        _enable_child_subreaper(int(limits.get(
+            "supervisor_cpu_seconds", DEFAULT_ISOLATED_SUPERVISOR_CPU_SECONDS)))
         baseline_children = _direct_children(os.getpid())
         proc = subprocess.Popen(
             argv,

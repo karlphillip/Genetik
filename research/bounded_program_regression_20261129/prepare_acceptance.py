@@ -86,13 +86,14 @@ def build():
         "assessment_artifact": "deadline-assessment-v1",
         "training_sha256": sha(deadline_train), "assessment_sha256": sha(deadline_assess),
         "training_data_path": str(deadline_train.resolve()),
-        "assessment_data_path": str(deadline_assess.resolve()), "internal_wall_seconds": 0.6, "population": 8}
+        "assessment_data_path": str(deadline_assess.resolve()), "internal_wall_seconds": 0.6,
+        "external_wall_timeout_seconds": 28.0, "population": 8}
     artifacts.extend([
         {"id":"deadline-training-v1", "path":str(deadline_train.resolve()), "sha256":sha(deadline_train), "role":"training", "control_id":"deadline"},
         {"id":"deadline-assessment-v1", "path":str(deadline_assess.resolve()), "sha256":sha(deadline_assess), "role":"assessment", "control_id":"deadline"},
     ])
     deadline_manifest = manifests / "deadline-capture.json"
-    deadline_runner_run = {k: deadline_run[k] for k in ("run_id", "control_id", "method", "seed", "training_artifact", "training_sha256", "training_data_path", "internal_wall_seconds", "population")}
+    deadline_runner_run = {k: deadline_run[k] for k in ("run_id", "control_id", "method", "seed", "training_artifact", "training_sha256", "training_data_path", "internal_wall_seconds", "external_wall_timeout_seconds", "population")}
     dump(deadline_manifest, {"runs":[deadline_runner_run]})
     artifacts.append({"id":"manifest-deadline-capture", "path":str(deadline_manifest.resolve()),
                       "sha256":sha(deadline_manifest), "role":"run-manifest"})
@@ -234,48 +235,51 @@ def build():
     # Runtime manifests are immutable artifacts. Controller files are within
     # the package and are written before freeze; frozen rows use one matrix.
     phase_runs=[]
-    def stage_run(run_id,phase,stage,bindings,cpu=10,wall=8):
-        phase_runs.append({"run_id":run_id,"phase_id":phase,"stage_id":stage,
-          "stdin_artifact":None,"slot_bindings":bindings,"max_cpu_seconds":cpu,"max_wall_seconds":wall})
+    def stage_run(run_id,phase,stage,bindings,cpu=3,wall=8,supervisor_cpu=None):
+        run={"run_id":run_id,"phase_id":phase,"stage_id":stage,
+          "stdin_artifact":None,"slot_bindings":bindings,"max_cpu_seconds":cpu,"max_wall_seconds":wall}
+        if supervisor_cpu is not None:
+            run["max_supervisor_cpu_seconds"]=supervisor_cpu
+        phase_runs.append(run)
     pre_ids={s:f"preflight-{s}" for s in ("runner","verifier","scorer","aggregator")}
-    stage_run(pre_ids["runner"],"preflight","runner",{"run_manifest":{"kind":"artifact","artifact_id":"preflight-runner-manifest"}},10,8)
+    stage_run(pre_ids["runner"],"preflight","runner",{"run_manifest":{"kind":"artifact","artifact_id":"preflight-runner-manifest"}},3,8)
     stage_run(pre_ids["verifier"],"preflight","verifier",{"run_manifest":{"kind":"artifact","artifact_id":"preflight-verifier-manifest"},
-      "candidate_outputs":{"kind":"run_output","run_id":pre_ids["runner"],"slot":"candidate_outputs"}},5,8)
+      "candidate_outputs":{"kind":"run_output","run_id":pre_ids["runner"],"slot":"candidate_outputs"}},3,8)
     stage_run(pre_ids["scorer"],"preflight","scorer",{"run_manifest":{"kind":"artifact","artifact_id":"preflight-scorer-manifest"},
       "candidate_outputs":{"kind":"run_output","run_id":pre_ids["runner"],"slot":"candidate_outputs"},
       "verified_receipts":{"kind":"run_output","run_id":pre_ids["verifier"],"slot":"verified_receipts"},
-      "assessment_bundle":{"kind":"artifact","artifact_id":"preflight-assessment-bundle"}},5,8)
+      "assessment_bundle":{"kind":"artifact","artifact_id":"preflight-assessment-bundle"}},3,8)
     stage_run(pre_ids["aggregator"],"preflight","aggregator",{"run_manifest":{"kind":"artifact","artifact_id":"preflight-aggregator-manifest"},
-      "scores_input":{"kind":"run_output","run_id":pre_ids["scorer"],"slot":"scores_output"}},5,8)
+      "scores_input":{"kind":"run_output","run_id":pre_ids["scorer"],"slot":"scores_output"}},3,8)
 
     campaign_ids=[]
     for run in run_specs:
         rid="campaign-"+run["run_id"]; campaign_ids.append(rid)
-        stage_run(rid,"campaign","runner",{"run_manifest":{"kind":"artifact","artifact_id":f"manifest-{run['run_id']}"}},10,8)
+        stage_run(rid,"campaign","runner",{"run_manifest":{"kind":"artifact","artifact_id":f"manifest-{run['run_id']}"}},3,8)
     stage_run("campaign-deadline-capture","campaign","runner",
-      {"run_manifest":{"kind":"artifact","artifact_id":"manifest-deadline-capture"}},20,30)
+      {"run_manifest":{"kind":"artifact","artifact_id":"manifest-deadline-capture"}},20,30,8)
     stage_run("campaign-verifier","verification","verifier",{
       "run_manifest":{"kind":"artifact","artifact_id":"campaign-verifier-manifest"},
-      "candidate_outputs":[{"kind":"run_output","run_id":"campaign-"+r["run_id"],"slot":"candidate_outputs"} for r in run_specs]},10,8)
+      "candidate_outputs":[{"kind":"run_output","run_id":"campaign-"+r["run_id"],"slot":"candidate_outputs"} for r in run_specs]},3,8)
     stage_run("deadline-verifier","verification","verifier",{
       "run_manifest":{"kind":"artifact","artifact_id":"deadline-verifier-manifest"},
-      "candidate_outputs":{"kind":"run_output","run_id":"campaign-deadline-capture","slot":"candidate_outputs"}},10,8)
+      "candidate_outputs":{"kind":"run_output","run_id":"campaign-deadline-capture","slot":"candidate_outputs"}},3,8)
     stage_run("campaign-scorer","scoring","scorer",{
       "run_manifest":{"kind":"artifact","artifact_id":"campaign-scorer-manifest"},
       "candidate_outputs":[{"kind":"run_output","run_id":"campaign-"+r["run_id"],"slot":"candidate_outputs"} for r in run_specs],
       "verified_receipts":{"kind":"run_output","run_id":"campaign-verifier","slot":"verified_receipts"},
-      "assessment_bundle":{"kind":"artifact","artifact_id":"campaign-assessment-bundle"}},10,8)
+      "assessment_bundle":{"kind":"artifact","artifact_id":"campaign-assessment-bundle"}},3,8)
     stage_run("deadline-scorer","scoring","scorer",{
       "run_manifest":{"kind":"artifact","artifact_id":"deadline-scorer-manifest"},
       "candidate_outputs":{"kind":"run_output","run_id":"campaign-deadline-capture","slot":"candidate_outputs"},
       "verified_receipts":{"kind":"run_output","run_id":"deadline-verifier","slot":"verified_receipts"},
-      "assessment_bundle":{"kind":"artifact","artifact_id":"deadline-assessment-bundle"}},10,8)
+      "assessment_bundle":{"kind":"artifact","artifact_id":"deadline-assessment-bundle"}},3,8)
     stage_run("campaign-aggregator","aggregation","aggregator",{
         "run_manifest":{"kind":"artifact","artifact_id":"campaign-aggregator-manifest"},
-        "scores_input":{"kind":"run_output","run_id":"campaign-scorer","slot":"scores_output"}},5,8)
+        "scores_input":{"kind":"run_output","run_id":"campaign-scorer","slot":"scores_output"}},3,8)
     stage_run("campaign-reverify","recovery","verifier",{
       "run_manifest":{"kind":"artifact","artifact_id":"campaign-verifier-manifest"},
-      "candidate_outputs":[{"kind":"run_output","run_id":"campaign-"+r["run_id"],"slot":"candidate_outputs"} for r in run_specs]},10,8)
+      "candidate_outputs":[{"kind":"run_output","run_id":"campaign-"+r["run_id"],"slot":"candidate_outputs"} for r in run_specs]},3,8)
 
     phase_order=("preflight","campaign","verification","scoring","aggregation","recovery")
     phase_plan=[{"phase_id":p,"run_ids":[row["run_id"] for row in phase_runs if row["phase_id"]==p]} for p in phase_order]
@@ -319,7 +323,8 @@ def build():
     assert checked["preflight_qualification"]["expected_score_bindings"]==expected
     print(json.dumps({"status":"prepared","protocol":str(source),"matrix_bindings":expected,
       "runner_controls_have_training_only":True,"invocation_count":len(phase_runs),
-      "planned_charged_cpu_and_wall_seconds":sum(float(r["max_cpu_seconds"])+3 for r in phase_runs),
+      "planned_charged_cpu_seconds":sum(float(r["max_cpu_seconds"])+float(r.get("max_supervisor_cpu_seconds",research_execution.BOUNDED_SUPERVISOR_CPU_ALLOWANCE_SECONDS)) for r in phase_runs),
+      "planned_charged_wall_seconds":sum(float(r["max_wall_seconds"])+research_execution.BOUNDED_SUPERVISOR_WALL_ALLOWANCE_SECONDS for r in phase_runs),
       "preexisting_receipt_required":False},sort_keys=True))
 
 if __name__=="__main__": build()

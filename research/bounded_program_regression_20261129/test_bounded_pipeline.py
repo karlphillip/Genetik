@@ -43,6 +43,11 @@ def invoke(stage, manifest, *args, success=True):
 
 
 def main():
+    sys.path.insert(0, str(HERE))
+    from bounded_stage import sinusoid_family
+    assert sinusoid_family("sin(2*x0 - 1) + cos((-3)*x0)")
+    assert not sinusoid_family("sin(x0) + x0")
+    assert not sinusoid_family("sin(x0*x0)")
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", type=pathlib.Path)
     parser.add_argument("--benchmark", type=pathlib.Path)

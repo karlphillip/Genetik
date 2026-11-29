@@ -1349,7 +1349,7 @@ class BoundedProgramExecutionTests(unittest.TestCase):
         self.assertIn(b"done", delayed["stdout"])
         self.assertGreaterEqual(delayed["waited_child_cpu_seconds"], 0)
 
-    def test_target_cpu_limit_can_exceed_isolated_supervisor_limit(self):
+    def test_target_cpu_measurement_is_separate_from_supervisor_cpu_budget(self):
         from bounded_process import run_bounded_process
         limits = {"max_cpu_seconds": 5.5, "max_wall_seconds": 8, "max_address_space_bytes": 256*1024*1024,
                   "max_stdin_bytes": 10, "max_output_bytes": 1000, "max_file_bytes": 1000}
@@ -1361,6 +1361,19 @@ class BoundedProgramExecutionTests(unittest.TestCase):
         self.assertGreaterEqual(result["target_cpu_seconds"], 3.0)
         self.assertGreaterEqual(result["waited_child_cpu_seconds"], 3.0)
         self.assertLess(result["supervisor_cpu_seconds"], 3.0)
+
+    def test_isolated_supervisor_can_monitor_a_long_bounded_wait(self):
+        from bounded_process import run_bounded_process
+        limits = {"max_cpu_seconds": 20, "max_wall_seconds": 20,
+                  "max_address_space_bytes": 256*1024*1024,
+                  "max_stdin_bytes": 10, "max_output_bytes": 1000, "max_file_bytes": 1000,
+                  "supervisor_cpu_seconds": 8}
+        result = run_bounded_process(
+            [str(self.python), "-c", "import time; time.sleep(15); print('done')"], b"",
+            {"PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C"}, self.root, limits)
+        self.assertEqual(result["status"], "completed", result.get("harness_diagnostic"))
+        self.assertIn(b"done", result["stdout"])
+        self.assertLess(result["worker_process_tree_cpu_seconds"], 8.0)
 
     def test_target_cpu_exhaustion_remains_distinct_from_supervisor_cpu_limit(self):
         from bounded_process import run_bounded_process

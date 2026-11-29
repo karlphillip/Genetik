@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Pinned descriptor stages for rank-aware fallback synthetic and target runs."""
 import argparse
+import ast
 import csv
 import hashlib
 import json
@@ -8,17 +9,7 @@ import math
 import pathlib
 import tempfile
 
-import importlib.util
-import sys
-
 HERE = pathlib.Path(__file__).resolve().parent
-D7 = HERE.parents[1] / "docs/d7"
-ASSESSOR_PATH = D7 / "assess_results.py"
-spec = importlib.util.spec_from_file_location("genetik_d7_assessor", ASSESSOR_PATH)
-assessor = importlib.util.module_from_spec(spec)
-sys.modules[spec.name] = assessor
-spec.loader.exec_module(assessor)
-
 from pipeline_stage import BENCHMARK, EVALUATION_INPUTS, canonical, digest, execute_search, expression_value, read, write
 
 
@@ -31,6 +22,54 @@ def records(paths):
 
 
 RUN_BINDING = ("run_id", "control_id", "method", "seed")
+
+
+def sinusoid_family(expression):
+    """Recognize a separable expression built from sin/cos of affine x0 terms."""
+    tree = ast.parse(expression, mode="eval")
+    calls = [node for node in ast.walk(tree) if isinstance(node, ast.Call)
+             and isinstance(node.func, ast.Name) and node.func.id in ("sin", "cos")]
+    if not calls:
+        return False
+    for call in calls:
+        if len(call.args) != 1 or not _is_affine_input(call.args[0]):
+            return False
+
+    class ReplaceTrig(ast.NodeTransformer):
+        def visit_Call(self, node):
+            if isinstance(node.func, ast.Name) and node.func.id in ("sin", "cos"):
+                return ast.copy_location(ast.Name(id="_trig_atom", ctx=ast.Load()), node)
+            return self.generic_visit(node)
+
+    reduced = ReplaceTrig().visit(tree)
+    return not any(isinstance(node, ast.Name) and node.id == "x0" for node in ast.walk(reduced))
+
+
+def _is_affine_input(node):
+    if isinstance(node, ast.Name):
+        return node.id == "x0"
+    if isinstance(node, ast.Constant):
+        return type(node.value) in (int, float)
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+        return _is_affine_input(node.operand)
+    if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Sub)):
+        return _is_affine_input(node.left) and _is_affine_input(node.right)
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Mult):
+        return ((_is_constant_expression(node.left) and _is_affine_input(node.right)) or
+                (_is_constant_expression(node.right) and _is_affine_input(node.left)))
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+        return _is_affine_input(node.left) and _is_constant_expression(node.right)
+    return False
+
+
+def _is_constant_expression(node):
+    if isinstance(node, ast.Constant):
+        return type(node.value) in (int, float)
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+        return _is_constant_expression(node.operand)
+    if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Sub, ast.Mult, ast.Div)):
+        return _is_constant_expression(node.left) and _is_constant_expression(node.right)
+    return False
 
 
 def manifest_bindings(manifest):
@@ -117,7 +156,8 @@ def candidate_for(run, controls, temporary, synthetic):
     if expected_sha != training_sha:
         raise ValueError("training artifact checksum mismatch")
     model = execute_search(run["method"], run["seed"], training_csv,
-                           run.get("internal_wall_seconds", 114.0), run.get("population"))
+                           run.get("internal_wall_seconds", 114.0), run.get("population"),
+                           run.get("external_wall_timeout_seconds"))
     result = {
         **{key: run[key] for key in ("run_id", "control_id", "method", "seed")},
         "training_artifact": run.get("training_artifact", artifact_id),
@@ -172,10 +212,8 @@ def verifier(args):
             artifact_id = run.get("training_artifact", artifact_id)
             if candidate["training_sha256"] != training_sha or candidate["training_artifact"] != artifact_id:
                 raise ValueError("candidate training identity mismatch")
-            x = __import__("numpy").asarray([[row["x"]] for row in training_rows], dtype=float)
-            y = __import__("numpy").asarray([row["expected"] for row in training_rows], dtype=float)
-            fn, _, _, _ = assessor.parse_model(candidate["equation"], 1)
-            errors = fn(x) - y
+            errors = [expression_value(candidate["equation"], row["x"]) - row["expected"]
+                      for row in training_rows]
             mse = sum(value * value for value in errors) / len(errors)
             if not math.isclose(mse, candidate["training_mse"], rel_tol=1e-12, abs_tol=1e-12):
                 raise ValueError("independent training verification disagrees with candidate MSE")
@@ -224,34 +262,18 @@ def scorer(args):
         artifact_id = assessment["id"]
         if assessment_sha != assessment["sha256"]:
             raise ValueError("assessment artifact identity mismatch")
-        x = __import__("numpy").asarray([[row["x"]] for row in rows], dtype=float)
-        y = __import__("numpy").asarray([row["expected"] for row in rows], dtype=float)
-        fn, symbolic, _, _ = assessor.parse_model(candidate["equation"], 1)
-        with __import__("numpy").errstate(all="ignore"):
-            predictions = __import__("numpy").asarray(fn(x), dtype=float)
-        if predictions.shape != y.shape or not __import__("numpy").isfinite(predictions).all():
+        predictions = [expression_value(candidate["equation"], row["x"]) for row in rows]
+        if not all(math.isfinite(value) for value in predictions):
             raise ValueError("invalid held-out candidate prediction")
-        predictions = [float(value) for value in predictions]
         squared = [(prediction - row["expected"]) ** 2 for prediction, row in zip(predictions, rows)]
         mse = sum(squared) / len(squared)
-        rms = float(__import__("numpy").sqrt(__import__("numpy").mean(y * y)))
+        rms = math.sqrt(sum(row["expected"] ** 2 for row in rows) / len(rows))
         train_path = (controls[run["control_id"]]["training"]["path"] if controls
                       else run["training_data_path"])
         train_rows, _, _ = read_rows(train_path)
-        train_y = __import__("numpy").asarray([row["expected"] for row in train_rows], dtype=float)
-        target_rms = float(__import__("numpy").sqrt(__import__("numpy").mean(train_y * train_y)))
-        normalized_rmse = float(__import__("numpy").sqrt(mse) / max(rms, __import__("numpy").finfo(float).tiny))
-        x_symbol = __import__("sympy").Symbol("x0", real=True)
-        family = False
-        try:
-            sp = __import__("sympy")
-            simplified = sp.simplify(symbolic)
-            trig_atoms = [atom for atom in simplified.atoms(sp.sin, sp.cos) if x_symbol in atom.free_symbols]
-            if trig_atoms and all(sp.Poly(atom.args[0], x_symbol).degree() <= 1 for atom in trig_atoms):
-                replacements = {atom: sp.Dummy(f"t{i}") for i, atom in enumerate(trig_atoms)}
-                family = x_symbol not in simplified.xreplace(replacements).free_symbols
-        except (sp.PolynomialError, TypeError, ValueError):
-            family = False
+        normalized_rmse = math.sqrt(mse) / max(rms, float.fromhex("0x1.0p-1022"))
+        target_rms = math.sqrt(sum(row["expected"] ** 2 for row in train_rows) / len(train_rows))
+        family = sinusoid_family(candidate["equation"])
         threshold = 1e-6 * max(1.0, target_rms)
         binding = {key: run[key] for key in RUN_BINDING}
         score = {

@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 import pathlib
+import subprocess
 import zlib
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -78,6 +79,15 @@ for task in ("task_A", "task_B"):
     trace_runs = assessment["trace_analysis_by_task"][task]["runs"]
     assert len([r for r in trace_runs if r["fit_record_count"]]) == 4
 assert all(r["method"] == "rational_control" for r in assessment["rows"] if r["run_id"].endswith("rational-control"))
+witness_check = subprocess.run(
+    ["python3", str(ROOT / "verify_retrospective_witness.py")],
+    check=True, capture_output=True, text=True)
+witness_result = read(ROOT / "retrospective-witness-A-96103.json")
+assert witness_result["classification"] == "retrospective real-coefficient witness"
+assert witness_result["generation_zero_fit_stop"] == "minimum_step"
+assert witness_result["generation_zero_loss_attempts"] == 1
+assert witness_result["generation_one_matching_snapshot"] is True
 print(json.dumps({"status": "valid", "target_runs": 8, "controls": 2,
                   "all_target_traces_complete": True,
+                  "retrospective_witness": "A/96103 generation-zero topology exactly capable within bounds",
                   "winner_freeze_sha256": sha(ROOT / "frozen-target-candidates.json")}))

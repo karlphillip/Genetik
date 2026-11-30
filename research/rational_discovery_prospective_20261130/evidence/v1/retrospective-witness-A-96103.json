@@ -1,0 +1,43 @@
+{
+  "classification": "retrospective real-coefficient witness",
+  "coefficient_bounds": "all seven occurrences are within [-8,8]",
+  "coefficient_witness": {
+    "a": "3 - 2*sqrt(3)",
+    "b": "3 + 2*sqrt(3)",
+    "c": "1",
+    "d": "1",
+    "e": "1",
+    "f": "-4",
+    "g": "-1"
+  },
+  "frozen_assessor_historical_witnessed_topology_count": 0,
+  "frozen_binary64_winner": "(((0.0016824308668095709 / x0) + ((-0.73152246175317448) * x0)) + 0.81222173824561528)",
+  "frozen_binary64_winner_heldout_normalized_rmse": 0.05328961592603893,
+  "generation_one_matching_snapshot": true,
+  "generation_zero_expression_unchanged": true,
+  "generation_zero_fit_stop": "minimum_step",
+  "generation_zero_improved": false,
+  "generation_zero_loss_attempts": 1,
+  "generation_zero_training_mse_binary64_recomputed": 0.6714375814477503,
+  "generation_zero_training_mse_trace_rounded": 0.671438,
+  "identity": "exactly (3 - 2*x)/(4 + x)",
+  "interpretation": "Frozen assessor did not establish this witness; the exact retrospective check establishes that this generation-zero topology could express the target within bounds. The frozen binary64 fitted winner and its held-out score are unchanged.",
+  "literal_occurrences_in_order": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g"
+  ],
+  "observed_generation": 0,
+  "original_divisor_after_witness": "4 + x; endpoint values 3 and 5, hence positive on [-1,1]",
+  "original_divisor_count": 1,
+  "pre_fit_tree": "(x0 - ((((-3.3845445049335865) + x0) * (((5.8895605771711104 * (-0.45162516315438506)) * 7.2971384348420685) + x0)) / (((3.2217791763157138 * (-6.5687571525847916)) - x0) * 3.9645280381674475)))",
+  "pre_fit_tree_sha256": "9a6ff648d0a9657afe6271be9dbe3e6ae1f73cf2768f7d939f069eb3ef9b30cf",
+  "seed": 96103,
+  "source_candidate_output_sha256": "a1c66b9520d3899135cb20ed70a07172381ac26971f7ba3fa85f91d7bdcb6205",
+  "source_trace_sha256": "f9e0c2957aa35c5faae16b2b24c434b26d584a587178a2b219c35092f0e103d1",
+  "task": "A"
+}

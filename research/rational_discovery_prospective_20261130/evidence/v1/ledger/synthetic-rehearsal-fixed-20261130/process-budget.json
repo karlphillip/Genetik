@@ -1,0 +1,17 @@
+{
+  "accounting_scope": "program_lifetime",
+  "cpu_seconds_charged": 8.826892,
+  "event_count": 3,
+  "frozen_protocol_sha256": "53b29517427b1d6ba22d595618b7a39f2f367ba23b29a980f3871dc2fb32c5e3",
+  "invocations_reserved": 1,
+  "kind": "bounded_program_ledger",
+  "ledger_head": "e4e804e226a93210c97ad67ea2a4d4607619d9b3a784dc3b12199d46041078bc",
+  "max_lifetime_cpu_seconds": 40,
+  "max_lifetime_invocations": 1,
+  "max_lifetime_wall_seconds": 70,
+  "pending": null,
+  "program_id": "synthetic-rehearsal-fixed-20261130",
+  "qualification_status": "preflight_pending",
+  "schema": 1,
+  "wall_seconds_charged": 3.8965041449991986
+}

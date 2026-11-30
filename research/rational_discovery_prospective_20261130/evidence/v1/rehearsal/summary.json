@@ -1,0 +1,65 @@
+{
+  "bounded_stages": {
+    "aggregate_complete": true,
+    "runs": 4,
+    "scored": 4,
+    "stub_rejection_reasons": {
+      "ordinary_lm": "candidate results must contain exactly one row for each expected task/method pair; got [('A', 'preflight_stub'), ('A', 'rational_control'), ('B', 'ordinary_lm'), ('B', 'rational_control')]",
+      "rational_control": "candidate results must contain exactly one row for each expected task/method pair; got [('A', 'ordinary_lm'), ('A', 'preflight_stub'), ('B', 'ordinary_lm'), ('B', 'rational_control')]"
+    },
+    "verified": 4
+  },
+  "control_exports": {
+    "A": {
+      "denominator": "(1.0 + (0.18750000000000006 * x0))",
+      "equation": "((0.43749999999999994 + (0.6875 * x0)) / (1.0 + (0.18750000000000006 * x0)))",
+      "training_mse": 1.4765462906968809e-33
+    },
+    "B": {
+      "denominator": "((1.0 + ((-1.0932570237470921e-17) * x0)) + (0.35714285714285732 * powi(x0,2)))",
+      "equation": "((0.92857142857142871 + ((-0.4285714285714286) * x0)) / ((1.0 + ((-1.0932570237470921e-17) * x0)) + (0.35714285714285732 * powi(x0,2))))",
+      "training_mse": 1.7119377283442097e-33
+    }
+  },
+  "fixed_work": {
+    "candidate_evaluations": 48,
+    "equation": "(x0 - (-0.3889328364204504))",
+    "fitting_loss_attempts": 225,
+    "lm_arithmetic": 18548,
+    "lm_jacobian_evaluations": 110,
+    "lm_objective_evaluations": 209,
+    "stop": "evaluation_budget",
+    "training_loss_attempts": 225,
+    "training_mse": 0.06151574771185797
+  },
+  "fixed_work_trace_transparent": true,
+  "invalid_fit_records": 5,
+  "off_trace_record_count": 0,
+  "on_trace_record_count": 144,
+  "status": "passed",
+  "trace_byte_boundaries": {
+    "500": {
+      "byte_equal": true,
+      "complete": true,
+      "observed": 500,
+      "retained": 500
+    },
+    "512": {
+      "byte_equal": true,
+      "complete": true,
+      "observed": 512,
+      "retained": 512
+    },
+    "513": {
+      "byte_equal": false,
+      "complete": false,
+      "observed": 513,
+      "retained": 512
+    }
+  },
+  "trace_truncation": {
+    "complete": false,
+    "observed": 18022,
+    "retained": 512
+  }
+}

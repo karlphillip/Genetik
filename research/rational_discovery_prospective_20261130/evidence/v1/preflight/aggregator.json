@@ -1,0 +1,1 @@
+{"preflight_id":"rational-discovery-preflight-v1","runs":[{"control_id":"task_A","method":"preflight_stub","run_id":"preflight-task_A","seed":1},{"control_id":"task_B","method":"preflight_stub","run_id":"preflight-task_B","seed":1}]}

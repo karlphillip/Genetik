@@ -1,0 +1,110 @@
+{
+  "artifacts": [],
+  "command": {
+    "args": [
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/synthetic_rational_pipeline_qualification_20261130/qualify.py",
+      "--output",
+      "/tmp/genetik-rational-prospective-rehearsal-fixed-J4gZY6"
+    ],
+    "environment": {
+      "GENETIK_QUALIFICATION_OUTPUT": "/tmp/genetik-rational-prospective-rehearsal-fixed-J4gZY6",
+      "GENETIK_RATIONAL_BENCHMARK": "/tmp/genetik-rational-prospective-rehearsal-fixed-J4gZY6/genetik-rational-search-v4",
+      "GENETIK_TRACE_SEARCH": "1",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0"
+    },
+    "executable": "/usr/bin/python3.12",
+    "runtime_files": [
+      {
+        "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/synthetic_rational_pipeline_qualification_20261130/qualify.py",
+        "sha256": "87a09350fa21213d5a7a6b76b8894c332d3b55c45d6734a7a0385e507460642d"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/synthetic_rational_pipeline_qualification_20261130/bounded_stage.py",
+        "sha256": "c8fc1f5c77cf2ef523d3a35de40f10c5f19086105f4ef419b4b9b0f334bac01a"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/synthetic_rational_pipeline_qualification_20261130/pipeline_stage.py",
+        "sha256": "f5467b1a481a4a51bace0a1eb70fdd20e7180686506027f919fa32b5df13947d"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/synthetic_rational_pipeline_qualification_20261130/run_genetik_search.cpp",
+        "sha256": "14d6ab0932a712d07ddc6f46393dd8d5b7b555cb170477cd17fe243ab2497725"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/synthetic_rational_pipeline_qualification_20261130/trace-instrumentation.patch",
+        "sha256": "f83064b7912261f90cee084c9a23aeb90b496481e07ac2a1216242ca739224bb"
+      },
+      {
+        "path": "/tmp/genetik-rational-prospective-rehearsal-fixed-J4gZY6/genetik-rational-search-v4",
+        "sha256": "dbe5d4d48623eb5708548a22d8bfea37883761b24f383d4a4c9c0deca9202b86"
+      }
+    ],
+    "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+    "version": "3.12.3"
+  },
+  "kind": "bounded_program",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 20,
+    "max_file_bytes": 16777216,
+    "max_invocations": 1,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 40,
+    "max_total_wall_seconds": 70,
+    "max_wall_seconds": 60
+  },
+  "phase_plan": [
+    {
+      "phase_id": "preflight",
+      "run_ids": []
+    },
+    {
+      "phase_id": "campaign",
+      "run_ids": [
+        "synthetic-rehearsal"
+      ]
+    },
+    {
+      "phase_id": "verification",
+      "run_ids": []
+    },
+    {
+      "phase_id": "scoring",
+      "run_ids": []
+    },
+    {
+      "phase_id": "aggregation",
+      "run_ids": []
+    },
+    {
+      "phase_id": "recovery",
+      "run_ids": []
+    }
+  ],
+  "pipeline_descriptor": null,
+  "program_budget": {
+    "ledger_dir": "/home/karlphillip/workspaces/primeResearcher/Genetik-data/research-runs/rational-discovery-prospective-20261130/process-ledgers/synthetic-rehearsal-fixed-20261130",
+    "max_lifetime_cpu_seconds": 40,
+    "max_lifetime_invocations": 1,
+    "max_lifetime_wall_seconds": 70,
+    "program_id": "synthetic-rehearsal-fixed-20261130"
+  },
+  "protocol_id": "synthetic-rehearsal-fixed-20261130",
+  "runs": [
+    {
+      "max_cpu_seconds": 20,
+      "max_supervisor_cpu_seconds": 8,
+      "max_wall_seconds": 60,
+      "phase_id": "campaign",
+      "run_id": "synthetic-rehearsal",
+      "stdin_artifact": null
+    }
+  ],
+  "schema": 1,
+  "source_commit": "97061db2102617116952852fc2e43953fcb5aee9"
+}

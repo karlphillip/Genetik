@@ -2,12 +2,14 @@
 """Pinned descriptor stages for rank-aware fallback synthetic and target runs."""
 import argparse
 import ast
+import base64
 import csv
 import hashlib
 import json
 import math
 import pathlib
 import tempfile
+import zlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 from pipeline_stage import BENCHMARK, EVALUATION_INPUTS, canonical, digest, execute_search, expression_value, read, write
@@ -170,6 +172,10 @@ def candidate_for(run, controls, temporary, synthetic):
                                run.get("external_wall_timeout_seconds"),
                                run.get("max_evaluations"),
                                run.get("trace_capture_limit_bytes"))
+    trace_records = 0
+    if model.get("trace_compressed_b64"):
+        trace_records = sum(line.startswith(b"TRACE_") for line in
+                            zlib.decompress(base64.b64decode(model["trace_compressed_b64"])).splitlines())
     result = {
         **{key: run[key] for key in ("run_id", "control_id", "method", "seed")},
         "training_artifact": run.get("training_artifact", artifact_id),
@@ -187,6 +193,7 @@ def candidate_for(run, controls, temporary, synthetic):
         "process_wall_seconds": model["wall_seconds"],
         "trace_compressed_b64": model.get("trace_compressed_b64", ""),
         "trace_bytes_observed": model.get("trace_bytes_observed", 0),
+        "trace_record_count": trace_records,
         "trace_bytes_retained": model.get("trace_bytes_retained", 0),
         "trace_complete": model.get("trace_complete", True),
         "process_status": model.get("process_status", "completed"),

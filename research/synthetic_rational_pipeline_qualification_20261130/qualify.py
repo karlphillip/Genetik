@@ -11,6 +11,35 @@ os.environ["GENETIK_RATIONAL_BENCHMARK"] = str(BIN)
 sys.path.insert(0, str(HERE))
 from pipeline_stage import execute_search, expression_value, read, write
 
+EXPECTED_STAGE_PAIRS = {(task, method) for task in ("A", "B")
+                        for method in ("ordinary_lm", "rational_control")}
+
+
+def validate_stage_results(manifest, candidates, verified, scores, training_files):
+    """Validate real method evidence without trusting the manifest's method list."""
+    expected = EXPECTED_STAGE_PAIRS
+    def pairs(rows):
+        return [(row.get("control_id"), row.get("method")) for row in rows]
+    for label, rows in (("candidate", candidates), ("verified", verified), ("score", scores)):
+        actual = pairs(rows)
+        if len(actual) != 4 or set(actual) != expected or len(set(actual)) != 4:
+            raise AssertionError(f"{label} results must contain exactly one row for each expected task/method pair; got {actual}")
+    by_pair = {(row["control_id"], row["method"]): row for row in candidates}
+    for task, method in expected:
+        row = by_pair[(task, method)]
+        if method == "ordinary_lm":
+            if row.get("process_status") != "completed" or row.get("work", {}).get("candidate_evaluations") != 48 or row.get("trace_record_count", 0) <= 0:
+                raise AssertionError(f"{task}/{method} lacks configured evaluations or real search execution evidence")
+        elif method == "rational_control":
+            public = row.get("public_model_predictions")
+            if not public or len(public) != 9:
+                raise AssertionError(f"{task}/{method} lacks public-model predictions")
+            rows = read(training_files[task])["rows"]
+            xs = [r["x"] if "x" in r else r["inputs"][0] for r in rows]
+            independent = [expression_value(row["equation"], x) for x in xs]
+            if len(public) != len(independent) or not all(math.isclose(a, b, rel_tol=1e-12, abs_tol=1e-12) for a, b in zip(public, independent)):
+                raise AssertionError(f"{task}/{method} exported quotient disagrees with public-model predictions")
+
 
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -155,17 +184,29 @@ def main():
     invoke([sys.executable,stage,"scorer","--manifest",str(manifest),"--candidate-output",str(runner_out),"--verified-output",str(verifier_out),"--assessment-bundle",str(assessment_bundle),"--output",str(scorer_out)],env)
     invoke([sys.executable,stage,"aggregator","--manifest",str(manifest),"--scores-input",str(scorer_out),"--output",str(aggregate_out)],env)
     candidates, verified, scores, aggregate = map(read,(runner_out,verifier_out,scorer_out,aggregate_out))
-    assert len(candidates)==len(verified)==len(scores)==4 and aggregate["complete"] is True
+    assert aggregate["complete"] is True
     assert all(row["status"]=="verified" for row in verified)
-    for row in candidates:
-        if row["method"]=="rational_control":
-            assert row["equation"] and len(row["public_model_predictions"])==9
+    training_files = {task: data/f"{task}-training.json" for task in ("A", "B")}
+    validate_stage_results(read(manifest), candidates, verified, scores, training_files)
+    # Negative regressions: a staged candidate substituted by a stub method
+    # must be rejected even if ordinary package stages can verify and score it.
+    stub_rejections = {}
+    for method in ("ordinary_lm", "rational_control"):
+        mutated = [dict(row) for row in candidates]
+        target = next(row for row in mutated if row["control_id"] == "A" and row["method"] == method)
+        target["method"] = "preflight_stub"
+        try:
+            validate_stage_results(read(manifest), mutated, verified, scores, training_files)
+        except AssertionError as exc:
+            stub_rejections[method] = str(exc)
+        else:
+            raise AssertionError(f"{method} preflight_stub substitution unexpectedly passed")
     print(json.dumps({"status":"passed","fixed_work_trace_transparent":True,
         "fixed_work":{k:on[k] for k in keys},"invalid_fit_records":trace.count("loss=invalid"),
         "off_trace_record_count":len(off_trace_records),"on_trace_record_count":len(on_trace_records),
         "trace_byte_boundaries":boundary_results,
         "trace_truncation":{"observed":truncated["trace_bytes_observed"],"retained":truncated["trace_bytes_retained"],"complete":truncated["trace_complete"]},
         "control_exports":{t:{"equation":m["equation"],"denominator":m["denominator_expression"],"training_mse":m["training_mse"]} for t,m in control_records.items()},
-        "bounded_stages":{"runs":len(runs),"verified":len(verified),"scored":len(scores),"aggregate_complete":aggregate["complete"]}},sort_keys=True))
+        "bounded_stages":{"runs":len(runs),"verified":len(verified),"scored":len(scores),"aggregate_complete":aggregate["complete"],"stub_rejection_reasons":stub_rejections}},sort_keys=True))
 
 if __name__=="__main__": main()

@@ -60,3 +60,28 @@ The independent package verification applies to this new synthetic package. The 
 ## Recommendation
 
 The observed engineering defect was trace handling: invalid-fitness formatting could abort a run, and bounded live capture did not preserve all bytes at or below its cap. The qualified changes address those failures and fix rational-control serialization. Keep production defaults unchanged. No target search is authorized by this qualification.
+# Focused stage qualification correction
+
+The stage check now derives the expected matrix independently of the input
+manifest: ordinary_lm and rational_control on each of synthetic tasks A and B.
+Candidate, verification, and score outputs must each contain exactly one row
+for every pair. Stub, missing, duplicate, and unexpected rows are rejected.
+
+Ordinary rows must report a completed real process, all 48 configured
+candidate evaluations, and captured search trace bytes. Rational-control rows
+retain the public model predictions, which are checked against independent
+evaluation of the exported quotient on the training inputs. Recovery quality
+is not part of the ordinary-search acceptance rule.
+
+The genuine four-row staged run passed. Replacing A/ordinary_lm with
+preflight_stub failed because the expected pair was absent and an unexpected
+stub pair appeared. Replacing A/rational_control with preflight_stub failed
+for the same pair-set reason.
+
+Replay from a newly created empty output directory completed the real search
+and rational-control stage commands, verifier, scorer, aggregator, and final
+bounded package verification. The verifier returned `valid` with protocol
+SHA256 `00821be10ab976c7190504cd816c6690e6aa359567187463b2d8f7df94426854`.
+The synthetic off/on trace, byte-boundary, truncation-survival, and exporter
+regressions also passed. This correction ran synthetic inputs only; it did not
+run target searches or modify the earlier #85 package or ledger.

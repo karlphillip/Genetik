@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Synthetic-only regression for trace transparency, control export and bounded stages."""
+import base64, hashlib, json, math, os, pathlib, subprocess, sys, tempfile, zlib
+
+HERE = pathlib.Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+OUT = REPO.parents[3] / "Genetik-data/research-runs/synthetic-rational-pipeline-qualification-20261130/package-output"
+BIN = OUT / "genetik-rational-search-v4"
+os.environ["GENETIK_RATIONAL_BENCHMARK"] = str(BIN)
+os.environ["GENETIK_TRACE_SEARCH"] = "1"
+sys.path.insert(0, str(HERE))
+from pipeline_stage import execute_search, expression_value, read, write
+
+
+def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def invoke(argv, env=None):
+    return subprocess.run(argv, cwd=REPO, env=env, text=True, capture_output=True, check=True)
+
+def main():
+    data = OUT / "data"
+    # Fixed-work ordinary search: trace off/on must not affect search semantics.
+    training_csv = data / "A-training.csv"
+    cmd = [str(BIN), "ordinary_lm", "121", str(training_csv), "30", "12", "48"]
+    off = json.loads(invoke(cmd, {**os.environ, "GENETIK_TRACE_SEARCH": ""}).stdout)
+    on_proc = invoke(cmd, {**os.environ, "GENETIK_TRACE_SEARCH": "1"})
+    on = json.loads(on_proc.stdout)
+    trace = on_proc.stderr
+    keys = ("equation", "training_mse", "candidate_evaluations", "training_loss_attempts",
+            "fitting_loss_attempts", "lm_objective_evaluations", "lm_jacobian_evaluations",
+            "lm_arithmetic", "stop")
+    assert all(on[key] == off[key] for key in keys)
+    assert on["candidate_evaluations"] == 48 and "loss=invalid" in trace
+    assert "TRACE_POP generation=" in trace and "adapter_error=" not in trace
+
+    # Capture is capped while draining the live process; truncation is explicit.
+    env = {**os.environ, "GENETIK_RATIONAL_BENCHMARK": str(BIN), "GENETIK_TRACE_SEARCH": "1"}
+    truncated = execute_search("ordinary_lm", 121, training_csv, 30, 12,
+                               max_evaluations=48, capture_limit=512)
+    retained = zlib.decompress(base64.b64decode(truncated["trace_compressed_b64"]))
+    assert truncated["process_status"] == "completed" and truncated["equation"]
+    assert truncated["trace_complete"] is False
+    assert truncated["trace_bytes_retained"] <= 512 and b"TRACE_CAPTURE_TRUNCATED" in retained
+
+    # Real rational control executable; compare public Model::predict with the
+    # once-exported complete expression. The old extra-division text must fail.
+    control_records = {}
+    for task in ("A", "B"):
+        training = data / f"{task}-training.csv"
+        raw = invoke([str(BIN), "rational_control", "7", str(training), "30"]).stdout
+        model = json.loads(raw)
+        assert model["equation"] and "x0" in model["denominator_expression"]
+        rows = [line.strip().split(",") for line in training.read_text().splitlines()[1:]]
+        xs, ys = [float(row[0]) for row in rows], [float(row[1]) for row in rows]
+        exported = [expression_value(model["equation"], x) for x in xs]
+        public = model["public_model_predictions"]
+        assert len(public) == len(exported)
+        assert all(math.isclose(a,b,rel_tol=1e-12,abs_tol=1e-12) for a,b in zip(exported,public))
+        mse = sum((a-b)**2 for a,b in zip(exported,ys))/len(xs)
+        assert math.isclose(mse, model["training_mse"], rel_tol=1e-10, abs_tol=1e-18)
+        old_double_division = f"({model['equation']}) / ({model['denominator_expression']})"
+        old = [expression_value(old_double_division,x) for x in xs]
+        old_mse = sum((a-b)**2 for a,b in zip(old,ys))/len(xs)
+        assert not math.isclose(old_mse, model["training_mse"], rel_tol=1e-8, abs_tol=1e-12)
+        control_records[task] = model
+
+    # Exercise actual bounded-stage CLI commands with both methods and both tasks.
+    controls, runs = [], []
+    for task in ("A", "B"):
+        target = (lambda x: (1+2*x)/(2+x)) if task == "A" else (lambda x: (1+2*x)/(2+x*x))
+        train_path, assess_path = data/f"{task}-training.json", data/f"{task}-assessment.json"
+        train_rows = [{"x":x,"expected":target(x)} for x in (-1,-.75,-.5,-.25,0,.25,.5,.75,1)]
+        assess_rows = [{"x":x,"expected":target(x)} for x in (-.875,-.625,-.375,-.125,.125,.375,.625,.875)]
+        write(train_path,{"id":f"synthetic-{task}-training","rows":train_rows})
+        write(assess_path,{"id":f"synthetic-{task}-assessment","rows":assess_rows})
+        controls.append({"id":task,"training":{"id":f"synthetic-{task}-training","path":str(train_path)},
+                         "assessment":{"id":f"synthetic-{task}-assessment","path":str(assess_path),"sha256":digest(assess_path)}})
+        for method in ("ordinary_lm","rational_control"):
+            runs.append({"run_id":f"synthetic-{task}-{method}","control_id":task,"method":method,
+                         "seed":121,"training_artifact":f"synthetic-{task}-training",
+                         "training_sha256":digest(train_path),"assessment_artifact":f"synthetic-{task}-assessment",
+                         "assessment_sha256":digest(assess_path),"internal_wall_seconds":30,
+                         "population":12,"max_evaluations":48 if method=="ordinary_lm" else None,
+                         "trace_capture_limit_bytes":1024})
+    bundle = {"controls":{c["id"]:c["assessment"] for c in controls}}
+    manifest = data/"manifest.json"; assessment_bundle=data/"assessment-bundle.json"
+    write(manifest,{"preflight_id":"synthetic-rational-stage-qualification","controls":controls,"runs":runs})
+    write(assessment_bundle,bundle)
+    env.update({"GENETIK_TRACE_SEARCH":"1"})
+    runner_out, verifier_out, scorer_out, aggregate_out = [data/name for name in
+        ("candidates.json","verified.json","scores.json","aggregate.json")]
+    stage = str(HERE/"bounded_stage.py")
+    invoke([sys.executable,stage,"runner","--manifest",str(manifest),"--output",str(runner_out)],env)
+    invoke([sys.executable,stage,"verifier","--manifest",str(manifest),"--candidate-output",str(runner_out),"--output",str(verifier_out)],env)
+    invoke([sys.executable,stage,"scorer","--manifest",str(manifest),"--candidate-output",str(runner_out),"--verified-output",str(verifier_out),"--assessment-bundle",str(assessment_bundle),"--output",str(scorer_out)],env)
+    invoke([sys.executable,stage,"aggregator","--manifest",str(manifest),"--scores-input",str(scorer_out),"--output",str(aggregate_out)],env)
+    candidates, verified, scores, aggregate = map(read,(runner_out,verifier_out,scorer_out,aggregate_out))
+    assert len(candidates)==len(verified)==len(scores)==4 and aggregate["complete"] is True
+    assert all(row["status"]=="verified" for row in verified)
+    for row in candidates:
+        if row["method"]=="rational_control":
+            assert row["equation"] and len(row["public_model_predictions"])==9
+    print(json.dumps({"status":"passed","fixed_work_trace_transparent":True,
+        "fixed_work":{k:on[k] for k in keys},"invalid_fit_records":trace.count("loss=invalid"),
+        "trace_truncation":{"observed":truncated["trace_bytes_observed"],"retained":truncated["trace_bytes_retained"],"complete":truncated["trace_complete"]},
+        "control_exports":{t:{"equation":m["equation"],"denominator":m["denominator_expression"],"training_mse":m["training_mse"]} for t,m in control_records.items()},
+        "bounded_stages":{"runs":len(runs),"verified":len(verified),"scored":len(scores),"aggregate_complete":aggregate["complete"]}},sort_keys=True))
+
+if __name__=="__main__": main()

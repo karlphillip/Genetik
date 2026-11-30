@@ -1,0 +1,17 @@
+{
+  "accounting_scope": "program_lifetime",
+  "cpu_seconds_charged": 97.11981,
+  "event_count": 32,
+  "frozen_protocol_sha256": "b2942e1c3264b39fb85f4dd97eef2c833f672399f7b60fad4cb9de828b0be0be",
+  "invocations_reserved": 15,
+  "kind": "bounded_program_ledger",
+  "ledger_head": "f074ed31ec72fa7f920bae2a36fee49bfd42dfaa951ea984c08da55c24c75edd",
+  "max_lifetime_cpu_seconds": 2200,
+  "max_lifetime_invocations": 18,
+  "max_lifetime_wall_seconds": 2100,
+  "pending": null,
+  "program_id": "rational-discovery-diagnosis-20261130",
+  "qualification_status": "qualified",
+  "schema": 1,
+  "wall_seconds_charged": 48.156267541926354
+}

@@ -6,7 +6,10 @@ This study is frozen at base 97061db2102617116952852fc2e43953fcb5aee9. Build the
     mkdir -p "$OUT/source2"
     cp -a genetik "$OUT/source2/genetik"
     patch -p1 -d "$OUT/source2" < "$OUT/trace-instrumentation.patch"
-    g++ -std=c++20 -O1 -fno-fast-math -ffp-contract=off -pthread       -DGENETIK_RATIONAL_TRACE=1 -I "$OUT/source2/genetik"       "$OUT/run_genetik_search.cpp" -o "$OUT/genetik-rational-search"
+    mkdir -p out/runs/rational-discovery-prospective-20261130
+    g++ -std=c++20 -O1 -fno-fast-math -ffp-contract=off -pthread -DGENETIK_RATIONAL_TRACE=1 -I "$OUT/source2/genetik" "$OUT/run_genetik_search.cpp" -o out/runs/rational-discovery-prospective-20261130/genetik-rational-search
+
+The frozen protocol path inside the evidence tree is a symlink to this ignored build output. Its exact SHA-256 is recorded in freeze-record.json; the executable is not checked in.
 
 Preparation generated the shared noiseless CSVs, hashes, ten training-only runner manifests, held-out-only scorer bindings, protocol, and study freeze record before any target invocation. The frozen generator and assessor sources, their SHA-256 identities, splits, seed matrix, settings, and program digest are recorded in freeze-record.json, protocol-source.json, and study-protocol.json.
 

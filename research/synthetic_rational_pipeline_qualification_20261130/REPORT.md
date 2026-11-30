@@ -1,25 +1,62 @@
 # Synthetic rational pipeline qualification
 
-Engineering branch base: freshly fetched `origin/main` at `50024c2c298204a751395233fb50cd406bc7a8b9` (contains PR #84 merge). Worktree: `out/worktrees/synthetic-rational-pipeline-fix-20261130`. Branch: `fix/synthetic-rational-pipeline-fix-20261130`.
+## Scope and provenance
 
-Scope is synthetic qualification only. No target search or production default was changed. The temporary trace instrumentation is applied only to a disposable copy of the headers for the qualification binary.
+This is synthetic engineering qualification only. No target benchmark or production default was changed. The temporary trace instrumentation was applied only to a disposable copy of tracked `genetik/` headers.
 
-## Results
+The current replay started from freshly fetched `origin/main` at `d70ae0c04dca6fe7506cc2b01b8b574ba745c87f`, the merge commit for evidence PR #85. The engineering branch incorporates that main tip. The new output directory was created empty and selected by the caller; fixtures were created before any program read the CSVs. The checked-in recipe copies tracked headers, applies the saved patch, builds, creates fixtures, runs the focused executable checks, then runs the outer bounded package.
 
-- **Before:** all eight #85 target processes exited while tracing an invalid fit because the trace formatted `Fitness::score()` without checking validity. The original #85 preflight also used `preflight_stub` for both entries, so it covered stage wiring only.
-- **After, invalid-fit behavior:** the trace emits `invalid` when fitness is not valid. A fixed-work run (seed 121, population 12, 48 candidate evaluations) encountered five invalid fit records, continued through generation 3, and returned `(x0 - (-0.30683020683019679))` with training MSE `0.039011982441515852`.
-- **Trace transparency:** tracing on and off returned identical equation, score, candidate evaluations (48), training-loss attempts (335), fitting-loss attempts (335), LM objective evaluations (322), Jacobian evaluations (137), arithmetic count (25982), and `evaluation_budget` stop.
-- **Bounded capture:** with a 512-byte live capture cap, the process completed and returned its winner; 16,048 trace bytes were observed, 512 retained, and `trace_complete=false` with an explicit truncation marker.
-- **Rational exporter:** the control now exports `Model::expression` once, since that is already the complete quotient used by `Model::predict`. It retains the auxiliary denominator as a diagnostic field only. On synthetic A and B controls, exported-equation predictions matched public-model predictions; recomputed training MSE matched the model MSE (both zero in these fixtures). Reconstructing the former `(expression)/(denominatorExpression)` output failed the MSE check.
-- **Real package stages:** ordinary search and rational control for each synthetic task were run through the real `bounded_stage.py` runner, verifier, scorer, and aggregator command-line stages. All four candidates verified, all four scored, and the aggregate was complete.
-- **Outer bounded package:** the disposable package was frozen and run through `scripts/research_execution.py`; `verify-program` returned `valid`. Protocol SHA256: `181857a6340b1b7b9c3c8af7bbf1c518b7e3d9ef6e05f9484937b13817ff01f5`. One invocation charged 8.685972 CPU seconds and 3.754792369 wall seconds, including supervisor allowance. The final process status was completed, with no timeout, memory limit, or output limit. Its runtime manifest pins the qualification executable, runner, scorer, and sources.
+The new synthetic controls are deliberately distinct from #85's rational targets:
 
-The reproducible output directory is `Genetik-data/research-runs/synthetic-rational-pipeline-qualification-20261130/package-output/`. Rebuild with the command in `BUILD-RECIPE.md`; run `PYTHONDONTWRITEBYTECODE=1 python3 research/synthetic_rational_pipeline_qualification_20261130/qualify.py` for focused checks, followed by `PYTHONDONTWRITEBYTECODE=1 python3 research/synthetic_rational_pipeline_qualification_20261130/package_qualification.py` to freeze, execute, and verify the bounded package. Both runs use only the generated synthetic fixtures.
+- A: `(0.7 + 1.1*x) / (1.6 + 0.3*x)`
+- B: `(1.3 - 0.6*x) / (1.4 + 0.5*x*x)`
 
-## Closed #85 evidence package
+The earlier four staged qualification cases in the first #86 version reused the #85 equations `(1+2*x)/(2+x)` and `(1+2*x)/(2+x*x)` with a different grid and seed. Those first receipts and package outputs are preserved. The present replay uses the equations above and a fresh output directory.
 
-The #85 report and PR description now state that both original preflight entries used `preflight_stub`; frozen receipts and scientific outputs were not rerun or rewritten. Its original frozen protocol names independent-assessor source SHA256 `879045e611ad532cda29f8ba56177c96f79c129680a0680370d859551066b6da`. That source file is absent from the retained worktree and all available Git objects; only the later assessor source and historical assessor outputs remain. The exact freeze-time assessor bytes therefore could not be supplied to reverify that older package. No substitute was passed off as those bytes. The synthetic qualification package above was separately frozen with its current stage/scorer bytes pinned and verified successfully.
+## Trace transparency
+
+A fixed-work ordinary search (seed 121, population 12, 48 candidate evaluations) was run with `GENETIK_TRACE_SEARCH` absent and enabled. The off process emitted zero `TRACE_` records to stderr. The on process emitted 144 trace records, including five invalid-fitness records, then published the next population and returned a winner. Both processes exited successfully.
+
+| Result | Trace off | Trace on |
+|---|---:|---:|
+| Returned equation | `(x0 - (-0.3889328364204504))` | same |
+| Training MSE | 0.061515747711857971 | same |
+| Candidate evaluations | 48 | 48 |
+| Training loss attempts | 225 | 225 |
+| Fitting loss attempts | 225 | 225 |
+| LM objective evaluations | 209 | 209 |
+| LM Jacobian evaluations | 110 | 110 |
+| LM arithmetic | 18548 | 18548 |
+| Stop reason | `evaluation_budget` | same |
+| Process status | completed (exit 0) | completed (exit 0) |
+| Trace records on stderr | 0 | 144 (5 invalid-fitness records) |
+
+Thus trace output is off when the variable is absent, invalid fitness is reported without terminating search, and tracing did not change the winner, score, or search-work counters.
+
+## Live trace capture boundaries
+
+The runner's live Popen/selector collector was exercised with deterministic stderr payloads and a 512-byte cap:
+
+| Emitted | Observed | Retained | Complete | Byte-for-byte |
+|---:|---:|---:|:---:|:---:|
+| 500 | 500 | 500 | yes | yes |
+| 512 | 512 | 512 | yes | yes |
+| 513 | 513 | 512 | no; explicit `TRACE_CAPTURE_TRUNCATED` marker | no, as expected |
+
+The existing winner-survives-truncation check also completed: the search returned its equation while reporting 18,022 trace bytes observed, 512 retained, and incomplete coverage.
+
+## Rational-control export
+
+The real rational-control executable ran on both synthetic training CSVs. It exports the complete `Model::expression` exactly once; the denominator remains an auxiliary diagnostic field. For A, exported-equation predictions matched the public model and recomputed training MSE was `1.48e-33`. For B, predictions matched and recomputed MSE was `1.71e-33`. The former double-division expression `(expression)/(denominatorExpression)` fails the MSE comparison on these nonconstant-denominator controls.
+
+## Bounded campaign stages and package verification
+
+On the fresh fixtures, both `ordinary_lm` and `rational_control` ran through the real bounded package runner, verifier, scorer, and aggregator. Four candidates were emitted, all four verified and scored, and the aggregate reported complete.
+
+The disposable outer package was frozen, executed, and checked by `scripts/research_execution.py` `verify-program`. Final status: `valid`. Protocol SHA256: `16738eec1cae721ae81a4e3e68dba51e6d9a4cc49711a650da4b03767262db5e`. One invocation charged 8.803041 CPU seconds and 3.8715151110081933 wall seconds including supervisor allowance; it completed without timeout, CPU, memory, or output limit. Output directory used for this replay: `/tmp/genetik-synthetic-rational-replay-final-coLNYo`.
+
+The independent package verification applies to this new synthetic package. The historical #85 freeze-time assessor source SHA256 remains `879045e611ad532cda29f8ba56177c96f79c129680a0680370d859551066b6da`; those exact bytes remain unavailable in the retained worktree and Git objects, so the historical package still cannot be reverified against its pinned assessor bytes. This synthetic replay does not alter or replace the closed #85 package, ledger, or receipts.
 
 ## Recommendation
 
-The first observed failure was tracing: unchecked score formatting converted an invalid-fit diagnostic into process termination. Keep this trace fix in the engineering qualification tooling and leave production search defaults unchanged. Rerun the rational target study only after the original frozen package provenance gap is addressed or a new study is separately authorized.
+The observed engineering defect was trace handling: invalid-fitness formatting could abort a run, and bounded live capture did not preserve all bytes at or below its cap. The qualified changes address those failures and fix rational-control serialization. Keep production defaults unchanged. No target search is authorized by this qualification.

@@ -97,12 +97,9 @@ def execute_search(method, seed, training_csv, wall_seconds=0.4, population=None
     cap = capture_limit if capture_limit is not None else int(env.get("GENETIK_TRACE_CAPTURE_LIMIT", 8 * 1024 * 1024))
     if cap < 256:
         raise ValueError("trace capture limit must be at least 256 bytes")
-    head_limit = min(7 * 1024 * 1024, max(1, cap * 7 // 8))
     marker = b"\nTRACE_CAPTURE_TRUNCATED\n"
-    tail_limit = max(1, cap - head_limit - len(marker))
-    if head_limit + tail_limit + len(marker) > cap:
-        head_limit = max(1, cap - tail_limit - len(marker))
-    head, tail = bytearray(), bytearray()
+    captured = bytearray()
+    truncated = False
     observed_count = 0
     stdout = bytearray()
     child_before = resource.getrusage(resource.RUSAGE_CHILDREN)
@@ -134,14 +131,13 @@ def execute_search(method, seed, training_csv, wall_seconds=0.4, population=None
                         stdout.extend(chunk[:1024 * 1024 - len(stdout)])
                 else:
                     observed_count += len(chunk)
-                    if len(head) < head_limit:
-                        take = min(len(chunk), head_limit - len(head))
-                        head.extend(chunk[:take])
-                        chunk = chunk[take:]
-                    if chunk:
-                        tail.extend(chunk)
-                        if len(tail) > tail_limit:
-                            del tail[:-tail_limit]
+                    if not truncated:
+                        remaining = cap - len(captured)
+                        captured.extend(chunk[:remaining])
+                        if len(chunk) > remaining:
+                            truncated = True
+                            del captured[max(0, cap - len(marker)):]
+                            captured.extend(marker)
         return_code = proc.wait(timeout=2)
     finally:
         selector.close()
@@ -162,13 +158,12 @@ def execute_search(method, seed, training_csv, wall_seconds=0.4, population=None
                     "ordinary_singular_stops": 0, "fallback_attempts": 0,
                     "fits_improved": 0, "stop": "no_model",
                     "cpu_seconds": None, "wall_seconds": None}
-    trace_complete = observed_count <= cap
-    captured = bytes(head + (marker + tail if not trace_complete else tail))
+    trace_complete = not truncated
     measured["process_status"] = "timeout" if timed_out else "completed" if return_code == 0 else f"exit_{return_code}"
     if measured.get("cpu_seconds") is None: measured["cpu_seconds"] = child_cpu
     if measured.get("wall_seconds") is None: measured["wall_seconds"] = wall_elapsed
     measured["process_error"] = captured[-8192:].decode("utf-8", errors="replace") if return_code else ""
-    measured["trace_compressed_b64"] = base64.b64encode(zlib.compress(captured, 9)).decode("ascii")
+    measured["trace_compressed_b64"] = base64.b64encode(zlib.compress(bytes(captured), 9)).decode("ascii")
     measured["trace_bytes_observed"] = observed_count
     measured["trace_bytes_retained"] = len(captured)
     measured["trace_complete"] = trace_complete

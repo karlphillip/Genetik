@@ -1,0 +1,67 @@
+{
+  "command": [
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/research/offset_fallback_confirmation_20261129/bounded_stage.py",
+    "scorer",
+    "--manifest",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/rehearsal/preflight/scorer.json",
+    "--candidate-output",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/rehearsal/frozen/runs/preflight-runner/outputs/candidate_outputs.json",
+    "--verified-output",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/rehearsal/frozen/runs/preflight-verifier/outputs/verified_receipts.json",
+    "--assessment-bundle",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/rehearsal/preflight/assessment-bundle.json",
+    "--output",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/rehearsal/frozen/runs/preflight-scorer/outputs/scores_output.json"
+  ],
+  "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+  "input_slot_hashes": {
+    "assessment_bundle": "bee27246b509f7ce5affd314dafe7f693c23848f28428dcbbe15638e60e28bcd",
+    "candidate_outputs": "c0f3fd8ba5c4bddccdf8be4267b7befc1d8d0b708658aea294b544957ce5535a",
+    "run_manifest": "1e38fcbce16afaf2c4bca647a2193fcaafe360b1ae05a750f94d9c2efcea3b04",
+    "verified_receipts": "598238c0cf6d064120dbc215032085dbd423c53cff03ae07cf36edc437309f9d"
+  },
+  "input_slot_paths": {
+    "assessment_bundle": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/rehearsal/preflight/assessment-bundle.json",
+    "candidate_outputs": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/rehearsal/frozen/runs/preflight-runner/outputs/candidate_outputs.json",
+    "run_manifest": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/rehearsal/preflight/scorer.json",
+    "verified_receipts": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/rehearsal/frozen/runs/preflight-verifier/outputs/verified_receipts.json"
+  },
+  "invocation_id": "000003-fe860adf92f74c7db7c2985b75020f10",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 117,
+    "max_file_bytes": 16777216,
+    "max_invocations": 24,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 2200,
+    "max_total_wall_seconds": 2100,
+    "max_wall_seconds": 117
+  },
+  "max_supervisor_cpu_seconds": 3.0,
+  "output_slot_paths": {
+    "scores_output": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/rehearsal/frozen/runs/preflight-scorer/outputs/scores_output.json"
+  },
+  "phase_id": "preflight",
+  "protocol_sha256": "3ce11b707d7f5b270ef896c366680f835e5acd9cd5f8be1c2d65fcdae435b7fb",
+  "reserved_at_unix_ns": 1795989857493857625,
+  "run_id": "preflight-scorer",
+  "runtime_files": [
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/research/offset_fallback_confirmation_20261129/bounded_stage.py",
+      "sha256": "e240b5aba98b7317cdb10f4c49ef636f83a97320d3f5d58bd361a21cf1ddda53"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/research/offset_fallback_confirmation_20261129/pipeline_stage.py",
+      "sha256": "4a257afb7d9ff32a8bb9e73259cc40b7f51c135e964c6898818dd6515fdfd103"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/worktrees/offset-fallback-confirmation-20261129/out/offset-fallback-confirmation-20261129/genetik-rank-fallback",
+      "sha256": "26fd014e0e858dc986c6b60f35142249b9598f430cf4f7b573b9abd8d24466bb"
+    }
+  ],
+  "stage_id": "scorer",
+  "stdin_artifact": null,
+  "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

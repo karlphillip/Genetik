@@ -1,0 +1,17 @@
+{
+  "accounting_scope": "program_lifetime",
+  "cpu_seconds_charged": 1435.320252,
+  "event_count": 50,
+  "frozen_protocol_sha256": "6eb1b46e4c588c779e40e09ba15bf4db3eb0e86aeef81d7a35e2e72255684106",
+  "invocations_reserved": 24,
+  "kind": "bounded_program_ledger",
+  "ledger_head": "3387906341fa1e5a557532211256af41ed01ec2c9cf82f1cb106df83bf190fbe",
+  "max_lifetime_cpu_seconds": 2200,
+  "max_lifetime_invocations": 24,
+  "max_lifetime_wall_seconds": 2100,
+  "pending": null,
+  "program_id": "offset-fallback-confirmation-20261129",
+  "qualification_status": "qualified",
+  "schema": 1,
+  "wall_seconds_charged": 1359.9005494049052
+}

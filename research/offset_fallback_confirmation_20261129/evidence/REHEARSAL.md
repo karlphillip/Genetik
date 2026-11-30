@@ -1,0 +1,5 @@
+# Synthetic package rehearsal
+
+The disposable rehearsal used task A = x and task B = x² with the same 13/14 split sizes and four paired seeds. It used the frozen bounded-program runner, verifier, campaign scorer with both task assessment bundles, aggregator, and final package verifier. All 24 planned invocations completed; final `verify-program` returned `valid`. The campaign scorer recorded 16 results and both assessment control IDs. No target equations or target search outputs were used by this rehearsal.
+
+A separate early rehearsal attempt was refused before campaign reservation because the preflight stages had not yet been qualified; the stages were then independently checked and `qualify_program` recorded successful qualification. That refusal consumed no campaign invocation. A later trial of the generic scientific-pipeline wrapper rejected the package's builder spec because it was not bound in that wrapper's protocol schema. The #83 bounded-program path's own frozen synthetic qualification was used for this package, and the successful full rehearsal is preserved in `synthetic-rehearsal-v1`.

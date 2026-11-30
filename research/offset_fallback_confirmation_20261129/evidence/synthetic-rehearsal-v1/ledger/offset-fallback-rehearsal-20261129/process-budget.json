@@ -1,0 +1,17 @@
+{
+  "accounting_scope": "program_lifetime",
+  "cpu_seconds_charged": 75.456523,
+  "event_count": 50,
+  "frozen_protocol_sha256": "3ce11b707d7f5b270ef896c366680f835e5acd9cd5f8be1c2d65fcdae435b7fb",
+  "invocations_reserved": 24,
+  "kind": "bounded_program_ledger",
+  "ledger_head": "0d1eb5b287f0799822b47882c6e380af30554e145d792c56bb10b74c7274ef95",
+  "max_lifetime_cpu_seconds": 2200,
+  "max_lifetime_invocations": 24,
+  "max_lifetime_wall_seconds": 2100,
+  "pending": null,
+  "program_id": "offset-fallback-rehearsal-20261129",
+  "qualification_status": "qualified",
+  "schema": 1,
+  "wall_seconds_charged": 77.14360667089932
+}

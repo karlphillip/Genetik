@@ -1,0 +1,83 @@
+{
+  "interpretation": "Each terminal prepare returned an invalid-start result; post-fit TRACE_PREP serialization then called Fitness::score() on Invalid and threw. For each, baseline loss work is one by the frozen fitter path.",
+  "method": "offline extraction from complete captured trace; no target execution",
+  "runs": {
+    "task_A-95101-ordinary_lm": {
+      "division_restrictions": "division_restriction_violated",
+      "divisors": [
+        "0"
+      ],
+      "expression": "(x0 / (x0 - x0))",
+      "generation": 1,
+      "origin_code": 1
+    },
+    "task_A-95102-ordinary_lm": {
+      "division_restrictions": "division_restriction_violated",
+      "divisors": [
+        "0"
+      ],
+      "expression": "((2.86820602831461 * x0) / (x0 - x0))",
+      "generation": 0,
+      "origin_code": 0
+    },
+    "task_A-95103-ordinary_lm": {
+      "division_restrictions": "division_restriction_violated",
+      "divisors": [
+        "0",
+        "x0*(2*x0 - 1)"
+      ],
+      "expression": "(((3.0082602706833814 / (x0 - x0)) * ((3.2217382830354069 * (-4.8967965573875425)) + 7.652208770364)) / ((x0 * (x0 + x0)) - x0))",
+      "generation": 0,
+      "origin_code": 0
+    },
+    "task_A-95104-ordinary_lm": {
+      "division_restrictions": "division_restriction_violated",
+      "divisors": [
+        "x0",
+        "0"
+      ],
+      "expression": "((1.2522905451781821 / x0) / (x0 - x0))",
+      "generation": 0,
+      "origin_code": 0
+    },
+    "task_B-95101-ordinary_lm": {
+      "division_restrictions": "division_restriction_violated",
+      "divisors": [
+        "x0",
+        "0"
+      ],
+      "expression": "(x0 / (1.9691902497488361 * (((x0 - x0) * 0.12146736801986968) * ((7.6086790673134956 + (x0 * x0)) - ((x0 / x0) * (7.550138736195434 - x0))))))",
+      "generation": 1,
+      "origin_code": 1
+    },
+    "task_B-95102-ordinary_lm": {
+      "division_restrictions": "division_restriction_violated",
+      "divisors": [
+        "0"
+      ],
+      "expression": "((2.86820602831461 * x0) / (x0 - x0))",
+      "generation": 0,
+      "origin_code": 0
+    },
+    "task_B-95103-ordinary_lm": {
+      "division_restrictions": "division_restriction_violated",
+      "divisors": [
+        "0",
+        "x0*(2*x0 - 1)"
+      ],
+      "expression": "(((3.0082602706833814 / (x0 - x0)) * ((3.2217382830354069 * (-4.8967965573875425)) + 7.652208770364)) / ((x0 * (x0 + x0)) - x0))",
+      "generation": 0,
+      "origin_code": 0
+    },
+    "task_B-95104-ordinary_lm": {
+      "division_restrictions": "division_restriction_violated",
+      "divisors": [
+        "x0",
+        "0"
+      ],
+      "expression": "((1.2522905451781821 / x0) / (x0 - x0))",
+      "generation": 0,
+      "origin_code": 0
+    }
+  }
+}

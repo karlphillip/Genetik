@@ -1,0 +1,1 @@
+Fitness::score() throws std::logic_error("fitness has no valid score") whenever the state is not Valid (genetik/Fitness.hpp, frozen source commit 50024c2c298204a751395233fb50cd406bc7a8b9).

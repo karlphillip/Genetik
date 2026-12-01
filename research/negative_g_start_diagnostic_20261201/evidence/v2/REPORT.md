@@ -45,7 +45,7 @@ sum_i w_i (x_i-q)(x_i+4) * (y_stored_i - T(x_i))
 = 1189208800686097030502032468810581/3245185536584267267831560205762560000000000000000.
 ```
 
-Its absolute value divided by 10400 bounds the possible change in the RMSE lower bound by approximately `3.41e-20`. The resulting stored-target lower bound is exactly the rational in `outputs/additive-assessment.json`, approximately `0.000158456655649038414`; the mathematical-target result remains exactly `135/851968` as requested. This rounding correction is far smaller than the reported positive comparator normalized held-out RMSE `0.004814484299821334`.
+Its absolute value divided by 10400 bounds the possible change in the RMSE lower bound by approximately `3.52e-20`. The resulting stored-target lower bound is exactly the rational in `outputs/additive-assessment.json`, approximately `0.000158456655649038414`; the mathematical-target result remains exactly `135/851968` as requested. This rounding correction is far smaller than the reported positive comparator normalized held-out RMSE `0.004814484299821334`.
 
 The earlier `g +/- 1` training calculation remains only a local sensitivity check with the other literals fixed. It is separate from this global held-out mathematical lower-bound argument.
 

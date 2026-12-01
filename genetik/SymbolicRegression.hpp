@@ -191,7 +191,8 @@ inline SymbolicRegressionResult runSymbolicSearch(
         result.initialWork=result.trainingWork;
         result.variation = variation.statistics();
         if constexpr (requires { variation.rationalDenominatorMutationStatistics(); })
-            result.rationalDenominatorMutationWork = variation.rationalDenominatorMutationStatistics();
+            result.rationalDenominatorMutationWork =
+                variation.rationalDenominatorMutationStatistics();
         result.rawInitialBestObjective = preparation->rawInitialBest;
         if (problem->objective().loss == RegressionLoss::MeanSquaredError)
             result.rawInitialBestMSE = preparation->rawInitialBest;
@@ -291,7 +292,8 @@ inline SymbolicRegressionResult runSymbolicSearch(
     if(config.diagnostics)config.diagnostics->publicationSeconds=population.publicationSeconds();
     result.candidateEvaluations = random.evaluationAttempts(); result.variation = ga.variation().statistics();
     if constexpr (requires { ga.variation().rationalDenominatorMutationStatistics(); })
-        result.rationalDenominatorMutationWork = ga.variation().rationalDenominatorMutationStatistics();
+        result.rationalDenominatorMutationWork =
+            ga.variation().rationalDenominatorMutationStatistics();
     if (paretoWork)
         result.paretoWork = *paretoWork;
     if (result.best) {

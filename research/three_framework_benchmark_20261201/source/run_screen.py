@@ -16,6 +16,10 @@ def check_frozen():
  for rel,expected in FREEZE['source_sha256'].items():
   if sha(STUDY/rel)!=expected:raise SystemExit(f'frozen source changed: {rel}')
  if sha(ROOT/'out/three-framework-genetik')!=FREEZE['genetik_binary_sha256']:raise SystemExit('Genetik adapter binary changed')
+ for key,hash_key in [('pysr_python','pysr_python_sha256'),('operon_python','operon_python_sha256'),('julia_exe','julia_exe_sha256'),('pyoperon_extension_path','pyoperon_extension_sha256')]:
+  if sha(FREEZE[key])!=FREEZE[hash_key]:raise SystemExit(f'frozen runtime changed: {key}')
+ if sha(Path(FREEZE['julia_project'])/'Project.toml')!=FREEZE['julia_project_sha256']:raise SystemExit('frozen Julia project changed')
+ if sha(Path(FREEZE['julia_project'])/'Manifest.toml')!=FREEZE['julia_manifest_sha256']:raise SystemExit('frozen Julia manifest changed')
  for rel,expected in FREEZE['input_sha256'].items():
   if sha(STUDY/rel)!=expected:raise SystemExit(f'frozen input changed: {rel}')
 def supervisor(command,run_dir,extra_env):

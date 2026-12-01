@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-mutation-screen-20261201/research/rational_denominator_mutation_followup_20261201/source/aggregate.py", line 4, in <module>
+    data=json.loads((ROOT/"results"/"assessment.json").read_text())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/karlphillip/workspaces/primeResearcher/Genetik-rational-mutation-screen-20261201/research/rational_denominator_mutation_followup_20261201/results/assessment.json'

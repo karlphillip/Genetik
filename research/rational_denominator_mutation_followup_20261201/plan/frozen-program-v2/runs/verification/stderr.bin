@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-mutation-screen-20261201/research/rational_denominator_mutation_followup_20261201/source/freeze_and_verify_corrected.py", line 51, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-mutation-screen-20261201/research/rational_denominator_mutation_followup_20261201/source/freeze_and_verify_corrected.py", line 36, in main
+    subprocess.run([sys.executable,str(ROOT/'source'/'freeze_winners.py')],check=True,capture_output=True,text=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/python3.12', '/home/karlphillip/workspaces/primeResearcher/Genetik-rational-mutation-screen-20261201/research/rational_denominator_mutation_followup_20261201/source/freeze_winners.py']' returned non-zero exit status 1.

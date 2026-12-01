@@ -1,0 +1,53 @@
+{
+  "corrected_adapter_failure_probe": {
+    "command": "source/bounded_driver_corrected.py stage=verification test_verifier_failure=true",
+    "exit_status": 17,
+    "sha256": "6c2c34ee6418db1aa97a572dcd777cca457fa8082b6fd14a4aa44bc72d64c2a1",
+    "stderr": "intentional verifier failure probe"
+  },
+  "fits_rerun": false,
+  "historical_stage_receipts_preserved": true,
+  "historical_stages": {
+    "aggregation": {
+      "diagnosis": "assessment output missing after scoring failure",
+      "historical_receipt_sha256": "7c6dfc2d8f15a25e32c09ec3b447955f528984e864bdf45792caa8cc2d439612",
+      "historical_stderr_sha256": "740a779e796e8babd775018a0bb3f276517f121dd9a716cdf9ecf277aba7eb39",
+      "reported_process_status": "completed",
+      "reported_returncode": 0,
+      "stderr_observed": true
+    },
+    "recovery": {
+      "diagnosis": "assessment and scorecard outputs missing after upstream failures",
+      "historical_receipt_sha256": "e06e2352201b684c4eebc0e42a532b196c7e659f058965f2453eff63ec0db234",
+      "historical_stderr_sha256": "617c5c544507e58715e61f86a57bb528d690486528c8d6f2accecffa99d14301",
+      "reported_process_status": "completed",
+      "reported_returncode": 0,
+      "stderr_observed": true
+    },
+    "scoring": {
+      "diagnosis": "frozen winner snapshot missing after verification failure",
+      "historical_receipt_sha256": "d577c55d269850645b2069f9f45f06611eb8980f4d1f7a2b2621365f1739da01",
+      "historical_stderr_sha256": "c392b9a3cee71de8bb9bb3033c87ddeff0a8da8671c1ab93a0de9528f83ceab4",
+      "reported_process_status": "completed",
+      "reported_returncode": 0,
+      "stderr_observed": true
+    },
+    "verification": {
+      "diagnosis": "freeze_winners failed because empty frozen-winners directory already existed",
+      "historical_receipt_sha256": "7871d155174a765fe28e0e8d413f6fa33718ce24340ec54d0866eecc3480c36a",
+      "historical_stderr_sha256": "442fd79e6a42070c63ce5ac7c8b6a30cbcf711ff8952e4d6630440f69989e663",
+      "reported_process_status": "completed",
+      "reported_returncode": 0,
+      "stderr_observed": true
+    }
+  },
+  "kind": "additive_offline_correction",
+  "retrospective_verifier": {
+    "output": "results/verification-retrospective.json",
+    "output_sha256": "9605d0e1ca40f5683f378dbf0f6c0570dd15a272ef0c4afabec0b10bcb1ba378",
+    "source": "source/verify_frozen_retrospective.py",
+    "source_sha256": "63a10840ff7f3072fd1af2b26cea0b7e699fa7c03369d733940e946933366245",
+    "verified_models": 18
+  },
+  "targets_rerun": false
+}

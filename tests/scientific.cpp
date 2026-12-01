@@ -223,6 +223,13 @@ static void variation(){
             check(exactFound,"public mutation produces exact wrapped internal subtree");
             {
                 auto tightProblem=RegressionProblem::create({{{0.},0},{{1.},1}},{8,8,8});
+                const std::array wrapperNodes{
+                    ExpressionNode::variable(0),ExpressionNode::constant(.25),ExpressionNode::variable(0),
+                    ExpressionNode::binary(K::Multiply),ExpressionNode::constant(1),
+                    ExpressionNode::binary(K::Add),ExpressionNode::binary(K::Divide)};
+                auto standaloneWrapper=Expression(wrapperNodes,1,tightProblem->limits());
+                check(standaloneWrapper.nodeCount()<=tightProblem->limits().maxNodes,
+                      "denominator wrapper alone fits the configured node limit");
                 auto tightParentExpression=Expression::binary(K::Add,Expression::variable(0),Expression::constant(0,1));
                 ExpressionCandidate tightParent(tightParentExpression,tightProblem);
                 bool rejectedCompleteTree=false;
@@ -247,7 +254,8 @@ static void variation(){
         }
         std::vector<RegressionRow> rows;for(double x:{-.8,-.4,.2,.6,.9})rows.push_back({{x},x/(1+.55*x)});
         auto fitProblem=RegressionProblem::create(rows,{31,8,8});TrainingObjective objective(fitProblem,4096);
-        ConstantFitConfig fit;fit.maxLossAttempts=4096;fit.maxProposals=256;fit.maxSweeps=32;fit.minimumStep=1e-10;
+        ConstantFitConfig fit;fit.method=ConstantFitMethod::LevenbergMarquardt;fit.maxLossAttempts=4096;
+        fit.maxProposals=256;fit.maxSweeps=32;fit.minimumStep=1e-10;
         auto fitted=fitConstants(useful.expression(),objective,fit);
         check(fitted.loss.state()==FitnessState::Valid && fitted.loss.score()<1e-12 && fitted.improved,
               "generated denominator literal fits useful rational trend");

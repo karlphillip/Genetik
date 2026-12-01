@@ -18,12 +18,18 @@ struct ExpressionGrammar {
     bool powerExponentsAreConstants=true; // only affects opt-in Pow
     std::vector<double> realExponents{.5,1,2}; // initial constant exponent source, fitting remains explicit
     std::vector<CustomScalarOperator> customOperators;
+    // Zero disables the proposal without adding RNG draws to historical runs.
+    double rationalDenominatorMutationProbability = 0.0;
 };
 struct VariationStatistics {
     std::uint64_t initializations = 0, mutationProposals = 0, crossoverProposals = 0;
     std::uint64_t structuralRejections = 0, mutationFallbacks = 0, crossoverFallbacks = 0;
     std::uint64_t mutationChanges = 0, crossoverChanges = 0;
     bool operator==(const VariationStatistics&) const = default;
+};
+struct RationalDenominatorMutationStatistics {
+    std::uint64_t generated = 0, passedValidation = 0, validationRejected = 0;
+    bool operator==(const RationalDenominatorMutationStatistics&) const = default;
 };
 
 // Half-open postfix subtree interval; operand order is never changed by slicing.
@@ -81,6 +87,18 @@ inline bool extendedGrammarAccepts(const Expression& expression,const Expression
     return true;
 }
 inline void validateExpressionGrammar(std::size_t dimensions,ExpressionLimits limits,const ExpressionGrammar& grammar) {
+        if (!std::isfinite(grammar.rationalDenominatorMutationProbability) ||
+            grammar.rationalDenominatorMutationProbability < 0 ||
+            grammar.rationalDenominatorMutationProbability > 1)
+            throw std::invalid_argument("invalid rational denominator mutation probability");
+        if (grammar.rationalDenominatorMutationProbability > 0 &&
+            (std::find(grammar.operators.begin(), grammar.operators.end(), ExpressionKind::Add) == grammar.operators.end() ||
+             std::find(grammar.operators.begin(), grammar.operators.end(), ExpressionKind::Multiply) == grammar.operators.end() ||
+             std::find(grammar.operators.begin(), grammar.operators.end(), ExpressionKind::Divide) == grammar.operators.end()))
+            throw std::invalid_argument("rational denominator mutation requires +, *, and / productions");
+        if (grammar.rationalDenominatorMutationProbability > 0 && grammar.constants.empty() &&
+            grammar.continuousProbability == 0)
+            throw std::invalid_argument("rational denominator mutation requires a literal source");
         if ((grammar.constants.empty() && grammar.continuousProbability == 0 && dimensions == 0) || grammar.initialMaxDepth == 0 ||
             grammar.mutationMaxDepth == 0 || grammar.proposalLimit == 0 ||
             !std::isfinite(grammar.growBinaryProbability) || grammar.growBinaryProbability < 0 || grammar.growBinaryProbability > 1)
@@ -259,6 +277,7 @@ public:
             PreparationOrigin::UnchangedOffspring:PreparationOrigin::ChangedOffspring);
     }
     VariationStatistics statistics() const noexcept { return statistics_; }
+    RationalDenominatorMutationStatistics rationalDenominatorMutationStatistics() const noexcept { return rationalMutationStatistics_; }
     void restoreStatistics(const VariationStatistics& state) {
         if(statistics_!=VariationStatistics{} || state.mutationChanges>state.mutationProposals ||
            state.crossoverProposals>std::numeric_limits<std::uint64_t>::max()/2 || state.crossoverChanges>state.crossoverProposals*2)
@@ -316,6 +335,22 @@ public:
         for (std::size_t i = 0; i < grammar_.proposalLimit; ++i) {
             count(statistics_.mutationProposals);
             const auto root = index(parent.expression().nodeCount(), rng);
+            if (grammar_.rationalDenominatorMutationProbability > 0 &&
+                std::bernoulli_distribution(grammar_.rationalDenominatorMutationProbability)(rng)) {
+                count(rationalMutationStatistics_.generated);
+                try {
+                    auto next = rationalDenominatorProposal(parent.expression(), root, rng);
+                    if (!grammarAccepts(next)) throw std::length_error("proposal outside enabled grammar");
+                    child.replaceExpression(next);
+                    count(rationalMutationStatistics_.passedValidation);
+                    count(statistics_.mutationChanges, child.text() != parent.text());
+                    return child;
+                } catch (const std::length_error&) {
+                    count(rationalMutationStatistics_.validationRejected);
+                    count(statistics_.structuralRejections);
+                    continue;
+                }
+            }
             if (std::find(grammar_.operators.begin(),grammar_.operators.end(),ExpressionKind::Powi)!=grammar_.operators.end() &&
                 parent.expression().nodes()[root].kind() == ExpressionKind::Powi &&
                 std::bernoulli_distribution(.5)(rng)) {
@@ -375,8 +410,32 @@ private:
     Expression randomExpression(std::mt19937& rng, std::size_t maximumDepth) const {
         return genetik_detail::generateExpression(rng,maximumDepth,problem_->dimensions(),problem_->limits(),grammar_);
     }
+    double rationalMutationLiteral(std::mt19937& rng) const {
+        const bool continuous = grammar_.continuousProbability > 0 &&
+            (grammar_.constants.empty() || std::bernoulli_distribution(grammar_.continuousProbability)(rng));
+        if (continuous)
+            return std::uniform_real_distribution<double>(grammar_.continuousLower, grammar_.continuousUpper)(rng);
+        return grammar_.constants[index(grammar_.constants.size(), rng)];
+    }
+    Expression rationalDenominatorProposal(const Expression& parent, std::size_t root, std::mt19937& rng) const {
+        const auto u = subtree(parent, root);
+        const auto v = randomExpression(rng, grammar_.mutationMaxDepth);
+        const auto c = rationalMutationLiteral(rng);
+        std::vector<ExpressionNode> nodes;
+        const auto un = u.nodes(), vn = v.nodes();
+        nodes.reserve(un.size() + vn.size() + 5);
+        nodes.insert(nodes.end(), un.begin(), un.end());
+        nodes.push_back(ExpressionNode::constant(c));
+        nodes.insert(nodes.end(), vn.begin(), vn.end());
+        nodes.push_back(ExpressionNode::binary(ExpressionKind::Multiply));
+        nodes.push_back(ExpressionNode::constant(1.0));
+        nodes.push_back(ExpressionNode::binary(ExpressionKind::Add));
+        nodes.push_back(ExpressionNode::binary(ExpressionKind::Divide));
+        return Expression(nodes, parent.variableCount(), problem_->limits());
+    }
     std::shared_ptr<const RegressionProblem> problem_;
     const ExpressionGrammar grammar_;
     VariationStatistics statistics_;
+    RationalDenominatorMutationStatistics rationalMutationStatistics_;
     std::shared_ptr<RegressionPreparation> preparation_;
 };

@@ -1,5 +1,9 @@
 # Current phased development plan
 
+The opt-in rational denominator proposal has been implemented and screened on
+two noiseless rational tasks. Its production retention recommendation is
+pending the paired prospective results; the default probability remains zero.
+
 ## User-directed Genetik priorities (2026-11-25)
 
 The task-owned branch from PR #71's merge commit implements configurable

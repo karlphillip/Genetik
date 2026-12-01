@@ -1,0 +1,216 @@
+{
+  "assessor_sha256": "6f1d4b3eeae83e422ec2de7103fbca952f0acd4a7048222523f5f8723b56c411",
+  "base_sha": "df11909560b4a739e96e6b907ed70f480788cf4d",
+  "controls": {
+    "count": 2,
+    "cpu_ceiling_seconds": 30,
+    "excluded_from_population": true,
+    "maximum_denominator_degree": 2,
+    "maximum_numerator_degree": 2,
+    "method": "fitRationalFunction",
+    "outer_wall_ceiling_seconds": 117,
+    "separate_costing": true,
+    "training_only": true
+  },
+  "data_rule": {
+    "assessment_count": 20,
+    "assessment_x_rule": "x_i = -1 + 2*(i + 3/4)/20, i=0..19",
+    "disjoint_splits": true,
+    "domain": [
+      -1.0,
+      1.0
+    ],
+    "noiseless": true,
+    "same_inputs_both_tasks": true,
+    "training_count": 20,
+    "training_x_rule": "x_i = -1 + 2*(i + 1/4)/20, i=0..19"
+  },
+  "generator_sha256": "99cdbb6be5b548a032d4decfdb32eea7a8e5ad81e1b024341c15a885109f0968",
+  "input_sha256": {
+    "task_A-assessment.csv": "9c7540e375c4301a5b4f78a633b4057c9aed639015ae8125c7a164c8e4d7f5c6",
+    "task_A-training.csv": "93ce51f3683b3eca75ca0b51a2ebd704bd5d452c72637c76de534a63a9062ea3",
+    "task_B-assessment.csv": "9564e629cc948c0875e85a7c2bed15dc7d2fe7fd2c741d94d4f3276a1076a5b1",
+    "task_B-training.csv": "399ee087bd3061584ac230884408f2ac9a842f1f986bc50fe75b000aa42c19d4"
+  },
+  "lineage_rule": "Report proposal generated, passed validation, rejected counts. Report selected-winner lineage only if directly available; otherwise mark unavailable.",
+  "paired_seeds": [
+    77101,
+    77102,
+    77103,
+    77104
+  ],
+  "rational_control_count": 2,
+  "recovery": {
+    "metric": "held-out RMSE / max(1, training-target RMS)",
+    "pair_tie_tolerance": 1e-12,
+    "threshold": 1e-06
+  },
+  "run_order": [
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_A-77101-ordinary_lm",
+      "seed": 77101,
+      "task": "task_A"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_A-77101-proposal_lm",
+      "seed": 77101,
+      "task": "task_A"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_B-77101-proposal_lm",
+      "seed": 77101,
+      "task": "task_B"
+    },
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_B-77101-ordinary_lm",
+      "seed": 77101,
+      "task": "task_B"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_A-77102-proposal_lm",
+      "seed": 77102,
+      "task": "task_A"
+    },
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_A-77102-ordinary_lm",
+      "seed": 77102,
+      "task": "task_A"
+    },
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_B-77102-ordinary_lm",
+      "seed": 77102,
+      "task": "task_B"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_B-77102-proposal_lm",
+      "seed": 77102,
+      "task": "task_B"
+    },
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_A-77103-ordinary_lm",
+      "seed": 77103,
+      "task": "task_A"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_A-77103-proposal_lm",
+      "seed": 77103,
+      "task": "task_A"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_B-77103-proposal_lm",
+      "seed": 77103,
+      "task": "task_B"
+    },
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_B-77103-ordinary_lm",
+      "seed": 77103,
+      "task": "task_B"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_A-77104-proposal_lm",
+      "seed": 77104,
+      "task": "task_A"
+    },
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_A-77104-ordinary_lm",
+      "seed": 77104,
+      "task": "task_A"
+    },
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_B-77104-ordinary_lm",
+      "seed": 77104,
+      "task": "task_B"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_B-77104-proposal_lm",
+      "seed": 77104,
+      "task": "task_B"
+    },
+    {
+      "method": "rational_control",
+      "run_id": "task_A-rational_control",
+      "seed": 0,
+      "task": "task_A"
+    },
+    {
+      "method": "rational_control",
+      "run_id": "task_B-rational_control",
+      "seed": 0,
+      "task": "task_B"
+    }
+  ],
+  "search": {
+    "base_arm": "ordinary_lm binary compiled against base_sha",
+    "candidate_evaluation_ceiling": 48,
+    "constant_source": {
+      "bounds": [
+        -8.0,
+        8.0
+      ],
+      "continuous_probability": 1.0
+    },
+    "cpu_per_search_seconds": 30,
+    "expression_limits": {
+      "absolute_constant": 8,
+      "depth": 8,
+      "nodes": 25
+    },
+    "fitting": {
+      "bounds": [
+        -8.0,
+        8.0
+      ],
+      "fitting_work_ceiling_per_search": 3072,
+      "global_training_loss_ceiling": 3072,
+      "max_iterations": 64,
+      "max_jacobian_evaluations": 64,
+      "max_loss_attempts_per_fit": 64,
+      "max_mathematical_operations": 1000000,
+      "max_objective_evaluations": 64,
+      "method": "ordinary serial Levenberg-Marquardt"
+    },
+    "grammar": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "sin"
+    ],
+    "initial_depth": 8,
+    "internal_wall_seconds": 114,
+    "mutation_depth": 8,
+    "operators_same_both_arms": true,
+    "ordinary_initialization": "same standard ExpressionVariation::initialize path in both arms",
+    "outer_wall_per_search_seconds": 117,
+    "population": 12,
+    "proposal_arm": "proposal_lm binary compiled from task source with zero-default mutation activated",
+    "proposal_probability": 0.25,
+    "supervisor_cpu_allowance_seconds": 3,
+    "threads": 1
+  },
+  "study_id": "rational-denominator-mutation-20261201-v1",
+  "synthetic_rehearsal": "Two actual search executables on a distinct synthetic training CSV, plus the rational control on a second distinct synthetic training CSV, through the bounded program preflight before campaign.",
+  "target_execution_count": 16,
+  "target_source_policy": "Reference equations and coefficients are confined to the target data generator and the independent post-freeze assessor; search and fitting receive training CSV paths only.",
+  "targets": [
+    "task_A",
+    "task_B"
+  ],
+  "whole_domain_rule": "Conservatively interval-evaluate every original expression divisor on closed [-1,1]. Report certified zero-free separately; do not infer a pole from an interval that includes zero."
+}

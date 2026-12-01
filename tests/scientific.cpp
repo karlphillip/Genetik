@@ -1,4 +1,5 @@
 #include <TypedSymbolicRegression.hpp>
+#include <ScalarMathematicsRun.hpp>
 #include <ExpressionFormatting.hpp>
 #include <ExpressionParsing.hpp>
 #include <array>
@@ -158,6 +159,55 @@ static void variation(){
     check(parent.text()=="powi(x0,2)","parent ownership");
     auto other=Expression::power(Expression::variable(0),3);check(!parent.expression().sameRepresentation(other),"exact equality includes exponent");
     check(replaceExpressionSubtree(parent.expression(),1,other,p->limits())->toString()==other.toString(),"root crossover preserves exponent");
+    {
+        ExpressionGrammar disabled; disabled.operators={K::Add,K::Subtract,K::Multiply,K::Divide};
+        disabled.continuousProbability=1; disabled.rationalDenominatorMutationProbability=0;
+        ExpressionGrammar legacy=disabled; legacy.rationalDenominatorMutationProbability=0;
+        auto one=RegressionProblem::create({{{-1.},0},{{1.},0}},{31,8,8});
+        ExpressionCandidate scalar(Expression::variable(0),one);
+        std::mt19937 r1(818),r2(818);ExpressionVariation v1(one,disabled),v2(one,legacy);
+        check(v1.mutation(scalar,1,r1).text()==v2.mutation(scalar,1,r2).text() && r1==r2,
+              "zero-probability proposal preserves mutation RNG trajectory");
+        SymbolicRegressionConfig checkpointConfig;checkpointConfig.population=3;checkpointConfig.elites=1;
+        checkpointConfig.maxEvaluations=3;checkpointConfig.maxTrainingLossAttempts=3;checkpointConfig.maxGenerationAttempts=1;
+        auto explicitZero=checkpointConfig;explicitZero.grammar.rationalDenominatorMutationProbability=0;
+        RandomContext checkpointRngA(991),checkpointRngB(991);
+        auto checkpointProblem=ScalarMathematicsProblem::scientific({{{-1.},0},{{1.},0}},{31,8,8});
+        ScalarMathematicsRun checkpointA(checkpointProblem,checkpointConfig,checkpointRngA),checkpointB(checkpointProblem,explicitZero,checkpointRngB);
+        check(checkpointA.checkpoint().identity==checkpointB.checkpoint().identity,
+              "zero-probability proposal preserves checkpoint identity");
+
+        auto propose=[&](double literal,std::uint32_t start) {
+            ExpressionGrammar g;g.operators={K::Add,K::Multiply,K::Divide};g.constants={literal};
+            g.initialMaxDepth=1;g.mutationMaxDepth=1;g.proposalLimit=1;g.rationalDenominatorMutationProbability=1;
+            ExpressionCandidate input(Expression::variable(0),one);
+            for(std::uint32_t seed=start;seed<start+64;++seed){ExpressionVariation variation(one,g);std::mt19937 rng(seed);auto child=variation.mutation(input,1,rng);
+                const auto nodes=child.expression().nodes();
+                if(nodes.size()==7 && nodes[0].kind()==K::Variable && nodes[2].kind()==K::Variable &&
+                   nodes[3].kind()==K::Multiply && nodes[5].kind()==K::Add && nodes[6].kind()==K::Divide &&
+                   variation.rationalDenominatorMutationStatistics().passedValidation) return std::pair{child,variation.rationalDenominatorMutationStatistics()};}
+            throw std::runtime_error("could not generate bounded rational denominator proposal");
+        };
+        auto [useful,generated]=propose(.4,100);
+        check(generated.generated==1 && generated.passedValidation==1 && generated.validationRejected==0,
+              "proposal accounting records validated denominator tree");
+        check(useful.expression().nodeCount()<=one->limits().maxNodes && useful.expression().depth()<=one->limits().maxDepth,
+              "proposal respects complete expression limits");
+        std::vector<RegressionRow> rows;for(double x:{-.8,-.4,.2,.6,.9})rows.push_back({{x},x/(1+.55*x)});
+        auto fitProblem=RegressionProblem::create(rows,{31,8,8});TrainingObjective objective(fitProblem,4096);
+        ConstantFitConfig fit;fit.maxLossAttempts=4096;fit.maxProposals=256;fit.maxSweeps=32;fit.minimumStep=1e-10;
+        auto fitted=fitConstants(useful.expression(),objective,fit);
+        check(fitted.loss.state()==FitnessState::Valid && fitted.loss.score()<1e-12 && fitted.improved,
+              "generated denominator literal fits useful rational trend");
+
+        auto [singular,stats]=propose(1.,200);
+        auto singularRows=std::vector<RegressionRow>{{{-1.},0},{{0.},0},{{1.},0}};
+        auto singularProblem=RegressionProblem::create(singularRows,{31,8,8});
+        auto invalid=singularProblem->measure(singular.expression());
+        check(stats.passedValidation==1 && invalid.loss.state()==FitnessState::Invalid,
+              "generated zero denominator rejected by normal checked evaluation");
+        rejects<std::invalid_argument>([&]{ExpressionGrammar invalidGrammar;invalidGrammar.rationalDenominatorMutationProbability=1;ExpressionVariation bad(one,invalidGrammar);});
+    }
     auto bad=g;bad.exponents={9};rejects<std::invalid_argument>([&]{ExpressionVariation invalid(p,bad);});bad=g;bad.exponents={2,2};rejects<std::invalid_argument>([&]{ExpressionVariation invalid(p,bad);});
     const std::array schema{TypedShape::scalar()};auto tp=TypedRegressionProblem::create(schema,TypedShape::scalar(),{{{TypedValue::scalar(.25)},TypedValue::scalar(0)}});
     TypedGrammar tg;tg.operators={T::Sin,T::Cos,T::Exp,T::Sqrt,T::Powi};tg.exponents={2,3};TypedVariation tv(tp,tg);

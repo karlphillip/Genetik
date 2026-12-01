@@ -1,0 +1,20 @@
+{
+  "bisected_zero": -0.4481895099158719,
+  "consequence": "The original source-level nested division is undefined at this interior divisor zero, although algebraic cancellation may admit a finite continuation.",
+  "divisor": "-0.044072770749377134*sin(-6.509961660533512-x0) + 0.0096787551016760138",
+  "endpoint_values": {
+    "-1": -0.021103691276338293,
+    "1": 0.051169145417373885
+  },
+  "frozen_assessor_output_preserved": true,
+  "heldout_normalized_rmse": 0.0006012281111695601,
+  "historical_assessor_label": "not_certified_divisor_may_vanish",
+  "kind": "offline_saved_winner_divisor_check",
+  "run_id": "task_A-77203-proposal_lm",
+  "sign_change": true,
+  "winner_sha256": "26e85e1701597a236c98da6e024d24006cb1648dd13a3721729cda29a3c21dbf",
+  "zero_bracket": [
+    -0.448189509915872,
+    -0.4481895099158719
+  ]
+}

@@ -10,9 +10,24 @@ Before campaign execution, the actual bounded rehearsal completed both search ex
 
 ## Retrospective stage correction
 
-The campaign's search and control outputs were all frozen. The first pinned post-run verifier invocation did not produce the frozen snapshots because the package setup had created an empty `outputs/frozen-winners/` directory, while the freezer requires that directory to be absent. The subsequent pinned scoring and aggregation stages likewise had no frozen inputs. Their receipts are preserved, including stderr. The pinned bounded driver called each child but failed to propagate its nonzero exit status because its top-level `main()` return value was not passed to `sys.exit`. Therefore those receipts' top-level `completed` statuses alone do not establish that the stages succeeded.
+The campaign's search and control outputs were all frozen. Four pinned post-run stages failed: verification did not produce frozen snapshots because package setup had created an empty `outputs/frozen-winners/` directory, which the freezer requires to be absent; scoring consequently lacked frozen inputs; aggregation lacked assessment output; and recovery lacked the upstream assessment and scorecard. All four receipts and stderr streams are preserved. The pinned bounded driver called each child but failed to propagate its nonzero exit status because its top-level `main()` return value was not passed to `sys.exit`. Therefore those receipts' top-level `completed` statuses alone do not establish that the stages succeeded.
 
-The empty-directory issue was resolved offline from the saved raw outputs. All 18 winner snapshots were frozen before the additive retrospective assessor read held-out rows. The retrospective verifier independently recomputed training MSE for all 18 snapshots. The corrected CLI adapter was qualified with an intentional verifier-child failure and returned exit status 17; this was a synthetic adapter test and did not rerun searches or fits. The original pinned driver, verifier, receipts, and initial assessment artifacts remain unchanged.
+The empty-directory issue was resolved offline from the saved raw outputs. All 18 winner snapshots were frozen before the additive retrospective assessor read held-out rows. The retrospective verifier independently recomputed training MSE for all 18 snapshots. This retrospective scoring passed from saved outputs; it does not convert the four historical pinned stage failures into successes. The corrected CLI adapter was qualified with an intentional verifier-child failure and returned exit status 17; this was a synthetic adapter test and did not rerun searches or fits. The original pinned driver, verifier, receipts, and initial assessment artifacts remain unchanged.
+
+## Offline divisor note: task A, seed 77203
+
+The saved proposal winner is preserved at
+`outputs/frozen-winners/task_A-77203-proposal_lm.json`; its historical assessor
+label and held-out score remain unchanged. The nested divisor in its equation
+is `D(x) = -0.044072770749377134*sin(-6.509961660533512-x) +
+0.0096787551016760138`. Direct evaluation gives `D(-1) = -0.021103691276338293`
+and `D(1) = 0.051169145417373885`. Continuity therefore gives an interior zero;
+offline bisection places it at `x=-0.4481895099158719` (bracketed by
+`[-0.4482,-0.4480]`). The signed endpoint values and saved winner hash are
+recorded in `results/task_A-77203-divisor-offline.json`. At that point the
+source-level nested division is undefined, so the original expression is not defined on the whole domain. An
+algebraically simplified continuation may have a finite limit, but does not
+change the saved expression's division restriction.
 
 ## Corrected screen result
 

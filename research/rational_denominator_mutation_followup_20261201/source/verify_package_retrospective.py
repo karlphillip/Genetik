@@ -15,11 +15,11 @@ for rec in manifest['winners']:
  checks.append({'path':str(raw.relative_to(ROOT)),'sha256':sha(raw)})
 for p in sorted((ROOT/'inputs').glob('*.csv')):
  checks.append({'path':str(p.relative_to(ROOT)),'sha256':sha(p)})
-for rel in ('results/assessment-retrospective.json','results/scorecard-retrospective.md','results/verification-retrospective.json','results/disabled-mode-compatibility.json','results/stage-correction-record.json'):
+for rel in ('results/assessment-retrospective.json','results/scorecard-retrospective.md','results/verification-retrospective.json','results/disabled-mode-compatibility.json','results/stage-correction-record.json','results/task_A-77203-divisor-offline.json','BUILD-RECIPE.md','README.md'):
  p=ROOT/rel
  if not p.is_file():raise RuntimeError('missing retrospective evidence: '+rel)
  checks.append({'path':rel,'sha256':sha(p)})
-for rel in ('source/assess_frozen.py','source/assess_frozen_retrospective.py','source/bounded_driver.py','source/bounded_driver_corrected.py','source/freeze_and_verify_corrected.py','source/freeze_and_verify_failure_probe.py','source/verify_frozen_retrospective.py'):
+for rel in ('source/assess_frozen.py','source/assess_frozen_retrospective.py','source/bounded_driver.py','source/bounded_driver_corrected.py','source/freeze_and_verify_corrected.py','source/freeze_and_verify_failure_probe.py','source/verify_frozen_retrospective.py','source/check_task_A_77203_divisor.py','source/verify_package_retrospective.py'):
  p=ROOT/rel;checks.append({'path':rel,'sha256':sha(p)})
 ledger=json.loads((ROOT/'results/bounded-program-verification.json').read_text())
 if ledger.get('status')!='valid' or ledger.get('invocations_reserved')!=23:raise RuntimeError('bounded receipt ledger verification failed')

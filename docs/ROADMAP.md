@@ -1,8 +1,11 @@
 # Current phased development plan
 
-The opt-in rational denominator proposal has been implemented and screened on
-two noiseless rational tasks. Its production retention recommendation is
-pending the paired prospective results; the default probability remains zero.
+The corrected rational denominator proposal screen found 2 better, 1 tied,
+and 5 worse proposal-arm winners across eight paired comparisons, with zero
+recoveries in both arms. The historical pinned post-run verification, scoring,
+aggregation, and recovery stages failed; additive retrospective verification
+and scoring used the saved outputs. The original whole-offspring experiment is
+reported separately. See `research/rational_denominator_mutation_followup_20261201/`.
 
 ## User-directed Genetik priorities (2026-11-25)
 

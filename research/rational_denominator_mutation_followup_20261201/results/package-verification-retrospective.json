@@ -182,6 +182,18 @@
       "sha256": "a46b455d5a6667ab7e7fc32f5e622a987b86454ef167353a3dc5ecc530fdd135"
     },
     {
+      "path": "results/task_A-77203-divisor-offline.json",
+      "sha256": "43d61d1079b3092ef6d32550cb1b8d7c1f44a89232f16b994574647d3fee05c1"
+    },
+    {
+      "path": "BUILD-RECIPE.md",
+      "sha256": "d8da55bd1e4f0777d849c298864f384e71880e86123dd39bd7ad8e970a97b549"
+    },
+    {
+      "path": "README.md",
+      "sha256": "2977a380ba6834b6cf1c23ba4dc70a1aea902da19df2f2358f04145d9d65f2db"
+    },
+    {
       "path": "source/assess_frozen.py",
       "sha256": "6f82a8d5e1c76cde6e9db3b83777739dc4b9147f1566b7aa05d05cd328aeae55"
     },
@@ -208,6 +220,14 @@
     {
       "path": "source/verify_frozen_retrospective.py",
       "sha256": "63a10840ff7f3072fd1af2b26cea0b7e699fa7c03369d733940e946933366245"
+    },
+    {
+      "path": "source/check_task_A_77203_divisor.py",
+      "sha256": "65f859abd2abeec4692e76285bb660fafb7a1e8b5635d5bc55817da95351c293"
+    },
+    {
+      "path": "source/verify_package_retrospective.py",
+      "sha256": "99d4835157ceefffd45788618927588982ad904f699d92513ac403cbb747bbd8"
     }
   ],
   "frozen_winner_count": 18,

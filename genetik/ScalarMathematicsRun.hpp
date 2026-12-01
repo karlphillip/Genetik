@@ -357,11 +357,6 @@ class ScalarMathematicsRun {
         for (double n :
              {g.growBinaryProbability, g.continuousProbability, g.continuousLower, g.continuousUpper})
             w.real(n);
-        // Keep disabled-mode checkpoint identities byte-for-byte compatible.
-        if (g.rationalDenominatorMutationProbability > 0) {
-            w.text("rational-denominator-mutation/1");
-            w.real(g.rationalDenominatorMutationProbability);
-        }
         w.integer(c.fitting.has_value());
         if (c.fitting) {
             const auto &f = *c.fitting;

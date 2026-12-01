@@ -339,9 +339,11 @@ public:
                 std::bernoulli_distribution(grammar_.rationalDenominatorMutationProbability)(rng)) {
                 count(rationalMutationStatistics_.generated);
                 try {
-                    auto next = rationalDenominatorProposal(parent.expression(), root, rng);
-                    if (!grammarAccepts(next)) throw std::length_error("proposal outside enabled grammar");
-                    child.replaceExpression(next);
+                    auto wrapped = rationalDenominatorProposal(parent.expression(), root, rng);
+                    auto next = replaceExpressionSubtree(parent.expression(), root, wrapped, problem_->limits());
+                    if (!next) throw std::length_error("complete proposal exceeds expression limits");
+                    if (!grammarAccepts(*next)) throw std::length_error("proposal outside enabled grammar");
+                    child.replaceExpression(*next);
                     count(rationalMutationStatistics_.passedValidation);
                     count(statistics_.mutationChanges, child.text() != parent.text());
                     return child;
@@ -418,6 +420,8 @@ private:
         return grammar_.constants[index(grammar_.constants.size(), rng)];
     }
     Expression rationalDenominatorProposal(const Expression& parent, std::size_t root, std::mt19937& rng) const {
+        if (problem_->limits().maxAbsConstant < 1.0)
+            throw std::length_error("denominator wrapper constant exceeds expression limit");
         const auto u = subtree(parent, root);
         const auto v = randomExpression(rng, grammar_.mutationMaxDepth);
         const auto c = rationalMutationLiteral(rng);

@@ -193,6 +193,58 @@ static void variation(){
               "proposal accounting records validated denominator tree");
         check(useful.expression().nodeCount()<=one->limits().maxNodes && useful.expression().depth()<=one->limits().maxDepth,
               "proposal respects complete expression limits");
+        {
+            auto parentExpr=Expression::binary(K::Add,Expression::constant(7,1),Expression::variable(0));
+            auto parentProblem=RegressionProblem::create({{{0.},7},{{1.},8}},{31,8,8});
+            ExpressionGrammar exact;exact.operators={K::Add,K::Multiply,K::Divide};exact.constants={.25};
+            exact.continuousProbability=0;exact.initialMaxDepth=1;exact.mutationMaxDepth=1;
+            exact.proposalLimit=1;exact.rationalDenominatorMutationProbability=1;
+            ExpressionCandidate completeParent(parentExpr,parentProblem);
+            bool exactFound=false;
+            for(std::uint32_t seed=1;seed<10000&&!exactFound;++seed){
+                ExpressionVariation variation(parentProblem,exact);std::mt19937 rng(seed);
+                auto result=variation.mutation(completeParent,1,rng);
+                const auto nodes=result.expression().nodes();
+                if(nodes.size()==9 && nodes.back().kind()==K::Add &&
+                   nodes[0].kind()==K::Constant && nodes[1].kind()==K::Variable &&
+                   nodes[0].constantValue()==7 && nodes[1].kind()==K::Variable &&
+                   nodes[2].kind()==K::Constant && nodes[2].constantValue()==.25 &&
+                   nodes[3].kind()==K::Variable && nodes[4].kind()==K::Multiply &&
+                   nodes[5].kind()==K::Constant && nodes[5].constantValue()==1 &&
+                   nodes[6].kind()==K::Add && nodes[7].kind()==K::Divide &&
+                   variation.rationalDenominatorMutationStatistics().passedValidation){
+                    exactFound=true;
+                    check(result.expression().evaluate(std::array{0.}).value()==7 &&
+                          result.expression().evaluate(std::array{1.}).value()==7.8,
+                          "subtree denominator proposal preserves parent prediction");
+                    check(completeParent.expression().toString()==parentExpr.toString(),"proposal leaves parent intact");
+                }
+            }
+            check(exactFound,"public mutation produces exact wrapped internal subtree");
+            {
+                auto tightProblem=RegressionProblem::create({{{0.},0},{{1.},1}},{8,8,8});
+                auto tightParentExpression=Expression::binary(K::Add,Expression::variable(0),Expression::constant(0,1));
+                ExpressionCandidate tightParent(tightParentExpression,tightProblem);
+                bool rejectedCompleteTree=false;
+                for(std::uint32_t seed=1;seed<256&&!rejectedCompleteTree;++seed){
+                    ExpressionVariation variation(tightProblem,exact);std::mt19937 rng(seed);
+                    auto result=variation.mutation(tightParent,1,rng);
+                    const auto stats=variation.rationalDenominatorMutationStatistics();
+                    rejectedCompleteTree=result.expression().sameRepresentation(tightParent.expression()) &&
+                        stats.generated==1 && stats.validationRejected==1;
+                }
+                check(rejectedCompleteTree,
+                      "wrapper within node limit is rejected when the complete parent would exceed it");
+            }
+            auto capped=RegressionProblem::create({{{0.},0},{{1.},1}},{31,8,.5});
+            ExpressionGrammar capGrammar=exact;
+            ExpressionCandidate capParent(Expression::variable(0),capped);
+            ExpressionVariation capVariation(capped,capGrammar);std::mt19937 capRng(7);
+            auto capChild=capVariation.mutation(capParent,1,capRng);
+            check(capChild.text()==capParent.text() &&
+                  capVariation.rationalDenominatorMutationStatistics().validationRejected==1,
+                  "subunit constant cap rejects denominator wrapper without throwing");
+        }
         std::vector<RegressionRow> rows;for(double x:{-.8,-.4,.2,.6,.9})rows.push_back({{x},x/(1+.55*x)});
         auto fitProblem=RegressionProblem::create(rows,{31,8,8});TrainingObjective objective(fitProblem,4096);
         ConstantFitConfig fit;fit.maxLossAttempts=4096;fit.maxProposals=256;fit.maxSweeps=32;fit.minimumStep=1e-10;

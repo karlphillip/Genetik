@@ -1,0 +1,188 @@
+{
+  "assessor_sha256": "6f1d4b3eeae83e422ec2de7103fbca952f0acd4a7048222523f5f8723b56c411",
+  "base_binary_sha256": "1a23c47d5c4ec8555ea405b4e897a64a27c8d2ba23e57ee095425ea6ca74f15c",
+  "base_sha": "df11909560b4a739e96e6b907ed70f480788cf4d",
+  "frozen_at_utc": "2026-12-01T20:15:04.874349+00:00",
+  "generator_sha256": "9511d80afe5cba7e85fd2622b2aed3ab618a4f59d7054cc0cfd11a7894503700",
+  "input_sha256": {
+    "task_A-assessment.csv": "2339811d01997afdaddb42866a0f39f68dd81d439785663db4a1be7f74c1ee13",
+    "task_A-training.csv": "aa21f0f7b47a8f2af13e50af429fe8770b40951034c4167c047619a81742af79",
+    "task_B-assessment.csv": "ea7e8c5aec4b0bca34c6b95c8a8c06eadb0c971fc547ef65027a4e07cc4bfcb1",
+    "task_B-training.csv": "f20211dc0e0bc9f4924b9adba487a4455a4f4df86c742ad23cf5357763262505"
+  },
+  "paired_seeds": [
+    77201,
+    77202,
+    77203,
+    77204
+  ],
+  "program_protocol_sha256": "ed49cebfe348b9c0023722e74cc477ee9caedcbe39d55c7fc85e3f72895d5880",
+  "proposal_binary_sha256": "e9251597add9fa255fe6eed58ec928820fcaadbd767239d993196bbc7cd5330c",
+  "proposal_probability": 0.25,
+  "recover_metric": {
+    "metric": "held-out RMSE / max(1, training-target RMS)",
+    "pair_tie_tolerance": 1e-12,
+    "threshold": 1e-06
+  },
+  "resources": {
+    "base_arm": "ordinary_lm binary compiled against base_sha",
+    "candidate_evaluation_ceiling": 48,
+    "constant_source": {
+      "bounds": [
+        -8.0,
+        8.0
+      ],
+      "continuous_probability": 1.0
+    },
+    "cpu_per_search_seconds": 30,
+    "expression_limits": {
+      "absolute_constant": 8,
+      "depth": 8,
+      "nodes": 25
+    },
+    "fitting": {
+      "bounds": [
+        -8.0,
+        8.0
+      ],
+      "fitting_work_ceiling_per_search": 3072,
+      "global_training_loss_ceiling": 3072,
+      "max_iterations": 64,
+      "max_jacobian_evaluations": 64,
+      "max_loss_attempts_per_fit": 64,
+      "max_mathematical_operations": 1000000,
+      "max_objective_evaluations": 64,
+      "method": "ordinary serial Levenberg-Marquardt"
+    },
+    "grammar": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "sin"
+    ],
+    "initial_depth": 8,
+    "internal_wall_seconds": 114,
+    "mutation_depth": 8,
+    "operators_same_both_arms": true,
+    "ordinary_initialization": "same standard ExpressionVariation::initialize path in both arms",
+    "outer_wall_per_search_seconds": 117,
+    "population": 12,
+    "proposal_arm": "proposal_lm binary compiled from task source with zero-default mutation activated",
+    "proposal_probability": 0.25,
+    "supervisor_cpu_allowance_seconds": 3,
+    "threads": 1
+  },
+  "run_order": [
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_A-77201-ordinary_lm",
+      "seed": 77201,
+      "task": "task_A"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_A-77201-proposal_lm",
+      "seed": 77201,
+      "task": "task_A"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_B-77201-proposal_lm",
+      "seed": 77201,
+      "task": "task_B"
+    },
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_B-77201-ordinary_lm",
+      "seed": 77201,
+      "task": "task_B"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_A-77202-proposal_lm",
+      "seed": 77202,
+      "task": "task_A"
+    },
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_A-77202-ordinary_lm",
+      "seed": 77202,
+      "task": "task_A"
+    },
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_B-77202-ordinary_lm",
+      "seed": 77202,
+      "task": "task_B"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_B-77202-proposal_lm",
+      "seed": 77202,
+      "task": "task_B"
+    },
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_A-77203-ordinary_lm",
+      "seed": 77203,
+      "task": "task_A"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_A-77203-proposal_lm",
+      "seed": 77203,
+      "task": "task_A"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_B-77203-proposal_lm",
+      "seed": 77203,
+      "task": "task_B"
+    },
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_B-77203-ordinary_lm",
+      "seed": 77203,
+      "task": "task_B"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_A-77204-proposal_lm",
+      "seed": 77204,
+      "task": "task_A"
+    },
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_A-77204-ordinary_lm",
+      "seed": 77204,
+      "task": "task_A"
+    },
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_B-77204-ordinary_lm",
+      "seed": 77204,
+      "task": "task_B"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_B-77204-proposal_lm",
+      "seed": 77204,
+      "task": "task_B"
+    },
+    {
+      "method": "rational_control",
+      "run_id": "task_A-rational_control",
+      "seed": 0,
+      "task": "task_A"
+    },
+    {
+      "method": "rational_control",
+      "run_id": "task_B-rational_control",
+      "seed": 0,
+      "task": "task_B"
+    }
+  ],
+  "source_commit": "1a6ad3866e1ae62e1c77b6eb9c73bf55ef2c5322",
+  "study_id": "rational-denominator-mutation-corrected-20261201-v1"
+}

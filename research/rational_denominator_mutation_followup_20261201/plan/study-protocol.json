@@ -1,5 +1,5 @@
 {
-  "assessor_sha256": "6f1d4b3eeae83e422ec2de7103fbca952f0acd4a7048222523f5f8723b56c411",
+  "assessor_sha256": "6f82a8d5e1c76cde6e9db3b83777739dc4b9147f1566b7aa05d05cd328aeae55",
   "base_sha": "df11909560b4a739e96e6b907ed70f480788cf4d",
   "build": {
     "base_binary_sha256": "1a23c47d5c4ec8555ea405b4e897a64a27c8d2ba23e57ee095425ea6ca74f15c",
@@ -217,7 +217,7 @@
     "supervisor_cpu_allowance_seconds": 3,
     "threads": 1
   },
-  "source_commit": "1a6ad3866e1ae62e1c77b6eb9c73bf55ef2c5322",
+  "source_commit": "4dda7b4549cd7e7da5190498093b1030e0d67e47",
   "study_id": "rational-denominator-mutation-corrected-20261201-v1",
   "synthetic_rehearsal": "Two actual search executables on a distinct synthetic training CSV, plus the rational control on a second distinct synthetic training CSV, through the bounded program preflight before campaign.",
   "target_execution_count": 16,

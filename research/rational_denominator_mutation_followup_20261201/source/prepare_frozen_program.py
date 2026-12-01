@@ -67,7 +67,7 @@ def main():
  for p in (ROOT/"source"/"bounded_driver.py",ROOT/"source"/"freeze_and_verify_corrected.py",ROOT/"source"/"freeze_winners.py",ROOT/"source"/"assess_frozen.py",ROOT/"source"/"aggregate.py",ROOT/"source"/"verify_final.py",base_bin,proposal_bin):
   runtime.append({"path":str(p.resolve()),"sha256":sha(p)})
  historical=ROOT/"plan"/"no-prior-program-ledger.json"
- pid="rational-denominator-mutation-corrected-v1-20261201"
+ pid="rational-denominator-mutation-corrected-v2-20261201"
  home=pathlib.Path.home()
  ledger=home/".local/state/genetik/research-process-ledgers"/pid
  program={"schema":1,"kind":"bounded_program","protocol_id":"rational-denominator-mutation-corrected-v1",

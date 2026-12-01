@@ -1,0 +1,102 @@
+{
+  "charged_cpu_seconds": 3.091949,
+  "charged_wall_seconds": 3.1617775089107454,
+  "combined_output_bytes": 829,
+  "command": [
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-mutation-screen-20261201/research/rational_denominator_mutation_20261201/source/bounded_driver.py",
+    "{\"stage\":\"target\",\"method\":\"ordinary_lm\",\"seed\":77101,\"training_csv\":\"/home/karlphillip/workspaces/primeResearcher/Genetik-rational-mutation-screen-20261201/research/rational_denominator_mutation_20261201/inputs/task_A-training.csv\",\"output_path\":\"/home/karlphillip/workspaces/primeResearcher/Genetik-rational-mutation-screen-20261201/research/rational_denominator_mutation_20261201/outputs/raw/task_A-77101-ordinary_lm.json\",\"proposal_probability\":0.25,\"internal_wall_seconds\":114,\"population\":12,\"max_evaluations\":48,\"max_training_losses\":3072,\"external_wall_seconds\":117}"
+  ],
+  "completed_at_unix_ns": 1796151838933436046,
+  "cpu_limit_reached": false,
+  "cpu_seconds": 0.215895,
+  "estimated_combined_peak_rss_bytes": 49246208,
+  "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+  "harness_diagnostic": null,
+  "input_slot_hashes": {},
+  "input_slot_paths": {},
+  "invocation_id": "000002-959f0d4d91ca46f4988b999e4672e9fd",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 114,
+    "max_file_bytes": 16777216,
+    "max_invocations": 23,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 760,
+    "max_total_wall_seconds": 2700,
+    "max_wall_seconds": 360
+  },
+  "max_supervisor_cpu_seconds": 3.0,
+  "memory_limit_reached": false,
+  "orphaned_process_group": false,
+  "output_limit_reached": false,
+  "output_slot_paths": {},
+  "output_slots": {},
+  "peak_process_group_rss_bytes": 8519680,
+  "phase_id": "campaign",
+  "process_group_cpu_seconds": 0.01,
+  "process_group_rss_available": true,
+  "protocol_sha256": "64af65c9d444fdf68305c5aa477171ef3176701423eec133954b0d0133d7fc5d",
+  "reserved_at_unix_ns": 1796151838639001141,
+  "returncode": 0,
+  "run_id": "task_A-77101-ordinary_lm",
+  "runtime_files": [
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-mutation-screen-20261201/research/rational_denominator_mutation_20261201/source/bounded_driver.py",
+      "sha256": "f0264f3306d33181cd5d5e08b8e7088c3f97e0997679edbd39f0b4bc34dd55c2"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-mutation-screen-20261201/research/rational_denominator_mutation_20261201/source/freeze_and_verify.py",
+      "sha256": "e8ca7fdc6edf7f84d8c4ceaab8fbdc4733b68be363dd6067f8e9f2f01b29ed17"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-mutation-screen-20261201/research/rational_denominator_mutation_20261201/source/freeze_winners.py",
+      "sha256": "3bad1c20ecc4941d0f96f069278de552f40c3091bbb14826ca2fe0ba576d2b01"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-mutation-screen-20261201/research/rational_denominator_mutation_20261201/source/assess_frozen.py",
+      "sha256": "6f1d4b3eeae83e422ec2de7103fbca952f0acd4a7048222523f5f8723b56c411"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-mutation-screen-20261201/research/rational_denominator_mutation_20261201/source/aggregate.py",
+      "sha256": "c4bda56ecf1e651d77dc73afeab97a6d2bb79999c152a537eb218ef0bdd1a763"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-mutation-screen-20261201/research/rational_denominator_mutation_20261201/source/verify_final.py",
+      "sha256": "1e90be110426e7d754c7216ab231f9a95b8b04929dd266b875b00825cb639922"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-mutation-screen-20261201/build/mutation/genetik-search-base",
+      "sha256": "1a23c47d5c4ec8555ea405b4e897a64a27c8d2ba23e57ee095425ea6ca74f15c"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-mutation-screen-20261201/build/mutation/genetik-search-proposal",
+      "sha256": "40d628f2c5cf5d51a040ff93d6f3359f41d1d860169a8503422f37a405f687d1"
+    }
+  ],
+  "stage_id": null,
+  "status": "completed",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdin_artifact": null,
+  "stdin_bytes_sent": 0,
+  "stdin_bytes_total": 0,
+  "stdin_delivery_complete": true,
+  "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 829,
+  "stdout_sha256": "acbb1f6264ec66ff2ed04a5d92b65a3d011fd041fcaaace4b6f3a8c8d1d3c2e5",
+  "supervisor_cpu_is_lower_bound": true,
+  "supervisor_cpu_seconds": 0.12394599999999999,
+  "supervisor_peak_rss_bytes": 40726528,
+  "supervisor_wall_seconds": 0.12579618708696216,
+  "target_cpu_seconds": 0.091949,
+  "target_wall_seconds": 0.16177750891074538,
+  "timed_out": false,
+  "total_invocation_wall_seconds": 0.28757369599770755,
+  "waited_child_cpu_seconds": 0.091949,
+  "waited_child_peak_rss_bytes": 13066240,
+  "wall_seconds": 0.28757369599770755,
+  "worker_process_tree_cpu_seconds": 0.24601599999999998,
+  "worker_process_tree_peak_rss_bytes": 40726528
+}

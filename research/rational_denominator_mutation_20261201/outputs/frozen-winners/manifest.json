@@ -1,0 +1,113 @@
+{
+  "frozen_before_heldout_scoring": true,
+  "winners": [
+    {
+      "path": "task_A-77101-ordinary_lm.json",
+      "process_status": "completed",
+      "run_id": "task_A-77101-ordinary_lm",
+      "sha256": "bd36127654af513e21242f36d3f99d760aec5b5be995ce02b777858e0c43e6d0"
+    },
+    {
+      "path": "task_A-77101-proposal_lm.json",
+      "process_status": "completed",
+      "run_id": "task_A-77101-proposal_lm",
+      "sha256": "51315936c1929d7fcb0a7e71f7de0c34e705545ea666ea4223501f7f2e3d7be8"
+    },
+    {
+      "path": "task_B-77101-ordinary_lm.json",
+      "process_status": "completed",
+      "run_id": "task_B-77101-ordinary_lm",
+      "sha256": "1a799e7857d1e2489610d38c6dffc835114f0bd45d43ed8e503b3e26dc02c785"
+    },
+    {
+      "path": "task_B-77101-proposal_lm.json",
+      "process_status": "completed",
+      "run_id": "task_B-77101-proposal_lm",
+      "sha256": "16f6bf27734bf0b4a7dc99d680669b5f3bbad6689f82bdefd804961a12069de8"
+    },
+    {
+      "path": "task_A-77102-ordinary_lm.json",
+      "process_status": "completed",
+      "run_id": "task_A-77102-ordinary_lm",
+      "sha256": "7f2ad6a72c9fbb3d1068e3abeaa56c1f2a031833fcbcf79b7ed5d69d9416f519"
+    },
+    {
+      "path": "task_A-77102-proposal_lm.json",
+      "process_status": "completed",
+      "run_id": "task_A-77102-proposal_lm",
+      "sha256": "f2fb1313b12e619209ef483fb04407b890313005e494e7bdb36cf2359a826af0"
+    },
+    {
+      "path": "task_B-77102-ordinary_lm.json",
+      "process_status": "completed",
+      "run_id": "task_B-77102-ordinary_lm",
+      "sha256": "314493e86b71e847c3c4c8a71a8bff60673667ef7626ed72003d8af53dfc5b40"
+    },
+    {
+      "path": "task_B-77102-proposal_lm.json",
+      "process_status": "completed",
+      "run_id": "task_B-77102-proposal_lm",
+      "sha256": "cd0582a8ee15ac561da552e8326bec3c3a91a89055ff4cebbf710c3113430f28"
+    },
+    {
+      "path": "task_A-77103-ordinary_lm.json",
+      "process_status": "completed",
+      "run_id": "task_A-77103-ordinary_lm",
+      "sha256": "9ca19a7bf5bb3dcce72e4a32c9721a8c4f466831fd82bf8feaf21f4e224f601f"
+    },
+    {
+      "path": "task_A-77103-proposal_lm.json",
+      "process_status": "completed",
+      "run_id": "task_A-77103-proposal_lm",
+      "sha256": "8b68fece9fa6dd717881a7e413416776497a714a75761ae448373b729a72ceb0"
+    },
+    {
+      "path": "task_B-77103-ordinary_lm.json",
+      "process_status": "completed",
+      "run_id": "task_B-77103-ordinary_lm",
+      "sha256": "2b9f1a8ab8776b1091595507423aecff74ae598e4d5f9f2155da3b3ad6b8261a"
+    },
+    {
+      "path": "task_B-77103-proposal_lm.json",
+      "process_status": "completed",
+      "run_id": "task_B-77103-proposal_lm",
+      "sha256": "f57f27532aed3909867582b02f4105efd9cc51c25bb031227982ea80d274785a"
+    },
+    {
+      "path": "task_A-77104-ordinary_lm.json",
+      "process_status": "completed",
+      "run_id": "task_A-77104-ordinary_lm",
+      "sha256": "f31c644b1c66419fffcb02896882fcd10fa07e8bc04f74e49f887c0fc6b5c1c1"
+    },
+    {
+      "path": "task_A-77104-proposal_lm.json",
+      "process_status": "completed",
+      "run_id": "task_A-77104-proposal_lm",
+      "sha256": "e6fb6c1f0824dc13620bcbcd45b3fdba8c3c4d43bf7e927d917741a4dc03ab3a"
+    },
+    {
+      "path": "task_B-77104-ordinary_lm.json",
+      "process_status": "completed",
+      "run_id": "task_B-77104-ordinary_lm",
+      "sha256": "5d3bdcc92cb309ee298518ca99c4d17a74336ee4eedb0601be7a6888e842ee61"
+    },
+    {
+      "path": "task_B-77104-proposal_lm.json",
+      "process_status": "completed",
+      "run_id": "task_B-77104-proposal_lm",
+      "sha256": "b8c829200331ab421bba1607b765059c343896234a43419b4c50fc1f6c85d4e2"
+    },
+    {
+      "path": "task_A-rational_control.json",
+      "process_status": "completed",
+      "run_id": "task_A-rational_control",
+      "sha256": "04a42c532bf52ccc52229994da875aed70cedb9dbca5e75df96a90e277c548ac"
+    },
+    {
+      "path": "task_B-rational_control.json",
+      "process_status": "completed",
+      "run_id": "task_B-rational_control",
+      "sha256": "b660a11d1b7f4a45a2c9d2f18dac1b8fa0d6d212d358674baa60fd57ea3c5d68"
+    }
+  ]
+}

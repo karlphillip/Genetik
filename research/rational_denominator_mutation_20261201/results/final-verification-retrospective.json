@@ -1,0 +1,670 @@
+{
+  "checksums": [
+    {
+      "path": "BUILD-RECIPE.md",
+      "sha256": "d2578a988d59afe41ea55485a5ec7df864587f714585606a9f7f89fc533a5705"
+    },
+    {
+      "path": "README.md",
+      "sha256": "9374c016ca619a9ae492f0a10638c566f0ddfbe35f6517b65debbee9cef7397d"
+    },
+    {
+      "path": "inputs/task_A-assessment.csv",
+      "sha256": "9c7540e375c4301a5b4f78a633b4057c9aed639015ae8125c7a164c8e4d7f5c6"
+    },
+    {
+      "path": "inputs/task_A-training.csv",
+      "sha256": "93ce51f3683b3eca75ca0b51a2ebd704bd5d452c72637c76de534a63a9062ea3"
+    },
+    {
+      "path": "inputs/task_B-assessment.csv",
+      "sha256": "9564e629cc948c0875e85a7c2bed15dc7d2fe7fd2c741d94d4f3276a1076a5b1"
+    },
+    {
+      "path": "inputs/task_B-training.csv",
+      "sha256": "399ee087bd3061584ac230884408f2ac9a842f1f986bc50fe75b000aa42c19d4"
+    },
+    {
+      "path": "outputs/frozen-winners/manifest.json",
+      "sha256": "b4cb6dcf1ee10e7a5c6f244c97bf0daaa638817086397b8246a8de04a1d7533d"
+    },
+    {
+      "path": "outputs/frozen-winners/task_A-77101-ordinary_lm.json",
+      "sha256": "bd36127654af513e21242f36d3f99d760aec5b5be995ce02b777858e0c43e6d0"
+    },
+    {
+      "path": "outputs/frozen-winners/task_A-77101-proposal_lm.json",
+      "sha256": "51315936c1929d7fcb0a7e71f7de0c34e705545ea666ea4223501f7f2e3d7be8"
+    },
+    {
+      "path": "outputs/frozen-winners/task_A-77102-ordinary_lm.json",
+      "sha256": "7f2ad6a72c9fbb3d1068e3abeaa56c1f2a031833fcbcf79b7ed5d69d9416f519"
+    },
+    {
+      "path": "outputs/frozen-winners/task_A-77102-proposal_lm.json",
+      "sha256": "f2fb1313b12e619209ef483fb04407b890313005e494e7bdb36cf2359a826af0"
+    },
+    {
+      "path": "outputs/frozen-winners/task_A-77103-ordinary_lm.json",
+      "sha256": "9ca19a7bf5bb3dcce72e4a32c9721a8c4f466831fd82bf8feaf21f4e224f601f"
+    },
+    {
+      "path": "outputs/frozen-winners/task_A-77103-proposal_lm.json",
+      "sha256": "8b68fece9fa6dd717881a7e413416776497a714a75761ae448373b729a72ceb0"
+    },
+    {
+      "path": "outputs/frozen-winners/task_A-77104-ordinary_lm.json",
+      "sha256": "f31c644b1c66419fffcb02896882fcd10fa07e8bc04f74e49f887c0fc6b5c1c1"
+    },
+    {
+      "path": "outputs/frozen-winners/task_A-77104-proposal_lm.json",
+      "sha256": "e6fb6c1f0824dc13620bcbcd45b3fdba8c3c4d43bf7e927d917741a4dc03ab3a"
+    },
+    {
+      "path": "outputs/frozen-winners/task_A-rational_control.json",
+      "sha256": "04a42c532bf52ccc52229994da875aed70cedb9dbca5e75df96a90e277c548ac"
+    },
+    {
+      "path": "outputs/frozen-winners/task_B-77101-ordinary_lm.json",
+      "sha256": "1a799e7857d1e2489610d38c6dffc835114f0bd45d43ed8e503b3e26dc02c785"
+    },
+    {
+      "path": "outputs/frozen-winners/task_B-77101-proposal_lm.json",
+      "sha256": "16f6bf27734bf0b4a7dc99d680669b5f3bbad6689f82bdefd804961a12069de8"
+    },
+    {
+      "path": "outputs/frozen-winners/task_B-77102-ordinary_lm.json",
+      "sha256": "314493e86b71e847c3c4c8a71a8bff60673667ef7626ed72003d8af53dfc5b40"
+    },
+    {
+      "path": "outputs/frozen-winners/task_B-77102-proposal_lm.json",
+      "sha256": "cd0582a8ee15ac561da552e8326bec3c3a91a89055ff4cebbf710c3113430f28"
+    },
+    {
+      "path": "outputs/frozen-winners/task_B-77103-ordinary_lm.json",
+      "sha256": "2b9f1a8ab8776b1091595507423aecff74ae598e4d5f9f2155da3b3ad6b8261a"
+    },
+    {
+      "path": "outputs/frozen-winners/task_B-77103-proposal_lm.json",
+      "sha256": "f57f27532aed3909867582b02f4105efd9cc51c25bb031227982ea80d274785a"
+    },
+    {
+      "path": "outputs/frozen-winners/task_B-77104-ordinary_lm.json",
+      "sha256": "5d3bdcc92cb309ee298518ca99c4d17a74336ee4eedb0601be7a6888e842ee61"
+    },
+    {
+      "path": "outputs/frozen-winners/task_B-77104-proposal_lm.json",
+      "sha256": "b8c829200331ab421bba1607b765059c343896234a43419b4c50fc1f6c85d4e2"
+    },
+    {
+      "path": "outputs/frozen-winners/task_B-rational_control.json",
+      "sha256": "b660a11d1b7f4a45a2c9d2f18dac1b8fa0d6d212d358674baa60fd57ea3c5d68"
+    },
+    {
+      "path": "outputs/raw/task_A-77101-ordinary_lm.json",
+      "sha256": "acbb1f6264ec66ff2ed04a5d92b65a3d011fd041fcaaace4b6f3a8c8d1d3c2e5"
+    },
+    {
+      "path": "outputs/raw/task_A-77101-proposal_lm.json",
+      "sha256": "d2a0d8eeb36e6631985a82681e4d694511ca3393e72e078cf29d26f345c6c05b"
+    },
+    {
+      "path": "outputs/raw/task_A-77102-ordinary_lm.json",
+      "sha256": "4f74dabeab30e0f4cccd7897708538cab31cb2396387c7af1bc1aaa4a668826b"
+    },
+    {
+      "path": "outputs/raw/task_A-77102-proposal_lm.json",
+      "sha256": "14b326e1e4a5c43ecab72666aa8281ad9d3ec37a4fe07fd0f606146863f26970"
+    },
+    {
+      "path": "outputs/raw/task_A-77103-ordinary_lm.json",
+      "sha256": "59da651672a04e01819f6b24612c3c05f02bfd39c3695e481a49b04c7d641fad"
+    },
+    {
+      "path": "outputs/raw/task_A-77103-proposal_lm.json",
+      "sha256": "822c2c49a96a6b8e23bd02298b81dc79d13de0f54b3a06b8e6f35e08f7a35ed0"
+    },
+    {
+      "path": "outputs/raw/task_A-77104-ordinary_lm.json",
+      "sha256": "bedc877b03ab6d1fc885d2f2912ea9ce04ab9d950b3062475715d3f2edce5b8a"
+    },
+    {
+      "path": "outputs/raw/task_A-77104-proposal_lm.json",
+      "sha256": "ce348dc6e32e1752e4ca395e97b837455b202e2d26e2eabb85fd7a54d0fe1df5"
+    },
+    {
+      "path": "outputs/raw/task_A-rational_control.json",
+      "sha256": "ea82c815cc231a8d59b3ea2da516790b19b9a2c8f313806235f1cafe37ec4c16"
+    },
+    {
+      "path": "outputs/raw/task_B-77101-ordinary_lm.json",
+      "sha256": "2b0399d1c1d4d56adef07258f11839cab10f728ac5ab62a5b1a2dfd7c9806b89"
+    },
+    {
+      "path": "outputs/raw/task_B-77101-proposal_lm.json",
+      "sha256": "b44a008ae323b4bd388756676ab0f9110244c8921547fd117d4e7413f42a6965"
+    },
+    {
+      "path": "outputs/raw/task_B-77102-ordinary_lm.json",
+      "sha256": "ca9a32bcc480da4eea6486d7721fc63c8b3a4fe5ecafff1d9407672d487a3c26"
+    },
+    {
+      "path": "outputs/raw/task_B-77102-proposal_lm.json",
+      "sha256": "096bee49279dde03eb06fc27870b4009604486139f1abad370f499aa6a2827ed"
+    },
+    {
+      "path": "outputs/raw/task_B-77103-ordinary_lm.json",
+      "sha256": "cdfaa01ac6413cb6f37070fc3727cf30556b8c53f4fd3931a6084c3bc9842b5c"
+    },
+    {
+      "path": "outputs/raw/task_B-77103-proposal_lm.json",
+      "sha256": "bc85c5fc0f258c1c39247510c4a23d74b10f9874c1320297c9df24e20ef88aa1"
+    },
+    {
+      "path": "outputs/raw/task_B-77104-ordinary_lm.json",
+      "sha256": "dc80e20a04619872c966d4c03827c5c200a655207e16c89fd8454f7e17d7e377"
+    },
+    {
+      "path": "outputs/raw/task_B-77104-proposal_lm.json",
+      "sha256": "0246d906d6a6dde191877f400331674c150326aafd32aefc02e5df2ded53257a"
+    },
+    {
+      "path": "outputs/raw/task_B-rational_control.json",
+      "sha256": "c5129599e787b741be40dde92230f87e29ff2095c2cb0de0974bac580ec99b24"
+    },
+    {
+      "path": "plan/bounded-program.json",
+      "sha256": "64af65c9d444fdf68305c5aa477171ef3176701423eec133954b0d0133d7fc5d"
+    },
+    {
+      "path": "plan/freeze-record.json",
+      "sha256": "4106e9f5573203e4ee3a61bf83963456908594854ecd563a79117ab96cb7dc97"
+    },
+    {
+      "path": "plan/frozen-program/PROGRAM.sha256",
+      "sha256": "3feff9610ce69e96c482395f3c7c262ce9804f186277f68c0ff853fcada4b62e"
+    },
+    {
+      "path": "plan/frozen-program/program.json",
+      "sha256": "64af65c9d444fdf68305c5aa477171ef3176701423eec133954b0d0133d7fc5d"
+    },
+    {
+      "path": "plan/frozen-program/runs/aggregation/receipt.json",
+      "sha256": "c8c827023e82bda74e0d476c80df1d7807fb4625a254e01e53acfe3ee0f79afd"
+    },
+    {
+      "path": "plan/frozen-program/runs/aggregation/reservation.json",
+      "sha256": "d23ddd4d35ab814ce90a2fd9f0c45c541ab98d8b2da12fbd9135685ace5f121d"
+    },
+    {
+      "path": "plan/frozen-program/runs/aggregation/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/frozen-program/runs/aggregation/stdout.bin",
+      "sha256": "6bd6b0fc89aef164c3cf6753f3a48a01d3c8bbaef985e4e30dfc1c96b13036e5"
+    },
+    {
+      "path": "plan/frozen-program/runs/recovery/receipt.json",
+      "sha256": "6120d8e3ef8a591e463d124014f34466b041ee51a71ce175957e20d71ac3e43c"
+    },
+    {
+      "path": "plan/frozen-program/runs/recovery/reservation.json",
+      "sha256": "65978b08a2687067fe9b8c34a691ddc2c9381fc917318e43ca8535d80f9eb4f1"
+    },
+    {
+      "path": "plan/frozen-program/runs/recovery/stderr.bin",
+      "sha256": "377399c8be26e32d99285333e06c1a6c26ac8e0969cf8ed31f30ab3e9bbdaf11"
+    },
+    {
+      "path": "plan/frozen-program/runs/recovery/stdout.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/frozen-program/runs/scoring/receipt.json",
+      "sha256": "ace76b48d9cbdc8ae87a2b271087b852a44fd5b56ea88603f25c7da649490103"
+    },
+    {
+      "path": "plan/frozen-program/runs/scoring/reservation.json",
+      "sha256": "62fd23d2568d3fa4e128784f09ec37253550140452d02c7204df5161eea80706"
+    },
+    {
+      "path": "plan/frozen-program/runs/scoring/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/frozen-program/runs/scoring/stdout.bin",
+      "sha256": "8780a5d03320a268fa6c0d3d60b7c5e6b7b374365740d1f1cba5aeaf57c87202"
+    },
+    {
+      "path": "plan/frozen-program/runs/synthetic-adapter-rehearsal/receipt.json",
+      "sha256": "7ef79673237ed0813f6c2d7a80f8f1ea0574aa96b333e46e2806bf313d8605a1"
+    },
+    {
+      "path": "plan/frozen-program/runs/synthetic-adapter-rehearsal/reservation.json",
+      "sha256": "1da499aab3ad5e1b1e79decd12d4768c8bc7a6b6f5f951946444c290a97393db"
+    },
+    {
+      "path": "plan/frozen-program/runs/synthetic-adapter-rehearsal/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/frozen-program/runs/synthetic-adapter-rehearsal/stdout.bin",
+      "sha256": "5a92464d4401d000f1ce7374bba774860a6a1eb5c48689469b7f08e81d0ba4c1"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77101-ordinary_lm/receipt.json",
+      "sha256": "59e44efdd1251fad1f9d7eac9a8dc6cc38b9af55f4351839987a43db42686d0a"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77101-ordinary_lm/reservation.json",
+      "sha256": "f83b25c00719f8cb11ec1c7fc318ebd8551f901549a540f4186f7b6dcf5df519"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77101-ordinary_lm/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77101-ordinary_lm/stdout.bin",
+      "sha256": "acbb1f6264ec66ff2ed04a5d92b65a3d011fd041fcaaace4b6f3a8c8d1d3c2e5"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77101-proposal_lm/receipt.json",
+      "sha256": "4d45d05d56d9dcf513b5a4251c5cf0f82eb1dcec4ddaaead1769287522dbed30"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77101-proposal_lm/reservation.json",
+      "sha256": "dae8e85d5f545278ee0737dfb9ef793510081cf81df41ff67ea3405a7a9c9508"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77101-proposal_lm/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77101-proposal_lm/stdout.bin",
+      "sha256": "d2a0d8eeb36e6631985a82681e4d694511ca3393e72e078cf29d26f345c6c05b"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77102-ordinary_lm/receipt.json",
+      "sha256": "5a6006d5c867aaf2031cd9a8f25db3e370f72a36d92ee2e87668d687ce8b98cd"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77102-ordinary_lm/reservation.json",
+      "sha256": "64c9e9f4e45f3a1763c8f404b8a9edfa5093f1e517abe1c14e9df6822341709a"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77102-ordinary_lm/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77102-ordinary_lm/stdout.bin",
+      "sha256": "4f74dabeab30e0f4cccd7897708538cab31cb2396387c7af1bc1aaa4a668826b"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77102-proposal_lm/receipt.json",
+      "sha256": "8780f11623cdc1fd3dd46da785e020370c031f12becbac2ca1b962dcc6db0cd2"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77102-proposal_lm/reservation.json",
+      "sha256": "30859c67319236b95c275444d9fb800aa76215f412703fcc25b53bb4b1f9a351"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77102-proposal_lm/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77102-proposal_lm/stdout.bin",
+      "sha256": "14b326e1e4a5c43ecab72666aa8281ad9d3ec37a4fe07fd0f606146863f26970"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77103-ordinary_lm/receipt.json",
+      "sha256": "98a905c06f3420236ca6ded7c52d618d8e9217cd7677490ec43613f25c557dc8"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77103-ordinary_lm/reservation.json",
+      "sha256": "54b2a6ed428b6fd977743ddbf1fc6ca485d7644fa74c746a06dff5c509a54b2d"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77103-ordinary_lm/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77103-ordinary_lm/stdout.bin",
+      "sha256": "59da651672a04e01819f6b24612c3c05f02bfd39c3695e481a49b04c7d641fad"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77103-proposal_lm/receipt.json",
+      "sha256": "85a971d3cbd27179728cee4ab175c17ad4d7aaec9e86e7d1af91dc2937db8a7f"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77103-proposal_lm/reservation.json",
+      "sha256": "a9060d3e0a805228bbd6c05d0357aac96ce83529f90c4370fe7c9dc2073701ee"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77103-proposal_lm/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77103-proposal_lm/stdout.bin",
+      "sha256": "822c2c49a96a6b8e23bd02298b81dc79d13de0f54b3a06b8e6f35e08f7a35ed0"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77104-ordinary_lm/receipt.json",
+      "sha256": "a4a1200763ca884d97518095c3a57e8864567e29e071371260772f2d72428bb9"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77104-ordinary_lm/reservation.json",
+      "sha256": "de1c3a4afbedec26e15b542eccf0fd60f5c2077b6735a9cef693a4c71bb9c765"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77104-ordinary_lm/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77104-ordinary_lm/stdout.bin",
+      "sha256": "bedc877b03ab6d1fc885d2f2912ea9ce04ab9d950b3062475715d3f2edce5b8a"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77104-proposal_lm/receipt.json",
+      "sha256": "b2c9260b92df0416b0bbc519dbba900f930212d0b7bf7f3ebf58438c4d465866"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77104-proposal_lm/reservation.json",
+      "sha256": "7b4cb7ae75940881d22753534f3dd046e017be2a1c9a51c9b9d4edd912df18ac"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77104-proposal_lm/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-77104-proposal_lm/stdout.bin",
+      "sha256": "ce348dc6e32e1752e4ca395e97b837455b202e2d26e2eabb85fd7a54d0fe1df5"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-rational_control/receipt.json",
+      "sha256": "de138600f1c681a38e66f9af4001ea7cb21ac73eef05ded1276e7df1299e5142"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-rational_control/reservation.json",
+      "sha256": "7e682843c0f9613be41622efd9b5217bc3562ce785c118c3c6bdae860bbfd96e"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-rational_control/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_A-rational_control/stdout.bin",
+      "sha256": "ea82c815cc231a8d59b3ea2da516790b19b9a2c8f313806235f1cafe37ec4c16"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77101-ordinary_lm/receipt.json",
+      "sha256": "f2160f38f81ebd6361cec10f73ecdd6fe61b155e315a1d5855eeeed8044df36e"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77101-ordinary_lm/reservation.json",
+      "sha256": "816df76bb6382ce6850d0012d2aeb685c009571d1e6f2afe407899c67ab59d8b"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77101-ordinary_lm/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77101-ordinary_lm/stdout.bin",
+      "sha256": "2b0399d1c1d4d56adef07258f11839cab10f728ac5ab62a5b1a2dfd7c9806b89"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77101-proposal_lm/receipt.json",
+      "sha256": "bb49f96fe7fb8104ce4270b6037261d33521eebb8abf3e07ab6f0a8909c554b4"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77101-proposal_lm/reservation.json",
+      "sha256": "28e5cb524aed39d3516a6ad01444194b650c55aa327a6bccacb62d03543fc9b7"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77101-proposal_lm/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77101-proposal_lm/stdout.bin",
+      "sha256": "b44a008ae323b4bd388756676ab0f9110244c8921547fd117d4e7413f42a6965"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77102-ordinary_lm/receipt.json",
+      "sha256": "e47413dc990acc29c1dee5a6719422275fdf3df53ff06fb0045c64e89c92cc00"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77102-ordinary_lm/reservation.json",
+      "sha256": "7d9a3cb2445d7c477ad54007067477237ecabd20b468ea4cf8a37b1bd7c9020c"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77102-ordinary_lm/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77102-ordinary_lm/stdout.bin",
+      "sha256": "ca9a32bcc480da4eea6486d7721fc63c8b3a4fe5ecafff1d9407672d487a3c26"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77102-proposal_lm/receipt.json",
+      "sha256": "02730ec37a25fe5e74c6320c8ca9537ef02c862acbae91d0684e03350655d2c9"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77102-proposal_lm/reservation.json",
+      "sha256": "744d504c01f14a9ccf0b1882a0b98a801733c16ae634e34a8009c09a7e6ee1da"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77102-proposal_lm/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77102-proposal_lm/stdout.bin",
+      "sha256": "096bee49279dde03eb06fc27870b4009604486139f1abad370f499aa6a2827ed"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77103-ordinary_lm/receipt.json",
+      "sha256": "6db418bf771508950008cf048ef812a18cf78c134e8fbe2c4a6fe7ba9f0df0b7"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77103-ordinary_lm/reservation.json",
+      "sha256": "0d75e74fce07521824a19db957082a2fcf81af760f2ff2ad88193a6694b9ec69"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77103-ordinary_lm/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77103-ordinary_lm/stdout.bin",
+      "sha256": "cdfaa01ac6413cb6f37070fc3727cf30556b8c53f4fd3931a6084c3bc9842b5c"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77103-proposal_lm/receipt.json",
+      "sha256": "2e02ed3e5ecd32ceb0d8410a656b5d436065450e1d388faa6b9420a4010f4452"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77103-proposal_lm/reservation.json",
+      "sha256": "8fef71434034e264e4b73ca2c308c9a5eefd6b1c7718af8791246e0422053a19"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77103-proposal_lm/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77103-proposal_lm/stdout.bin",
+      "sha256": "bc85c5fc0f258c1c39247510c4a23d74b10f9874c1320297c9df24e20ef88aa1"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77104-ordinary_lm/receipt.json",
+      "sha256": "f3448b2ae95b12f48a5374e0fd8bd9759aa342c93a887855b5fe84aa05c301bb"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77104-ordinary_lm/reservation.json",
+      "sha256": "59d92245a2e44b33a3cc7dd3482ce919e34fe608c489db856d6886c3ffe71bcf"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77104-ordinary_lm/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77104-ordinary_lm/stdout.bin",
+      "sha256": "dc80e20a04619872c966d4c03827c5c200a655207e16c89fd8454f7e17d7e377"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77104-proposal_lm/receipt.json",
+      "sha256": "8257a4ac1d4c5623d15ac7f842e4d72d0a8706c21dd32c1010a0219b9e6668eb"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77104-proposal_lm/reservation.json",
+      "sha256": "9e5321b14d82c728d704a9cbcbc56b961af0f6038d0bfe75f6576c5e621720af"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77104-proposal_lm/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-77104-proposal_lm/stdout.bin",
+      "sha256": "0246d906d6a6dde191877f400331674c150326aafd32aefc02e5df2ded53257a"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-rational_control/receipt.json",
+      "sha256": "c394cda3ded2145d204a9cf88b967dc84421613fb7f30fd607a3760ae0a88ba9"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-rational_control/reservation.json",
+      "sha256": "a90e0e7c594f9b0476caeff188d5c4786174bd1ce04bccbf88dcb351a297e1bc"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-rational_control/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/frozen-program/runs/task_B-rational_control/stdout.bin",
+      "sha256": "c5129599e787b741be40dde92230f87e29ff2095c2cb0de0974bac580ec99b24"
+    },
+    {
+      "path": "plan/frozen-program/runs/verification/receipt.json",
+      "sha256": "f41205c64dc3fc1d096fbfd8d9f4532c28fbab4b42805db50bece6bac8f73ad5"
+    },
+    {
+      "path": "plan/frozen-program/runs/verification/reservation.json",
+      "sha256": "243d8b3244f83e180b77d066fb71bbadf9dadd7a890975e00cfd4f54efa19b34"
+    },
+    {
+      "path": "plan/frozen-program/runs/verification/stderr.bin",
+      "sha256": "ea4e5c4e280430dfa095fda1a08079146996b52de3a69d546de28693147f0c51"
+    },
+    {
+      "path": "plan/frozen-program/runs/verification/stdout.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan/no-prior-program-ledger.json",
+      "sha256": "a047258503ccb78621f8bb7831f55fc7dc9505c0682526a34aaae76dc1714e63"
+    },
+    {
+      "path": "plan/process-budget.json",
+      "sha256": "5d79a780f1e901a71aa63926a4616bb2f2413140903245a0e67daea78d105ef5"
+    },
+    {
+      "path": "plan/process-events.jsonl",
+      "sha256": "631cea4ab5d46c063f219096cb9f70cabfb89028b752446e66fc7214c8dd3e08"
+    },
+    {
+      "path": "plan/study-protocol.json",
+      "sha256": "5edeac99c2869275e44e11346c3815450609cc76866458c0955af9406090da7f"
+    },
+    {
+      "path": "rehearsal/synthetic-control.csv",
+      "sha256": "280eae89d9e755cea25fa018461fea8352720b3d71a58e48e7cbc4d4c1cda761"
+    },
+    {
+      "path": "rehearsal/synthetic-search.csv",
+      "sha256": "06eb7b31e0ed99ce2a5c9a07cb3eaa2171891386d95a7ae7ea4d2670d754ae22"
+    },
+    {
+      "path": "results/assessment-retrospective.json",
+      "sha256": "ca84faad77986a8ccb879e708b8285e7f2ccf9a78b7aee7b2f8008cd6d6423fe"
+    },
+    {
+      "path": "results/assessment.json",
+      "sha256": "169f6b11f1e42bfe8ca7576fea7fa4a749794c1a509b235bd51400d4b44edbb1"
+    },
+    {
+      "path": "results/retrospective-assessment-record.json",
+      "sha256": "817fd71ee09202300382de58b3f7358bc3c2ea2fda793511d099ccb588a51291"
+    },
+    {
+      "path": "results/scorecard-retrospective.md",
+      "sha256": "6263a6ec1bfd39d78d4aa8909910d898312f300270b79f6aa0bb6be3e4e86b00"
+    },
+    {
+      "path": "results/scorecard.md",
+      "sha256": "c68b540e818093978ac0be62ca986d58964088d8aa397c392fe86a55aa56f636"
+    },
+    {
+      "path": "results/verification-retrospective.json",
+      "sha256": "b1933f9a2302ed57012fea1458993aa151cffe1ac5279628bc3fdf3cd895679d"
+    },
+    {
+      "path": "source/aggregate.py",
+      "sha256": "c4bda56ecf1e651d77dc73afeab97a6d2bb79999c152a537eb218ef0bdd1a763"
+    },
+    {
+      "path": "source/aggregate_retrospective.py",
+      "sha256": "21eced78e17c4774dd3b7928f2527cb743126bc929d134425879300928d11bcc"
+    },
+    {
+      "path": "source/assess_frozen.py",
+      "sha256": "6f1d4b3eeae83e422ec2de7103fbca952f0acd4a7048222523f5f8723b56c411"
+    },
+    {
+      "path": "source/assess_frozen_retrospective.py",
+      "sha256": "bffc0e26866f69e0342d35de867a1a4938db15f862443954c7e4ac6709fedd4f"
+    },
+    {
+      "path": "source/bounded_driver.py",
+      "sha256": "f0264f3306d33181cd5d5e08b8e7088c3f97e0997679edbd39f0b4bc34dd55c2"
+    },
+    {
+      "path": "source/freeze_and_verify.py",
+      "sha256": "e8ca7fdc6edf7f84d8c4ceaab8fbdc4733b68be363dd6067f8e9f2f01b29ed17"
+    },
+    {
+      "path": "source/freeze_winners.py",
+      "sha256": "3bad1c20ecc4941d0f96f069278de552f40c3091bbb14826ca2fe0ba576d2b01"
+    },
+    {
+      "path": "source/make_rehearsal.py",
+      "sha256": "e55512a206e18ca2c2c229dbadb56c2971cc36bc41acc00faa83bd0d39ab7cff"
+    },
+    {
+      "path": "source/make_targets.py",
+      "sha256": "99cdbb6be5b548a032d4decfdb32eea7a8e5ad81e1b024341c15a885109f0968"
+    },
+    {
+      "path": "source/prepare_frozen_program.py",
+      "sha256": "ee562a607f3547fd7114d90ae251940604250500fc9e8495c9e625df27e08596"
+    },
+    {
+      "path": "source/run_search.cpp",
+      "sha256": "a157fa676102f5837f1eb8b58938e1b8dfc8dfa0f709609d0f467cdce11e255f"
+    },
+    {
+      "path": "source/verify_final.py",
+      "sha256": "1e90be110426e7d754c7216ab231f9a95b8b04929dd266b875b00825cb639922"
+    },
+    {
+      "path": "source/verify_final_retrospective.py",
+      "sha256": "dc64d54d56c89fd44c467a3f605b005394adcb9a3ca5ec0bae2f3eb7d093504c"
+    },
+    {
+      "path": "source/verify_frozen_retrospective.py",
+      "sha256": "4939f2817ed82a2c9572b452cfe767057e91a56c97c4ba9c459e8e17ff4bd183"
+    }
+  ],
+  "evidence_file_count": 165,
+  "frozen_winner_count": 18,
+  "rational_control_assessments": 2,
+  "retrospective_training_models_verified": 18,
+  "search_assessments": 16,
+  "status": "verified"
+}

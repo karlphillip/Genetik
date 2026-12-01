@@ -1,0 +1,41 @@
+{
+  "final_package_verifier": {
+    "output": "results/final-verification-retrospective.json",
+    "sha256": "dc64d54d56c89fd44c467a3f605b005394adcb9a3ca5ec0bae2f3eb7d093504c",
+    "source": "source/verify_final_retrospective.py"
+  },
+  "frozen_winners_sha256": "see frozen-winners/manifest.json; original snapshots preserved",
+  "historical_assessor": {
+    "preserved": true,
+    "sha256": "6f1d4b3eeae83e422ec2de7103fbca952f0acd4a7048222523f5f8723b56c411",
+    "source": "source/assess_frozen.py"
+  },
+  "historical_freeze_time_verifier": {
+    "limitation": "The original independent evaluator treated a two-argument powi(x0,2) node as exp(x0), so the task_B rational-control recomputation disagreed with its reported MSE. The freeze-time verifier therefore did not establish the control check. Its pinned source and failed stderr are retained unchanged.",
+    "outcome": "failed during task_B-rational_control training-MSE verification",
+    "receipt_status": "completed with returncode 0 because the bounded driver does not propagate the stage main() return",
+    "source": "source/freeze_and_verify.py",
+    "source_sha256": "e8ca7fdc6edf7f84d8c4ceaab8fbdc4733b68be363dd6067f8e9f2f01b29ed17",
+    "stderr_sha256": "ea4e5c4e280430dfa095fda1a08079146996b52de3a69d546de28693147f0c51"
+  },
+  "original_records_preserved": true,
+  "retrospective_aggregator": {
+    "output": "results/scorecard-retrospective.md",
+    "sha256": "21eced78e17c4774dd3b7928f2527cb743126bc929d134425879300928d11bcc",
+    "source": "source/aggregate_retrospective.py"
+  },
+  "retrospective_assessor": {
+    "output": "results/assessment-retrospective.json",
+    "result": "all held-out scores computed from frozen winners; original historical assessment remains preserved separately",
+    "sha256": "bffc0e26866f69e0342d35de867a1a4938db15f862443954c7e4ac6709fedd4f",
+    "source": "source/assess_frozen_retrospective.py"
+  },
+  "retrospective_verifier": {
+    "output": "results/verification-retrospective.json",
+    "output_sha256": "b1933f9a2302ed57012fea1458993aa151cffe1ac5279628bc3fdf3cd895679d",
+    "result": "18 of 18 frozen winner/control training models independently verified",
+    "sha256": "4939f2817ed82a2c9572b452cfe767057e91a56c97c4ba9c459e8e17ff4bd183",
+    "source": "source/verify_frozen_retrospective.py"
+  },
+  "scope": "offline retrospective assessment of already frozen outputs; no additional search or fit"
+}

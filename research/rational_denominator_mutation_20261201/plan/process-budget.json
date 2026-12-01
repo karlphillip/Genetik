@@ -1,0 +1,17 @@
+{
+  "accounting_scope": "program_lifetime",
+  "cpu_seconds_charged": 71.85676799999999,
+  "event_count": 47,
+  "frozen_protocol_sha256": "64af65c9d444fdf68305c5aa477171ef3176701423eec133954b0d0133d7fc5d",
+  "invocations_reserved": 23,
+  "kind": "bounded_program_ledger",
+  "ledger_head": "d6af7a70d7fbc1dc00d0703efcad26c4fd866d0e5bc78e1feb389727ccdc9bac",
+  "max_lifetime_cpu_seconds": 760,
+  "max_lifetime_invocations": 23,
+  "max_lifetime_wall_seconds": 2700,
+  "pending": null,
+  "program_id": "rational-denominator-mutation-v1-20261201",
+  "qualification_status": "preflight_pending",
+  "schema": 1,
+  "wall_seconds_charged": 73.4642936141463
+}

@@ -1,0 +1,53 @@
+{
+  "comparisons": {
+    "candidate_evaluations": {
+      "base": 48,
+      "corrected_disabled": 48,
+      "equal": true
+    },
+    "equation": {
+      "base": "(1.4729900871065325 * x0)",
+      "corrected_disabled": "(1.4729900871065325 * x0)",
+      "equal": true
+    },
+    "fitting_loss_attempts": {
+      "base": 432,
+      "corrected_disabled": 432,
+      "equal": true
+    },
+    "lm_arithmetic": {
+      "base": 97560,
+      "corrected_disabled": 97560,
+      "equal": true
+    },
+    "lm_jacobian_evaluations": {
+      "base": 168,
+      "corrected_disabled": 168,
+      "equal": true
+    },
+    "lm_objective_evaluations": {
+      "base": 415,
+      "corrected_disabled": 415,
+      "equal": true
+    },
+    "stop": {
+      "base": "evaluation_budget",
+      "corrected_disabled": "evaluation_budget",
+      "equal": true
+    },
+    "training_loss_attempts": {
+      "base": 432,
+      "corrected_disabled": 432,
+      "equal": true
+    },
+    "training_mse": {
+      "base": 0.10351251406728745,
+      "corrected_disabled": 0.10351251406728745,
+      "equal": true
+    }
+  },
+  "fixture_input_sha256": "06eb7b31e0ed99ce2a5c9a07cb3eaa2171891386d95a7ae7ea4d2670d754ae22",
+  "method": "ordinary_lm",
+  "result": "exact agreement",
+  "seed": 77001
+}

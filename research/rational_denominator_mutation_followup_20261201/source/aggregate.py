@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+import json,pathlib
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+data=json.loads((ROOT/"results"/"assessment.json").read_text())
+lines=["# Rational denominator mutation screen","","The frozen score is held-out RMSE divided by `max(1, training-target RMS)`. Recovery threshold: `<= 1e-6`. Search CPU reports both executable CPU and bounded charged CPU including supervisor allowance.","","## Search outcomes","","| Task | Seed | Arm | Equation | Normalized RMSE | Recovered | Process status | Domain divisor assessment | Search CPU s | Charged CPU s | Candidates | Fitting work | Proposal generated / validated / rejected |","|---|---:|---|---|---:|---:|---|---|---:|---:|---:|---:|---:|"]
+for r in data["scores"]:
+ w=r["work"];domain=r["whole_domain_divisor_validity"]["status"]
+ lines.append(f"| {r['task']} | {r['seed']} | {r['arm']} | `{r['equation']}` | {r['normalized_heldout_rmse']:.9g} | {r['recovered']} | {r['process_status']} | {domain} | {r['cpu_seconds']} | {r['bounded_charged_cpu_seconds']} | {w.get('candidate_evaluations')} | {w.get('fitting_loss_attempts')} | {r['proposal_generated']} / {r['proposal_passed_validation']} / {r['proposal_validation_rejected']} |")
+lines += ["","## Paired results","","| Task | Ordinary recoveries | Proposal recoveries | Proposal better / tied / worse | Incomplete pairs | Charged CPU ordinary / proposal | Fitting work ordinary / proposal |","|---|---:|---:|---:|---:|---:|---:|"]
+for t,p in data["paired"].items():lines.append(f"| {t} | {p['ordinary_recoveries']}/4 | {p['proposal_recoveries']}/4 | {p['proposal_better']} / {p['ties_within_1e-12']} / {p['proposal_worse']} | {p['incomplete_pairs']} | {p['ordinary_search_cpu_seconds']:.6g} / {p['proposal_search_cpu_seconds']:.6g} | {p['ordinary_fitting_loss_attempts']} / {p['proposal_fitting_loss_attempts']} |")
+lines += ["","## Rational fitter controls","","These are separate deterministic controls and were excluded from the genetic populations.","","| Task | Equation | Normalized RMSE | Recovered | Whole-domain status | CPU s | Fitting work | Public predictions agree with equation |","|---|---|---:|---:|---|---:|---:|---|"]
+for r in data["rational_control"]:lines.append(f"| {r['task']} | `{r['equation']}` | {r['heldout_normalized_rmse']:.9g} | {r['recovered']} | {r['domain_status']} | {r['cpu_seconds']} | {r['fitting_work']} | {r['public_model_predictions_match_exported_equation']} |")
+lines += ["","## Interpretation","","Proposal winner ancestry was not observable in the existing scalar candidate API, so selected-winner lineage is reported unavailable. Proposal generation and structural validation counts are measured. Interval analysis certifies only when all original expression divisors exclude zero on closed `[-1,1]`; an unresolved interval is not evidence that a pole exists.",""]
+(ROOT/"results"/"scorecard.md").write_text("\n".join(lines),encoding="utf-8")
+print(json.dumps({"scorecard":str(ROOT/"results"/"scorecard.md"),"tasks":list(data["paired"]),"controls":len(data["rational_control"])}))

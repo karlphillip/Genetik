@@ -1,5 +1,14 @@
 # Baseline and first hardening milestone
 
+## Rational denominator mutation experiment (2026-12)
+
+The rational denominator proposal `u / (1 + c*v)` was tested in research
+prototypes recorded in PR #90's history. The evidence-only correction restores
+public headers and tests to the base behavior; no public mutation option is
+present after this evidence PR. The prospective rational-family screen and
+reproduction recipes are retained under
+`research/rational_denominator_mutation_followup_20261201/`.
+
 ## Grouped polynomial conservation discovery
 
 At base `44524894a295cbdd4656d1b26de273ffe543d3c1`, Genetik exposed a grouped

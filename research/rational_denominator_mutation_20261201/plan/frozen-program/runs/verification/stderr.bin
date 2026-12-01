@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-mutation-screen-20261201/research/rational_denominator_mutation_20261201/source/freeze_and_verify.py", line 49, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-mutation-screen-20261201/research/rational_denominator_mutation_20261201/source/freeze_and_verify.py", line 44, in main
+    if expected is not None and not math.isclose(mse,expected,rel_tol=1e-10,abs_tol=1e-12):raise RuntimeError(f"training score mismatch: {run_id}")
+                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: training score mismatch: task_B-rational_control

@@ -1,0 +1,236 @@
+{
+  "bounded_invocations_verified": 23,
+  "checksums": [
+    {
+      "path": "outputs/frozen-winners/task_A-77201-ordinary_lm.json",
+      "sha256": "7e7d03596d90be55cae0e740e450d56b2393c3ca0bb4be52426cea068b7e8c39"
+    },
+    {
+      "path": "outputs/raw/task_A-77201-ordinary_lm.json",
+      "sha256": "fe5410fb074845a4e08fd53a49ffe17be89d15a49223a9b0eca47eddd5d20047"
+    },
+    {
+      "path": "outputs/frozen-winners/task_A-77201-proposal_lm.json",
+      "sha256": "78494d1b25ea4862ebf0e78d9c60970839a68564514ee5702e65744fa1cccbce"
+    },
+    {
+      "path": "outputs/raw/task_A-77201-proposal_lm.json",
+      "sha256": "e74bbd22f7b5f5ae3302685b038bc030c943b4991e240ab31c51bb4f746bf5e6"
+    },
+    {
+      "path": "outputs/frozen-winners/task_B-77201-ordinary_lm.json",
+      "sha256": "33ff4c8371ce331d93a0ee1a44fc62a4645bd7e45c2c1401a373c74f96b6d45c"
+    },
+    {
+      "path": "outputs/raw/task_B-77201-ordinary_lm.json",
+      "sha256": "40a4fb425f3f08108ea8ca9b49617b98def19fce2b79dca01f32e94d3fad07aa"
+    },
+    {
+      "path": "outputs/frozen-winners/task_B-77201-proposal_lm.json",
+      "sha256": "b9403eedbf63132863d5a63e5836a5cb4bada2f86a39366ad1afc2bdef232713"
+    },
+    {
+      "path": "outputs/raw/task_B-77201-proposal_lm.json",
+      "sha256": "0a43a2a60bd9a1f21efe7285884476270c3a7d856dd7c6b4ae6feebafb99c4de"
+    },
+    {
+      "path": "outputs/frozen-winners/task_A-77202-ordinary_lm.json",
+      "sha256": "1d8544fcd1c88a6dac7abd8aca182048b2e1a47db74b0cf2b8a8c35f90ae9783"
+    },
+    {
+      "path": "outputs/raw/task_A-77202-ordinary_lm.json",
+      "sha256": "9a6f7a5c52eb7157cac08218876961a1840db6a6e5bce596b66ad6aa30d15362"
+    },
+    {
+      "path": "outputs/frozen-winners/task_A-77202-proposal_lm.json",
+      "sha256": "d61ba156a17c520915678dd98b4ed281c65c74d8933a9c5a8e0af42b79c800bd"
+    },
+    {
+      "path": "outputs/raw/task_A-77202-proposal_lm.json",
+      "sha256": "90529f4040473c6bc3fcee8162018e74989378f07ae363d2b244100c991ea8b9"
+    },
+    {
+      "path": "outputs/frozen-winners/task_B-77202-ordinary_lm.json",
+      "sha256": "e397bc4510e06b7d15170b91a227df364178552537598f940efd95773f496f6d"
+    },
+    {
+      "path": "outputs/raw/task_B-77202-ordinary_lm.json",
+      "sha256": "4c4896096473854ccb2722d82e1e621319ad28cdb0b53241653e628f538a8f5d"
+    },
+    {
+      "path": "outputs/frozen-winners/task_B-77202-proposal_lm.json",
+      "sha256": "cc3db1f48aac9ec6e7f4f1d2f46cec6e9dc01c1424a3bc178dfe030e5aae36c0"
+    },
+    {
+      "path": "outputs/raw/task_B-77202-proposal_lm.json",
+      "sha256": "278ed2b369c8860bf420c4f9201d4fadd974ebda6ab753847da922ead30db3ed"
+    },
+    {
+      "path": "outputs/frozen-winners/task_A-77203-ordinary_lm.json",
+      "sha256": "b4bb9035bf0623050ca38e30bda5b9cf2f9b6a95162b12782f13bad7d4bcab09"
+    },
+    {
+      "path": "outputs/raw/task_A-77203-ordinary_lm.json",
+      "sha256": "613b12ac0c1784cf3a9009002450e319af8dc4aee382bc020fbc03a2fce5e7c8"
+    },
+    {
+      "path": "outputs/frozen-winners/task_A-77203-proposal_lm.json",
+      "sha256": "26e85e1701597a236c98da6e024d24006cb1648dd13a3721729cda29a3c21dbf"
+    },
+    {
+      "path": "outputs/raw/task_A-77203-proposal_lm.json",
+      "sha256": "e72638bf73930f0ddbee727f8f3d220b735d36a972e8ae2efe5a28f251406d65"
+    },
+    {
+      "path": "outputs/frozen-winners/task_B-77203-ordinary_lm.json",
+      "sha256": "3c60d46381be619d800f305930c57ffc8a24e20d9ef999839096edacfa75d3dd"
+    },
+    {
+      "path": "outputs/raw/task_B-77203-ordinary_lm.json",
+      "sha256": "18fadb19871bfcac0466c51902e86464c902a3985bbcbf005efad2c6dab891da"
+    },
+    {
+      "path": "outputs/frozen-winners/task_B-77203-proposal_lm.json",
+      "sha256": "3f5550fdb23c1bffe983f6591628068a8afa723e6918180dfa72cbc529291cbc"
+    },
+    {
+      "path": "outputs/raw/task_B-77203-proposal_lm.json",
+      "sha256": "1ba09c8fabf223ccb45b11fa6ad97e33b161e4bc653548a5daeae16b66c57ee8"
+    },
+    {
+      "path": "outputs/frozen-winners/task_A-77204-ordinary_lm.json",
+      "sha256": "ce63a0c4fc4a90cd8f75429022a5b99fe768d038b74950aeedaf5c84d0e1cfd2"
+    },
+    {
+      "path": "outputs/raw/task_A-77204-ordinary_lm.json",
+      "sha256": "75a6713aff662486a8bfd9f37cf24073f46e2c4aa0179440cfea65fbdbe446ad"
+    },
+    {
+      "path": "outputs/frozen-winners/task_A-77204-proposal_lm.json",
+      "sha256": "3e1b9e1d8824f97d01bae7723fd7d53a9eea24238eed361f807b4a4063a1264f"
+    },
+    {
+      "path": "outputs/raw/task_A-77204-proposal_lm.json",
+      "sha256": "462bfdc96a0956d7418b108a65cabfc103e4a1e26152f2ead0954184b59d6651"
+    },
+    {
+      "path": "outputs/frozen-winners/task_B-77204-ordinary_lm.json",
+      "sha256": "ef225a7f5ff68eeedaf793f1e634b703fd430f358a523b3587297fdf160c2971"
+    },
+    {
+      "path": "outputs/raw/task_B-77204-ordinary_lm.json",
+      "sha256": "2b058a206e6e37f98421ea71b5c2c63d4756d6a9b21e193453b63e11ac645c4c"
+    },
+    {
+      "path": "outputs/frozen-winners/task_B-77204-proposal_lm.json",
+      "sha256": "ede2a841a188c62e7606731aded3d0e99c929e260a0b167b7aa23ae29c0d1186"
+    },
+    {
+      "path": "outputs/raw/task_B-77204-proposal_lm.json",
+      "sha256": "c2f71be45e5475575b34d7e659a2c5e666781ac0254efae9a88a27a711dc6144"
+    },
+    {
+      "path": "outputs/frozen-winners/task_A-rational_control.json",
+      "sha256": "f9c85c9277f29cf302d6be8c2b8b7d0971fceb265bf34396ba22c6a3ffd009ed"
+    },
+    {
+      "path": "outputs/raw/task_A-rational_control.json",
+      "sha256": "8d50eb58df8fdb2b9d5645cdf2d9ff12171b60216e644363158cd95909d3a515"
+    },
+    {
+      "path": "outputs/frozen-winners/task_B-rational_control.json",
+      "sha256": "b927db895a30f2d67dcc42a38fd8572653124453b7c591d976f779dd6edf3b71"
+    },
+    {
+      "path": "outputs/raw/task_B-rational_control.json",
+      "sha256": "c98d08b5438025080e21811f141e64e1269bc8f1cd70df5431e97096fcc317fc"
+    },
+    {
+      "path": "inputs/task_A-assessment.csv",
+      "sha256": "2339811d01997afdaddb42866a0f39f68dd81d439785663db4a1be7f74c1ee13"
+    },
+    {
+      "path": "inputs/task_A-training.csv",
+      "sha256": "aa21f0f7b47a8f2af13e50af429fe8770b40951034c4167c047619a81742af79"
+    },
+    {
+      "path": "inputs/task_B-assessment.csv",
+      "sha256": "ea7e8c5aec4b0bca34c6b95c8a8c06eadb0c971fc547ef65027a4e07cc4bfcb1"
+    },
+    {
+      "path": "inputs/task_B-training.csv",
+      "sha256": "f20211dc0e0bc9f4924b9adba487a4455a4f4df86c742ad23cf5357763262505"
+    },
+    {
+      "path": "results/assessment-retrospective.json",
+      "sha256": "ceb5df229397d406d31e277495129d108eae20ccbe1be6b5edeed0758ecede09"
+    },
+    {
+      "path": "results/scorecard-retrospective.md",
+      "sha256": "24f43defe4d3ad463563911b12ce1b22252287cceac4cc9122fea3cf8c380c2b"
+    },
+    {
+      "path": "results/verification-retrospective.json",
+      "sha256": "9605d0e1ca40f5683f378dbf0f6c0570dd15a272ef0c4afabec0b10bcb1ba378"
+    },
+    {
+      "path": "results/disabled-mode-compatibility.json",
+      "sha256": "b2283e1a12c5fe2278ce21749516f6e1d7e5c1064eeba121d581c9cb581c01d7"
+    },
+    {
+      "path": "results/stage-correction-record.json",
+      "sha256": "a46b455d5a6667ab7e7fc32f5e622a987b86454ef167353a3dc5ecc530fdd135"
+    },
+    {
+      "path": "results/task_A-77203-divisor-offline.json",
+      "sha256": "43d61d1079b3092ef6d32550cb1b8d7c1f44a89232f16b994574647d3fee05c1"
+    },
+    {
+      "path": "BUILD-RECIPE.md",
+      "sha256": "d8da55bd1e4f0777d849c298864f384e71880e86123dd39bd7ad8e970a97b549"
+    },
+    {
+      "path": "README.md",
+      "sha256": "2977a380ba6834b6cf1c23ba4dc70a1aea902da19df2f2358f04145d9d65f2db"
+    },
+    {
+      "path": "source/assess_frozen.py",
+      "sha256": "6f82a8d5e1c76cde6e9db3b83777739dc4b9147f1566b7aa05d05cd328aeae55"
+    },
+    {
+      "path": "source/assess_frozen_retrospective.py",
+      "sha256": "bb28aa6c40550492fa1dece864820838e570981c3b5945ba8b782623052fba7c"
+    },
+    {
+      "path": "source/bounded_driver.py",
+      "sha256": "4ead56b57618a7145a45f322dc895f4c8b46e0b1c50d3d29d263e0d9d6164356"
+    },
+    {
+      "path": "source/bounded_driver_corrected.py",
+      "sha256": "6c2c34ee6418db1aa97a572dcd777cca457fa8082b6fd14a4aa44bc72d64c2a1"
+    },
+    {
+      "path": "source/freeze_and_verify_corrected.py",
+      "sha256": "5f62da2295cecf2eb81484388f7a401edf0c8c6b8862d75f683eb2c8f6ae5810"
+    },
+    {
+      "path": "source/freeze_and_verify_failure_probe.py",
+      "sha256": "f34dbfe023d40a02412538d5473e5ca78cbe82884ef2b153a6bcd15aac357823"
+    },
+    {
+      "path": "source/verify_frozen_retrospective.py",
+      "sha256": "63a10840ff7f3072fd1af2b26cea0b7e699fa7c03369d733940e946933366245"
+    },
+    {
+      "path": "source/check_task_A_77203_divisor.py",
+      "sha256": "65f859abd2abeec4692e76285bb660fafb7a1e8b5635d5bc55817da95351c293"
+    },
+    {
+      "path": "source/verify_evidence_only.py",
+      "sha256": "089810a838ec6eac1b6938101d0b6a2f6f53c72d864d99dc51d5799704ae4e5e"
+    }
+  ],
+  "frozen_winner_count": 18,
+  "interpretation": "All entries hash to saved artifacts; receipts verify cryptographically. Stage stderr is interpreted in the additive stage correction record.",
+  "status": "verified"
+}

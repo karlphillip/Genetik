@@ -1,0 +1,230 @@
+{
+  "assessor_sha256": "6f82a8d5e1c76cde6e9db3b83777739dc4b9147f1566b7aa05d05cd328aeae55",
+  "base_sha": "df11909560b4a739e96e6b907ed70f480788cf4d",
+  "build": {
+    "base_binary_sha256": "1a23c47d5c4ec8555ea405b4e897a64a27c8d2ba23e57ee095425ea6ca74f15c",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "flags": [
+      "-std=c++20",
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off"
+    ],
+    "proposal_binary_sha256": "e9251597add9fa255fe6eed58ec928820fcaadbd767239d993196bbc7cd5330c",
+    "python_version": "3.12.3"
+  },
+  "controls": {
+    "count": 2,
+    "cpu_ceiling_seconds": 30,
+    "excluded_from_population": true,
+    "maximum_denominator_degree": 2,
+    "maximum_numerator_degree": 2,
+    "method": "fitRationalFunction",
+    "outer_wall_ceiling_seconds": 117,
+    "separate_costing": true,
+    "training_only": true
+  },
+  "correction_note": "Corrected proposal preserves parent tree by replacing selected subtree; prior campaign measured whole-offspring replacement.",
+  "data_rule": {
+    "assessment_count": 20,
+    "assessment_x_rule": "x_i = -1 + 2*(i + 3/4)/20, i=0..19",
+    "disjoint_splits": true,
+    "domain": [
+      -1.0,
+      1.0
+    ],
+    "noiseless": true,
+    "same_inputs_both_tasks": true,
+    "training_count": 20,
+    "training_x_rule": "x_i = -1 + 2*(i + 1/4)/20, i=0..19"
+  },
+  "generator_sha256": "9511d80afe5cba7e85fd2622b2aed3ab618a4f59d7054cc0cfd11a7894503700",
+  "input_sha256": {
+    "task_A-assessment.csv": "2339811d01997afdaddb42866a0f39f68dd81d439785663db4a1be7f74c1ee13",
+    "task_A-training.csv": "aa21f0f7b47a8f2af13e50af429fe8770b40951034c4167c047619a81742af79",
+    "task_B-assessment.csv": "ea7e8c5aec4b0bca34c6b95c8a8c06eadb0c971fc547ef65027a4e07cc4bfcb1",
+    "task_B-training.csv": "f20211dc0e0bc9f4924b9adba487a4455a4f4df86c742ad23cf5357763262505"
+  },
+  "lineage_rule": "Report proposal generated, passed validation, rejected counts. Report selected-winner lineage only if directly available; otherwise mark unavailable.",
+  "paired_seeds": [
+    77201,
+    77202,
+    77203,
+    77204
+  ],
+  "rational_control_count": 2,
+  "recovery": {
+    "metric": "held-out RMSE / max(1, training-target RMS)",
+    "pair_tie_tolerance": 1e-12,
+    "threshold": 1e-06
+  },
+  "run_order": [
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_A-77201-ordinary_lm",
+      "seed": 77201,
+      "task": "task_A"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_A-77201-proposal_lm",
+      "seed": 77201,
+      "task": "task_A"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_B-77201-proposal_lm",
+      "seed": 77201,
+      "task": "task_B"
+    },
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_B-77201-ordinary_lm",
+      "seed": 77201,
+      "task": "task_B"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_A-77202-proposal_lm",
+      "seed": 77202,
+      "task": "task_A"
+    },
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_A-77202-ordinary_lm",
+      "seed": 77202,
+      "task": "task_A"
+    },
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_B-77202-ordinary_lm",
+      "seed": 77202,
+      "task": "task_B"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_B-77202-proposal_lm",
+      "seed": 77202,
+      "task": "task_B"
+    },
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_A-77203-ordinary_lm",
+      "seed": 77203,
+      "task": "task_A"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_A-77203-proposal_lm",
+      "seed": 77203,
+      "task": "task_A"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_B-77203-proposal_lm",
+      "seed": 77203,
+      "task": "task_B"
+    },
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_B-77203-ordinary_lm",
+      "seed": 77203,
+      "task": "task_B"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_A-77204-proposal_lm",
+      "seed": 77204,
+      "task": "task_A"
+    },
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_A-77204-ordinary_lm",
+      "seed": 77204,
+      "task": "task_A"
+    },
+    {
+      "method": "ordinary_lm",
+      "run_id": "task_B-77204-ordinary_lm",
+      "seed": 77204,
+      "task": "task_B"
+    },
+    {
+      "method": "proposal_lm",
+      "run_id": "task_B-77204-proposal_lm",
+      "seed": 77204,
+      "task": "task_B"
+    },
+    {
+      "method": "rational_control",
+      "run_id": "task_A-rational_control",
+      "seed": 0,
+      "task": "task_A"
+    },
+    {
+      "method": "rational_control",
+      "run_id": "task_B-rational_control",
+      "seed": 0,
+      "task": "task_B"
+    }
+  ],
+  "search": {
+    "base_arm": "ordinary_lm binary compiled against base_sha",
+    "candidate_evaluation_ceiling": 48,
+    "constant_source": {
+      "bounds": [
+        -8.0,
+        8.0
+      ],
+      "continuous_probability": 1.0
+    },
+    "cpu_per_search_seconds": 30,
+    "expression_limits": {
+      "absolute_constant": 8,
+      "depth": 8,
+      "nodes": 25
+    },
+    "fitting": {
+      "bounds": [
+        -8.0,
+        8.0
+      ],
+      "fitting_work_ceiling_per_search": 3072,
+      "global_training_loss_ceiling": 3072,
+      "max_iterations": 64,
+      "max_jacobian_evaluations": 64,
+      "max_loss_attempts_per_fit": 64,
+      "max_mathematical_operations": 1000000,
+      "max_objective_evaluations": 64,
+      "method": "ordinary serial Levenberg-Marquardt"
+    },
+    "grammar": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "sin"
+    ],
+    "initial_depth": 8,
+    "internal_wall_seconds": 114,
+    "mutation_depth": 8,
+    "operators_same_both_arms": true,
+    "ordinary_initialization": "same standard ExpressionVariation::initialize path in both arms",
+    "outer_wall_per_search_seconds": 117,
+    "population": 12,
+    "proposal_arm": "proposal_lm binary compiled from task source with zero-default mutation activated",
+    "proposal_probability": 0.25,
+    "supervisor_cpu_allowance_seconds": 3,
+    "threads": 1
+  },
+  "source_commit": "4dda7b4549cd7e7da5190498093b1030e0d67e47",
+  "study_id": "rational-denominator-mutation-corrected-20261201-v1",
+  "synthetic_rehearsal": "Two actual search executables on a distinct synthetic training CSV, plus the rational control on a second distinct synthetic training CSV, through the bounded program preflight before campaign.",
+  "target_execution_count": 16,
+  "target_source_policy": "Reference equations and coefficients are confined to the target data generator and the independent post-freeze assessor; search and fitting receive training CSV paths only.",
+  "targets": [
+    "task_A",
+    "task_B"
+  ],
+  "whole_domain_rule": "Conservatively interval-evaluate every original expression divisor on closed [-1,1]. Report certified zero-free separately; do not infer a pole from an interval that includes zero."
+}

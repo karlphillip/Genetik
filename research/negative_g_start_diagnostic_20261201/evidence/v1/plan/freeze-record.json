@@ -1,0 +1,63 @@
+{
+  "assessment": "held-out rows remain sealed until target output is frozen; score only after capture",
+  "base_sha": "97d2d482d4900dddf56f43d8a2f904a6ff5fa6a7",
+  "binary_sha256": "97f7e9ca1e963626c50073afd527936d27efb7eb5963e0584e8cc335bed9c0f1",
+  "heldout_csv_sha256": "1b1206d0431c0a3a683cf7048abdf59723a27afbfedf6751f2ceae37f8d173d0",
+  "negative_start": {
+    "LM_caps": {
+      "iterations": 64,
+      "jacobians": 64,
+      "mathematical_operations": 1000000,
+      "objective_evaluations": 64
+    },
+    "bounds": [
+      -8,
+      8
+    ],
+    "changed_literal_node": 17,
+    "fallback_enabled": false,
+    "g_start": -3.9645280381674475,
+    "max_loss_attempts": 170,
+    "mode": "always_rank_aware_lm",
+    "other_starting_literals": [
+      -3.3845445049335865,
+      5.88956057717111,
+      -0.45162516315438506,
+      7.2971384348420685,
+      3.2217791763157138,
+      -6.568757152584792
+    ],
+    "rank_tolerance": 1e-10,
+    "shared_and_per_fit_work_cap": 170,
+    "topology": "unchanged A/96103 saved generation-zero parsed tree"
+  },
+  "positive_start_comparator": {
+    "final_g": 2.6992236960807174,
+    "frozen_evidence": "research/fixed_topology_fit_diagnostic_20261201/evidence/v1/v2/scorecard.csv",
+    "heldout_normalized_rmse": 0.004814484299821334,
+    "mode": "always_rank_aware_lm",
+    "selected_literal_indices": [
+      1,
+      5,
+      12,
+      17
+    ],
+    "starting_g": 3.9645280381674475,
+    "training_mse_final": 2.1258008168631318e-05,
+    "training_mse_start": 0.6714375814477503,
+    "whole_domain_valid": true
+  },
+  "rehearsal_equation": "((1.0 * x0) + 0.0)",
+  "run_order": [
+    "synthetic-adapter-rehearsal",
+    "negative-g-rank-aware-target"
+  ],
+  "runner_sha256": "a9143db2d1360ee53a6e63fc0dc2b08f62fc62ba554e39c3e44bbb1a858d3697",
+  "source_sha256": "a5f5b9b0c9cb87224057bda6d732ff7247b411b21fa1525d69966b8c3cb1fd4f",
+  "study": "negative initial g fixed-topology rank-aware diagnostic",
+  "synthetic_training_sha256": "219d3b32fbe314cb6fc674a51e6119eb2f3c4af35263de7268a6d4315b356708",
+  "target_fit_calls_authorized": 1,
+  "target_fit_calls_planned": 1,
+  "training_csv_sha256": "77ac17cad969dae017802e905e6a8fc50ad8f537797f0aff0b6eea7dd765c158",
+  "tree_expression_sha256": "b718aadbf6e94c5d4eb56f33a118a7718dc7b6b545b39700bdead84db5935545"
+}

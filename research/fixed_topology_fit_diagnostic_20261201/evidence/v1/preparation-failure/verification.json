@@ -1,0 +1,1 @@
+{"cpu_seconds_charged": 3.240439, "invocations_reserved": 1, "protocol_sha256": "64a799bdfbaac9608c177a363dc11362041fffdb0d7ca4ada669b7243d4c254e", "receipts": [{"receipt_sha256": "2285dcf2a8fa8e2c70a67b1b4de3ec26e5a01e0962ab45cf585d39804ceb4380", "run_id": "synthetic-adapter-rehearsal", "status": "nonzero_exit"}], "status": "valid", "wall_seconds_charged": 3.3151133559877053}

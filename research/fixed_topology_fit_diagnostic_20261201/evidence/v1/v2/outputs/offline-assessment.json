@@ -1,0 +1,268 @@
+{
+  "assessor": "offline exact arithmetic and interval-domain analysis of frozen models",
+  "assessor_source_sha256": "2f2588b460efe21e32720f178d9fe2ac67f4c3db7dbc237fab1800a35cc90093",
+  "heldout_sha256": "1b1206d0431c0a3a683cf7048abdf59723a27afbfedf6751f2ceae37f8d173d0",
+  "limitations": "Selected-coordinate witnesses are retrospective symbolic certificates. They do not show that LM traversed to them within its budget. Held-out scoring occurred only after both fit output blobs were frozen.",
+  "normalization": "held-out RMSE / max(1, training-target RMS)",
+  "results": [
+    {
+      "adjustable_literal_node_indices": [
+        1,
+        4,
+        5,
+        7,
+        12,
+        13,
+        17
+      ],
+      "all_literal_node_indices": [
+        1,
+        4,
+        5,
+        7,
+        12,
+        13,
+        17
+      ],
+      "arm": "ordinary_lm",
+      "binary_returncode": 0,
+      "bounded_target_cpu_seconds": 0.09187999999999999,
+      "bounded_target_wall_seconds": 0.1653554950025864,
+      "bounded_total_invocation_wall_seconds": 0.30122380203101784,
+      "bounded_worker_process_tree_cpu_seconds": 0.242834,
+      "equation": "(x0 - ((((-3.3845445049335865) + x0) * (((5.8895605771711104 * (-0.45162516315438506)) * 7.2971384348420685) + x0)) / (((3.2217791763157138 * (-6.5687571525847916)) - x0) * 3.9645280381674475)))",
+      "exact_equivalence": false,
+      "g_final": 3.9645280381674475,
+      "g_node_index": 17,
+      "g_sign_changed": false,
+      "g_start": 3.9645280381674475,
+      "heldout_normalized_rmse": 0.8055362454400131,
+      "heldout_rmse": 0.8055362454400131,
+      "improved": false,
+      "native_lm_stop": "singular_system",
+      "normalizer": 1.0,
+      "process_status": "completed",
+      "public_fit_stop": "minimum_step",
+      "rank_aware_kept_g_adjustable": null,
+      "rank_selection_stop": "disabled",
+      "recovered_at_1e-6": false,
+      "returned_coefficients_by_occurrence": [
+        -3.3845445049335865,
+        5.88956057717111,
+        -0.45162516315438506,
+        7.2971384348420685,
+        3.2217791763157138,
+        -6.568757152584792,
+        3.9645280381674475
+      ],
+      "run_id": "target-ordinary-lm",
+      "selected_coordinates_can_represent_target_with_other_literals_fixed": {
+        "adjustable_literal_indices": [
+          1,
+          4,
+          5,
+          7,
+          12,
+          13,
+          17
+        ],
+        "fixed_literal_ordinals": [],
+        "representable_with_selected_coordinates": true,
+        "selected_literal_indices": [
+          1,
+          4,
+          5,
+          7,
+          12,
+          13,
+          17
+        ],
+        "witness": {
+          "all_bounds_satisfied": true,
+          "coefficients": {
+            "a": "3 - 2*sqrt(3)",
+            "b": "3 + 2*sqrt(3)",
+            "c": "1",
+            "d": "1",
+            "e": "1",
+            "f": "-4",
+            "g": "-1"
+          },
+          "identity_proved": true,
+          "numeric_coefficients": [
+            -0.4641016151377546,
+            6.464101615137754,
+            1.0,
+            1.0,
+            1.0,
+            -4.0,
+            -1.0
+          ],
+          "original_division_restrictions_valid_on_closed_interval": true
+        }
+      },
+      "selected_literal_values": [
+        -3.3845445049335865,
+        5.88956057717111,
+        -0.45162516315438506,
+        7.2971384348420685,
+        3.2217791763157138,
+        -6.568757152584792,
+        3.9645280381674475
+      ],
+      "starting_coefficients_by_occurrence": [
+        -3.3845445049335865,
+        5.88956057717111,
+        -0.45162516315438506,
+        7.2971384348420685,
+        3.2217791763157138,
+        -6.568757152584792,
+        3.9645280381674475
+      ],
+      "training_mse_final": 0.6714375814477503,
+      "training_mse_start": 0.6714375814477503,
+      "training_target_rms": 0.9347316341524823,
+      "whole_domain_valid": true,
+      "work": {
+        "LM_mathematical_operations": 1710,
+        "iterations": 1,
+        "jacobian_evaluations": 1,
+        "loss_attempts": 1,
+        "objective_evaluations": 1,
+        "rank_selection_evaluations": 0,
+        "rank_selection_operations": 0,
+        "shared_work_cap": 170,
+        "shared_work_used": 1,
+        "supplemental_field_evaluations": 30,
+        "supplemental_operations": 1710
+      }
+    },
+    {
+      "adjustable_literal_node_indices": [
+        1,
+        5,
+        12,
+        17
+      ],
+      "all_literal_node_indices": [
+        1,
+        4,
+        5,
+        7,
+        12,
+        13,
+        17
+      ],
+      "arm": "always_rank_aware_lm",
+      "binary_returncode": 0,
+      "bounded_target_cpu_seconds": 0.09053699999999999,
+      "bounded_target_wall_seconds": 0.15948807500535622,
+      "bounded_total_invocation_wall_seconds": 0.27529258001595736,
+      "bounded_worker_process_tree_cpu_seconds": 0.238611,
+      "equation": "(x0 - ((((-0.46104050930310086) + x0) * (((5.8895605771711104 * (-1.1449460950190067)) * 7.2971384348420685) + x0)) / (((1.7101241570645718 * (-6.5687571525847916)) - x0) * 2.6992236960807174)))",
+      "exact_equivalence": false,
+      "g_final": 2.6992236960807174,
+      "g_node_index": 17,
+      "g_sign_changed": false,
+      "g_start": 3.9645280381674475,
+      "heldout_normalized_rmse": 0.004814484299821334,
+      "heldout_rmse": 0.004814484299821334,
+      "improved": true,
+      "native_lm_stop": "evaluation_limit",
+      "normalizer": 1.0,
+      "process_status": "completed",
+      "public_fit_stop": "evaluation_limit",
+      "rank_aware_kept_g_adjustable": true,
+      "rank_selection_stop": "selected",
+      "recovered_at_1e-6": false,
+      "returned_coefficients_by_occurrence": [
+        -0.46104050930310086,
+        5.88956057717111,
+        -1.1449460950190067,
+        7.2971384348420685,
+        1.7101241570645718,
+        -6.568757152584792,
+        2.6992236960807174
+      ],
+      "run_id": "target-always-rank-aware-lm",
+      "selected_coordinates_can_represent_target_with_other_literals_fixed": {
+        "adjustable_literal_indices": [
+          1,
+          5,
+          12,
+          17
+        ],
+        "fixed_literal_ordinals": [
+          1,
+          3,
+          5
+        ],
+        "representable_with_selected_coordinates": true,
+        "selected_literal_indices": [
+          1,
+          5,
+          12,
+          17
+        ],
+        "witness": {
+          "all_bounds_satisfied": true,
+          "coefficients": {
+            "a": "3 - 2*sqrt(3)",
+            "b": "414440981573809/70368744177664",
+            "c": "14855280471424563298789490688/212811493483270505392770847409 + 9903520314283042199192993792*sqrt(3)/212811493483270505392770847409",
+            "d": "513490467750401/70368744177664",
+            "e": "4503599627370496/7395763066167037",
+            "f": "-7395763066167037/1125899906842624",
+            "g": "-1"
+          },
+          "identity_proved": true,
+          "numeric_coefficients": [
+            -0.4641016151377546,
+            5.88956057717111,
+            0.15040860954283725,
+            7.2971384348420685,
+            0.6089431999211614,
+            -6.568757152584792,
+            -1.0
+          ],
+          "original_division_restrictions_valid_on_closed_interval": true
+        }
+      },
+      "selected_literal_values": [
+        -0.46104050930310086,
+        -1.1449460950190067,
+        1.7101241570645718,
+        2.6992236960807174
+      ],
+      "starting_coefficients_by_occurrence": [
+        -3.3845445049335865,
+        5.88956057717111,
+        -0.45162516315438506,
+        7.2971384348420685,
+        3.2217791763157138,
+        -6.568757152584792,
+        3.9645280381674475
+      ],
+      "training_mse_final": 2.1258008168631318e-05,
+      "training_mse_start": 0.6714375814477503,
+      "training_target_rms": 0.9347316341524823,
+      "whole_domain_valid": true,
+      "work": {
+        "LM_mathematical_operations": 39045,
+        "iterations": 27,
+        "jacobian_evaluations": 27,
+        "loss_attempts": 65,
+        "objective_evaluations": 64,
+        "rank_selection_evaluations": 105,
+        "rank_selection_operations": 7517,
+        "shared_work_cap": 170,
+        "shared_work_used": 170,
+        "supplemental_field_evaluations": 1935,
+        "supplemental_operations": 46712
+      }
+    }
+  ],
+  "target_equation": "(3-2*x)/(4+x)",
+  "threshold": 1e-06,
+  "training_sha256": "77ac17cad969dae017802e905e6a8fc50ad8f537797f0aff0b6eea7dd765c158"
+}

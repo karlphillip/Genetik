@@ -1,0 +1,272 @@
+{
+  "artifacts": [
+    {
+      "id": "config-rehearsal-always_rank_aware_lm",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-fixed-topology-fit-20261201/research/fixed_topology_fit_diagnostic_20261201/evidence/v1/configs/rehearsal-always_rank_aware_lm.json",
+      "role": "run-config",
+      "sha256": "7fa68dae9237b5e8b5c6b5046962a7029d9b2c9cb772f16164565a4738dbefe5"
+    },
+    {
+      "id": "config-rehearsal-ordinary_lm",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-fixed-topology-fit-20261201/research/fixed_topology_fit_diagnostic_20261201/evidence/v1/configs/rehearsal-ordinary_lm.json",
+      "role": "run-config",
+      "sha256": "5ed734d7ed3c9e647b87eb1b8fdf0e307ba614a84c1dacd48d664722ba37884e"
+    },
+    {
+      "id": "config-stage-aggregate",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-fixed-topology-fit-20261201/research/fixed_topology_fit_diagnostic_20261201/evidence/v1/configs/stage-aggregate.json",
+      "role": "run-config",
+      "sha256": "da1c4c25ae420b854e889c300156838294e2ec22acc33a6d924a81867016bdfd"
+    },
+    {
+      "id": "config-stage-recovery",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-fixed-topology-fit-20261201/research/fixed_topology_fit_diagnostic_20261201/evidence/v1/configs/stage-recovery.json",
+      "role": "run-config",
+      "sha256": "da1c4c25ae420b854e889c300156838294e2ec22acc33a6d924a81867016bdfd"
+    },
+    {
+      "id": "config-stage-rehearsal",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-fixed-topology-fit-20261201/research/fixed_topology_fit_diagnostic_20261201/evidence/v1/configs/stage-rehearsal.json",
+      "role": "run-config",
+      "sha256": "66e72938018a8c5a73c2312fcdc987f598ce40e0166508225a6c9f7d198888e0"
+    },
+    {
+      "id": "config-stage-score",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-fixed-topology-fit-20261201/research/fixed_topology_fit_diagnostic_20261201/evidence/v1/configs/stage-score.json",
+      "role": "run-config",
+      "sha256": "9722c1cbe172d46e08b41e6474afa8db4082f1ec78760e4e2f6b6453292bc246"
+    },
+    {
+      "id": "config-stage-verify",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-fixed-topology-fit-20261201/research/fixed_topology_fit_diagnostic_20261201/evidence/v1/configs/stage-verify.json",
+      "role": "run-config",
+      "sha256": "da1c4c25ae420b854e889c300156838294e2ec22acc33a6d924a81867016bdfd"
+    },
+    {
+      "id": "config-target-always_rank_aware_lm",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-fixed-topology-fit-20261201/research/fixed_topology_fit_diagnostic_20261201/evidence/v1/configs/target-always_rank_aware_lm.json",
+      "role": "run-config",
+      "sha256": "668bb7975ea78393fa08d323941298716d386863a9e8610f8b8aea361ff3fa34"
+    },
+    {
+      "id": "config-target-ordinary_lm",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-fixed-topology-fit-20261201/research/fixed_topology_fit_diagnostic_20261201/evidence/v1/configs/target-ordinary_lm.json",
+      "role": "run-config",
+      "sha256": "8949040b86a992d8778777feb01bbc6bcafb9687a5bfef7bdd772d63dbbe1071"
+    },
+    {
+      "id": "training-synthetic-v1",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-fixed-topology-fit-20261201/research/fixed_topology_fit_diagnostic_20261201/evidence/v1/inputs/synthetic-training.csv",
+      "role": "training",
+      "sha256": "6208cbe5d1e964ffd7352394126b14ef5bf5f13334fc44c7121bad2187edf988"
+    },
+    {
+      "id": "training-task-A-v1",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-fixed-topology-fit-20261201/research/fixed_topology_fit_diagnostic_20261201/evidence/v1/inputs/task_A-training.csv",
+      "role": "training",
+      "sha256": "77ac17cad969dae017802e905e6a8fc50ad8f537797f0aff0b6eea7dd765c158"
+    },
+    {
+      "id": "assessment-task-A-v1",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-fixed-topology-fit-20261201/research/fixed_topology_fit_diagnostic_20261201/evidence/v1/inputs/task_A-assessment.csv",
+      "role": "assessment",
+      "sha256": "1b1206d0431c0a3a683cf7048abdf59723a27afbfedf6751f2ceae37f8d173d0"
+    }
+  ],
+  "command": {
+    "args": [
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-fixed-topology-fit-20261201/research/fixed_topology_fit_diagnostic_20261201/evidence/v1/source/bounded_fit_runner.py"
+    ],
+    "environment": {
+      "LANG": "C",
+      "LC_ALL": "C",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "executable": "/usr/bin/python3",
+    "runtime_files": [
+      {
+        "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-fixed-topology-fit-20261201/research/fixed_topology_fit_diagnostic_20261201/evidence/v1/source/bounded_fit_runner.py",
+        "sha256": "a9143db2d1360ee53a6e63fc0dc2b08f62fc62ba554e39c3e44bbb1a858d3697"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-fixed-topology-fit-20261201/out/fixed-topology-fit-diagnostic-20261201/fixed_topology_fit",
+        "sha256": "a456fb741e50a422b4210baf77452e7fabdb0c16bc2c3d18ae51fb0f7c4558de"
+      }
+    ],
+    "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+    "version": "3.12.3"
+  },
+  "kind": "bounded_program",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 114,
+    "max_file_bytes": 16777216,
+    "max_invocations": 7,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 720,
+    "max_total_wall_seconds": 720,
+    "max_wall_seconds": 114
+  },
+  "phase_plan": [
+    {
+      "phase_id": "preflight",
+      "run_ids": [
+        "synthetic-adapter-rehearsal"
+      ]
+    },
+    {
+      "phase_id": "campaign",
+      "run_ids": [
+        "target-ordinary-lm",
+        "target-always-rank-aware-lm"
+      ]
+    },
+    {
+      "phase_id": "verification",
+      "run_ids": [
+        "verification"
+      ]
+    },
+    {
+      "phase_id": "scoring",
+      "run_ids": [
+        "scoring"
+      ]
+    },
+    {
+      "phase_id": "aggregation",
+      "run_ids": [
+        "aggregation"
+      ]
+    },
+    {
+      "phase_id": "recovery",
+      "run_ids": [
+        "recovery"
+      ]
+    }
+  ],
+  "program_budget": {
+    "ledger_dir": "/home/karlphillip/.local/state/genetik/research-process-ledgers/fixed-topology-a96103-fit-diagnostic-20261201",
+    "max_lifetime_cpu_seconds": 800,
+    "max_lifetime_invocations": 7,
+    "max_lifetime_wall_seconds": 800,
+    "program_id": "fixed-topology-a96103-fit-diagnostic-20261201"
+  },
+  "protocol_id": "fixed-topology-a96103-fit-diagnostic-v1",
+  "runs": [
+    {
+      "args": [
+        "rehearsal"
+      ],
+      "max_cpu_seconds": 114,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 114,
+      "phase_id": "preflight",
+      "run_id": "synthetic-adapter-rehearsal",
+      "stdin_artifact": "config-stage-rehearsal"
+    },
+    {
+      "args": [
+        "fit"
+      ],
+      "max_cpu_seconds": 114,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 114,
+      "phase_id": "campaign",
+      "run_id": "target-ordinary-lm",
+      "stdin_artifact": "config-target-ordinary_lm"
+    },
+    {
+      "args": [
+        "fit"
+      ],
+      "max_cpu_seconds": 114,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 114,
+      "phase_id": "campaign",
+      "run_id": "target-always-rank-aware-lm",
+      "stdin_artifact": "config-target-always_rank_aware_lm"
+    },
+    {
+      "args": [
+        "verify"
+      ],
+      "max_cpu_seconds": 3,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 10,
+      "phase_id": "verification",
+      "run_id": "verification",
+      "stdin_artifact": "config-stage-verify"
+    },
+    {
+      "args": [
+        "score",
+        "/home/karlphillip/workspaces/primeResearcher/Genetik-fixed-topology-fit-20261201/research/fixed_topology_fit_diagnostic_20261201/evidence/v1/configs/stage-score.json"
+      ],
+      "max_cpu_seconds": 5,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 15,
+      "phase_id": "scoring",
+      "run_id": "scoring",
+      "stdin_artifact": "assessment-task-A-v1"
+    },
+    {
+      "args": [
+        "aggregate"
+      ],
+      "max_cpu_seconds": 3,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 10,
+      "phase_id": "aggregation",
+      "run_id": "aggregation",
+      "stdin_artifact": "config-stage-aggregate"
+    },
+    {
+      "args": [
+        "recovery"
+      ],
+      "max_cpu_seconds": 3,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 10,
+      "phase_id": "recovery",
+      "run_id": "recovery",
+      "stdin_artifact": "config-stage-recovery"
+    }
+  ],
+  "schema": 1,
+  "source_commit": "d441710bbf875c6f54da38c33bdfe2d30836cbbb",
+  "study_plan": {
+    "base_sha": "d441710bbf875c6f54da38c33bdfe2d30836cbbb",
+    "coefficient_bounds": [
+      -8,
+      8
+    ],
+    "expression_sha256": "9a6ff648d0a9657afe6271be9dbe3e6ae1f73cf2768f7d939f069eb3ef9b30cf",
+    "fallback": false,
+    "heldout_scoring": "after both frozen outputs; RMSE / max(1, training-target RMS); threshold <= 1e-6",
+    "original_lm_caps": {
+      "iterations": 64,
+      "jacobian_evaluations": 64,
+      "mathematical_operations": 1000000,
+      "objective_evaluations": 64
+    },
+    "purpose": "retrospective fixed-topology two-arm diagnostic",
+    "starting_literal_count": 7,
+    "synthetic_rehearsal": "same real C++ adapter in a bounded Python runner, both modes on distinct affine fixed tree before either target run",
+    "target": "saved A/96103 generation-zero pre-fit tree",
+    "target_calls": 2,
+    "target_run_order": [
+      "ordinary_lm",
+      "always_rank_aware_lm"
+    ],
+    "training_rows": 15,
+    "training_sha256": "77ac17cad969dae017802e905e6a8fc50ad8f537797f0aff0b6eea7dd765c158",
+    "witness_coefficients_passed_to_runner": false,
+    "work_cap_per_arm": 170
+  }
+}

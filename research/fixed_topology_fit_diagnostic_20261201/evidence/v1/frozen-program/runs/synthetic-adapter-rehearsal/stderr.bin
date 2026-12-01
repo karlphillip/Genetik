@@ -1,0 +1,21 @@
+bounded_fit_runner_error=Expecting ',' delimiter: line 1 column 147 (char 146)
+Traceback (most recent call last):
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik-fixed-topology-fit-20261201/research/fixed_topology_fit_diagnostic_20261201/evidence/v1/source/bounded_fit_runner.py", line 89, in <module>
+    try: main()
+         ^^^^^^
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik-fixed-topology-fit-20261201/research/fixed_topology_fit_diagnostic_20261201/evidence/v1/source/bounded_fit_runner.py", line 65, in main
+    outputs=[run_fit(load_json(path)) for path in cfg['configs']]
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik-fixed-topology-fit-20261201/research/fixed_topology_fit_diagnostic_20261201/evidence/v1/source/bounded_fit_runner.py", line 20, in run_fit
+    out=json.loads(proc.stdout)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 147 (char 146)

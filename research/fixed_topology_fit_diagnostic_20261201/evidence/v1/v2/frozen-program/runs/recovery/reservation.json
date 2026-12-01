@@ -1,0 +1,41 @@
+{
+  "command": [
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-fixed-topology-fit-20261201/research/fixed_topology_fit_diagnostic_20261201/evidence/v1/v2/source/bounded_fit_runner.py",
+    "recovery"
+  ],
+  "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+  "input_slot_hashes": {},
+  "input_slot_paths": {},
+  "invocation_id": "000007-cf43d6a0cb2b4360bee04bb6c620f048",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 114,
+    "max_file_bytes": 16777216,
+    "max_invocations": 7,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 720,
+    "max_total_wall_seconds": 720,
+    "max_wall_seconds": 114
+  },
+  "max_supervisor_cpu_seconds": 3.0,
+  "output_slot_paths": {},
+  "phase_id": "recovery",
+  "protocol_sha256": "98b487b8f2f232e53d818f62ab56fade40b68f51023f2f50ef03e43d7c32f2b6",
+  "reserved_at_unix_ns": 1796098452444776026,
+  "run_id": "recovery",
+  "runtime_files": [
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-fixed-topology-fit-20261201/research/fixed_topology_fit_diagnostic_20261201/evidence/v1/v2/source/bounded_fit_runner.py",
+      "sha256": "a9143db2d1360ee53a6e63fc0dc2b08f62fc62ba554e39c3e44bbb1a858d3697"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-fixed-topology-fit-20261201/out/fixed-topology-fit-diagnostic-20261201/fixed_topology_fit_v2",
+      "sha256": "97f7e9ca1e963626c50073afd527936d27efb7eb5963e0584e8cc335bed9c0f1"
+    }
+  ],
+  "stage_id": null,
+  "stdin_artifact": "config-stage-recovery",
+  "stdin_sha256": "1d1e23ba7db5bfd3d6994c6c4702365ee961f4b67c6bef9a9f6b1e0128c6f6fa"
+}

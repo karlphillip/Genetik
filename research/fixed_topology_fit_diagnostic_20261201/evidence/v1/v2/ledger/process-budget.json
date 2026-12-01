@@ -1,0 +1,17 @@
+{
+  "accounting_scope": "program_lifetime",
+  "cpu_seconds_charged": 21.617882,
+  "event_count": 15,
+  "frozen_protocol_sha256": "98b487b8f2f232e53d818f62ab56fade40b68f51023f2f50ef03e43d7c32f2b6",
+  "invocations_reserved": 7,
+  "kind": "bounded_program_ledger",
+  "ledger_head": "62ed6bf07f7f1f386a3849924bf854dd449f65a571515c853dd9ea09cd9b5738",
+  "max_lifetime_cpu_seconds": 800,
+  "max_lifetime_invocations": 7,
+  "max_lifetime_wall_seconds": 800,
+  "pending": null,
+  "program_id": "fixed-topology-a96103-fit-diagnostic-v2-20261201",
+  "qualification_status": "preflight_pending",
+  "schema": 1,
+  "wall_seconds_charged": 22.101388919050805
+}

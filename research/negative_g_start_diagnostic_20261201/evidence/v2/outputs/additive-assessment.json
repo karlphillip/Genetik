@@ -1,0 +1,65 @@
+{
+  "inputs": {
+    "heldout_sha256": "1b1206d0431c0a3a683cf7048abdf59723a27afbfedf6751f2ceae37f8d173d0",
+    "negative_model_sha256": "23e5839c00dbd76819be13da8171466dae08f2d8e9c1326bfd703b58503c964f",
+    "positive_model_sha256": "fa6ee72a3b97d13780b7604ddf3f0654bd523e9b6c3f85ebb6c86e20a1c88db6"
+  },
+  "kind": "additive offline assessment; frozen v1 records and historical assessment not modified",
+  "negative_model_heldout_replay": {
+    "binary64_round_each_operation_normalized_rmse": 0.0204368360113987,
+    "binary64_round_each_original_tree_operation_rmse": 0.0204368360113987,
+    "difference_binary64_minus_historical": 4.5102810375396984e-17,
+    "historical_exact_then_round_normalized_rmse": 0.020436836011398656,
+    "historical_exact_then_round_rmse": 0.020436836011398656,
+    "method": "Both scores are recomputed offline from the same frozen negative equation and rows. Binary64 replay rounds after every original AST operation; historical replay uses Fraction arithmetic for each operation and converts only final row errors to binary64."
+  },
+  "negative_model_source_divisor": {
+    "min_abs_ef_minus_x_decimal": "12.7346056073446139",
+    "min_abs_ef_minus_x_on_closed_minus1_to1_exact": "32286060883640350748656045442501/2535301200456458802993406410752",
+    "min_abs_g_times_ef_minus_x_decimal": "88.1734493275352378",
+    "min_abs_g_times_ef_minus_x_on_closed_minus1_to1_exact": "62922676055325265773160983902063126901682182879/713623846352979940529142984724747568191373312",
+    "q_ef_exact": "-34821362084096809551649451853253/2535301200456458802993406410752"
+  },
+  "positive_g_rmse_lower_bound": {
+    "P_coefficients_ascending": [
+      "-22090306352046716970844602514476297300583567463529585367547/271092827949841952211618041939529145397448548790831270592512",
+      "-864636814938302917550778520461579990634752103265436114147835/1084371311799367808846472167758116581589794195163325082370048",
+      "4849539928542712325488013686476734358416825303/15409843169313828196414876966828680076414943232",
+      "4164955614807307/3039055707964683"
+    ],
+    "P_cubic_leading_coefficient_exact": "4164955614807307/3039055707964683",
+    "asserted_product_bound": 325,
+    "g_exact": "3039055707964683/1125899906842624",
+    "heldout_row_count": 16,
+    "inequalities": "For each selected row |F-T| <= 4 R (since 16-row RMSE R); |(x-q)(x+4)| <= 325. Thus each |P_i| <= 1300 R. The third-difference absolute weights sum to 8, hence |Delta^3 P| <= 10400 R. Since Delta^3 P >= 3375/2048, mathematical-target RMSE R >= 135/851968.",
+    "mathematical_target_rmse_lower_bound_exact": "135/851968",
+    "max_abs_(x-q)(x+4)_exact_on_closed_interval": "310153290841522093890328585380985/5070602400912917605986812821504",
+    "normalization": "max(1, training-target RMS); for this task the denominator is 1.",
+    "observed_positive_comparator_normalized_heldout_rmse": 0.004814484299821334,
+    "q_ef_exact": "-56960055767391501172078904254693/5070602400912917605986812821504",
+    "selected_rows": [
+      0,
+      5,
+      10,
+      15
+    ],
+    "selected_x": [
+      "-29/32",
+      "-9/32",
+      "11/32",
+      "31/32"
+    ],
+    "spacing": "5/8",
+    "stored_target_rounding": {
+      "absolute_contribution": "1189208800686097030502032468810581/3245185536584267267831560205762560000000000000000",
+      "exact_signed_contribution_to_selected_delta3": "1189208800686097030502032468810581/3245185536584267267831560205762560000000000000000",
+      "method": "Exact rational difference between each CSV y and T(x), multiplied by A(x) and the signed third-difference weights.",
+      "rmse_effect_bound_exact": "1189208800686097030502032468810581/33749929580476379585448226139930624000000000000000000",
+      "rounding_adjusted_rmse_lower_bound_decimal": "0.000158456655649038414",
+      "rounding_adjusted_rmse_lower_bound_exact": "5347900969712841598355415961582969497967531189419/33749929580476379585448226139930624000000000000000000"
+    },
+    "third_difference_exact": "520619451850913375/259332753746319616",
+    "third_difference_minimum_for_0_lt_g_le_8": "3375/2048"
+  },
+  "positive_start_g_plus_minus_1": "The pre-existing training calculation is a local sensitivity check only: one-unit perturbations on the saved training grid with other literals fixed; it is not the RMSE lower-bound proof."
+}

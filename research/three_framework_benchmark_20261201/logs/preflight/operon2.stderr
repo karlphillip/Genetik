@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201/research/three_framework_benchmark_20261201/source/run_operon.py", line 16, in <module>
+    t=time.monotonic();m.fit(X,y);fit_s=time.monotonic()-t
+                       ^^^^^^^^^^
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/operon/lib/python3.12/site-packages/pyoperon/sklearn.py", line 947, in fit
+    self.pareto_front_ = [get_solution_stats(m) for m in front]
+                          ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/operon/lib/python3.12/site-packages/pyoperon/sklearn.py", line 913, in get_solution_stats
+    scale, offset = op.FitLeastSquares(y_pred, y)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201/research/three_framework_benchmark_20261201/source/run_operon.py", line 13, in _fit_ls_compat
+    return _native_fit_ls(np.ascontiguousarray(left,dtype=np.float64),np.ascontiguousarray(right,dtype=np.float64))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: FitLeastSquares(): incompatible function arguments. The following argument types are supported:
+    1. FitLeastSquares(arg0: ndarray[dtype=float32], arg1: ndarray[dtype=float32], /) -> tuple[float, float]
+    2. FitLeastSquares(arg0: ndarray[dtype=float64], arg1: ndarray[dtype=float64], /) -> tuple[float, float]
+
+Invoked with types: ndarray, ndarray

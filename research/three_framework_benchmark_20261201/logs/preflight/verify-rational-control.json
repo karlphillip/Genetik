@@ -1,0 +1,1 @@
+{"expression": "((0.25 + (0.59999999999999998 * x0)) / 1.0)", "reproduced_public_predictions": "independent expression parsed and scored", "independent_training_mse": 2.7445912300739098e-33}

@@ -1,0 +1,39 @@
+{
+  "generator": "source/generate_data.py",
+  "numpy": "1.26.4",
+  "pcg64_seed": 2026120101,
+  "training_rows": 96,
+  "heldout_rows": 384,
+  "domain": [
+    -1,
+    1
+  ],
+  "noiseless": true,
+  "disjoint_by_exact_binary64_input": true,
+  "files": [
+    {
+      "task": "rational",
+      "split": "training",
+      "rows": 96,
+      "sha256": "4321a20090433ebee65c04347838417685eb8b1bd28c79341cf8d5569b42ce46"
+    },
+    {
+      "task": "rational",
+      "split": "heldout",
+      "rows": 384,
+      "sha256": "67cac2abda73a6a4834434806b9efdc2de2012999c597e5292d0b2fe08739298"
+    },
+    {
+      "task": "mixed",
+      "split": "training",
+      "rows": 96,
+      "sha256": "9ba8530d505e59ac79d42c54a10ce4528751f37c159e0f1389b7dd6e7cbf7f2c"
+    },
+    {
+      "task": "mixed",
+      "split": "heldout",
+      "rows": 384,
+      "sha256": "c55b00f2790b5464176efa65c476ed9989fbdb77cd0a236a142c02444f5b7a34"
+    }
+  ]
+}

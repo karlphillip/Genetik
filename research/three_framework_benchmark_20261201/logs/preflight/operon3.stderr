@@ -1,0 +1,58 @@
+Traceback (most recent call last):
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201/research/three_framework_benchmark_20261201/source/run_operon.py", line 20, in <module>
+    best=min(m.pareto_front_,key=lambda z:(z['mean_squared_error'],z['length']));raw=m.get_model_string(best['tree'],precision=17);expr=re.sub(r'\bX([1-9][0-9]*)\b',lambda m:f'x{int(m.group(1))-1}',raw);pred=np.asarray(m.predict(X),dtype=float)
+                                                                                                                                                                                                                           ^^^^^^^^^^^^
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/operon/lib/python3.12/site-packages/pyoperon/sklearn.py", line 1003, in predict
+    return self.evaluate_model(self.model_, X)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/operon/lib/python3.12/site-packages/pyoperon/sklearn.py", line 984, in evaluate_model
+    ds = op.Dataset(np.asfortranarray(X))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: dataset initialization failed: unable to convert object of type array([[-1.        ],
+       [-0.95744681],
+       [-0.91489362],
+       [-0.87234043],
+       [-0.82978723],
+       [-0.78723404],
+       [-0.74468085],
+       [-0.70212766],
+       [-0.65957447],
+       [-0.61702128],
+       [-0.57446809],
+       [-0.53191489],
+       [-0.4893617 ],
+       [-0.44680851],
+       [-0.40425532],
+       [-0.36170213],
+       [-0.31914894],
+       [-0.27659574],
+       [-0.23404255],
+       [-0.19148936],
+       [-0.14893617],
+       [-0.10638298],
+       [-0.06382979],
+       [-0.0212766 ],
+       [ 0.0212766 ],
+       [ 0.06382979],
+       [ 0.10638298],
+       [ 0.14893617],
+       [ 0.19148936],
+       [ 0.23404255],
+       [ 0.27659574],
+       [ 0.31914894],
+       [ 0.36170213],
+       [ 0.40425532],
+       [ 0.44680851],
+       [ 0.4893617 ],
+       [ 0.53191489],
+       [ 0.57446809],
+       [ 0.61702128],
+       [ 0.65957447],
+       [ 0.70212766],
+       [ 0.74468085],
+       [ 0.78723404],
+       [ 0.82978723],
+       [ 0.87234043],
+       [ 0.91489362],
+       [ 0.95744681],
+       [ 1.        ]]) to ndarray.

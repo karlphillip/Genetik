@@ -1,0 +1,36 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "0",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/operon/bin/python",
+    "research/three_framework_benchmark_20261201/source/run_operon.py",
+    "--seed",
+    "77011",
+    "--train",
+    "research/three_framework_benchmark_20261201/inputs/synthetic.csv",
+    "--output",
+    "research/three_framework_benchmark_20261201/outputs/preflight-operon2.json",
+    "--seconds",
+    "60"
+  ],
+  "cwd": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201",
+  "cpu_affinity": [
+    0
+  ],
+  "worker_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "wall_cap_seconds": 120.0,
+  "memory_cap_gib": 6.0,
+  "outcome": "completed",
+  "exit_code": 1,
+  "wall_seconds": 63.90149988105986,
+  "cpu_seconds": 28.86,
+  "peak_rss_gib": 0.13972091674804688,
+  "peak_process_threads": 2,
+  "stdout": "research/three_framework_benchmark_20261201/logs/preflight/operon2.stdout",
+  "stderr": "research/three_framework_benchmark_20261201/logs/preflight/operon2.stderr"
+}

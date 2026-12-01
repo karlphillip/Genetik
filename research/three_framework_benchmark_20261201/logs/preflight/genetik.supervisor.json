@@ -1,0 +1,33 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "0",
+    "out/three-framework-genetik",
+    "ordinary_lm",
+    "77011",
+    "research/three_framework_benchmark_20261201/inputs/synthetic.csv",
+    "60",
+    "128",
+    "5000"
+  ],
+  "cwd": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201",
+  "cpu_affinity": [
+    0
+  ],
+  "worker_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "wall_cap_seconds": 120.0,
+  "memory_cap_gib": 6.0,
+  "outcome": "completed",
+  "exit_code": 0,
+  "wall_seconds": 4.283186068991199,
+  "cpu_seconds": 3.63,
+  "peak_rss_gib": 0.004802703857421875,
+  "peak_process_threads": 2,
+  "stdout": "research/three_framework_benchmark_20261201/logs/preflight/genetik.stdout",
+  "stderr": "research/three_framework_benchmark_20261201/logs/preflight/genetik.stderr"
+}

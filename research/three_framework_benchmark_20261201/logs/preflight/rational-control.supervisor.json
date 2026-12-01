@@ -1,0 +1,31 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "0",
+    "out/three-framework-genetik",
+    "rational_control",
+    "77024",
+    "research/three_framework_benchmark_20261201/inputs/synthetic.csv",
+    "20"
+  ],
+  "cwd": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201",
+  "cpu_affinity": [
+    0
+  ],
+  "worker_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "wall_cap_seconds": 120.0,
+  "memory_cap_gib": 6.0,
+  "outcome": "completed",
+  "exit_code": 0,
+  "wall_seconds": 0.08216244203504175,
+  "cpu_seconds": 0.01,
+  "peak_rss_gib": 0.0,
+  "peak_process_threads": 1,
+  "stdout": "research/three_framework_benchmark_20261201/logs/preflight/rational-control.stdout",
+  "stderr": "research/three_framework_benchmark_20261201/logs/preflight/rational-control.stderr"
+}

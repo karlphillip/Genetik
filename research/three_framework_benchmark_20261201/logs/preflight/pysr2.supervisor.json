@@ -1,0 +1,36 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "0",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/pysr/bin/python",
+    "research/three_framework_benchmark_20261201/source/run_pysr.py",
+    "--seed",
+    "77011",
+    "--train",
+    "research/three_framework_benchmark_20261201/inputs/synthetic.csv",
+    "--output",
+    "research/three_framework_benchmark_20261201/outputs/preflight-pysr2.json",
+    "--seconds",
+    "60"
+  ],
+  "cwd": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201",
+  "cpu_affinity": [
+    0
+  ],
+  "worker_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "wall_cap_seconds": 120.0,
+  "memory_cap_gib": 6.0,
+  "outcome": "wall_timeout",
+  "exit_code": -15,
+  "wall_seconds": 120.19339994399343,
+  "cpu_seconds": 76.61,
+  "peak_rss_gib": 0.9577445983886719,
+  "peak_process_threads": 5,
+  "stdout": "research/three_framework_benchmark_20261201/logs/preflight/pysr2.stdout",
+  "stderr": "research/three_framework_benchmark_20261201/logs/preflight/pysr2.stderr"
+}

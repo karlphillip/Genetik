@@ -1,0 +1,94 @@
+{
+  "cancellation_regressions": {
+    "accept_domain_safe": {
+      "accepted": true,
+      "minimum_absolute_value_on_closed_minus1_to_1": "1",
+      "proposed_witness": {
+        "a": "2",
+        "b": "2"
+      },
+      "reduced_expression": "1 wherever defined",
+      "starting_literals": {
+        "a": "0",
+        "b": "0"
+      },
+      "substituted_source_divisor": "x - 2",
+      "tree": "(x-a)/(x-b)"
+    },
+    "reject_domain_zero": {
+      "accepted": false,
+      "minimum_absolute_value_on_closed_minus1_to_1": "0",
+      "proposed_witness": {
+        "a": "0",
+        "b": "0"
+      },
+      "reduced_expression": "1 wherever defined",
+      "starting_literals": {
+        "a": "2",
+        "b": "2"
+      },
+      "substituted_source_divisor": "x",
+      "tree": "(x-a)/(x-b)"
+    }
+  },
+  "historical_assessor_source_sha256": "2f2588b460efe21e32720f178d9fe2ac67f4c3db7dbc237fab1800a35cc90093",
+  "historical_output_sha256": "5a3fe8d4646535b35c4ce364e5f47f21b93b566ffaca5fe84674ae0b942e45ce",
+  "method": "Substitute the complete exact witness, including exact rational encodings of fixed binary64 literals, into every original source-level divisor before interval analysis. Reject if any original divisor has a zero on closed [-1,1], even if algebraic cancellation removes it from the simplified expression.",
+  "saved_witnesses": [
+    {
+      "all_witness_coefficients_in_bounds": true,
+      "arm": "ordinary_lm",
+      "bounds": [
+        -8,
+        8
+      ],
+      "fixed_literals_match_exact_starting_binary64": true,
+      "identity_with_target": true,
+      "source_divisors": [
+        {
+          "division_ordinal": 0,
+          "minimum_absolute_value_on_closed_minus1_to_1": "3",
+          "no_zero_on_closed_interval": true,
+          "substituted_source_divisor": "x + 4"
+        }
+      ],
+      "witness_coefficients": {
+        "a": "3 - 2*sqrt(3)",
+        "b": "3 + 2*sqrt(3)",
+        "c": "1",
+        "d": "1",
+        "e": "1",
+        "f": "-4",
+        "g": "-1"
+      }
+    },
+    {
+      "all_witness_coefficients_in_bounds": true,
+      "arm": "always_rank_aware_lm",
+      "bounds": [
+        -8,
+        8
+      ],
+      "fixed_literals_match_exact_starting_binary64": true,
+      "identity_with_target": true,
+      "source_divisors": [
+        {
+          "division_ordinal": 0,
+          "minimum_absolute_value_on_closed_minus1_to_1": "3",
+          "no_zero_on_closed_interval": true,
+          "substituted_source_divisor": "x + 4"
+        }
+      ],
+      "witness_coefficients": {
+        "a": "3 - 2*sqrt(3)",
+        "b": "414440981573809/70368744177664",
+        "c": "14855280471424563298789490688/212811493483270505392770847409 + 9903520314283042199192993792*sqrt(3)/212811493483270505392770847409",
+        "d": "513490467750401/70368744177664",
+        "e": "4503599627370496/7395763066167037",
+        "f": "-7395763066167037/1125899906842624",
+        "g": "-1"
+      }
+    }
+  ],
+  "source_sha256": "0cbc5aa2d8b87c92d267a308f1155eab3ea3820ccac56711831c5e3eb80b732f"
+}

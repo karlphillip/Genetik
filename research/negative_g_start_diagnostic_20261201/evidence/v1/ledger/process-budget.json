@@ -1,0 +1,17 @@
+{
+  "accounting_scope": "program_lifetime",
+  "cpu_seconds_charged": 6.188091,
+  "event_count": 5,
+  "frozen_protocol_sha256": "db1085343e3997a3148e43ac07360e1e0e16de1cf6da9fba32ceb0da8caa0a24",
+  "invocations_reserved": 2,
+  "kind": "bounded_program_ledger",
+  "ledger_head": "382e95833024d4e1e4b60450f0ddb96e501df6e011d7ea10b3661aa6996682e9",
+  "max_lifetime_cpu_seconds": 250,
+  "max_lifetime_invocations": 2,
+  "max_lifetime_wall_seconds": 250,
+  "pending": null,
+  "program_id": "negative-g-start-fixed-tree-v1",
+  "qualification_status": "preflight_pending",
+  "schema": 1,
+  "wall_seconds_charged": 6.323890761996154
+}

@@ -1,0 +1,53 @@
+{
+  "assessment": "offline; held-out scoring occurred after the bounded target output was frozen",
+  "equation": "(x0 - ((((-0.46351471353285717) + x0) * (((5.8895605771711104 * 3.68437096941333) * 7.2971384348420685) + x0)) / (((2.090898672047889 * (-6.5687571525847916)) - x0) * (-6.923924622893832))))",
+  "exact_equivalent_to_target": false,
+  "heldout_rmse": 0.020436836011398656,
+  "heldout_sha256": "1b1206d0431c0a3a683cf7048abdf59723a27afbfedf6751f2ceae37f8d173d0",
+  "model_output_sha256": "23e5839c00dbd76819be13da8171466dae08f2d8e9c1326bfd703b58503c964f",
+  "normalized_rmse_heldout_rmse_over_max_1_training_target_rms": 0.020436836011398656,
+  "original_source_divisor": {
+    "e": "4708285240152169/2251799813685248",
+    "e_times_f": "-13.734605607344613696",
+    "f": "-7395763066167037/1125899906842624",
+    "g": "-1948911521975379/281474976710656",
+    "interval_min_abs_exact": {
+      "decimal": "12.734605607344613696",
+      "sha256_of_exact_fraction": "446f4d6cd309d4742bd06dc7b36db9a3828dd0d355362ea23abd8ed7f100f118"
+    }
+  },
+  "positive_start_finite_difference_exact_rational": {
+    "base_training_mse": {
+      "decimal": "0.67143758144775030104",
+      "sha256_of_exact_fraction": "1d7c6ebca7f365cbe81c287b626bdaddfb3bba91528ffc17450a37cf0c63d840"
+    },
+    "g0": "1115915437211925/281474976710656",
+    "g_minus_1": {
+      "max_abs_training_prediction_change": {
+        "decimal": "0.37351713385074092698",
+        "sha256_of_exact_fraction": "dd00e0d1cffdd18e90c158eafedc5c1717685b0c221c682ef91e210356747f11"
+      },
+      "training_mse": {
+        "decimal": "0.61421004400127121677",
+        "sha256_of_exact_fraction": "217d55de7b17aa9797be62f79ef2d27102684b73f19fc1fec223a5a48497baca"
+      }
+    },
+    "g_plus_1": {
+      "max_abs_training_prediction_change": {
+        "decimal": "0.22304275603309966441",
+        "sha256_of_exact_fraction": "49a5a6bc5fd39f911b5b58fb6aff11c440ef5498a091aa79ed569786b6f57b13"
+      },
+      "training_mse": {
+        "decimal": "0.77892867043859719825",
+        "sha256_of_exact_fraction": "265c7350128a32da9c7bff9bae527c9da7efbd486a6ca91278b8dd7bf7d4b76a"
+      }
+    },
+    "grid": "15 saved training rows parsed as exact decimal rationals",
+    "scope": "one-unit finite differences with other six literals fixed; maximum per-row prediction change over saved grid, not a global optimizer guarantee",
+    "step": 1
+  },
+  "recovered_at_1e-6": false,
+  "training_sha256": "77ac17cad969dae017802e905e6a8fc50ad8f537797f0aff0b6eea7dd765c158",
+  "training_target_rms": 0.9347316341524823,
+  "whole_domain_valid_closed_minus1_to1": true
+}

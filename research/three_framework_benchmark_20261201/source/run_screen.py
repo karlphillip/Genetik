@@ -83,12 +83,15 @@ def run_one(task,framework,seed,method='ordinary_search'):
 def schedule():
  bases=[['Genetik','PySR','PyOperon'],['PySR','PyOperon','Genetik'],['PyOperon','Genetik','PySR']]
  for task in ('rational','mixed'):
-  for i,seed in enumerate(FREEZE['seeds']):
+  for i,seed in enumerate(FREEZE['frozen_seed_matrix']):
    for framework in bases[i]:yield task,framework,seed
 
 def main():
  if '--check-only' in sys.argv:
-  check_frozen();print(json.dumps({'freeze_check':'passed','target_execution_started':False}));return
+  check_frozen();planned=list(schedule())
+  expected=2*3*3
+  if len(planned)!=expected or len({(t,f,s) for t,f,s in planned})!=expected:raise SystemExit('frozen run schedule is incomplete or duplicated')
+  print(json.dumps({'freeze_check':'passed','planned_searches':len(planned),'target_execution_started':False}));return
  check_frozen();out=STUDY/'outputs';out.mkdir(exist_ok=True)
  run_path=out/'run-records.jsonl';rows=[]
  for task,framework,seed in schedule():

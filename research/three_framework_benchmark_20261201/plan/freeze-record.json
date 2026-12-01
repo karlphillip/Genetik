@@ -1,6 +1,6 @@
 {
   "base_sha": "ff1e91d45a9caf1a5826664d029cbf6f367cddb7",
-  "freeze_parent_commit": "51402b063e4c7487122dc094aca90bf187dda4b4",
+  "freeze_parent_commit": "c2f77c750fb67a0e444ef52d29d28ea884e332e6",
   "frozen_assessor_path": "source/assess_frozen.py",
   "frozen_assessor_sha256": "c0ed8e38315b2f9bc75ed91d7fc837df337aaf8949005e46d5e53acadcd183e8",
   "frozen_controls": 2,
@@ -64,7 +64,7 @@
     "source/run_genetik.cpp": "cfa8d13a5731a48b175f24eb6a9185bf39de98b863cbe67b6d8204b36791305a",
     "source/run_operon.py": "63278aba0c23c32d3e015b6300eb5dac5e11d15e4c426d0ce5444da9222e5a22",
     "source/run_pysr.py": "3bc03c33dd74b52c2d3c463ce5a38746fef9edc5db443d01e15d4d7729872e2c",
-    "source/run_screen.py": "c8770bc64a952dfd333df47071bc5723628d940daa3119d77dae8ad13efce74e",
+    "source/run_screen.py": "823caba02f4fcacf270ccd67bf60f2fe54b24fe555b3feae863f5c4a6614a0c4",
     "source/verify_export.py": "49ee9c0a3d018c2cf2b44b6de854a11d16c09d5c91c8daff7bbd181f117331ab"
   },
   "study": "three_framework_benchmark_20261201",

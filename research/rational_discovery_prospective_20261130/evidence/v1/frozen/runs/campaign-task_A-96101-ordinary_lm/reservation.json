@@ -1,0 +1,55 @@
+{
+  "command": [
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/bounded_stage.py",
+    "runner",
+    "--manifest",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/manifests/task_A-96101-ordinary_lm.json",
+    "--output",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-task_A-96101-ordinary_lm/outputs/candidate_outputs.json"
+  ],
+  "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+  "input_slot_hashes": {
+    "run_manifest": "da7517804778ca3eaaee9fea35892d80e03e50279e5ea7c7877fab98667d7d8f"
+  },
+  "input_slot_paths": {
+    "run_manifest": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/manifests/task_A-96101-ordinary_lm.json"
+  },
+  "invocation_id": "000005-4b82cebd607c407e825ef0bf344eac1e",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 117,
+    "max_file_bytes": 16777216,
+    "max_invocations": 18,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 2200,
+    "max_total_wall_seconds": 2100,
+    "max_wall_seconds": 117
+  },
+  "max_supervisor_cpu_seconds": 8.0,
+  "output_slot_paths": {
+    "candidate_outputs": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-task_A-96101-ordinary_lm/outputs/candidate_outputs.json"
+  },
+  "phase_id": "campaign",
+  "protocol_sha256": "338f234962c24150e85d70fe0fdc8ea205fec89e76a32c1f07b21b91220076db",
+  "reserved_at_unix_ns": 1796064217190429484,
+  "run_id": "campaign-task_A-96101-ordinary_lm",
+  "runtime_files": [
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/bounded_stage.py",
+      "sha256": "c8fc1f5c77cf2ef523d3a35de40f10c5f19086105f4ef419b4b9b0f334bac01a"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/pipeline_stage.py",
+      "sha256": "f5467b1a481a4a51bace0a1eb70fdd20e7180686506027f919fa32b5df13947d"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/genetik-rational-search",
+      "sha256": "dbe5d4d48623eb5708548a22d8bfea37883761b24f383d4a4c9c0deca9202b86"
+    }
+  ],
+  "stage_id": "runner",
+  "stdin_artifact": null,
+  "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

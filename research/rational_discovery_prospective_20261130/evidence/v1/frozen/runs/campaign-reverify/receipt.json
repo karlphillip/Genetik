@@ -1,0 +1,133 @@
+{
+  "charged_cpu_seconds": 3.1276479999999998,
+  "charged_wall_seconds": 3.196706329996232,
+  "combined_output_bytes": 0,
+  "command": [
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/bounded_stage.py",
+    "verifier",
+    "--manifest",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/manifests/campaign-verifier.json",
+    "--candidate-output",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-task_A-96101-ordinary_lm/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-task_B-96101-ordinary_lm/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-task_A-96102-ordinary_lm/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-task_B-96102-ordinary_lm/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-task_A-96103-ordinary_lm/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-task_B-96103-ordinary_lm/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-task_A-96104-ordinary_lm/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-task_B-96104-ordinary_lm/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-task_A-rational-control/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-task_B-rational-control/outputs/candidate_outputs.json",
+    "--output",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-reverify/outputs/verified_receipts.json"
+  ],
+  "completed_at_unix_ns": 1796064263297569394,
+  "cpu_limit_reached": false,
+  "cpu_seconds": 0.250193,
+  "estimated_combined_peak_rss_bytes": 54898688,
+  "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+  "harness_diagnostic": null,
+  "input_slot_hashes": {
+    "candidate_outputs": [
+      "3bc727f9583a9636340794be9bb83f1481476aec36f5ad100f9442cc324b3fe6",
+      "7ab606be0a0899bd2dcde23febfe4b6502edff3608e08b545275c50aa9eb8847",
+      "b19f8d9a695d19d6926a68c18fbe699058455c53c56dd9cd6ba98cf15ee25613",
+      "f854424f5a984b9f49160114f755cfe201e52f477901c682adbb4d3ea548b2ec",
+      "a1c66b9520d3899135cb20ed70a07172381ac26971f7ba3fa85f91d7bdcb6205",
+      "f33e2f57325cc019c455e2ae3bbf88aac0bcbcb8a8bd2bb9d825ab1ec860f3ce",
+      "93ea08d441722f6e87713b9c92ca656b2a0b8d70f84ee8773b775edee74c76dc",
+      "f09fd01c47474f344b912c7dc8056b1c5be98efa088fd9b1aa1d35c4e9788a22",
+      "f34977e0a5df311e28044174a5e1df270a388c3fbfaacb450909ed79aaccc51d",
+      "d3a43183beb62d006114df62c8e730733dff026be244d6049147ae6ac7de2cc9"
+    ],
+    "run_manifest": "b807ef7a51233bc096450c27b259b975c321c6abf05ca12afcec9ac2a78ab6af"
+  },
+  "input_slot_paths": {
+    "candidate_outputs": [
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-task_A-96101-ordinary_lm/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-task_B-96101-ordinary_lm/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-task_A-96102-ordinary_lm/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-task_B-96102-ordinary_lm/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-task_A-96103-ordinary_lm/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-task_B-96103-ordinary_lm/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-task_A-96104-ordinary_lm/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-task_B-96104-ordinary_lm/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-task_A-rational-control/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-task_B-rational-control/outputs/candidate_outputs.json"
+    ],
+    "run_manifest": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/manifests/campaign-verifier.json"
+  },
+  "invocation_id": "000018-ae79abca05ae475b84a01bb69f5cce90",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 117,
+    "max_file_bytes": 16777216,
+    "max_invocations": 18,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 2200,
+    "max_total_wall_seconds": 2100,
+    "max_wall_seconds": 117
+  },
+  "max_supervisor_cpu_seconds": 3.0,
+  "memory_limit_reached": false,
+  "orphaned_process_group": false,
+  "output_limit_reached": false,
+  "output_slot_paths": {
+    "verified_receipts": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-reverify/outputs/verified_receipts.json"
+  },
+  "output_slots": {
+    "verified_receipts": {
+      "bytes": 2022,
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen/runs/campaign-reverify/outputs/verified_receipts.json",
+      "sha256": "73ef8067a3e0858f34dd2320d1bcd0b855c22eea41a37810b4039571cb3f860e"
+    }
+  },
+  "peak_process_group_rss_bytes": 8646656,
+  "phase_id": "recovery",
+  "process_group_cpu_seconds": 0.01,
+  "process_group_rss_available": true,
+  "protocol_sha256": "338f234962c24150e85d70fe0fdc8ea205fec89e76a32c1f07b21b91220076db",
+  "reserved_at_unix_ns": 1796064262961606266,
+  "returncode": 0,
+  "run_id": "campaign-reverify",
+  "runtime_files": [
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/bounded_stage.py",
+      "sha256": "c8fc1f5c77cf2ef523d3a35de40f10c5f19086105f4ef419b4b9b0f334bac01a"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/pipeline_stage.py",
+      "sha256": "f5467b1a481a4a51bace0a1eb70fdd20e7180686506027f919fa32b5df13947d"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/genetik-rational-search",
+      "sha256": "dbe5d4d48623eb5708548a22d8bfea37883761b24f383d4a4c9c0deca9202b86"
+    }
+  ],
+  "stage_id": "verifier",
+  "status": "completed",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdin_artifact": null,
+  "stdin_bytes_sent": 0,
+  "stdin_bytes_total": 0,
+  "stdin_delivery_complete": true,
+  "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "supervisor_cpu_is_lower_bound": true,
+  "supervisor_cpu_seconds": 0.122545,
+  "supervisor_peak_rss_bytes": 46252032,
+  "supervisor_wall_seconds": 0.1316170750069432,
+  "target_cpu_seconds": 0.12764799999999998,
+  "target_wall_seconds": 0.19670632999623194,
+  "timed_out": false,
+  "total_invocation_wall_seconds": 0.32832340500317514,
+  "waited_child_cpu_seconds": 0.12764799999999998,
+  "waited_child_peak_rss_bytes": 19394560,
+  "wall_seconds": 0.32832340500317514,
+  "worker_process_tree_cpu_seconds": 0.28044199999999997,
+  "worker_process_tree_peak_rss_bytes": 46252032
+}

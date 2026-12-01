@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen-source/assess_targets.py", line 223, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen-source/assess_targets.py", line 220, in main
+    payload["trace_analysis_by_task"]={task:offline_trace([c for c in candidates if c["control_id"]==task],task) for task in TARGETS}
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik-rational-discovery-prospective-20261130/research/rational_discovery_prospective_20261130/evidence/v1/frozen-source/assess_targets.py", line 186, in offline_trace
+    preps.append({"generation":int(gen),"origin_code":int(origin),"origin":{0:"initialization",1:"changed_offspring",2:"unchanged_offspring",3:"elite",4:"unspecified"}.get(int(origin),"uncertain"),"before":before,"after":after,"training_mse":float(loss),"fit_stop":stop,"fitting_work_loss_attempts":int(calls),"improved":improved=="1"})
+                                                                                                                                                                                                                                                  ^^^^^^^^^^^
+ValueError: could not convert string to float: 'invalid'

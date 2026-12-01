@@ -1,0 +1,17 @@
+{
+  "accounting_scope": "program_lifetime",
+  "cpu_seconds_charged": 106.48546499999998,
+  "event_count": 38,
+  "frozen_protocol_sha256": "338f234962c24150e85d70fe0fdc8ea205fec89e76a32c1f07b21b91220076db",
+  "invocations_reserved": 18,
+  "kind": "bounded_program_ledger",
+  "ledger_head": "d734861e4aff7344c1f8c0549d79f589ce13650ab4be3dfd41bba255b108d175",
+  "max_lifetime_cpu_seconds": 2200,
+  "max_lifetime_invocations": 18,
+  "max_lifetime_wall_seconds": 2100,
+  "pending": null,
+  "program_id": "rational-discovery-prospective-20261130",
+  "qualification_status": "qualified",
+  "schema": 1,
+  "wall_seconds_charged": 58.319298874004744
+}

@@ -1,6 +1,18 @@
 {
   "assessor_sha256": "6f1d4b3eeae83e422ec2de7103fbca952f0acd4a7048222523f5f8723b56c411",
   "base_sha": "df11909560b4a739e96e6b907ed70f480788cf4d",
+  "build": {
+    "base_binary_sha256": "1a23c47d5c4ec8555ea405b4e897a64a27c8d2ba23e57ee095425ea6ca74f15c",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "flags": [
+      "-std=c++20",
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off"
+    ],
+    "proposal_binary_sha256": "40d628f2c5cf5d51a040ff93d6f3359f41d1d860169a8503422f37a405f687d1",
+    "python_version": "3.12.3"
+  },
   "controls": {
     "count": 2,
     "cpu_ceiling_seconds": 30,
@@ -204,6 +216,7 @@
     "supervisor_cpu_allowance_seconds": 3,
     "threads": 1
   },
+  "source_commit": "d02b2eca3e401994dd8f825a78ad5a51118041d1",
   "study_id": "rational-denominator-mutation-20261201-v1",
   "synthetic_rehearsal": "Two actual search executables on a distinct synthetic training CSV, plus the rational control on a second distinct synthetic training CSV, through the bounded program preflight before campaign.",
   "target_execution_count": 16,

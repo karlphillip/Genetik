@@ -2,6 +2,7 @@
 """Independent additive checks for the frozen fixed-tree diagnostic; no fitting."""
 import ast, csv, hashlib, json
 from fractions import Fraction as Q
+from decimal import Decimal, localcontext
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2] / 'v1'
@@ -36,7 +37,10 @@ def float_eval(n,x):
         if isinstance(n.op,ast.Div): return a/b
     raise ValueError(ast.dump(n))
 def expr_ast(s): return ast.parse(s.replace('x0','x'),mode='eval').body
-def dec(q): return format(float(q),'.18g') if q.denominator.bit_length()<1024 else str(q)
+def dec(q):
+    with localcontext() as ctx:
+        ctx.prec=40
+        return format(Decimal(q.numerator)/Decimal(q.denominator), '.25g')
 
 def run():
     hold_raw, rows=read_rows(HOLD); neg_raw=NEG.read_bytes(); neg=json.loads(neg_raw)
@@ -46,7 +50,7 @@ def run():
     vals=[Q.from_float(float(v)) for v in pos['returned_literal_values']]
     a,b,c,d,e,f,g=vals; q=e*f
     # P = (x-q)(x+4)(F-T), polynomial coefficients in ascending order.
-    # Algebraically P=(x+4)*((x-q)*(x-T)+N/g), N=(a+x)*((b*c*d)+x).
+    # Algebraically P=(x-q)*(x^2+6*x-3)+(x+4)*(x+a)*(x+p)/g, p=b*c*d.
     # Expanded coefficient construction, exact over binary64 literal rationals.
     def mul(p,r):
         z=[Q(0)]*(len(p)+len(r)-1)
@@ -58,7 +62,7 @@ def run():
         for i,u in enumerate(p): z[i]+=u
         for i,v in enumerate(r): z[i]+=v
         return z
-    # (x-q)*(x^2+6x-3) + N*(x+4)/g ; this is P exactly.
+    # (x-q)*(x^2+6x-3) + (x+4)*N/g ; this is P exactly.
     xm_q=[-q,Q(1)]; x2p6xm3=[Q(-3),Q(6),Q(1)]
     N=mul([a,Q(1)],[b*c*d,Q(1)])
     P=add(mul(xm_q,x2p6xm3),[Q(0)])
@@ -81,13 +85,28 @@ def run():
     candidates=[Q(-1),Q(1)] + ([vertex] if -1<=vertex<=1 else [])
     maxA=max(abs(A(x)) for x in candidates)
     assert maxA<=325
-    # Exact target-vs-stored CSV rounding contribution to the selected third difference.
+    # Bind the factored identity directly to the saved expression on the four
+    # selected rows. All literals and decimal inputs are exact rationals here.
+    p=b*c*d
+    source_divisor=lambda x:(q-x)*g
+    for i in (0,5,10,15):
+        x=rows[i][0]
+        f_tree=exact_eval(n,x)
+        direct=(x-q)*(x+4)*(f_tree-(3-2*x)/(4+x))
+        factored=(x-q)*(x*x+6*x-3)+(x+4)*(x+a)*(x+p)/g
+        assert direct==factored
+        assert source_divisor(x)!=0
+    # Target-rounding corrections to Delta^3 P, first for exact CSV decimals,
+    # then for the binary64 x/y labels used by the scorer.
     inds=(0,5,10,15); weights=(-1,3,-3,1)
-    rounding=sum((Q(w)*A(rows[i][0])*(rows[i][1]-(3-2*rows[i][0])/(4+rows[i][0]))) for i,w in zip(inds,weights))
-    assert target_min-abs(rounding)>0
+    csv_rounding=sum((Q(w)*A(rows[i][0])*(rows[i][1]-(3-2*rows[i][0])/(4+rows[i][0]))) for i,w in zip(inds,weights))
+    scorer_rounding=sum((Q(w)*A(Q.from_float(float(rows[i][0])))*(Q.from_float(float(rows[i][1]))-(3-2*Q.from_float(float(rows[i][0])))/(4+Q.from_float(float(rows[i][0]))))) for i,w in zip(inds,weights))
+    assert target_min-abs(csv_rounding)>0 and target_min-abs(scorer_rounding)>0
     score_lower=Q(135,851968)
-    adjusted_lower=(target_min-abs(rounding))/(Q(10400))
-    # Actual serialized target discrepancy's bound in normalized RMSE units; denominator=max(1,train RMS)=1.
+    csv_adjusted=(target_min-abs(csv_rounding))/Q(10400)
+    scorer_adjusted=(target_min-abs(scorer_rounding))/Q(10400)
+    # The lower-bound correction is the absolute target-rounding third-difference
+    # contribution divided by 10400. Task normalization is exactly 1.
     assert score_lower==target_min/Q(10400)
     # Negative result's source-level divisor minima, keeping g multiplier separate.
     nl=[Q.from_float(float(v)) for v in neg['returned_literal_values']]
@@ -114,13 +133,25 @@ def run():
         'asserted_product_bound':325,
         'inequalities':'For each selected row |F-T| <= 4 R (since 16-row RMSE R); |(x-q)(x+4)| <= 325. Thus each |P_i| <= 1300 R. The third-difference absolute weights sum to 8, hence |Delta^3 P| <= 10400 R. Since Delta^3 P >= 3375/2048, mathematical-target RMSE R >= 135/851968.',
         'mathematical_target_rmse_lower_bound_exact':str(score_lower),
-        'stored_target_rounding':{
-          'exact_signed_contribution_to_selected_delta3':str(rounding),
-          'absolute_contribution':str(abs(rounding)),
-          'rmse_effect_bound_exact':str(abs(rounding)/10400),
-          'rounding_adjusted_rmse_lower_bound_exact':str(adjusted_lower),
-          'rounding_adjusted_rmse_lower_bound_decimal':dec(adjusted_lower),
-          'method':'Exact rational difference between each CSV y and T(x), multiplied by A(x) and the signed third-difference weights.'},
+        'selected_row_identity_check':{'rows':list(inds),'direct_tree_equals_factored_P_exactly':True,
+          'factored_identity':'(x-q)*(x^2+6*x-3)+(x+4)*(x+a)*(x+p)/g, p=b*c*d',
+          'method':'At each selected row, evaluate the frozen expression tree and both sides of the claimed identity using exact Fraction arithmetic on the saved binary64 literals and exact CSV x.'},
+        'target_rounding_corrections':{
+          'mathematical_rmse_bound_exact':str(score_lower),
+          'exact_csv_decimal_labels':{
+            'signed_correction_to_delta3_exact':str(csv_rounding),
+            'absolute_correction_to_rmse_bound_exact':str(abs(csv_rounding)/10400),
+            'absolute_correction_to_rmse_bound_decimal':dec(abs(csv_rounding)/10400),
+            'corrected_lower_bound_exact':str(csv_adjusted),
+            'corrected_lower_bound_decimal':dec(csv_adjusted)},
+          'binary64_labels_as_read_by_scorer':{
+            'signed_correction_to_delta3_exact':str(scorer_rounding),
+            'absolute_correction_to_rmse_bound_exact':str(abs(scorer_rounding)/10400),
+            'absolute_correction_to_rmse_bound_decimal':dec(abs(scorer_rounding)/10400),
+            'corrected_lower_bound_exact':str(scorer_adjusted),
+            'corrected_lower_bound_decimal':dec(scorer_adjusted),
+            'labels':'Both x and y converted to binary64 as in scoring; x values are exact dyadic grid points.'},
+          'method':'For each labeling, compute the exact rational sum of third-difference weights times (x-q)(x+4)*(y-T(x)); divide its absolute value by 10400 to bound its effect on the RMSE lower bound.'},
         'observed_positive_comparator_normalized_heldout_rmse':0.004814484299821334,
         'normalization':'max(1, training-target RMS); for this task the denominator is 1.'},
       'positive_start_g_plus_minus_1':'The pre-existing training calculation is a local sensitivity check only: one-unit perturbations on the saved training grid with other literals fixed; it is not the RMSE lower-bound proof.',

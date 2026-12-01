@@ -14,9 +14,9 @@
     "method": "Both scores are recomputed offline from the same frozen negative equation and rows. Binary64 replay rounds after every original AST operation; historical replay uses Fraction arithmetic for each operation and converts only final row errors to binary64."
   },
   "negative_model_source_divisor": {
-    "min_abs_ef_minus_x_decimal": "12.7346056073446139",
+    "min_abs_ef_minus_x_decimal": "12.73460560734461369581429",
     "min_abs_ef_minus_x_on_closed_minus1_to1_exact": "32286060883640350748656045442501/2535301200456458802993406410752",
-    "min_abs_g_times_ef_minus_x_decimal": "88.1734493275352378",
+    "min_abs_g_times_ef_minus_x_decimal": "88.17344932753523327929571",
     "min_abs_g_times_ef_minus_x_on_closed_minus1_to1_exact": "62922676055325265773160983902063126901682182879/713623846352979940529142984724747568191373312",
     "q_ef_exact": "-34821362084096809551649451853253/2535301200456458802993406410752"
   },
@@ -37,6 +37,17 @@
     "normalization": "max(1, training-target RMS); for this task the denominator is 1.",
     "observed_positive_comparator_normalized_heldout_rmse": 0.004814484299821334,
     "q_ef_exact": "-56960055767391501172078904254693/5070602400912917605986812821504",
+    "selected_row_identity_check": {
+      "direct_tree_equals_factored_P_exactly": true,
+      "factored_identity": "(x-q)*(x^2+6*x-3)+(x+4)*(x+a)*(x+p)/g, p=b*c*d",
+      "method": "At each selected row, evaluate the frozen expression tree and both sides of the claimed identity using exact Fraction arithmetic on the saved binary64 literals and exact CSV x.",
+      "rows": [
+        0,
+        5,
+        10,
+        15
+      ]
+    },
     "selected_rows": [
       0,
       5,
@@ -50,13 +61,24 @@
       "31/32"
     ],
     "spacing": "5/8",
-    "stored_target_rounding": {
-      "absolute_contribution": "1189208800686097030502032468810581/3245185536584267267831560205762560000000000000000",
-      "exact_signed_contribution_to_selected_delta3": "1189208800686097030502032468810581/3245185536584267267831560205762560000000000000000",
-      "method": "Exact rational difference between each CSV y and T(x), multiplied by A(x) and the signed third-difference weights.",
-      "rmse_effect_bound_exact": "1189208800686097030502032468810581/33749929580476379585448226139930624000000000000000000",
-      "rounding_adjusted_rmse_lower_bound_decimal": "0.000158456655649038414",
-      "rounding_adjusted_rmse_lower_bound_exact": "5347900969712841598355415961582969497967531189419/33749929580476379585448226139930624000000000000000000"
+    "target_rounding_corrections": {
+      "binary64_labels_as_read_by_scorer": {
+        "absolute_correction_to_rmse_bound_decimal": "1.191701117975071388918780e-19",
+        "absolute_correction_to_rmse_bound_exact": "724536024213927884467061355673893/6079846811296556139727328904099737361768679378780160",
+        "corrected_lower_bound_decimal": "0.0001584566556490383423683497",
+        "corrected_lower_bound_exact": "963392192576522195178318815450524749996998297307/6079846811296556139727328904099737361768679378780160",
+        "labels": "Both x and y converted to binary64 as in scoring; x values are exact dyadic grid points.",
+        "signed_correction_to_delta3_exact": "3622680121069639422335306778369465/2923003274661805836407369665432566039311865085952"
+      },
+      "exact_csv_decimal_labels": {
+        "absolute_correction_to_rmse_bound_decimal": "3.523588983646440461428774e-20",
+        "absolute_correction_to_rmse_bound_exact": "1189208800686097030502032468810581/33749929580476379585448226139930624000000000000000000",
+        "corrected_lower_bound_decimal": "0.0001584566556490384263025717",
+        "corrected_lower_bound_exact": "5347900969712841598355415961582969497967531189419/33749929580476379585448226139930624000000000000000000",
+        "signed_correction_to_delta3_exact": "1189208800686097030502032468810581/3245185536584267267831560205762560000000000000000"
+      },
+      "mathematical_rmse_bound_exact": "135/851968",
+      "method": "For each labeling, compute the exact rational sum of third-difference weights times (x-q)(x+4)*(y-T(x)); divide its absolute value by 10400 to bound its effect on the RMSE lower bound."
     },
     "third_difference_exact": "520619451850913375/259332753746319616",
     "third_difference_minimum_for_0_lt_g_le_8": "3375/2048"

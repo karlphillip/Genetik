@@ -16,10 +16,10 @@ and let `T=(3-2*x)/(4+x)`. Direct common-denominator algebra gives
 
 ```text
 P = (x-q)(x+4)(F-T)
-  = (x+4) * ((x-q)(x^2+6*x-3) + ((a+x)*((b*c*d)+x))/g).
+  = (x-q)(x^2+6*x-3) + (x+4)(x+a)(x+p)/g,  p=b*c*d.
 ```
 
-This is a cubic polynomial. Its cubic coefficient is exactly `1 + 1/g`. For a cubic with leading coefficient `c`, the third forward difference at spacing `h` is `6*c*h^3`, so here
+The additive factorization above follows directly from the saved tree, since its numerator is `(x+a)(x+p)` and its source denominator is `g(q-x)`. The assessor checks the equality between the frozen expression tree and this factored expression at all four selected rows using exact rational arithmetic. The assertion is recorded in `outputs/additive-assessment.json`. This is a cubic polynomial with cubic coefficient exactly `1 + 1/g`. For a cubic with leading coefficient `c`, the third forward difference at spacing `h` is `6*c*h^3`, so here
 
 ```text
 Delta^3 P = 6*(1+1/g)*(5/8)^3 >= 6*(9/8)*(125/512) = 3375/2048.
@@ -31,21 +31,19 @@ Let `R` be the 16-row held-out RMSE against the mathematical target. Every point
 
 ```text
 R >= (3375/2048)/10400 = 135/851968
-  = 0.000158456655649038414... .
+  ~= 0.00015845665564903846.
 ```
 
 This is an exact lower bound on RMSE measured against the mathematical `T`, not a claim about search performance. The task normalization is `max(1, training-target RMS)`; its denominator is 1 here, so the same value is a normalized-RMSE lower bound against `T`.
 
-### Stored target rounding
+### Target-label rounding corrections
 
-The CSV targets are binary64 decimal renderings, while the proof above uses mathematical `T`. On the four selected rows the assessor exactly computes the signed correction
+The mathematical-target bound is exactly `135/851968`. The correction depends on which saved labels are used to define pointwise RMSE, because each label set differs slightly from mathematical `T`:
 
-```text
-sum_i w_i (x_i-q)(x_i+4) * (y_stored_i - T(x_i))
-= 1189208800686097030502032468810581/3245185536584267267831560205762560000000000000000.
-```
+- Treating the saved CSV decimals as exact rationals gives an RMSE-bound correction of `3.52358898364644046e-20` (approximately `3.52359e-20`).
+- Converting the saved `x` and `y` labels to binary64 as the scorer does gives a correction of `1.19170111797507139e-19` (approximately `1.19170e-19`). The grid `x` values are exact dyadic values; the difference comes from the binary64 target labels.
 
-Its absolute value divided by 10400 bounds the possible change in the RMSE lower bound by approximately `3.52e-20`. The resulting stored-target lower bound is exactly the rational in `outputs/additive-assessment.json`, approximately `0.000158456655649038414`; the mathematical-target result remains exactly `135/851968` as requested. This rounding correction is far smaller than the reported positive comparator normalized held-out RMSE `0.004814484299821334`.
+For each convention, the assessor exactly computes the signed third-difference correction `sum_i w_i (x_i-q)(x_i+4)*(y_i-T(x_i))`, then divides its absolute value by 10400. The exact signed corrections, adjusted lower bounds, and rational inputs are in the additive JSON. These are separate corrections to the lower bound; the mathematical-target lower bound itself remains exactly `135/851968`.
 
 The earlier `g +/- 1` training calculation remains only a local sensitivity check with the other literals fixed. It is separate from this global held-out mathematical lower-bound argument.
 

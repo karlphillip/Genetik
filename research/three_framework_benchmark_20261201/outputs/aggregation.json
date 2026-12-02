@@ -1,0 +1,59 @@
+{
+  "paired_comparisons": {
+    "rational": {
+      "Genetik_vs_PySR": {
+        "better": 3,
+        "tied": 0,
+        "worse": 0,
+        "incomplete": 0
+      },
+      "Genetik_vs_PyOperon": {
+        "better": 2,
+        "tied": 0,
+        "worse": 1,
+        "incomplete": 0
+      },
+      "PySR_vs_PyOperon": {
+        "better": 0,
+        "tied": 0,
+        "worse": 3,
+        "incomplete": 0
+      }
+    },
+    "mixed": {
+      "Genetik_vs_PySR": {
+        "better": 3,
+        "tied": 0,
+        "worse": 0,
+        "incomplete": 0
+      },
+      "Genetik_vs_PyOperon": {
+        "better": 2,
+        "tied": 0,
+        "worse": 1,
+        "incomplete": 0
+      },
+      "PySR_vs_PyOperon": {
+        "better": 0,
+        "tied": 0,
+        "worse": 3,
+        "incomplete": 0
+      }
+    }
+  },
+  "search_vs_rational_control": {
+    "rational": {
+      "better": 0,
+      "tied": 0,
+      "worse": 9,
+      "incomplete": 0
+    },
+    "mixed": {
+      "better": 0,
+      "tied": 0,
+      "worse": 0,
+      "incomplete": 9
+    }
+  },
+  "rows": 20
+}

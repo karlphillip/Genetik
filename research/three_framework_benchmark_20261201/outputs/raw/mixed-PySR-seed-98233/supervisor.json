@@ -1,0 +1,38 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "0",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/pysr/bin/python",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201/research/three_framework_benchmark_20261201/source/run_pysr.py",
+    "--seed",
+    "98233",
+    "--task",
+    "mixed",
+    "--train",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201/research/three_framework_benchmark_20261201/inputs/mixed-training.csv",
+    "--output",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201/research/three_framework_benchmark_20261201/outputs/raw/mixed-PySR-seed-98233/adapter.json",
+    "--seconds",
+    "20"
+  ],
+  "cwd": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201",
+  "cpu_affinity": [
+    0
+  ],
+  "worker_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "wall_cap_seconds": 120.0,
+  "memory_cap_gib": 6.0,
+  "outcome": "completed",
+  "exit_code": 0,
+  "wall_seconds": 88.37460907106288,
+  "cpu_seconds": 76.86,
+  "peak_rss_gib": 0.8574142456054688,
+  "peak_process_threads": 3,
+  "stdout": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201/research/three_framework_benchmark_20261201/outputs/raw/mixed-PySR-seed-98233/stdout.bin",
+  "stderr": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201/research/three_framework_benchmark_20261201/outputs/raw/mixed-PySR-seed-98233/stderr.bin"
+}

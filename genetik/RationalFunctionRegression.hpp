@@ -237,6 +237,12 @@ struct FitResult {
     LMWork lmWork{};
 };
 
+inline bool isBetterCompletedModel(const Model& candidate, const Model& incumbent) {
+    return candidate.trainingScore < incumbent.trainingScore ||
+        (candidate.trainingScore == incumbent.trainingScore &&
+         candidate.expression.nodeCount() < incumbent.expression.nodeCount());
+}
+
 inline void validateConfig(const Config& c) {
     if (c.maximumNumeratorDegree > 3 || c.maximumDenominatorDegree > 3 ||
         !c.maximumRows || !c.maximumParameters || c.maximumParameters > 8 ||
@@ -408,12 +414,12 @@ inline FitResult discover(std::span<const Observation> rows, const Config& c = {
                 std::vector<double> powers(m + n + 1, 1.0);
                 for (std::size_t j = 1; j < powers.size(); ++j) {
                     powers[j] = powers[j - 1] * row.x;
-                    if (!std::isfinite(powers[j])) { out.status = Status::InvalidInput; out.detail = "power basis overflow"; return out; }
+                    if (!std::isfinite(powers[j])) { out.status = Status::InvalidInput; out.detail = "power basis overflow"; out.selected.reset(); return out; }
                 }
                 std::vector<double> values; values.reserve(p);
                 for (unsigned j = 1; j <= n; ++j) values.push_back(row.y * powers[j]);
                 for (unsigned j = 0; j <= m; ++j) values.push_back(-powers[j]);
-                for (double v : values) if (!std::isfinite(v)) { out.status=Status::InvalidInput;out.detail="linearized design overflow";return out; }
+                for (double v : values) if (!std::isfinite(v)) { out.status=Status::InvalidInput;out.detail="linearized design overflow";out.selected.reset();return out; }
                 design.push_back(std::move(values)); rhs.push_back(-row.y);
                 ops += p * 4 + m + n;
                 if (ops > c.maximumArithmeticOperations-out.arithmeticOperations) { out.status=Status::ResourceLimit;out.detail="design operation allowance";return out; }
@@ -518,9 +524,7 @@ inline FitResult discover(std::span<const Observation> rows, const Config& c = {
             } else {
                 const auto& candidate = out.models[completedIndex];
                 const auto& incumbent = out.models[*out.selected];
-                if (candidate.trainingScore < incumbent.trainingScore ||
-                    (candidate.trainingScore == incumbent.trainingScore &&
-                     candidate.expression.nodeCount() < incumbent.expression.nodeCount()))
+                if (isBetterCompletedModel(candidate, incumbent))
                     out.selected = completedIndex;
             }
         }
@@ -529,12 +533,6 @@ inline FitResult discover(std::span<const Observation> rows, const Config& c = {
         out.status = out.rankFailures ? Status::RankDeficient : Status::InvalidModel;
         out.detail = out.rankFailures ? "all eligible model designs were rank deficient" : "no valid rational model";
         return out;
-    }
-    out.selected=0;
-    for(std::size_t i=1;i<out.models.size();++i) {
-        const auto& a=out.models[i];const auto& b=out.models[*out.selected];
-        if(a.trainingScore<b.trainingScore ||
-           (a.trainingScore==b.trainingScore && a.expression.nodeCount()<b.expression.nodeCount())) out.selected=i;
     }
     out.status=Status::Success;out.detail="bounded normalized rational family fitted";
     return out;

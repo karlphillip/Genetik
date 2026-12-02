@@ -204,6 +204,17 @@ int main() {
                 "normal completion preserves the established selected model and work counters");
         checkCompletedModelScores(normallyCompleted, fixedWorkRows, completeConfig);
 
+        const std::vector<RationalObservation> overflowRows{{-1e160, 1.0}, {0.0, 1.0}, {1e160, 1.0}};
+        RationalConfig overflowConfig;
+        overflowConfig.maximumNumeratorDegree = 2;
+        overflowConfig.maximumDenominatorDegree = 0;
+        const auto invalidAfterFit = fitRationalFunction(overflowRows, overflowConfig);
+        require(invalidAfterFit.status == RationalStatus::InvalidInput &&
+                invalidAfterFit.detail == "power basis overflow" && invalidAfterFit.models.size() == 1 &&
+                !invalidAfterFit.selected,
+                "InvalidInput preserves completed models for inspection without selecting one");
+        checkCompletedModelScores(invalidAfterFit, overflowRows, overflowConfig);
+
         auto subunitCoefficients=RationalConfig{};
         subunitCoefficients.maximumNumeratorDegree=1;subunitCoefficients.maximumDenominatorDegree=0;
         subunitCoefficients.maximumAbsoluteCoefficient=.5;

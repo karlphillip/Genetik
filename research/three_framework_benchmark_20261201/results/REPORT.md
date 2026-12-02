@@ -2,6 +2,8 @@
 
 ## Finding
 
+**Offline correction (no new search or fit).** The additive assessment uses one SymPy symbol for both each target and candidate. Its regression checks cover an exact rational target, a different rational function, and an algebraically cancellable expression whose original denominator excludes `x0=1`. The frozen size rule counts a signed numeric literal as one terminal. The corrected per-winner node counts and labels are in `outputs/assessment-corrected-v1.jsonl`; original labels remain available unchanged in `outputs/assessment-bounded-v2.jsonl`.
+
 All 18 searches returned an equation, but none met the frozen numerical recovery threshold. On the rational task, Genetik's standalone deterministic rational fitter recovered to normalized RMSE `6.39e-17`; every evolutionary search was worse. The mixed-task rational-control process completed but exported no equation, so all nine comparisons to that control are incomplete. On the mixed task, Genetik had the lowest held-out error in 3/3 paired seeds against PySR and in 2/3 against PyOperon, but no search recovered the target.
 
 The next Genetik improvement should focus on **candidate discovery for rational structure**: every Genetik search winner on the rational task is dominated by the separate fitter, while its mixed-task winners are better than either competing search in most paired seeds. A useful next experiment is to test whether a rational structure proposal can be combined with evolution without sacrificing the mixed-task improvements. This report does not propose changing production defaults.
@@ -22,7 +24,7 @@ The search schedule completed 18/18 processes with an equation captured in 18/18
 
 The originally frozen assessor source is preserved byte-for-byte at SHA-256 `c0ed8e38315b2f9bc75ed91d7fc837df337aaf8949005e46d5e53acadcd183e8`. Its post-freeze run exhausted resources during symbolic simplification and was killed before it wrote an assessment file. This is a retrospective assessment limitation, not a search failure. The additive bounded assessor [`source/assess_frozen_bounded.py`](../source/assess_frozen_bounded.py), SHA-256 `020a9c950f8349923982df2e1c99eee431cc5fcf72e811bc39cb9422960c5d4f`, produced `outputs/assessment-bounded-v2.jsonl`, SHA-256 `3f2ecfae1feae519bca17dcdfff240a199ccf2d3bfef2df9135342c7af94c77f`. It calculates held-out predictions independently and uses conservative source-division checks: unsupported function-containing divisors remain `uncertain`; polynomial divisors are checked on closed `[-1,1]`. Exact identity remains unresolved unless the bounded rational-only proof succeeds. The earlier bounded-v1 assessment is retained as a separate artifact and was superseded only to handle nested division in a denominator without discarding a finite held-out score.
 
-Structural labels in the assessment are operator-family recognition only; they do not prove the target topology or coefficients. A rational label means a division-bearing expression was recognized as a rational-family candidate, and a mixed label means both division and sine operators were present. `uncertain` is retained where the classifier cannot decide. Numerical recovery is reported independently in the scorecard.
+The table above records **historical syntax-based labels only** from the original bounded assessor output. Those counts do not demonstrate rational structure or target recovery. The corrected assessment separates literal operator presence (`Div`, `sin`, etc.) from demonstrated structure: it tests whether the complete candidate is a rational function of the single shared SymPy variable. This rule requires the complete expression to reduce to a rational function and preserves source-level division restrictions when proving exact target identity. None of the 18 evolutionary winners is a complete rational function (each contains `sin`); the rational control is. Operator presence by itself is not a structural classification. Numerical recovery remains a separate score.
 
 | Task | Framework | Family recognized | Uncertain | Exact target proofs |
 |---|---|---:|---:|---:|
@@ -33,9 +35,36 @@ Structural labels in the assessment are operator-family recognition only; they d
 | Mixed | PySR | 1/3 | 2/3 | 0/3 |
 | Mixed | PyOperon | 0/3 | 3/3 | 0/3 |
 
+Corrected labels use a mathematical rule. **Literal operators** are simply operators present in the parsed candidate. **Demonstrated rational structure** means SymPy confirms that the complete candidate is a rational function of the shared variable `x0`; this does not assert target identity. The corrected screen results are:
+
+| Task | Framework | Division present | `sin` present | Complete expression rational function |
+|---|---|---:|---:|---:|
+| Rational | Genetik | 1/3 | 3/3 | 0/3 |
+| Rational | PySR | 1/3 | 3/3 | 0/3 |
+| Rational | PyOperon | 0/3 | 3/3 | 0/3 |
+| Mixed | Genetik | 2/3 | 3/3 | 0/3 |
+| Mixed | PySR | 1/3 | 3/3 | 0/3 |
+| Mixed | PyOperon | 0/3 | 3/3 | 0/3 |
+| Rational control | Genetik | 1/1 | 0/1 | 1/1 |
+| Mixed control | Genetik | unavailable | unavailable | unavailable |
+
+## Corrected offline findings
+
+The corrected assessment source is `source/assess_frozen_corrected.py` (SHA-256 `29ac35c6072667c5a4a28aaaf10eec98724392c92cf10f074c27e9f40df3cd10`) and its output is `outputs/assessment-corrected-v1.jsonl` (SHA-256 `afd3b1507e582e2f586581c00a2ad1cf6bce65553ca98ee6a37f68f064c059fa`). It preserves each original historical classifier label and adds its own fields; it does not overwrite the original assessor sources or outputs. Self-tests establish: (1) the exact rational target is rational and identical with a valid source domain; (2) `(1+x0)/(2+x0)` is rational but not the target; and (3) multiplying the target by `(x0-1)/(x0-1)` is algebraically identical after cancellation but is rejected as exact target recovery because the source denominator has a zero at `x0=1`. All symbolic checks use the same SymPy symbol on each target and candidate.
+
+Two PySR winners have source-domain holes on `[-1,1]`: rational seed `98233` has a nested source divisor `x0` and held-out normalized RMSE `0.000452263`; mixed seed `98232` has source divisor `x0 * 0.8577392574235273` and normalized RMSE `0.000741124`. Both are domain-invalid even though finite held-out scores are retained.
+
+The mixed standalone rational-control process exited normally at the supervisor level but returned native status `resource_limit`, reason `prediction evaluation allowance`, with no equation. Saved counters: 9 families attempted, 8 fitting-loss attempts, 590 LM objective evaluations, 253 Jacobian evaluations, 980,224 LM arithmetic operations, 19,776 fitter arithmetic operations, and 17,805 linear-algebra operations. Its comparison against all nine mixed-task search results therefore remains unavailable/incomplete.
+
+The configured native stop was 20 seconds. The recorded full fit-call times were: Genetik 20.002–20.027 s (rational) and 20.002–20.010 s (mixed); PyOperon 20.029–20.033 s (rational) and 20.031–20.043 s (mixed); PySR 77.507–80.516 s (rational) and 78.100–80.690 s (mixed). These are measured fitter-call durations, not the configured stop value; in particular PySR's measured call duration substantially exceeded its configured 20-second timeout. Startup and end-to-end supervisor measurements remain separate in the scorecard.
+
+Exported equations were compared against the saved native prediction vectors using the existing scorer tolerance (`rtol=2e-7`, `atol=2e-7`). Every available PySR vector matched. Four of six PyOperon vectors matched; two had mismatches: rational seed `98232`, zero-based training row 11 (1/96; maximum absolute difference `2.27165595e-7`), and mixed seed `98231`, rows 3, 4, 5, 8, 10, 18, 25, 28, 35, 38, 42, 44, 47, 53, 68, 73, 75, 82, 94 (19/96; maximum difference `5.65740820e-7`). The rows and tolerance result are recorded in the corrected assessment. Held-out scoring remains an independent evaluation of the frozen exported equation.
+
+Recomputed normalized scores match the prior retrospective scores within `1e-15`; every paired decision is unchanged. The two missing mixed-control comparisons remain unavailable.
+
 ## Scorecard and interpretation
 
-See [`SCORECARD.md`](SCORECARD.md) for all 20 outcomes, equations, errors, domain results, work counters, elapsed CPU/wall time, paired comparisons, and control costs. Summary:
+See [`SCORECARD.md`](SCORECARD.md) for all 20 outcomes, equations, corrected node counts, errors, domain results, work counters, elapsed CPU/wall time, paired comparisons, and control costs. The historical assessor labels are preserved in the original bounded-v2 output; corrected labels and native-prediction checks are in `outputs/assessment-corrected-v1.jsonl`. Summary:
 
 | Task | Genetik | PySR | PyOperon | Rational fitter control |
 |---|---:|---:|---:|---:|

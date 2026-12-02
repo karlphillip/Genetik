@@ -40,3 +40,10 @@ python3 research/three_framework_benchmark_20261201/source/aggregate.py
 ```
 
 `assessment.jsonl` and `results/SCORECARD.md` are derived outputs. No fitter is rerun by the assessor or aggregator.
+
+For the additive corrected-assessment scorecard, use the saved assessment and verify its rendered node counts without rerunning any fitter or assessor:
+
+```sh
+python3 research/three_framework_benchmark_20261201/source/aggregate_bounded.py
+python3 research/three_framework_benchmark_20261201/source/verify_scorecard_nodes.py
+```

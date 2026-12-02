@@ -168,7 +168,13 @@ def self_tests():
 
 def native_prediction_check(record, tree, train_x):
     adapter = record.get("adapter", {})
-    predictions = adapter.get("public_predictions")
+    # Genetik's rational-control adapter uses the public-model field; PySR and
+    # PyOperon use public_predictions. Keep both schemas explicit.
+    predictions = adapter.get("public_model_predictions")
+    prediction_field = "public_model_predictions"
+    if predictions is None:
+        predictions = adapter.get("public_predictions")
+        prediction_field = "public_predictions"
     if predictions is None:
         return {"status": "unavailable", "reason": "no saved native prediction vector"}
     exported = np.asarray(evaluate(tree, train_x), dtype=np.float64)
@@ -184,8 +190,38 @@ def native_prediction_check(record, tree, train_x):
         "mismatching_zero_based_rows": bad,
         "mismatch_count": len(bad),
         "maximum_absolute_difference": float(delta.max(initial=0.0)),
+        "native_prediction_field": prediction_field,
         "tolerance": {"rtol": PREDICTION_RTOL, "atol": PREDICTION_ATOL},
     }
+
+
+def native_prediction_regression():
+    frozen_path = ROOT / "outputs/frozen-winners.jsonl"
+    records = [json.loads(line) for line in frozen_path.read_text().splitlines() if line]
+    control = next(
+        row for row in records
+        if row["task"] == "rational" and row["framework"] == "Genetik"
+        and row["method"] == "rational_control"
+    )
+    tree = ast.parse(control["expression"].replace("^", "**"), mode="eval")
+    train_x, _ = read_csv(ROOT / "inputs/rational-training.csv")
+    check = native_prediction_check(control, tree, train_x)
+    assert check["native_prediction_field"] == "public_model_predictions"
+    assert check["status"] == "match"
+    assert check["rows"] == 96 and check["mismatch_count"] == 0
+    assert check["maximum_absolute_difference"] == 0.0
+    # Retain the other adapter schema and distinguish missing vectors from
+    # supplied vectors that disagree.
+    alternate = dict(control)
+    alternate["adapter"] = {"public_predictions": control["adapter"]["public_model_predictions"]}
+    assert native_prediction_check(alternate, tree, train_x)["status"] == "match"
+    missing = dict(control)
+    missing["adapter"] = {}
+    assert native_prediction_check(missing, tree, train_x)["status"] == "unavailable"
+    mismatching = dict(control)
+    mismatching["adapter"] = {"public_model_predictions": [0.0] * 96}
+    assert native_prediction_check(mismatching, tree, train_x)["status"] == "mismatch"
+    return check
 
 
 def assess(record, historical):
@@ -280,6 +316,7 @@ def pair_decisions(rows, assessment_key):
 
 def main():
     tests = self_tests()
+    native_regression = native_prediction_regression()
     frozen_path = ROOT / "outputs/frozen-winners.jsonl"
     old_assessment_path = ROOT / "outputs/assessment-bounded-v2.jsonl"
     frozen = [json.loads(line) for line in frozen_path.read_text().splitlines() if line]
@@ -313,6 +350,7 @@ def main():
         "historical_assessment_sha256": hashlib.sha256(old_assessment_path.read_bytes()).hexdigest(),
         "corrected_assessment_sha256": hashlib.sha256(output.read_bytes()).hexdigest(),
         "self_tests": tests,
+        "native_prediction_regression": native_regression,
         "score_checks_within_1e-15": len(score_checks),
         "paired_decisions_unchanged": True,
         "paired_comparisons": new_pairs,

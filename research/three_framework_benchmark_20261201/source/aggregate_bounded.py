@@ -2,14 +2,16 @@
 import json,math
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-rows=[json.loads(s) for s in (ROOT/'outputs/assessment.jsonl').read_text().splitlines() if s]
+rows=[json.loads(s) for s in (ROOT/'outputs/assessment-corrected-v1.jsonl').read_text().splitlines() if s]
+for row in rows:
+ row['assessment']=row.get('corrected_assessment',{})
 def norm(r):return r.get('assessment',{}).get('heldout_normalized_rmse_rmse_over_max_1_training_rms')
 def rec(r):return r.get('assessment',{}).get('recovered')
 search=[r for r in rows if r.get('method')=='ordinary_search'];controls=[r for r in rows if r.get('method')=='rational_control']
 ctl={r['task']:r for r in controls}
 def fmt(v):return '—' if v is None else f'{v:.6g}'
 def full_expr(s):return (s or '—').replace('|','\\|').replace('\n',' ')
-lines=['# Three-framework symbolic search scorecard','','Retrospective scores use the additive bounded offline assessor; the originally frozen symbolic assessor exhausted resources on a simplification case and produced no output. See the report for the distinction.','',f"Base: `{json.loads((ROOT/'plan/study-protocol.json').read_text())['base_sha']}`. Scores are computed from the frozen winner file.",'','Normalized error is held-out RMSE divided by `max(1, RMS(training targets))`; recovery is `<= 1e-6`. Expression size counts each terminal and each unary/binary node once. Whole-domain checks preserve source division nodes and certify polynomial divisor roots on closed `[-1,1]` where supported; unsupported source divisors remain uncertain.','', '## Search outcomes','', '| Task | Framework | Seed | Process status | Equation | Norm. RMSE | Recovered | Nodes | Domain | Startup s | Search/fit s | End-to-end CPU s | Wall s | Native work |','|---|---|---:|---|---|---:|:---:|---:|---|---:|---:|---:|---:|---|']
+lines=['# Three-framework symbolic search scorecard','','Retrospective scores use the additive bounded offline assessor; the originally frozen symbolic assessor exhausted resources on a simplification case and produced no output. See the report for the distinction.','','Native-prediction correction: the Genetik rational control uses the saved `public_model_predictions` field. All 96 training rows match the exported equation exactly (0 mismatches; maximum absolute difference 0). The mixed rational control has no exported model; its comparisons remain unavailable. This correction leaves all 19 held-out scores and paired outcomes unchanged.','',f"Base: `{json.loads((ROOT/'plan/study-protocol.json').read_text())['base_sha']}`. Scores are computed from the frozen winner file.",'','Normalized error is held-out RMSE divided by `max(1, RMS(training targets))`; recovery is `<= 1e-6`. Expression size counts each terminal and each unary/binary node once. Whole-domain checks preserve source division nodes and certify polynomial divisor roots on closed `[-1,1]` where supported; unsupported source divisors remain uncertain.','', '## Search outcomes','', '| Task | Framework | Seed | Process status | Equation | Norm. RMSE | Recovered | Nodes | Domain | Startup s | Search/fit s | End-to-end CPU s | Wall s | Native work |','|---|---|---:|---|---|---:|:---:|---:|---|---:|---:|---:|---:|---|']
 for r in search:
  a=r.get('assessment',{});ad=r.get('adapter') or {};sup=r.get('supervisor') or {};native=ad.get('native_evaluation_counter')
  if r['framework']=='Genetik':native=f"{ad.get('candidate_evaluations','—')} candidates; {ad.get('training_loss_attempts','—')} loss attempts"
@@ -52,7 +54,7 @@ lines += ['', '## Separate control cost','', '| Task | Equation | Norm. RMSE | R
 for c in controls:
  a=c.get('adapter') or {};sup=c.get('supervisor') or {}
  lines.append(f"| {c['task']} | `{full_expr(c.get('expression'))}` | {fmt(norm(c))} | {'yes' if rec(c) else 'no'} | {c['status']} | {fmt(sup.get('cpu_seconds'))} | {fmt(sup.get('wall_seconds'))} | {a.get('fitting_loss_attempts','—')} | {a.get('lm_objective_evaluations','—')}/{a.get('lm_jacobian_evaluations','—')} |")
-lines += ['', 'Structural recovery means symbolic equality was proved while source-level divisors remained valid. Operator-family recognition is reported separately in the JSON assessment; held-out numerical recovery does not establish exact structure. A domain result of `uncertain` is retained where the assessor cannot certify all source-level restrictions.','']
+lines += ['', 'Structural recovery means symbolic equality was proved while source-level divisors remained valid. Operator-family recognition is reported separately in the JSON assessment; held-out numerical recovery does not establish exact structure. A domain result of `uncertain` is retained where the assessor cannot certify all source-level restrictions.','', 'The saved PyOperon native-vector mismatches remain: rational seed `98232`, training row 11 (zero-based; max difference `2.27165595e-7`), and mixed seed `98231`, rows 3, 4, 5, 8, 10, 18, 25, 28, 35, 38, 42, 44, 47, 53, 68, 73, 75, 82, 94 (max difference `5.65740820e-7`), under `rtol=2e-7`, `atol=2e-7`.','']
 (ROOT/'results').mkdir(exist_ok=True);(ROOT/'results/SCORECARD.md').write_text('\n'.join(lines))
 (ROOT/'outputs/aggregation.json').write_text(json.dumps({'paired_comparisons':paired,'search_vs_rational_control':control_comp,'rows':len(rows)},indent=2)+'\n')
 print(json.dumps({'scorecard':'results/SCORECARD.md','assessment_rows':len(rows),'searches':len(search),'controls':len(controls)}))

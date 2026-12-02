@@ -1,0 +1,29 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "0",
+    "/bin/sh",
+    "-c",
+    "python3 research/three_framework_benchmark_20261201/source/verify_export.py research/three_framework_benchmark_20261201/inputs/synthetic.csv research/three_framework_benchmark_20261201/outputs/preflight-pysr3.json --force-failure"
+  ],
+  "cwd": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201",
+  "cpu_affinity": [
+    0
+  ],
+  "worker_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "wall_cap_seconds": 120.0,
+  "memory_cap_gib": 6.0,
+  "outcome": "completed",
+  "exit_code": 1,
+  "wall_seconds": 0.8992228009738028,
+  "cpu_seconds": 0.67,
+  "peak_rss_gib": 0.06492233276367188,
+  "peak_process_threads": 2,
+  "stdout": "research/three_framework_benchmark_20261201/logs/preflight/failing-verifier.stdout",
+  "stderr": "research/three_framework_benchmark_20261201/logs/preflight/failing-verifier.stderr"
+}

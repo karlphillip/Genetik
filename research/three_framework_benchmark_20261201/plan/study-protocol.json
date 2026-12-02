@@ -1,0 +1,181 @@
+{
+  "study": "three-framework symbolic regression screen",
+  "status": "frozen before target execution",
+  "base_sha": "ff1e91d45a9caf1a5826664d029cbf6f367cddb7",
+  "tasks": [
+    "rational",
+    "mixed"
+  ],
+  "domain": [
+    -1.0,
+    1.0
+  ],
+  "data": {
+    "generator": "source/generate_data.py",
+    "numpy": "1.26.4",
+    "bit_generator": "PCG64",
+    "seed": 2026120101,
+    "training_rows_per_task": 96,
+    "heldout_rows_per_task": 384,
+    "noiseless": true,
+    "train_heldout_disjoint": true,
+    "target_equations_are_only_in_generator_and_assessor": true,
+    "search_and_fit_input": "training CSV only; held-out CSV is not passed to any fitter",
+    "input_sha256": {
+      "inputs/rational-training.csv": "4321a20090433ebee65c04347838417685eb8b1bd28c79341cf8d5569b42ce46",
+      "inputs/rational-heldout.csv": "67cac2abda73a6a4834434806b9efdc2de2012999c597e5292d0b2fe08739298",
+      "inputs/mixed-training.csv": "9ba8530d505e59ac79d42c54a10ce4528751f37c159e0f1389b7dd6e7cbf7f2c",
+      "inputs/mixed-heldout.csv": "c55b00f2790b5464176efa65c476ed9989fbdb77cd0a236a142c02444f5b7a34"
+    }
+  },
+  "methods": {
+    "Genetik": {
+      "revision": "base implementation at base_sha",
+      "adapter": "source/run_genetik.cpp",
+      "operators": [
+        "+",
+        "-",
+        "*",
+        "/",
+        "sin"
+      ],
+      "limits": {
+        "nodes": 25,
+        "depth": 8,
+        "constant_bounds": [
+          -8,
+          8
+        ],
+        "population": 128
+      },
+      "fitting": {
+        "method": "ordinary Levenberg-Marquardt constant fitting",
+        "objective_evaluations": 64,
+        "jacobian_evaluations": 64,
+        "iterations": 64,
+        "mathematical_operations": 1000000,
+        "loss_attempts": 64,
+        "sweeps": 32,
+        "proposals": 2048
+      },
+      "native_stop_seconds": 20,
+      "selection": "best returned candidate by training fitness"
+    },
+    "PySR": {
+      "version": "2.7.2",
+      "symbolic_regression_julia_version": "2.7.2",
+      "julia_version": "1.10.3",
+      "adapter": "source/run_pysr.py",
+      "operators": [
+        "+",
+        "-",
+        "*",
+        "/",
+        "sin"
+      ],
+      "limits": {
+        "nodes": 25,
+        "depth": 8,
+        "populations": 1,
+        "population_size": 64
+      },
+      "fitting": {
+        "loss": "L2DistLoss",
+        "constant_optimizer": "BFGS",
+        "restarts": 2,
+        "function_call_cap": 10000,
+        "optimization_probability": 0.14,
+        "constant_bounds": "upstream defaults; not constrained to Genetik's [-8,8]"
+      },
+      "native_stop_seconds": 20,
+      "selection": "minimum native loss, then complexity, then expression text"
+    },
+    "PyOperon": {
+      "version": "0.6.2",
+      "core_commit": "fad10f087c592812b1a9ecfabce669f37bf459f7",
+      "adapter": "source/run_operon.py",
+      "operators": [
+        "+",
+        "-",
+        "*",
+        "/",
+        "sin"
+      ],
+      "limits": {
+        "nodes": 25,
+        "depth": 8,
+        "population": 128,
+        "pool": 128,
+        "initialization_length": 10,
+        "initialization_depth": 5
+      },
+      "fitting": {
+        "method": "LM",
+        "iterations": 10,
+        "local_search_probability": 1.0,
+        "lamarckian_probability": 1.0,
+        "scale_term": false,
+        "intercept_term": false
+      },
+      "native_stop_seconds": 20,
+      "selection": "minimum training MSE, then length from returned Pareto front",
+      "pinned_adapter_compatibility": "final stats helper's unused scale/intercept values return (1,0) because both terms are disabled"
+    }
+  },
+  "genetik_rational_control": {
+    "calls": 2,
+    "one_per_task": true,
+    "maximum_numerator_degree": 2,
+    "maximum_denominator_degree": 2,
+    "population_inclusion": false,
+    "selection": "native deterministic fitter-selected model",
+    "cost_reporting": "separate process, CPU and wall charges",
+    "configuration": {
+      "maximum_parameters": 8,
+      "maximum_arithmetic_operations": 1000000,
+      "maximum_linear_algebra_operations": 50000000,
+      "maximum_coefficient_magnitude": 1000000,
+      "minimum_absolute_denominator": 1e-10,
+      "maximum_rows": 10000,
+      "refine_with_lm": true,
+      "LM_settings": "base RationalConfig defaults",
+      "complexity_weight": 1.0
+    },
+    "native_stop": "bounded deterministic enumeration and work ceilings; no population/search budget"
+  },
+  "pairing": {
+    "seeds": [
+      98231,
+      98232,
+      98233
+    ],
+    "shared_across_tasks_and_frameworks": true,
+    "searches": 18,
+    "order": "seed 98231: Genetik/PySR/PyOperon; seed 98232: PySR/PyOperon/Genetik; seed 98233: PyOperon/Genetik/PySR; repeat task order rational then mixed"
+  },
+  "resources": {
+    "single_core": 0,
+    "outer_wall_seconds_per_run": 120,
+    "process_tree_rss_gib": 6,
+    "native_search_stop_seconds": 20,
+    "startup_measure": "adapter startup/initialization field where exposed",
+    "search_measure": "native fitting/search call elapsed time",
+    "end_to_end_measure": "supervisor process-tree wall and CPU time including startup, search, fit, export, and shutdown",
+    "timeout_candidate_policy": "preserve process timeout status; PySR persisted HOF may be separately captured"
+  },
+  "scoring": {
+    "assessor": "source/assess_frozen.py",
+    "normalized_error": "held-out RMSE / max(1, RMS(training targets))",
+    "recovery_threshold": 1e-06,
+    "recovery_decision": "normalized error <= threshold",
+    "expression_size": "one per variable or numeric literal, one per unary/binary operator; signed numeric literals count as one terminal",
+    "exact_equivalence": "symbolic identity plus source-level divisor root-free certification on closed [-1,1]",
+    "structural_recovery": "report exact identity separately from syntax-family recognition; uncertain if not proved",
+    "whole_domain": "source-level polynomial divisor root checks on closed interval; sample predictions separately",
+    "model_selection": "training only; held-out assessment starts after all returned winners are frozen"
+  },
+  "scorecard_comparison": {
+    "rational_vs_control": "compare each search held-out normalized error with the separately costed rational control",
+    "mixed_task": "report whether any search beats the rational control; never include control in a search population"
+  }
+}

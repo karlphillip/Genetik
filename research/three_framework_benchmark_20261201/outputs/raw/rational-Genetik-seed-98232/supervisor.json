@@ -1,0 +1,32 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "0",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201/out/three-framework-genetik",
+    "ordinary_lm",
+    "98232",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201/research/three_framework_benchmark_20261201/inputs/rational-training.csv",
+    "20",
+    "128"
+  ],
+  "cwd": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201",
+  "cpu_affinity": [
+    0
+  ],
+  "worker_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "wall_cap_seconds": 120.0,
+  "memory_cap_gib": 6.0,
+  "outcome": "completed",
+  "exit_code": 0,
+  "wall_seconds": 20.041328078950755,
+  "cpu_seconds": 17.59,
+  "peak_rss_gib": 0.0047760009765625,
+  "peak_process_threads": 2,
+  "stdout": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201/research/three_framework_benchmark_20261201/outputs/raw/rational-Genetik-seed-98232/stdout.bin",
+  "stderr": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201/research/three_framework_benchmark_20261201/outputs/raw/rational-Genetik-seed-98232/stderr.bin"
+}

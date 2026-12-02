@@ -1,0 +1,6 @@
+{
+  "Genetik": {"revision": "ff1e91d45a9caf1a5826664d029cbf6f367cddb7", "adapter_binary_sha256": "bc24133f78d95dcbd37b6bf09dd680c060d7aaad18f2679ab438f04b3cb733fa", "build": "g++ 13.3.0; C++20; -O1 -fno-fast-math -ffp-contract=off -pthread"},
+  "PySR": {"release": "2.7.2", "source_commit": "04d550c446db6594f399e8686831c1bee801975c", "SymbolicRegression_jl": "2.7.2", "julia": "1.10.3", "julia_binary_sha256": "6de6a155f05d46c105e569c41846bf2f2871da97da95da7494e751c613d01d30", "python": "3.12.3", "numpy": "2.5.4", "pandas": "3.1.0", "juliacall": "0.9.36", "juliapkg": "0.1.28", "requirements_sha256": "919c27fe1e9115e2bc6e2ea21d768c3349be95965f7aaaf2686294824ff18696", "julia_project_sha256": "82b5f5e3878bc2035aa96730adf82354a3bee1b1950299deb489b6f31310b732", "julia_manifest_sha256": "d5a286d5926b088ed4a3935c59750ab6fbedd7b57486c33cfee16c9e2605140d"},
+  "PyOperon": {"release": "0.6.2", "source_commit": "adf7e0e34041238e22e7ff7cd4330451de97bb36", "core_commit": "fad10f087c592812b1a9ecfabce669f37bf459f7", "python": "3.12.3", "numpy": "2.5.4", "pandas": "3.1.0", "scikit_learn": "1.9.1", "native_extension_sha256": "8cf4ae786b210cd51a30f7283dacc85b0569f4d775c03b1893bee4e269a2bd42", "requirements_sha256": "de440f5ae3c09c3fafe9ea5434332f08d8f5b066e7711a80bcadefe1cf66bfc1"},
+  "data_generator_runtime": {"python": "3.12.3", "numpy": "1.26.4", "pcg64_seed": 2026120101}
+}

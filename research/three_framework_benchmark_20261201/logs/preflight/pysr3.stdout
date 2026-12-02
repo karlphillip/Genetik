@@ -1,0 +1,1 @@
+{"framework": "PySR", "seed": 77012, "expression": "(x0 * 0.6) + 0.25", "training_loss": 0.0, "complexity": 5, "native_rows": 5, "native_evaluation_counter": null, "native_counter_unit": "not exposed by PySR adapter", "import_seconds": 8.970712131937034, "search_and_fit_seconds": 78.99746038403828}

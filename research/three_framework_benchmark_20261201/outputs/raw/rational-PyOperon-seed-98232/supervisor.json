@@ -1,0 +1,36 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "0",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/operon/bin/python",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201/research/three_framework_benchmark_20261201/source/run_operon.py",
+    "--seed",
+    "98232",
+    "--train",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201/research/three_framework_benchmark_20261201/inputs/rational-training.csv",
+    "--output",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201/research/three_framework_benchmark_20261201/outputs/raw/rational-PyOperon-seed-98232/adapter.json",
+    "--seconds",
+    "20"
+  ],
+  "cwd": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201",
+  "cpu_affinity": [
+    0
+  ],
+  "worker_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "wall_cap_seconds": 120.0,
+  "memory_cap_gib": 6.0,
+  "outcome": "completed",
+  "exit_code": 0,
+  "wall_seconds": 22.996913975919597,
+  "cpu_seconds": 20.2,
+  "peak_rss_gib": 0.13608932495117188,
+  "peak_process_threads": 2,
+  "stdout": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201/research/three_framework_benchmark_20261201/outputs/raw/rational-PyOperon-seed-98232/stdout.bin",
+  "stderr": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261201/research/three_framework_benchmark_20261201/outputs/raw/rational-PyOperon-seed-98232/stderr.bin"
+}

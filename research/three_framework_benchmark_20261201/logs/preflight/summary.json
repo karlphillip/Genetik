@@ -1,0 +1,122 @@
+{
+  "synthetic_data": {
+    "target": "y=0.25+0.6*x0",
+    "rows": 48,
+    "sha256": "8b6de4b1c0eaa9e1c54d0782c3929d6214e1c445bc1be483b9f625f02248c627",
+    "distinct_from_benchmark_tasks": true
+  },
+  "intended_limits": {
+    "cpu": 0,
+    "outer_wall_seconds": 120,
+    "rss_gib": 6,
+    "native_stop_seconds": 20
+  },
+  "successful_final_actual_commands": [
+    {
+      "framework": "Genetik",
+      "run": "genetik-measurement",
+      "status": "completed",
+      "exit_code": 0,
+      "outer_wall_seconds": 20.057280245004222,
+      "cpu_seconds": 17.53,
+      "native_stop": "cancelled",
+      "equation_captured": true,
+      "independent_export_score": "passed",
+      "scorer_tolerance": "canonical binary64 expression evaluation"
+    },
+    {
+      "framework": "PySR",
+      "run": "pysr-final",
+      "status": "completed",
+      "exit_code": 0,
+      "outer_wall_seconds": 88.11679006402846,
+      "cpu_seconds": 76.55,
+      "import_seconds": 8.955238856025971,
+      "fit_call_seconds": 77.84447662101593,
+      "configured_native_timeout_seconds": 20,
+      "equation_captured": true,
+      "independent_export_score": "passed; scorer reproduced public predictions",
+      "native_evaluation_counter": "not exposed"
+    },
+    {
+      "framework": "PyOperon",
+      "run": "operon-final",
+      "status": "completed",
+      "exit_code": 0,
+      "outer_wall_seconds": 22.8723744089948,
+      "cpu_seconds": 19.95,
+      "configured_native_timeout_seconds": 20,
+      "equation_captured": true,
+      "independent_export_score": "passed within rtol=2e-7, atol=2e-7 due float32 evaluator predictions",
+      "native_evaluation_count": 871418
+    },
+    {
+      "framework": "Genetik rational control",
+      "run": "rational-control",
+      "status": "completed",
+      "exit_code": 0,
+      "outer_wall_seconds": 0.08216244203504175,
+      "cpu_seconds": 0.01,
+      "bounded_stop": "native success after 9 training-loss evaluations",
+      "equation_captured": true,
+      "independent_export_score": "passed"
+    }
+  ],
+  "verifier_failure_stage": {
+    "run": "failing-verifier",
+    "bounded_command_exit_code": 1,
+    "expected_nonzero": true,
+    "result": "passed"
+  },
+  "preserved_recoverable_preparation_failures": [
+    {
+      "framework": "PySR",
+      "run": "pysr",
+      "outcome": "wall_timeout",
+      "outer_wall_seconds": 120.3452577679418,
+      "cause": "wrong Julia bootstrap environment variable names; later corrected"
+    },
+    {
+      "framework": "PySR",
+      "run": "pysr2",
+      "outcome": "wall_timeout",
+      "outer_wall_seconds": 120.19339994399343,
+      "cause": "60-second internal stop did not leave enough cold-start/export margin; reduced to 20 seconds and retained successful final run"
+    },
+    {
+      "framework": "PyOperon",
+      "run": "operon",
+      "exit_code": 1,
+      "cause": "pinned final-fit statistics helper passed incompatible arrays to FitLeastSquares"
+    },
+    {
+      "framework": "PyOperon",
+      "run": "operon2",
+      "exit_code": 1,
+      "cause": "array normalization alone did not repair the unused scale/intercept statistics path"
+    },
+    {
+      "framework": "PyOperon",
+      "run": "operon3",
+      "exit_code": 1,
+      "cause": "public sklearn predict path is incompatible with pinned NumPy; switched to the public native tree evaluator used by the fitter"
+    },
+    {
+      "framework": "PyOperon",
+      "run": "operon4",
+      "status": "completed",
+      "exit_code": 0,
+      "outer_wall_seconds": 32.83443605306093,
+      "equation_captured": true,
+      "independent_export_score": "passed"
+    }
+  ],
+  "PyOperon_compatibility_correction": "Since scale and intercept terms are disabled, the adapter returns their unused final-statistics values as (1,0), and invokes the native public tree evaluator rather than sklearn predict. The evolutionary configuration and selected tree are unchanged.",
+  "rational_control_rehearsal": {
+    "candidate_evaluations": 0,
+    "training_loss_attempts": 9,
+    "lm_objective_evaluations": 138,
+    "lm_jacobian_evaluations": 56,
+    "separate_from_search_population": true
+  }
+}

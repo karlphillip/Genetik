@@ -1,0 +1,72 @@
+{
+  "base_sha": "ff1e91d45a9caf1a5826664d029cbf6f367cddb7",
+  "freeze_parent_commit": "c2f77c750fb67a0e444ef52d29d28ea884e332e6",
+  "frozen_assessor_path": "source/assess_frozen.py",
+  "frozen_assessor_sha256": "c0ed8e38315b2f9bc75ed91d7fc837df337aaf8949005e46d5e53acadcd183e8",
+  "frozen_controls": 2,
+  "frozen_searches": 18,
+  "frozen_seed_matrix": [
+    98231,
+    98232,
+    98233
+  ],
+  "frozen_task_order": [
+    "rational",
+    "mixed"
+  ],
+  "genetik_binary_sha256": "bc24133f78d95dcbd37b6bf09dd680c060d7aaad18f2679ab438f04b3cb733fa",
+  "input_sha256": {
+    "inputs/manifest.json": "0c30a88bc53a628cee266b7d0053beb19e4c8949d32621e306b6877da29b6f92",
+    "inputs/mixed-heldout.csv": "c55b00f2790b5464176efa65c476ed9989fbdb77cd0a236a142c02444f5b7a34",
+    "inputs/mixed-training.csv": "9ba8530d505e59ac79d42c54a10ce4528751f37c159e0f1389b7dd6e7cbf7f2c",
+    "inputs/rational-heldout.csv": "67cac2abda73a6a4834434806b9efdc2de2012999c597e5292d0b2fe08739298",
+    "inputs/rational-training.csv": "4321a20090433ebee65c04347838417685eb8b1bd28c79341cf8d5569b42ce46",
+    "inputs/synthetic.csv": "8b6de4b1c0eaa9e1c54d0782c3929d6214e1c445bc1be483b9f625f02248c627"
+  },
+  "julia_depot": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/julia-depot",
+  "julia_exe": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/runtimes/julia-1.10.3/bin/julia",
+  "julia_exe_sha256": "6de6a155f05d46c105e569c41846bf2f2871da97da95da7494e751c613d01d30",
+  "julia_manifest_sha256": "d5a286d5926b088ed4a3935c59750ab6fbedd7b57486c33cfee16c9e2605140d",
+  "julia_project": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/julia-project-1103",
+  "julia_project_sha256": "82b5f5e3878bc2035aa96730adf82354a3bee1b1950299deb489b6f31310b732",
+  "operon_python": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/operon/bin/python",
+  "operon_python_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+  "protocol_commit": "c5d4fdd07bf968334c5f4f091c3f04116a90bd32",
+  "protocol_path": "plan/study-protocol.json",
+  "protocol_sha256": "58e06d7d1fa23d5e4ecadfeae4bd3c1d00347d300cc2e31881d9df1b9b896c8c",
+  "pyoperon_extension_path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/pyoperon-extension/pyoperon.cpython-312-aarch64-linux-gnu.so",
+  "pyoperon_extension_sha256": "8cf4ae786b210cd51a30f7283dacc85b0569f4d775c03b1893bee4e269a2bd42",
+  "pysr_python": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/pysr/bin/python",
+  "pysr_python_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+  "runtime_paths": {
+    "julia_depot": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/julia-depot",
+    "julia_exe": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/runtimes/julia-1.10.3/bin/julia",
+    "julia_project": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/julia-project-1103",
+    "operon_python": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/operon/bin/python",
+    "pyoperon_extension_path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/pyoperon-extension/pyoperon.cpython-312-aarch64-linux-gnu.so",
+    "pysr_python": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/pysr/bin/python"
+  },
+  "source_sha256": {
+    "../../docs/d7/BENCHMARK_PROTOCOL.md": "b0b07d2ae418ca71b024fbaa1374264348d92f2b8290606efda2969a432f1ffd",
+    "../../docs/d7/environments/pyoperon-python-requirements.txt": "de440f5ae3c09c3fafe9ea5434332f08d8f5b066e7711a80bcadefe1cf66bfc1",
+    "../../docs/d7/environments/pysr-python-requirements.txt": "919c27fe1e9115e2bc6e2ea21d768c3349be95965f7aaaf2686294824ff18696",
+    "../../docs/d7/pyoperon-gcc-adaptation.patch": "25bed7ac07a6d53d556f79ca4f9a2af504483367e6d388d5dac424054f054e43",
+    "../../docs/d7/run_operon.py": "f76a6aa7802031196bda5fbf7e963ccf95365163b6ba531590fdd5b9c936203a",
+    "../../docs/d7/run_pysr.py": "8c9f10d49f8cef3e2781ddda607cd01a8c11572e2a40fa76fae391537ec9061e",
+    "../../docs/d7/supervise_run.py": "76381e4ca7a8a099f8520db3e7ac89b16abef9139fa9968c21f00b2760b2408a",
+    "env/environment-lock.json": "ff38fcc23a84736b02553e2926ac8cea37dde296ff66268196eaeeb07deae5a9",
+    "env/julia-project/Manifest.toml": "d5a286d5926b088ed4a3935c59750ab6fbedd7b57486c33cfee16c9e2605140d",
+    "env/julia-project/Project.toml": "82b5f5e3878bc2035aa96730adf82354a3bee1b1950299deb489b6f31310b732",
+    "source/aggregate.py": "d7c54fb6dc6c212bf2ca5e85641a1e9336fc06c2fb7cf6f5604643cd35934aa4",
+    "source/assess_frozen.py": "c0ed8e38315b2f9bc75ed91d7fc837df337aaf8949005e46d5e53acadcd183e8",
+    "source/generate_data.py": "4f3719cbaccbb0bfac47329f0d7a3f9a0a7c362ddc1edb78889ff1fd2b2ffc07",
+    "source/make_synthetic.py": "eb8700d2243b54aa60da76dd885b4dad883f775962fa8c46e0a51d2d2bf45ae9",
+    "source/run_genetik.cpp": "cfa8d13a5731a48b175f24eb6a9185bf39de98b863cbe67b6d8204b36791305a",
+    "source/run_operon.py": "63278aba0c23c32d3e015b6300eb5dac5e11d15e4c426d0ce5444da9222e5a22",
+    "source/run_pysr.py": "3bc03c33dd74b52c2d3c463ce5a38746fef9edc5db443d01e15d4d7729872e2c",
+    "source/run_screen.py": "823caba02f4fcacf270ccd67bf60f2fe54b24fe555b3feae863f5c4a6614a0c4",
+    "source/verify_export.py": "49ee9c0a3d018c2cf2b44b6de854a11d16c09d5c91c8daff7bbd181f117331ab"
+  },
+  "study": "three_framework_benchmark_20261201",
+  "target_execution_started_at_freeze": false
+}

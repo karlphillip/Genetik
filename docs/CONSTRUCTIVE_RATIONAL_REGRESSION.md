@@ -50,6 +50,19 @@ Degree candidates are selected with the existing training-only BIC-style score
 and a smaller-expression tie break. Held-out observations are not part of this
 API and should only be scored after model selection.
 
+If a later degree family reaches a resource limit, `FitResult::status` remains
+`ResourceLimit` and `detail` identifies the stop. Any earlier fully scored
+models remain in `FitResult::models`, and `selected` identifies the best of
+those models using the same training-score and smaller-expression tie break
+used on normal completion. The selected model required no additional
+prediction or fitting work. If no family completed a valid score, `selected`
+remains empty.
+
+If a later family instead makes the input invalid (for example, a power-basis
+overflow), earlier completed models remain inspectable in `models`, but
+`selected` is cleared and the `InvalidInput` detail is preserved. Selection is
+not a claim that an invalid overall fit result is usable.
+
 ## Prediction-domain status
 
 `predictRationalChecked()` returns a point value only with `Valid` status. It

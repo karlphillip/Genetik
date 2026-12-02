@@ -511,7 +511,18 @@ inline FitResult discover(std::span<const Observation> rows, const Config& c = {
             const double meanLoss=std::max(model.trainingSSE/static_cast<double>(rows.size()),scoreFloor*scoreFloor);
             model.trainingScore=static_cast<double>(rows.size())*std::log(meanLoss)+
                 c.complexityWeight*static_cast<double>(p)*std::log(static_cast<double>(rows.size()));
+            const auto completedIndex = out.models.size();
             out.models.push_back(std::move(model));
+            if (!out.selected) {
+                out.selected = completedIndex;
+            } else {
+                const auto& candidate = out.models[completedIndex];
+                const auto& incumbent = out.models[*out.selected];
+                if (candidate.trainingScore < incumbent.trainingScore ||
+                    (candidate.trainingScore == incumbent.trainingScore &&
+                     candidate.expression.nodeCount() < incumbent.expression.nodeCount()))
+                    out.selected = completedIndex;
+            }
         }
     }
     if (out.models.empty()) {

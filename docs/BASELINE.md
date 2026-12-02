@@ -1483,3 +1483,14 @@ temporary directory; absolute paths, process isolation, one-shot reservations,
 and resource charging are unchanged. Public `freeze-program`/`run-program`
 tests cover both path forms, and a synthetic runner-verifier-scorer-aggregator
 chain executes beneath the bounded supervisor with a relative package path.
+
+## Rational fitter selection on resource exhaustion (2026-12)
+
+`fitRationalFunction()` retains the best model whose training score completed
+before a later family exhausted its allowance. `FitResult::selected` now points
+to that model while `status` and `detail` continue to report the resource stop.
+Selection uses the existing training-score and smaller-expression tie break;
+choosing an already scored model adds no fitting or prediction work. Synthetic
+regressions cover exhaustion before any valid model, exhaustion after two valid
+models, and normal completion, with independently recomputed expression scores.
+See `CONSTRUCTIVE_RATIONAL_REGRESSION.md`.

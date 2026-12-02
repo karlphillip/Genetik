@@ -52,6 +52,36 @@ static RationalModel modelFromCoefficients(std::vector<double> numerator, std::v
         model.denominatorDegree,theta,config.expressionLimits,bound);
     return model;
 }
+static double independentlyMeasuredSse(const RationalModel& model,
+                                       const std::vector<RationalObservation>& rows) {
+    double sum = 0;
+    for (const auto& row : rows) {
+        const auto prediction = model.expression.evaluate(std::array{row.x});
+        require(prediction.valid(), "returned rational expression evaluates independently");
+        const double residual = prediction.value() - row.y;
+        sum += residual * residual;
+    }
+    return sum;
+}
+static void checkCompletedModelScores(const RationalFitResult& result,
+                                      const std::vector<RationalObservation>& rows,
+                                      const RationalConfig& config) {
+    double maxY = 0;
+    for (const auto& row : rows) maxY = std::max(maxY, std::abs(row.y));
+    const double scoreFloor = std::numeric_limits<double>::epsilon() * (maxY + 1.0);
+    for (const auto& model : result.models) {
+        const double sse = independentlyMeasuredSse(model, rows);
+        near(model.trainingSSE, sse, 1e-12,
+             "stored completed-model training SSE matches independent expression evaluation");
+        const auto parameterCount = model.numeratorDegree + model.denominatorDegree + 1;
+        const double meanLoss = std::max(sse / static_cast<double>(rows.size()), scoreFloor * scoreFloor);
+        const double score = static_cast<double>(rows.size()) * std::log(meanLoss) +
+            config.complexityWeight * static_cast<double>(parameterCount) *
+                std::log(static_cast<double>(rows.size()));
+        near(model.trainingScore, score, 1e-10,
+             "stored completed-model training score matches independent recomputation");
+    }
+}
 int main() {
     try {
 
@@ -111,6 +141,69 @@ int main() {
         }
         require(refA.nodeCount()<=31&&refB.depth()<=8&&refControl.arithmeticCost()<=128,"reference expression resource preflight");
         const auto rational = data([](double x){return (2.3*x+0.7)/(x*x+1.5);}, {-2,-1.5,-1,-.5,-.2,.2,.5,1,1.5,2});
+
+        // A later family may exhaust the fixed work allowance after previous
+        // families have been fully scored. The best completed model remains
+        // available, while the result still reports the incomplete search.
+        std::vector<RationalObservation> fixedWorkRows;
+        for (int i = 0; i < 11; ++i) {
+            const double x = -1.0 + 0.2 * static_cast<double>(i);
+            fixedWorkRows.push_back({x, 1.0 + 2.0 * x});
+        }
+        RationalConfig fixedWorkConfig;
+        fixedWorkConfig.maximumNumeratorDegree = 3;
+        fixedWorkConfig.maximumDenominatorDegree = 0;
+        fixedWorkConfig.maximumParameters = 4;
+        fixedWorkConfig.maximumArithmeticOperations = 300;
+        const auto exhaustedAfterFit = fitRationalFunction(fixedWorkRows, fixedWorkConfig);
+        require(exhaustedAfterFit.status == RationalStatus::ResourceLimit &&
+                exhaustedAfterFit.detail == "design operation allowance" &&
+                exhaustedAfterFit.models.size() == 2 && exhaustedAfterFit.selected == 1,
+                "resource exhaustion retains the best fully scored model for the caller");
+        require(exhaustedAfterFit.trainingLossEvaluations == 2 &&
+                exhaustedAfterFit.arithmeticOperations == 253 &&
+                exhaustedAfterFit.linearAlgebraOperations == 113 &&
+                exhaustedAfterFit.attemptedFamilies == 3 &&
+                exhaustedAfterFit.rankFailures == 0 && exhaustedAfterFit.invalidModels == 0 &&
+                exhaustedAfterFit.lmWork.objectiveEvaluations == 0 &&
+                exhaustedAfterFit.lmWork.jacobianEvaluations == 0 &&
+                exhaustedAfterFit.lmWork.mathematicalOperations == 0,
+                "resource-exhausted result retains exact work counters");
+        require(exhaustedAfterFit.models[*exhaustedAfterFit.selected].expression.toString() ==
+                    "((1.0 + (2.0 * x0)) / 1.0)",
+                "resource-limited selection uses the existing training-score ranking");
+        near(independentlyMeasuredSse(exhaustedAfterFit.models[*exhaustedAfterFit.selected], fixedWorkRows),
+             0.0, 1e-14, "selected model predictions independently recover the training fixture");
+        checkCompletedModelScores(exhaustedAfterFit, fixedWorkRows, fixedWorkConfig);
+
+        auto noFitConfig = fixedWorkConfig;
+        noFitConfig.maximumArithmeticOperations = 1;
+        const auto exhaustedBeforeFit = fitRationalFunction(fixedWorkRows, noFitConfig);
+        require(exhaustedBeforeFit.status == RationalStatus::ResourceLimit &&
+                exhaustedBeforeFit.detail == "design operation allowance" &&
+                exhaustedBeforeFit.models.empty() && !exhaustedBeforeFit.selected &&
+                exhaustedBeforeFit.attemptedFamilies == 1 &&
+                exhaustedBeforeFit.trainingLossEvaluations == 0 &&
+                exhaustedBeforeFit.arithmeticOperations == 0 &&
+                exhaustedBeforeFit.linearAlgebraOperations == 0 &&
+                exhaustedBeforeFit.lmWork.objectiveEvaluations == 0 &&
+                exhaustedBeforeFit.lmWork.jacobianEvaluations == 0 &&
+                exhaustedBeforeFit.lmWork.mathematicalOperations == 0,
+                "exhaustion before the first valid model remains explicit without a selection");
+
+        auto completeConfig = fixedWorkConfig;
+        completeConfig.maximumArithmeticOperations = 1000000;
+        const auto normallyCompleted = fitRationalFunction(fixedWorkRows, completeConfig);
+        require(normallyCompleted.status == RationalStatus::Success && normallyCompleted.selected == 1 &&
+                normallyCompleted.models.size() == 4 && normallyCompleted.trainingLossEvaluations == 4 &&
+                normallyCompleted.arithmeticOperations == 858 &&
+                normallyCompleted.linearAlgebraOperations == 652 &&
+                normallyCompleted.lmWork.objectiveEvaluations == 0 &&
+                normallyCompleted.lmWork.jacobianEvaluations == 0 &&
+                normallyCompleted.lmWork.mathematicalOperations == 0,
+                "normal completion preserves the established selected model and work counters");
+        checkCompletedModelScores(normallyCompleted, fixedWorkRows, completeConfig);
+
         auto subunitCoefficients=RationalConfig{};
         subunitCoefficients.maximumNumeratorDegree=1;subunitCoefficients.maximumDenominatorDegree=0;
         subunitCoefficients.maximumAbsoluteCoefficient=.5;

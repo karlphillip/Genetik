@@ -16,7 +16,17 @@ inline InitialExpressionBatch rationalInitialExpressions(const RationalFitResult
     batch.status = rationalStatusName(fit.status);
     batch.detail = fit.detail;
     batch.workUnits = rationalInitializerWorkUnits(fit);
-    if (fit.status != RationalStatus::Success || !fit.selected)
+    if (!fit.selected || *fit.selected >= fit.models.size())
+        return batch;
+    // On normal completion, preserve the established ranked set of successful
+    // fits. A resource-limited run may offer only the best model that was
+    // completely scored before exhaustion; its stop status and detail remain
+    // visible in the batch and its work is charged unchanged.
+    if (fit.status == RationalStatus::ResourceLimit) {
+        batch.expressions.push_back(fit.models[*fit.selected].expression);
+        return batch;
+    }
+    if (fit.status != RationalStatus::Success)
         return batch;
     std::vector<const RationalModel*> ranked;
     ranked.reserve(fit.models.size());

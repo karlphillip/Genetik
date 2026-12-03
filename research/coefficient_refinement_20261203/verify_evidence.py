@@ -15,3 +15,4 @@ for line in manifest.read_text().splitlines():
         raise SystemExit(f'checksum mismatch: {rel}: {actual} != {expected}')
 print('frozen evidence checksums: valid')
 subprocess.run([sys.executable,str(HERE/'assess.py')],check=True)
+subprocess.run([sys.executable,str(HERE/'test_assess.py')],check=True)

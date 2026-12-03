@@ -7,13 +7,17 @@ calls ran on only the stated synthetic fixtures. No #95 target data were read.
 
 The held-out metric is held-out RMSE divided by
 `max(1, training-target RMS)`; the recovery threshold is `1e-6`. The Python
-assessor parsed each returned equation, verified its operator/tree shape and
-literal order against the frozen topology, independently evaluated the bound
-coefficients, and matched the C++ training and held-out MSEs in all six fits.
-For domain validity, the original divisor is `d+e*x`; its exact interval
-minimum is `d-|e|`, positive in every row below.
+assessor parsed each returned equation, verified the complete exported
+operator/tree shape and literal order against the frozen topology (including
+integer exponent `2`), bound those literals to the returned coefficient
+vector, and matched the C++ training and held-out MSEs in all six fits. It
+requires exactly one row for each of the six task/mode combinations. For the
+original divisor `d+e*x`, it verifies endpoint values `d-e` and `d+e` have the
+same strict sign. The minimum absolute divisor value on closed `[-1,1]` is
+the smaller absolute endpoint value shown below; a zero endpoint or an
+interior root fails assessment.
 
-| Target | Mode | Native LM stop / public fit stop | Returned `(a,b,c,d,e)` | Train MSE | Held-out normalized RMSE | Domain min | Work: loss calls / rows / Jacobians / math ops; rank derivative evals | Recovered? |
+| Target | Mode | Native LM stop / public fit stop | Returned `(a,b,c,d,e)` | Train MSE | Held-out normalized RMSE | Minimum absolute original divisor | Work: loss calls / rows / Jacobians / math ops; rank derivative evals | Recovered? |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
 | Rational | Ordinary, all literals adjustable | singular system / minimum step | `(0.7,-0.1,0.1,1,0.1)` unchanged | 0.08774144363 | 0.2849325478 | 0.9 | 1 / 31 / 1 / 1,860; 0 |  No |
 | Rational | Ordinary, denominator constant fixed at 1 | gradient tolerance / minimum step | `(0.800000000010285,-0.299999999626527,0.199999999768651,1,0.250000000366353)` | 5.11055e-22 | 2.07628e-11 | 0.75 | 13 / 403 / 7 / 13,609; 0 |  **Yes** |
@@ -65,4 +69,8 @@ the rational fit has reached a stable lower error. Keep defaults unchanged.
 
 Reproduce the API run by compiling `diagnostic.cpp` with the recipe in
 [`BUILD-RECIPE.md`](BUILD-RECIPE.md); run `python3 assess.py` for the independent
-six-fit numerical check. `results.jsonl` is the raw output.
+six-fit numerical check. Run `python3 test_assess.py` for direct semantic
+regressions: a changed exponent, a divisor root at `x=1/30` between adjacent
+training points, and missing or duplicated fit rows are all rejected. These
+tests call assessor validation directly, independently of checksums.
+`results.jsonl` is the raw output.

@@ -1,5 +1,7 @@
 # Frozen per-seed scorecard
 
+All eight candidate initializers were task-specific training-mean constants divided by 1. Baseline offered a model in 0/8 runs; candidate offered one in 8/8, and each of the eight candidate winners improved on its initializer on held-out data. Paired outcomes and recovery decisions below remain the frozen decisions. In task A / seed 202612031, candidate minus baseline error is approximately `1.1013898126854826e-12`, just above the `1e-12` tie tolerance, so it remains a candidate loss.
+
 | Task | Seed | Baseline normalized RMSE | Candidate normalized RMSE | Candidate recovery | Baseline recovery | Paired result |
 |---|---:|---:|---:|---:|---:|---|
 | A | 202612031 | 0.038882698 | 0.038882698 | False | False | candidate_worse |

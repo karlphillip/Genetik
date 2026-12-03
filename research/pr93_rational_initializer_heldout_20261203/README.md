@@ -28,6 +28,11 @@ winner outputs have been copied and hash-frozen. Both the original scorer output
 and the additive retrospective divisor assessment are retained separately.
 
 To rebuild the search executables from the exact revisions, see
-[BUILD-RECIPE.md](BUILD-RECIPE.md). The offline verifier checks frozen outputs,
-receipts, scores, pair decisions, rendered rows, and checksums; it does not fit
-or search.
+[BUILD-RECIPE.md](BUILD-RECIPE.md). From a clean checkout, run
+`python3 research/pr93_rational_initializer_heldout_20261203/source/verify_evidence.py`.
+The default verifier first checks both committed manifests, then reads the
+archived protocol, ledger snapshot, receipts, output hashes, winner records,
+and datasets to recompute scores and pair decisions. It does not write files,
+fit, or search. `--verify-live-ledger` separately opts into checking the
+canonical machine ledger. Regenerating checksum manifests is an explicit
+maintenance operation: pass `--write-manifests`, then run default verification.

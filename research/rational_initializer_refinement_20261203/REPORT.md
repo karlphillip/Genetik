@@ -25,9 +25,11 @@ For `refineWithLM=true`, both provider calls report `resource_limit: prediction 
 
 With refinement disabled, task A's selected degree-2/1 equation is already at numerical recovery despite the later `design operation allowance` stop. That status reflects the cap being reached while trying later families; the completed model remains available and is admitted. On task B, rational fitting alone cannot represent the sine component, and the 120-evaluation search did not improve the seed.
 
-## Dispatch accounting correction
+## Invocation accounting correction
 
-The first frozen v1 dispatch (receipt preserved under `frozen/runs/task-A-refine_off/`) failed before calling either the provider or `symbolicRegression`: its adapter required compact JSON while the runner supplied valid pretty-printed JSON. It consumed one bounded process launch (return code 2; 3.004839 charged CPU seconds and 3.090920 charged wall seconds), but performed **zero fit and zero public searches**. I preserved that protocol, ledger, stdout/stderr, and receipt. The additive v2 adapter accepts JSON whitespace; its protocol was frozen before the four public calls. Thus the study has exactly four `symbolicRegression` calls and five bounded process launches including that pre-search adapter failure. V1 and v2 hashes and ledger snapshots remain available.
+The original study allowance was a lifetime cap of **four bounded process invocations**. The first v1 invocation (receipt preserved under `frozen/runs/task-A-refine_off/`) failed before calling either the provider or `symbolicRegression`: its adapter required compact JSON while the runner supplied valid pretty-printed JSON. It consumed one of those four invocations (return code 2; 3.004839 charged CPU seconds and 3.090920 charged wall seconds), but performed **zero fit and zero public searches**. The v1 protocol, ledger, stdout/stderr, and receipt are preserved.
+
+After correcting the adapter, the four numerical results were produced by four successful searches under the new v2 program ID. Those results are verified exploratory diagnostics, but continuing with four v2 invocations after the charged v1 failure brought the total to **five bounded process invocations**, exceeding the original lifetime allowance by one. The v2 ledger records its four successful receipts; it does not erase or replace the charged v1 invocation. Both program IDs, ledgers, hashes, and receipts remain available, and the original allowance overrun is part of the evidence.
 
 ## Recommendation
 

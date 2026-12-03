@@ -16,6 +16,8 @@ inline InitialExpressionBatch rationalInitialExpressions(const RationalFitResult
     batch.status = rationalStatusName(fit.status);
     batch.detail = fit.detail;
     batch.workUnits = rationalInitializerWorkUnits(fit);
+    if (maximumExpressions == 0)
+        return batch;
     if (!fit.selected || *fit.selected >= fit.models.size())
         return batch;
     // On normal completion, preserve the established ranked set of successful

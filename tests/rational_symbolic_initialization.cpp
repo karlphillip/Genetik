@@ -120,6 +120,29 @@ int main() {
     limitedRational.maximumParameters = 4;
     limitedRational.maximumAbsoluteCoefficient = 10;
     const auto limitedProvider = rationalInitialExpressionProvider(limitedRational);
+    std::vector<RationalObservation> limitedObservations;
+    for (const auto& row : linearRows)
+        limitedObservations.push_back({row.inputs[0], row.target});
+    auto limitedFitConfig = limitedRational;
+    limitedFitConfig.expressionLimits = linearProblem->limits();
+    limitedFitConfig.maximumLinearAlgebraOperations =
+        std::min<std::size_t>(limitedFitConfig.maximumLinearAlgebraOperations, 300);
+    limitedFitConfig.maximumArithmeticOperations =
+        std::min<std::size_t>(limitedFitConfig.maximumArithmeticOperations, 300);
+    const auto limitedFit = fitRationalFunction(limitedObservations, limitedFitConfig);
+    check(limitedFit.status == RationalStatus::ResourceLimit && limitedFit.selected.has_value(),
+          "direct-helper fixture has a completed model before resource exhaustion");
+    for (const auto cap : {std::size_t{0}, std::size_t{1}, std::size_t{2}}) {
+        const auto batch = rationalInitialExpressions(limitedFit, cap);
+        const auto expectedCount = cap == 0 ? 0u : 1u;
+        check(batch.expressions.size() == expectedCount && batch.status == "resource_limit" &&
+                  batch.detail == "design operation allowance" && batch.workUnits == 253,
+              "resource-limited direct helper respects expression cap and preserves accounting");
+        if (cap > 0)
+            check(batch.expressions.front().sameRepresentation(
+                      limitedFit.models[*limitedFit.selected].expression),
+                  "positive cap returns the fitter-selected model");
+    }
     const auto offered = limitedProvider(*linearProblem, 2, 300);
     check(offered.status == "resource_limit" && offered.detail == "design operation allowance" &&
               offered.expressions.size() == 1 &&

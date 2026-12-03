@@ -1,0 +1,43 @@
+{
+  "command": [
+    "/tmp/genetik-rational-initializer-refinement-v2"
+  ],
+  "executable_sha256": "c6eeff5da954d90397ef7ae36cbc1bc3042032f9cdafc6bc3a0f2bb278ca2f38",
+  "input_slot_hashes": {},
+  "input_slot_paths": {},
+  "invocation_id": "000002-47099b72fa2b4f22afc9c62c0328fc68",
+  "limits": {
+    "max_address_space_bytes": 1073741824,
+    "max_cpu_seconds": 30,
+    "max_file_bytes": 10485760,
+    "max_invocations": 4,
+    "max_output_bytes": 1048576,
+    "max_stdin_bytes": 65536,
+    "max_total_cpu_seconds": 132,
+    "max_total_wall_seconds": 252,
+    "max_wall_seconds": 60
+  },
+  "max_supervisor_cpu_seconds": 3.0,
+  "output_slot_paths": {},
+  "phase_id": "campaign",
+  "protocol_sha256": "301d8308e2049c98b6281c47b7e34df7659af29bdf403d20ecc1e4b803d32f28",
+  "reserved_at_unix_ns": 1796334183035802241,
+  "run_id": "task-A-refine_on-v2",
+  "runtime_files": [
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-refine-rational-initializer-20261203/research/rational_initializer_refinement_20261203/source/search_adapter_v2.cpp",
+      "sha256": "7e8a2bfb52627f0b4a1dbc97cdf541a1dfa436e0d92bf597182297a7795c03fc"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-refine-rational-initializer-20261203/research/rational_initializer_refinement_20261203/inputs/task-A-training.csv",
+      "sha256": "6e5208148eb8af63461c6963078f6ab108b0fd88144f0d4ab8eb495388a989d5"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-refine-rational-initializer-20261203/research/rational_initializer_refinement_20261203/inputs/task-B-training.csv",
+      "sha256": "f87495785cbb34eb4d1620244989e7bbbb461bbf984504603105062ad59804e8"
+    }
+  ],
+  "stage_id": null,
+  "stdin_artifact": "config-task-A-refine_on-v2",
+  "stdin_sha256": "78807315d8fcf80197f9794136a1928529bccddafebedd5eb03ea8c997a044d1"
+}

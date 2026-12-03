@@ -1,0 +1,80 @@
+{
+  "charged_cpu_seconds": 3.679082,
+  "charged_wall_seconds": 3.7582695379387587,
+  "combined_output_bytes": 1055,
+  "command": [
+    "/tmp/genetik-rational-initializer-refinement-v2"
+  ],
+  "completed_at_unix_ns": 1796334183934354232,
+  "cpu_limit_reached": false,
+  "cpu_seconds": 0.824784,
+  "estimated_combined_peak_rss_bytes": 46202880,
+  "executable_sha256": "c6eeff5da954d90397ef7ae36cbc1bc3042032f9cdafc6bc3a0f2bb278ca2f38",
+  "harness_diagnostic": null,
+  "input_slot_hashes": {},
+  "input_slot_paths": {},
+  "invocation_id": "000002-47099b72fa2b4f22afc9c62c0328fc68",
+  "limits": {
+    "max_address_space_bytes": 1073741824,
+    "max_cpu_seconds": 30,
+    "max_file_bytes": 10485760,
+    "max_invocations": 4,
+    "max_output_bytes": 1048576,
+    "max_stdin_bytes": 65536,
+    "max_total_cpu_seconds": 132,
+    "max_total_wall_seconds": 252,
+    "max_wall_seconds": 60
+  },
+  "max_supervisor_cpu_seconds": 3.0,
+  "memory_limit_reached": false,
+  "orphaned_process_group": false,
+  "output_limit_reached": false,
+  "output_slot_paths": {},
+  "output_slots": {},
+  "peak_process_group_rss_bytes": 4980736,
+  "phase_id": "campaign",
+  "process_group_cpu_seconds": 0.52,
+  "process_group_rss_available": true,
+  "protocol_sha256": "301d8308e2049c98b6281c47b7e34df7659af29bdf403d20ecc1e4b803d32f28",
+  "reserved_at_unix_ns": 1796334183035802241,
+  "returncode": 0,
+  "run_id": "task-A-refine_on-v2",
+  "runtime_files": [
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-refine-rational-initializer-20261203/research/rational_initializer_refinement_20261203/source/search_adapter_v2.cpp",
+      "sha256": "7e8a2bfb52627f0b4a1dbc97cdf541a1dfa436e0d92bf597182297a7795c03fc"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-refine-rational-initializer-20261203/research/rational_initializer_refinement_20261203/inputs/task-A-training.csv",
+      "sha256": "6e5208148eb8af63461c6963078f6ab108b0fd88144f0d4ab8eb495388a989d5"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-refine-rational-initializer-20261203/research/rational_initializer_refinement_20261203/inputs/task-B-training.csv",
+      "sha256": "f87495785cbb34eb4d1620244989e7bbbb461bbf984504603105062ad59804e8"
+    }
+  ],
+  "stage_id": null,
+  "status": "completed",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdin_artifact": "config-task-A-refine_on-v2",
+  "stdin_bytes_sent": 250,
+  "stdin_bytes_total": 250,
+  "stdin_delivery_complete": true,
+  "stdin_sha256": "78807315d8fcf80197f9794136a1928529bccddafebedd5eb03ea8c997a044d1",
+  "stdout_bytes": 1055,
+  "stdout_sha256": "29aa76aac568134d5c7d850516bc41044e05fc5e3607823f3960e7017ec6554c",
+  "supervisor_cpu_is_lower_bound": true,
+  "supervisor_cpu_seconds": 0.145702,
+  "supervisor_peak_rss_bytes": 41222144,
+  "supervisor_wall_seconds": 0.13338857213966548,
+  "target_cpu_seconds": 0.679082,
+  "target_wall_seconds": 0.7582695379387587,
+  "timed_out": false,
+  "total_invocation_wall_seconds": 0.8916581100784242,
+  "waited_child_cpu_seconds": 0.679082,
+  "waited_child_peak_rss_bytes": 13058048,
+  "wall_seconds": 0.8916581100784242,
+  "worker_process_tree_cpu_seconds": 0.8557109999999999,
+  "worker_process_tree_peak_rss_bytes": 41222144
+}

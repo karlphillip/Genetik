@@ -1,0 +1,95 @@
+{
+  "base_sha": "e5dd724e89623babe42398eeebf2db56c48e93a2",
+  "bounds": {
+    "cores": 1,
+    "cpu_seconds_per_search": 30,
+    "wall_seconds_per_search": 60
+  },
+  "fitter": {
+    "arithmetic_work_cap": 3800,
+    "coefficient_bounds": [
+      -8,
+      8
+    ],
+    "complexity_weight": 0,
+    "degree_ceilings": [
+      2,
+      2
+    ],
+    "linear_algebra_work_cap": 3800,
+    "lm_default_values_pinned_by_base_source": {
+      "gradientTolerance": 1e-10,
+      "initialDamping": 0.001,
+      "lossTolerance": 0,
+      "maxIterations": 100,
+      "maxJacobianEvaluations": 500,
+      "maxMathematicalOperations": 100000000,
+      "maxObjectiveEvaluations": 1000,
+      "maxWorkspaceBytes": 67108864,
+      "projectStepsToBounds": false,
+      "stepTolerance": 1e-12
+    },
+    "max_initializer_work_units": 3800,
+    "maximum_parameters": 7,
+    "public_api": "rationalInitialExpressionProvider"
+  },
+  "heldout_grid": "x_j=-1+2*(j+0.5)/32, j=0..31",
+  "input_sha256": {
+    "task-A-heldout.csv": "c2086d2debcf723a83d7a3c177bea441d6a4ab3987de2d9c6eb4bd8663eab9e3",
+    "task-A-training.csv": "6e5208148eb8af63461c6963078f6ab108b0fd88144f0d4ab8eb495388a989d5",
+    "task-B-heldout.csv": "411e7f35ff7378e6f11b60187c66bbc32f1637231787c9b833db31fa308a0541",
+    "task-B-training.csv": "f87495785cbb34eb4d1620244989e7bbbb461bbf984504603105062ad59804e8"
+  },
+  "retry_failed_searches": false,
+  "scoring": {
+    "after_winner_frozen": true,
+    "metric": "held-out RMSE / max(1, training-target RMS)",
+    "recovery_threshold": 1e-06,
+    "refitting": false
+  },
+  "search": {
+    "candidate_evaluations": 120,
+    "continuous_constant_bounds": [
+      -8,
+      8
+    ],
+    "elites": 2,
+    "generation_attempts": 20,
+    "grammar": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "sin",
+      "powi(2)"
+    ],
+    "initial_depth": 5,
+    "mutation_depth": 8,
+    "ordinary_lm": {
+      "loss_tolerance": 1e-24,
+      "max_iterations": 64,
+      "max_jacobian_evaluations": 64,
+      "max_mathematical_operations": 1000000,
+      "max_objective_evaluations": 64,
+      "max_workspace_bytes": 67108864
+    },
+    "population": 24,
+    "public_api": "symbolicRegression",
+    "reserved_slots": 1,
+    "run_order": [
+      "A/refine_off",
+      "A/refine_on",
+      "B/refine_off",
+      "B/refine_on"
+    ],
+    "same_seed_per_task_both_modes": 202612031,
+    "training_loss_attempts": 3000
+  },
+  "search_call_authorization": 4,
+  "target_formula_access": "generator and independent assessor only; search adapter receives training CSV only",
+  "tasks": {
+    "A": "(0.8 - 0.3*x + 0.2*x^2)/(1 + 0.25*x)",
+    "B": "(0.8 - 0.3*x + 0.2*x^2)/(1 + 0.25*x) + 0.2*sin(2*x)"
+  },
+  "training_grid": "x_i=-1+2*i/30, i=0..30"
+}

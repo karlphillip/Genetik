@@ -1,0 +1,13 @@
+{
+  "charged_cpu_seconds": 3.004839,
+  "charged_wall_seconds": 3.0909201368922368,
+  "public_symbolicRegression_calls": 0,
+  "rational_provider_calls": 0,
+  "returncode": 2,
+  "run_id": "task-A-refine_off",
+  "status": "nonzero_exit",
+  "stderr": "adapter_error=missing string field: mode\n",
+  "stdout_bytes": 0,
+  "target_cpu_seconds": 0.0048389999999999996,
+  "target_wall_seconds": 0.09092013689223677
+}

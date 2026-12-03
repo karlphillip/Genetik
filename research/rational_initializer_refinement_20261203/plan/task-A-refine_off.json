@@ -1,0 +1,6 @@
+{
+  "mode": "refine_off",
+  "seed": 202612031,
+  "task": "A",
+  "training_csv": "/home/karlphillip/workspaces/primeResearcher/Genetik-refine-rational-initializer-20261203/research/rational_initializer_refinement_20261203/inputs/task-A-training.csv"
+}

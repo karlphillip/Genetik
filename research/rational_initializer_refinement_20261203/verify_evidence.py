@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Read-only validation of the frozen rational initializer diagnostic."""
-import ast, csv, hashlib, importlib.util, json, math, sys
+import ast, csv, gzip, hashlib, importlib.util, json, math, sys
 sys.dont_write_bytecode = True
 from fractions import Fraction
 from pathlib import Path
@@ -57,10 +57,14 @@ def verify_source_manifest(path):
         if candidate.is_file(): actual=sha(candidate)
         else:
             # Original frozen recipes recorded their build executable under /tmp.
-            archived=[ROOT/'binaries/genetik-study-v1',ROOT/'binaries/genetik-study-v2']
-            match=next((p for p in archived if p.is_file() and sha(p)==digest),None)
+            archived=[ROOT/'binaries/genetik-study-v1.gz',ROOT/'binaries/genetik-study-v2.gz']
+            match=None
+            for archive in archived:
+                if archive.is_file():
+                    with gzip.open(archive,'rb') as stream: archive_sha=hashlib.sha256(stream.read()).hexdigest()
+                    if archive_sha==digest: match=archive; break
             require(match is not None,f'unavailable frozen source artifact {rel} ({digest})')
-            actual=sha(match)
+            with gzip.open(match,'rb') as stream: actual=hashlib.sha256(stream.read()).hexdigest()
         require(actual==digest,f'source hash mismatch: {rel}')
 
 def main():
@@ -69,8 +73,8 @@ def main():
     for version, frozen in [('v1',ROOT/'frozen'),('v2',ROOT/'frozen-v2')]:
         line=(frozen/'PROGRAM.sha256').read_text().split()
         require(len(line)==2 and line[1]=='program.json' and sha(frozen/'program.json')==line[0],f'{version} frozen program hash mismatch')
-    require(sha(ROOT/'binaries/genetik-study-v1')=='2033d324031faae97403328736ff892d72ed8feeb638c634192f029ca3057582','v1 executable archive mismatch')
-    require(sha(ROOT/'binaries/genetik-study-v2')=='c6eeff5da954d90397ef7ae36cbc1bc3042032f9cdafc6bc3a0f2bb278ca2f38','v2 executable archive mismatch')
+    for name,digest in [('genetik-study-v1.gz','2033d324031faae97403328736ff892d72ed8feeb638c634192f029ca3057582'),('genetik-study-v2.gz','c6eeff5da954d90397ef7ae36cbc1bc3042032f9cdafc6bc3a0f2bb278ca2f38')]:
+        with gzip.open(ROOT/'binaries'/name,'rb') as stream: require(hashlib.sha256(stream.read()).hexdigest()==digest,f'{name} executable archive mismatch')
     for p,digest in json.loads((ROOT/'plan/input-hashes.json').read_text()).items(): require(sha(ROOT/'inputs'/p)==digest,f'input hash mismatch: {p}')
     # Every receipt hash and archived canonical ledger snapshot is checked.
     receipt_lines=(ROOT/'results/receipt-sha256.txt').read_text().splitlines()

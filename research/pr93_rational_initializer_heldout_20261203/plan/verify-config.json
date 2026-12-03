@@ -1,0 +1,21 @@
+{
+  "package": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/frozen",
+  "run_ids": [
+    "task-A-202612031-baseline",
+    "task-A-202612031-candidate",
+    "task-A-202612032-candidate",
+    "task-A-202612032-baseline",
+    "task-A-202612033-baseline",
+    "task-A-202612033-candidate",
+    "task-A-202612034-candidate",
+    "task-A-202612034-baseline",
+    "task-B-202612041-baseline",
+    "task-B-202612041-candidate",
+    "task-B-202612042-candidate",
+    "task-B-202612042-baseline",
+    "task-B-202612043-baseline",
+    "task-B-202612043-candidate",
+    "task-B-202612044-candidate",
+    "task-B-202612044-baseline"
+  ]
+}

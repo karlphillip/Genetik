@@ -1,0 +1,553 @@
+{
+  "heldout_read_after_winner_freeze": true,
+  "kind": "offline_postselection_scoring_of_initializer_and_winner",
+  "no_new_search_or_fit": true,
+  "rows": [
+    {
+      "arm": "baseline",
+      "initializer_admitted": false,
+      "initializer_equation": null,
+      "initializer_heldout": null,
+      "initializer_offered": false,
+      "run_id": "task-A-202612031-baseline",
+      "seed": 202612031,
+      "task": "A",
+      "winner_domain": {
+        "checks": [],
+        "divisor_count": 0,
+        "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+        "status": "valid_proven"
+      },
+      "winner_equation": "((x0 * 0.70174580375528117) + (0.54747606433061768 - x0))",
+      "winner_normalized_rmse": 0.03888269796050275,
+      "winner_recovered": false
+    },
+    {
+      "arm": "candidate",
+      "initializer_admitted": true,
+      "initializer_equation": "(0.54747606433061957 / 1.0)",
+      "initializer_heldout": {
+        "domain": {
+          "checks": [
+            {
+              "interval": [
+                1.0,
+                1.0
+              ],
+              "proof": "conservative interval excludes zero",
+              "source_divisor": "1.0"
+            }
+          ],
+          "divisor_count": 1,
+          "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+          "status": "valid_proven"
+        },
+        "heldout_rmse": 0.17666521385619163,
+        "heldout_rows": 32,
+        "metric": "held-out RMSE / max(1, training-target RMS)",
+        "normalized_rmse": 0.17666521385619163,
+        "recovered": false,
+        "training_prediction_check": {
+          "maximum_absolute_difference": null,
+          "mismatches": null,
+          "rows_compared": 0,
+          "status": "missing_or_wrong_length"
+        },
+        "training_target_rms": 0.5771061238491187
+      },
+      "initializer_offered": true,
+      "run_id": "task-A-202612031-candidate",
+      "seed": 202612031,
+      "task": "A",
+      "winner_domain": {
+        "checks": [],
+        "divisor_count": 0,
+        "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+        "status": "valid_proven"
+      },
+      "winner_equation": "((-0.29825419613142912) * ((-1.8356022193212354) + x0))",
+      "winner_normalized_rmse": 0.03888269796160414,
+      "winner_recovered": false
+    },
+    {
+      "arm": "candidate",
+      "initializer_admitted": true,
+      "initializer_equation": "(0.54747606433061957 / 1.0)",
+      "initializer_heldout": {
+        "domain": {
+          "checks": [
+            {
+              "interval": [
+                1.0,
+                1.0
+              ],
+              "proof": "conservative interval excludes zero",
+              "source_divisor": "1.0"
+            }
+          ],
+          "divisor_count": 1,
+          "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+          "status": "valid_proven"
+        },
+        "heldout_rmse": 0.17666521385619163,
+        "heldout_rows": 32,
+        "metric": "held-out RMSE / max(1, training-target RMS)",
+        "normalized_rmse": 0.17666521385619163,
+        "recovered": false,
+        "training_prediction_check": {
+          "maximum_absolute_difference": null,
+          "mismatches": null,
+          "rows_compared": 0,
+          "status": "missing_or_wrong_length"
+        },
+        "training_target_rms": 0.5771061238491187
+      },
+      "initializer_offered": true,
+      "run_id": "task-A-202612032-candidate",
+      "seed": 202612032,
+      "task": "A",
+      "winner_domain": {
+        "checks": [],
+        "divisor_count": 0,
+        "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+        "status": "valid_proven"
+      },
+      "winner_equation": "(0.7119716656239311 * sin((x0 - (-2.0554150572621501))))",
+      "winner_normalized_rmse": 0.12697468607532494,
+      "winner_recovered": false
+    },
+    {
+      "arm": "baseline",
+      "initializer_admitted": false,
+      "initializer_equation": null,
+      "initializer_heldout": null,
+      "initializer_offered": false,
+      "run_id": "task-A-202612032-baseline",
+      "seed": 202612032,
+      "task": "A",
+      "winner_domain": {
+        "checks": [],
+        "divisor_count": 0,
+        "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+        "status": "valid_proven"
+      },
+      "winner_equation": "sin(sin(sin((1.0447972274745871 - x0))))",
+      "winner_normalized_rmse": 0.14004212088282159,
+      "winner_recovered": false
+    },
+    {
+      "arm": "baseline",
+      "initializer_admitted": false,
+      "initializer_equation": null,
+      "initializer_heldout": null,
+      "initializer_offered": false,
+      "run_id": "task-A-202612033-baseline",
+      "seed": 202612033,
+      "task": "A",
+      "winner_domain": {
+        "checks": [],
+        "divisor_count": 0,
+        "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+        "status": "valid_proven"
+      },
+      "winner_equation": "0.54747606432842277",
+      "winner_normalized_rmse": 0.17666521385615666,
+      "winner_recovered": false
+    },
+    {
+      "arm": "candidate",
+      "initializer_admitted": true,
+      "initializer_equation": "(0.54747606433061957 / 1.0)",
+      "initializer_heldout": {
+        "domain": {
+          "checks": [
+            {
+              "interval": [
+                1.0,
+                1.0
+              ],
+              "proof": "conservative interval excludes zero",
+              "source_divisor": "1.0"
+            }
+          ],
+          "divisor_count": 1,
+          "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+          "status": "valid_proven"
+        },
+        "heldout_rmse": 0.17666521385619163,
+        "heldout_rows": 32,
+        "metric": "held-out RMSE / max(1, training-target RMS)",
+        "normalized_rmse": 0.17666521385619163,
+        "recovered": false,
+        "training_prediction_check": {
+          "maximum_absolute_difference": null,
+          "mismatches": null,
+          "rows_compared": 0,
+          "status": "missing_or_wrong_length"
+        },
+        "training_target_rms": 0.5771061238491187
+      },
+      "initializer_offered": true,
+      "run_id": "task-A-202612033-candidate",
+      "seed": 202612033,
+      "task": "A",
+      "winner_domain": {
+        "checks": [],
+        "divisor_count": 0,
+        "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+        "status": "valid_proven"
+      },
+      "winner_equation": "((x0 * (-0.29825419624472171)) + 0.54747606433061902)",
+      "winner_normalized_rmse": 0.03888269796050285,
+      "winner_recovered": false
+    },
+    {
+      "arm": "candidate",
+      "initializer_admitted": true,
+      "initializer_equation": "(0.54747606433061957 / 1.0)",
+      "initializer_heldout": {
+        "domain": {
+          "checks": [
+            {
+              "interval": [
+                1.0,
+                1.0
+              ],
+              "proof": "conservative interval excludes zero",
+              "source_divisor": "1.0"
+            }
+          ],
+          "divisor_count": 1,
+          "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+          "status": "valid_proven"
+        },
+        "heldout_rmse": 0.17666521385619163,
+        "heldout_rows": 32,
+        "metric": "held-out RMSE / max(1, training-target RMS)",
+        "normalized_rmse": 0.17666521385619163,
+        "recovered": false,
+        "training_prediction_check": {
+          "maximum_absolute_difference": null,
+          "mismatches": null,
+          "rows_compared": 0,
+          "status": "missing_or_wrong_length"
+        },
+        "training_target_rms": 0.5771061238491187
+      },
+      "initializer_offered": true,
+      "run_id": "task-A-202612034-candidate",
+      "seed": 202612034,
+      "task": "A",
+      "winner_domain": {
+        "checks": [],
+        "divisor_count": 0,
+        "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+        "status": "valid_proven"
+      },
+      "winner_equation": "((x0 * (-1.2982541961949572)) + (x0 - (-0.54747606433061957)))",
+      "winner_normalized_rmse": 0.0388826979606656,
+      "winner_recovered": false
+    },
+    {
+      "arm": "baseline",
+      "initializer_admitted": false,
+      "initializer_equation": null,
+      "initializer_heldout": null,
+      "initializer_offered": false,
+      "run_id": "task-A-202612034-baseline",
+      "seed": 202612034,
+      "task": "A",
+      "winner_domain": {
+        "checks": [],
+        "divisor_count": 0,
+        "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+        "status": "valid_proven"
+      },
+      "winner_equation": "(((0.42170174832804624 - x0) * 1.2982541962447183) + x0)",
+      "winner_normalized_rmse": 0.03888269796050294,
+      "winner_recovered": false
+    },
+    {
+      "arm": "baseline",
+      "initializer_admitted": false,
+      "initializer_equation": null,
+      "initializer_heldout": null,
+      "initializer_offered": false,
+      "run_id": "task-B-202612041-baseline",
+      "seed": 202612041,
+      "task": "B",
+      "winner_domain": {
+        "checks": [],
+        "divisor_count": 0,
+        "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+        "status": "valid_proven"
+      },
+      "winner_equation": "(0.31727068202703007 + x0)",
+      "winner_normalized_rmse": 0.07467737085098346,
+      "winner_recovered": false
+    },
+    {
+      "arm": "candidate",
+      "initializer_admitted": true,
+      "initializer_equation": "(0.3172706820269926 / 1.0)",
+      "initializer_heldout": {
+        "domain": {
+          "checks": [
+            {
+              "interval": [
+                1.0,
+                1.0
+              ],
+              "proof": "conservative interval excludes zero",
+              "source_divisor": "1.0"
+            }
+          ],
+          "divisor_count": 1,
+          "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+          "status": "valid_proven"
+        },
+        "heldout_rmse": 0.5298902334649154,
+        "heldout_rows": 32,
+        "metric": "held-out RMSE / max(1, training-target RMS)",
+        "normalized_rmse": 0.5298902334649154,
+        "recovered": false,
+        "training_prediction_check": {
+          "maximum_absolute_difference": null,
+          "mismatches": null,
+          "rows_compared": 0,
+          "status": "missing_or_wrong_length"
+        },
+        "training_target_rms": 0.626042722436578
+      },
+      "initializer_offered": true,
+      "run_id": "task-B-202612041-candidate",
+      "seed": 202612041,
+      "task": "B",
+      "winner_domain": {
+        "checks": [],
+        "divisor_count": 0,
+        "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+        "status": "valid_proven"
+      },
+      "winner_equation": "((x0 - (-0.35275509020434148)) * 0.89940780682607735)",
+      "winner_normalized_rmse": 0.05596454297517685,
+      "winner_recovered": false
+    },
+    {
+      "arm": "candidate",
+      "initializer_admitted": true,
+      "initializer_equation": "(0.3172706820269926 / 1.0)",
+      "initializer_heldout": {
+        "domain": {
+          "checks": [
+            {
+              "interval": [
+                1.0,
+                1.0
+              ],
+              "proof": "conservative interval excludes zero",
+              "source_divisor": "1.0"
+            }
+          ],
+          "divisor_count": 1,
+          "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+          "status": "valid_proven"
+        },
+        "heldout_rmse": 0.5298902334649154,
+        "heldout_rows": 32,
+        "metric": "held-out RMSE / max(1, training-target RMS)",
+        "normalized_rmse": 0.5298902334649154,
+        "recovered": false,
+        "training_prediction_check": {
+          "maximum_absolute_difference": null,
+          "mismatches": null,
+          "rows_compared": 0,
+          "status": "missing_or_wrong_length"
+        },
+        "training_target_rms": 0.626042722436578
+      },
+      "initializer_offered": true,
+      "run_id": "task-B-202612042-candidate",
+      "seed": 202612042,
+      "task": "B",
+      "winner_domain": {
+        "checks": [
+          {
+            "interval": [
+              0.6765476854268597,
+              0.6765476854268597
+            ],
+            "proof": "conservative interval excludes zero",
+            "source_divisor": "sin(2.398528280405572)"
+          },
+          {
+            "interval": [
+              -7.9999452627609156,
+              -7.9999452627609156
+            ],
+            "proof": "conservative interval excludes zero",
+            "source_divisor": "-7.9999452627609156"
+          }
+        ],
+        "divisor_count": 2,
+        "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+        "status": "valid_proven"
+      },
+      "winner_equation": "(((sin(x0) / sin(2.3985282804055719)) - (sin((x0 * 0.56925215685906994)) + sin((x0 / (-7.9999452627609156))))) + 0.3172706820269926)",
+      "winner_normalized_rmse": 0.026829547000973834,
+      "winner_recovered": false
+    },
+    {
+      "arm": "baseline",
+      "initializer_admitted": false,
+      "initializer_equation": null,
+      "initializer_heldout": null,
+      "initializer_offered": false,
+      "run_id": "task-B-202612042-baseline",
+      "seed": 202612042,
+      "task": "B",
+      "winner_domain": {
+        "checks": [],
+        "divisor_count": 0,
+        "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+        "status": "valid_proven"
+      },
+      "winner_equation": "sin((x0 - (-6.6530566294842837)))",
+      "winner_normalized_rmse": 0.06507126517310266,
+      "winner_recovered": false
+    },
+    {
+      "arm": "baseline",
+      "initializer_admitted": false,
+      "initializer_equation": null,
+      "initializer_heldout": null,
+      "initializer_offered": false,
+      "run_id": "task-B-202612043-baseline",
+      "seed": 202612043,
+      "task": "B",
+      "winner_domain": {
+        "checks": [],
+        "divisor_count": 0,
+        "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+        "status": "valid_proven"
+      },
+      "winner_equation": "((((-0.50900681123354963) - x0) - sin((x0 - sin((-2.9547665520558364))))) * (-0.47885893602483942))",
+      "winner_normalized_rmse": 0.04301529212566932,
+      "winner_recovered": false
+    },
+    {
+      "arm": "candidate",
+      "initializer_admitted": true,
+      "initializer_equation": "(0.3172706820269926 / 1.0)",
+      "initializer_heldout": {
+        "domain": {
+          "checks": [
+            {
+              "interval": [
+                1.0,
+                1.0
+              ],
+              "proof": "conservative interval excludes zero",
+              "source_divisor": "1.0"
+            }
+          ],
+          "divisor_count": 1,
+          "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+          "status": "valid_proven"
+        },
+        "heldout_rmse": 0.5298902334649154,
+        "heldout_rows": 32,
+        "metric": "held-out RMSE / max(1, training-target RMS)",
+        "normalized_rmse": 0.5298902334649154,
+        "recovered": false,
+        "training_prediction_check": {
+          "maximum_absolute_difference": null,
+          "mismatches": null,
+          "rows_compared": 0,
+          "status": "missing_or_wrong_length"
+        },
+        "training_target_rms": 0.626042722436578
+      },
+      "initializer_offered": true,
+      "run_id": "task-B-202612043-candidate",
+      "seed": 202612043,
+      "task": "B",
+      "winner_domain": {
+        "checks": [],
+        "divisor_count": 0,
+        "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+        "status": "valid_proven"
+      },
+      "winner_equation": "((0.31727068202699299 + x0) - (x0 * 0.1005921931726845))",
+      "winner_normalized_rmse": 0.05596454297508231,
+      "winner_recovered": false
+    },
+    {
+      "arm": "candidate",
+      "initializer_admitted": true,
+      "initializer_equation": "(0.3172706820269926 / 1.0)",
+      "initializer_heldout": {
+        "domain": {
+          "checks": [
+            {
+              "interval": [
+                1.0,
+                1.0
+              ],
+              "proof": "conservative interval excludes zero",
+              "source_divisor": "1.0"
+            }
+          ],
+          "divisor_count": 1,
+          "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+          "status": "valid_proven"
+        },
+        "heldout_rmse": 0.5298902334649154,
+        "heldout_rows": 32,
+        "metric": "held-out RMSE / max(1, training-target RMS)",
+        "normalized_rmse": 0.5298902334649154,
+        "recovered": false,
+        "training_prediction_check": {
+          "maximum_absolute_difference": null,
+          "mismatches": null,
+          "rows_compared": 0,
+          "status": "missing_or_wrong_length"
+        },
+        "training_target_rms": 0.626042722436578
+      },
+      "initializer_offered": true,
+      "run_id": "task-B-202612044-candidate",
+      "seed": 202612044,
+      "task": "B",
+      "winner_domain": {
+        "checks": [],
+        "divisor_count": 0,
+        "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+        "status": "valid_proven"
+      },
+      "winner_equation": "(sin(((x0 * (-1.023520662332654)) + 3.0415826588215866)) + 0.23501167981703286)",
+      "winner_normalized_rmse": 0.028720094578202175,
+      "winner_recovered": false
+    },
+    {
+      "arm": "baseline",
+      "initializer_admitted": false,
+      "initializer_equation": null,
+      "initializer_heldout": null,
+      "initializer_offered": false,
+      "run_id": "task-B-202612044-baseline",
+      "seed": 202612044,
+      "task": "B",
+      "winner_domain": {
+        "checks": [],
+        "divisor_count": 0,
+        "rule": "preserve each original source-level divisor; certify by a zero-excluding interval or exact nonzero-literal sine rule",
+        "status": "valid_proven"
+      },
+      "winner_equation": "(x0 + 0.31727068180962026)",
+      "winner_normalized_rmse": 0.07467737085371491,
+      "winner_recovered": false
+    }
+  ],
+  "scoring_rule": "held-out RMSE / max(1, training-target RMS); recovery <=1e-6"
+}

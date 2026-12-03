@@ -1,0 +1,49 @@
+{
+  "command": [
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/source/bounded_dispatch.py",
+    "search"
+  ],
+  "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+  "input_slot_hashes": {},
+  "input_slot_paths": {},
+  "invocation_id": "000005-ebdfe097353042f699e0664d59aecd71",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 30,
+    "max_file_bytes": 16777216,
+    "max_invocations": 21,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 693,
+    "max_total_wall_seconds": 1323,
+    "max_wall_seconds": 60
+  },
+  "max_supervisor_cpu_seconds": 3.0,
+  "output_slot_paths": {},
+  "phase_id": "campaign",
+  "protocol_sha256": "8a2cf6a7a07aab7bab017640254fcae5cc8f8c6431426d33350fa0b4d6c1979b",
+  "reserved_at_unix_ns": 1796296568921569233,
+  "run_id": "task-A-202612033-baseline",
+  "runtime_files": [
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/source/bounded_dispatch.py",
+      "sha256": "d14d7188d9732cdb198398055d8b290851a4e9d3eaf2fd83257c7f3c336bcd48"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/source/assessor.py",
+      "sha256": "46b5736468808fea502ac15a353b431ef300ac1bcf05d17413f04f6ffafb78fd"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/out/pr93-rational-initializer-benchmark-20261203/genetik-baseline",
+      "sha256": "5f9a35dfa2d7f08e10299c167e3d8f9ff6519f442ac20908f36274d93707ecd0"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/out/pr93-rational-initializer-benchmark-20261203/genetik-candidate",
+      "sha256": "8d6cf23ff9221e24489055cfef6c1e01066b4856edf9ad5ca76f438b7254c776"
+    }
+  ],
+  "stage_id": null,
+  "stdin_artifact": "config-A-202612033-baseline",
+  "stdin_sha256": "1d699cd1f970a4596459a995fdefbbcbc39c73aa848c1ac4b7b5e0e3a621f372"
+}

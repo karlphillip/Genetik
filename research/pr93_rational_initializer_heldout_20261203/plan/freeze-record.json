@@ -1,0 +1,16 @@
+{
+  "baseline_sha": "ef0fe80e51330104c2ddcf710e66340f152bd2fa",
+  "candidate_sha": "819977365d3144e45dfba835247efb87f8e88d73",
+  "heldout_assessment_after_freeze": true,
+  "protocol_sha256": "8a2cf6a7a07aab7bab017640254fcae5cc8f8c6431426d33350fa0b4d6c1979b",
+  "scorer_output_sha256": {
+    "A": "4cc3e6c3f68ff57f29b4876cfbc1c428dd4f35dde02fc245929c350d97a9570e",
+    "B": "c201d485ebf5553172127631e391659e99c471e5d0417ca96c4f2d17deda160a"
+  },
+  "study_base_sha": "819977365d3144e45dfba835247efb87f8e88d73",
+  "study_plan_sha256": "7cdd0d4500132d77c4d5eb191fc9249653125e812e66f97612ef041afdd502b9",
+  "target_searches_authorized_and_run": 16,
+  "verification_sha256": "6ada8f85c407c978ba257857f6c79629ab4a6d8b5c8ba8aa6da58d3a5e9a21ad",
+  "winner_count": 16,
+  "winner_freeze_manifest_sha256": "e6bc3ca7089aaf05bdba4cb43a8e3bf19badd6c57f38268c97a8090b8e5dde3a"
+}

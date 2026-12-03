@@ -1,0 +1,31 @@
+{
+  "captured_winners": 16,
+  "checksum_files": [
+    "results/EVIDENCE-SHA256SUMS",
+    "results/FROZEN-INPUTS.sha256"
+  ],
+  "pair_summary": {
+    "A": {
+      "candidate_better": 2,
+      "candidate_worse": 1,
+      "incomplete": 0,
+      "tie": 1
+    },
+    "B": {
+      "candidate_better": 3,
+      "candidate_worse": 1,
+      "incomplete": 0,
+      "tie": 0
+    }
+  },
+  "protocol_sha256": "8a2cf6a7a07aab7bab017640254fcae5cc8f8c6431426d33350fa0b4d6c1979b",
+  "recoveries": {
+    "baseline": 0,
+    "candidate": 0
+  },
+  "score_rows": 16,
+  "status": "valid",
+  "target_searches": 16,
+  "training_prediction_mismatches": 0,
+  "verified_bounded_invocations": 21
+}

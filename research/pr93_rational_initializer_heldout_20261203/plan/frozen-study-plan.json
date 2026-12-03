@@ -1,0 +1,277 @@
+{
+  "baseline_sha": "ef0fe80e51330104c2ddcf710e66340f152bd2fa",
+  "binary_sha256": {
+    "baseline": "5f9a35dfa2d7f08e10299c167e3d8f9ff6519f442ac20908f36274d93707ecd0",
+    "candidate": "8d6cf23ff9221e24489055cfef6c1e01066b4856edf9ad5ca76f438b7254c776"
+  },
+  "build": {
+    "baseline_header_revision": "ef0fe80e51330104c2ddcf710e66340f152bd2fa",
+    "candidate_header_revision": "819977365d3144e45dfba835247efb87f8e88d73",
+    "compiler": "g++ 13.3.0",
+    "flags": "-std=c++20 -O0 -pthread"
+  },
+  "candidate_sha": "819977365d3144e45dfba835247efb87f8e88d73",
+  "comparison": "same public symbolicRegression entry point, same rationalInitialExpressionProvider, one reserved initializer slot in both arms",
+  "fresh_origin_main_sha": "819977365d3144e45dfba835247efb87f8e88d73",
+  "grammar": {
+    "continuous_literals": [
+      -8,
+      8
+    ],
+    "expression_limits": {
+      "absolute_constant": 8,
+      "depth": 8,
+      "nodes": 31,
+      "other_limit": 1024
+    },
+    "operators": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "sin"
+    ],
+    "ordinary_initialization": "enabled as the default non-reserved population slots"
+  },
+  "initializer": {
+    "arithmetic_and_linear_algebra_allowances": 300,
+    "denominator_degree_ceiling": 1,
+    "maximum_absolute_coefficient": 8,
+    "maximum_parameters": 5,
+    "maximum_work_units": 300,
+    "numerator_degree_ceiling": 1,
+    "provider": "rationalInitialExpressionProvider",
+    "refine_with_lm": false,
+    "reserved_slots": 1
+  },
+  "inputs": {
+    "generation": "deterministic binary64 formula evaluation; csv fields formatted with .17g",
+    "generator_sha256": "66f8b9a2829d44109d941defa9c1a8ab79323f3ea24a3962ba9068acbac9c939",
+    "heldout_grid": "x_j=-1+2*(j+0.5)/32 for j=0..31; disjoint from training",
+    "heldout_rows_per_task": 32,
+    "sha256": {
+      "task-A-heldout.csv": "63033dcd77019e5621600b19cc46f1854f17f196ef09da3db7e12eccbef3ff0b",
+      "task-A-training.csv": "74be3221d840c62b43e845a348da00e40bee30033dcb5241834b7589d7a0cd1b",
+      "task-B-heldout.csv": "23db64535b079157034c991e62cad5e1778704872295e350879a65588b40b421",
+      "task-B-training.csv": "5620b2e47a71cecfcdd4065e6c6c49f7639bdf8b9856fe9c85105188a4a83e3d"
+    },
+    "training_grid": "x_i=-1+2*i/30 for i=0..30",
+    "training_rows_per_task": 31
+  },
+  "qualification": {
+    "baseline_initializer": "resource_limit",
+    "candidate_initializer": "resource_limit",
+    "candidate_offered_and_admitted": true,
+    "initializer_work_units": 248,
+    "protocol_sha256": "d446c8615c3e1ccf579cad2a902b0ec82e199d62e783450524cc5f98d82ef1da",
+    "scorer_output_sha256": "6137af3fe6e8b7012d9f64b0b7150a5fdcc326e3ebd56a954434bfbf27a3905b",
+    "scorer_receipt_sha256": "a37bf6688d06a6552e9d9b4746ba0932963f28988e63d3d29f9f2e703a0371f3",
+    "search_output_sha256": "2458578039cab2f0e30a6fcb8a8586f00f0eb4c53167bd5acd3f9278c8e80e9c",
+    "search_receipt_sha256": "35a13e0fa0cceee28bae073166d74d7a2a1d53d90d7ab12a4b84ce3cd49384ee",
+    "status": "passed",
+    "synthetic_score_check": {
+      "baseline": {
+        "domain": {
+          "divisor_count": 1,
+          "sampled_points": 20001,
+          "status": "valid_proven"
+        },
+        "equation": "sin((((sin((-1.574361916173431)) * sin((x0 - 1.3159503447608099))) * x0) * ((sin(x0) - sin((-0.73226020857041907))) * sin(((x0 + x0) + (x0 / (-7.9999998641244909)))))))",
+        "heldout_rmse": 0.0997042677469467,
+        "heldout_rows": 16,
+        "metric": "held-out RMSE / max(1, training-target RMS)",
+        "normalized_rmse": 0.0997042677469467,
+        "recovered": false,
+        "training_prediction_check": {
+          "maximum_absolute_difference": 0.0,
+          "mismatches": 0,
+          "rows_compared": 31,
+          "status": "matched"
+        },
+        "training_target_rms": 0.2712597735999821
+      },
+      "candidate": {
+        "domain": {
+          "divisor_count": 1,
+          "sampled_points": 20001,
+          "status": "valid_proven"
+        },
+        "equation": "(((sin(x0) + x0) / 6.1131341343350796) - (-0.19807131228793048))",
+        "heldout_rmse": 0.00818084109061979,
+        "heldout_rows": 16,
+        "metric": "held-out RMSE / max(1, training-target RMS)",
+        "normalized_rmse": 0.00818084109061979,
+        "recovered": false,
+        "training_prediction_check": {
+          "maximum_absolute_difference": 0.0,
+          "mismatches": 0,
+          "rows_compared": 31,
+          "status": "matched"
+        },
+        "training_target_rms": 0.2712597735999821
+      }
+    },
+    "verification_sha256": "cc8448282aafe5d02dc68982d1c1c0a4cddeb8e100c572d75f1827633e7c746f"
+  },
+  "resource_allowance_per_invocation": {
+    "cpu_seconds": 30,
+    "environment": "one CPU; OMP/BLAS/MKL threads fixed at one",
+    "supervisor_cpu_seconds": 3,
+    "wall_seconds": 60
+  },
+  "run_order": [
+    {
+      "arm": "baseline",
+      "run_id": "task-A-202612031-baseline",
+      "seed": 202612031,
+      "task": "A"
+    },
+    {
+      "arm": "candidate",
+      "run_id": "task-A-202612031-candidate",
+      "seed": 202612031,
+      "task": "A"
+    },
+    {
+      "arm": "candidate",
+      "run_id": "task-A-202612032-candidate",
+      "seed": 202612032,
+      "task": "A"
+    },
+    {
+      "arm": "baseline",
+      "run_id": "task-A-202612032-baseline",
+      "seed": 202612032,
+      "task": "A"
+    },
+    {
+      "arm": "baseline",
+      "run_id": "task-A-202612033-baseline",
+      "seed": 202612033,
+      "task": "A"
+    },
+    {
+      "arm": "candidate",
+      "run_id": "task-A-202612033-candidate",
+      "seed": 202612033,
+      "task": "A"
+    },
+    {
+      "arm": "candidate",
+      "run_id": "task-A-202612034-candidate",
+      "seed": 202612034,
+      "task": "A"
+    },
+    {
+      "arm": "baseline",
+      "run_id": "task-A-202612034-baseline",
+      "seed": 202612034,
+      "task": "A"
+    },
+    {
+      "arm": "baseline",
+      "run_id": "task-B-202612041-baseline",
+      "seed": 202612041,
+      "task": "B"
+    },
+    {
+      "arm": "candidate",
+      "run_id": "task-B-202612041-candidate",
+      "seed": 202612041,
+      "task": "B"
+    },
+    {
+      "arm": "candidate",
+      "run_id": "task-B-202612042-candidate",
+      "seed": 202612042,
+      "task": "B"
+    },
+    {
+      "arm": "baseline",
+      "run_id": "task-B-202612042-baseline",
+      "seed": 202612042,
+      "task": "B"
+    },
+    {
+      "arm": "baseline",
+      "run_id": "task-B-202612043-baseline",
+      "seed": 202612043,
+      "task": "B"
+    },
+    {
+      "arm": "candidate",
+      "run_id": "task-B-202612043-candidate",
+      "seed": 202612043,
+      "task": "B"
+    },
+    {
+      "arm": "candidate",
+      "run_id": "task-B-202612044-candidate",
+      "seed": 202612044,
+      "task": "B"
+    },
+    {
+      "arm": "baseline",
+      "run_id": "task-B-202612044-baseline",
+      "seed": 202612044,
+      "task": "B"
+    }
+  ],
+  "scoring": {
+    "metric": "held-out RMSE divided by max(1, training-target RMS)",
+    "no_refit": true,
+    "paired_tie_tolerance": "absolute normalized-RMSE difference <= 1e-12",
+    "recovery_threshold": "normalized held-out RMSE <= 1e-6",
+    "whole_domain": "check original source divisors on closed [-1,1]; certify via conservative interval bounds where possible and otherwise report sampled invalidity or uncertainty"
+  },
+  "search": {
+    "elites": 2,
+    "maximum_candidate_evaluations": 120,
+    "maximum_generation_attempts": 20,
+    "maximum_training_loss_attempts": 3000,
+    "population": 24,
+    "same_ordinary_LM_fitting_settings": {
+      "LM_iterations": 64,
+      "LM_jacobians": 64,
+      "LM_mathematical_operations": 1000000,
+      "LM_objective_evaluations": 64,
+      "coefficient_bounds": [
+        -8,
+        8
+      ],
+      "initial_step": 1,
+      "loss_tolerance": 1e-24,
+      "max_loss_attempts": 64,
+      "max_proposals": 1024,
+      "max_sweeps": 16,
+      "minimum_step": 1e-06
+    }
+  },
+  "seeds": {
+    "A": [
+      202612031,
+      202612032,
+      202612033,
+      202612034
+    ],
+    "B": [
+      202612041,
+      202612042,
+      202612043,
+      202612044
+    ]
+  },
+  "source_hashes": {
+    "BUILD-RECIPE.md": "8e0c1964352a29d3097b53647d6f57aca09b430ab8ddb8a7f9141e9053ef0525",
+    "assessor.py": "46b5736468808fea502ac15a353b431ef300ac1bcf05d17413f04f6ffafb78fd",
+    "bounded_dispatch.py": "d14d7188d9732cdb198398055d8b290851a4e9d3eaf2fd83257c7f3c336bcd48",
+    "generate_inputs.py": "66f8b9a2829d44109d941defa9c1a8ab79323f3ea24a3962ba9068acbac9c939",
+    "prepare_protocol.py": "b091062fe17bc1d3f00930fdff184ca0b7a54cdf8318da61214b23beea20bcf9",
+    "search_adapter.cpp": "0eef9bd84ab26642887183e26575f12f215fd42d766f79f6109d0aa6c7ba5dc8"
+  },
+  "study": "Prospective fixed-budget held-out assessment of PR #93 rational ResourceLimit initialization",
+  "tasks": {
+    "A": "noiseless pole-free rational function, nonconstant denominator, x in [-1,1]",
+    "B": "noiseless sum of a rational function and a sinusoidal term, x in [-1,1]"
+  }
+}

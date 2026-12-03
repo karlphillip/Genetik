@@ -1,0 +1,17 @@
+{
+  "accounting_scope": "program_lifetime",
+  "cpu_seconds_charged": 67.372606,
+  "event_count": 43,
+  "frozen_protocol_sha256": "8a2cf6a7a07aab7bab017640254fcae5cc8f8c6431426d33350fa0b4d6c1979b",
+  "invocations_reserved": 21,
+  "kind": "bounded_program_ledger",
+  "ledger_head": "e49ed3cf68662ef4a828a601c5d3040c336d7629308dbe8c2409320e8d10c569",
+  "max_lifetime_cpu_seconds": 703,
+  "max_lifetime_invocations": 21,
+  "max_lifetime_wall_seconds": 1353,
+  "pending": null,
+  "program_id": "pr93-rational-initializer-heldout-20261203-v1",
+  "qualification_status": "preflight_pending",
+  "schema": 1,
+  "wall_seconds_charged": 68.90853357582819
+}

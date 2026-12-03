@@ -1,0 +1,510 @@
+{
+  "artifacts": [
+    {
+      "id": "frozen-study-plan",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/plan/frozen-study-plan.json",
+      "role": "study-protocol",
+      "sha256": "7cdd0d4500132d77c4d5eb191fc9249653125e812e66f97612ef041afdd502b9"
+    },
+    {
+      "id": "source-adapter",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/source/search_adapter.cpp",
+      "role": "source",
+      "sha256": "0eef9bd84ab26642887183e26575f12f215fd42d766f79f6109d0aa6c7ba5dc8"
+    },
+    {
+      "id": "source-dispatch",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/source/bounded_dispatch.py",
+      "role": "source",
+      "sha256": "d14d7188d9732cdb198398055d8b290851a4e9d3eaf2fd83257c7f3c336bcd48"
+    },
+    {
+      "id": "source-assessor",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/source/assessor.py",
+      "role": "assessor",
+      "sha256": "46b5736468808fea502ac15a353b431ef300ac1bcf05d17413f04f6ffafb78fd"
+    },
+    {
+      "id": "source-generator",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/source/generate_inputs.py",
+      "role": "source",
+      "sha256": "66f8b9a2829d44109d941defa9c1a8ab79323f3ea24a3962ba9068acbac9c939"
+    },
+    {
+      "id": "source-protocol-builder",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/source/prepare_protocol.py",
+      "role": "source",
+      "sha256": "b091062fe17bc1d3f00930fdff184ca0b7a54cdf8318da61214b23beea20bcf9"
+    },
+    {
+      "id": "build-recipe",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/BUILD-RECIPE.md",
+      "role": "source",
+      "sha256": "8e0c1964352a29d3097b53647d6f57aca09b430ab8ddb8a7f9141e9053ef0525"
+    },
+    {
+      "id": "config-A-202612031-baseline",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/plan/run-configs/task-A-202612031-baseline.json",
+      "role": "run-config",
+      "sha256": "9070b3c0d78cca402d501d28671d65a448884826b20366e72dff3b99dca7a856"
+    },
+    {
+      "id": "config-A-202612031-candidate",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/plan/run-configs/task-A-202612031-candidate.json",
+      "role": "run-config",
+      "sha256": "6fdad5234e49a94452b5195af4aa1f5622e17403d42cc84d69436d672762cf2a"
+    },
+    {
+      "id": "config-A-202612032-candidate",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/plan/run-configs/task-A-202612032-candidate.json",
+      "role": "run-config",
+      "sha256": "a3c7cf266c334054e0bfd03708c39d7d2323b76458c62c49939eb9e8e52740cb"
+    },
+    {
+      "id": "config-A-202612032-baseline",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/plan/run-configs/task-A-202612032-baseline.json",
+      "role": "run-config",
+      "sha256": "a1d0446bf6d421ea2d1fe93bee2d9cf447fa409f3e0e7bc5b9da824a7620598b"
+    },
+    {
+      "id": "config-A-202612033-baseline",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/plan/run-configs/task-A-202612033-baseline.json",
+      "role": "run-config",
+      "sha256": "1d699cd1f970a4596459a995fdefbbcbc39c73aa848c1ac4b7b5e0e3a621f372"
+    },
+    {
+      "id": "config-A-202612033-candidate",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/plan/run-configs/task-A-202612033-candidate.json",
+      "role": "run-config",
+      "sha256": "d87b04a6384d9bfd1d71591208ef27cd5f6e06f90068e78c1b5917bb30f3e13e"
+    },
+    {
+      "id": "config-A-202612034-candidate",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/plan/run-configs/task-A-202612034-candidate.json",
+      "role": "run-config",
+      "sha256": "e3eab598b204b8e0aecf6862de6209d51a44d75f6ebc1f4ee85fc50f8e0bf266"
+    },
+    {
+      "id": "config-A-202612034-baseline",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/plan/run-configs/task-A-202612034-baseline.json",
+      "role": "run-config",
+      "sha256": "3836c53dd988e60bcc582721fa84f97f4f0191c6d159174155a1240dccf7030e"
+    },
+    {
+      "id": "config-B-202612041-baseline",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/plan/run-configs/task-B-202612041-baseline.json",
+      "role": "run-config",
+      "sha256": "199565128c8b565356017508ea7f23062cee53293814033898c166eef0f69077"
+    },
+    {
+      "id": "config-B-202612041-candidate",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/plan/run-configs/task-B-202612041-candidate.json",
+      "role": "run-config",
+      "sha256": "2695e6967043d9d5ead029be3f3ca76a7d173638f96a99e37b1263939b6df399"
+    },
+    {
+      "id": "config-B-202612042-candidate",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/plan/run-configs/task-B-202612042-candidate.json",
+      "role": "run-config",
+      "sha256": "e2e863028b08b8ba3ec3ab182064ee347c5f09b9c18aa11067941de3c4c3afcc"
+    },
+    {
+      "id": "config-B-202612042-baseline",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/plan/run-configs/task-B-202612042-baseline.json",
+      "role": "run-config",
+      "sha256": "837b505c1d256700306fe4a3bf09283b6fae21556ef3e3973ada9bec22afab8f"
+    },
+    {
+      "id": "config-B-202612043-baseline",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/plan/run-configs/task-B-202612043-baseline.json",
+      "role": "run-config",
+      "sha256": "86909826ed09604b401049886f5a090f20d85df4b92cdde51d777a229bc6d867"
+    },
+    {
+      "id": "config-B-202612043-candidate",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/plan/run-configs/task-B-202612043-candidate.json",
+      "role": "run-config",
+      "sha256": "921d145a7ccf2704fbf5a030191d11972bb83db77b682413370c771c1f07b06d"
+    },
+    {
+      "id": "config-B-202612044-candidate",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/plan/run-configs/task-B-202612044-candidate.json",
+      "role": "run-config",
+      "sha256": "0a16a8d994ebb501fa01befdef1b7f0b3c4b45d822d11f5e8b0095bd47406d8b"
+    },
+    {
+      "id": "config-B-202612044-baseline",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/plan/run-configs/task-B-202612044-baseline.json",
+      "role": "run-config",
+      "sha256": "b0d5ee57220664c53e5b81f24dc5d00eacfb214f9cffda7e7e0edaf33c574407"
+    },
+    {
+      "id": "training-A",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/inputs/task-A-training.csv",
+      "role": "training",
+      "sha256": "74be3221d840c62b43e845a348da00e40bee30033dcb5241834b7589d7a0cd1b"
+    },
+    {
+      "id": "assessment-A",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/inputs/task-A-heldout.csv",
+      "role": "assessment",
+      "sha256": "63033dcd77019e5621600b19cc46f1854f17f196ef09da3db7e12eccbef3ff0b"
+    },
+    {
+      "id": "training-B",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/inputs/task-B-training.csv",
+      "role": "training",
+      "sha256": "5620b2e47a71cecfcdd4065e6c6c49f7639bdf8b9856fe9c85105188a4a83e3d"
+    },
+    {
+      "id": "assessment-B",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/inputs/task-B-heldout.csv",
+      "role": "assessment",
+      "sha256": "23db64535b079157034c991e62cad5e1778704872295e350879a65588b40b421"
+    },
+    {
+      "id": "verify-config",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/plan/verify-config.json",
+      "role": "run-config",
+      "sha256": "59705d8b349c4fbe72b37488c46116586c71ed6974c42d12aa0daa13c24cd709"
+    },
+    {
+      "id": "aggregate-config",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/plan/aggregate-config.json",
+      "role": "run-config",
+      "sha256": "9ea0a7df954183865455a608f56c928035cdd29e64d9703d489a8986c360944f"
+    },
+    {
+      "id": "recovery-config",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/plan/recovery-config.json",
+      "role": "run-config",
+      "sha256": "d1017e323f74f87c28c81dbd00bec2c3eeb13476feb4ad157db9d1c4f42202c6"
+    }
+  ],
+  "command": {
+    "args": [
+      "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/source/bounded_dispatch.py"
+    ],
+    "environment": {
+      "LANG": "C",
+      "LC_ALL": "C",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0"
+    },
+    "executable": "/usr/bin/python3",
+    "runtime_files": [
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/source/bounded_dispatch.py",
+        "sha256": "d14d7188d9732cdb198398055d8b290851a4e9d3eaf2fd83257c7f3c336bcd48"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/source/assessor.py",
+        "sha256": "46b5736468808fea502ac15a353b431ef300ac1bcf05d17413f04f6ffafb78fd"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/out/pr93-rational-initializer-benchmark-20261203/genetik-baseline",
+        "sha256": "5f9a35dfa2d7f08e10299c167e3d8f9ff6519f442ac20908f36274d93707ecd0"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/out/pr93-rational-initializer-benchmark-20261203/genetik-candidate",
+        "sha256": "8d6cf23ff9221e24489055cfef6c1e01066b4856edf9ad5ca76f438b7254c776"
+      }
+    ],
+    "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+    "version": "CPython 3.12.3"
+  },
+  "kind": "bounded_program",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 30,
+    "max_file_bytes": 16777216,
+    "max_invocations": 21,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 693,
+    "max_total_wall_seconds": 1323,
+    "max_wall_seconds": 60
+  },
+  "phase_plan": [
+    {
+      "phase_id": "preflight",
+      "run_ids": []
+    },
+    {
+      "phase_id": "campaign",
+      "run_ids": [
+        "task-A-202612031-baseline",
+        "task-A-202612031-candidate",
+        "task-A-202612032-candidate",
+        "task-A-202612032-baseline",
+        "task-A-202612033-baseline",
+        "task-A-202612033-candidate",
+        "task-A-202612034-candidate",
+        "task-A-202612034-baseline",
+        "task-B-202612041-baseline",
+        "task-B-202612041-candidate",
+        "task-B-202612042-candidate",
+        "task-B-202612042-baseline",
+        "task-B-202612043-baseline",
+        "task-B-202612043-candidate",
+        "task-B-202612044-candidate",
+        "task-B-202612044-baseline"
+      ]
+    },
+    {
+      "phase_id": "verification",
+      "run_ids": [
+        "verification"
+      ]
+    },
+    {
+      "phase_id": "scoring",
+      "run_ids": [
+        "score-task-A",
+        "score-task-B"
+      ]
+    },
+    {
+      "phase_id": "aggregation",
+      "run_ids": [
+        "aggregation"
+      ]
+    },
+    {
+      "phase_id": "recovery",
+      "run_ids": [
+        "recovery"
+      ]
+    }
+  ],
+  "program_budget": {
+    "ledger_dir": "/home/karlphillip/.local/state/genetik/research-process-ledgers/pr93-rational-initializer-heldout-20261203-v1",
+    "max_lifetime_cpu_seconds": 703,
+    "max_lifetime_invocations": 21,
+    "max_lifetime_wall_seconds": 1353,
+    "program_id": "pr93-rational-initializer-heldout-20261203-v1"
+  },
+  "protocol_id": "pr93-rational-initializer-heldout-v1",
+  "runs": [
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "campaign",
+      "run_id": "task-A-202612031-baseline",
+      "stdin_artifact": "config-A-202612031-baseline"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "campaign",
+      "run_id": "task-A-202612031-candidate",
+      "stdin_artifact": "config-A-202612031-candidate"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "campaign",
+      "run_id": "task-A-202612032-candidate",
+      "stdin_artifact": "config-A-202612032-candidate"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "campaign",
+      "run_id": "task-A-202612032-baseline",
+      "stdin_artifact": "config-A-202612032-baseline"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "campaign",
+      "run_id": "task-A-202612033-baseline",
+      "stdin_artifact": "config-A-202612033-baseline"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "campaign",
+      "run_id": "task-A-202612033-candidate",
+      "stdin_artifact": "config-A-202612033-candidate"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "campaign",
+      "run_id": "task-A-202612034-candidate",
+      "stdin_artifact": "config-A-202612034-candidate"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "campaign",
+      "run_id": "task-A-202612034-baseline",
+      "stdin_artifact": "config-A-202612034-baseline"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "campaign",
+      "run_id": "task-B-202612041-baseline",
+      "stdin_artifact": "config-B-202612041-baseline"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "campaign",
+      "run_id": "task-B-202612041-candidate",
+      "stdin_artifact": "config-B-202612041-candidate"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "campaign",
+      "run_id": "task-B-202612042-candidate",
+      "stdin_artifact": "config-B-202612042-candidate"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "campaign",
+      "run_id": "task-B-202612042-baseline",
+      "stdin_artifact": "config-B-202612042-baseline"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "campaign",
+      "run_id": "task-B-202612043-baseline",
+      "stdin_artifact": "config-B-202612043-baseline"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "campaign",
+      "run_id": "task-B-202612043-candidate",
+      "stdin_artifact": "config-B-202612043-candidate"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "campaign",
+      "run_id": "task-B-202612044-candidate",
+      "stdin_artifact": "config-B-202612044-candidate"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "campaign",
+      "run_id": "task-B-202612044-baseline",
+      "stdin_artifact": "config-B-202612044-baseline"
+    },
+    {
+      "args": [
+        "verify"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "verification",
+      "run_id": "verification",
+      "stdin_artifact": "verify-config"
+    },
+    {
+      "args": [
+        "score",
+        "A",
+        "{\"package\":\"/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/frozen\",\"run_ids\":[\"task-A-202612031-baseline\",\"task-A-202612031-candidate\",\"task-A-202612032-candidate\",\"task-A-202612032-baseline\",\"task-A-202612033-baseline\",\"task-A-202612033-candidate\",\"task-A-202612034-candidate\",\"task-A-202612034-baseline\"],\"training_csv\":\"/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/inputs/task-A-training.csv\"}"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "scoring",
+      "run_id": "score-task-A",
+      "stdin_artifact": "assessment-A"
+    },
+    {
+      "args": [
+        "score",
+        "B",
+        "{\"package\":\"/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/frozen\",\"run_ids\":[\"task-B-202612041-baseline\",\"task-B-202612041-candidate\",\"task-B-202612042-candidate\",\"task-B-202612042-baseline\",\"task-B-202612043-baseline\",\"task-B-202612043-candidate\",\"task-B-202612044-candidate\",\"task-B-202612044-baseline\"],\"training_csv\":\"/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/inputs/task-B-training.csv\"}"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "scoring",
+      "run_id": "score-task-B",
+      "stdin_artifact": "assessment-B"
+    },
+    {
+      "args": [
+        "aggregate"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "aggregation",
+      "run_id": "aggregation",
+      "stdin_artifact": "aggregate-config"
+    },
+    {
+      "args": [
+        "recovery"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "recovery",
+      "run_id": "recovery",
+      "stdin_artifact": "recovery-config"
+    }
+  ],
+  "schema": 1,
+  "source_commit": "819977365d3144e45dfba835247efb87f8e88d73"
+}

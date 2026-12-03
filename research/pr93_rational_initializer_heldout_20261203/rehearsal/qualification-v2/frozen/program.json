@@ -1,0 +1,150 @@
+{
+  "artifacts": [
+    {
+      "id": "qual-search-config",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/rehearsal/qualification-v2/preflight-config.json",
+      "role": "preflight-input",
+      "sha256": "8844ff1e9df6133ee8fbc12e566744da6248cb2e219cc66a66a5ae9c5a7103fb"
+    },
+    {
+      "id": "synthetic-training",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/rehearsal/synthetic-training.csv",
+      "role": "preflight-input",
+      "sha256": "8735a9927bb04f3b18238bc09dd2ba81dcfe910a5b955eda5df8f527f2eb0bcf"
+    },
+    {
+      "id": "synthetic-heldout",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/rehearsal/synthetic-heldout.csv",
+      "role": "preflight-input",
+      "sha256": "f910018e665efae882546ebecc9d0eef5853b33ec15b1cdb50a7039a6cb6bf75"
+    },
+    {
+      "id": "source-adapter",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/source/search_adapter.cpp",
+      "role": "source",
+      "sha256": "0eef9bd84ab26642887183e26575f12f215fd42d766f79f6109d0aa6c7ba5dc8"
+    },
+    {
+      "id": "source-dispatch",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/source/bounded_dispatch.py",
+      "role": "source",
+      "sha256": "d14d7188d9732cdb198398055d8b290851a4e9d3eaf2fd83257c7f3c336bcd48"
+    },
+    {
+      "id": "source-assessor",
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/source/assessor.py",
+      "role": "assessor",
+      "sha256": "46b5736468808fea502ac15a353b431ef300ac1bcf05d17413f04f6ffafb78fd"
+    }
+  ],
+  "command": {
+    "args": [
+      "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/source/bounded_dispatch.py"
+    ],
+    "environment": {
+      "LANG": "C",
+      "LC_ALL": "C",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0"
+    },
+    "executable": "/usr/bin/python3",
+    "runtime_files": [
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/source/bounded_dispatch.py",
+        "sha256": "d14d7188d9732cdb198398055d8b290851a4e9d3eaf2fd83257c7f3c336bcd48"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/source/assessor.py",
+        "sha256": "46b5736468808fea502ac15a353b431ef300ac1bcf05d17413f04f6ffafb78fd"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/out/pr93-rational-initializer-benchmark-20261203/genetik-baseline",
+        "sha256": "5f9a35dfa2d7f08e10299c167e3d8f9ff6519f442ac20908f36274d93707ecd0"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/out/pr93-rational-initializer-benchmark-20261203/genetik-candidate",
+        "sha256": "8d6cf23ff9221e24489055cfef6c1e01066b4856edf9ad5ca76f438b7254c776"
+      }
+    ],
+    "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+    "version": "CPython 3.12.3"
+  },
+  "kind": "bounded_program",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 30,
+    "max_file_bytes": 16777216,
+    "max_invocations": 2,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 66,
+    "max_total_wall_seconds": 126,
+    "max_wall_seconds": 60
+  },
+  "phase_plan": [
+    {
+      "phase_id": "preflight",
+      "run_ids": [
+        "qualification-search",
+        "qualification-scorer"
+      ]
+    },
+    {
+      "phase_id": "campaign",
+      "run_ids": []
+    },
+    {
+      "phase_id": "verification",
+      "run_ids": []
+    },
+    {
+      "phase_id": "scoring",
+      "run_ids": []
+    },
+    {
+      "phase_id": "aggregation",
+      "run_ids": []
+    },
+    {
+      "phase_id": "recovery",
+      "run_ids": []
+    }
+  ],
+  "program_budget": {
+    "ledger_dir": "/home/karlphillip/.local/state/genetik/research-process-ledgers/pr93-initializer-qualification-20261203-v2",
+    "max_lifetime_cpu_seconds": 76,
+    "max_lifetime_invocations": 2,
+    "max_lifetime_wall_seconds": 156,
+    "program_id": "pr93-initializer-qualification-20261203-v2"
+  },
+  "protocol_id": "pr93-initializer-qualification-v2",
+  "runs": [
+    {
+      "args": [
+        "preflight"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "preflight",
+      "run_id": "qualification-search",
+      "stdin_artifact": "qual-search-config"
+    },
+    {
+      "args": [
+        "preflight_score",
+        "{\"heldout_csv\":\"/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/rehearsal/synthetic-heldout.csv\",\"package\":\"/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/rehearsal/qualification-v2/frozen\",\"preflight_run_id\":\"qualification-search\",\"training_csv\":\"/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/rehearsal/synthetic-training.csv\"}"
+      ],
+      "max_cpu_seconds": 30,
+      "max_wall_seconds": 60,
+      "phase_id": "preflight",
+      "run_id": "qualification-scorer",
+      "stdin_artifact": null
+    }
+  ],
+  "schema": 1,
+  "source_commit": "819977365d3144e45dfba835247efb87f8e88d73"
+}

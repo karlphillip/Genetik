@@ -1,0 +1,209 @@
+{
+  "inputs": "frozen scorer rows and frozen model outputs only",
+  "kind": "additive_offline_original_divisor_assessment",
+  "no_search_or_fit": true,
+  "rows": [
+    {
+      "heldout_normalized_rmse_unchanged": 0.03888269796050275,
+      "historical_frozen_domain_status": "valid_proven",
+      "retrospective_domain": {
+        "divisor_count": 0,
+        "intervals": [],
+        "rule": "every source divisor has a conservative interval excluding zero on [-1,1]",
+        "status": "valid_proven"
+      },
+      "run_id": "task-A-202612031-baseline",
+      "task": "A"
+    },
+    {
+      "heldout_normalized_rmse_unchanged": 0.03888269796160414,
+      "historical_frozen_domain_status": "valid_proven",
+      "retrospective_domain": {
+        "divisor_count": 0,
+        "intervals": [],
+        "rule": "every source divisor has a conservative interval excluding zero on [-1,1]",
+        "status": "valid_proven"
+      },
+      "run_id": "task-A-202612031-candidate",
+      "task": "A"
+    },
+    {
+      "heldout_normalized_rmse_unchanged": 0.12697468607532494,
+      "historical_frozen_domain_status": "valid_proven",
+      "retrospective_domain": {
+        "divisor_count": 0,
+        "intervals": [],
+        "rule": "every source divisor has a conservative interval excluding zero on [-1,1]",
+        "status": "valid_proven"
+      },
+      "run_id": "task-A-202612032-candidate",
+      "task": "A"
+    },
+    {
+      "heldout_normalized_rmse_unchanged": 0.14004212088282159,
+      "historical_frozen_domain_status": "valid_proven",
+      "retrospective_domain": {
+        "divisor_count": 0,
+        "intervals": [],
+        "rule": "every source divisor has a conservative interval excluding zero on [-1,1]",
+        "status": "valid_proven"
+      },
+      "run_id": "task-A-202612032-baseline",
+      "task": "A"
+    },
+    {
+      "heldout_normalized_rmse_unchanged": 0.17666521385615666,
+      "historical_frozen_domain_status": "valid_proven",
+      "retrospective_domain": {
+        "divisor_count": 0,
+        "intervals": [],
+        "rule": "every source divisor has a conservative interval excluding zero on [-1,1]",
+        "status": "valid_proven"
+      },
+      "run_id": "task-A-202612033-baseline",
+      "task": "A"
+    },
+    {
+      "heldout_normalized_rmse_unchanged": 0.03888269796050285,
+      "historical_frozen_domain_status": "valid_proven",
+      "retrospective_domain": {
+        "divisor_count": 0,
+        "intervals": [],
+        "rule": "every source divisor has a conservative interval excluding zero on [-1,1]",
+        "status": "valid_proven"
+      },
+      "run_id": "task-A-202612033-candidate",
+      "task": "A"
+    },
+    {
+      "heldout_normalized_rmse_unchanged": 0.0388826979606656,
+      "historical_frozen_domain_status": "valid_proven",
+      "retrospective_domain": {
+        "divisor_count": 0,
+        "intervals": [],
+        "rule": "every source divisor has a conservative interval excluding zero on [-1,1]",
+        "status": "valid_proven"
+      },
+      "run_id": "task-A-202612034-candidate",
+      "task": "A"
+    },
+    {
+      "heldout_normalized_rmse_unchanged": 0.03888269796050294,
+      "historical_frozen_domain_status": "valid_proven",
+      "retrospective_domain": {
+        "divisor_count": 0,
+        "intervals": [],
+        "rule": "every source divisor has a conservative interval excluding zero on [-1,1]",
+        "status": "valid_proven"
+      },
+      "run_id": "task-A-202612034-baseline",
+      "task": "A"
+    },
+    {
+      "heldout_normalized_rmse_unchanged": 0.07467737085098346,
+      "historical_frozen_domain_status": "valid_proven",
+      "retrospective_domain": {
+        "divisor_count": 0,
+        "intervals": [],
+        "rule": "every source divisor has a conservative interval excluding zero on [-1,1]",
+        "status": "valid_proven"
+      },
+      "run_id": "task-B-202612041-baseline",
+      "task": "B"
+    },
+    {
+      "heldout_normalized_rmse_unchanged": 0.05596454297517685,
+      "historical_frozen_domain_status": "valid_proven",
+      "retrospective_domain": {
+        "divisor_count": 0,
+        "intervals": [],
+        "rule": "every source divisor has a conservative interval excluding zero on [-1,1]",
+        "status": "valid_proven"
+      },
+      "run_id": "task-B-202612041-candidate",
+      "task": "B"
+    },
+    {
+      "heldout_normalized_rmse_unchanged": 0.026829547000973834,
+      "historical_frozen_domain_status": "uncertain",
+      "retrospective_domain": {
+        "divisor_count": 2,
+        "intervals": [
+          [
+            0.6765476854268597,
+            0.6765476854268597
+          ],
+          [
+            -7.9999452627609156,
+            -7.9999452627609156
+          ]
+        ],
+        "rule": "every source divisor has a conservative interval excluding zero on [-1,1]",
+        "status": "valid_proven"
+      },
+      "run_id": "task-B-202612042-candidate",
+      "task": "B"
+    },
+    {
+      "heldout_normalized_rmse_unchanged": 0.06507126517310266,
+      "historical_frozen_domain_status": "valid_proven",
+      "retrospective_domain": {
+        "divisor_count": 0,
+        "intervals": [],
+        "rule": "every source divisor has a conservative interval excluding zero on [-1,1]",
+        "status": "valid_proven"
+      },
+      "run_id": "task-B-202612042-baseline",
+      "task": "B"
+    },
+    {
+      "heldout_normalized_rmse_unchanged": 0.04301529212566932,
+      "historical_frozen_domain_status": "valid_proven",
+      "retrospective_domain": {
+        "divisor_count": 0,
+        "intervals": [],
+        "rule": "every source divisor has a conservative interval excluding zero on [-1,1]",
+        "status": "valid_proven"
+      },
+      "run_id": "task-B-202612043-baseline",
+      "task": "B"
+    },
+    {
+      "heldout_normalized_rmse_unchanged": 0.05596454297508231,
+      "historical_frozen_domain_status": "valid_proven",
+      "retrospective_domain": {
+        "divisor_count": 0,
+        "intervals": [],
+        "rule": "every source divisor has a conservative interval excluding zero on [-1,1]",
+        "status": "valid_proven"
+      },
+      "run_id": "task-B-202612043-candidate",
+      "task": "B"
+    },
+    {
+      "heldout_normalized_rmse_unchanged": 0.028720094578202175,
+      "historical_frozen_domain_status": "valid_proven",
+      "retrospective_domain": {
+        "divisor_count": 0,
+        "intervals": [],
+        "rule": "every source divisor has a conservative interval excluding zero on [-1,1]",
+        "status": "valid_proven"
+      },
+      "run_id": "task-B-202612044-candidate",
+      "task": "B"
+    },
+    {
+      "heldout_normalized_rmse_unchanged": 0.07467737085371491,
+      "historical_frozen_domain_status": "valid_proven",
+      "retrospective_domain": {
+        "divisor_count": 0,
+        "intervals": [],
+        "rule": "every source divisor has a conservative interval excluding zero on [-1,1]",
+        "status": "valid_proven"
+      },
+      "run_id": "task-B-202612044-baseline",
+      "task": "B"
+    }
+  ],
+  "source_commit": "819977365d3144e45dfba835247efb87f8e88d73"
+}

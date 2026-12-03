@@ -1,0 +1,19 @@
+{
+  "package": "/home/karlphillip/workspaces/Genetik-rational-initializer-prospective-20261203/research/rational_initializer_selected_model_prospective_20261203/frozen",
+  "score_a_run_id": "score-task-A",
+  "score_b_run_id": "score-task-B",
+  "seeds": {
+    "A": [
+      202612131,
+      202612132,
+      202612133,
+      202612134
+    ],
+    "B": [
+      202612141,
+      202612142,
+      202612143,
+      202612144
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "command": [
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/Genetik-rational-initializer-prospective-20261203/research/rational_initializer_selected_model_prospective_20261203/source/bounded_dispatch.py",
+    "search"
+  ],
+  "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+  "input_slot_hashes": {},
+  "input_slot_paths": {},
+  "invocation_id": "000011-5a9c957ceafa4cf78b2b9e9b23ee61b9",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 30,
+    "max_file_bytes": 16777216,
+    "max_invocations": 21,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 693,
+    "max_total_wall_seconds": 1323,
+    "max_wall_seconds": 60
+  },
+  "max_supervisor_cpu_seconds": 3.0,
+  "output_slot_paths": {},
+  "phase_id": "campaign",
+  "protocol_sha256": "d2ce0dbaadd2a4d1db6a4d71d0bd5b4daee104536d2e59f958a9f8f2304c48db",
+  "reserved_at_unix_ns": 1796317359259150393,
+  "run_id": "task-B-202612142-selected",
+  "runtime_files": [
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-rational-initializer-prospective-20261203/research/rational_initializer_selected_model_prospective_20261203/source/bounded_dispatch.py",
+      "sha256": "8e41c711701dba8faf7f8c171604be6f9994e418132d76ab7bf3504b2f023d57"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-rational-initializer-prospective-20261203/research/rational_initializer_selected_model_prospective_20261203/source/assessor.py",
+      "sha256": "8436828a7100fdc2dfd4be27b0336cb468a919a3b8d433b120c75a18b4a73e89"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-rational-initializer-prospective-20261203/out/rational-initializer-selected-model-20261203/genetik-study",
+      "sha256": "bf3728d37292f8305379568aeb2c78ee293ffa65fee1b14331decc71f75c6abb"
+    }
+  ],
+  "stage_id": null,
+  "stdin_artifact": "config-B-202612142-selected",
+  "stdin_sha256": "584f199b2cb68f5efaaee86152b1712382626c41336953de8e56e8c9a544f3f1"
+}

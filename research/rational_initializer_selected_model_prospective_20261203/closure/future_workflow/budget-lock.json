@@ -1,0 +1,17 @@
+{
+  "candidate_evaluations": 120,
+  "fixture_sha256": "a8d6678d31ecc870158de09636bc2b8041bf9cba12de54bc0b38e9f94f1d2328",
+  "initializer_work_cap": 3800,
+  "loss_attempts": 3000,
+  "observed_initializer_detail": "design operation allowance",
+  "observed_initializer_status": "resource_limit",
+  "observed_initializer_work_units": 3689,
+  "purpose": "future study budget lock from synthetic qualification only",
+  "reduced_denominator_depends_on_x": true,
+  "selected_model_admitted": true,
+  "source_divisor_min_abs_on_minus1_1": [
+    "11041666666666667/12500000000000000"
+  ],
+  "target_files_staged": false,
+  "training_rows": 31
+}

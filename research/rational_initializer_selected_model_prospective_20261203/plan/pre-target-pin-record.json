@@ -1,0 +1,19 @@
+{
+  "artifacts": {
+    "approved_qualification_fixture": {
+      "path": "rehearsal/qualification-training.csv",
+      "sha256": "a8d6678d31ecc870158de09636bc2b8041bf9cba12de54bc0b38e9f94f1d2328"
+    },
+    "synthetic_only_launcher": {
+      "path": "closure/future_workflow/tuning_launcher.py",
+      "sha256": "91144d7905085e1c7bd1de2a1b5f534c5572102bd9c452e09ef6417c7e875169"
+    },
+    "write_once_3800_budget_lock": {
+      "path": "closure/future_workflow/budget-lock.json",
+      "sha256": "729391fe59b8b7cb94ca84d68a6aee5438c6cf7d90ec60c24b69f9dc07c16482"
+    }
+  },
+  "base_sha": "50abb468c340b9ee8873f94ddfb3ef548281ace0",
+  "pinned_before_target_data": true,
+  "target_data_staged": false
+}

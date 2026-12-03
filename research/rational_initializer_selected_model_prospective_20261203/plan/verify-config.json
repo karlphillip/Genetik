@@ -1,0 +1,21 @@
+{
+  "package": "/home/karlphillip/workspaces/Genetik-rational-initializer-prospective-20261203/research/rational_initializer_selected_model_prospective_20261203/frozen",
+  "run_ids": [
+    "task-A-202612131-mean",
+    "task-A-202612131-selected",
+    "task-A-202612132-selected",
+    "task-A-202612132-mean",
+    "task-A-202612133-mean",
+    "task-A-202612133-selected",
+    "task-A-202612134-selected",
+    "task-A-202612134-mean",
+    "task-B-202612141-mean",
+    "task-B-202612141-selected",
+    "task-B-202612142-selected",
+    "task-B-202612142-mean",
+    "task-B-202612143-mean",
+    "task-B-202612143-selected",
+    "task-B-202612144-selected",
+    "task-B-202612144-mean"
+  ]
+}

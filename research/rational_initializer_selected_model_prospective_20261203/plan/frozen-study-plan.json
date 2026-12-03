@@ -1,0 +1,255 @@
+{
+  "arms": {
+    "capture": [
+      "fitter_selected_equation",
+      "initializer_equation",
+      "admitted",
+      "seeded_training_mse",
+      "final_equation"
+    ],
+    "mean": "call rationalInitialExpressionProvider once; preserve fitter output for audit; offer training-target mean divided by 1",
+    "production_defaults_changed": false,
+    "reserved_population_slots": 1,
+    "same_binary_and_configuration": true,
+    "selected": "call the same rationalInitialExpressionProvider once and offer its selected model"
+  },
+  "base_sha": "50abb468c340b9ee8873f94ddfb3ef548281ace0",
+  "binary_sha256": "bf3728d37292f8305379568aeb2c78ee293ffa65fee1b14331decc71f75c6abb",
+  "build_flags": "-std=c++20 -O0 -pthread",
+  "compiler": "g++ 13.3.0",
+  "earlier_invalidated_study": {
+    "closure_note_sha256": "5298be7bfbaf32e360580dd8526f2827b0f8e40d03f0ed3bbb1573fd00755bb9",
+    "evidence_manifest_sha256": "cf808514cb97047263ff1749c892a0babc4475ba0f7f8f6218ec9a959ae6d435",
+    "ledger_dir": "/home/karlphillip/.local/state/genetik/research-process-ledgers/rational-selected-initializer-heldout-20261203-v1",
+    "ledger_events_sha256": "8ef9b9d37188b477dd8f5338a95243fc0ef71b8056d17be6ed210ac9e79c56e7",
+    "ledger_process_budget_sha256": "f4eaec5b2d89a12db96f069ce4b1169276066b4aa123eb58ce03a454e793ab5a",
+    "path": "/home/karlphillip/workspaces/Genetik-rational-offered-initializer-20261203/research/rational_initializer_selected_model_20261203",
+    "status": "closed; preserved; excluded from this study's outcomes"
+  },
+  "failure_handling": {
+    "all_target_launches_count_including_failures": true,
+    "attempt_each_frozen_run_id_once_in_order": true,
+    "do_not_drop_rejected_or_nonrational_initializer": true,
+    "missing_score_pair_label": "incomplete",
+    "preserve_timeouts_and_missing_models": true,
+    "retry_failed_searches": false
+  },
+  "fetched_origin_main_sha": "50abb468c340b9ee8873f94ddfb3ef548281ace0",
+  "fitter": {
+    "coefficient_bounds": [
+      -8,
+      8
+    ],
+    "denominator_degree_ceiling": 2,
+    "maximum_arithmetic_operations": 3800,
+    "maximum_linear_algebra_operations": 3800,
+    "maximum_parameters": 7,
+    "maximum_work_units": 3800,
+    "numerator_degree_ceiling": 2,
+    "public_api": "rationalInitialExpressionProvider",
+    "refine_with_lm": false
+  },
+  "inputs": {
+    "generation_rule": "binary64 deterministic formula evaluation; CSV values formatted .17g",
+    "generator_sha256": "703635760d2fde2361e3af105cb95f138e5fdede7b58c3efa321b73d8be987c4",
+    "heldout_grid": "x_j=-1+2*(j+0.5)/32 for j=0..31 (32 rows), disjoint from training",
+    "sha256": {
+      "task-A-heldout.csv": "ae6890351735dbeb364642ec38f2e2ae8edf259f7ea033a6cbae2511ad52cee0",
+      "task-A-training.csv": "d5aa7da2251a416a4eb97d9477667733bb2c4789748ac0786bef80112014852f",
+      "task-B-heldout.csv": "154ea7823f0445217fdd49449c6542f5dfa8b1535c881c27ba3aa06ed8faca33",
+      "task-B-training.csv": "220a863d5968d048fbb35c14e8fc0d5aa33bc3689930148460bbc4d370f88707"
+    },
+    "training_grid": "x_i=-1+2*i/30 for i=0..30 (31 rows)"
+  },
+  "per_invocation_allowance": {
+    "cores": 1,
+    "cpu_seconds": 30,
+    "supervisor_cpu_seconds": 3,
+    "supervisor_wall_seconds": 3,
+    "wall_seconds": 60
+  },
+  "protocol_frozen_at_utc": "2026-12-03T17:01:46+00:00",
+  "python": "CPython 3.12.3",
+  "run_order": [
+    {
+      "arm": "mean",
+      "run_id": "task-A-202612131-mean",
+      "seed": 202612131,
+      "task": "A"
+    },
+    {
+      "arm": "selected",
+      "run_id": "task-A-202612131-selected",
+      "seed": 202612131,
+      "task": "A"
+    },
+    {
+      "arm": "selected",
+      "run_id": "task-A-202612132-selected",
+      "seed": 202612132,
+      "task": "A"
+    },
+    {
+      "arm": "mean",
+      "run_id": "task-A-202612132-mean",
+      "seed": 202612132,
+      "task": "A"
+    },
+    {
+      "arm": "mean",
+      "run_id": "task-A-202612133-mean",
+      "seed": 202612133,
+      "task": "A"
+    },
+    {
+      "arm": "selected",
+      "run_id": "task-A-202612133-selected",
+      "seed": 202612133,
+      "task": "A"
+    },
+    {
+      "arm": "selected",
+      "run_id": "task-A-202612134-selected",
+      "seed": 202612134,
+      "task": "A"
+    },
+    {
+      "arm": "mean",
+      "run_id": "task-A-202612134-mean",
+      "seed": 202612134,
+      "task": "A"
+    },
+    {
+      "arm": "mean",
+      "run_id": "task-B-202612141-mean",
+      "seed": 202612141,
+      "task": "B"
+    },
+    {
+      "arm": "selected",
+      "run_id": "task-B-202612141-selected",
+      "seed": 202612141,
+      "task": "B"
+    },
+    {
+      "arm": "selected",
+      "run_id": "task-B-202612142-selected",
+      "seed": 202612142,
+      "task": "B"
+    },
+    {
+      "arm": "mean",
+      "run_id": "task-B-202612142-mean",
+      "seed": 202612142,
+      "task": "B"
+    },
+    {
+      "arm": "mean",
+      "run_id": "task-B-202612143-mean",
+      "seed": 202612143,
+      "task": "B"
+    },
+    {
+      "arm": "selected",
+      "run_id": "task-B-202612143-selected",
+      "seed": 202612143,
+      "task": "B"
+    },
+    {
+      "arm": "selected",
+      "run_id": "task-B-202612144-selected",
+      "seed": 202612144,
+      "task": "B"
+    },
+    {
+      "arm": "mean",
+      "run_id": "task-B-202612144-mean",
+      "seed": 202612144,
+      "task": "B"
+    }
+  ],
+  "scoring": {
+    "domain": "all original source divisors checked on closed [-1,1]; separately from finite held-out score",
+    "metric": "held-out RMSE / max(1, training-target RMS)",
+    "no_refit": true,
+    "paired_tie": "absolute normalized-RMSE difference <= 1e-12",
+    "recovery": "normalized held-out RMSE <= 1e-6"
+  },
+  "search": {
+    "candidate_evaluations": 120,
+    "continuous_literal_bounds": [
+      -8,
+      8
+    ],
+    "elites": 2,
+    "generation_attempts": 20,
+    "grammar": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "sin",
+      "powi"
+    ],
+    "initial_depth": 5,
+    "mutation_depth": 8,
+    "ordinary_LM": {
+      "coefficient_bounds": [
+        -8,
+        8
+      ],
+      "initial_step": 1,
+      "loss_tolerance": 1e-24,
+      "max_iterations": 64,
+      "max_jacobian_evaluations": 64,
+      "max_loss_attempts": 64,
+      "max_mathematical_operations": 1000000,
+      "max_objective_evaluations": 64,
+      "max_proposals": 1024,
+      "max_sweeps": 16,
+      "minimum_step": 1e-06
+    },
+    "population": 24,
+    "training_loss_attempts": 3000
+  },
+  "source_hashes": {
+    "assessor.py": "8436828a7100fdc2dfd4be27b0336cb468a919a3b8d433b120c75a18b4a73e89",
+    "bounded_dispatch.py": "8e41c711701dba8faf7f8c171604be6f9994e418132d76ab7bf3504b2f023d57",
+    "generate_inputs.py": "703635760d2fde2361e3af105cb95f138e5fdede7b58c3efa321b73d8be987c4",
+    "search_adapter.cpp": "a81c94f8135ba2ec18d512a901ece9b967d881bdbae70926b82de9a266b6435f"
+  },
+  "study": "Prospective paired comparison of training-mean and production rational initializers",
+  "synthetic_budget_qualification": {
+    "budget_lock_sha256": "729391fe59b8b7cb94ca84d68a6aee5438c6cf7d90ec60c24b69f9dc07c16482",
+    "initializer_work_cap": 3800,
+    "launcher_sha256": "91144d7905085e1c7bd1de2a1b5f534c5572102bd9c452e09ef6417c7e875169",
+    "observed_initializer_detail": "design operation allowance",
+    "observed_initializer_status": "resource_limit",
+    "observed_initializer_work_units": 3689,
+    "qualification_fixture_sha256": "a8d6678d31ecc870158de09636bc2b8041bf9cba12de54bc0b38e9f94f1d2328",
+    "qualification_output_sha256": "05db9cf91b91641e0c031a6470c906e0492ca4d552dc3c4658d06ed1261f6392",
+    "reduced_denominator_depends_on_x": true,
+    "selected_model_admitted": true,
+    "source_divisor_min_abs": [
+      "11041666666666667/12500000000000000"
+    ]
+  },
+  "target_execution_started_before_freeze": false,
+  "target_launch_authorization": 16,
+  "tasks": {
+    "A": {
+      "denominator": "1.65 + 0.28*x - 0.11*x^2",
+      "denominator_minimum": 1.26,
+      "domain": "closed [-1,1]",
+      "reference_formula": "(0.71 - 0.23*x + 0.17*x^2) / (1.65 + 0.28*x - 0.11*x^2)",
+      "type": "pole-free rational"
+    },
+    "B": {
+      "denominator": "1.8 + 0.18*x + 0.12*x^2",
+      "denominator_minimum": 1.7325,
+      "domain": "closed [-1,1]",
+      "reference_formula": "(0.42 + 0.13*x - 0.07*x^2) / (1.8 + 0.18*x + 0.12*x^2) + 0.29*sin(1.35*x + 0.2)",
+      "type": "pole-free rational plus sinusoidal term"
+    }
+  }
+}

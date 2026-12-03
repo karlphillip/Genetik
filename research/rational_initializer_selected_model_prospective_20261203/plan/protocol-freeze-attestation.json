@@ -1,0 +1,10 @@
+{
+  "attested_at_utc": "2026-12-03T17:02:04+00:00",
+  "bounded_program_sha256": "d2ce0dbaadd2a4d1db6a4d71d0bd5b4daee104536d2e59f958a9f8f2304c48db",
+  "first_target_run_id": "task-A-202612131-mean",
+  "freeze_record_bounded_program_sha256": "d2ce0dbaadd2a4d1db6a4d71d0bd5b4daee104536d2e59f958a9f8f2304c48db",
+  "frozen_at_utc": "2026-12-03T17:01:46+00:00",
+  "protocol_plan_sha256": "d4c0268635632806366484df95ed844f31e7839d11bdb7a1c986db3d86fb79a3",
+  "target_launches_authorized": 16,
+  "target_launches_before_freeze": 0
+}

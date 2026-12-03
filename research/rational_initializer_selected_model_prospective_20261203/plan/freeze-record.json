@@ -1,0 +1,16 @@
+{
+  "all_settings_frozen": true,
+  "base_sha": "50abb468c340b9ee8873f94ddfb3ef548281ace0",
+  "bounded_program_sha256": "d2ce0dbaadd2a4d1db6a4d71d0bd5b4daee104536d2e59f958a9f8f2304c48db",
+  "frozen_at_utc": "2026-12-03T17:01:46+00:00",
+  "plan_sha256": "d4c0268635632806366484df95ed844f31e7839d11bdb7a1c986db3d86fb79a3",
+  "run_order_count": 16,
+  "target_data_hashes": {
+    "task-A-heldout.csv": "ae6890351735dbeb364642ec38f2e2ae8edf259f7ea033a6cbae2511ad52cee0",
+    "task-A-training.csv": "d5aa7da2251a416a4eb97d9477667733bb2c4789748ac0786bef80112014852f",
+    "task-B-heldout.csv": "154ea7823f0445217fdd49449c6542f5dfa8b1535c881c27ba3aa06ed8faca33",
+    "task-B-training.csv": "220a863d5968d048fbb35c14e8fc0d5aa33bc3689930148460bbc4d370f88707"
+  },
+  "target_execution_started": false,
+  "target_launches_authorized": 16
+}

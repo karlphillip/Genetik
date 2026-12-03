@@ -1,0 +1,9 @@
+{
+  "arm": "mean",
+  "binary": "/home/karlphillip/workspaces/Genetik-rational-initializer-prospective-20261203/out/rational-initializer-selected-model-20261203/genetik-study",
+  "initializer_work": 3800,
+  "max_evaluations": 120,
+  "max_loss_attempts": 3000,
+  "seed": 202612142,
+  "training_csv": "/home/karlphillip/workspaces/Genetik-rational-initializer-prospective-20261203/research/rational_initializer_selected_model_prospective_20261203/inputs/task-B-training.csv"
+}

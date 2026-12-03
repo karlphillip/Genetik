@@ -9,6 +9,6 @@ Prospective benchmark from merged main `33bf45cccde780ce71c7a644196598e1826d54c0
 - `source/assess.py` is the independent target-aware scorer. Search adapters receive training paths only. The training-selected equation records are frozen before scoring reads held-out files.
 - `results/` contains the derived scorecard, recovery and paired tables, additive hashes, and the cumulative study-ledger snapshot.
 
-The `source/campaign.py` driver executes the frozen phases in order. It refuses to launch any target until all three real synthetic framework commands pass the independent public-prediction check. A failed launch consumes its slot and is never retried. Protocol and input hashes are checked by the bounded runner at every invocation.
+The `source/campaign.py` driver executes the frozen phases in order. It refuses to launch any target until all three real synthetic framework commands pass the independent public-prediction check. In the recorded execution, all four qualification invocations were charged, the scorer failed closed, and no target or control ran. See `results/SCORECARD.md` and `logs/preflight/README.md`. A failed launch consumes its slot and is never retried. Protocol and input hashes are checked by the bounded runner at every invocation.
 
 This study preserves the closed three-framework screen in `research/three_framework_benchmark_20261201/` unchanged.

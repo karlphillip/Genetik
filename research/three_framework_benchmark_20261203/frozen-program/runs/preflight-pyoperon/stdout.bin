@@ -1,0 +1,1 @@
+{"adapter_error": "no valid JSON model export", "adapter_exit_code": 1, "adapter_stdout_tail": "", "capture_elapsed_seconds": 3.8782991230254993, "equation_saved_before_outer_deadline": false, "expression": null, "framework": "PyOperon", "process_tree_startup_seconds": null, "requested_graceful_stop_deadline_seconds": 100, "seed": 73013003, "task": "qualification"}

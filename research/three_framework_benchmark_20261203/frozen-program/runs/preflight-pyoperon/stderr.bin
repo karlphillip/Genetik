@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261203/research/three_framework_benchmark_20261203/source/run_operon.py", line 15, in <module>
+    t=time.monotonic();m.fit(X,y);fit_s=time.monotonic()-t
+                       ^^^^^^^^^^
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/operon/lib/python3.12/site-packages/pyoperon/sklearn.py", line 875, in fit
+    config = op.GeneticAlgorithmConfig(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: __init__(): incompatible function arguments. The following argument types are supported:
+    1. __init__(self, generations: int, max_evaluations: int, local_iterations: int, population_size: int, pool_size: int, p_crossover: float, p_mutation: float, p_local: float = 1.0, p_lamarck: float = 1.0, epsilon: float = 1e-05, seed: int = 0, max_time: int = 18446744073709551615) -> None
+
+Invoked with types: pyoperon.pyoperon.GeneticAlgorithmConfig, kwargs = { generations: int, max_evaluations: int, local_iterations: int, population_size: int, pool_size: int, p_crossover: float, p_mutation: float, p_local: float, p_lamarck: float, epsilon: float, seed: int, max_time: float }

@@ -1,0 +1,49 @@
+{
+  "command": [
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/source/bounded_dispatch.py",
+    "preflight"
+  ],
+  "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+  "input_slot_hashes": {},
+  "input_slot_paths": {},
+  "invocation_id": "000001-801c063626494e5686bb7fefd121895a",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 30,
+    "max_file_bytes": 16777216,
+    "max_invocations": 2,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 66,
+    "max_total_wall_seconds": 126,
+    "max_wall_seconds": 60
+  },
+  "max_supervisor_cpu_seconds": 3.0,
+  "output_slot_paths": {},
+  "phase_id": "preflight",
+  "protocol_sha256": "cf5102ed71cba273df3b520dbc283ead80330bd1930412cb26dc698cf6d88241",
+  "reserved_at_unix_ns": 1796296352619427703,
+  "run_id": "qualification-search",
+  "runtime_files": [
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/source/bounded_dispatch.py",
+      "sha256": "d14d7188d9732cdb198398055d8b290851a4e9d3eaf2fd83257c7f3c336bcd48"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/source/assessor.py",
+      "sha256": "46b5736468808fea502ac15a353b431ef300ac1bcf05d17413f04f6ffafb78fd"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/out/pr93-rational-initializer-benchmark-20261203/genetik-baseline",
+      "sha256": "301c894aaf8afcef7bcb5addc9336f672bf3bd5080bb636ba47645810d7cdbcc"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/out/pr93-rational-initializer-benchmark-20261203/genetik-candidate",
+      "sha256": "75f33a9047e5712cfc8cde244c8f5a11e0a8e80b60e0c6b6a2b35a08f381f529"
+    }
+  ],
+  "stage_id": null,
+  "stdin_artifact": "qual-search-config",
+  "stdin_sha256": "8844ff1e9df6133ee8fbc12e566744da6248cb2e219cc66a66a5ae9c5a7103fb"
+}

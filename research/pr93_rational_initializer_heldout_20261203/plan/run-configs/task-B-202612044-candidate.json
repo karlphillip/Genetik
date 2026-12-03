@@ -1,0 +1,9 @@
+{
+  "arm": "candidate",
+  "binary": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/out/pr93-rational-initializer-benchmark-20261203/genetik-candidate",
+  "initializer_work": 300,
+  "max_evaluations": 120,
+  "max_loss_attempts": 3000,
+  "seed": 202612044,
+  "training_csv": "/home/karlphillip/workspaces/Genetik-pr93-initializer-benchmark-20261203/research/pr93_rational_initializer_heldout_20261203/inputs/task-B-training.csv"
+}

@@ -1,0 +1,17 @@
+{
+  "accounting_scope": "program_lifetime",
+  "cpu_seconds_charged": 13.99938,
+  "event_count": 9,
+  "frozen_protocol_sha256": "301d8308e2049c98b6281c47b7e34df7659af29bdf403d20ecc1e4b803d32f28",
+  "invocations_reserved": 4,
+  "kind": "bounded_program_ledger",
+  "ledger_head": "50650574a53f9b3d3b895838f00da14e4e4a9fb6bec300f0303d040aa90f424e",
+  "max_lifetime_cpu_seconds": 132,
+  "max_lifetime_invocations": 4,
+  "max_lifetime_wall_seconds": 252,
+  "pending": null,
+  "program_id": "rational-initializer-refinement-20261203-v2",
+  "qualification_status": "preflight_pending",
+  "schema": 1,
+  "wall_seconds_charged": 14.323335099965334
+}

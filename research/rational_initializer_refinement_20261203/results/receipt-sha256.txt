@@ -1,0 +1,4 @@
+a5097db0f428b7f95f4c951a8dfbc87fb8d98aaaea14d415ddcfed7b7204740a  task-A-refine_off-v2/receipt.json
+6a364541a8f3200f4ed518e12e3d3cbf7344f8dc212aace078b3f4a083e659df  task-A-refine_on-v2/receipt.json
+1fba63a8c317b5200786df4fc8fa2edf5e457c9802655d1f6b448c06c8703633  task-B-refine_off-v2/receipt.json
+7ae7e16e61a0de26b221091443268eaae2598afab4d2ffe1878d5a95b08daf20  task-B-refine_on-v2/receipt.json

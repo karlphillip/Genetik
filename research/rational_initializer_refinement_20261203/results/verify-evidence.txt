@@ -1,0 +1,1 @@
+PASS: frozen hashes, pre-search failure, four public outputs, scores, degrees, divisors, receipts, ledgers, and additive manifest verified

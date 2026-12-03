@@ -18,7 +18,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parents[1]
 sys.path.insert(0, str(ROOT / "source"))
-from assessor import assess
 
 
 def sha(path):
@@ -124,6 +123,9 @@ def verify_evidence(live=False):
     input_manifest = verify_manifest(ROOT / "results/FROZEN-INPUTS.sha256")
     if evidence_manifest != set(manifest_files()) or input_manifest != set(input_files()):
         raise AssertionError("checksum manifest coverage differs from archived file set")
+    # Import assessment logic only after its bytes have been covered by the
+    # committed evidence manifest.
+    from assessor import assess
 
     plan = read(ROOT / "plan/frozen-study-plan.json")
     protocol = read(ROOT / "frozen/program.json")

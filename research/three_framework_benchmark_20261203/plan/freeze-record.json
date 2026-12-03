@@ -1,7 +1,7 @@
 {
   "base_sha": "33bf45cccde780ce71c7a644196598e1826d54c0",
   "bounded_program": "plan/bounded-program.json",
-  "bounded_program_sha256": "db5be3a6bd7a57eeabe91daf0e519c9b9a8ead37e185b31e4c47d8342a8ed545",
+  "bounded_program_sha256": "2ca517e5914b5affbdd879f298cdf7de4c82c86588072714433b68412f8fe26b",
   "data_manifest_sha256": "75ae57f370a9a493ad77cde89870a8897f18fefed11b28d30645a5990e520258",
   "phase_counts": {
     "aggregation": 1,

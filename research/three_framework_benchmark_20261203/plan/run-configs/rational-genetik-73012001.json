@@ -1,0 +1,10 @@
+{
+  "framework": "Genetik",
+  "graceful_stop_seconds": 100,
+  "kind": "search",
+  "output_directory": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261203/research/three_framework_benchmark_20261203/outputs/raw/rational-genetik-73012001/pysr",
+  "protocol_root": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261203/research/three_framework_benchmark_20261203/frozen-program",
+  "seed": 73012001,
+  "task": "rational",
+  "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261203/research/three_framework_benchmark_20261203/inputs/rational-training.csv"
+}

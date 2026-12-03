@@ -1,0 +1,10 @@
+{
+  "aggregate_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261203/research/three_framework_benchmark_20261203/results/aggregate.json",
+  "assessment_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261203/research/three_framework_benchmark_20261203/outputs/assessment.jsonl",
+  "checksum_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261203/research/three_framework_benchmark_20261203/results/DERIVED-SHA256SUMS",
+  "frozen_winners_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261203/research/three_framework_benchmark_20261203/outputs/frozen-winners.jsonl",
+  "kind": "verify",
+  "protocol_root": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261203/research/three_framework_benchmark_20261203/frozen-program",
+  "scorecard_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261203/research/three_framework_benchmark_20261203/results/SCORECARD.md",
+  "study_root": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261203/research/three_framework_benchmark_20261203"
+}

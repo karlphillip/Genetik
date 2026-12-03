@@ -1,0 +1,85 @@
+{
+  "generator": "source/generate_data.py",
+  "numpy": "1.26.4",
+  "pcg64_seed": 202612030312,
+  "training_rows": 128,
+  "heldout_rows": 512,
+  "domain": [
+    -1,
+    1
+  ],
+  "noiseless": true,
+  "exact_binary64_inputs_disjoint": true,
+  "files": [
+    {
+      "task": "polynomial",
+      "split": "training",
+      "rows": 128,
+      "dimensions": 1,
+      "sha256": "19a8abad2eb3ee9f02cbcae69733560908ac6c9507d562d38e711d7e3e39ab1f"
+    },
+    {
+      "task": "polynomial",
+      "split": "heldout",
+      "rows": 512,
+      "dimensions": 1,
+      "sha256": "470a0884aec2fa895e96df92563d62eb14bee29dddfdd5b57f64e4ae1afb2d1d"
+    },
+    {
+      "task": "rational",
+      "split": "training",
+      "rows": 128,
+      "dimensions": 1,
+      "sha256": "753816c71508c9e229c35f2042785f1277b44167e0b67f190fceaccbdf4e7a46"
+    },
+    {
+      "task": "rational",
+      "split": "heldout",
+      "rows": 512,
+      "dimensions": 1,
+      "sha256": "6abe9a7f9093058fa458c712389682f86fdd96d0e7b0de9fb53170a352e90308"
+    },
+    {
+      "task": "sinusoidal",
+      "split": "training",
+      "rows": 128,
+      "dimensions": 1,
+      "sha256": "ee4e8f200d083bfc68131fa6fbb019275f96242f9da20e99b8ea5927d96a23dd"
+    },
+    {
+      "task": "sinusoidal",
+      "split": "heldout",
+      "rows": 512,
+      "dimensions": 1,
+      "sha256": "5286a3c0832729f6ffd60b8ad6b03c2ef32ebc3a928747410df9ee3ed7fc136a"
+    },
+    {
+      "task": "mixed",
+      "split": "training",
+      "rows": 128,
+      "dimensions": 1,
+      "sha256": "e14331655f6c8908a40e73b03bf9c53cc673447a78c583777054a39ecd178e42"
+    },
+    {
+      "task": "mixed",
+      "split": "heldout",
+      "rows": 512,
+      "dimensions": 1,
+      "sha256": "993204fc58df7d483496a4e7746d08f564b29b16f1e843fee706c5c6663c1cdc"
+    },
+    {
+      "task": "interaction",
+      "split": "training",
+      "rows": 128,
+      "dimensions": 2,
+      "sha256": "a35a85ba78b45d33672e53ef5ffdbf0ff6552231d639641b71d2a7e1cc690604"
+    },
+    {
+      "task": "interaction",
+      "split": "heldout",
+      "rows": 512,
+      "dimensions": 2,
+      "sha256": "3ceb5a4cba5709b4f2b07d1b5e96a8105ca60e6bc65689315aaf26eb8659e731"
+    }
+  ]
+}

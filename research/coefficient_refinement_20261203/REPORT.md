@@ -7,8 +7,9 @@ calls ran on only the stated synthetic fixtures. No #95 target data were read.
 
 The held-out metric is held-out RMSE divided by
 `max(1, training-target RMS)`; the recovery threshold is `1e-6`. The Python
-assessor independently evaluated the returned coefficient vectors in the
-frozen tree and matched the C++ training and held-out MSEs in all six fits.
+assessor parsed each returned equation, verified its operator/tree shape and
+literal order against the frozen topology, independently evaluated the bound
+coefficients, and matched the C++ training and held-out MSEs in all six fits.
 For domain validity, the original divisor is `d+e*x`; its exact interval
 minimum is `d-|e|`, positive in every row below.
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Independent Python evaluation of the frozen five-literal rational fit trees."""
-import json, math
+import json, math, re
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
@@ -26,6 +26,13 @@ for r in records:
     tr=rows(r['task']=='rational_plus_sine',31,False)
     te=rows(r['task']=='rational_plus_sine',32,True)
     cs=r['coefficients']
+    equation=r['equation']
+    literal_pattern=r'(?<![A-Za-z0-9_])[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?'
+    literals=[float(v) for v in re.findall(literal_pattern,equation)]
+    skeleton=re.sub(literal_pattern,'#',equation)
+    skeleton=skeleton.replace('(#)','#')
+    assert skeleton=='(((# + (# * x0)) + (# * powi(x0,#))) / (# + (# * x0)))',equation
+    assert len(literals)==6 and [literals[0],literals[1],literals[2],literals[4],literals[5]]==cs
     tm=sum((eval_coefs(cs,x)-y)**2 for x,y in tr)/len(tr)
     hm=sum((eval_coefs(cs,x)-y)**2 for x,y in te)/len(te)
     rms=math.sqrt(sum(y*y for _,y in tr)/len(tr))

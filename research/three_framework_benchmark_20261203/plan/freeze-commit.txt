@@ -1,0 +1,5 @@
+Frozen package commit: cfa875da24df61e0126263e0779fb443a9b17b6b
+Base SHA: 33bf45cccde780ce71c7a644196598e1826d54c0
+Frozen bounded program SHA-256: 2ca517e5914b5affbdd879f298cdf7de4c82c86588072714433b68412f8fe26b
+Frozen study protocol SHA-256: a5fbeedb67ab1de17e782ec4023649a0a5d8b799920a0551fce72db699b3ed11
+Target generation/search/fit/scoring had not run at this commit. Only target data generation, adapter builds, and runtime identity checks were done before it.

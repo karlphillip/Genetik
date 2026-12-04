@@ -1,0 +1,42 @@
+{
+  "expected_runs": [
+    {
+      "framework": "Genetik",
+      "method": "ordinary_search",
+      "run_id": "qual-genetik",
+      "seed": 74012001,
+      "task": "synthetic_sinusoid",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v7/inputs/sinusoid-training.csv"
+    },
+    {
+      "framework": "PySR",
+      "graceful_stop_seconds": 100,
+      "method": "ordinary_search",
+      "output_directory": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/outputs/raw/qual-pysr",
+      "receipt_source_run_id": "qual-pysr-hof-capture",
+      "run_id": "qual-pysr-full-duration",
+      "seed": 74012002,
+      "task": "synthetic_sinusoid",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v7/inputs/sinusoid-training.csv"
+    },
+    {
+      "framework": "PyOperon",
+      "method": "ordinary_search",
+      "run_id": "qual-pyoperon",
+      "seed": 74012003,
+      "task": "synthetic_sinusoid",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v7/inputs/sinusoid-training.csv"
+    },
+    {
+      "framework": "GenetikRationalControl",
+      "method": "specialist_control",
+      "run_id": "qual-rational-control",
+      "seed": 0,
+      "task": "synthetic_rational",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v7/inputs/rational-training.csv"
+    }
+  ],
+  "kind": "freeze",
+  "output_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v7/outputs/frozen-winners.jsonl",
+  "protocol_root": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v7/frozen-program"
+}

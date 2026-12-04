@@ -1,0 +1,25 @@
+{
+  "aggregate_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/results/aggregate.json",
+  "assessment_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/outputs/assessment.jsonl",
+  "checksum_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/results/DERIVED-SHA256SUMS",
+  "expected_run_ids": [
+    "qual-genetik",
+    "qual-pysr-full-duration",
+    "qual-pyoperon",
+    "qual-rational-control"
+  ],
+  "frozen_winners_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/outputs/frozen-winners.jsonl",
+  "kind": "verify",
+  "protocol_root": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/frozen-program",
+  "scorecard_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/results/SCORECARD.md",
+  "source_run_ids": [
+    "qual-genetik",
+    "qual-pysr-full-duration",
+    "qual-pyoperon",
+    "qual-rational-control",
+    "qual-semantic-cases",
+    "qual-capture-boundaries",
+    "qual-negative-missing-export"
+  ],
+  "study_root": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5"
+}

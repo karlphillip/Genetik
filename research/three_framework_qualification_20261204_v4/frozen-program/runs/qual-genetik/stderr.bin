@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v4/source/dispatch.py", line 77, in <module>
+    try:sys.exit(main())
+                 ^^^^^^
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v4/source/dispatch.py", line 63, in main
+    if kind in ('search','control','qualification_search','replay'):return search(c,started)
+                                                                           ^^^^^^^^^^^^^^^^^
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v4/source/dispatch.py", line 20, in search
+    fw=c['framework'];rid=c['run_id'];task=c['task'];seed=int(c['seed']);train=c['training_path']
+                                                                               ~^^^^^^^^^^^^^^^^^
+KeyError: 'training_path'

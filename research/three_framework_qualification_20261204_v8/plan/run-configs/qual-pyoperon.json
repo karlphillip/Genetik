@@ -1,0 +1,11 @@
+{
+  "archive_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v3/outputs/frozen-winners.jsonl",
+  "framework": "ReplaySaved",
+  "kind": "replay",
+  "protocol_root": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v8/frozen-program",
+  "run_id": "qual-pyoperon",
+  "seed": 74012003,
+  "source_run_id": "qual-pyoperon",
+  "task": "synthetic_sinusoid",
+  "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v8/inputs/sinusoid-training.csv"
+}

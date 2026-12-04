@@ -1,0 +1,77 @@
+{
+  "base_sha": "d5b637a839cdc27a0ca423839a07da0abfb0f66a",
+  "budget": {
+    "max_total_each_seconds": 1800,
+    "runs": 11,
+    "worst_case_charged_cpu_seconds": 273,
+    "worst_case_charged_wall_seconds": 273
+  },
+  "deadline_policy": {
+    "PySR_iterations": 1000000,
+    "PySR_timeout_seconds": "remaining time until launch+100 seconds",
+    "capture": "complete HOF CSV with file timestamp conservatively bounded from the pre-launch reservation; independently evaluate the exact selected row after timeout",
+    "graceful_stop_seconds": 100,
+    "long_search_supervisor_cpu_seconds": 8,
+    "outer_seconds": 120,
+    "process_launch_clock": true
+  },
+  "expected_runs": [
+    {
+      "framework": "Genetik",
+      "method": "ordinary_search",
+      "run_id": "qual-genetik",
+      "seed": 74012001,
+      "task": "synthetic_sinusoid",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v8/inputs/sinusoid-training.csv"
+    },
+    {
+      "framework": "PySR",
+      "graceful_stop_seconds": 100,
+      "method": "ordinary_search",
+      "output_directory": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/outputs/raw/qual-pysr",
+      "receipt_source_run_id": "qual-pysr-hof-capture",
+      "run_id": "qual-pysr-full-duration",
+      "seed": 74012002,
+      "task": "synthetic_sinusoid",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v8/inputs/sinusoid-training.csv"
+    },
+    {
+      "framework": "PyOperon",
+      "method": "ordinary_search",
+      "run_id": "qual-pyoperon",
+      "seed": 74012003,
+      "task": "synthetic_sinusoid",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v8/inputs/sinusoid-training.csv"
+    },
+    {
+      "framework": "GenetikRationalControl",
+      "method": "specialist_control",
+      "run_id": "qual-rational-control",
+      "seed": 0,
+      "task": "synthetic_rational",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v8/inputs/rational-training.csv"
+    }
+  ],
+  "input_hashes": {
+    "rational-heldout.csv": "1d3a9e74fbcb065974085d778e46ee3f8af668a12f612338651eab131e8bd32e",
+    "rational-training.csv": "a3d14b957c0e3643a5a5518cc0ffa45071995da2780d61505d92c3746f4682c4",
+    "sinusoid-heldout.csv": "1e46643a161ebdd42ea6834d48540bcc02b9cd0e20f59c0bc4579e797b812f5e",
+    "sinusoid-training.csv": "4553f478d9f6e53019d3929bbba0c21ff0cf6efb247d2dbd9ab72a397394dc9a"
+  },
+  "output_contract": {
+    "equation_vector_binding": "selected row, expression, independently evaluated predictions, run identity, HOF hash and conservative save-time bound",
+    "identity_fields": [
+      "run_id",
+      "task",
+      "framework",
+      "seed"
+    ],
+    "pysr_selection": "minimum training loss, complexity, equation in the saved HOF CSV; exact row index retained"
+  },
+  "qualification": "post-timeout capture of the exact full-duration PySR HOF row, followed by freeze, score and verification; synthetic only",
+  "reused_saved_runs": [
+    "qual-genetik",
+    "qual-pyoperon",
+    "qual-rational-control"
+  ]
+}

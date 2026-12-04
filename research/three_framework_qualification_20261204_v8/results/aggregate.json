@@ -1,0 +1,12 @@
+{
+  "assessment_sha256": "81af5209d2a1820c91c3bc657c27759746f7736969345cb10e372fc595c53e7b",
+  "framework_models": {
+    "Genetik": true,
+    "GenetikRationalControl": true,
+    "PyOperon": true,
+    "PySR": true
+  },
+  "rows": 4,
+  "scorecard_sha256": "c883c6c05c0c8c788977cd59c62cff2e768faff89b8c6e879a34aad7cc5e4e35",
+  "status": "passed"
+}

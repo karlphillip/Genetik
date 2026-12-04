@@ -1,0 +1,55 @@
+{
+  "checks": {
+    "all_candidates_over_120": true,
+    "all_public_predictions_reproduced": true,
+    "both_winners_exported": true,
+    "seeded_offer_admitted": true
+  },
+  "program_sha256": "adf947237377ffda1e6deddc9f4b8da47df9eb2e8c3eff10754e63d9bc2c5f80",
+  "qualification_program": "qualification-program-v5",
+  "rows": [
+    {
+      "arm": "ordinary",
+      "candidate_evaluations": 37531,
+      "charged_cpu_seconds": 83.543177,
+      "charged_wall_seconds": 103.18825736502185,
+      "equation": "(((powi(((-4.551630238856248) + x0),2) * sin(sin(6.2881582936245612))) * sin((x0 - (-4.5238679471926675)))) + ((x0 * (x0 * ((2.8423737090585712 - x0) * sin(sin(6.2948845994082943))))) + 0.32520136590568471))",
+      "heldout_normalized_rmse": 4.481000515282214e-07,
+      "initializer_admitted": false,
+      "initializer_offered": false,
+      "initializer_status": "success",
+      "initializer_work_units": 0,
+      "process_status": "completed",
+      "run_id": "qualification-ordinary",
+      "stop": "cancelled",
+      "training_prediction_check": {
+        "maximum_absolute_difference": 0.0,
+        "mismatches": 0,
+        "rows_compared": 31,
+        "status": "matched"
+      }
+    },
+    {
+      "arm": "seeded",
+      "candidate_evaluations": 49770,
+      "charged_cpu_seconds": 84.485834,
+      "charged_wall_seconds": 103.18172501691151,
+      "equation": "(((sin((5.8554688630201825 + x0)) + ((-0.77116413289423058) * x0)) + (0.2261034811785243 * (powi(x0,2) + 6.6980999203428562))) / (4.9092394080506505 + ((sin(x0) + ((0.15859605925165007 * x0) * x0)) * 0.068021123661679617)))",
+      "heldout_normalized_rmse": 4.491176792764818e-08,
+      "initializer_admitted": true,
+      "initializer_offered": true,
+      "initializer_status": "resource_limit",
+      "initializer_work_units": 3689,
+      "process_status": "completed",
+      "run_id": "qualification-seeded",
+      "stop": "cancelled",
+      "training_prediction_check": {
+        "maximum_absolute_difference": 0.0,
+        "mismatches": 0,
+        "rows_compared": 31,
+        "status": "matched"
+      }
+    }
+  ],
+  "status": "passed"
+}

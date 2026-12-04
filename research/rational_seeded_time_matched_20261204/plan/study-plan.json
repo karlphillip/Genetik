@@ -1,0 +1,261 @@
+{
+  "balanced_run_order": [
+    {
+      "arm": "ordinary",
+      "run_id": "A-202612501-ordinary",
+      "seed": 202612501,
+      "task": "A"
+    },
+    {
+      "arm": "seeded",
+      "run_id": "A-202612501-seeded",
+      "seed": 202612501,
+      "task": "A"
+    },
+    {
+      "arm": "seeded",
+      "run_id": "B-202612511-seeded",
+      "seed": 202612511,
+      "task": "B"
+    },
+    {
+      "arm": "ordinary",
+      "run_id": "B-202612511-ordinary",
+      "seed": 202612511,
+      "task": "B"
+    },
+    {
+      "arm": "seeded",
+      "run_id": "A-202612502-seeded",
+      "seed": 202612502,
+      "task": "A"
+    },
+    {
+      "arm": "ordinary",
+      "run_id": "A-202612502-ordinary",
+      "seed": 202612502,
+      "task": "A"
+    },
+    {
+      "arm": "ordinary",
+      "run_id": "B-202612512-ordinary",
+      "seed": 202612512,
+      "task": "B"
+    },
+    {
+      "arm": "seeded",
+      "run_id": "B-202612512-seeded",
+      "seed": 202612512,
+      "task": "B"
+    },
+    {
+      "arm": "ordinary",
+      "run_id": "A-202612503-ordinary",
+      "seed": 202612503,
+      "task": "A"
+    },
+    {
+      "arm": "seeded",
+      "run_id": "A-202612503-seeded",
+      "seed": 202612503,
+      "task": "A"
+    },
+    {
+      "arm": "seeded",
+      "run_id": "B-202612513-seeded",
+      "seed": 202612513,
+      "task": "B"
+    },
+    {
+      "arm": "ordinary",
+      "run_id": "B-202612513-ordinary",
+      "seed": 202612513,
+      "task": "B"
+    },
+    {
+      "arm": "seeded",
+      "run_id": "A-202612504-seeded",
+      "seed": 202612504,
+      "task": "A"
+    },
+    {
+      "arm": "ordinary",
+      "run_id": "A-202612504-ordinary",
+      "seed": 202612504,
+      "task": "A"
+    },
+    {
+      "arm": "ordinary",
+      "run_id": "B-202612514-ordinary",
+      "seed": 202612514,
+      "task": "B"
+    },
+    {
+      "arm": "seeded",
+      "run_id": "B-202612514-seeded",
+      "seed": 202612514,
+      "task": "B"
+    }
+  ],
+  "base_sha": "f33e9dcf30d9963dab723be90b58348124df8f65",
+  "build": {
+    "base_revision": "f33e9dcf30d9963dab723be90b58348124df8f65",
+    "binary_sha256": "5a96f307e3bc36f67c0a77510ba40514af291bbb51a04ed75c97b7606c4160e5",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "flags": "-std=c++20 -O3 -DNDEBUG -pthread"
+  },
+  "comparison": "Same public symbolicRegression call, grammar, search and fitting settings, and rational initializer configuration; ordinary arm supplies an empty reserved batch, seeded arm calls rationalInitialExpressionProvider.",
+  "data": {
+    "generator": "source/generate_inputs.py; binary64 evaluation, CSV .17g",
+    "heldout_grid": "x_j=-1+2*(j+0.5)/32, j=0..31; disjoint",
+    "heldout_rows": 32,
+    "sha256": {
+      "task-A-heldout.csv": "ca518dae79f2a3f04bd25870678342d3425fff92ada0b4873a0d1125dd35115a",
+      "task-A-training.csv": "a562c1e010c738aa4de13fce88d77daee9039a6e4158280103749a1243959a77",
+      "task-B-heldout.csv": "63f6d0e462c434f5d5b0a618169c3b132b907d7182debf10819cab4a3c9dbd9d",
+      "task-B-training.csv": "68414d070bf0288dafaaeeeb10bbdb2c933922d226e8cfd7a79f472e1ba58136"
+    },
+    "training_grid": "x_i=-1+2*i/30, i=0..30",
+    "training_rows": 31
+  },
+  "failure_handling": {
+    "failed_launch_consumes_slot": true,
+    "missing_equation_is_no_recovery": true,
+    "missing_pair_is_reported_incomplete": true,
+    "process_status_separate_from_equation_availability": true
+  },
+  "initializer": {
+    "complexity_weight": 0,
+    "configuration": "fixed to #101",
+    "degree_ceilings": [
+      2,
+      2
+    ],
+    "maximum_absolute_coefficient": 8,
+    "maximum_arithmetic_operations": 3800,
+    "maximum_linear_algebra_operations": 3800,
+    "maximum_parameters": 7,
+    "maximum_work_units": 3800,
+    "ordinary_arm": "no fitter call; empty batch in reserved slot",
+    "provider": "rationalInitialExpressionProvider",
+    "refine_with_lm": false,
+    "reserved_slots": 1
+  },
+  "qualification": {
+    "both_arms_exceeded_120_candidates_and_exported_equations": true,
+    "package": "rehearsal/qualification-program-v5/frozen",
+    "program_sha256": "adf947237377ffda1e6deddc9f4b8da47df9eb2e8c3eff10754e63d9bc2c5f80",
+    "status": "passed",
+    "synthetic_task": "(0.28 - 0.16*x + 0.09*x^2)/(1.25 + 0.2*x + 0.06*x^2) + 0.21*sin(0.9*x)"
+  },
+  "runtime": {
+    "bounded_worker_cpu_seconds": 117,
+    "bounded_worker_wall_seconds": 117,
+    "graceful_stop": "ExecutionContext::requestStop; serialize the current best after cancellation",
+    "graceful_stop_seconds_from_launch": 100,
+    "one_core": true,
+    "outer_limit_seconds_from_launch": 120,
+    "supervisor_allowance_seconds": 3
+  },
+  "scoring": {
+    "domain": "check every original source-level divisor on closed [-1,1]",
+    "metric": "held-out RMSE / max(1, training-target RMS)",
+    "pair_tie_tolerance": 1e-12,
+    "recovery_threshold": 1e-06,
+    "refit": false,
+    "winner_selection": "training-only search score; freeze all offered seeds and final winners before held-out assessment"
+  },
+  "search_config": {
+    "constant_fit": {
+      "LM_iterations": 64,
+      "LM_jacobians": 64,
+      "LM_mathematical_operations": 1000000,
+      "LM_objective_evaluations": 64,
+      "coefficient_bounds": [
+        -8,
+        8
+      ],
+      "initial_step": 1,
+      "loss_tolerance": 1e-24,
+      "maxLossAttempts": 64,
+      "maxProposals": 1024,
+      "maxSweeps": 16,
+      "method": "ordinary_LM",
+      "minimum_step": 1e-06
+    },
+    "elites": 2,
+    "grammar": {
+      "continuous_literals": [
+        -8,
+        8
+      ],
+      "integer_powers": [
+        2
+      ],
+      "limits": {
+        "absolute_constant": 8,
+        "depth": 8,
+        "nodes": 31,
+        "other_limit": 1024
+      },
+      "operators": [
+        "+",
+        "-",
+        "*",
+        "/",
+        "sin",
+        "powi"
+      ]
+    },
+    "initializer_reserved_slots": 1,
+    "maxEvaluations": 10000000,
+    "maxGenerationAttempts": 1000000,
+    "maxTrainingLossAttempts": 1000000000,
+    "max_initializer_work_units": 3800,
+    "population": 24,
+    "same_rng_seed_within_pairs": true
+  },
+  "seeds": {
+    "A": [
+      202612501,
+      202612502,
+      202612503,
+      202612504
+    ],
+    "B": [
+      202612511,
+      202612512,
+      202612513,
+      202612514
+    ]
+  },
+  "study": "Time-matched public Genetik symbolic search: ordinary versus fixed rational initializer",
+  "supervised_budget": {
+    "accounting": "target program ceiling covers sixteen timed searches, freeze, independent assessment, aggregation, verification, and 8-second-per-run supervisor allowance. Cumulative 3,200-second ceilings also include all preserved synthetic qualification attempts and Release builds.",
+    "cumulative_study_cpu_ceiling_seconds": 3200,
+    "cumulative_study_wall_ceiling_seconds": 3200,
+    "program_id": "rational-seeded-time-matched-targets-20261204-v1",
+    "program_invocations": 22,
+    "target_program_cpu_ceiling_seconds": 2300,
+    "target_program_wall_ceiling_seconds": 2300,
+    "target_search_launches": 16
+  },
+  "tasks": {
+    "A": {
+      "description": "fresh noiseless pole-free rational function",
+      "domain": [
+        -1,
+        1
+      ],
+      "formula": "(0.71 - 0.23*x + 0.11*x^2)/(1.35 + 0.17*x + 0.08*x^2)"
+    },
+    "B": {
+      "description": "fresh noiseless rational plus sinusoidal function",
+      "domain": [
+        -1,
+        1
+      ],
+      "formula": "(0.39 + 0.22*x)/(1.45 + 0.13*x^2) + 0.37*sin(1.45*x)"
+    }
+  }
+}

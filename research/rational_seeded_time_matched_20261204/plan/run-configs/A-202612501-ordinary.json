@@ -1,0 +1,9 @@
+{
+  "arm": "ordinary",
+  "binary": "/home/karlphillip/workspaces/Genetik-rational-seeded-time-matched-20261204/out/rational-seeded-time-matched-20261204/search_adapter",
+  "initializer_work": 3800,
+  "max_evaluations": 10000000,
+  "max_loss_attempts": 1000000000,
+  "seed": 202612501,
+  "training_csv": "/home/karlphillip/workspaces/Genetik-rational-seeded-time-matched-20261204/research/rational_seeded_time_matched_20261204/inputs/task-A-training.csv"
+}

@@ -1,0 +1,19 @@
+{
+  "package": "/home/karlphillip/workspaces/Genetik-rational-seeded-time-matched-20261204/research/rational_seeded_time_matched_20261204/frozen",
+  "score_a_run_id": "score-A",
+  "score_b_run_id": "score-B",
+  "seeds": {
+    "A": [
+      202612501,
+      202612502,
+      202612503,
+      202612504
+    ],
+    "B": [
+      202612511,
+      202612512,
+      202612513,
+      202612514
+    ]
+  }
+}

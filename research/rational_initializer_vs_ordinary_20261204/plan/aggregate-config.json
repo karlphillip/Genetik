@@ -1,0 +1,19 @@
+{
+  "package": "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/frozen",
+  "score_a_run_id": "score-A",
+  "score_b_run_id": "score-B",
+  "seeds": {
+    "A": [
+      202612401,
+      202612402,
+      202612403,
+      202612404
+    ],
+    "B": [
+      202612411,
+      202612412,
+      202612413,
+      202612414
+    ]
+  }
+}

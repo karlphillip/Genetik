@@ -1,0 +1,10 @@
+bounded_dispatch_error=seeded synthetic search exited 2: adapter_error=initial expression is outside the configured grammar
+
+Traceback (most recent call last):
+  File "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/source/bounded_dispatch.py", line 180, in <module>
+    try: main()
+         ^^^^^^
+  File "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/source/bounded_dispatch.py", line 50, in main
+    raise RuntimeError(f"{arm} synthetic search exited {child.returncode}: {child.stderr.decode(errors='replace')}")
+RuntimeError: seeded synthetic search exited 2: adapter_error=initial expression is outside the configured grammar
+

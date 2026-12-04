@@ -1,0 +1,159 @@
+{
+  "artifacts": [
+    {
+      "id": "preflight-config",
+      "path": "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/rehearsal/qualification-v2/preflight-config.json",
+      "role": "preflight-input",
+      "sha256": "018689eac72e0caf286d535d4ed20a935b4f06a9f0b60f06aad849ed84e53510"
+    },
+    {
+      "id": "synthetic-training",
+      "path": "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/rehearsal/synthetic-training.csv",
+      "role": "preflight-input",
+      "sha256": "67b86c778f599864c9079e64da6b35960153869131c30dd1a26086b605f10c27"
+    },
+    {
+      "id": "synthetic-heldout",
+      "path": "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/rehearsal/synthetic-heldout.csv",
+      "role": "preflight-input",
+      "sha256": "c5106fcd08a6de94b796d26dd19bd853637abcc38fe37d04121cf384875211bb"
+    },
+    {
+      "id": "source-adapter",
+      "path": "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/source/search_adapter.cpp",
+      "role": "source",
+      "sha256": "522d97056796a66270e7972b23093ed961610691ee031477fce76f87f20e440b"
+    },
+    {
+      "id": "source-dispatch",
+      "path": "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/source/bounded_dispatch.py",
+      "role": "source",
+      "sha256": "9ed822280d8214f38a8c3342ba8d6fa0baf296155e68a81f7a19f79af2e40d7c"
+    },
+    {
+      "id": "source-assessor",
+      "path": "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/source/assessor.py",
+      "role": "assessor",
+      "sha256": "bf85925c55d6e8b36e88b6d46b818d0257306bd570a7d907e3b1be35b6b3b215"
+    },
+    {
+      "id": "ordinary-config",
+      "path": "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/rehearsal/qualification-v2/ordinary-config.json",
+      "role": "run-config",
+      "sha256": "4ef70e6ea5b60a50594be7d802f29c1f0db99a1f21ac43570f079220a115d1ac"
+    },
+    {
+      "id": "seeded-config",
+      "path": "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/rehearsal/qualification-v2/seeded-config.json",
+      "role": "run-config",
+      "sha256": "43d7e22d78eddfbc844078b16839ac171e1b94bf6c9402d970d184bb453838a6"
+    }
+  ],
+  "command": {
+    "args": [
+      "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/source/bounded_dispatch.py",
+      "qualification-v2"
+    ],
+    "environment": {
+      "LANG": "C",
+      "LC_ALL": "C",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0"
+    },
+    "executable": "/usr/bin/python3",
+    "runtime_files": [
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/source/bounded_dispatch.py",
+        "sha256": "9ed822280d8214f38a8c3342ba8d6fa0baf296155e68a81f7a19f79af2e40d7c"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/source/assessor.py",
+        "sha256": "bf85925c55d6e8b36e88b6d46b818d0257306bd570a7d907e3b1be35b6b3b215"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/out/rational-initializer-vs-ordinary-20261204/genetik-search",
+        "sha256": "9d9946bf4112a8b1570ad02903a82f5278081295db9f47f5fe1c25b164cc0a8e"
+      }
+    ],
+    "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+    "version": "CPython 3.12.3"
+  },
+  "kind": "bounded_program",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 120,
+    "max_file_bytes": 16777216,
+    "max_invocations": 2,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 246,
+    "max_total_wall_seconds": 246,
+    "max_wall_seconds": 120
+  },
+  "phase_plan": [
+    {
+      "phase_id": "preflight",
+      "run_ids": [
+        "qualification-search",
+        "qualification-scorer"
+      ]
+    },
+    {
+      "phase_id": "campaign",
+      "run_ids": []
+    },
+    {
+      "phase_id": "verification",
+      "run_ids": []
+    },
+    {
+      "phase_id": "scoring",
+      "run_ids": []
+    },
+    {
+      "phase_id": "aggregation",
+      "run_ids": []
+    },
+    {
+      "phase_id": "recovery",
+      "run_ids": []
+    }
+  ],
+  "program_budget": {
+    "ledger_dir": "/home/karlphillip/.local/state/genetik/research-process-ledgers/rational-initializer-vs-ordinary-qualification-20261204-v2",
+    "max_lifetime_cpu_seconds": 256,
+    "max_lifetime_invocations": 2,
+    "max_lifetime_wall_seconds": 276,
+    "program_id": "rational-initializer-vs-ordinary-qualification-20261204-v2"
+  },
+  "protocol_id": "rational-initializer-vs-ordinary-synthetic-qualification-v2",
+  "runs": [
+    {
+      "args": [
+        "preflight"
+      ],
+      "max_cpu_seconds": 120,
+      "max_wall_seconds": 120,
+      "phase_id": "preflight",
+      "run_id": "qualification-search",
+      "stdin_artifact": "preflight-config"
+    },
+    {
+      "args": [
+        "preflight_score",
+        "{\"heldout_csv\":\"/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/rehearsal/synthetic-heldout.csv\",\"package\":\"/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/rehearsal/qualification-v2/package\",\"preflight_run_id\":\"qualification-search\",\"training_csv\":\"/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/rehearsal/synthetic-training.csv\"}"
+      ],
+      "max_cpu_seconds": 120,
+      "max_wall_seconds": 120,
+      "phase_id": "preflight",
+      "run_id": "qualification-scorer",
+      "stdin_artifact": null
+    }
+  ],
+  "schema": 1,
+  "source_commit": "267ffb1f4ea5859f6779df3d8ebdb46cdc679475"
+}

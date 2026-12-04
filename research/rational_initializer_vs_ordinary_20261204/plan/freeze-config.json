@@ -1,0 +1,21 @@
+{
+  "package": "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/frozen",
+  "run_ids": [
+    "A-202612401-ordinary",
+    "A-202612401-seeded",
+    "B-202612411-seeded",
+    "B-202612411-ordinary",
+    "A-202612402-seeded",
+    "A-202612402-ordinary",
+    "B-202612412-ordinary",
+    "B-202612412-seeded",
+    "A-202612403-ordinary",
+    "A-202612403-seeded",
+    "B-202612413-seeded",
+    "B-202612413-ordinary",
+    "A-202612404-seeded",
+    "A-202612404-ordinary",
+    "B-202612414-ordinary",
+    "B-202612414-seeded"
+  ]
+}

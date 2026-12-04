@@ -1,0 +1,17 @@
+{
+  "frozen_winners": 16,
+  "ordinary_offers": 0,
+  "paired_outcomes": {
+    "incomplete": 0,
+    "seeded_better": 6,
+    "seeded_worse": 2,
+    "tie": 0
+  },
+  "planned_searches": 16,
+  "protocol_sha256": "99708045d104f62d3557f205e333ab03deaa84c2d139efda2a638f76fc3b0aa4",
+  "recoveries": 0,
+  "scored_rows": 16,
+  "seeded_initializer_offered_admitted": 8,
+  "status": "verified",
+  "study_plan_sha256": "274e856be87f0c2c12bcec86f455be82813ec26fb15359c5905ecabb7b606c26"
+}

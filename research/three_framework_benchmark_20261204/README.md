@@ -1,0 +1,20 @@
+# Three-framework autonomous discovery benchmark
+
+This study compares Genetik, PySR, and PyOperon on five noiseless task families with four shared seeds and includes two separately costed Genetik rational controls. The base is `8a502dad3ce5c2796ab1ff84624e1173adefe296`. The target campaign is admitted only after the frozen program's synthetic phase passes.
+
+The protocol and charge plan are in `plan/study-protocol.json`; frozen hashes and environment pins are in `plan/freeze-record.json`. The executable allowlist and write-once ledger are in `frozen-program/`. Synthetic qualification and accounting are summarized in `PRETARGET-QUALIFICATION.md`.
+
+All search adapters receive training CSVs only. Winner freezing and held-out assessment occur in later bounded phases. An on-time durable PySR HOF winner may remain available after the search process times out; late, partial, or absent files remain missing. The scorer derives input arity/order from the frozen CSV schema.
+
+Campaign commands from the worktree root:
+
+```sh
+python3 research/three_framework_benchmark_20261204/source/campaign.py \
+  --protocol-dir research/three_framework_benchmark_20261204/frozen-program --phase preflight
+python3 research/three_framework_benchmark_20261204/source/campaign.py \
+  --protocol-dir research/three_framework_benchmark_20261204/frozen-program --phase target
+python3 research/three_framework_benchmark_20261204/source/campaign.py \
+  --protocol-dir research/three_framework_benchmark_20261204/frozen-program --phase final
+python3 scripts/research_execution.py verify-program \
+  --protocol-dir research/three_framework_benchmark_20261204/frozen-program
+```

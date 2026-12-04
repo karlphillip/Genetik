@@ -1,0 +1,8 @@
+{
+  "capture_run_id": "preflight-capture-two-input",
+  "expected_expression": "x0 + x1",
+  "heldout_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/inputs/qualification-heldout.csv",
+  "kind": "schema_score",
+  "protocol_root": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/qualification-v2/frozen-program",
+  "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/inputs/qualification-training.csv"
+}

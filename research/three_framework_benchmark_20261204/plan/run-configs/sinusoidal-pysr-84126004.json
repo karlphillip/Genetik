@@ -1,0 +1,11 @@
+{
+  "framework": "PySR",
+  "graceful_stop_seconds": 100,
+  "kind": "search",
+  "output_directory": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/outputs/raw/sinusoidal-pysr-84126004/pysr",
+  "protocol_root": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/frozen-program",
+  "run_id": "sinusoidal-pysr-84126004",
+  "seed": 84126004,
+  "task": "sinusoidal",
+  "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/inputs/sinusoidal-training.csv"
+}

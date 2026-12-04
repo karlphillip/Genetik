@@ -1,0 +1,253 @@
+{
+  "artifacts": {
+    "heldout_hashes": {
+      "interaction": "6ed05df393f4fa7de637aa48a4c4c3579e93027987974018d7cd7a4ed9711bb3",
+      "mixed": "7bc0beb2802ef5c10369a959f64c8a48b79de89db35522a1a71a843970d8c939",
+      "polynomial": "3b492b957a1373f54b76227373a815f3847ac85ccf3c329562240dc7976be2a5",
+      "rational": "fead662f19d58f272d7a5d2ecfc5e1cd2c8624e7c54c20c8cf9e184b1e2d9e66",
+      "sinusoidal": "873ac1a167c1e47ed25120e60ff9a4c7325805037176676d24bd303bc3eeaae2"
+    },
+    "runtime_sha256": {
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/out/three-framework-genetik-20261204": "448d1152aaa0d1c0f1f4663028bd69e81edb94134f475ea74abd49c38b0a3e7b",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/out/three-framework-rational-control-20261204": "7fbea0c6032a018da0d8e8ad207268b0ee1a7427f7b0225eb089662ea8aff7be",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/env/environment-lock.json": "5c4a36ccf25818c3ab9fb8f94f464bed81a3b395bb7b9fcd5c088ba60d9c6a96",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/source/assess.py": "2966af52a8156e19536cd41e173447347b5bc13ac89ba80812f746ab828788ed",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/source/capture_hof.py": "6dd5790bba6774ede0ad58ee87926bed3e1b680563b9d6fb787a0b167cf3b6ec",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/source/dispatch.py": "2890c346fd04eb1febbfe77cd743953ac1a9bf9ff834152c05d735e2235beefc",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/source/run_genetik.cpp": "5854d25275b0e79cf0bc49e0a9e5b2bf2eec888e964bcba7e5c16d86599444e8",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/source/run_operon.py": "bb18c19bb94dc20d51cb16ee92ca32d0f51bf7a02af9792c4e51b5fb853e69eb",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/source/run_pysr.py": "15123798ab79ec9977c716158f0c575a02b0c3bfeb44064da12012bbcb53f27b",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/source/run_rational_control.cpp": "cfa8d13a5731a48b175f24eb6a9185bf39de98b863cbe67b6d8204b36791305a",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/julia-project-1103/Manifest.toml": "d5a286d5926b088ed4a3935c59750ab6fbedd7b57486c33cfee16c9e2605140d",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/julia-project-1103/Project.toml": "82b5f5e3878bc2035aa96730adf82354a3bee1b1950299deb489b6f31310b732",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/pyoperon-extension/pyoperon.cpython-312-aarch64-linux-gnu.so": "8cf4ae786b210cd51a30f7283dacc85b0569f4d775c03b1893bee4e269a2bd42",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/runtimes/julia-1.10.3/bin/julia": "6de6a155f05d46c105e569c41846bf2f2871da97da95da7494e751c613d01d30",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/operon/pyvenv.cfg": "6bff58b2f827678b3e51a20cbafbb25d20473410e9cf7e1144bcdbc71b5b81ce",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/pysr/pyvenv.cfg": "7e44ee7374868ba7904bfbf20f86600203d68fcb3e198adb49ec20835f4f9144",
+      "/usr/bin/python3.12": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+      "/usr/bin/taskset": "ddd2f16366b29b9887de9185059ceb085fa3fd3952a685047255bca02d6b5c25"
+    },
+    "source_sha256": {
+      "source/assess.py": "2966af52a8156e19536cd41e173447347b5bc13ac89ba80812f746ab828788ed",
+      "source/campaign.py": "22ec89d39249c518e35fa90c4d51de6395056e17b80fda7c668ab80591ab5c5f",
+      "source/dispatch.py": "2890c346fd04eb1febbfe77cd743953ac1a9bf9ff834152c05d735e2235beefc",
+      "source/generate_data.py": "58db8c68cf9d7efd6eaf734021e3c6cd3a42d73461a5e16920af095ca0878255",
+      "source/make_synthetic.py": "2e3d77a8e8e72debd8986ff64748f1a3a8646144e59d89b4e4242965197423c7",
+      "source/run_genetik.cpp": "5854d25275b0e79cf0bc49e0a9e5b2bf2eec888e964bcba7e5c16d86599444e8",
+      "source/run_operon.py": "bb18c19bb94dc20d51cb16ee92ca32d0f51bf7a02af9792c4e51b5fb853e69eb",
+      "source/run_pysr.py": "15123798ab79ec9977c716158f0c575a02b0c3bfeb44064da12012bbcb53f27b",
+      "source/run_rational_control.cpp": "cfa8d13a5731a48b175f24eb6a9185bf39de98b863cbe67b6d8204b36791305a"
+    },
+    "synthetic_hash": "0cad8b56663c4049a6ded604a74567dac9cf50b684439115f7718988761956e5",
+    "training_hashes": {
+      "interaction": "d9efd89df6ab65712b891dd0a234666de4c3e11a0641422b846e33de0e4476a7",
+      "mixed": "d1b1c677c81e6ccba367b6d11277a18372f467af5e1f678d99b4b17320f3d393",
+      "polynomial": "588a711fd887a8dc6443e09f56d58cec48b8dd0f18282bb6d1b893ab0dddefdd",
+      "rational": "a1a2e551d551d3f31d30bbf64cf015cb642b5303451580b06d7ddbaffcd6bf0a",
+      "sinusoidal": "0bd6c4bab1d30f36a12ed11d44a4315e1e9f0e6ddd5979138a4dd54f2ca40f44"
+    }
+  },
+  "base_sha": "8a502dad3ce5c2796ab1ff84624e1173adefe296",
+  "budget": {
+    "aggregate_charged_cpu_seconds_max": 10800,
+    "aggregate_charged_wall_seconds_max": 10800,
+    "canonical_bounded_process_ledger": "three-framework-symbolic-benchmark-20261204-v1",
+    "planned_slots": 73,
+    "planned_worst_case_cpu_seconds": 8774.0,
+    "planned_worst_case_wall_seconds": 8774.0,
+    "prior_synthetic_qualification_charged_cpu_seconds": 292.728295,
+    "prior_synthetic_qualification_charged_wall_seconds": 264.2948984128887,
+    "reserve_remaining_seconds_each": 1733.2717049999992
+  },
+  "domains": {
+    "interaction": {
+      "x0": [
+        -1,
+        1
+      ],
+      "x1": [
+        -1,
+        1
+      ]
+    },
+    "univariate": [
+      -1,
+      1
+    ]
+  },
+  "framework_configuration": {
+    "Genetik": {
+      "candidate_fitting": "ordinary LM; 64 objective/Jacobian/iteration limits; 1,000,000 math operations; 64 loss attempts; one thread",
+      "constants": [
+        -8,
+        8
+      ],
+      "init": "ordinary random population, no supplied equation or fitter initializer",
+      "max_depth": 8,
+      "max_nodes": 25,
+      "population": 128,
+      "revision": "8a502dad3ce5c2796ab1ff84624e1173adefe296"
+    },
+    "PyOperon": {
+      "core_commit": "fad10f087c592812b1a9ecfabce669f37bf459f7",
+      "initialization_max_depth": 5,
+      "initialization_max_length": 10,
+      "max_depth": 8,
+      "max_length": 25,
+      "optimizer": "LM 10 iterations; local_search_probability=1; lamarckian_probability=1; serial one thread",
+      "pool": 128,
+      "population": 128,
+      "version": "0.6.2"
+    },
+    "PySR": {
+      "constant_optimizer": "BFGS; 2 restarts; 10,000 function calls; optimize probability 0.14; serial deterministic; one Julia thread",
+      "julia_version": "1.10.3",
+      "maxdepth": 8,
+      "maxsize": 25,
+      "population_size": 64,
+      "populations": 1,
+      "version": "2.7.2"
+    }
+  },
+  "framework_order_rule": "Within each seed, task order alternates forward/reverse; framework start rotates by seed index plus fixed task index. Exact order is in this protocol runs list.",
+  "process_and_cache_policy": {
+    "export_window_seconds": 20,
+    "graceful_internal_stop_request_seconds_from_same_clock": 100,
+    "one_cpu_core_affinity": 0,
+    "outer_deadline_from_dispatch_process_start": 120,
+    "package_cache_policy": "common installed dependencies and Julia depot reused; warmed only by unrelated synthetic rehearsals before target searches; no per-task fit/model cache reuse; each run has a unique PySR output directory",
+    "per_run_process_is_fresh": true,
+    "python_julia_operon_environments": "pinned D7 environments recorded by exact binary/source hashes",
+    "run_order_cache": "synthetic qualification first, then all target arms interleaved as frozen; no framework-specific warm-up on target data",
+    "tree_limits": "bounded program, 120s process-tree CPU and wall max, 12 GiB address-space cap"
+  },
+  "rational_controls": {
+    "count": 2,
+    "denominator_degree_ceiling": 2,
+    "framework": "Genetik deterministic rational fitter",
+    "numerator_degree_ceiling": 2,
+    "outer_cpu_wall_seconds": 60,
+    "population_inclusion": false,
+    "separately_costed": true,
+    "tasks": [
+      "rational",
+      "mixed"
+    ]
+  },
+  "run_order": [
+    "polynomial-genetik-84126001",
+    "polynomial-pysr-84126001",
+    "polynomial-pyoperon-84126001",
+    "rational-pysr-84126001",
+    "rational-pyoperon-84126001",
+    "rational-genetik-84126001",
+    "sinusoidal-pyoperon-84126001",
+    "sinusoidal-genetik-84126001",
+    "sinusoidal-pysr-84126001",
+    "mixed-genetik-84126001",
+    "mixed-pysr-84126001",
+    "mixed-pyoperon-84126001",
+    "interaction-pysr-84126001",
+    "interaction-pyoperon-84126001",
+    "interaction-genetik-84126001",
+    "interaction-pyoperon-84126002",
+    "interaction-genetik-84126002",
+    "interaction-pysr-84126002",
+    "mixed-pysr-84126002",
+    "mixed-pyoperon-84126002",
+    "mixed-genetik-84126002",
+    "sinusoidal-genetik-84126002",
+    "sinusoidal-pysr-84126002",
+    "sinusoidal-pyoperon-84126002",
+    "rational-pyoperon-84126002",
+    "rational-genetik-84126002",
+    "rational-pysr-84126002",
+    "polynomial-pysr-84126002",
+    "polynomial-pyoperon-84126002",
+    "polynomial-genetik-84126002",
+    "polynomial-pyoperon-84126003",
+    "polynomial-genetik-84126003",
+    "polynomial-pysr-84126003",
+    "rational-genetik-84126003",
+    "rational-pysr-84126003",
+    "rational-pyoperon-84126003",
+    "sinusoidal-pysr-84126003",
+    "sinusoidal-pyoperon-84126003",
+    "sinusoidal-genetik-84126003",
+    "mixed-pyoperon-84126003",
+    "mixed-genetik-84126003",
+    "mixed-pysr-84126003",
+    "interaction-genetik-84126003",
+    "interaction-pysr-84126003",
+    "interaction-pyoperon-84126003",
+    "interaction-pysr-84126004",
+    "interaction-pyoperon-84126004",
+    "interaction-genetik-84126004",
+    "mixed-genetik-84126004",
+    "mixed-pysr-84126004",
+    "mixed-pyoperon-84126004",
+    "sinusoidal-pyoperon-84126004",
+    "sinusoidal-genetik-84126004",
+    "sinusoidal-pysr-84126004",
+    "rational-pysr-84126004",
+    "rational-pyoperon-84126004",
+    "rational-genetik-84126004",
+    "polynomial-genetik-84126004",
+    "polynomial-pysr-84126004",
+    "polynomial-pyoperon-84126004"
+  ],
+  "seed_matrix": [
+    84126001,
+    84126002,
+    84126003,
+    84126004
+  ],
+  "selection_and_scoring": {
+    "capture": "durable equation saved by 120 seconds from launch is retained even if the process later times out; PySR exact selected HOF row is eligible only with complete export, matching identity and checksum, and conservative file-save time <=120s; late, partial and missing exports are missing and no recovery",
+    "domain_validity": "exact univariate polynomial divisor root exclusion; conservative multivariate coefficient bound, otherwise uncertain; original source divisions retained",
+    "exact_structure": "independent SymPy identity with original source-level divisor domain retained; uncertain unless proved",
+    "initializer_improvement": "for Genetik report native initializer if offered; configuration has no supplied/rational initializer",
+    "metric": "held-out RMSE divided by max(1, training-target RMS)",
+    "missing_equation": "count as no recovery in denominator of four per task/framework",
+    "paired_error_decision": "lower normalized error wins; absolute difference <=1e-12 is tie; missing participant is incomplete pair",
+    "recovery_threshold": 1e-06,
+    "winner": "framework-selected model with training loss only; no held-out rows sent to any fitter or selector"
+  },
+  "shared_operator_set": [
+    "+",
+    "-",
+    "*",
+    "/",
+    "sin"
+  ],
+  "shared_seed_across_tasks_frameworks": true,
+  "splits": {
+    "formula_location": "Only source/generate_data.py and source/assess.py; never passed to search/fit",
+    "heldout_files": {
+      "interaction": "6ed05df393f4fa7de637aa48a4c4c3579e93027987974018d7cd7a4ed9711bb3",
+      "mixed": "7bc0beb2802ef5c10369a959f64c8a48b79de89db35522a1a71a843970d8c939",
+      "polynomial": "3b492b957a1373f54b76227373a815f3847ac85ccf3c329562240dc7976be2a5",
+      "rational": "fead662f19d58f272d7a5d2ecfc5e1cd2c8624e7c54c20c8cf9e184b1e2d9e66",
+      "sinusoidal": "873ac1a167c1e47ed25120e60ff9a4c7325805037176676d24bd303bc3eeaae2"
+    },
+    "heldout_rows": 512,
+    "random_generator": "NumPy PCG64, seed 202612040419; independent draws; exact input disjointness checked",
+    "training_files": {
+      "interaction": "d9efd89df6ab65712b891dd0a234666de4c3e11a0641422b846e33de0e4476a7",
+      "mixed": "d1b1c677c81e6ccba367b6d11277a18372f467af5e1f678d99b4b17320f3d393",
+      "polynomial": "588a711fd887a8dc6443e09f56d58cec48b8dd0f18282bb6d1b893ab0dddefdd",
+      "rational": "a1a2e551d551d3f31d30bbf64cf015cb642b5303451580b06d7ddbaffcd6bf0a",
+      "sinusoidal": "0bd6c4bab1d30f36a12ed11d44a4315e1e9f0e6ddd5979138a4dd54f2ca40f44"
+    },
+    "training_rows": 128
+  },
+  "status": "synthetic qualification completed before freeze; frozen before first target launch",
+  "study": "three-framework autonomous symbolic discovery benchmark",
+  "tasks": [
+    "polynomial",
+    "rational",
+    "sinusoidal",
+    "mixed",
+    "interaction"
+  ]
+}

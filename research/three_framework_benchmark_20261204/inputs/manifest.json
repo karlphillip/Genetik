@@ -1,0 +1,85 @@
+{
+  "generator": "source/generate_data.py",
+  "numpy": "1.26.4",
+  "pcg64_seed": 202612040419,
+  "training_rows": 128,
+  "heldout_rows": 512,
+  "domain": [
+    -1,
+    1
+  ],
+  "noiseless": true,
+  "exact_binary64_inputs_disjoint": true,
+  "files": [
+    {
+      "task": "polynomial",
+      "split": "training",
+      "rows": 128,
+      "dimensions": 1,
+      "sha256": "588a711fd887a8dc6443e09f56d58cec48b8dd0f18282bb6d1b893ab0dddefdd"
+    },
+    {
+      "task": "polynomial",
+      "split": "heldout",
+      "rows": 512,
+      "dimensions": 1,
+      "sha256": "3b492b957a1373f54b76227373a815f3847ac85ccf3c329562240dc7976be2a5"
+    },
+    {
+      "task": "rational",
+      "split": "training",
+      "rows": 128,
+      "dimensions": 1,
+      "sha256": "a1a2e551d551d3f31d30bbf64cf015cb642b5303451580b06d7ddbaffcd6bf0a"
+    },
+    {
+      "task": "rational",
+      "split": "heldout",
+      "rows": 512,
+      "dimensions": 1,
+      "sha256": "fead662f19d58f272d7a5d2ecfc5e1cd2c8624e7c54c20c8cf9e184b1e2d9e66"
+    },
+    {
+      "task": "sinusoidal",
+      "split": "training",
+      "rows": 128,
+      "dimensions": 1,
+      "sha256": "0bd6c4bab1d30f36a12ed11d44a4315e1e9f0e6ddd5979138a4dd54f2ca40f44"
+    },
+    {
+      "task": "sinusoidal",
+      "split": "heldout",
+      "rows": 512,
+      "dimensions": 1,
+      "sha256": "873ac1a167c1e47ed25120e60ff9a4c7325805037176676d24bd303bc3eeaae2"
+    },
+    {
+      "task": "mixed",
+      "split": "training",
+      "rows": 128,
+      "dimensions": 1,
+      "sha256": "d1b1c677c81e6ccba367b6d11277a18372f467af5e1f678d99b4b17320f3d393"
+    },
+    {
+      "task": "mixed",
+      "split": "heldout",
+      "rows": 512,
+      "dimensions": 1,
+      "sha256": "7bc0beb2802ef5c10369a959f64c8a48b79de89db35522a1a71a843970d8c939"
+    },
+    {
+      "task": "interaction",
+      "split": "training",
+      "rows": 128,
+      "dimensions": 2,
+      "sha256": "d9efd89df6ab65712b891dd0a234666de4c3e11a0641422b846e33de0e4476a7"
+    },
+    {
+      "task": "interaction",
+      "split": "heldout",
+      "rows": 512,
+      "dimensions": 2,
+      "sha256": "6ed05df393f4fa7de637aa48a4c4c3579e93027987974018d7cd7a4ed9711bb3"
+    }
+  ]
+}

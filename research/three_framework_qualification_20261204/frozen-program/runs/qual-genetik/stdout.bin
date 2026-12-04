@@ -1,0 +1,1 @@
+{"adapter_error": "no valid JSON model export", "adapter_exit_code": 2, "adapter_stdout_tail": "", "capture_elapsed_seconds": 0.005603928933851421, "equation_saved_before_outer_deadline": false, "expression": null, "framework": "Genetik", "process_tree_startup_seconds": null, "run_id": "qual-genetik", "seed": 74012001, "task": "synthetic_sinusoid"}

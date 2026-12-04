@@ -1,0 +1,350 @@
+{
+  "artifacts": [
+    {
+      "id": "src-dispatch",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/source/dispatch.py",
+      "role": "source",
+      "sha256": "4604122981a651897637ed377c25759d9d62f65acaa7fc00921accb950214fac"
+    },
+    {
+      "id": "src-assess",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/source/assess.py",
+      "role": "source",
+      "sha256": "ae96c7f7d0f0b0a7eb1adb77a759b8c77932c76f1ff825101ad4eea7b2ad1ed0"
+    },
+    {
+      "id": "src-run_pysr",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/source/run_pysr.py",
+      "role": "source",
+      "sha256": "15123798ab79ec9977c716158f0c575a02b0c3bfeb44064da12012bbcb53f27b"
+    },
+    {
+      "id": "src-prepare_package",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/source/prepare_package.py",
+      "role": "source",
+      "sha256": "c345ae0e991817f77a57bc21b778d0c0af71dbffcd9f085e16950726b7168d62"
+    },
+    {
+      "id": "src-environment-lock",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/environment-lock.json",
+      "role": "source",
+      "sha256": "507c3eaffa7ea45e88bc22fd066642410307a510ae7759cc7fc3e585daa04815"
+    },
+    {
+      "id": "src-manifest",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/inputs/manifest.json",
+      "role": "source",
+      "sha256": "2e73441784cf757652ce659f0c0f8bd99b2e35a9b0fd600fe132a3579bcecd14"
+    },
+    {
+      "id": "data-sinusoid-training",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/inputs/sinusoid-training.csv",
+      "role": "training",
+      "sha256": "4553f478d9f6e53019d3929bbba0c21ff0cf6efb247d2dbd9ab72a397394dc9a"
+    },
+    {
+      "id": "data-sinusoid-heldout",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/inputs/sinusoid-heldout.csv",
+      "role": "assessment",
+      "sha256": "1e46643a161ebdd42ea6834d48540bcc02b9cd0e20f59c0bc4579e797b812f5e"
+    },
+    {
+      "id": "data-rational-training",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/inputs/rational-training.csv",
+      "role": "training",
+      "sha256": "a3d14b957c0e3643a5a5518cc0ffa45071995da2780d61505d92c3746f4682c4"
+    },
+    {
+      "id": "data-rational-heldout",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/inputs/rational-heldout.csv",
+      "role": "assessment",
+      "sha256": "1d3a9e74fbcb065974085d778e46ee3f8af668a12f612338651eab131e8bd32e"
+    },
+    {
+      "id": "cfg-qual-genetik",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/plan/run-configs/qual-genetik.json",
+      "role": "run-config",
+      "sha256": "59d7fd5e553216f67e2bbe54d367566ed4e90222f4e3f830295432395bfead71"
+    },
+    {
+      "id": "cfg-qual-pysr-full-duration",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/plan/run-configs/qual-pysr-full-duration.json",
+      "role": "run-config",
+      "sha256": "b22d6c01f545759c6ee3eae4b110d9508f8f99e27554bade1154e1281cc94668"
+    },
+    {
+      "id": "cfg-qual-pyoperon",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/plan/run-configs/qual-pyoperon.json",
+      "role": "run-config",
+      "sha256": "997c50487cc7d55886eff7ce98f9d61c4e587cecc2a2d7e75f444955157a4f3c"
+    },
+    {
+      "id": "cfg-qual-rational-control",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/plan/run-configs/qual-rational-control.json",
+      "role": "run-config",
+      "sha256": "6dc1658d474e2015c7fac87f3a22e39c4cd1fe84785b9ee8c5a07c87ee63fda0"
+    },
+    {
+      "id": "cfg-qual-semantic-cases",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/plan/run-configs/qual-semantic-cases.json",
+      "role": "run-config",
+      "sha256": "3aa2c5ec90e54a550759e95186c7ef92cf16436f34ed8e4ae12bc7b59a1d11a9"
+    },
+    {
+      "id": "cfg-qual-capture-boundaries",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/plan/run-configs/qual-capture-boundaries.json",
+      "role": "run-config",
+      "sha256": "dddf53bdf6c8e22c4436f42cb8ade55b26326cf91640afe5319d602be9a34b3c"
+    },
+    {
+      "id": "cfg-qual-negative-missing-export",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/plan/run-configs/qual-negative-missing-export.json",
+      "role": "run-config",
+      "sha256": "792617e4db72f8a4734a693b76779b0292dc426fce2bd50041b5dc488d40965d"
+    },
+    {
+      "id": "cfg-qual-freeze-v4",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/plan/run-configs/qual-freeze-v4.json",
+      "role": "run-config",
+      "sha256": "3ead16f386d2fca97eb9ccc11f63fc1a2dd2fdd6f06c7fa811db659547659df5"
+    },
+    {
+      "id": "cfg-qual-score-v4",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/plan/run-configs/qual-score-v4.json",
+      "role": "run-config",
+      "sha256": "bca4906f9f86168a2573306a0b8598aefb277130806907be58d44ff8588623d6"
+    },
+    {
+      "id": "cfg-qual-aggregate-v4",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/plan/run-configs/qual-aggregate-v4.json",
+      "role": "run-config",
+      "sha256": "d66fac7037b4289856e7baf5ee8446a996aafd2d8b274408db5fe5e6987c27a4"
+    },
+    {
+      "id": "cfg-qual-verify-v4",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/plan/run-configs/qual-verify-v4.json",
+      "role": "run-config",
+      "sha256": "c1ec5a6e08d627d753fae683df94d7601839123c24cff8762b92cc4e7b1153a5"
+    }
+  ],
+  "command": {
+    "args": [
+      "-c",
+      "0",
+      "/usr/bin/python3",
+      "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/source/dispatch.py"
+    ],
+    "environment": {
+      "HOME": "/home/karlphillip",
+      "JULIA_CPU_THREADS": "1",
+      "JULIA_DEPOT_PATH": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/julia-depot",
+      "JULIA_NUM_THREADS": "1",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHON_JULIACALL_THREADS": "1",
+      "PYTHON_JULIAPKG_EXE": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/runtimes/julia-1.10.3/bin/julia",
+      "PYTHON_JULIAPKG_PROJECT": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/julia-project-1103"
+    },
+    "executable": "/usr/bin/taskset",
+    "runtime_files": [
+      {
+        "path": "/usr/bin/python3.12",
+        "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1"
+      },
+      {
+        "path": "/usr/bin/taskset",
+        "sha256": "ddd2f16366b29b9887de9185059ceb085fa3fd3952a685047255bca02d6b5c25"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/source/dispatch.py",
+        "sha256": "4604122981a651897637ed377c25759d9d62f65acaa7fc00921accb950214fac"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/source/assess.py",
+        "sha256": "ae96c7f7d0f0b0a7eb1adb77a759b8c77932c76f1ff825101ad4eea7b2ad1ed0"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/source/run_pysr.py",
+        "sha256": "15123798ab79ec9977c716158f0c575a02b0c3bfeb44064da12012bbcb53f27b"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/runtimes/julia-1.10.3/bin/julia",
+        "sha256": "6de6a155f05d46c105e569c41846bf2f2871da97da95da7494e751c613d01d30"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/julia-project-1103/Project.toml",
+        "sha256": "82b5f5e3878bc2035aa96730adf82354a3bee1b1950299deb489b6f31310b732"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/julia-project-1103/Manifest.toml",
+        "sha256": "d5a286d5926b088ed4a3935c59750ab6fbedd7b57486c33cfee16c9e2605140d"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/environment-lock.json",
+        "sha256": "507c3eaffa7ea45e88bc22fd066642410307a510ae7759cc7fc3e585daa04815"
+      }
+    ],
+    "sha256": "ddd2f16366b29b9887de9185059ceb085fa3fd3952a685047255bca02d6b5c25",
+    "version": "taskset single-core; Python bounded dispatcher"
+  },
+  "kind": "bounded_program",
+  "limits": {
+    "max_address_space_bytes": 12884901888,
+    "max_cpu_seconds": 120,
+    "max_file_bytes": 1073741824,
+    "max_invocations": 11,
+    "max_output_bytes": 16777216,
+    "max_stdin_bytes": 65536,
+    "max_total_cpu_seconds": 1800,
+    "max_total_wall_seconds": 1800,
+    "max_wall_seconds": 120
+  },
+  "phase_plan": [
+    {
+      "phase_id": "preflight",
+      "run_ids": [
+        "qual-genetik",
+        "qual-pysr-full-duration",
+        "qual-pyoperon",
+        "qual-rational-control",
+        "qual-semantic-cases",
+        "qual-capture-boundaries",
+        "qual-negative-missing-export"
+      ]
+    },
+    {
+      "phase_id": "campaign",
+      "run_ids": []
+    },
+    {
+      "phase_id": "verification",
+      "run_ids": [
+        "qual-freeze-v4"
+      ]
+    },
+    {
+      "phase_id": "scoring",
+      "run_ids": [
+        "qual-score-v4"
+      ]
+    },
+    {
+      "phase_id": "aggregation",
+      "run_ids": [
+        "qual-aggregate-v4"
+      ]
+    },
+    {
+      "phase_id": "recovery",
+      "run_ids": [
+        "qual-verify-v4"
+      ]
+    }
+  ],
+  "program_budget": {
+    "ledger_dir": "/home/karlphillip/.local/state/genetik/research-process-ledgers/three-framework-synthetic-qualification-20261204-v5",
+    "max_lifetime_cpu_seconds": 1800,
+    "max_lifetime_invocations": 11,
+    "max_lifetime_wall_seconds": 1800,
+    "program_id": "three-framework-synthetic-qualification-20261204-v5"
+  },
+  "protocol_id": "three-framework-synthetic-qualification-20261204-v5",
+  "runs": [
+    {
+      "max_cpu_seconds": 20,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 20,
+      "phase_id": "preflight",
+      "run_id": "qual-genetik",
+      "stdin_artifact": "cfg-qual-genetik"
+    },
+    {
+      "max_cpu_seconds": 120,
+      "max_supervisor_cpu_seconds": 8,
+      "max_wall_seconds": 120,
+      "phase_id": "preflight",
+      "run_id": "qual-pysr-full-duration",
+      "stdin_artifact": "cfg-qual-pysr-full-duration"
+    },
+    {
+      "max_cpu_seconds": 20,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 20,
+      "phase_id": "preflight",
+      "run_id": "qual-pyoperon",
+      "stdin_artifact": "cfg-qual-pyoperon"
+    },
+    {
+      "max_cpu_seconds": 20,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 20,
+      "phase_id": "preflight",
+      "run_id": "qual-rational-control",
+      "stdin_artifact": "cfg-qual-rational-control"
+    },
+    {
+      "max_cpu_seconds": 20,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 20,
+      "phase_id": "preflight",
+      "run_id": "qual-semantic-cases",
+      "stdin_artifact": "cfg-qual-semantic-cases"
+    },
+    {
+      "max_cpu_seconds": 20,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 20,
+      "phase_id": "preflight",
+      "run_id": "qual-capture-boundaries",
+      "stdin_artifact": "cfg-qual-capture-boundaries"
+    },
+    {
+      "max_cpu_seconds": 20,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 20,
+      "phase_id": "preflight",
+      "run_id": "qual-negative-missing-export",
+      "stdin_artifact": "cfg-qual-negative-missing-export"
+    },
+    {
+      "max_cpu_seconds": 30,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 30,
+      "phase_id": "verification",
+      "run_id": "qual-freeze-v4",
+      "stdin_artifact": "cfg-qual-freeze-v4"
+    },
+    {
+      "max_cpu_seconds": 30,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 30,
+      "phase_id": "scoring",
+      "run_id": "qual-score-v4",
+      "stdin_artifact": "cfg-qual-score-v4"
+    },
+    {
+      "max_cpu_seconds": 20,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 20,
+      "phase_id": "aggregation",
+      "run_id": "qual-aggregate-v4",
+      "stdin_artifact": "cfg-qual-aggregate-v4"
+    },
+    {
+      "max_cpu_seconds": 20,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 20,
+      "phase_id": "recovery",
+      "run_id": "qual-verify-v4",
+      "stdin_artifact": "cfg-qual-verify-v4"
+    }
+  ],
+  "schema": 1,
+  "source_commit": "d5b637a839cdc27a0ca423839a07da0abfb0f66a"
+}

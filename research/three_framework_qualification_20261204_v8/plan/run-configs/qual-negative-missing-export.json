@@ -1,0 +1,10 @@
+{
+  "expected_run_ids": [
+    "qual-genetik",
+    "qual-pysr-full-duration",
+    "qual-pyoperon",
+    "qual-rational-control"
+  ],
+  "kind": "negative_missing_export_regression",
+  "protocol_root": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v8/frozen-program"
+}

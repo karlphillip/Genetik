@@ -1,0 +1,2 @@
+/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/pysr/lib/python3.12/site-packages/pysr/julia_import.py:53: UserWarning: PYTHON_JULIACALL_THREADS environment variable is set to something other than 'auto', so PySR was not able to set it. You may wish to set it to `'auto'` for full use of your CPU.
+  warnings.warn(

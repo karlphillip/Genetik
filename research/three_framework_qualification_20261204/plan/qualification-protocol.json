@@ -1,0 +1,192 @@
+{
+  "base_sha": "d5b637a839cdc27a0ca423839a07da0abfb0f66a",
+  "budget": {
+    "max_total_each_seconds": 1800,
+    "runs": 10,
+    "worst_case_charged_cpu_seconds": 610,
+    "worst_case_charged_wall_seconds": 590
+  },
+  "deadline_policy": {
+    "PyOperon_max_time": "integer floor of remaining seconds at fit start",
+    "graceful_stop_seconds": 100,
+    "long_search_supervisor_cpu_seconds": 8,
+    "outer_seconds": 120,
+    "process_launch_clock": true
+  },
+  "framework_runs": [
+    {
+      "framework": "Genetik",
+      "graceful_stop_seconds": 100,
+      "method": "ordinary_search",
+      "output_directory": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204/outputs/raw/qual-genetik",
+      "run_id": "qual-genetik",
+      "seed": 74012001,
+      "task": "synthetic_sinusoid",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204/inputs/sinusoid-training.csv"
+    },
+    {
+      "framework": "PySR",
+      "graceful_stop_seconds": 100,
+      "method": "ordinary_search",
+      "output_directory": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204/outputs/raw/qual-pysr",
+      "run_id": "qual-pysr",
+      "seed": 74012002,
+      "task": "synthetic_sinusoid",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204/inputs/sinusoid-training.csv"
+    },
+    {
+      "framework": "PyOperon",
+      "graceful_stop_seconds": 100,
+      "method": "ordinary_search",
+      "output_directory": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204/outputs/raw/qual-pyoperon",
+      "run_id": "qual-pyoperon",
+      "seed": 74012003,
+      "task": "synthetic_sinusoid",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204/inputs/sinusoid-training.csv"
+    },
+    {
+      "control_wall_seconds": 60,
+      "framework": "GenetikRationalControl",
+      "method": "specialist_control",
+      "run_id": "qual-rational-control",
+      "seed": 0,
+      "task": "synthetic_rational",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204/inputs/rational-training.csv"
+    }
+  ],
+  "inputs_sha256": {
+    "rational-heldout.csv": "eb6e942f8fa62ee73dfb8d007c1e5050036293f99db249bb3024bcfdffb5f883",
+    "rational-training.csv": "3cc400d810156b80d227a8eb02420b193ca6c530403a2c31c779bd39929ea8e3",
+    "sinusoid-heldout.csv": "dc0b4b402bce3624e70de6646585b53c3d2c60d11b5b4de64039d17298c2a5f0",
+    "sinusoid-training.csv": "6ea612779ae434b74e7787af7932bf69c72a09a5e0577aefa1f66f30091c9131"
+  },
+  "output_contract": {
+    "control_prediction_field": "public_model_predictions accepted; public_training_predictions accepted for searches",
+    "identity_fields": [
+      "run_id",
+      "task",
+      "framework",
+      "seed"
+    ],
+    "public_predictions": "must correspond to exactly that selected equation",
+    "selected_equation": "native selected equation only"
+  },
+  "qualification": "three-framework adapter, output-capture, scorer, and aggregation correctness; synthetic only",
+  "synthetic_expression_cases": [
+    {
+      "expected": [
+        0.375,
+        0.375,
+        0.375
+      ],
+      "expected_domain": "valid_no_source_divisors",
+      "expression": "0.375",
+      "name": "constant",
+      "nvar": 1,
+      "points": [
+        [
+          0.0
+        ],
+        [
+          1.0
+        ],
+        [
+          -1.0
+        ]
+      ]
+    },
+    {
+      "expected": [
+        0.0,
+        1.0,
+        -1.0
+      ],
+      "expected_domain": "valid_no_source_divisors",
+      "expression": "sin(x0)",
+      "name": "sinusoidal",
+      "nvar": 1,
+      "points": [
+        [
+          0.0
+        ],
+        [
+          1.5707963267948966
+        ],
+        [
+          -1.5707963267948966
+        ]
+      ]
+    },
+    {
+      "expected": [
+        0.0,
+        1.0,
+        1.0,
+        0.25
+      ],
+      "expected_domain": "valid_no_source_divisors",
+      "expression": "x0**2",
+      "name": "integer-power",
+      "nvar": 1,
+      "points": [
+        [
+          0.0
+        ],
+        [
+          1.0
+        ],
+        [
+          -1.0
+        ],
+        [
+          0.5
+        ]
+      ]
+    },
+    {
+      "expected": [
+        0.3333333333333333,
+        0.4,
+        0.0
+      ],
+      "expected_domain": "valid",
+      "expression": "(1+x0*x1)/(3+x0**2+x1**2)",
+      "name": "multivariate-rational",
+      "nvar": 2,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ]
+    },
+    {
+      "expected": [
+        1.0,
+        1.0
+      ],
+      "expected_domain": "invalid",
+      "expression": "(x0-x1)/(x0-x1)",
+      "name": "multivariate-rational-source-hole",
+      "nvar": 2,
+      "points": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "packages": [
+    {
+      "charged_cpu_seconds": 8.078119,
+      "charged_wall_seconds": 3.150689022964798,
+      "invocations": 1,
+      "package": "v1",
+      "receipt_sha256": [
+        "93fd9159a5481dffce27efbb858fb605dfca290b60e78ac35868d71c5661459e"
+      ]
+    },
+    {
+      "charged_cpu_seconds": 334.563328,
+      "charged_wall_seconds": 359.83247936714906,
+      "invocations": 10,
+      "package": "v2",
+      "receipt_sha256": [
+        "9aafcc68f5bf6ce6aae87d24b8349926da9ccaf0cd718ae8addb6ba1942f36a7",
+        "7a05103c7e5b3185fec00d001046d46b75fc2e6958703ad6101caf4cd7954b39",
+        "6063845c0dae7f0f9df780235f6d9e02b351b0e9f0628788d12ce76f661d4ef5",
+        "bd6cff4bd797d44482ef6cd96966b5e85fa8a59c8c3059d6149322ed6670adb5",
+        "db193b6eb02b20ab1cf148f64fe47b4220898f1db3c46fec3b77b8403299331e",
+        "5019b778820a6ef7630cf04b114da668181a06ce354ced5a65804a9e02491b75",
+        "77135b650bd9293df1657b775f58f9039b2f694be4a6b96e7ada6ca44c6d5870",
+        "670ad396cce6215b62f526fe62b2d55472cf17f55795699d7054544b8dd87199",
+        "dfef55f250970a04a0530f9da3528f5321072b966a74bca5ce8aa6e035637e7c",
+        "9c949f2c62ca5bd5c841371cbfb3ad3eb4ee621d0cfc942cccec29623e64fd7d"
+      ]
+    },
+    {
+      "charged_cpu_seconds": 285.107414,
+      "charged_wall_seconds": 312.7423824117286,
+      "invocations": 10,
+      "package": "v3",
+      "receipt_sha256": [
+        "866e0e213bcee3860deba46dc0f7ff8e496087b991bb8dac862fa751df766f63",
+        "8575dab7c4c8d05d9dcd3f960e4500ebafa616f1df2730bcf2eb5277c61d0ea8",
+        "2981ab76365d813431f4bcecde9913202b6ad4811218f3a9fe051573b47a9862",
+        "65ae861ac7b3ef434e035771fe7fcfa7651fa70ac06e1036fc5cfb6dfe434b01",
+        "f1cc8bd0d6d579652f8dafec56b786806d36cef7b093d218496a3356b60b0eff",
+        "0610deb34e71696998b7175acaba26a4d02846802e9c4369799e565a03139a0b",
+        "10811a536bffc53bff9ecdc18c005b418da31170f5221cebae0a4c56055a73c2",
+        "1af1ec916a6f804346d016dcf34b586e504313433d5df0bf8134bbfd13fcd1b4",
+        "5c49d46f488d865459cf198fde96f2c88511eda23e7e7ed7b073aa7ecca69071",
+        "84df0d49b80e92d2eaaa1356494203f73fb0f50531cc2747843d860c0ca90a88"
+      ]
+    },
+    {
+      "charged_cpu_seconds": 3.25292,
+      "charged_wall_seconds": 3.364085175911896,
+      "invocations": 1,
+      "package": "v4",
+      "receipt_sha256": [
+        "1296597ff04e3bc4eeebdd94de4024e178a9c9b18205d14593301951c476450a"
+      ]
+    },
+    {
+      "charged_cpu_seconds": 131.081448,
+      "charged_wall_seconds": 126.20319056499284,
+      "invocations": 2,
+      "package": "v5",
+      "receipt_sha256": [
+        "9f3488838160bb3723f5ee68d7fa9b617e0f5fb283d09ec5487481dc138c66c4",
+        "b5c5d7ef0e6c1592c76d792bfd4fc51fb943c570b7d09efe3ae1ed442439097d"
+      ]
+    },
+    {
+      "charged_cpu_seconds": 6.966329999999999,
+      "charged_wall_seconds": 7.222297418047674,
+      "invocations": 2,
+      "package": "v6",
+      "receipt_sha256": [
+        "8bbd6d30816f9287b058e760d8932d9b86344b55a6a243ec92cbc1a844eb6348",
+        "1208cd63c877a05ae94ebebf87ae66f60f6540157495c009fafe948b9d06455c"
+      ]
+    },
+    {
+      "charged_cpu_seconds": 61.977768,
+      "charged_wall_seconds": 63.48739325103816,
+      "invocations": 9,
+      "package": "v7",
+      "receipt_sha256": [
+        "b872a8efda1238b283620ce37d5522741d2b4fed7d7acc6096af4a662c3b628f",
+        "4e071e3f2fa0c26c0fa7c21da26aead5f09e87846798b6d9300839f38f380706",
+        "2e09323ddf14f92cff16b1c56ee5eeb9321eba996d2639b857ff5a685db0d594",
+        "1870d55729c49fdcb7b95c401007497d2a3c6f24fc17de3ba305ffbb915a5da9",
+        "3b980f4489feea46d2d5e7594e2342978ecee998cb3e7aa87c72542e0cf25917",
+        "6415f9ceb956cf429802777780ef41ee78a59993aa262272b3dd2636ac4212da",
+        "1741b3b7c9b6652966c710d34cfe84c824ad4e71b50905c8f2781b71ede15cc2",
+        "f9729eba928b1a0c0b9078795ee2c8775fb697e90ee728a37481dda925d2e097",
+        "ac2e44addf0361703721f2bd4ed0af4bfdb1acbf99728904073b9ac16ad6bd4c"
+      ]
+    },
+    {
+      "charged_cpu_seconds": 41.147384,
+      "charged_wall_seconds": 43.39058365195524,
+      "invocations": 11,
+      "package": "v8",
+      "receipt_sha256": [
+        "b3deef4ebb47f2ec0435c2ddc916eeec96c4266f66c0ec839a187913ffdcb903",
+        "ab7f18c7e70b1712ae7bf993caec0dfc6b7b090014f3a1c02c14082fab82ef23",
+        "79ee462a2d0fb23731606df785123ddffcaa74109f34c6657b4d081d000264b0",
+        "712343b8597a5ad516b101122d8e2008b354b71e99c2aebc600cbb1664f4863e",
+        "aaa2a681615e18c1e931874a13cc4f9f9fd4cf2c2904c49af594c60bd9384f4f",
+        "cfd921a3f578462ae5d1f35821c6ca821cdefd53e833efd1ae107cc48d0ceb59",
+        "952054992f93937bfd6911c958be9a349db02a2b7599f883f238bdc3e347459a",
+        "7216dce936807f609de8bdca8d7e52ce36e5a2f415c3112b0d90e74ff815c224",
+        "0b50c7ea64b664dc037130ae967707565f2eecb6a0e2c7c984eceda16b2d6cea",
+        "464920e039d23a51b70c0e90f2e440e0738f85c99aa6502d7288494484a85700",
+        "e6ab1422bd5565419f2530fd43e6b48e1d9d571b3b92a6fd57422af94215b607"
+      ]
+    }
+  ],
+  "scope": "all bounded process-package attempts v1-v8; earlier unbounded rehearsal excluded",
+  "total_charged_cpu_seconds": 872.174711,
+  "total_charged_wall_seconds": 919.3931008637883,
+  "total_invocations": 46,
+  "unbounded_rehearsal_cpu": "unknown; no process-tree CPU receipt",
+  "unbounded_rehearsal_seconds": 77.252
+}

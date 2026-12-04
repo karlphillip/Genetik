@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Build a small, synthetic-only bounded qualification package."""
+import hashlib,json,os,platform,sys
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[3];STUDY=ROOT/'research/three_framework_qualification_20261204_v3';BASE='d5b637a839cdc27a0ca423839a07da0abfb0f66a'
+PY='/usr/bin/python3';TASKSET='/usr/bin/taskset';PYSR='/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/pysr/bin/python';OPERON='/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/operon/bin/python';JULIA='/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/runtimes/julia-1.10.3/bin/julia';JPROJ='/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/julia-project-1103';JDEPOT='/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/julia-depot';EXT='/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/pyoperon-extension/pyoperon.cpython-312-aarch64-linux-gnu.so'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def dump(p,v):Path(p).parent.mkdir(parents=True,exist_ok=True);Path(p).write_text(json.dumps(v,indent=2,sort_keys=True)+'\n')
+def main():
+    (STUDY/'plan/run-configs').mkdir(parents=True,exist_ok=True);art=[];runs=[];phase={k:[] for k in ('preflight','campaign','verification','scoring','aggregation','recovery')}
+    def artifact(i,p,role):art.append({'id':i,'path':str(Path(p).resolve()),'role':role,'sha256':sha(p)})
+    sources=['source/dispatch.py','source/assess.py','source/run_genetik.cpp','source/run_pysr.py','source/run_operon.py','source/run_rational_control.cpp','source/generate_inputs.py','source/prepare_package.py']
+    for s in sources:artifact('src-'+Path(s).stem,STUDY/s,'source')
+    artifact('environment-lock',STUDY/'environment-lock.json','source')
+    artifact('input-manifest',STUDY/'inputs/manifest.json','source')
+    for name in ('sinusoid-training.csv','rational-training.csv'):artifact('train-'+name.split('-')[0],STUDY/'inputs'/name,'training')
+    for name in ('sinusoid-heldout.csv','rational-heldout.csv'):artifact('held-'+name.split('-')[0],STUDY/'inputs'/name,'assessment')
+    cases=[
+      {'name':'constant','expression':'0.375','nvar':1,'points':[[0.0],[1.0],[-1.0]],'expected':[0.375,0.375,0.375],'expected_domain':'valid_no_source_divisors'},
+      {'name':'sinusoidal','expression':'sin(x0)','nvar':1,'points':[[0.0],[1.5707963267948966],[-1.5707963267948966]],'expected':[0.0,1.0,-1.0],'expected_domain':'valid_no_source_divisors'},
+      {'name':'integer-power','expression':'x0**2','nvar':1,'points':[[0.0],[1.0],[-1.0],[0.5]],'expected':[0.0,1.0,1.0,0.25],'expected_domain':'valid_no_source_divisors'},
+      {'name':'multivariate-rational','expression':'(1+x0*x1)/(3+x0**2+x1**2)','nvar':2,'points':[[0,0],[1,1],[-1,1]],'expected':[1/3,0.4,0.0],'expected_domain':'valid'},
+      {'name':'multivariate-rational-source-hole','expression':'(x0-x1)/(x0-x1)','nvar':2,'points':[[1,0],[0,1]],'expected':[1.0,1.0],'expected_domain':'invalid'},
+    ]
+    expected=[
+      {'run_id':'qual-genetik','task':'synthetic_sinusoid','framework':'Genetik','seed':74012001,'method':'ordinary_search','training_path':str((STUDY/'inputs/sinusoid-training.csv').resolve()),'output_directory':str((STUDY/'outputs/raw/qual-genetik').resolve()),'graceful_stop_seconds':100},
+      {'run_id':'qual-pysr','task':'synthetic_sinusoid','framework':'PySR','seed':74012002,'method':'ordinary_search','training_path':str((STUDY/'inputs/sinusoid-training.csv').resolve()),'output_directory':str((STUDY/'outputs/raw/qual-pysr').resolve()),'graceful_stop_seconds':100},
+      {'run_id':'qual-pyoperon','task':'synthetic_sinusoid','framework':'PyOperon','seed':74012003,'method':'ordinary_search','training_path':str((STUDY/'inputs/sinusoid-training.csv').resolve()),'output_directory':str((STUDY/'outputs/raw/qual-pyoperon').resolve()),'graceful_stop_seconds':100},
+      {'run_id':'qual-rational-control','task':'synthetic_rational','framework':'GenetikRationalControl','seed':0,'method':'specialist_control','training_path':str((STUDY/'inputs/rational-training.csv').resolve()),'control_wall_seconds':60},
+    ]
+    def add(rid,phase_id,conf,cpu,wall,sup=8):
+        conf['protocol_root']=str((STUDY/'frozen-program').resolve());confpath=STUDY/'plan/run-configs'/f'{rid}.json';dump(confpath,conf);aid='cfg-'+rid;artifact(aid,confpath,'run-config');runs.append({'run_id':rid,'phase_id':phase_id,'stdin_artifact':aid,'max_cpu_seconds':cpu,'max_wall_seconds':wall,'max_supervisor_cpu_seconds':sup});phase[phase_id].append(rid)
+    for item in expected:add(item['run_id'],'preflight',{'kind':'qualification_search' if item['method']=='ordinary_search' else 'control',**item},120 if item['method']=='ordinary_search' else 60,120 if item['method']=='ordinary_search' else 60)
+    add('qual-semantic-cases','preflight',{'kind':'semantic_cases','cases':cases},20,20,3)
+    add('qual-capture-boundaries','preflight',{'kind':'capture_boundary_cases','deadline_seconds':120},20,20,3)
+    frozen=STUDY/'outputs/frozen-winners.jsonl';scores=STUDY/'outputs/assessment.jsonl';scorecard=STUDY/'results/SCORECARD.md';agg=STUDY/'results/aggregate.json';sums=STUDY/'results/DERIVED-SHA256SUMS'
+    add('qual-freeze','verification',{'kind':'freeze','expected_runs':expected,'output_path':str(frozen.resolve())},30,30,3)
+    add('qual-score','scoring',{'kind':'score','frozen_winners_path':str(frozen.resolve()),'assessment_path':str(scores.resolve()),'training_paths':{'synthetic_sinusoid':str((STUDY/'inputs/sinusoid-training.csv').resolve()),'synthetic_rational':str((STUDY/'inputs/rational-training.csv').resolve())},'heldout_paths':{'synthetic_sinusoid':str((STUDY/'inputs/sinusoid-heldout.csv').resolve()),'synthetic_rational':str((STUDY/'inputs/rational-heldout.csv').resolve())}},30,30,3)
+    add('qual-aggregate','aggregation',{'kind':'aggregate','assessment_path':str(scores.resolve()),'scorecard_path':str(scorecard.resolve()),'aggregate_path':str(agg.resolve())},20,20,3)
+    add('qual-verify','recovery',{'kind':'verify','study_root':str(STUDY.resolve()),'frozen_winners_path':str(frozen.resolve()),'assessment_path':str(scores.resolve()),'scorecard_path':str(scorecard.resolve()),'aggregate_path':str(agg.resolve()),'checksum_path':str(sums.resolve()),'source_run_ids':[x['run_id'] for x in expected]+['qual-semantic-cases','qual-capture-boundaries']},20,20,3)
+    runtimes=[PY,TASKSET,STUDY/'source/dispatch.py',STUDY/'source/assess.py',STUDY/'source/run_genetik.cpp',STUDY/'source/run_pysr.py',STUDY/'source/run_operon.py',STUDY/'source/run_rational_control.cpp',ROOT/'out/three-framework-qualification-v3-genetik',ROOT/'out/three-framework-qualification-v3-rational',PYSR,OPERON,JULIA,Path(JPROJ)/'Project.toml',Path(JPROJ)/'Manifest.toml',EXT,STUDY/'environment-lock.json']
+    runtime=[{'path':str(Path(x).resolve()),'sha256':sha(x)} for x in dict.fromkeys(str(Path(x).resolve()) for x in runtimes)]
+    env={'PATH':'/usr/bin:/bin','LANG':'C','LC_ALL':'C','OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1','MKL_NUM_THREADS':'1','PYTHONNOUSERSITE':'1','PYTHONDONTWRITEBYTECODE':'1','HOME':'/home/karlphillip','PYTHON_JULIAPKG_EXE':JULIA,'PYTHON_JULIAPKG_PROJECT':JPROJ,'PYTHON_JULIACALL_THREADS':'1','JULIA_NUM_THREADS':'1','JULIA_CPU_THREADS':'1','JULIA_DEPOT_PATH':JDEPOT}
+    maximum=1800;planned_cpu=sum(r['max_cpu_seconds']+r['max_supervisor_cpu_seconds'] for r in runs);planned_wall=sum(r['max_wall_seconds']+3 for r in runs)
+    program={'schema':1,'kind':'bounded_program','protocol_id':'three-framework-synthetic-qualification-20261204-v3','source_commit':BASE,'artifacts':art,'command':{'executable':str(Path(TASKSET).resolve()),'sha256':sha(TASKSET),'version':'taskset single-core; Python bounded dispatcher','args':['-c','0',PY,str((STUDY/'source/dispatch.py').resolve())],'environment':env,'runtime_files':runtime},'limits':{'max_invocations':len(runs),'max_address_space_bytes':12884901888,'max_cpu_seconds':120,'max_wall_seconds':120,'max_total_cpu_seconds':maximum,'max_total_wall_seconds':maximum,'max_stdin_bytes':65536,'max_output_bytes':16777216,'max_file_bytes':1073741824},'program_budget':{'program_id':'three-framework-synthetic-qualification-20261204-v3','ledger_dir':str((Path.home()/'.local/state/genetik/research-process-ledgers/three-framework-synthetic-qualification-20261204-v3').resolve()),'max_lifetime_invocations':len(runs),'max_lifetime_cpu_seconds':maximum,'max_lifetime_wall_seconds':maximum},'phase_plan':[{'phase_id':p,'run_ids':phase[p]} for p in ('preflight','campaign','verification','scoring','aggregation','recovery')],'runs':runs}
+    dump(STUDY/'plan/bounded-program.json',program)
+    protocol={'qualification':'three-framework adapter, output-capture, scorer, and aggregation correctness; synthetic only','base_sha':BASE,'framework_runs':expected,'synthetic_expression_cases':cases,'deadline_policy':{'process_launch_clock':True,'graceful_stop_seconds':100,'outer_seconds':120,'long_search_supervisor_cpu_seconds':8,'PyOperon_max_time':'integer floor of remaining seconds at fit start'},'budget':{'runs':len(runs),'worst_case_charged_cpu_seconds':planned_cpu,'worst_case_charged_wall_seconds':planned_wall,'max_total_each_seconds':maximum},'output_contract':{'identity_fields':['run_id','task','framework','seed'],'selected_equation':'native selected equation only','public_predictions':'must correspond to exactly that selected equation','control_prediction_field':'public_model_predictions accepted; public_training_predictions accepted for searches'},'inputs_sha256':{p.name:sha(p) for p in sorted((STUDY/'inputs').glob('*.csv'))}}
+    dump(STUDY/'plan/qualification-protocol.json',protocol)
+    dump(STUDY/'plan/freeze-record.json',{'base_sha':BASE,'qualification_protocol_sha256':sha(STUDY/'plan/qualification-protocol.json'),'bounded_program_sha256':sha(STUDY/'plan/bounded-program.json'),'inputs_manifest_sha256':sha(STUDY/'inputs/manifest.json'),'invocations':len(runs),'phase_counts':{k:len(v) for k,v in phase.items()},'planned_charged_cpu_seconds':planned_cpu,'planned_charged_wall_seconds':planned_wall})
+    print(json.dumps({'status':'prepared','invocations':len(runs),'phase_counts':{k:len(v) for k,v in phase.items()},'planned_cpu':planned_cpu,'planned_wall':planned_wall},sort_keys=True))
+if __name__=='__main__':main()

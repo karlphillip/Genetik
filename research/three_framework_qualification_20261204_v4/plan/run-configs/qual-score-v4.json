@@ -1,0 +1,14 @@
+{
+  "assessment_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v4/outputs/assessment.jsonl",
+  "frozen_winners_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v4/outputs/frozen-winners.jsonl",
+  "heldout_paths": {
+    "synthetic_rational": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v4/inputs/rational-heldout.csv",
+    "synthetic_sinusoid": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v4/inputs/sinusoid-heldout.csv"
+  },
+  "kind": "score",
+  "protocol_root": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v4/frozen-program",
+  "training_paths": {
+    "synthetic_rational": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v4/inputs/rational-training.csv",
+    "synthetic_sinusoid": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v4/inputs/sinusoid-training.csv"
+  }
+}

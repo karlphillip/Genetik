@@ -1,0 +1,16 @@
+{
+  "base_sha": "d5b637a839cdc27a0ca423839a07da0abfb0f66a",
+  "bounded_program_sha256": "ed745df3631fba13feb4b66ee75ce7511b77ac212ccddfc55abb8062a047d0e6",
+  "invocations": 11,
+  "phase_counts": {
+    "aggregation": 1,
+    "campaign": 0,
+    "preflight": 7,
+    "recovery": 1,
+    "scoring": 1,
+    "verification": 1
+  },
+  "planned_charged_cpu_seconds": 273,
+  "planned_charged_wall_seconds": 273,
+  "protocol_sha256": "461e9d115ee64c40d5b0ee0c6d39eedcbdcd63602cbe2e5edd220bd6994acfc0"
+}

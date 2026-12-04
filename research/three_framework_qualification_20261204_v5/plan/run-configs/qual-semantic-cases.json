@@ -1,0 +1,147 @@
+{
+  "cases": [
+    {
+      "expected": [
+        0.375,
+        0.375,
+        0.375
+      ],
+      "expected_domain": "valid_no_source_divisors",
+      "expression": "0.375",
+      "name": "constant",
+      "nvar": 1,
+      "points": [
+        [
+          0.0
+        ],
+        [
+          1.0
+        ],
+        [
+          -1.0
+        ]
+      ]
+    },
+    {
+      "expected": [
+        0.0,
+        1.0,
+        -1.0
+      ],
+      "expected_domain": "valid_no_source_divisors",
+      "expression": "sin(x0)",
+      "name": "sinusoidal",
+      "nvar": 1,
+      "points": [
+        [
+          0.0
+        ],
+        [
+          1.5707963267948966
+        ],
+        [
+          -1.5707963267948966
+        ]
+      ]
+    },
+    {
+      "expected": [
+        0.0,
+        1.0,
+        1.0,
+        0.25
+      ],
+      "expected_domain": "valid_no_source_divisors",
+      "expression": "x0**2",
+      "name": "integer-power",
+      "nvar": 1,
+      "points": [
+        [
+          0.0
+        ],
+        [
+          1.0
+        ],
+        [
+          -1.0
+        ],
+        [
+          0.5
+        ]
+      ]
+    },
+    {
+      "expected": [
+        0.0,
+        1.0,
+        1.0,
+        0.25
+      ],
+      "expected_domain": "valid_no_source_divisors",
+      "expression": "powi(x0,2)",
+      "name": "native-genetik-powi",
+      "nvar": 1,
+      "points": [
+        [
+          0.0
+        ],
+        [
+          1.0
+        ],
+        [
+          -1.0
+        ],
+        [
+          0.5
+        ]
+      ]
+    },
+    {
+      "expected": [
+        0.3333333333333333,
+        0.4,
+        0.0
+      ],
+      "expected_domain": "valid",
+      "expression": "(1+x0*x1)/(3+x0**2+x1**2)",
+      "name": "multivariate-rational",
+      "nvar": 2,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ]
+    },
+    {
+      "expected": [
+        1.0,
+        1.0
+      ],
+      "expected_domain": "invalid",
+      "expression": "(x0-x1)/(x0-x1)",
+      "name": "multivariate-rational-source-hole",
+      "nvar": 2,
+      "points": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "kind": "semantic_cases",
+  "protocol_root": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/frozen-program"
+}

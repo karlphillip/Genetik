@@ -1,0 +1,12 @@
+{
+  "deadline_seconds": 120,
+  "framework": "PySR",
+  "hall_of_fame_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/outputs/raw/qual-pysr/synthetic_sinusoid-74012002/hall_of_fame.csv",
+  "kind": "capture_hof",
+  "protocol_root": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v6/frozen-program",
+  "run_id": "qual-pysr-full-duration",
+  "search_receipt_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v5/frozen-program/runs/qual-pysr-full-duration/receipt.json",
+  "seed": 74012002,
+  "task": "synthetic_sinusoid",
+  "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v6/inputs/sinusoid-training.csv"
+}

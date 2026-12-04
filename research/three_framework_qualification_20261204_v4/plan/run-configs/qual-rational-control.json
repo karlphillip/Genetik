@@ -1,0 +1,10 @@
+{
+  "archive_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v3/outputs/frozen-winners.jsonl",
+  "framework": "ReplaySaved",
+  "kind": "replay",
+  "protocol_root": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204_v4/frozen-program",
+  "run_id": "qual-rational-control",
+  "seed": 0,
+  "source_run_id": "qual-rational-control",
+  "task": "synthetic_rational"
+}

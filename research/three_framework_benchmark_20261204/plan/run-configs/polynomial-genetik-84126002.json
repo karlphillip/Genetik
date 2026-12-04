@@ -1,0 +1,11 @@
+{
+  "framework": "Genetik",
+  "graceful_stop_seconds": 100,
+  "kind": "search",
+  "output_directory": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/outputs/raw/polynomial-genetik-84126002/pysr",
+  "protocol_root": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/frozen-program",
+  "run_id": "polynomial-genetik-84126002",
+  "seed": 84126002,
+  "task": "polynomial",
+  "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/inputs/polynomial-training.csv"
+}

@@ -1,0 +1,45 @@
+{
+  "base_sha": "8a502dad3ce5c2796ab1ff84624e1173adefe296",
+  "bounded_program": "plan/bounded-program.json",
+  "bounded_program_sha256": "79d5d5074479f543e9122fad1f5f0c7dcac0c9495e13eaa39e350b766efadf4c",
+  "data_manifest_sha256": "175d9e900002a4e3ea64a9d25a218c3e31a79228b7985412e3a8a2db156646e5",
+  "phase_counts": {
+    "aggregation": 1,
+    "campaign": 62,
+    "preflight": 7,
+    "recovery": 1,
+    "scoring": 1,
+    "verification": 1
+  },
+  "protocol_sha256": "9d4f72b0ec6bb603b64951f567ecfc01076df93352a28dd9f3cda43deabbb1c7",
+  "run_count": 73,
+  "runtimes": {
+    "julia": {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/runtimes/julia-1.10.3/bin/julia",
+      "sha256": "6de6a155f05d46c105e569c41846bf2f2871da97da95da7494e751c613d01d30"
+    },
+    "julia_project": {
+      "manifest_sha256": "d5a286d5926b088ed4a3935c59750ab6fbedd7b57486c33cfee16c9e2605140d",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/julia-project-1103",
+      "project_sha256": "82b5f5e3878bc2035aa96730adf82354a3bee1b1950299deb489b6f31310b732"
+    },
+    "operon_python": {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/operon/bin/python",
+      "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1"
+    },
+    "pyoperon_extension": {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/pyoperon-extension/pyoperon.cpython-312-aarch64-linux-gnu.so",
+      "sha256": "8cf4ae786b210cd51a30f7283dacc85b0569f4d775c03b1893bee4e269a2bd42"
+    },
+    "pysr_python": {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/pysr/bin/python",
+      "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1"
+    },
+    "system_python": {
+      "path": "/usr/bin/python3",
+      "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+      "version": "3.12.3"
+    }
+  },
+  "study_protocol": "plan/study-protocol.json"
+}

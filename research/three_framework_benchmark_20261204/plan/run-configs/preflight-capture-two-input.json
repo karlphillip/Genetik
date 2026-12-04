@@ -1,0 +1,11 @@
+{
+  "deadline_seconds": 120,
+  "hall_of_fame_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/inputs/qualification-two-input-hof.csv",
+  "kind": "capture_hof",
+  "protocol_root": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/frozen-program",
+  "run_id": "synthetic-two-input-timeout",
+  "search_receipt_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/inputs/qualification-two-input-timeout-receipt.json",
+  "seed": 84127004,
+  "task": "qualification_two_input",
+  "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/inputs/qualification-training.csv"
+}

@@ -1,0 +1,15 @@
+{
+  "failures": [],
+  "historical_v12_checksums_checked": 4,
+  "prior_numeric_evaluation_failures": 10,
+  "pyoperon_interaction_recoveries_with_mismatch": 2,
+  "pyoperon_native_vector_mismatches": 9,
+  "pysr_deadline_failures": 4,
+  "pysr_eligible": 16,
+  "pysr_recoveries": 10,
+  "pysr_sinusoidal_recoveries": 4,
+  "pysr_slots": 20,
+  "rendered_node_rows": 60,
+  "status": "passed",
+  "v13_scores_recomputed": 62
+}

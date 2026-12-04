@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/source/dispatch.py", line 60, in <module>
+    try:sys.exit(main())
+                 ^^^^^^
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/source/dispatch.py", line 49, in main
+    result=load_assessor().check_capture_boundaries(c);print(json.dumps(result,sort_keys=True,allow_nan=False));return 0 if result['status']=='passed' else 4
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'study_assessor' has no attribute 'check_capture_boundaries'

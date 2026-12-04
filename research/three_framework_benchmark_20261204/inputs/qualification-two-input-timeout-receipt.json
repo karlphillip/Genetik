@@ -1,0 +1,8 @@
+{
+  "reserved_at_unix_ns": 1796390336990350566,
+  "returncode": -15,
+  "run_id": "synthetic-two-input-timeout",
+  "status": "timed_out",
+  "target_cpu_seconds": 119.7,
+  "target_wall_seconds": 120.02
+}

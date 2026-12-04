@@ -1,0 +1,29 @@
+{
+  "cpu_seconds_charged": 60.783423,
+  "invocations_reserved": 4,
+  "protocol_sha256": "4eb61a69b2d01ea3ca803cb83cec71fb1c52343b564387ff120d753d2fc88547",
+  "receipts": [
+    {
+      "receipt_sha256": "15ceaea5f9b9bef80b77fe057dd262337309871f1112f25683bd1f1f0372bbaa",
+      "run_id": "postrun-v8-freeze-training-winners",
+      "status": "completed"
+    },
+    {
+      "receipt_sha256": "cf8a5867b51dcea86379275be9c6d6eccc438eebf1e81d7ff268bafa3aef7f85",
+      "run_id": "postrun-v8-independent-heldout-scorer",
+      "status": "completed"
+    },
+    {
+      "receipt_sha256": "105c55fb7a988a43d933a3e5308509a3ce4f1803978b094d9dd1534a6cf62028",
+      "run_id": "postrun-v8-scorecard-aggregator",
+      "status": "completed"
+    },
+    {
+      "receipt_sha256": "054a6996b77929e711f496c3f8d639a9c98d52efe1700694a66aba3a494038a0",
+      "run_id": "postrun-v8-final-offline-verifier",
+      "status": "completed"
+    }
+  ],
+  "status": "valid",
+  "wall_seconds_charged": 45.507594435010105
+}

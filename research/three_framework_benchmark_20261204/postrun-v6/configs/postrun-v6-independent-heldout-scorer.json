@@ -1,0 +1,20 @@
+{
+  "assessment_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/outputs/final-v6/assessment.jsonl",
+  "frozen_winners_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/outputs/final-v6/frozen-winners.jsonl",
+  "heldout_paths": {
+    "interaction": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/inputs/interaction-heldout.csv",
+    "mixed": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/inputs/mixed-heldout.csv",
+    "polynomial": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/inputs/polynomial-heldout.csv",
+    "rational": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/inputs/rational-heldout.csv",
+    "sinusoidal": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/inputs/sinusoidal-heldout.csv"
+  },
+  "kind": "score",
+  "protocol_root": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/frozen-program",
+  "training_paths": {
+    "interaction": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/inputs/interaction-training.csv",
+    "mixed": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/inputs/mixed-training.csv",
+    "polynomial": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/inputs/polynomial-training.csv",
+    "rational": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/inputs/rational-training.csv",
+    "sinusoidal": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/inputs/sinusoidal-training.csv"
+  }
+}

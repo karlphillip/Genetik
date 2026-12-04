@@ -1,0 +1,1 @@
+{"status": "adapter_error", "error": "ValueError: tuple.index(x): x not in tuple"}

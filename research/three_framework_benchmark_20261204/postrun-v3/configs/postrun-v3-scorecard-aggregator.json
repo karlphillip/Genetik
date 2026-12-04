@@ -1,0 +1,8 @@
+{
+  "aggregate_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/results/final-v3/aggregate.json",
+  "assessment_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/outputs/final-v3/assessment.jsonl",
+  "base_sha": "8a502dad3ce5c2796ab1ff84624e1173adefe296",
+  "kind": "aggregate",
+  "protocol_root": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/frozen-program",
+  "scorecard_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261204/research/three_framework_benchmark_20261204/results/final-v3/SCORECARD.md"
+}

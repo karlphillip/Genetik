@@ -1,0 +1,5 @@
+{
+  "status": "command_error",
+  "stderr": "research-execution: refused: runtime file is duplicate, missing or hash-mismatched\n",
+  "stdout": ""
+}

@@ -1,0 +1,167 @@
+{
+  "base_sha": "8a502dad3ce5c2796ab1ff84624e1173adefe296",
+  "cpu_ceiling_remaining_seconds": 3478.5012159999997,
+  "cpu_seconds_charged": 7321.498784,
+  "cumulative_ceiling_each_seconds": 10800,
+  "frozen_protocol_sha256": "9d4f72b0ec6bb603b64951f567ecfc01076df93352a28dd9f3cda43deabbb1c7",
+  "programs": [
+    {
+      "cpu_seconds_charged": 6409.644535,
+      "invocations_reserved": 73,
+      "ledger_snapshot_path": "/home/karlphillip/.local/state/genetik/research-process-ledgers/three-framework-symbolic-benchmark-20261204-v1/process-budget.json",
+      "ledger_snapshot_sha256": "3ea51bae491afb4af9d7dc99bfe8cff3075b4ffb049ae6942d3b8439e0801b71",
+      "program_id": "three-framework-symbolic-benchmark-20261204-v1",
+      "program_sha256": "79d5d5074479f543e9122fad1f5f0c7dcac0c9495e13eaa39e350b766efadf4c  program.json",
+      "receipt_integrity_verification": "valid",
+      "stage": "frozen campaign",
+      "wall_seconds_charged": 6791.638177550398
+    },
+    {
+      "cpu_seconds_charged": 59.635813000000006,
+      "invocations_reserved": 4,
+      "ledger_snapshot_path": "/home/karlphillip/.local/state/genetik/research-process-ledgers/three-framework-symbolic-benchmark-20261204-postrun-v10/process-budget.json",
+      "ledger_snapshot_sha256": "0c873b8f46d5160d336538d9a2cc1d40de951e07e0333e9d88f419ce585f9e2a",
+      "program_id": "three-framework-symbolic-benchmark-20261204-postrun-v10",
+      "program_sha256": "48b1f976bd737092413d7f5317f1ee97139551cf173ad8cf96bf6f2f8e573105  program.json",
+      "receipt_integrity_verification": "valid",
+      "stage": "historical offline-finalization attempt",
+      "wall_seconds_charged": 50.89867037895601
+    },
+    {
+      "cpu_seconds_charged": 61.368849,
+      "invocations_reserved": 4,
+      "ledger_snapshot_path": "/home/karlphillip/.local/state/genetik/research-process-ledgers/three-framework-symbolic-benchmark-20261204-postrun-v11/process-budget.json",
+      "ledger_snapshot_sha256": "f799e1423123711759030989eb84aa961eb6337f16e8bfd4f15fbb1239d76779",
+      "program_id": "three-framework-symbolic-benchmark-20261204-postrun-v11",
+      "program_sha256": "cdb3ea2782c91a4d06967de8c13a9c1b1a695da1247e67dba7d8eb2dc5a6dbb5  program.json",
+      "receipt_integrity_verification": "valid",
+      "stage": "historical offline-finalization attempt",
+      "wall_seconds_charged": 51.010131906019524
+    },
+    {
+      "cpu_seconds_charged": 61.310783,
+      "invocations_reserved": 4,
+      "ledger_snapshot_path": "/home/karlphillip/.local/state/genetik/research-process-ledgers/three-framework-symbolic-benchmark-20261204-postrun-v12/process-budget.json",
+      "ledger_snapshot_sha256": "e72979c0f504ce5890f7a1e796418c31cb4dfb966be4ad72cf939f6307a5afba",
+      "program_id": "three-framework-symbolic-benchmark-20261204-postrun-v12",
+      "program_sha256": "f74fc0cdad0fa2add0fe16a04a8a678a14381b49b69567931b8d0efab3fc9d5d  program.json",
+      "receipt_integrity_verification": "valid",
+      "stage": "historical offline-finalization attempt",
+      "wall_seconds_charged": 50.77800114906859
+    },
+    {
+      "cpu_seconds_charged": 9.315332999999999,
+      "invocations_reserved": 1,
+      "ledger_snapshot_path": "/home/karlphillip/.local/state/genetik/research-process-ledgers/three-framework-symbolic-benchmark-20261204-postrun-v2/process-budget.json",
+      "ledger_snapshot_sha256": "031c892b33ee53c470ddf1ba2a138b108ed4fb2b3f429b2190bf7cead12de8d7",
+      "program_id": "three-framework-symbolic-benchmark-20261204-postrun-v2",
+      "program_sha256": "45d8ba5aa6ae43365d86adcc13f6a0e65599d601dcb312035cc7af3f3dba7aed  program.json",
+      "receipt_integrity_verification": "command_error",
+      "stage": "historical offline-finalization attempt",
+      "wall_seconds_charged": 4.531967492075637
+    },
+    {
+      "cpu_seconds_charged": 58.07585,
+      "invocations_reserved": 3,
+      "ledger_snapshot_path": "/home/karlphillip/.local/state/genetik/research-process-ledgers/three-framework-symbolic-benchmark-20261204-postrun-v3/process-budget.json",
+      "ledger_snapshot_sha256": "dbb8f94a41869d17b8415cff295440daeb615d60ceac2d7a962d742ea565cf4d",
+      "program_id": "three-framework-symbolic-benchmark-20261204-postrun-v3",
+      "program_sha256": "9b49d5cff9e1e8a09ef7edc3d7d94d9e150b47687e02212ab22d0c0094664122  program.json",
+      "receipt_integrity_verification": "command_error",
+      "stage": "historical offline-finalization attempt",
+      "wall_seconds_charged": 48.609657300869
+    },
+    {
+      "cpu_seconds_charged": 57.95597,
+      "invocations_reserved": 3,
+      "ledger_snapshot_path": "/home/karlphillip/.local/state/genetik/research-process-ledgers/three-framework-symbolic-benchmark-20261204-postrun-v4/process-budget.json",
+      "ledger_snapshot_sha256": "bfc03591b9931b598d551df485d4e64145b79568942c3c79f1cd9f710e6fabd7",
+      "program_id": "three-framework-symbolic-benchmark-20261204-postrun-v4",
+      "program_sha256": "f0e5ced6444ae4379bd12bb9fb7f3d098ded925b8570bdd984130be313cabc34  program.json",
+      "receipt_integrity_verification": "command_error",
+      "stage": "historical offline-finalization attempt",
+      "wall_seconds_charged": 48.917825611075386
+    },
+    {
+      "cpu_seconds_charged": 66.058915,
+      "invocations_reserved": 4,
+      "ledger_snapshot_path": "/home/karlphillip/.local/state/genetik/research-process-ledgers/three-framework-symbolic-benchmark-20261204-postrun-v5/process-budget.json",
+      "ledger_snapshot_sha256": "c7d2f420a02a64d12c98c2b902ae816b507498f1fb7dc4dea7bad8a5f56b6942",
+      "program_id": "three-framework-symbolic-benchmark-20261204-postrun-v5",
+      "program_sha256": "354dc03bc2a5c0c545857ff8f14031f43aba8e73cbb955d9982278764b14f789  program.json",
+      "receipt_integrity_verification": "command_error",
+      "stage": "historical offline-finalization attempt",
+      "wall_seconds_charged": 53.68484964896925
+    },
+    {
+      "cpu_seconds_charged": 64.444884,
+      "invocations_reserved": 4,
+      "ledger_snapshot_path": "/home/karlphillip/.local/state/genetik/research-process-ledgers/three-framework-symbolic-benchmark-20261204-postrun-v6/process-budget.json",
+      "ledger_snapshot_sha256": "de7d0f5086044696b8d124337c101dccb8228d2e39ee510d79faf7526357eff0",
+      "program_id": "three-framework-symbolic-benchmark-20261204-postrun-v6",
+      "program_sha256": "31ac3098e2b2edfdf803d991f356006cb710c175ad79079c7243a1095689a9e6  program.json",
+      "receipt_integrity_verification": "command_error",
+      "stage": "historical offline-finalization attempt",
+      "wall_seconds_charged": 55.78382594115101
+    },
+    {
+      "cpu_seconds_charged": 60.195232000000004,
+      "invocations_reserved": 4,
+      "ledger_snapshot_path": "/home/karlphillip/.local/state/genetik/research-process-ledgers/three-framework-symbolic-benchmark-20261204-postrun-v7/process-budget.json",
+      "ledger_snapshot_sha256": "5ba4ac299952378c733fae467ba92f94ea0088a418e0d81860ae78da921464b5",
+      "program_id": "three-framework-symbolic-benchmark-20261204-postrun-v7",
+      "program_sha256": "0af98da7d268f2148c14aaafc690f4df941b902a2e10fccbac0b55dca8e086d5  program.json",
+      "receipt_integrity_verification": "valid",
+      "stage": "historical offline-finalization attempt",
+      "wall_seconds_charged": 45.39259514492005
+    },
+    {
+      "cpu_seconds_charged": 60.783423,
+      "invocations_reserved": 4,
+      "ledger_snapshot_path": "/home/karlphillip/.local/state/genetik/research-process-ledgers/three-framework-symbolic-benchmark-20261204-postrun-v8/process-budget.json",
+      "ledger_snapshot_sha256": "1de7f73e4204adee5924c7757bae461045d14c734f514151d312d92d404227a7",
+      "program_id": "three-framework-symbolic-benchmark-20261204-postrun-v8",
+      "program_sha256": "4eb61a69b2d01ea3ca803cb83cec71fb1c52343b564387ff120d753d2fc88547  program.json",
+      "receipt_integrity_verification": "valid",
+      "stage": "historical offline-finalization attempt",
+      "wall_seconds_charged": 45.507594435010105
+    },
+    {
+      "cpu_seconds_charged": 59.980902,
+      "invocations_reserved": 4,
+      "ledger_snapshot_path": "/home/karlphillip/.local/state/genetik/research-process-ledgers/three-framework-symbolic-benchmark-20261204-postrun-v9/process-budget.json",
+      "ledger_snapshot_sha256": "2be316d3b1621f4a5d51ea9bbf3196b4413e7aff11ae2e8d86b45ad1ff901778",
+      "program_id": "three-framework-symbolic-benchmark-20261204-postrun-v9",
+      "program_sha256": "f099b49e57be586c34518882d591af10beeab21cdeba584845ec0aefec09e638  program.json",
+      "receipt_integrity_verification": "valid",
+      "stage": "historical offline-finalization attempt",
+      "wall_seconds_charged": 47.380350713967346
+    },
+    {
+      "cpu_seconds_charged": 257.005314,
+      "invocations_reserved": 7,
+      "ledger_snapshot_path": "/home/karlphillip/.local/state/genetik/research-process-ledgers/three-framework-symbolic-benchmark-20261204-synthetic-qualification-v1/process-budget.json",
+      "ledger_snapshot_sha256": "51ee6081617580eb73175907af32ecc6855a38b9fe407ba3c47c7ca3e1075564",
+      "program_id": "three-framework-symbolic-benchmark-20261204-synthetic-qualification-v1",
+      "program_sha256": "bfc954a82b424a7125a3b0d756e8b54fc55eada4fd7cfd97d3f6dc0f65681991  program.json",
+      "receipt_integrity_verification": "command_error",
+      "stage": "synthetic qualification",
+      "wall_seconds_charged": 246.9017931028502
+    },
+    {
+      "cpu_seconds_charged": 35.722981,
+      "invocations_reserved": 4,
+      "ledger_snapshot_path": "/home/karlphillip/.local/state/genetik/research-process-ledgers/three-framework-symbolic-benchmark-20261204-synthetic-qualification-v2/process-budget.json",
+      "ledger_snapshot_sha256": "0fbb72b5d06ece1bac398f0fd000e9cadbe081107f172f6cf93d298ab566d732",
+      "program_id": "three-framework-symbolic-benchmark-20261204-synthetic-qualification-v2",
+      "program_sha256": "59d620550c51aa881b10abe167db757c7b4c59232268dc58c6fb2a353a2d110c  program.json",
+      "receipt_integrity_verification": "command_error",
+      "stage": "synthetic qualification",
+      "wall_seconds_charged": 17.393105310038663
+    }
+  ],
+  "study": "three-framework autonomous symbolic discovery benchmark",
+  "total_invocations_reserved": 123,
+  "wall_ceiling_remaining_seconds": 3241.5714543146314,
+  "wall_seconds_charged": 7558.428545685369
+}

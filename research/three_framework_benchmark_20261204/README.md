@@ -2,6 +2,8 @@
 
 This study compares Genetik, PySR, and PyOperon on five noiseless task families with four shared seeds and includes two separately costed Genetik rational controls. The base is `8a502dad3ce5c2796ab1ff84624e1173adefe296`. The target campaign is admitted only after the frozen program's synthetic phase passes.
 
+Final results and the evidence-based recommendation are in [REPORT.md](REPORT.md); the complete per-seed scorecard is [results/final-v12/SCORECARD.md](results/final-v12/SCORECARD.md). The final offline assessment uses the additive v12 package and verifies all 62 frozen rows, both rational controls, and all 60 rendered search-row node counts. Its per-output checksums are [results/final-v12/DERIVED-SHA256SUMS](results/final-v12/DERIVED-SHA256SUMS). Cumulative CPU and wall charges across rehearsal, campaign, controls, and offline finalization are reconciled in [CUMULATIVE-CHARGES.json](CUMULATIVE-CHARGES.json).
+
 The protocol and charge plan are in `plan/study-protocol.json`; frozen hashes and environment pins are in `plan/freeze-record.json`. The executable allowlist and write-once ledger are in `frozen-program/`. Synthetic qualification and accounting are summarized in `PRETARGET-QUALIFICATION.md`.
 
 All search adapters receive training CSVs only. Winner freezing and held-out assessment occur in later bounded phases. An on-time durable PySR HOF winner may remain available after the search process times out; late, partial, or absent files remain missing. The scorer derives input arity/order from the frozen CSV schema.

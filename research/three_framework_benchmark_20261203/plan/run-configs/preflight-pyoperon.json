@@ -1,0 +1,10 @@
+{
+  "framework": "PyOperon",
+  "graceful_stop_seconds": 100,
+  "kind": "preflight_search",
+  "output_directory": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261203/research/three_framework_benchmark_20261203/outputs/preflight/preflight-pyoperon/pysr",
+  "protocol_root": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261203/research/three_framework_benchmark_20261203/frozen-program",
+  "seed": 73013003,
+  "task": "qualification",
+  "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261203/research/three_framework_benchmark_20261203/inputs/qualification-training.csv"
+}

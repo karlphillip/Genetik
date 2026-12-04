@@ -1,0 +1,51 @@
+{
+  "Genetik": {
+    "compiler": "g++ 13.3.0; C++20; -O1 -fno-fast-math -ffp-contract=off -pthread",
+    "rational_control_adapter_sha256": "7fbea0c6032a018da0d8e8ad207268b0ee1a7427f7b0225eb089662ea8aff7be",
+    "revision": "33bf45cccde780ce71c7a644196598e1826d54c0",
+    "search_adapter_sha256": "448d1152aaa0d1c0f1f4663028bd69e81edb94134f475ea74abd49c38b0a3e7b"
+  },
+  "PyOperon": {
+    "core_commit": "fad10f087c592812b1a9ecfabce669f37bf459f7",
+    "extension_path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/pyoperon-extension/pyoperon.cpython-312-aarch64-linux-gnu.so",
+    "extension_sha256": "8cf4ae786b210cd51a30f7283dacc85b0569f4d775c03b1893bee4e269a2bd42",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "python": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/operon/bin/python",
+    "python_version": "3.12.3",
+    "release": "0.6.2",
+    "requirements_sha256": "de440f5ae3c09c3fafe9ea5434332f08d8f5b066e7711a80bcadefe1cf66bfc1",
+    "source_commit": "adf7e0e34041238e22e7ff7cd4330451de97bb36"
+  },
+  "PySR": {
+    "SymbolicRegression_jl": "2.7.2",
+    "julia": "1.10.3",
+    "julia_depot": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/julia-depot",
+    "julia_manifest_sha256": "d5a286d5926b088ed4a3935c59750ab6fbedd7b57486c33cfee16c9e2605140d",
+    "julia_project_sha256": "82b5f5e3878bc2035aa96730adf82354a3bee1b1950299deb489b6f31310b732",
+    "julia_sha256": "6de6a155f05d46c105e569c41846bf2f2871da97da95da7494e751c613d01d30",
+    "juliacall": "0.9.36",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "python": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/pysr/bin/python",
+    "python_binary_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+    "python_version": "3.12.3",
+    "release": "2.7.2",
+    "requirements_sha256": "919c27fe1e9115e2bc6e2ea21d768c3349be95965f7aaaf2686294824ff18696",
+    "source_commit": "04d550c446db6594f399e8686831c1bee801975c"
+  },
+  "data_and_assessor": {
+    "generator_python": "3.12.3",
+    "numpy": "1.26.4",
+    "pcg64_seed": 202612030312,
+    "sympy": "1.12"
+  },
+  "outer_execution": {
+    "CPU_affinity": [
+      0
+    ],
+    "host_architecture": "aarch64",
+    "max_RSS_GiB": 12,
+    "one_thread_per_runtime": true
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "base_sha": "33bf45cccde780ce71c7a644196598e1826d54c0",
+  "bounded_program": "plan/bounded-program.json",
+  "bounded_program_sha256": "2ca517e5914b5affbdd879f298cdf7de4c82c86588072714433b68412f8fe26b",
+  "data_manifest_sha256": "75ae57f370a9a493ad77cde89870a8897f18fefed11b28d30645a5990e520258",
+  "frozen_program_sha256": "2ca517e5914b5affbdd879f298cdf7de4c82c86588072714433b68412f8fe26b",
+  "phase_counts": {
+    "aggregation": 1,
+    "campaign": 62,
+    "preflight": 4,
+    "recovery": 1,
+    "scoring": 1,
+    "verification": 1
+  },
+  "protocol_sha256": "a5fbeedb67ab1de17e782ec4023649a0a5d8b799920a0551fce72db699b3ed11",
+  "run_count": 70,
+  "runtimes": {
+    "julia": {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/runtimes/julia-1.10.3/bin/julia",
+      "sha256": "6de6a155f05d46c105e569c41846bf2f2871da97da95da7494e751c613d01d30"
+    },
+    "julia_project": {
+      "manifest_sha256": "d5a286d5926b088ed4a3935c59750ab6fbedd7b57486c33cfee16c9e2605140d",
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/julia-project-1103",
+      "project_sha256": "82b5f5e3878bc2035aa96730adf82354a3bee1b1950299deb489b6f31310b732"
+    },
+    "operon_python": {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/operon/bin/python",
+      "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1"
+    },
+    "pyoperon_extension": {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/pyoperon-extension/pyoperon.cpython-312-aarch64-linux-gnu.so",
+      "sha256": "8cf4ae786b210cd51a30f7283dacc85b0569f4d775c03b1893bee4e269a2bd42"
+    },
+    "pysr_python": {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/pysr/bin/python",
+      "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1"
+    },
+    "system_python": {
+      "path": "/usr/bin/python3",
+      "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+      "version": "3.12.3"
+    }
+  },
+  "study_protocol": "plan/study-protocol.json"
+}

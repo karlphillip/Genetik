@@ -1,0 +1,10 @@
+{
+  "kind": "preflight_score",
+  "protocol_root": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261203/research/three_framework_benchmark_20261203/frozen-program",
+  "run_ids": [
+    "preflight-genetik",
+    "preflight-pysr",
+    "preflight-pyoperon"
+  ],
+  "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-benchmark-20261203/research/three_framework_benchmark_20261203/inputs/qualification-training.csv"
+}

@@ -20,3 +20,5 @@ python3 research/three_framework_benchmark_20261204/source/campaign.py \
 python3 scripts/research_execution.py verify-program \
   --protocol-dir research/three_framework_benchmark_20261204/frozen-program
 ```
+
+The default v13 offline verification is read-only and works from a relocated clean checkout: `python3 research/three_framework_benchmark_20261204/source/verify_postrun_v13.py`. It resolves saved absolute scorer paths relative to the checked-out study directory, verifies manifests before assessment, and prints JSON to stdout. Writing a result file is opt-in with `--write-report PATH`. PySR recovered 10/20 planned runs; conditional on its 16 available equations the rate is 10/16.

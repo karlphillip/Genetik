@@ -1,0 +1,45 @@
+{
+  "command": [
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/source/bounded_dispatch.py",
+    "preflight"
+  ],
+  "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+  "input_slot_hashes": {},
+  "input_slot_paths": {},
+  "invocation_id": "000001-4114264edc0a4b8cbb43ceeac5053717",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 120,
+    "max_file_bytes": 16777216,
+    "max_invocations": 2,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 246,
+    "max_total_wall_seconds": 246,
+    "max_wall_seconds": 120
+  },
+  "max_supervisor_cpu_seconds": 3.0,
+  "output_slot_paths": {},
+  "phase_id": "preflight",
+  "protocol_sha256": "fbc1e19a928472f894a235bfbed2f5c5556baa6cdf25070146bbf18bdc1065c5",
+  "reserved_at_unix_ns": 1796418240115819037,
+  "run_id": "qualification-search",
+  "runtime_files": [
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/source/bounded_dispatch.py",
+      "sha256": "0499bec5c765ffb88cdeaf6898a5a2114284bfb8d2e5c60e67e9eefe3113f2a8"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/source/assessor.py",
+      "sha256": "bf85925c55d6e8b36e88b6d46b818d0257306bd570a7d907e3b1be35b6b3b215"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/out/rational-initializer-vs-ordinary-20261204/genetik-search",
+      "sha256": "9d9946bf4112a8b1570ad02903a82f5278081295db9f47f5fe1c25b164cc0a8e"
+    }
+  ],
+  "stage_id": null,
+  "stdin_artifact": "preflight-config",
+  "stdin_sha256": "018689eac72e0caf286d535d4ed20a935b4f06a9f0b60f06aad849ed84e53510"
+}

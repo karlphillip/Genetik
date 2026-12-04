@@ -1,0 +1,8 @@
+{
+  "bounded_program_sha256": "99708045d104f62d3557f205e333ab03deaa84c2d139efda2a638f76fc3b0aa4",
+  "frozen_at_utc_epoch_ns": 1796418556739527532,
+  "launches_before_freeze": 0,
+  "program_id": "rational-initializer-vs-ordinary-targets-20261204-v1",
+  "search_slots": 16,
+  "study_plan_sha256": "274e856be87f0c2c12bcec86f455be82813ec26fb15359c5905ecabb7b606c26"
+}

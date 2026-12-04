@@ -1,0 +1,259 @@
+{
+  "balanced_run_order": [
+    {
+      "arm": "ordinary",
+      "run_id": "A-202612401-ordinary",
+      "seed": 202612401,
+      "task": "A"
+    },
+    {
+      "arm": "seeded",
+      "run_id": "A-202612401-seeded",
+      "seed": 202612401,
+      "task": "A"
+    },
+    {
+      "arm": "seeded",
+      "run_id": "B-202612411-seeded",
+      "seed": 202612411,
+      "task": "B"
+    },
+    {
+      "arm": "ordinary",
+      "run_id": "B-202612411-ordinary",
+      "seed": 202612411,
+      "task": "B"
+    },
+    {
+      "arm": "seeded",
+      "run_id": "A-202612402-seeded",
+      "seed": 202612402,
+      "task": "A"
+    },
+    {
+      "arm": "ordinary",
+      "run_id": "A-202612402-ordinary",
+      "seed": 202612402,
+      "task": "A"
+    },
+    {
+      "arm": "ordinary",
+      "run_id": "B-202612412-ordinary",
+      "seed": 202612412,
+      "task": "B"
+    },
+    {
+      "arm": "seeded",
+      "run_id": "B-202612412-seeded",
+      "seed": 202612412,
+      "task": "B"
+    },
+    {
+      "arm": "ordinary",
+      "run_id": "A-202612403-ordinary",
+      "seed": 202612403,
+      "task": "A"
+    },
+    {
+      "arm": "seeded",
+      "run_id": "A-202612403-seeded",
+      "seed": 202612403,
+      "task": "A"
+    },
+    {
+      "arm": "seeded",
+      "run_id": "B-202612413-seeded",
+      "seed": 202612413,
+      "task": "B"
+    },
+    {
+      "arm": "ordinary",
+      "run_id": "B-202612413-ordinary",
+      "seed": 202612413,
+      "task": "B"
+    },
+    {
+      "arm": "seeded",
+      "run_id": "A-202612404-seeded",
+      "seed": 202612404,
+      "task": "A"
+    },
+    {
+      "arm": "ordinary",
+      "run_id": "A-202612404-ordinary",
+      "seed": 202612404,
+      "task": "A"
+    },
+    {
+      "arm": "ordinary",
+      "run_id": "B-202612414-ordinary",
+      "seed": 202612414,
+      "task": "B"
+    },
+    {
+      "arm": "seeded",
+      "run_id": "B-202612414-seeded",
+      "seed": 202612414,
+      "task": "B"
+    }
+  ],
+  "base_sha": "267ffb1f4ea5859f6779df3d8ebdb46cdc679475",
+  "binary_sha256": "9d9946bf4112a8b1570ad02903a82f5278081295db9f47f5fe1c25b164cc0a8e",
+  "build": {
+    "base_revision": "267ffb1f4ea5859f6779df3d8ebdb46cdc679475",
+    "compiler": "g++ 13.3.0",
+    "flags": "-std=c++20 -O0 -pthread"
+  },
+  "comparison": "same public symbolicRegression entry point/configuration and reserved slot; ordinary arm supplies an empty batch, seeded arm calls rationalInitialExpressionProvider",
+  "data": {
+    "generator": "source/generate_inputs.py; binary64 evaluation, CSV with .17g",
+    "generator_sha256": "e51ab7900c6bed441e27ac97f2da08ae3d827c2e55725209ac10a321ff19c79e",
+    "heldout_grid": "x_j=-1+2*(j+0.5)/32, j=0..31; disjoint",
+    "heldout_rows": 32,
+    "sha256": {
+      "task-A-heldout.csv": "b19628a7543c8a32b8b704e45ee0fc452ad8dea82197fbc2c66823730b48407b",
+      "task-A-training.csv": "9e364f0ba82c54df9f7827155189dc303c3302c7e3230cf22ee193a7f46c3c78",
+      "task-B-heldout.csv": "18d6d145fd0c57f94d2f2bd1ff8798097b784658d4e5bdfa47fa2f4633a7919a",
+      "task-B-training.csv": "87529425cb8c05a622a4477c7b39126ed15dd74a16bbc4645cc59e4cefb209ec"
+    },
+    "training_grid": "x_i=-1+2*i/30, i=0..30",
+    "training_rows": 31
+  },
+  "failure_handling": {
+    "failed_search_launch_consumes_slot": true,
+    "missing_equation_reported_as_missing_and_no_recovery": true,
+    "missing_pair_reported_incomplete": true,
+    "timeout_status_separate_from_equation_availability": true
+  },
+  "initializer": {
+    "arm": "seeded only; ordinary arm has no rational fitter call and offers no seed",
+    "complexity_weight": 0,
+    "maximum_absolute_coefficient": 8,
+    "maximum_arithmetic_operations": 3800,
+    "maximum_denominator_degree": 2,
+    "maximum_linear_algebra_operations": 3800,
+    "maximum_numerator_degree": 2,
+    "maximum_parameters": 7,
+    "maximum_work_units": 3800,
+    "one_shared_configuration": true,
+    "provider": "rationalInitialExpressionProvider",
+    "refine_with_lm": false,
+    "reserved_slots": 1
+  },
+  "qualification": {
+    "program_sha256": "2bee86eec3ebc2a8542ae32e860fbb112afc90de231571c16d67519b88698d7f",
+    "protocol_sha256": "2bee86eec3ebc2a8542ae32e860fbb112afc90de231571c16d67519b88698d7f",
+    "status": "passed",
+    "synthetic_records": "rehearsal/qualification-v5/package"
+  },
+  "scoring": {
+    "domain": "assess all original source-level divisors on closed [-1,1]; report proved-valid, sampled-invalid, or uncertain",
+    "metric": "held-out RMSE / max(1, training-target RMS)",
+    "no_refit": true,
+    "paired_decision": "seeded minus ordinary normalized RMSE; tie if absolute difference <= 1e-12",
+    "recovery": "normalized RMSE <= 1e-6",
+    "winner_selection": "training-only search fitness; no held-out use until after freeze_winners stage"
+  },
+  "search_config": {
+    "bounded_worker_cpu_cap_seconds": 117,
+    "bounded_worker_wall_cap_seconds": 117,
+    "constant_fit": {
+      "LM_iterations": 64,
+      "LM_jacobians": 64,
+      "LM_mathematical_operations": 1000000,
+      "LM_objective_evaluations": 64,
+      "coefficient_bounds": [
+        -8,
+        8
+      ],
+      "initial_step": 1,
+      "loss_tolerance": 1e-24,
+      "maxLossAttempts": 64,
+      "maxProposals": 1024,
+      "maxSweeps": 16,
+      "method": "ordinary_LM",
+      "minimum_step": 1e-06
+    },
+    "elites": 2,
+    "grammar": {
+      "continuous_literals": [
+        -8,
+        8
+      ],
+      "integer_powers": [
+        2
+      ],
+      "limits": {
+        "absolute_constant": 8,
+        "depth": 8,
+        "nodes": 31,
+        "other_limit": 1024
+      },
+      "operators": [
+        "+",
+        "-",
+        "*",
+        "/",
+        "sin",
+        "powi"
+      ]
+    },
+    "initializer_reserved_slots": 1,
+    "maxEvaluations": 120,
+    "maxGenerationAttempts": 20,
+    "maxTrainingLossAttempts": 3000,
+    "one_core": true,
+    "outer_wall_seconds_from_launch": 120,
+    "population": 24,
+    "supervisor_allowance_seconds": 3,
+    "threads": 1
+  },
+  "seeds": {
+    "A": [
+      202612401,
+      202612402,
+      202612403,
+      202612404
+    ],
+    "B": [
+      202612411,
+      202612412,
+      202612413,
+      202612414
+    ]
+  },
+  "source_sha256": {
+    "assessor.py": "bf85925c55d6e8b36e88b6d46b818d0257306bd570a7d907e3b1be35b6b3b215",
+    "bounded_dispatch.py": "ce053a57797d3e7edd25ee77ba127172c1e5ac21233c06ebaf6095fb00d2f737",
+    "generate_inputs.py": "e51ab7900c6bed441e27ac97f2da08ae3d827c2e55725209ac10a321ff19c79e",
+    "prepare_target_protocol.py": "afb57441b63d248f673471e59d6ac96b198338a019444178747b25af7c1facb1",
+    "search_adapter.cpp": "522d97056796a66270e7972b23093ed961610691ee031477fce76f87f20e440b",
+    "search_adapter.cpp.base": "0eef9bd84ab26642887183e26575f12f215fd42d766f79f6109d0aa6c7ba5dc8"
+  },
+  "study": "Prospective public symbolic search comparison: ordinary Genetik vs training-only rational initializer",
+  "supervised_budget": {
+    "max_charged_cpu_seconds": 2118,
+    "max_charged_wall_seconds": 2118,
+    "program_id": "rational-initializer-vs-ordinary-targets-20261204-v1",
+    "search_launches": 16,
+    "total_program_invocations": 22
+  },
+  "tasks": {
+    "A": {
+      "description": "fresh noiseless pole-free rational function",
+      "domain": [
+        -1,
+        1
+      ],
+      "formula": "(0.62 - 0.21*x + 0.14*x^2)/(1.3 + 0.24*x + 0.09*x^2)"
+    },
+    "B": {
+      "description": "fresh noiseless rational plus sinusoidal function",
+      "domain": [
+        -1,
+        1
+      ],
+      "formula": "(0.48 + 0.27*x)/(1.6 + 0.18*x^2) + 0.42*sin(1.7*x)"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "arm": "seeded",
+  "binary": "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/out/rational-initializer-vs-ordinary-20261204/genetik-search",
+  "initializer_work": 3800,
+  "max_evaluations": 120,
+  "max_loss_attempts": 3000,
+  "seed": 202612403,
+  "training_csv": "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/inputs/task-A-training.csv"
+}

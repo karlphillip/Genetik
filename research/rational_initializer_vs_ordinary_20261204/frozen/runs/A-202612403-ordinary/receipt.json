@@ -1,0 +1,82 @@
+{
+  "charged_cpu_seconds": 3.2660270000000002,
+  "charged_wall_seconds": 3.40859903593082,
+  "combined_output_bytes": 1386,
+  "command": [
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/source/bounded_dispatch.py",
+    "search"
+  ],
+  "completed_at_unix_ns": 1796418565224531482,
+  "cpu_limit_reached": false,
+  "cpu_seconds": 0.403084,
+  "estimated_combined_peak_rss_bytes": 63045632,
+  "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+  "harness_diagnostic": null,
+  "input_slot_hashes": {},
+  "input_slot_paths": {},
+  "invocation_id": "000009-964b79f09677402a99c26edcf519f51b",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 117,
+    "max_file_bytes": 16777216,
+    "max_invocations": 22,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 2118,
+    "max_total_wall_seconds": 2118,
+    "max_wall_seconds": 117
+  },
+  "max_supervisor_cpu_seconds": 3.0,
+  "memory_limit_reached": false,
+  "orphaned_process_group": false,
+  "output_limit_reached": false,
+  "output_slot_paths": {},
+  "output_slots": {},
+  "peak_process_group_rss_bytes": 21626880,
+  "phase_id": "campaign",
+  "process_group_cpu_seconds": 0.21,
+  "process_group_rss_available": true,
+  "protocol_sha256": "99708045d104f62d3557f205e333ab03deaa84c2d139efda2a638f76fc3b0aa4",
+  "reserved_at_unix_ns": 1796418564686214146,
+  "returncode": 0,
+  "run_id": "A-202612403-ordinary",
+  "runtime_files": [
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/source/bounded_dispatch.py",
+      "sha256": "ce053a57797d3e7edd25ee77ba127172c1e5ac21233c06ebaf6095fb00d2f737"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/research/rational_initializer_vs_ordinary_20261204/source/assessor.py",
+      "sha256": "bf85925c55d6e8b36e88b6d46b818d0257306bd570a7d907e3b1be35b6b3b215"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-rational-initializer-vs-ordinary-20261204/out/rational-initializer-vs-ordinary-20261204/genetik-search",
+      "sha256": "9d9946bf4112a8b1570ad02903a82f5278081295db9f47f5fe1c25b164cc0a8e"
+    }
+  ],
+  "stage_id": null,
+  "status": "completed",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdin_artifact": "config-A-202612403-ordinary",
+  "stdin_bytes_sent": 461,
+  "stdin_bytes_total": 461,
+  "stdin_delivery_complete": true,
+  "stdin_sha256": "fdddb3f3b6775e5e82be5927bc72150708211926fd3c023a495b6d569daf41bf",
+  "stdout_bytes": 1386,
+  "stdout_sha256": "7328319153bc25b4cf8367edc01636676c0626f01f607d692100d679d8a77bc9",
+  "supervisor_cpu_is_lower_bound": true,
+  "supervisor_cpu_seconds": 0.13705699999999998,
+  "supervisor_peak_rss_bytes": 41418752,
+  "supervisor_wall_seconds": 0.12207921606022865,
+  "target_cpu_seconds": 0.266027,
+  "target_wall_seconds": 0.4085990359308198,
+  "timed_out": false,
+  "total_invocation_wall_seconds": 0.5306782519910485,
+  "waited_child_cpu_seconds": 0.266027,
+  "waited_child_peak_rss_bytes": 16908288,
+  "wall_seconds": 0.5306782519910485,
+  "worker_process_tree_cpu_seconds": 0.42303499999999994,
+  "worker_process_tree_peak_rss_bytes": 41418752
+}

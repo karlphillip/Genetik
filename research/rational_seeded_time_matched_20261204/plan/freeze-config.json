@@ -1,0 +1,21 @@
+{
+  "package": "/home/karlphillip/workspaces/Genetik-rational-seeded-time-matched-20261204/research/rational_seeded_time_matched_20261204/frozen",
+  "run_ids": [
+    "A-202612501-ordinary",
+    "A-202612501-seeded",
+    "B-202612511-seeded",
+    "B-202612511-ordinary",
+    "A-202612502-seeded",
+    "A-202612502-ordinary",
+    "B-202612512-ordinary",
+    "B-202612512-seeded",
+    "A-202612503-ordinary",
+    "A-202612503-seeded",
+    "B-202612513-seeded",
+    "B-202612513-ordinary",
+    "A-202612504-seeded",
+    "A-202612504-ordinary",
+    "B-202612514-ordinary",
+    "B-202612514-seeded"
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "artifacts": [
+    {
+      "id": "dispatcher",
+      "path": "/home/karlphillip/workspaces/Genetik-rational-seeded-time-matched-20261204/research/rational_seeded_time_matched_20261204/source/bounded_dispatch.py",
+      "role": "source",
+      "sha256": "ce053a57797d3e7edd25ee77ba127172c1e5ac21233c06ebaf6095fb00d2f737"
+    },
+    {
+      "id": "assessor",
+      "path": "/home/karlphillip/workspaces/Genetik-rational-seeded-time-matched-20261204/research/rational_seeded_time_matched_20261204/source/assessor.py",
+      "role": "assessor",
+      "sha256": "bf85925c55d6e8b36e88b6d46b818d0257306bd570a7d907e3b1be35b6b3b215"
+    },
+    {
+      "id": "adapter",
+      "path": "/home/karlphillip/workspaces/Genetik-rational-seeded-time-matched-20261204/research/rational_seeded_time_matched_20261204/source/search_adapter.cpp",
+      "role": "source",
+      "sha256": "efbfe93ab38d25433a92e2047eface7d02a20faca23dca53d8991abf6d80adb0"
+    },
+    {
+      "id": "binary",
+      "path": "/home/karlphillip/workspaces/Genetik-rational-seeded-time-matched-20261204/out/rational-seeded-time-matched-20261204/search_adapter",
+      "role": "executable",
+      "sha256": "5a96f307e3bc36f67c0a77510ba40514af291bbb51a04ed75c97b7606c4160e5"
+    },
+    {
+      "id": "synthetic-training",
+      "path": "/home/karlphillip/workspaces/Genetik-rational-seeded-time-matched-20261204/research/rational_seeded_time_matched_20261204/rehearsal/synthetic-training.csv",
+      "role": "training",
+      "sha256": "aa73091e331db6b0e45a118b9b1f28bc2e428fb44e5c3119ce82dfc9863c7a80"
+    },
+    {
+      "id": "synthetic-heldout",
+      "path": "/home/karlphillip/workspaces/Genetik-rational-seeded-time-matched-20261204/research/rational_seeded_time_matched_20261204/rehearsal/synthetic-heldout.csv",
+      "role": "assessment",
+      "sha256": "6392a212b309f64ddbe55425b2b0a5857444d14723860d68debc2afaa1d2c4d1"
+    },
+    {
+      "id": "config-qualification-ordinary",
+      "path": "/home/karlphillip/workspaces/Genetik-rational-seeded-time-matched-20261204/research/rational_seeded_time_matched_20261204/rehearsal/ordinary-config.json",
+      "role": "run-config",
+      "sha256": "95f3cf237b6b504d04fd33a1ea05abc575692d1336fe7dd5dba848e3f274b854"
+    },
+    {
+      "id": "config-qualification-seeded",
+      "path": "/home/karlphillip/workspaces/Genetik-rational-seeded-time-matched-20261204/research/rational_seeded_time_matched_20261204/rehearsal/seeded-config.json",
+      "role": "run-config",
+      "sha256": "3657f4cb6302ddf0865385108c19987f53ac69cb8366da81c925399226fb7ff1"
+    }
+  ],
+  "command": {
+    "args": [
+      "/home/karlphillip/workspaces/Genetik-rational-seeded-time-matched-20261204/research/rational_seeded_time_matched_20261204/source/bounded_dispatch.py"
+    ],
+    "environment": {
+      "LANG": "C",
+      "LC_ALL": "C",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0"
+    },
+    "executable": "/usr/bin/python3",
+    "runtime_files": [
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-rational-seeded-time-matched-20261204/research/rational_seeded_time_matched_20261204/source/bounded_dispatch.py",
+        "sha256": "ce053a57797d3e7edd25ee77ba127172c1e5ac21233c06ebaf6095fb00d2f737"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-rational-seeded-time-matched-20261204/research/rational_seeded_time_matched_20261204/source/assessor.py",
+        "sha256": "bf85925c55d6e8b36e88b6d46b818d0257306bd570a7d907e3b1be35b6b3b215"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-rational-seeded-time-matched-20261204/out/rational-seeded-time-matched-20261204/search_adapter",
+        "sha256": "5a96f307e3bc36f67c0a77510ba40514af291bbb51a04ed75c97b7606c4160e5"
+      }
+    ],
+    "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+    "version": "CPython 3.12.3"
+  },
+  "kind": "bounded_program",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 117,
+    "max_file_bytes": 16777216,
+    "max_invocations": 2,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 260,
+    "max_total_wall_seconds": 260,
+    "max_wall_seconds": 117
+  },
+  "phase_plan": [
+    {
+      "phase_id": "preflight",
+      "run_ids": []
+    },
+    {
+      "phase_id": "campaign",
+      "run_ids": [
+        "qualification-ordinary",
+        "qualification-seeded"
+      ]
+    },
+    {
+      "phase_id": "verification",
+      "run_ids": []
+    },
+    {
+      "phase_id": "scoring",
+      "run_ids": []
+    },
+    {
+      "phase_id": "aggregation",
+      "run_ids": []
+    },
+    {
+      "phase_id": "recovery",
+      "run_ids": []
+    }
+  ],
+  "program_budget": {
+    "ledger_dir": "/home/karlphillip/.local/state/genetik/research-process-ledgers/rational-seeded-time-matched-synthetic-qualification-20261204-v3",
+    "max_lifetime_cpu_seconds": 260,
+    "max_lifetime_invocations": 2,
+    "max_lifetime_wall_seconds": 260,
+    "program_id": "rational-seeded-time-matched-synthetic-qualification-20261204-v3"
+  },
+  "protocol_id": "rational-seeded-time-matched-synthetic-qualification-20261204-v3",
+  "runs": [
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 117,
+      "max_wall_seconds": 117,
+      "phase_id": "campaign",
+      "run_id": "qualification-ordinary",
+      "stdin_artifact": "config-qualification-ordinary"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 117,
+      "max_wall_seconds": 117,
+      "phase_id": "campaign",
+      "run_id": "qualification-seeded",
+      "stdin_artifact": "config-qualification-seeded"
+    }
+  ],
+  "schema": 1,
+  "source_commit": "f33e9dcf30d9963dab723be90b58348124df8f65"
+}

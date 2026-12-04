@@ -1,0 +1,66 @@
+{
+  "charged_cpu_seconds": 120.0,
+  "charged_wall_seconds": 120.0,
+  "command": [
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/Genetik-rational-seeded-time-matched-20261204/research/rational_seeded_time_matched_20261204/source/bounded_dispatch.py",
+    "search"
+  ],
+  "completed_at_unix_ns": 1796421650409856380,
+  "cpu_seconds": null,
+  "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+  "harness_diagnostic": "isolated supervisor failed before writing a complete result",
+  "input_slot_hashes": {},
+  "input_slot_paths": {},
+  "invocation_id": "000001-0a26af066c9c487bb629d82486265be3",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 117,
+    "max_file_bytes": 16777216,
+    "max_invocations": 2,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 260,
+    "max_total_wall_seconds": 260,
+    "max_wall_seconds": 117
+  },
+  "max_supervisor_cpu_seconds": 3.0,
+  "output_slot_paths": {},
+  "output_slots": {},
+  "peak_rss_bytes": null,
+  "phase_id": "campaign",
+  "process_group_rss_available": false,
+  "protocol_sha256": "4dcfb48976a3f2a6e0f759c3990ab8f97b780da115da0f0df62c181f7198f999",
+  "reserved_at_unix_ns": 1796421589599165211,
+  "returncode": -24,
+  "run_id": "qualification-ordinary",
+  "runtime_files": [
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-rational-seeded-time-matched-20261204/research/rational_seeded_time_matched_20261204/source/bounded_dispatch.py",
+      "sha256": "ce053a57797d3e7edd25ee77ba127172c1e5ac21233c06ebaf6095fb00d2f737"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-rational-seeded-time-matched-20261204/research/rational_seeded_time_matched_20261204/source/assessor.py",
+      "sha256": "bf85925c55d6e8b36e88b6d46b818d0257306bd570a7d907e3b1be35b6b3b215"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-rational-seeded-time-matched-20261204/out/rational-seeded-time-matched-20261204/search_adapter",
+      "sha256": "79d479e845f922fb9bf842dfccfee200ae7c6271a243ae53c24d542aa3baa5af"
+    }
+  ],
+  "stage_id": null,
+  "status": "supervisor_cpu_limit",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdin_artifact": "config-qualification-ordinary",
+  "stdin_sha256": "95f3cf237b6b504d04fd33a1ea05abc575692d1336fe7dd5dba848e3f274b854",
+  "stdout_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "supervisor_cpu_seconds": null,
+  "supervisor_wall_seconds": null,
+  "target_cpu_seconds": null,
+  "target_wall_seconds": null,
+  "wall_seconds": 60.80283963610418,
+  "worker_process_tree_cpu_seconds": 3.132612,
+  "worker_process_tree_peak_rss_bytes": 40509440
+}

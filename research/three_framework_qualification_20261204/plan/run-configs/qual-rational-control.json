@@ -1,0 +1,11 @@
+{
+  "control_wall_seconds": 60,
+  "framework": "GenetikRationalControl",
+  "kind": "control",
+  "method": "specialist_control",
+  "protocol_root": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204/frozen-program",
+  "run_id": "qual-rational-control",
+  "seed": 0,
+  "task": "synthetic_rational",
+  "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik-three-framework-qualification-20261204/research/three_framework_qualification_20261204/inputs/rational-training.csv"
+}

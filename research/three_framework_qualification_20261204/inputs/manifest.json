@@ -1,0 +1,12 @@
+{
+  "generator": "numpy.linspace; alternating indices; binary64 labels",
+  "heldout_rows": 16,
+  "purpose": "synthetic adapter and stage qualification only",
+  "sha256": {
+    "rational-heldout.csv": "eb6e942f8fa62ee73dfb8d007c1e5050036293f99db249bb3024bcfdffb5f883",
+    "rational-training.csv": "3cc400d810156b80d227a8eb02420b193ca6c530403a2c31c779bd39929ea8e3",
+    "sinusoid-heldout.csv": "dc0b4b402bce3624e70de6646585b53c3d2c60d11b5b4de64039d17298c2a5f0",
+    "sinusoid-training.csv": "6ea612779ae434b74e7787af7932bf69c72a09a5e0577aefa1f66f30091c9131"
+  },
+  "training_rows": 17
+}

@@ -1,0 +1,108 @@
+{
+  "cpu_seconds_charged": 285.107414,
+  "invocations": 10,
+  "program_sha256": "828ce4e0e67d7fcf02b8d6f90612fe253b73bd8ab50b7dd8fc9016fb39328a20",
+  "runs": [
+    {
+      "charged_cpu_seconds": 3.954639,
+      "charged_wall_seconds": 4.329682623967528,
+      "process_tree_cpu_seconds": 1.153095,
+      "run_id": "qual-aggregate",
+      "status": "completed",
+      "supervisor_cpu_allowance_seconds": 3.0,
+      "supervisor_cpu_seconds": 0.17369099999999998,
+      "target_wall_seconds": 1.3296826239675283
+    },
+    {
+      "charged_cpu_seconds": 3.913821,
+      "charged_wall_seconds": 4.181819104938768,
+      "process_tree_cpu_seconds": 1.110625,
+      "run_id": "qual-capture-boundaries",
+      "status": "completed",
+      "supervisor_cpu_allowance_seconds": 3.0,
+      "supervisor_cpu_seconds": 0.174533,
+      "target_wall_seconds": 1.1818191049387679
+    },
+    {
+      "charged_cpu_seconds": 3.9146330000000003,
+      "charged_wall_seconds": 4.200806374894455,
+      "process_tree_cpu_seconds": 1.1068529999999999,
+      "run_id": "qual-freeze",
+      "status": "completed",
+      "supervisor_cpu_allowance_seconds": 3.0,
+      "supervisor_cpu_seconds": 0.165337,
+      "target_wall_seconds": 1.200806374894455
+    },
+    {
+      "charged_cpu_seconds": 90.689493,
+      "charged_wall_seconds": 103.1666282529477,
+      "process_tree_cpu_seconds": 87.45132100000001,
+      "run_id": "qual-genetik",
+      "status": "completed",
+      "supervisor_cpu_allowance_seconds": 8.0,
+      "supervisor_cpu_seconds": 4.730178,
+      "target_wall_seconds": 100.1666282529477
+    },
+    {
+      "charged_cpu_seconds": 92.815844,
+      "charged_wall_seconds": 103.61800432694145,
+      "process_tree_cpu_seconds": 90.192374,
+      "run_id": "qual-pyoperon",
+      "status": "completed",
+      "supervisor_cpu_allowance_seconds": 8.0,
+      "supervisor_cpu_seconds": 5.345112,
+      "target_wall_seconds": 100.61800432694145
+    },
+    {
+      "charged_cpu_seconds": 68.886709,
+      "charged_wall_seconds": 75.73800134903286,
+      "process_tree_cpu_seconds": 64.946426,
+      "run_id": "qual-pysr",
+      "status": "completed",
+      "supervisor_cpu_allowance_seconds": 8.0,
+      "supervisor_cpu_seconds": 4.028953,
+      "target_wall_seconds": 72.73800134903286
+    },
+    {
+      "charged_cpu_seconds": 8.087715,
+      "charged_wall_seconds": 3.1816860099788755,
+      "process_tree_cpu_seconds": 0.238535,
+      "run_id": "qual-rational-control",
+      "status": "completed",
+      "supervisor_cpu_allowance_seconds": 8.0,
+      "supervisor_cpu_seconds": 0.12921,
+      "target_wall_seconds": 0.18168600997887552
+    },
+    {
+      "charged_cpu_seconds": 4.862706,
+      "charged_wall_seconds": 5.5480868860613555,
+      "process_tree_cpu_seconds": 2.1003249999999998,
+      "run_id": "qual-score",
+      "status": "completed",
+      "supervisor_cpu_allowance_seconds": 3.0,
+      "supervisor_cpu_seconds": 0.20898299999999997,
+      "target_wall_seconds": 2.5480868860613555
+    },
+    {
+      "charged_cpu_seconds": 3.991925,
+      "charged_wall_seconds": 4.313575305975974,
+      "process_tree_cpu_seconds": 1.197968,
+      "run_id": "qual-semantic-cases",
+      "status": "completed",
+      "supervisor_cpu_allowance_seconds": 3.0,
+      "supervisor_cpu_seconds": 0.17362699999999998,
+      "target_wall_seconds": 1.3135753059759736
+    },
+    {
+      "charged_cpu_seconds": 3.989929,
+      "charged_wall_seconds": 4.464092176989652,
+      "process_tree_cpu_seconds": 1.19214,
+      "run_id": "qual-verify",
+      "status": "completed",
+      "supervisor_cpu_allowance_seconds": 3.0,
+      "supervisor_cpu_seconds": 0.173004,
+      "target_wall_seconds": 1.4640921769896522
+    }
+  ],
+  "wall_seconds_charged": 312.7423824117286
+}

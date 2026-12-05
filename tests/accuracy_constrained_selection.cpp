@@ -3,6 +3,7 @@
 
 #include <cmath>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
 #include <vector>
 
@@ -83,6 +84,91 @@ int main() {
         require(publicResult.lowestTrainingLoss &&
                     publicResult.lowestTrainingLoss->trainingMSE == 0.0,
                 "search-result overload accepts already-scored incumbent");
+
+        // Inclusive threshold comparison must not use a blanket epsilon.
+        const auto boundaryProblem =
+            RegressionProblem::create({{{0}, 2.0}, {{1}, 2.0}}, {31, 8, 8});
+        const auto zero = parse("0");
+        const auto atBoundary =
+            selectAccuracyConstrainedModels(std::vector<ScoredSymbolicModel>{{zero, 4.0}},
+                                            *boundaryProblem, FiniteBox{{0}, {1}}, 1.0);
+        require(atBoundary.smallestQualified &&
+                    atBoundary.smallestQualified->trainingNormalizedRMSE == 1.0,
+                "exact normalized-RMSE boundary is inclusive");
+        const auto belowBoundary = selectAccuracyConstrainedModels(
+            std::vector<ScoredSymbolicModel>{{zero, 4.0}}, *boundaryProblem, FiniteBox{{0}, {1}},
+            std::nextafter(1.0, 0.0));
+        require(!belowBoundary.smallestQualified,
+                "next representable tolerance below boundary is rejected");
+
+        // The displayed normalized error can underflow to zero even though the
+        // scorer returned positive MSE. Eligibility must use scaled comparison.
+        const double huge = std::ldexp(1.0, 1000);
+        const double tinyTarget = std::ldexp(1.0, -500);
+        const auto scaledProblem =
+            RegressionProblem::create({{{huge}, huge}, {{0}, tinyTarget}}, {31, 8, 8});
+        const auto identity = parse("x0");
+        ExpressionCandidate scaledCandidate(identity, scaledProblem);
+        scaledCandidate.calculateFitness();
+        require(scaledCandidate.fitnessState() == FitnessState::Valid &&
+                    scaledCandidate.fitness() > 0.0,
+                "scale fixture produces positive public MSE");
+        SymbolicRegressionResult scaledSearch;
+        scaledSearch.best = scaledCandidate;
+        const auto underflowDisplay = selectAccuracyConstrainedModels(scaledSearch, *scaledProblem,
+                                                                      FiniteBox{{0}, {huge}}, 0.0);
+        require(underflowDisplay.lowestTrainingLoss &&
+                    underflowDisplay.lowestTrainingLoss->trainingNormalizedRMSE == 0.0 &&
+                    !underflowDisplay.smallestQualified,
+                "zero tolerance rejects positive MSE despite underflowed display error");
+
+        const double maximum = std::numeric_limits<double>::max();
+        const auto maximumTargets =
+            RegressionProblem::create({{{0}, maximum}, {{1}, maximum}, {{2}, maximum}}, {31, 8, 8});
+        const double maximumRMS = genetik_selection_detail::trainingTargetRMS(*maximumTargets);
+        require(std::isfinite(maximumRMS) && maximumRMS == maximum,
+                "scaled target RMS remains finite at DBL_MAX");
+
+        // The result overload must not reinterpret a cached MAE as MSE, or use
+        // an MSE score computed on a different row set. The pre-scored span
+        // overload intentionally remains available for caller-owned MSE rows.
+        const auto maeProblem =
+            RegressionProblem::create(rows, {31, 8, 8}, RegressionLoss::MeanAbsoluteError);
+        SymbolicRegressionResult maeSearch;
+        maeSearch.best.emplace(parse("powi(x0,2)"), maeProblem);
+        maeSearch.best->calculateFitness();
+        bool rejectedMAE = false;
+        try {
+            (void)selectAccuracyConstrainedModels(maeSearch, *problem, box, 0.0);
+        } catch (const std::invalid_argument&) {
+            rejectedMAE = true;
+        }
+        require(rejectedMAE, "result overload rejects cached MAE as MSE");
+
+        SymbolicRegressionResult paretoMAE;
+        paretoMAE.paretoFrontier.push_back(
+            {*maeSearch.best, maeSearch.best->fitness(), 3, 0.0L, {maeSearch.best->fitness()}});
+        bool rejectedParetoMAE = false;
+        try {
+            (void)selectAccuracyConstrainedModels(paretoMAE, *problem, box, 0.0);
+        } catch (const std::invalid_argument&) {
+            rejectedParetoMAE = true;
+        }
+        require(rejectedParetoMAE, "result overload validates Pareto candidate objective");
+
+        const auto differentRows =
+            RegressionProblem::create({{{-1}, 2}, {{0}, 1}, {{1}, 2}}, {31, 8, 8});
+        bool rejectedDifferentRows = false;
+        try {
+            (void)selectAccuracyConstrainedModels(search, *differentRows, box, 0.0);
+        } catch (const std::invalid_argument&) {
+            rejectedDifferentRows = true;
+        }
+        require(rejectedDifferentRows, "result overload rejects a different training row set");
+        const auto explicitlyScored = selectAccuracyConstrainedModels(
+            std::vector<ScoredSymbolicModel>{{parse("powi(x0,2)"), 0.0}}, *differentRows, box, 0.0);
+        require(explicitlyScored.smallestQualified.has_value(),
+                "explicit pre-scored MSE span remains caller-controlled");
 
         std::cout << "accuracy-constrained selection contracts passed\n";
         return 0;

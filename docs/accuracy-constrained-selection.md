@@ -16,6 +16,16 @@ physical `Expression::nodeCount()`, then training MSE, then canonical
 `Expression::toString()` text. The training score and tolerance are the only
 selection criteria; held-out data is not accepted by this API.
 
+For `SymbolicRegressionResult`, every cached candidate must originate from an
+MSE problem with the same training rows as the supplied problem; Pareto cached
+loss must also agree with the candidate fitness. An MAE score or a score from
+different training observations is rejected instead of being treated as MSE.
+The explicit pre-scored span overload remains caller-controlled and treats its
+provided scores as MSE. Target RMS uses a scaled sum-of-squares calculation,
+and qualification compares mantissa/exponent forms so an underflowed displayed
+normalized error cannot qualify a positive-MSE model at zero tolerance. The
+comparison is inclusive and adds no blanket epsilon.
+
 The strict domain check examines each original `Divide` node’s right-hand
 subtree before any algebraic rewriting. It certifies a divisor only when an
 outward-rounded interval enclosure over the supplied finite box is strictly

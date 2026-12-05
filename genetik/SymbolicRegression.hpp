@@ -220,12 +220,70 @@ encloseDivisorArithmetic(const Expression& expression, const FiniteBox& box) {
 }
 
 inline double trainingTargetRMS(const RegressionProblem& problem) {
-    long double magnitude = 0;
+    // Scaled sum of squares (LAPACK's lassq pattern) stays within binary64 even
+    // when long double has the same exponent range as double.
+    double scale = 0.0;
+    double sumSquares = 1.0;
     for (const auto& row : problem.trainingRows()) {
-        const long double y = row.target;
-        magnitude = std::hypot(magnitude, y);
+        const double magnitude = std::abs(row.target);
+        if (magnitude == 0.0)
+            continue;
+        if (scale < magnitude) {
+            const double ratio = scale / magnitude;
+            sumSquares = 1.0 + sumSquares * ratio * ratio;
+            scale = magnitude;
+        } else {
+            const double ratio = magnitude / scale;
+            sumSquares += ratio * ratio;
+        }
     }
-    return static_cast<double>(magnitude / std::sqrt(problem.trainingRows().size()));
+    if (scale == 0.0)
+        return 0.0;
+    const double rmsFactor =
+        std::min(1.0, std::sqrt(sumSquares / static_cast<double>(problem.trainingRows().size())));
+    return scale * rmsFactor;
+}
+
+// Compare sqrt(mse) <= tolerance * scale by mantissa/exponent, so neither the
+// displayed normalized error nor the product on the right can underflow or
+// overflow and decide eligibility incorrectly.
+inline bool normalizedRMSEAtMost(double mse, double scale, double tolerance) {
+    if (mse == 0.0)
+        return true;
+    if (tolerance == 0.0)
+        return false;
+    int rmseExponent = 0, scaleExponent = 0, toleranceExponent = 0, productExponent = 0;
+    const double rmseMantissa = std::frexp(std::sqrt(mse), &rmseExponent);
+    const double scaleMantissa = std::frexp(scale, &scaleExponent);
+    const double toleranceMantissa = std::frexp(tolerance, &toleranceExponent);
+    const double productMantissa = std::frexp(scaleMantissa * toleranceMantissa, &productExponent);
+    const int thresholdExponent = scaleExponent + toleranceExponent + productExponent;
+    return rmseExponent < thresholdExponent ||
+           (rmseExponent == thresholdExponent && rmseMantissa <= productMantissa);
+}
+
+inline double normalizedRMSEForDisplay(double mse, double scale) {
+    return std::sqrt(mse) / scale;
+}
+
+inline bool sameTrainingRows(const RegressionProblem& lhs, const RegressionProblem& rhs) {
+    const auto& left = lhs.trainingRows();
+    const auto& right = rhs.trainingRows();
+    if (left.size() != right.size() || lhs.dimensions() != rhs.dimensions())
+        return false;
+    for (std::size_t row = 0; row < left.size(); ++row) {
+        if (left[row].target != right[row].target || left[row].inputs != right[row].inputs)
+            return false;
+    }
+    return true;
+}
+
+inline void validateMSEOrigin(const ExpressionCandidate& candidate,
+                              const RegressionProblem& requestedTraining) {
+    const auto origin = candidate.problem();
+    if (!origin || origin->objective().loss != RegressionLoss::MeanSquaredError ||
+        !sameTrainingRows(*origin, requestedTraining))
+        throw std::invalid_argument("search result candidate was not scored on the supplied MSE training data");
 }
 
 inline DivisionDomainAssessment certifyOriginalDivisors(const Expression& expression,
@@ -316,12 +374,14 @@ selectAccuracyConstrainedModels(std::span<const ScoredSymbolicModel> candidates,
             candidate.expression.variableCount() != training.dimensions())
             throw std::invalid_argument("invalid pre-scored symbolic candidate");
         AccuracyConstrainedModel model{
-            candidate.expression, candidate.trainingMSE, std::sqrt(candidate.trainingMSE) / scale,
+            candidate.expression, candidate.trainingMSE,
+            genetik_selection_detail::normalizedRMSEForDisplay(candidate.trainingMSE, scale),
             candidate.expression.nodeCount(),
             genetik_selection_detail::certifyOriginalDivisors(candidate.expression, domain)};
         if (!result.lowestTrainingLoss || betterLoss(model, *result.lowestTrainingLoss))
             result.lowestTrainingLoss = model;
-        if (model.trainingNormalizedRMSE <= trainingTolerance &&
+        if (genetik_selection_detail::normalizedRMSEAtMost(candidate.trainingMSE, scale,
+                                                           trainingTolerance) &&
             model.domain.status == DivisionDomainStatus::Certified &&
             (!result.smallestQualified || betterQualified(model, *result.smallestQualified)))
             result.smallestQualified = std::move(model);
@@ -340,11 +400,18 @@ selectAccuracyConstrainedModels(const SymbolicRegressionResult& search,
                                 const RegressionProblem& training, const FiniteBox& domain,
                                 double trainingTolerance) {
     std::vector<ScoredSymbolicModel> candidates;
-    if (search.best && search.best->fitnessState() == FitnessState::Valid)
+    if (search.best && search.best->fitnessState() == FitnessState::Valid) {
+        genetik_selection_detail::validateMSEOrigin(*search.best, training);
         candidates.push_back({search.best->expression(), search.best->fitness()});
+    }
     for (const auto& point : search.paretoFrontier)
-        if (point.candidate.fitnessState() == FitnessState::Valid)
-            candidates.push_back({point.candidate.expression(), point.predictionLoss});
+        if (point.candidate.fitnessState() == FitnessState::Valid) {
+            genetik_selection_detail::validateMSEOrigin(point.candidate, training);
+            if (point.predictionLoss != point.candidate.fitness())
+                throw std::invalid_argument(
+                    "Pareto prediction loss differs from cached candidate fitness");
+            candidates.push_back({point.candidate.expression(), point.candidate.fitness()});
+        }
     return selectAccuracyConstrainedModels(candidates, training, domain, trainingTolerance);
 }
 

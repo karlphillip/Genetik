@@ -1,0 +1,17 @@
+task,seed,process_status,selector,candidate_evaluations,equation_available,equation,nodes,training_normalized_rmse,heldout_rmse,normalized_rmse,recovered,domain_status,identity_after_cancellation,approximate_coefficient_difference
+A,202612601,timed_out,ordinary_lowest_training_loss,,False,,,,,,False,not_assessed,,
+A,202612601,timed_out,simplest_valid_training_qualifier,,False,,,,,,False,not_assessed,,
+B,202612611,completed,ordinary_lowest_training_loss,100974,True,((((x0 * ((x0 * (-0.12846837719252727)) - (-0.57226917739824323))) - 2.5031100736059577) - sin((x0 - ((x0 * 0.0057182696572909922) - (-6.7396134951121711))))) * ((x0 * 0.0063937360264635298) - 0.20171014086824393)),24,5.75574417754582e-08,5.315824178326744e-08,5.315824178326744e-08,True,valid_proven,False,
+B,202612611,completed,simplest_valid_training_qualifier,100974,True,(((-3.8229074218567884) - sin((x0 - 1.319093017653163))) * (-0.14564356950194565)),8,0.003874455555495433,0.0035846628550122673,0.0035846628550122673,False,valid_proven,False,
+A,202612602,completed,ordinary_lowest_training_loss,85538,True,"(((0.0049349833469558005 * powi(x0,2)) - (-0.45925925423436964)) - (powi(((((0.012346132308584192 * x0) - (-0.098652040377172304)) * x0) - 0.43929140617842299),2) * (x0 + ((((0.0017631102158280018 * x0) - (-0.0089496759086248323)) * powi(x0,2)) * powi(x0,2)))))",31,2.5873709486264635e-08,2.4520487269559087e-08,2.4520487269559087e-08,True,valid_proven,False,0.11
+A,202612602,completed,simplest_valid_training_qualifier,85538,True,(1.2264453657871437 / (x0 - (-2.639611384702123))),5,0.006340322893025925,0.005934761963446712,0.005934761963446712,False,valid_proven,False,0.40143892158668876
+B,202612612,timed_out,ordinary_lowest_training_loss,,False,,,,,,False,not_assessed,,
+B,202612612,timed_out,simplest_valid_training_qualifier,,False,,,,,,False,not_assessed,,
+A,202612603,timed_out,ordinary_lowest_training_loss,,False,,,,,,False,not_assessed,,
+A,202612603,timed_out,simplest_valid_training_qualifier,,False,,,,,,False,not_assessed,,
+B,202612613,timed_out,ordinary_lowest_training_loss,,False,,,,,,False,not_assessed,,
+B,202612613,timed_out,simplest_valid_training_qualifier,,False,,,,,,False,not_assessed,,
+A,202612604,timed_out,ordinary_lowest_training_loss,,False,,,,,,False,not_assessed,,
+A,202612604,timed_out,simplest_valid_training_qualifier,,False,,,,,,False,not_assessed,,
+B,202612614,timed_out,ordinary_lowest_training_loss,,False,,,,,,False,not_assessed,,
+B,202612614,timed_out,simplest_valid_training_qualifier,,False,,,,,,False,not_assessed,,

@@ -1,0 +1,9 @@
+task,seed,lowest_loss_normalized_rmse,simplest_normalized_rmse,delta_simplest_minus_lowest,outcome
+A,202612601,,,,incomplete
+A,202612602,2.4520487269559087e-08,0.005934761963446712,0.005934737442959442,simplest_higher_error
+A,202612603,,,,incomplete
+A,202612604,,,,incomplete
+B,202612611,5.315824178326744e-08,0.0035846628550122673,0.003584609696770484,simplest_higher_error
+B,202612612,,,,incomplete
+B,202612613,,,,incomplete
+B,202612614,,,,incomplete

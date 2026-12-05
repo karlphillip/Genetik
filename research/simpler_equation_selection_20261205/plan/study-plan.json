@@ -1,0 +1,191 @@
+{
+  "assessment": {
+    "approximate_coefficient_agreement": "normalize rational scale by matching the denominator constant term, compare polynomial coefficients and (for task B) the sin(0.9*x) amplitude; report maximum absolute coefficient difference and mark agreement at <=0.01",
+    "domain_validity": "assess every original source-level divisor on closed [-1,1], before algebraic cancellation",
+    "heldout_data_use": "held-out rows enter only after both selected models per trajectory are frozen",
+    "metric": "held-out RMSE / max(1, training-target RMS)",
+    "numerical_recovery_threshold": 1e-06,
+    "paired_error_tie_tolerance": 1e-12,
+    "structural_identity": "SymPy exact symbolic identity after algebraic rearrangement and rational rescaling, with original source divisors separately checked"
+  },
+  "balanced_run_order": [
+    {
+      "run_id": "A-202612601",
+      "seed": 202612601,
+      "task": "A"
+    },
+    {
+      "run_id": "B-202612611",
+      "seed": 202612611,
+      "task": "B"
+    },
+    {
+      "run_id": "A-202612602",
+      "seed": 202612602,
+      "task": "A"
+    },
+    {
+      "run_id": "B-202612612",
+      "seed": 202612612,
+      "task": "B"
+    },
+    {
+      "run_id": "A-202612603",
+      "seed": 202612603,
+      "task": "A"
+    },
+    {
+      "run_id": "B-202612613",
+      "seed": 202612613,
+      "task": "B"
+    },
+    {
+      "run_id": "A-202612604",
+      "seed": 202612604,
+      "task": "A"
+    },
+    {
+      "run_id": "B-202612614",
+      "seed": 202612614,
+      "task": "B"
+    }
+  ],
+  "base_sha": "73fad6ee1d56e66ca7af0c5bc5a4502f280caf6a",
+  "budget": {
+    "accounting": "Includes bounded synthetic qualification, Release build, eight searches, selector freeze, independent held-out assessment, aggregation and verification. Every attempted target search consumes one of the eight run slots.",
+    "full_study_supervised_ceiling_seconds_each": 1600,
+    "search_cpu_cap_seconds_each": 117,
+    "search_wall_cap_seconds_each": 117,
+    "supervisor_cpu_allowance_seconds_each": 8,
+    "supervisor_outer_extension_seconds_each": 3,
+    "target_program_cpu_ceiling_seconds": 1180,
+    "target_program_invocations": 13,
+    "target_program_wall_ceiling_seconds": 1200,
+    "target_search_launches": 8
+  },
+  "build": {
+    "adapter_sha256": "8a4cd752f0ae2f640d06aa033571afc6f1e321f47258b18c6d4bd74d3b5c5919",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "flags": "-std=c++20 -O3 -DNDEBUG -pthread"
+  },
+  "data": {
+    "generator": "source/generate_inputs.py; binary64 evaluation; CSV decimal format .17g",
+    "hashes": {
+      "task-A-heldout.csv": "b817b291b5063b2618f32b25a40186a91493a9fc8fa81e0e15b11f628ecdf542",
+      "task-A-training.csv": "f324ce4d03a72d547b1e2b8c1fadf651737d8c32f04a11583d3b94dbfebe3ce5",
+      "task-B-heldout.csv": "07c63f067ab2c233918d7e7518f661df593342dd614a6acbf4afb2a2e686dd1e",
+      "task-B-training.csv": "dc84ce3da965764f361dbe527d01d7871a7efe43b19a169c2914af27613de0c7"
+    },
+    "heldout_grid": "x_j=-0.99 + 1.98*(j+0.5)/32, j=0..31; disjoint from training",
+    "heldout_rows": 32,
+    "training_grid": "x_i=-0.985 + 1.97*i/30, i=0..30",
+    "training_rows": 31
+  },
+  "failure_handling": {
+    "failed_search_consumes_launch": true,
+    "missing_equation": "retain as no recovery and incomplete model-pair result",
+    "no_candidate_qualifier": "explicit outcome, no substitute model",
+    "process_status_separate_from_model_availability": true
+  },
+  "qualification": {
+    "required": "actual Release adapter through bounded runner; both selectors nonempty and independently scoreable; verify candidate node count and training-only selector decision",
+    "search_stop_seconds": 5,
+    "synthetic_rows": {
+      "heldout": 32,
+      "training": 31
+    },
+    "synthetic_target": "0.41 + 0.33*sin(0.73*x)"
+  },
+  "search": {
+    "api": "public symbolicRegression",
+    "candidate_evaluation_limit": 10000000,
+    "coefficient_fitting": {
+      "bounds": [
+        -8,
+        8
+      ],
+      "loss_tolerance": 1e-24,
+      "max_iterations": 64,
+      "max_jacobian_evaluations": 64,
+      "max_loss_attempts": 64,
+      "max_mathematical_operations": 1000000,
+      "max_objective_evaluations": 64,
+      "max_proposals": 1024,
+      "max_sweeps": 16,
+      "method": "ordinary Levenberg-Marquardt"
+    },
+    "elapsed_limit_seconds_from_search_launch": 120,
+    "elites": 2,
+    "framework_build": "GCC Release C++20 -O3 -DNDEBUG -pthread, one core",
+    "graceful_stop_seconds_from_search_launch": 100,
+    "grammar": {
+      "continuous_literals": [
+        -8,
+        8
+      ],
+      "expression_limits": {
+        "absolute_constant": 8,
+        "depth": 8,
+        "nodes": 31
+      },
+      "integer_powers": [
+        2
+      ],
+      "operators": [
+        "+",
+        "-",
+        "*",
+        "/",
+        "sin",
+        "powi"
+      ]
+    },
+    "population": 48,
+    "secondary_work_limits": "candidate, loss and Pareto work caps are set above the time-governed qualification; any work-limit stop remains reportable",
+    "stop": "request ExecutionContext stop at 100 seconds; serialize public best and final Pareto record before 120 seconds",
+    "training_loss_attempt_limit": 1000000000,
+    "trajectory_count": 8
+  },
+  "seeds": {
+    "A": [
+      202612601,
+      202612602,
+      202612603,
+      202612604
+    ],
+    "B": [
+      202612611,
+      202612612,
+      202612613,
+      202612614
+    ]
+  },
+  "selectors": {
+    "complexity_measure": "Expression::nodeCount; every operator and every terminal counts one; a signed numeric literal is one terminal",
+    "no_qualifier": "record an explicit missing simplest candidate and reason; keep lowest-loss winner",
+    "ordinary_lowest_training_loss": "minimum training MSE; ties by fewer expression nodes, then canonical expression lexicographic order",
+    "same_work": "Both outputs are selected after one search from the identical already-scored candidate records; selectors perform no fitting or prediction evaluations",
+    "shared_candidate_set": "union of the public best-seen candidate and every candidate in the final committed public Pareto frontier, all already scored during the same trajectory",
+    "simplest_valid_candidate": "minimum node count among shared candidates with valid training fitness, all original source-level divisors proven nonzero on closed [-1,1], and normalized training RMSE <= 0.01; ties by lower training MSE, then canonical expression lexicographic order",
+    "trace_limit": "The public result does not expose every historical evaluation. A form found in the returned set proves evaluation and allows a pass-over finding; absence from that set is not evidence that it was never evaluated and remains unresolved."
+  },
+  "study": "Simple-equation selection from one ordinary Genetik search trajectory",
+  "tasks": {
+    "A": {
+      "description": "fresh noiseless pole-free rational function",
+      "domain": [
+        -1,
+        1
+      ],
+      "reference_formula": "(0.62 - 0.21*x + 0.13*x^2)/(1.35 + 0.11*x + 0.06*x^2)"
+    },
+    "B": {
+      "description": "fresh noiseless rational plus sinusoidal function",
+      "domain": [
+        -1,
+        1
+      ],
+      "reference_formula": "(0.52 - 0.17*x + 0.08*x^2)/(1.25 + 0.14*x + 0.05*x^2) + 0.26*sin(0.9*x)"
+    }
+  }
+}

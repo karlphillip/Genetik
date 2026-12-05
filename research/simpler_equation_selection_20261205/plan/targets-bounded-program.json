@@ -1,0 +1,392 @@
+{
+  "artifacts": [
+    {
+      "id": "study-plan",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/plan/study-plan.json",
+      "role": "study-protocol",
+      "sha256": "32bae0909e38c4e54e008898ee27386a67684630307b5461b73e5dafc9ff3cca"
+    },
+    {
+      "id": "study-source-generate-inputs",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/source/generate_inputs.py",
+      "role": "source",
+      "sha256": "93e29f8879daaba9186c9988d244b8ba2fd7e661c472467ece4b059f813749f7"
+    },
+    {
+      "id": "study-source-prepare-protocol",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/source/prepare_protocol.py",
+      "role": "source",
+      "sha256": "7045869f7dc2348daa1e82efb99c3d748adb0f44c47fd96aca8bb3e17e826c50"
+    },
+    {
+      "id": "study-source-structure-assessor",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/source/structure_assessor.py",
+      "role": "source",
+      "sha256": "577eb83002f60519302f66e9f80265de54a6aea86a983895ea48380f9f9bfe2d"
+    },
+    {
+      "id": "training-A",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/inputs/task-A-training.csv",
+      "role": "training",
+      "sha256": "f324ce4d03a72d547b1e2b8c1fadf651737d8c32f04a11583d3b94dbfebe3ce5"
+    },
+    {
+      "id": "heldout-A",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/inputs/task-A-heldout.csv",
+      "role": "assessment",
+      "sha256": "b817b291b5063b2618f32b25a40186a91493a9fc8fa81e0e15b11f628ecdf542"
+    },
+    {
+      "id": "training-B",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/inputs/task-B-training.csv",
+      "role": "training",
+      "sha256": "dc84ce3da965764f361dbe527d01d7871a7efe43b19a169c2914af27613de0c7"
+    },
+    {
+      "id": "heldout-B",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/inputs/task-B-heldout.csv",
+      "role": "assessment",
+      "sha256": "07c63f067ab2c233918d7e7518f661df593342dd614a6acbf4afb2a2e686dd1e"
+    },
+    {
+      "id": "cfg-A-202612601",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/plan/run-configs/A-202612601.json",
+      "role": "run-config",
+      "sha256": "c97ef8c9848fbc19a77c0c67d2c9165d4766bc8a0f20345e68168b28f54b8ab8"
+    },
+    {
+      "id": "cfg-B-202612611",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/plan/run-configs/B-202612611.json",
+      "role": "run-config",
+      "sha256": "e399d7eec4f375f276b1a4b2f91ec4019fdaf6363dbbaaeb69d3e056843e0472"
+    },
+    {
+      "id": "cfg-A-202612602",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/plan/run-configs/A-202612602.json",
+      "role": "run-config",
+      "sha256": "817447bc90099b402aa404122fea2aebae3526b66fbb347c62510985ed2c81d3"
+    },
+    {
+      "id": "cfg-B-202612612",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/plan/run-configs/B-202612612.json",
+      "role": "run-config",
+      "sha256": "f62a081978829014d139c3aea3fc297fa9aec523a2c5b6e16fa27f4e87e38f1c"
+    },
+    {
+      "id": "cfg-A-202612603",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/plan/run-configs/A-202612603.json",
+      "role": "run-config",
+      "sha256": "b5b49f5c567731eca7de28349196dc46150727635c517d3e5c0b966a8de9f40b"
+    },
+    {
+      "id": "cfg-B-202612613",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/plan/run-configs/B-202612613.json",
+      "role": "run-config",
+      "sha256": "c4c830e572ec4ec690406de955dd95896cd838ad51a17ad46fdb85f3c796e3e8"
+    },
+    {
+      "id": "cfg-A-202612604",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/plan/run-configs/A-202612604.json",
+      "role": "run-config",
+      "sha256": "a7f091f2e48c75edcce8f6a17adfc9bb08737022507573a9e021730f9ffda06a"
+    },
+    {
+      "id": "cfg-B-202612614",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/plan/run-configs/B-202612614.json",
+      "role": "run-config",
+      "sha256": "7736d2e299a25ec7a1465994d9d81faf9e9b96757fd423adff544e64f904831c"
+    },
+    {
+      "id": "target-preflight-config",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/plan/preflight-config.json",
+      "role": "run-config",
+      "sha256": "5e936663a76bf009051eeb3899e6d58be3d13758f0eb2178a6f50bc796b7c2be"
+    },
+    {
+      "id": "freeze-config",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/plan/freeze-config.json",
+      "role": "run-config",
+      "sha256": "7ff8b589b263b204f73924502f6935c4ff1d387f13b81e389658fa5cedc8958e"
+    },
+    {
+      "id": "score-config",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/plan/score-config.json",
+      "role": "run-config",
+      "sha256": "38abb4ecf9429bb6b96266106c64eee6069737ad23571a0291193d870bf73c1c"
+    },
+    {
+      "id": "aggregate-config",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/plan/aggregate-config.json",
+      "role": "run-config",
+      "sha256": "5ffd14b639d1133f9572f28bbb83b0f4261891e1e37c0a3ddf71650b34bef5f6"
+    },
+    {
+      "id": "verify-config",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/plan/verify-config.json",
+      "role": "run-config",
+      "sha256": "2c2e96908dccb8d46cdcbcb1763f5a895d77d899454a63987470b09d7dcf5902"
+    },
+    {
+      "id": "runtime-bounded-dispatch",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/source/bounded_dispatch.py",
+      "role": "runtime-source",
+      "sha256": "e0de6e0fa45a1800b51a67705efe3db8c7d5a186a25c3cc5e79bce00d8e779a4"
+    },
+    {
+      "id": "runtime-assess-select",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/source/assess_select.py",
+      "role": "runtime-source",
+      "sha256": "fbaa5ce50252b79e6566ea9c05122874b7196bca904bc07affb1554e2482bd89"
+    },
+    {
+      "id": "runtime-search-adapter",
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/binaries/search_adapter",
+      "role": "runtime-binary",
+      "sha256": "8a4cd752f0ae2f640d06aa033571afc6f1e321f47258b18c6d4bd74d3b5c5919"
+    }
+  ],
+  "command": {
+    "args": [
+      "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/source/bounded_dispatch.py"
+    ],
+    "environment": {
+      "LANG": "C",
+      "LC_ALL": "C",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0"
+    },
+    "executable": "/usr/bin/python3",
+    "runtime_files": [
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/source/bounded_dispatch.py",
+        "sha256": "e0de6e0fa45a1800b51a67705efe3db8c7d5a186a25c3cc5e79bce00d8e779a4"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/source/assess_select.py",
+        "sha256": "fbaa5ce50252b79e6566ea9c05122874b7196bca904bc07affb1554e2482bd89"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/binaries/search_adapter",
+        "sha256": "8a4cd752f0ae2f640d06aa033571afc6f1e321f47258b18c6d4bd74d3b5c5919"
+      }
+    ],
+    "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+    "version": "3.12.3 (main, Jun 19 2026, 12:46:00) [GCC 13.3.0]"
+  },
+  "kind": "bounded_program",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 117,
+    "max_file_bytes": 16777216,
+    "max_invocations": 13,
+    "max_output_bytes": 16777216,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 1180,
+    "max_total_wall_seconds": 1200,
+    "max_wall_seconds": 117
+  },
+  "phase_plan": [
+    {
+      "phase_id": "preflight",
+      "run_ids": [
+        "preflight-check"
+      ]
+    },
+    {
+      "phase_id": "campaign",
+      "run_ids": [
+        "A-202612601",
+        "B-202612611",
+        "A-202612602",
+        "B-202612612",
+        "A-202612603",
+        "B-202612613",
+        "A-202612604",
+        "B-202612614"
+      ]
+    },
+    {
+      "phase_id": "verification",
+      "run_ids": [
+        "freeze-selectors"
+      ]
+    },
+    {
+      "phase_id": "scoring",
+      "run_ids": [
+        "score-frozen"
+      ]
+    },
+    {
+      "phase_id": "aggregation",
+      "run_ids": [
+        "aggregate"
+      ]
+    },
+    {
+      "phase_id": "recovery",
+      "run_ids": [
+        "verify"
+      ]
+    }
+  ],
+  "program_budget": {
+    "ledger_dir": "/home/karlphillip/.local/state/genetik/research-process-ledgers/simpler-equation-selection-targets-20261205-v1",
+    "max_lifetime_cpu_seconds": 1180,
+    "max_lifetime_invocations": 13,
+    "max_lifetime_wall_seconds": 1200,
+    "program_id": "simpler-equation-selection-targets-20261205-v1"
+  },
+  "protocol_id": "simpler-equation-selection-targets-20261205-v1",
+  "runs": [
+    {
+      "args": [
+        "preflight"
+      ],
+      "max_cpu_seconds": 10,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 10,
+      "phase_id": "preflight",
+      "run_id": "preflight-check",
+      "stdin_artifact": "target-preflight-config"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 117,
+      "max_supervisor_cpu_seconds": 8,
+      "max_wall_seconds": 117,
+      "phase_id": "campaign",
+      "run_id": "A-202612601",
+      "stdin_artifact": "cfg-A-202612601"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 117,
+      "max_supervisor_cpu_seconds": 8,
+      "max_wall_seconds": 117,
+      "phase_id": "campaign",
+      "run_id": "B-202612611",
+      "stdin_artifact": "cfg-B-202612611"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 117,
+      "max_supervisor_cpu_seconds": 8,
+      "max_wall_seconds": 117,
+      "phase_id": "campaign",
+      "run_id": "A-202612602",
+      "stdin_artifact": "cfg-A-202612602"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 117,
+      "max_supervisor_cpu_seconds": 8,
+      "max_wall_seconds": 117,
+      "phase_id": "campaign",
+      "run_id": "B-202612612",
+      "stdin_artifact": "cfg-B-202612612"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 117,
+      "max_supervisor_cpu_seconds": 8,
+      "max_wall_seconds": 117,
+      "phase_id": "campaign",
+      "run_id": "A-202612603",
+      "stdin_artifact": "cfg-A-202612603"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 117,
+      "max_supervisor_cpu_seconds": 8,
+      "max_wall_seconds": 117,
+      "phase_id": "campaign",
+      "run_id": "B-202612613",
+      "stdin_artifact": "cfg-B-202612613"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 117,
+      "max_supervisor_cpu_seconds": 8,
+      "max_wall_seconds": 117,
+      "phase_id": "campaign",
+      "run_id": "A-202612604",
+      "stdin_artifact": "cfg-A-202612604"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 117,
+      "max_supervisor_cpu_seconds": 8,
+      "max_wall_seconds": 117,
+      "phase_id": "campaign",
+      "run_id": "B-202612614",
+      "stdin_artifact": "cfg-B-202612614"
+    },
+    {
+      "args": [
+        "freeze_selectors"
+      ],
+      "max_cpu_seconds": 30,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 30,
+      "phase_id": "verification",
+      "run_id": "freeze-selectors",
+      "stdin_artifact": "freeze-config"
+    },
+    {
+      "args": [
+        "score_frozen"
+      ],
+      "max_cpu_seconds": 30,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 30,
+      "phase_id": "scoring",
+      "run_id": "score-frozen",
+      "stdin_artifact": "score-config"
+    },
+    {
+      "args": [
+        "aggregate"
+      ],
+      "max_cpu_seconds": 20,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 20,
+      "phase_id": "aggregation",
+      "run_id": "aggregate",
+      "stdin_artifact": "aggregate-config"
+    },
+    {
+      "args": [
+        "verify"
+      ],
+      "max_cpu_seconds": 20,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 20,
+      "phase_id": "recovery",
+      "run_id": "verify",
+      "stdin_artifact": "verify-config"
+    }
+  ],
+  "schema": 1,
+  "source_commit": "73fad6ee1d56e66ca7af0c5bc5a4502f280caf6a"
+}

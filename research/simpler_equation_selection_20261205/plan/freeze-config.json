@@ -1,0 +1,61 @@
+{
+  "package": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/frozen",
+  "runs": [
+    {
+      "run_id": "A-202612601",
+      "search_output_sha256": "from-package-receipt",
+      "seed": 202612601,
+      "task": "A",
+      "training_csv": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/inputs/task-A-training.csv"
+    },
+    {
+      "run_id": "B-202612611",
+      "search_output_sha256": "from-package-receipt",
+      "seed": 202612611,
+      "task": "B",
+      "training_csv": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/inputs/task-B-training.csv"
+    },
+    {
+      "run_id": "A-202612602",
+      "search_output_sha256": "from-package-receipt",
+      "seed": 202612602,
+      "task": "A",
+      "training_csv": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/inputs/task-A-training.csv"
+    },
+    {
+      "run_id": "B-202612612",
+      "search_output_sha256": "from-package-receipt",
+      "seed": 202612612,
+      "task": "B",
+      "training_csv": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/inputs/task-B-training.csv"
+    },
+    {
+      "run_id": "A-202612603",
+      "search_output_sha256": "from-package-receipt",
+      "seed": 202612603,
+      "task": "A",
+      "training_csv": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/inputs/task-A-training.csv"
+    },
+    {
+      "run_id": "B-202612613",
+      "search_output_sha256": "from-package-receipt",
+      "seed": 202612613,
+      "task": "B",
+      "training_csv": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/inputs/task-B-training.csv"
+    },
+    {
+      "run_id": "A-202612604",
+      "search_output_sha256": "from-package-receipt",
+      "seed": 202612604,
+      "task": "A",
+      "training_csv": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/inputs/task-A-training.csv"
+    },
+    {
+      "run_id": "B-202612614",
+      "search_output_sha256": "from-package-receipt",
+      "seed": 202612614,
+      "task": "B",
+      "training_csv": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/inputs/task-B-training.csv"
+    }
+  ]
+}

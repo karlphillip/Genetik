@@ -4,6 +4,8 @@ This evidence-only study starts from Genetik `73fad6ee1d56e66ca7af0c5bc5a4502f28
 
 The protocol, target data, hashes, configurations, bounded receipts, raw stdout/stderr, frozen selector records, and assessment are in `plan/`, `inputs/`, `frozen/`, and `results/`. The report is `results/REPORT.md` (also rendered as `results/SCORECARD.md`). The two targets and all split details are recorded in the frozen study plan. Held-out rows were read only after the two selections per trajectory had been frozen.
 
+The exact Release adapter used for the runs is retained as `binaries/search_adapter.gz` so the evidence tree does not contain an executable in the source tree. Its uncompressed SHA-256 is `8a4cd752f0ae2f640d06aa033571afc6f1e321f47258b18c6d4bd74d3b5c5919`. To restore it for inspection or qualification, run `gzip -dc binaries/search_adapter.gz > /tmp/genetik-simplicity-adapter`, `chmod +x /tmp/genetik-simplicity-adapter`, then verify `sha256sum /tmp/genetik-simplicity-adapter` against that value before executing it.
+
 Six of eight search processes timed out before producing an equation. Their launches and charges remain in the campaign ledger. This makes six pairs incomplete, not failures replaced by later runs. For the two captured trajectories, the smaller candidate had worse held-out error and did not meet 1e-6 recovery; the lowest-loss candidate did. See the report for the exact equations and measures.
 
 Run the read-only offline verifier from the repository root:

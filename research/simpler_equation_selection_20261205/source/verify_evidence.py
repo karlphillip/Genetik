@@ -11,7 +11,7 @@ MANIFEST=ROOT/"EVIDENCE-MANIFEST.sha256"
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def files_to_manifest():
-    paths=[]
+    paths=[ROOT/"README.md"]
     for sub in ("plan","inputs","frozen","rehearsal","results","source","binaries"):
         base=ROOT/sub
         if base.exists(): paths.extend(p for p in base.rglob("*") if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc")

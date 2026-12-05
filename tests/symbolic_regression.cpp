@@ -294,9 +294,9 @@ static void budgetsAndRepeatability() {
     RandomContext initializationRandom(881);
     const auto initializationStopped =
         symbolicRegression(problem, stopAtInitialization, initializationRandom);
-    check(initializationSnapshots.size() == 1 &&
-              initializationSnapshots.front().generation == 0 &&
-              initializationSnapshots.front().committedCandidates.size() == stopAtInitialization.population,
+    check(initializationSnapshots.size() == 1 && initializationSnapshots.front().generation == 0 &&
+              initializationSnapshots.front().committedCandidates.size() ==
+                  stopAtInitialization.population,
           "true snapshot callback requests cancellation immediately after initialization");
     check(initializationStopped.best &&
               initializationStopped.best->text() == initializationSnapshots.front().best.text() &&
@@ -319,7 +319,8 @@ static void budgetsAndRepeatability() {
               laterSnapshots[1].generation == 1 && laterSnapshots[2].generation == 2,
           "true snapshot callback can request cancellation after a later committed generation");
     check(laterStopped.best && laterStopped.best->text() == laterSnapshots.back().best.text() &&
-              laterStopped.bestGeneration && *laterStopped.bestGeneration <= laterSnapshots.back().generation &&
+              laterStopped.bestGeneration &&
+              *laterStopped.bestGeneration <= laterSnapshots.back().generation &&
               laterStopped.attemptedGenerations == 2 && laterStopped.publishedGenerations == 2 &&
               laterStopped.candidateEvaluations == stopAfterTwo.population * 3 &&
               laterStopped.stoppingReason == SearchStop::Cancelled,

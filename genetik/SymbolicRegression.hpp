@@ -182,14 +182,6 @@ encloseDivisorArithmetic(const Expression& expression, const FiniteBox& box) {
             if (stack.empty())
                 return {};
             stack.back() = {-1.0, 1.0};
-        } else if (kind == ExpressionKind::Exp) {
-            if (stack.empty())
-                return {};
-            const auto argument = stack.back();
-            stack.pop_back();
-            const double lower = std::exp(argument.lo), upper = std::exp(argument.hi);
-            stack.push_back({std::max(0.0, genetik_bounds_detail::down(lower)),
-                             genetik_bounds_detail::up(upper)});
         } else {
             if (stack.size() < 2)
                 return {};

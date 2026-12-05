@@ -20,11 +20,11 @@ The strict domain check examines each original `Divide` node’s right-hand
 subtree before any algebraic rewriting. It certifies a divisor only when an
 outward-rounded interval enclosure over the supplied finite box is strictly
 positive or strictly negative. The denominator enclosure supports variables,
-binary64 constants, `+`, `-`, `*`, `/`, `sin`, `cos`, `exp`, and nonnegative
-`powi` through exponent 8. `sin` and `cos` use the conservative enclosure
-`[-1,1]`; `exp` uses outward-rounded endpoint bounds. A nested division is
-evaluated only after its own original divisor has a strict sign enclosure.
-Another unsupported operator inside a divisor is left uncertified. At the full-expression level the
+binary64 constants, `+`, `-`, `*`, `/`, `sin`, `cos`, and nonnegative `powi`
+through exponent 8. `sin` and `cos` use the conservative enclosure `[-1,1]`.
+A nested division is evaluated only after its own original divisor has a
+strict sign enclosure. `exp` and any other unsupported operator inside a
+divisor are left uncertified. At the full-expression level the
 supported total operators are variables, constants, `+`, `-`, `*`, `/`,
 `sin`, `cos`, `exp`, and nonnegative `powi` through exponent 8. Other operators
 are conservatively excluded from the strict result. This API certifies the

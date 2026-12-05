@@ -1,0 +1,343 @@
+{
+  "artifacts": [
+    {
+      "id": "synthetic_A-training",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/inputs/task-synthetic_A-training.csv",
+      "role": "training",
+      "row_role": "training",
+      "sha256": "ec0840f3382612897a77a7815da8da6e31175a98f56443a25c2c911d0e854cfd",
+      "task_id": "synthetic_A"
+    },
+    {
+      "id": "synthetic_A-heldout",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/inputs/task-synthetic_A-heldout.csv",
+      "role": "assessment",
+      "row_role": "heldout",
+      "sha256": "b6a03878f2045f295017f4dc07fb8ca85fa1e052e28e1c48c006d48bbf869f42",
+      "task_id": "synthetic_A"
+    },
+    {
+      "id": "synthetic_B-training",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/inputs/task-synthetic_B-training.csv",
+      "role": "training",
+      "row_role": "training",
+      "sha256": "ebec833b1497caa20bf24a8c5724de5ccc1849c183e3db5a5754cde8e60b3207",
+      "task_id": "synthetic_B"
+    },
+    {
+      "id": "synthetic_B-heldout",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/inputs/task-synthetic_B-heldout.csv",
+      "role": "assessment",
+      "row_role": "heldout",
+      "sha256": "3a1d86b532b8a3930cabe0af340bd5e20a417f8addec26ae22479b19f623b1c7",
+      "task_id": "synthetic_B"
+    },
+    {
+      "id": "run-matrix",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/direct6/run-matrix.json",
+      "role": "study-protocol",
+      "sha256": "e58622cf09b23d6c7953277f7ef5c6d6676a21db8c73878ed5afc43fe5538c7a"
+    },
+    {
+      "id": "python",
+      "path": "/usr/bin/python3.12",
+      "role": "pipeline-executable",
+      "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1"
+    },
+    {
+      "id": "dispatcher",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/source/bounded_dispatch.py",
+      "role": "pipeline-dependency",
+      "sha256": "a180f80c614bf97e58d53794a9bde46280c130602c00392bb38ca0a514495edf"
+    },
+    {
+      "id": "search-adapter",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/out/residual-additive-build/search_adapter",
+      "role": "pipeline-dependency",
+      "sha256": "3163f9d7daf23310c5de463a0b129340cf49c362434c997a217d375204781b4b"
+    },
+    {
+      "id": "input-generator",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/source/generate_inputs.py",
+      "role": "data-generator",
+      "sha256": "5fc0a493619f195d53baad37bebbe94cdc98c4236e1f3ffb2cde020377340a76"
+    },
+    {
+      "id": "independent-assessor",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/source/assess_models.py",
+      "role": "independent-assessor",
+      "sha256": "69e21e8409542a259d481cd65a1f3b6a5c15bae6390962bd253df1730fa0bb9d"
+    }
+  ],
+  "command": {
+    "args": [
+      "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/source/bounded_dispatch.py"
+    ],
+    "environment": {
+      "GENETIK_RESIDUAL_ADAPTER": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/out/residual-additive-build/search_adapter",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0"
+    },
+    "executable": "/usr/bin/python3.12",
+    "runtime_files": [
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/source/bounded_dispatch.py",
+        "sha256": "a180f80c614bf97e58d53794a9bde46280c130602c00392bb38ca0a514495edf"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/out/residual-additive-build/search_adapter",
+        "sha256": "3163f9d7daf23310c5de463a0b129340cf49c362434c997a217d375204781b4b"
+      }
+    ],
+    "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+    "version": "3.12.3"
+  },
+  "frozen_artifacts": [
+    {
+      "id": "synthetic_A-training",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/inputs/task-synthetic_A-training.csv",
+      "role": "training",
+      "row_role": "training",
+      "sha256": "ec0840f3382612897a77a7815da8da6e31175a98f56443a25c2c911d0e854cfd",
+      "task_id": "synthetic_A"
+    },
+    {
+      "id": "synthetic_A-heldout",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/inputs/task-synthetic_A-heldout.csv",
+      "role": "assessment",
+      "row_role": "heldout",
+      "sha256": "b6a03878f2045f295017f4dc07fb8ca85fa1e052e28e1c48c006d48bbf869f42",
+      "task_id": "synthetic_A"
+    },
+    {
+      "id": "synthetic_B-training",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/inputs/task-synthetic_B-training.csv",
+      "role": "training",
+      "row_role": "training",
+      "sha256": "ebec833b1497caa20bf24a8c5724de5ccc1849c183e3db5a5754cde8e60b3207",
+      "task_id": "synthetic_B"
+    },
+    {
+      "id": "synthetic_B-heldout",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/inputs/task-synthetic_B-heldout.csv",
+      "role": "assessment",
+      "row_role": "heldout",
+      "sha256": "3a1d86b532b8a3930cabe0af340bd5e20a417f8addec26ae22479b19f623b1c7",
+      "task_id": "synthetic_B"
+    },
+    {
+      "id": "run-matrix",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/direct6/run-matrix.json",
+      "role": "study-protocol",
+      "sha256": "e58622cf09b23d6c7953277f7ef5c6d6676a21db8c73878ed5afc43fe5538c7a"
+    },
+    {
+      "id": "python",
+      "path": "/usr/bin/python3.12",
+      "role": "pipeline-executable",
+      "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1"
+    },
+    {
+      "id": "dispatcher",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/source/bounded_dispatch.py",
+      "role": "pipeline-dependency",
+      "sha256": "a180f80c614bf97e58d53794a9bde46280c130602c00392bb38ca0a514495edf"
+    },
+    {
+      "id": "search-adapter",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/out/residual-additive-build/search_adapter",
+      "role": "pipeline-dependency",
+      "sha256": "3163f9d7daf23310c5de463a0b129340cf49c362434c997a217d375204781b4b"
+    },
+    {
+      "id": "input-generator",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/source/generate_inputs.py",
+      "role": "data-generator",
+      "sha256": "5fc0a493619f195d53baad37bebbe94cdc98c4236e1f3ffb2cde020377340a76"
+    },
+    {
+      "id": "independent-assessor",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/source/assess_models.py",
+      "role": "independent-assessor",
+      "sha256": "69e21e8409542a259d481cd65a1f3b6a5c15bae6390962bd253df1730fa0bb9d"
+    }
+  ],
+  "kind": "bounded_program",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 20,
+    "max_file_bytes": 16777216,
+    "max_invocations": 8,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 154,
+    "max_total_wall_seconds": 214.0,
+    "max_wall_seconds": 40
+  },
+  "phase_plan": [
+    {
+      "phase_id": "preflight",
+      "run_ids": []
+    },
+    {
+      "phase_id": "campaign",
+      "run_ids": [
+        "synthetic_A-202612051-ordinary",
+        "synthetic_A-202612051-residual",
+        "synthetic_B-202612051-residual",
+        "synthetic_B-202612051-ordinary"
+      ]
+    },
+    {
+      "phase_id": "verification",
+      "run_ids": [
+        "campaign-verifier"
+      ]
+    },
+    {
+      "phase_id": "scoring",
+      "run_ids": [
+        "campaign-scorer"
+      ]
+    },
+    {
+      "phase_id": "aggregation",
+      "run_ids": [
+        "campaign-aggregator"
+      ]
+    },
+    {
+      "phase_id": "recovery",
+      "run_ids": [
+        "campaign-reverify"
+      ]
+    }
+  ],
+  "program_budget": {
+    "ledger_dir": "/home/karlphillip/.local/state/genetik/research-process-ledgers/residual-additive-rehearsal-direct6",
+    "max_lifetime_cpu_seconds": 154,
+    "max_lifetime_invocations": 8,
+    "max_lifetime_wall_seconds": 214.0,
+    "program_id": "residual-additive-rehearsal-direct6"
+  },
+  "protocol_id": "residual-additive-rehearsal-direct6",
+  "runs": [
+    {
+      "args": [
+        "search",
+        "202612051",
+        "ordinary",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/inputs/task-synthetic_A-training.csv",
+        "1.5",
+        "5.0",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/direct6/snapshots/synthetic_A-202612051-ordinary.json"
+      ],
+      "max_cpu_seconds": 10,
+      "max_wall_seconds": 10.0,
+      "phase_id": "campaign",
+      "run_id": "synthetic_A-202612051-ordinary",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "search",
+        "202612051",
+        "residual",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/inputs/task-synthetic_A-training.csv",
+        "1.5",
+        "5.0",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/direct6/snapshots/synthetic_A-202612051-residual.json"
+      ],
+      "max_cpu_seconds": 10,
+      "max_wall_seconds": 10.0,
+      "phase_id": "campaign",
+      "run_id": "synthetic_A-202612051-residual",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "search",
+        "202612051",
+        "residual",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/inputs/task-synthetic_B-training.csv",
+        "1.5",
+        "5.0",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/direct6/snapshots/synthetic_B-202612051-residual.json"
+      ],
+      "max_cpu_seconds": 10,
+      "max_wall_seconds": 10.0,
+      "phase_id": "campaign",
+      "run_id": "synthetic_B-202612051-residual",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "search",
+        "202612051",
+        "ordinary",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/inputs/task-synthetic_B-training.csv",
+        "1.5",
+        "5.0",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/direct6/snapshots/synthetic_B-202612051-ordinary.json"
+      ],
+      "max_cpu_seconds": 10,
+      "max_wall_seconds": 10.0,
+      "phase_id": "campaign",
+      "run_id": "synthetic_B-202612051-ordinary",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "verify",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/direct6/frozen-program"
+      ],
+      "max_cpu_seconds": 15,
+      "max_wall_seconds": 30,
+      "phase_id": "verification",
+      "run_id": "campaign-verifier",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "score",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/direct6/frozen-program",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/direct6/frozen-program/runs/campaign-verifier/stdout.bin"
+      ],
+      "max_cpu_seconds": 20,
+      "max_wall_seconds": 40,
+      "phase_id": "scoring",
+      "run_id": "campaign-scorer",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "aggregate",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/direct6/frozen-program/runs/campaign-scorer/stdout.bin"
+      ],
+      "max_cpu_seconds": 10,
+      "max_wall_seconds": 20,
+      "phase_id": "aggregation",
+      "run_id": "campaign-aggregator",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "verify",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/direct6/frozen-program"
+      ],
+      "max_cpu_seconds": 15,
+      "max_wall_seconds": 30,
+      "phase_id": "recovery",
+      "run_id": "campaign-reverify",
+      "stdin_artifact": null
+    }
+  ],
+  "schema": 1,
+  "source_commit": "c1332905371cf28a375cd45fb65a851fba34e580"
+}

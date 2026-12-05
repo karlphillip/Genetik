@@ -1,0 +1,1 @@
+{"equation":"(((-2.0) / powi((powi(sin(sin(x0)),2) - (2.0 * (-2.0))),2)) + (((((powi(x0,2) * x0) + (powi(x0,2) * x0)) - (sin((-2.0)) + sin(x0))) / powi(powi((-2.0),2),2)) + (powi(sin(((-4.2073812247901818) - x0)),2) + x0)))","training_mse":4.6995250671185442e-05,"generation":8162,"candidate_evaluations":261216,"elapsed_seconds":20.000608773}

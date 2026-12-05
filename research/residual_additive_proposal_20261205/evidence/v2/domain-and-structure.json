@@ -1,0 +1,1369 @@
+{
+  "assessment_source": "additive exact-rational interval review v2; historical scores and labels retained",
+  "scores": [
+    {
+      "assessor_heldout_rmse": 0.004481826471537074,
+      "assessor_normalized_rmse": 0.004204378956572021,
+      "assessor_recovered": false,
+      "assessor_score_agrees": true,
+      "bounded_status": "completed",
+      "candidate_evaluations": 292896,
+      "charged_cpu_seconds": 18.007261,
+      "charged_wall_seconds": 23.18644703400787,
+      "child_process_status": "completed",
+      "domain_review_v2": "valid_certified_no_source_divisors",
+      "equation": "(sin((sin(sin(((1.0 + x0) - sin(x0)))) + x0)) + sin((sin(((((-1.0) + x0) + (1.0 + x0)) - sin(x0))) + (0.0056852611772058026 * sin(((x0 * 3.2802457766178588) + sin(2.0)))))))",
+      "exact_equivalence": "uncertain",
+      "exact_equivalence_basis": "symbolic proof time limit",
+      "fitting_loss_attempts": 0,
+      "fitting_row_attempts": 0,
+      "full_structure_recovery": "uncertain",
+      "heldout_rmse": 0.004481826471537074,
+      "lineage": "unavailable",
+      "method": "ordinary",
+      "nodes": 34,
+      "normalized_rmse": 0.004204378956572021,
+      "ordinary_loss_attempts": 292896,
+      "original_divisors": [],
+      "process_tree_cpu_seconds": 16.136784,
+      "process_tree_wall_seconds": null,
+      "proposal": {
+        "residual_attempts": 0,
+        "residual_fitted": 0,
+        "residual_generated": 0,
+        "residual_invalid_fits": 0,
+        "residual_lm_jacobians": 0,
+        "residual_lm_objectives": 0,
+        "residual_proposal_node_visits": 0,
+        "residual_rejections": 0,
+        "residual_useful": 0
+      },
+      "recovered": false,
+      "run_id": "A-73020261-ordinary",
+      "search_stop": "cancelled",
+      "seed": 73020261,
+      "source_divisors_exact_interval_v2": [],
+      "strict_generating_structure_v2": "uncertain",
+      "strict_structure_basis_v2": "strict full-structure rule is frozen exact symbolic equivalence after algebraic simplification; unsupported or timed-out proofs remain uncertain",
+      "structural_basis": "symbolic decomposition unsupported",
+      "structural_classification": "uncertain",
+      "task": "A",
+      "training_loss_attempts": 292896,
+      "training_target_rms": 1.0659901302501202,
+      "whole_domain_status": "valid_certified"
+    },
+    {
+      "assessor_heldout_rmse": 0.006707791143549762,
+      "assessor_normalized_rmse": 0.006292545262099067,
+      "assessor_recovered": false,
+      "assessor_score_agrees": true,
+      "bounded_status": "completed",
+      "candidate_evaluations": 176416,
+      "charged_cpu_seconds": 18.057803,
+      "charged_wall_seconds": 23.38692112197168,
+      "child_process_status": "completed",
+      "domain_review_v2": "valid_certified_no_source_divisors",
+      "equation": "((((((0.1324043621583626 * powi((-2.0),2)) + 0.1324043621583626) + (powi(x0,2) * (-0.39762862484406547))) + sin((x0 * 1.0041421237880055))) + ((powi(powi(sin((-2.0)),2),2) - (0.1324043621583626 * powi(powi(x0,2),2))) * (x0 + ((-0.39762862484406547) * (-0.092801404214024288))))) + ((((-0.092801404214024288) * sin((x0 * 1.0041421237880055))) - (0.1324043621583626 * powi(powi(x0,2),2))) * (-0.39762862484406547)))",
+      "exact_equivalence": false,
+      "exact_equivalence_basis": "proved",
+      "fitting_loss_attempts": 15397,
+      "fitting_row_attempts": 626337,
+      "full_structure_recovery": "not_recovered",
+      "heldout_rmse": 0.006707791143549762,
+      "lineage": "yes",
+      "method": "residual",
+      "nodes": 48,
+      "normalized_rmse": 0.006292545262099067,
+      "ordinary_loss_attempts": 176416,
+      "original_divisors": [],
+      "process_tree_cpu_seconds": 16.239376,
+      "process_tree_wall_seconds": null,
+      "proposal": {
+        "residual_attempts": 33017,
+        "residual_fitted": 1656,
+        "residual_generated": 1656,
+        "residual_invalid_fits": 203,
+        "residual_lm_jacobians": 6982,
+        "residual_lm_objectives": 15397,
+        "residual_proposal_node_visits": 33811,
+        "residual_rejections": 31361,
+        "residual_useful": 1321
+      },
+      "recovered": false,
+      "run_id": "A-73020261-residual",
+      "search_stop": "cancelled",
+      "seed": 73020261,
+      "source_divisors_exact_interval_v2": [],
+      "strict_generating_structure_v2": "not_recovered",
+      "strict_structure_basis_v2": "strict full-structure rule is frozen exact symbolic equivalence after algebraic simplification; unsupported or timed-out proofs remain uncertain",
+      "structural_basis": "required rational-plus-affine-sine structure not established",
+      "structural_classification": "not_recovered",
+      "task": "A",
+      "training_loss_attempts": 191813,
+      "training_target_rms": 1.0659901302501202,
+      "whole_domain_status": "valid_certified"
+    },
+    {
+      "assessor_heldout_rmse": 0.012952047487911776,
+      "assessor_normalized_rmse": 0.012952047487911776,
+      "assessor_recovered": false,
+      "assessor_score_agrees": true,
+      "bounded_status": "completed",
+      "candidate_evaluations": 139680,
+      "charged_cpu_seconds": 17.938318000000002,
+      "charged_wall_seconds": 23.343144395039417,
+      "child_process_status": "completed",
+      "domain_review_v2": "valid_certified_no_source_divisors",
+      "equation": "(((((powi(powi((-0.086220413348773173),2),2) + powi(sin((-1.0)),2)) * x0) + ((0.0 + (x0 - powi(x1,2))) * ((-0.086220413348773173) + (-0.086220413348773173)))) + ((x0 * x1) * 0.44999999998786694)) + ((0.0 + (powi(x1,2) * ((-0.086220413348773173) + (powi((-0.086220413348773173),2) * ((-2.0) - x0))))) * ((((-0.086220413348773173) + powi((-2.0),2)) * ((-0.086220413348773173) + (-0.086220413348773173))) + ((-0.086220413348773173) + (powi((-0.086220413348773173),2) * sin((-1.0)))))))",
+      "exact_equivalence": false,
+      "exact_equivalence_basis": "proved",
+      "fitting_loss_attempts": 6760,
+      "fitting_row_attempts": 330448,
+      "full_structure_recovery": "not_recovered",
+      "heldout_rmse": 0.012952047487911776,
+      "lineage": "yes",
+      "method": "residual",
+      "nodes": 57,
+      "normalized_rmse": 0.012952047487911776,
+      "ordinary_loss_attempts": 139680,
+      "original_divisors": [],
+      "process_tree_cpu_seconds": 16.215575,
+      "process_tree_wall_seconds": null,
+      "proposal": {
+        "residual_attempts": 26136,
+        "residual_fitted": 791,
+        "residual_generated": 791,
+        "residual_invalid_fits": 18,
+        "residual_lm_jacobians": 3020,
+        "residual_lm_objectives": 6760,
+        "residual_proposal_node_visits": 13985,
+        "residual_rejections": 25345,
+        "residual_useful": 589
+      },
+      "recovered": false,
+      "run_id": "B-73020261-residual",
+      "search_stop": "cancelled",
+      "seed": 73020261,
+      "source_divisors_exact_interval_v2": [],
+      "strict_generating_structure_v2": "not_recovered",
+      "strict_structure_basis_v2": "strict full-structure rule is frozen exact symbolic equivalence after algebraic simplification; unsupported or timed-out proofs remain uncertain",
+      "structural_basis": "one or more required interaction/additive components absent",
+      "structural_classification": "not_recovered",
+      "task": "B",
+      "training_loss_attempts": 146440,
+      "training_target_rms": 0.37216520546476684,
+      "whole_domain_status": "valid_certified"
+    },
+    {
+      "assessor_heldout_rmse": 0.0081915954040908,
+      "assessor_normalized_rmse": 0.0081915954040908,
+      "assessor_recovered": false,
+      "assessor_score_agrees": true,
+      "bounded_status": "completed",
+      "candidate_evaluations": 227296,
+      "charged_cpu_seconds": 18.258512,
+      "charged_wall_seconds": 23.1752797649242,
+      "child_process_status": "completed",
+      "domain_review_v2": "valid_certified_no_source_divisors",
+      "equation": "(((((sin(x0) + (((-0.038047569910762746) * 2.7554558203638297) * ((-0.038047569910762746) * x0))) + ((-0.038047569910762746) * ((x1 + x1) * sin(x0)))) + ((sin(x0) + (0.61673832666111927 * ((-0.038047569910762746) * x0))) * sin((x1 + sin((-0.038047569910762746)))))) + (((x1 * sin(2.7554558203638297)) * x1) * powi((sin(sin((-0.038047569910762746))) + (-1.0)),2))) * 0.61673832666111927)",
+      "exact_equivalence": false,
+      "exact_equivalence_basis": "proved",
+      "fitting_loss_attempts": 0,
+      "fitting_row_attempts": 0,
+      "full_structure_recovery": "not_recovered",
+      "heldout_rmse": 0.0081915954040908,
+      "lineage": "unavailable",
+      "method": "ordinary",
+      "nodes": 50,
+      "normalized_rmse": 0.0081915954040908,
+      "ordinary_loss_attempts": 227296,
+      "original_divisors": [],
+      "process_tree_cpu_seconds": 16.525131000000002,
+      "process_tree_wall_seconds": null,
+      "proposal": {
+        "residual_attempts": 0,
+        "residual_fitted": 0,
+        "residual_generated": 0,
+        "residual_invalid_fits": 0,
+        "residual_lm_jacobians": 0,
+        "residual_lm_objectives": 0,
+        "residual_proposal_node_visits": 0,
+        "residual_rejections": 0,
+        "residual_useful": 0
+      },
+      "recovered": false,
+      "run_id": "B-73020261-ordinary",
+      "search_stop": "cancelled",
+      "seed": 73020261,
+      "source_divisors_exact_interval_v2": [],
+      "strict_generating_structure_v2": "not_recovered",
+      "strict_structure_basis_v2": "strict full-structure rule is frozen exact symbolic equivalence after algebraic simplification; unsupported or timed-out proofs remain uncertain",
+      "structural_basis": "one or more required interaction/additive components absent",
+      "structural_classification": "not_recovered",
+      "task": "B",
+      "training_loss_attempts": 227296,
+      "training_target_rms": 0.37216520546476684,
+      "whole_domain_status": "valid_certified"
+    },
+    {
+      "assessor_heldout_rmse": 0.011132089078789879,
+      "assessor_normalized_rmse": 0.010442956987020025,
+      "assessor_recovered": false,
+      "assessor_score_agrees": true,
+      "bounded_status": "completed",
+      "candidate_evaluations": 161664,
+      "charged_cpu_seconds": 18.323687,
+      "charged_wall_seconds": 23.38374212803319,
+      "child_process_status": "completed",
+      "domain_review_v2": "valid_certified_no_source_divisors",
+      "equation": "(((((((-1.0) * ((-0.5679329040766995) * x0)) + (2.8674482616870485 * 0.004014462403162675)) + (2.8674482616870485 * 0.004014462403162675)) + x0) + (((((-2.0) - x0) * 2.8674482616870485) * 0.004014462403162675) * (((((-0.15354195459373629) - 2.8674482616870485) * ((-2.0) - x0)) * ((2.0 * x0) * x0)) - (((2.0 * x0) * (2.0 + x0)) + ((2.0 + x0) + sin(x0)))))) + ((((-2.0) - x0) * (2.0 - x0)) * (-0.15354195459373629)))",
+      "exact_equivalence": false,
+      "exact_equivalence_basis": "proved",
+      "fitting_loss_attempts": 13577,
+      "fitting_row_attempts": 552637,
+      "full_structure_recovery": "not_recovered",
+      "heldout_rmse": 0.011132089078789879,
+      "lineage": "yes",
+      "method": "residual",
+      "nodes": 62,
+      "normalized_rmse": 0.010442956987020025,
+      "ordinary_loss_attempts": 161664,
+      "original_divisors": [],
+      "process_tree_cpu_seconds": 16.2057,
+      "process_tree_wall_seconds": null,
+      "proposal": {
+        "residual_attempts": 30621,
+        "residual_fitted": 1487,
+        "residual_generated": 1487,
+        "residual_invalid_fits": 177,
+        "residual_lm_jacobians": 6280,
+        "residual_lm_objectives": 13577,
+        "residual_proposal_node_visits": 28442,
+        "residual_rejections": 29134,
+        "residual_useful": 1158
+      },
+      "recovered": false,
+      "run_id": "A-73020273-residual",
+      "search_stop": "cancelled",
+      "seed": 73020273,
+      "source_divisors_exact_interval_v2": [],
+      "strict_generating_structure_v2": "not_recovered",
+      "strict_structure_basis_v2": "strict full-structure rule is frozen exact symbolic equivalence after algebraic simplification; unsupported or timed-out proofs remain uncertain",
+      "structural_basis": "required rational-plus-affine-sine structure not established",
+      "structural_classification": "not_recovered",
+      "task": "A",
+      "training_loss_attempts": 175241,
+      "training_target_rms": 1.0659901302501202,
+      "whole_domain_status": "valid_certified"
+    },
+    {
+      "assessor_heldout_rmse": 0.012666575249992117,
+      "assessor_normalized_rmse": 0.011882450775618416,
+      "assessor_recovered": false,
+      "assessor_score_agrees": true,
+      "bounded_status": "completed",
+      "candidate_evaluations": 345856,
+      "charged_cpu_seconds": 18.098565,
+      "charged_wall_seconds": 23.189485405921005,
+      "child_process_status": "completed",
+      "domain_review_v2": "valid_certified_exact_rational_interval",
+      "equation": "(((x0 - powi((powi(powi(x0,2),2) / (3.9369496256273617 + x0)),2)) - powi((powi(sin((-2.0)),2) / (sin(sin(3.9369496256273617)) + (-2.4981579220478984))),2)) + powi(sin(((powi(sin((-2.0)),2) + sin(x0)) + powi(sin(sin(6.8184847048650568)),2))),2))",
+      "exact_equivalence": "uncertain",
+      "exact_equivalence_basis": "symbolic proof time limit",
+      "fitting_loss_attempts": 0,
+      "fitting_row_attempts": 0,
+      "full_structure_recovery": "uncertain",
+      "heldout_rmse": 0.012666575249992117,
+      "lineage": "unavailable",
+      "method": "ordinary",
+      "nodes": 35,
+      "normalized_rmse": 0.011882450775618416,
+      "ordinary_loss_attempts": 345856,
+      "original_divisors": [
+        {
+          "interval": [
+            -3.4981579220478984,
+            -1.4981579220478984
+          ],
+          "minimum_absolute_enclosure": 1.4981579220478984,
+          "source_divisor": "sin(sin(3.9369496256273617)) + -2.4981579220478984",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        },
+        {
+          "interval": [
+            2.9369496256273617,
+            4.936949625627362
+          ],
+          "minimum_absolute_enclosure": 2.9369496256273617,
+          "source_divisor": "3.9369496256273617 + x0",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        }
+      ],
+      "process_tree_cpu_seconds": 15.9907,
+      "process_tree_wall_seconds": null,
+      "proposal": {
+        "residual_attempts": 0,
+        "residual_fitted": 0,
+        "residual_generated": 0,
+        "residual_invalid_fits": 0,
+        "residual_lm_jacobians": 0,
+        "residual_lm_objectives": 0,
+        "residual_proposal_node_visits": 0,
+        "residual_rejections": 0,
+        "residual_useful": 0
+      },
+      "recovered": false,
+      "run_id": "A-73020273-ordinary",
+      "search_stop": "cancelled",
+      "seed": 73020273,
+      "source_divisors_exact_interval_v2": [
+        {
+          "exact_interval": [
+            "-984643919638629/281474976710656",
+            "-421693966217317/281474976710656"
+          ],
+          "minimum_absolute_enclosure": "421693966217317/281474976710656",
+          "source_divisor": "sin(sin(3.9369496256273617)) + -2.4981579220478984",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        },
+        {
+          "exact_interval": [
+            "1653355654947663/562949953421312",
+            "2779255561790287/562949953421312"
+          ],
+          "minimum_absolute_enclosure": "1653355654947663/562949953421312",
+          "source_divisor": "3.9369496256273617 + x0",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        }
+      ],
+      "strict_generating_structure_v2": "uncertain",
+      "strict_structure_basis_v2": "strict full-structure rule is frozen exact symbolic equivalence after algebraic simplification; unsupported or timed-out proofs remain uncertain",
+      "structural_basis": "symbolic decomposition unsupported",
+      "structural_classification": "uncertain",
+      "task": "A",
+      "training_loss_attempts": 345856,
+      "training_target_rms": 1.0659901302501202,
+      "whole_domain_status": "valid_certified"
+    },
+    {
+      "assessor_heldout_rmse": 0.018428290373206258,
+      "assessor_normalized_rmse": 0.018428290373206258,
+      "assessor_recovered": false,
+      "assessor_score_agrees": true,
+      "bounded_status": "completed",
+      "candidate_evaluations": 270592,
+      "charged_cpu_seconds": 18.004844,
+      "charged_wall_seconds": 23.189899310003966,
+      "child_process_status": "completed",
+      "domain_review_v2": "invalid_found",
+      "equation": "((sin((x1 / (((2.0 + x1) + (x1 / 1.1939479307841676)) / x1))) + x0) * sin(sin((((2.0 + (x1 / 1.1939479307841676)) + sin(sin((-2.0)))) / (2.0 - x1)))))",
+      "exact_equivalence": "uncertain",
+      "exact_equivalence_basis": "symbolic proof time limit",
+      "fitting_loss_attempts": 0,
+      "fitting_row_attempts": 0,
+      "full_structure_recovery": "uncertain",
+      "heldout_rmse": 0.018428290373206258,
+      "lineage": "unavailable",
+      "method": "ordinary",
+      "nodes": 30,
+      "normalized_rmse": 0.018428290373206258,
+      "ordinary_loss_attempts": 270592,
+      "original_divisors": [
+        {
+          "interval": null,
+          "minimum_absolute_enclosure": null,
+          "source_divisor": "(2.0 + x1 + x1 / 1.1939479307841676) / x1",
+          "status": "uncertain",
+          "zero_witness": null
+        },
+        {
+          "interval": [
+            1.0,
+            3.0
+          ],
+          "minimum_absolute_enclosure": 1.0,
+          "source_divisor": "2.0 - x1",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        },
+        {
+          "interval": [
+            -1.0,
+            1.0
+          ],
+          "minimum_absolute_enclosure": 0.0,
+          "source_divisor": "x1",
+          "status": "invalid_found",
+          "zero_witness": {
+            "x0": -1.0,
+            "x1": 0.0
+          }
+        },
+        {
+          "interval": [
+            1.1939479307841676,
+            1.1939479307841676
+          ],
+          "minimum_absolute_enclosure": 1.1939479307841676,
+          "source_divisor": "1.1939479307841676",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        },
+        {
+          "interval": [
+            1.1939479307841676,
+            1.1939479307841676
+          ],
+          "minimum_absolute_enclosure": 1.1939479307841676,
+          "source_divisor": "1.1939479307841676",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        }
+      ],
+      "process_tree_cpu_seconds": 15.871573999999999,
+      "process_tree_wall_seconds": null,
+      "proposal": {
+        "residual_attempts": 0,
+        "residual_fitted": 0,
+        "residual_generated": 0,
+        "residual_invalid_fits": 0,
+        "residual_lm_jacobians": 0,
+        "residual_lm_objectives": 0,
+        "residual_proposal_node_visits": 0,
+        "residual_rejections": 0,
+        "residual_useful": 0
+      },
+      "recovered": false,
+      "run_id": "B-73020273-ordinary",
+      "search_stop": "cancelled",
+      "seed": 73020273,
+      "source_divisors_exact_interval_v2": [
+        {
+          "exact_interval": null,
+          "minimum_absolute_enclosure": null,
+          "reason": "source subexpression interval contains zero",
+          "source_divisor": "(2.0 + x1 + x1 / 1.1939479307841676) / x1",
+          "status": "uncertain_contains_zero"
+        },
+        {
+          "exact_interval": [
+            "1",
+            "3"
+          ],
+          "minimum_absolute_enclosure": "1",
+          "source_divisor": "2.0 - x1",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        },
+        {
+          "exact_interval": [
+            "-1",
+            "1"
+          ],
+          "minimum_absolute_enclosure": "0",
+          "source_divisor": "x1",
+          "status": "invalid_found",
+          "zero_witness": {
+            "x0": -1.0,
+            "x1": 0.0
+          }
+        },
+        {
+          "exact_interval": [
+            "672132932022419/562949953421312",
+            "672132932022419/562949953421312"
+          ],
+          "minimum_absolute_enclosure": "672132932022419/562949953421312",
+          "source_divisor": "1.1939479307841676",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        },
+        {
+          "exact_interval": [
+            "672132932022419/562949953421312",
+            "672132932022419/562949953421312"
+          ],
+          "minimum_absolute_enclosure": "672132932022419/562949953421312",
+          "source_divisor": "1.1939479307841676",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        }
+      ],
+      "strict_generating_structure_v2": "uncertain",
+      "strict_structure_basis_v2": "strict full-structure rule is frozen exact symbolic equivalence after algebraic simplification; unsupported or timed-out proofs remain uncertain",
+      "structural_basis": "one or more required interaction/additive components absent",
+      "structural_classification": "not_recovered",
+      "task": "B",
+      "training_loss_attempts": 270592,
+      "training_target_rms": 0.37216520546476684,
+      "whole_domain_status": "invalid_found"
+    },
+    {
+      "assessor_heldout_rmse": 0.00665892930314269,
+      "assessor_normalized_rmse": 0.00665892930314269,
+      "assessor_recovered": false,
+      "assessor_score_agrees": true,
+      "bounded_status": "completed",
+      "candidate_evaluations": 148960,
+      "charged_cpu_seconds": 18.265447,
+      "charged_wall_seconds": 23.39285986102186,
+      "child_process_status": "completed",
+      "domain_review_v2": "invalid_found",
+      "equation": "(((sin((((x1 / 2.0) * x0) + (x0 * 0.53925512604769399))) + powi((x1 / (-2.0)),2)) + (sin(sin(sin(sin(x0)))) * ((sin(sin(x0)) / x0) * ((sin(x0) / x0) * 0.031097096462729505)))) + ((2.0 * 0.53925512604769399) * ((((sin(x0) / x0) * 0.031097096462729505) * ((x1 * x1) * (powi((-2.0),2) - sin(2.0)))) * (sin(sin(sin(x0))) * 0.53925512604769399))))",
+      "exact_equivalence": false,
+      "exact_equivalence_basis": "proved",
+      "fitting_loss_attempts": 13284,
+      "fitting_row_attempts": 649620,
+      "full_structure_recovery": "not_recovered",
+      "heldout_rmse": 0.00665892930314269,
+      "lineage": "yes",
+      "method": "residual",
+      "nodes": 62,
+      "normalized_rmse": 0.00665892930314269,
+      "ordinary_loss_attempts": 148960,
+      "original_divisors": [
+        {
+          "interval": [
+            -2.0,
+            -2.0
+          ],
+          "minimum_absolute_enclosure": 2.0,
+          "source_divisor": "-2.0",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        },
+        {
+          "interval": [
+            -1.0,
+            1.0
+          ],
+          "minimum_absolute_enclosure": 0.0,
+          "source_divisor": "x0",
+          "status": "invalid_found",
+          "zero_witness": {
+            "x0": 0.0,
+            "x1": -1.0
+          }
+        },
+        {
+          "interval": [
+            -1.0,
+            1.0
+          ],
+          "minimum_absolute_enclosure": 0.0,
+          "source_divisor": "x0",
+          "status": "invalid_found",
+          "zero_witness": {
+            "x0": 0.0,
+            "x1": -1.0
+          }
+        },
+        {
+          "interval": [
+            -1.0,
+            1.0
+          ],
+          "minimum_absolute_enclosure": 0.0,
+          "source_divisor": "x0",
+          "status": "invalid_found",
+          "zero_witness": {
+            "x0": 0.0,
+            "x1": -1.0
+          }
+        },
+        {
+          "interval": [
+            2.0,
+            2.0
+          ],
+          "minimum_absolute_enclosure": 2.0,
+          "source_divisor": "2.0",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        }
+      ],
+      "process_tree_cpu_seconds": 16.516621999999998,
+      "process_tree_wall_seconds": null,
+      "proposal": {
+        "residual_attempts": 28195,
+        "residual_fitted": 1631,
+        "residual_generated": 1631,
+        "residual_invalid_fits": 28,
+        "residual_lm_jacobians": 6033,
+        "residual_lm_objectives": 13284,
+        "residual_proposal_node_visits": 32453,
+        "residual_rejections": 26564,
+        "residual_useful": 1200
+      },
+      "recovered": false,
+      "run_id": "B-73020273-residual",
+      "search_stop": "cancelled",
+      "seed": 73020273,
+      "source_divisors_exact_interval_v2": [
+        {
+          "exact_interval": [
+            "-2",
+            "-2"
+          ],
+          "minimum_absolute_enclosure": "2",
+          "source_divisor": "-2.0",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        },
+        {
+          "exact_interval": [
+            "-1",
+            "1"
+          ],
+          "minimum_absolute_enclosure": "0",
+          "source_divisor": "x0",
+          "status": "invalid_found",
+          "zero_witness": {
+            "x0": 0.0,
+            "x1": -1.0
+          }
+        },
+        {
+          "exact_interval": [
+            "-1",
+            "1"
+          ],
+          "minimum_absolute_enclosure": "0",
+          "source_divisor": "x0",
+          "status": "invalid_found",
+          "zero_witness": {
+            "x0": 0.0,
+            "x1": -1.0
+          }
+        },
+        {
+          "exact_interval": [
+            "-1",
+            "1"
+          ],
+          "minimum_absolute_enclosure": "0",
+          "source_divisor": "x0",
+          "status": "invalid_found",
+          "zero_witness": {
+            "x0": 0.0,
+            "x1": -1.0
+          }
+        },
+        {
+          "exact_interval": [
+            "2",
+            "2"
+          ],
+          "minimum_absolute_enclosure": "2",
+          "source_divisor": "2.0",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        }
+      ],
+      "strict_generating_structure_v2": "not_recovered",
+      "strict_structure_basis_v2": "strict full-structure rule is frozen exact symbolic equivalence after algebraic simplification; unsupported or timed-out proofs remain uncertain",
+      "structural_basis": "symbolic decomposition unsupported",
+      "structural_classification": "uncertain",
+      "task": "B",
+      "training_loss_attempts": 162244,
+      "training_target_rms": 0.37216520546476684,
+      "whole_domain_status": "invalid_found"
+    },
+    {
+      "assessor_heldout_rmse": 0.006719945835413089,
+      "assessor_normalized_rmse": 0.006303947517634468,
+      "assessor_recovered": false,
+      "assessor_score_agrees": true,
+      "bounded_status": "completed",
+      "candidate_evaluations": 261216,
+      "charged_cpu_seconds": 17.843048,
+      "charged_wall_seconds": 23.17836166289635,
+      "child_process_status": "completed",
+      "domain_review_v2": "valid_certified_exact_rational_interval",
+      "equation": "(((-2.0) / powi((powi(sin(sin(x0)),2) - (2.0 * (-2.0))),2)) + (((((powi(x0,2) * x0) + (powi(x0,2) * x0)) - (sin((-2.0)) + sin(x0))) / powi(powi((-2.0),2),2)) + (powi(sin(((-4.2073812247901818) - x0)),2) + x0)))",
+      "exact_equivalence": "uncertain",
+      "exact_equivalence_basis": "symbolic proof time limit",
+      "fitting_loss_attempts": 0,
+      "fitting_row_attempts": 0,
+      "full_structure_recovery": "uncertain",
+      "heldout_rmse": 0.006719945835413089,
+      "lineage": "unavailable",
+      "method": "ordinary",
+      "nodes": 39,
+      "normalized_rmse": 0.006303947517634468,
+      "ordinary_loss_attempts": 261216,
+      "original_divisors": [
+        {
+          "interval": [
+            16.0,
+            25.0
+          ],
+          "minimum_absolute_enclosure": 16.0,
+          "source_divisor": "powi(powi(sin(sin(x0)), 2) - 2.0 * -2.0, 2)",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        },
+        {
+          "interval": [
+            16.0,
+            16.0
+          ],
+          "minimum_absolute_enclosure": 16.0,
+          "source_divisor": "powi(powi(-2.0, 2), 2)",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        }
+      ],
+      "process_tree_cpu_seconds": 16.025548,
+      "process_tree_wall_seconds": null,
+      "proposal": {
+        "residual_attempts": 0,
+        "residual_fitted": 0,
+        "residual_generated": 0,
+        "residual_invalid_fits": 0,
+        "residual_lm_jacobians": 0,
+        "residual_lm_objectives": 0,
+        "residual_proposal_node_visits": 0,
+        "residual_rejections": 0,
+        "residual_useful": 0
+      },
+      "recovered": false,
+      "run_id": "A-73020287-ordinary",
+      "search_stop": "cancelled",
+      "seed": 73020287,
+      "source_divisors_exact_interval_v2": [
+        {
+          "exact_interval": [
+            "16",
+            "25"
+          ],
+          "minimum_absolute_enclosure": "16",
+          "source_divisor": "powi(powi(sin(sin(x0)), 2) - 2.0 * -2.0, 2)",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        },
+        {
+          "exact_interval": [
+            "16",
+            "16"
+          ],
+          "minimum_absolute_enclosure": "16",
+          "source_divisor": "powi(powi(-2.0, 2), 2)",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        }
+      ],
+      "strict_generating_structure_v2": "uncertain",
+      "strict_structure_basis_v2": "strict full-structure rule is frozen exact symbolic equivalence after algebraic simplification; unsupported or timed-out proofs remain uncertain",
+      "structural_basis": "symbolic decomposition unsupported",
+      "structural_classification": "uncertain",
+      "task": "A",
+      "training_loss_attempts": 261216,
+      "training_target_rms": 1.0659901302501202,
+      "whole_domain_status": "valid_certified"
+    },
+    {
+      "assessor_heldout_rmse": 0.007443575504026085,
+      "assessor_normalized_rmse": 0.006982780883983935,
+      "assessor_recovered": false,
+      "assessor_score_agrees": true,
+      "bounded_status": "completed",
+      "candidate_evaluations": 150240,
+      "charged_cpu_seconds": 18.032952,
+      "charged_wall_seconds": 23.401857745018788,
+      "child_process_status": "completed",
+      "domain_review_v2": "valid_certified_no_source_divisors",
+      "equation": "((((((sin(x0) + (5.367917751652449 * 0.097314600245925989)) + (sin(x0) * 0.097314600245925989)) + ((((-1.0) + (-2.0)) + ((-3.0218665168790126) + (-2.0))) * (-0.018284943015631605))) + ((-1.0) * (-0.013425922765718828))) + ((sin(x0) * (-2.0)) * (-0.30428427827450727))) + ((-0.018284943015631605) * (((((x0 + x0) * 5.367917751652449) + ((x0 + x0) + ((-1.7571950390069109) + x0))) + ((x0 + sin(x0)) + ((x0 + x0) + (x0 + x0)))) * x0)))",
+      "exact_equivalence": false,
+      "exact_equivalence_basis": "proved",
+      "fitting_loss_attempts": 5943,
+      "fitting_row_attempts": 241783,
+      "full_structure_recovery": "not_recovered",
+      "heldout_rmse": 0.007443575504026085,
+      "lineage": "yes",
+      "method": "residual",
+      "nodes": 63,
+      "normalized_rmse": 0.006982780883983935,
+      "ordinary_loss_attempts": 150240,
+      "original_divisors": [],
+      "process_tree_cpu_seconds": 16.256224,
+      "process_tree_wall_seconds": null,
+      "proposal": {
+        "residual_attempts": 28191,
+        "residual_fitted": 642,
+        "residual_generated": 642,
+        "residual_invalid_fits": 78,
+        "residual_lm_jacobians": 2748,
+        "residual_lm_objectives": 5943,
+        "residual_proposal_node_visits": 9582,
+        "residual_rejections": 27549,
+        "residual_useful": 508
+      },
+      "recovered": false,
+      "run_id": "A-73020287-residual",
+      "search_stop": "cancelled",
+      "seed": 73020287,
+      "source_divisors_exact_interval_v2": [],
+      "strict_generating_structure_v2": "not_recovered",
+      "strict_structure_basis_v2": "strict full-structure rule is frozen exact symbolic equivalence after algebraic simplification; unsupported or timed-out proofs remain uncertain",
+      "structural_basis": "required rational-plus-affine-sine structure not established",
+      "structural_classification": "not_recovered",
+      "task": "A",
+      "training_loss_attempts": 156183,
+      "training_target_rms": 1.0659901302501202,
+      "whole_domain_status": "valid_certified"
+    },
+    {
+      "assessor_heldout_rmse": 0.014843616878569277,
+      "assessor_normalized_rmse": 0.014843616878569277,
+      "assessor_recovered": false,
+      "assessor_score_agrees": true,
+      "bounded_status": "completed",
+      "candidate_evaluations": 150208,
+      "charged_cpu_seconds": 17.95684,
+      "charged_wall_seconds": 23.437441556015983,
+      "child_process_status": "completed",
+      "domain_review_v2": "valid_certified_exact_rational_interval",
+      "equation": "(((((x0 + x1) * (-0.12196187839674015)) * (sin(sin(((-2.0) + (-1.0)))) + ((1.6819941739647 - 3.7763572788926538) * x1))) + (x0 * 0.51293691186661006)) + (((x1 * (((1.6819941739647 - 3.7763572788926538) * ((-0.12196187839674015) - 3.7763572788926538)) * (((-2.0) + 0.0011069530725919404) + (x0 * x1)))) + (((0.51293691186661006 - (3.7763572788926538 + 0.0011069530725919404)) * x1) * ((((-2.0) * (-3.7113706968765996)) * (x0 / 0.51293691186661006)) * (-3.7113706968765996)))) * 0.0011069530725919404))",
+      "exact_equivalence": false,
+      "exact_equivalence_basis": "proved",
+      "fitting_loss_attempts": 8156,
+      "fitting_row_attempts": 398516,
+      "full_structure_recovery": "not_recovered",
+      "heldout_rmse": 0.014843616878569277,
+      "lineage": "yes",
+      "method": "residual",
+      "nodes": 59,
+      "normalized_rmse": 0.014843616878569277,
+      "ordinary_loss_attempts": 150208,
+      "original_divisors": [
+        {
+          "interval": [
+            0.5129369118666101,
+            0.5129369118666101
+          ],
+          "minimum_absolute_enclosure": 0.5129369118666101,
+          "source_divisor": "0.5129369118666101",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        }
+      ],
+      "process_tree_cpu_seconds": 16.163517,
+      "process_tree_wall_seconds": null,
+      "proposal": {
+        "residual_attempts": 28021,
+        "residual_fitted": 914,
+        "residual_generated": 914,
+        "residual_invalid_fits": 24,
+        "residual_lm_jacobians": 3716,
+        "residual_lm_objectives": 8156,
+        "residual_proposal_node_visits": 19523,
+        "residual_rejections": 27107,
+        "residual_useful": 714
+      },
+      "recovered": false,
+      "run_id": "B-73020287-residual",
+      "search_stop": "cancelled",
+      "seed": 73020287,
+      "source_divisors_exact_interval_v2": [
+        {
+          "exact_interval": [
+            "1155031242573519/2251799813685248",
+            "1155031242573519/2251799813685248"
+          ],
+          "minimum_absolute_enclosure": "1155031242573519/2251799813685248",
+          "source_divisor": "0.5129369118666101",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        }
+      ],
+      "strict_generating_structure_v2": "not_recovered",
+      "strict_structure_basis_v2": "strict full-structure rule is frozen exact symbolic equivalence after algebraic simplification; unsupported or timed-out proofs remain uncertain",
+      "structural_basis": "one or more required interaction/additive components absent",
+      "structural_classification": "not_recovered",
+      "task": "B",
+      "training_loss_attempts": 158364,
+      "training_target_rms": 0.37216520546476684,
+      "whole_domain_status": "valid_certified"
+    },
+    {
+      "assessor_heldout_rmse": 0.0014975436971425527,
+      "assessor_normalized_rmse": 0.0014975436971425527,
+      "assessor_recovered": false,
+      "assessor_score_agrees": true,
+      "bounded_status": "completed",
+      "candidate_evaluations": 336960,
+      "charged_cpu_seconds": 17.654496,
+      "charged_wall_seconds": 23.232067188015208,
+      "child_process_status": "completed",
+      "domain_review_v2": "uncertain",
+      "equation": "((((sin(1.7875392266015044) * x0) / 1.7875392266015044) + (((powi(x1,2) / 2.0) + ((sin(2.0) * x0) * x1)) + (sin((sin(x0) / sin(1.0))) / 1.7875392266015044))) / 2.0)",
+      "exact_equivalence": false,
+      "exact_equivalence_basis": "proved",
+      "fitting_loss_attempts": 0,
+      "fitting_row_attempts": 0,
+      "full_structure_recovery": "not_recovered",
+      "heldout_rmse": 0.0014975436971425527,
+      "lineage": "unavailable",
+      "method": "ordinary",
+      "nodes": 29,
+      "normalized_rmse": 0.0014975436971425527,
+      "ordinary_loss_attempts": 336960,
+      "original_divisors": [
+        {
+          "interval": [
+            2.0,
+            2.0
+          ],
+          "minimum_absolute_enclosure": 2.0,
+          "source_divisor": "2.0",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        },
+        {
+          "interval": [
+            1.7875392266015044,
+            1.7875392266015044
+          ],
+          "minimum_absolute_enclosure": 1.7875392266015044,
+          "source_divisor": "1.7875392266015044",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        },
+        {
+          "interval": [
+            1.7875392266015044,
+            1.7875392266015044
+          ],
+          "minimum_absolute_enclosure": 1.7875392266015044,
+          "source_divisor": "1.7875392266015044",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        },
+        {
+          "interval": [
+            2.0,
+            2.0
+          ],
+          "minimum_absolute_enclosure": 2.0,
+          "source_divisor": "2.0",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        },
+        {
+          "interval": [
+            -1.0,
+            1.0
+          ],
+          "minimum_absolute_enclosure": 0.0,
+          "source_divisor": "sin(1.0)",
+          "status": "uncertain",
+          "zero_witness": null
+        }
+      ],
+      "process_tree_cpu_seconds": 15.912196,
+      "process_tree_wall_seconds": null,
+      "proposal": {
+        "residual_attempts": 0,
+        "residual_fitted": 0,
+        "residual_generated": 0,
+        "residual_invalid_fits": 0,
+        "residual_lm_jacobians": 0,
+        "residual_lm_objectives": 0,
+        "residual_proposal_node_visits": 0,
+        "residual_rejections": 0,
+        "residual_useful": 0
+      },
+      "recovered": false,
+      "run_id": "B-73020287-ordinary",
+      "search_stop": "cancelled",
+      "seed": 73020287,
+      "source_divisors_exact_interval_v2": [
+        {
+          "exact_interval": [
+            "2",
+            "2"
+          ],
+          "minimum_absolute_enclosure": "2",
+          "source_divisor": "2.0",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        },
+        {
+          "exact_interval": [
+            "1006295124354085/562949953421312",
+            "1006295124354085/562949953421312"
+          ],
+          "minimum_absolute_enclosure": "1006295124354085/562949953421312",
+          "source_divisor": "1.7875392266015044",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        },
+        {
+          "exact_interval": [
+            "1006295124354085/562949953421312",
+            "1006295124354085/562949953421312"
+          ],
+          "minimum_absolute_enclosure": "1006295124354085/562949953421312",
+          "source_divisor": "1.7875392266015044",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        },
+        {
+          "exact_interval": [
+            "2",
+            "2"
+          ],
+          "minimum_absolute_enclosure": "2",
+          "source_divisor": "2.0",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        },
+        {
+          "exact_interval": [
+            "-1",
+            "1"
+          ],
+          "minimum_absolute_enclosure": "0",
+          "source_divisor": "sin(1.0)",
+          "status": "uncertain_contains_zero",
+          "zero_witness": null
+        }
+      ],
+      "strict_generating_structure_v2": "not_recovered",
+      "strict_structure_basis_v2": "strict full-structure rule is frozen exact symbolic equivalence after algebraic simplification; unsupported or timed-out proofs remain uncertain",
+      "structural_basis": "one or more required interaction/additive components absent",
+      "structural_classification": "not_recovered",
+      "task": "B",
+      "training_loss_attempts": 336960,
+      "training_target_rms": 0.37216520546476684,
+      "whole_domain_status": "uncertain"
+    },
+    {
+      "assessor_heldout_rmse": 0.0034597833805458953,
+      "assessor_normalized_rmse": 0.003245605453902377,
+      "assessor_recovered": false,
+      "assessor_score_agrees": true,
+      "bounded_status": "completed",
+      "candidate_evaluations": 166272,
+      "charged_cpu_seconds": 17.977857,
+      "charged_wall_seconds": 23.44764897506684,
+      "child_process_status": "completed",
+      "domain_review_v2": "valid_certified_no_source_divisors",
+      "equation": "(((((sin(x0) + sin(x0)) + ((0.2664267734658744 + (2.0 - x0)) * 0.2664267734658744)) + ((powi(x0,2) + ((-0.22004550035741732) * (x0 - (-0.30673819913380473)))) * (-0.11772028315052036))) + (7.8286511570883164 * 0.0073778604551303136)) + ((powi(x0,2) + ((-0.22004550035741732) * sin(sin(0.2664267734658744)))) * (sin(sin(sin(6.5305411200783645))) * (-1.0))))",
+      "exact_equivalence": false,
+      "exact_equivalence_basis": "proved",
+      "fitting_loss_attempts": 25222,
+      "fitting_row_attempts": 1026402,
+      "full_structure_recovery": "not_recovered",
+      "heldout_rmse": 0.0034597833805458953,
+      "lineage": "yes",
+      "method": "residual",
+      "nodes": 44,
+      "normalized_rmse": 0.003245605453902377,
+      "ordinary_loss_attempts": 166272,
+      "original_divisors": [],
+      "process_tree_cpu_seconds": 16.285794,
+      "process_tree_wall_seconds": null,
+      "proposal": {
+        "residual_attempts": 31296,
+        "residual_fitted": 2750,
+        "residual_generated": 2750,
+        "residual_invalid_fits": 338,
+        "residual_lm_jacobians": 11668,
+        "residual_lm_objectives": 25222,
+        "residual_proposal_node_visits": 66184,
+        "residual_rejections": 28546,
+        "residual_useful": 2165
+      },
+      "recovered": false,
+      "run_id": "A-73020299-residual",
+      "search_stop": "cancelled",
+      "seed": 73020299,
+      "source_divisors_exact_interval_v2": [],
+      "strict_generating_structure_v2": "not_recovered",
+      "strict_structure_basis_v2": "strict full-structure rule is frozen exact symbolic equivalence after algebraic simplification; unsupported or timed-out proofs remain uncertain",
+      "structural_basis": "required rational-plus-affine-sine structure not established",
+      "structural_classification": "not_recovered",
+      "task": "A",
+      "training_loss_attempts": 191494,
+      "training_target_rms": 1.0659901302501202,
+      "whole_domain_status": "valid_certified"
+    },
+    {
+      "assessor_heldout_rmse": 0.005566478828081264,
+      "assessor_normalized_rmse": 0.005221885897550632,
+      "assessor_recovered": false,
+      "assessor_score_agrees": true,
+      "bounded_status": "completed",
+      "candidate_evaluations": 346560,
+      "charged_cpu_seconds": 17.779429,
+      "charged_wall_seconds": 23.18172478210181,
+      "child_process_status": "completed",
+      "domain_review_v2": "valid_certified_exact_rational_interval",
+      "equation": "(sin((((powi(x0,2) / (-2.0)) * ((x0 / (-2.0)) * (x0 / (x0 + (-6.1734956087749104))))) + x0)) + sin((powi(sin((2.0 + sin((-6.1734956087749104)))),2) + (x0 + (powi((x0 + 1.0),2) * powi(sin((-6.1734956087749104)),2))))))",
+      "exact_equivalence": "uncertain",
+      "exact_equivalence_basis": "symbolic proof time limit",
+      "fitting_loss_attempts": 0,
+      "fitting_row_attempts": 0,
+      "full_structure_recovery": "uncertain",
+      "heldout_rmse": 0.005566478828081264,
+      "lineage": "unavailable",
+      "method": "ordinary",
+      "nodes": 36,
+      "normalized_rmse": 0.005221885897550632,
+      "ordinary_loss_attempts": 346560,
+      "original_divisors": [
+        {
+          "interval": [
+            -2.0,
+            -2.0
+          ],
+          "minimum_absolute_enclosure": 2.0,
+          "source_divisor": "-2.0",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        },
+        {
+          "interval": [
+            -2.0,
+            -2.0
+          ],
+          "minimum_absolute_enclosure": 2.0,
+          "source_divisor": "-2.0",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        },
+        {
+          "interval": [
+            -7.17349560877491,
+            -5.17349560877491
+          ],
+          "minimum_absolute_enclosure": 5.17349560877491,
+          "source_divisor": "x0 + -6.17349560877491",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        }
+      ],
+      "process_tree_cpu_seconds": 15.631601,
+      "process_tree_wall_seconds": null,
+      "proposal": {
+        "residual_attempts": 0,
+        "residual_fitted": 0,
+        "residual_generated": 0,
+        "residual_invalid_fits": 0,
+        "residual_lm_jacobians": 0,
+        "residual_lm_objectives": 0,
+        "residual_proposal_node_visits": 0,
+        "residual_rejections": 0,
+        "residual_useful": 0
+      },
+      "recovered": false,
+      "run_id": "A-73020299-ordinary",
+      "search_stop": "cancelled",
+      "seed": 73020299,
+      "source_divisors_exact_interval_v2": [
+        {
+          "exact_interval": [
+            "-2",
+            "-2"
+          ],
+          "minimum_absolute_enclosure": "2",
+          "source_divisor": "-2.0",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        },
+        {
+          "exact_interval": [
+            "-2",
+            "-2"
+          ],
+          "minimum_absolute_enclosure": "2",
+          "source_divisor": "-2.0",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        },
+        {
+          "exact_interval": [
+            "-2019159509413911/281474976710656",
+            "-1456209555992599/281474976710656"
+          ],
+          "minimum_absolute_enclosure": "1456209555992599/281474976710656",
+          "source_divisor": "x0 + -6.17349560877491",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        }
+      ],
+      "strict_generating_structure_v2": "uncertain",
+      "strict_structure_basis_v2": "strict full-structure rule is frozen exact symbolic equivalence after algebraic simplification; unsupported or timed-out proofs remain uncertain",
+      "structural_basis": "required rational-plus-affine-sine structure not established",
+      "structural_classification": "not_recovered",
+      "task": "A",
+      "training_loss_attempts": 346560,
+      "training_target_rms": 1.0659901302501202,
+      "whole_domain_status": "valid_certified"
+    },
+    {
+      "assessor_heldout_rmse": 0.10280328952668756,
+      "assessor_normalized_rmse": 0.10280328952668756,
+      "assessor_recovered": false,
+      "assessor_score_agrees": true,
+      "bounded_status": "completed",
+      "candidate_evaluations": 268224,
+      "charged_cpu_seconds": 17.982535,
+      "charged_wall_seconds": 23.17648800392635,
+      "child_process_status": "completed",
+      "domain_review_v2": "uncertain",
+      "equation": "(x0 / ((2.0 - sin(sin(sin((x1 / 0.73407792625171098))))) - ((sin((powi(x1,2) * (x0 + x0))) + x1) / (((0.73407792625171098 * ((-1.0) + x0)) + (2.8774979281658233 + x1)) - (((-1.0) + (x1 - x0)) * x1)))))",
+      "exact_equivalence": "uncertain",
+      "exact_equivalence_basis": "symbolic proof time limit",
+      "fitting_loss_attempts": 0,
+      "fitting_row_attempts": 0,
+      "full_structure_recovery": "uncertain",
+      "heldout_rmse": 0.10280328952668756,
+      "lineage": "unavailable",
+      "method": "ordinary",
+      "nodes": 38,
+      "normalized_rmse": 0.10280328952668756,
+      "ordinary_loss_attempts": 268224,
+      "original_divisors": [
+        {
+          "interval": null,
+          "minimum_absolute_enclosure": null,
+          "source_divisor": "2.0 - sin(sin(sin(x1 / 0.734077926251711))) - (sin(powi(x1, 2) * (x0 + x0)) + x1) / (0.734077926251711 * (-1.0 + x0) + (2.8774979281658233 + x1) - (-1.0 + (x1 - x0)) * x1)",
+          "status": "uncertain",
+          "zero_witness": null
+        },
+        {
+          "interval": [
+            -2.5906579243375987,
+            6.877497928165823
+          ],
+          "minimum_absolute_enclosure": 0.0,
+          "source_divisor": "0.734077926251711 * (-1.0 + x0) + (2.8774979281658233 + x1) - (-1.0 + (x1 - x0)) * x1",
+          "status": "uncertain",
+          "zero_witness": null
+        },
+        {
+          "interval": [
+            0.734077926251711,
+            0.734077926251711
+          ],
+          "minimum_absolute_enclosure": 0.734077926251711,
+          "source_divisor": "0.734077926251711",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        }
+      ],
+      "process_tree_cpu_seconds": 15.832291999999999,
+      "process_tree_wall_seconds": null,
+      "proposal": {
+        "residual_attempts": 0,
+        "residual_fitted": 0,
+        "residual_generated": 0,
+        "residual_invalid_fits": 0,
+        "residual_lm_jacobians": 0,
+        "residual_lm_objectives": 0,
+        "residual_proposal_node_visits": 0,
+        "residual_rejections": 0,
+        "residual_useful": 0
+      },
+      "recovered": false,
+      "run_id": "B-73020299-ordinary",
+      "search_stop": "cancelled",
+      "seed": 73020299,
+      "source_divisors_exact_interval_v2": [
+        {
+          "exact_interval": null,
+          "minimum_absolute_enclosure": null,
+          "reason": "source subexpression interval contains zero",
+          "source_divisor": "2.0 - sin(sin(sin(x1 / 0.734077926251711))) - (sin(powi(x1, 2) * (x0 + x0)) + x1) / (0.734077926251711 * (-1.0 + x0) + (2.8774979281658233 + x1) - (-1.0 + (x1 - x0)) * x1)",
+          "status": "uncertain_contains_zero"
+        },
+        {
+          "exact_interval": [
+            "-364602689459101/140737488355328",
+            "483960892289515/70368744177664"
+          ],
+          "minimum_absolute_enclosure": "0",
+          "source_divisor": "0.734077926251711 * (-1.0 + x0) + (2.8774979281658233 + x1) - (-1.0 + (x1 - x0)) * x1",
+          "status": "uncertain_contains_zero",
+          "zero_witness": null
+        },
+        {
+          "exact_interval": [
+            "206624567195507/281474976710656",
+            "206624567195507/281474976710656"
+          ],
+          "minimum_absolute_enclosure": "206624567195507/281474976710656",
+          "source_divisor": "0.734077926251711",
+          "status": "certified_nonzero",
+          "zero_witness": null
+        }
+      ],
+      "strict_generating_structure_v2": "uncertain",
+      "strict_structure_basis_v2": "strict full-structure rule is frozen exact symbolic equivalence after algebraic simplification; unsupported or timed-out proofs remain uncertain",
+      "structural_basis": "symbolic decomposition unsupported",
+      "structural_classification": "uncertain",
+      "task": "B",
+      "training_loss_attempts": 268224,
+      "training_target_rms": 0.37216520546476684,
+      "whole_domain_status": "uncertain"
+    },
+    {
+      "assessor_heldout_rmse": 0.0023215739912175203,
+      "assessor_normalized_rmse": 0.0023215739912175203,
+      "assessor_recovered": false,
+      "assessor_score_agrees": true,
+      "bounded_status": "completed",
+      "candidate_evaluations": 163712,
+      "charged_cpu_seconds": 18.144776999999998,
+      "charged_wall_seconds": 23.369596928008832,
+      "child_process_status": "completed",
+      "domain_review_v2": "valid_certified_no_source_divisors",
+      "equation": "((((((((-2.9876037629542109) + x0) + ((-2.9876037629542109) * x1)) * sin(sin(x0))) + ((0.24624132218353606 + ((-2.9876037629542109) * x1)) * sin(sin(x0)))) * powi(powi(0.24624132218353606,2),2)) + ((powi(x1,2) + (x0 * x1)) * 0.24624132218353606)) + (sin(x0) * (0.84624132218353554 - (((0.24624132218353606 + (0.84624132218353554 * 0.84624132218353554)) + ((-1.0) * x1)) * 0.24624132218353606))))",
+      "exact_equivalence": false,
+      "exact_equivalence_basis": "proved",
+      "fitting_loss_attempts": 17390,
+      "fitting_row_attempts": 850358,
+      "full_structure_recovery": "not_recovered",
+      "heldout_rmse": 0.0023215739912175203,
+      "lineage": "yes",
+      "method": "residual",
+      "nodes": 51,
+      "normalized_rmse": 0.0023215739912175203,
+      "ordinary_loss_attempts": 163712,
+      "original_divisors": [],
+      "process_tree_cpu_seconds": 16.426531,
+      "process_tree_wall_seconds": null,
+      "proposal": {
+        "residual_attempts": 30417,
+        "residual_fitted": 2033,
+        "residual_generated": 2033,
+        "residual_invalid_fits": 38,
+        "residual_lm_jacobians": 7882,
+        "residual_lm_objectives": 17390,
+        "residual_proposal_node_visits": 49745,
+        "residual_rejections": 28384,
+        "residual_useful": 1550
+      },
+      "recovered": false,
+      "run_id": "B-73020299-residual",
+      "search_stop": "cancelled",
+      "seed": 73020299,
+      "source_divisors_exact_interval_v2": [],
+      "strict_generating_structure_v2": "not_recovered",
+      "strict_structure_basis_v2": "strict full-structure rule is frozen exact symbolic equivalence after algebraic simplification; unsupported or timed-out proofs remain uncertain",
+      "structural_basis": "x0*x1 interaction, sin(x0), and x1^2 components established algebraically",
+      "structural_classification": "recovered",
+      "task": "B",
+      "training_loss_attempts": 181102,
+      "training_target_rms": 0.37216520546476684,
+      "whole_domain_status": "valid_certified"
+    }
+  ]
+}

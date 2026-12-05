@@ -1,0 +1,374 @@
+{
+  "disposable_prequalification_attempts": [
+    {
+      "charged_cpu_seconds": 3.096619,
+      "charged_wall_seconds": 3.1749250650173053,
+      "receipt_path": "direct1/frozen-program/runs/synthetic_A-202612051-ordinary/receipt.json",
+      "receipt_sha256": "7768c545acef386aa1670f1556437a4e592434a18483dc919c550b4c548316da",
+      "returncode": 0,
+      "run_id": "synthetic_A-202612051-ordinary",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 3.095218,
+      "charged_wall_seconds": 3.1746780179673806,
+      "receipt_path": "direct1/frozen-program/runs/synthetic_A-202612051-residual/receipt.json",
+      "receipt_sha256": "64769e4877af620634613872b38dc4e4a6e277bb6a5d697ce6651031614d009c",
+      "returncode": 0,
+      "run_id": "synthetic_A-202612051-residual",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 3.094847,
+      "charged_wall_seconds": 3.1660500740399584,
+      "receipt_path": "direct1/frozen-program/runs/synthetic_B-202612051-ordinary/receipt.json",
+      "receipt_sha256": "d775a0da077194811064459b37cff141b573b314a253b6d3b73d1ff4cd4825c0",
+      "returncode": 0,
+      "run_id": "synthetic_B-202612051-ordinary",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 3.095326,
+      "charged_wall_seconds": 3.1687975720269606,
+      "receipt_path": "direct1/frozen-program/runs/synthetic_B-202612051-residual/receipt.json",
+      "receipt_sha256": "e5633a821fe2d840616a1977cfc28a301a9b6d08272e58c1ee8dedfd26f7897b",
+      "returncode": 0,
+      "run_id": "synthetic_B-202612051-residual",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 3.090863,
+      "charged_wall_seconds": 3.1613283790647984,
+      "receipt_path": "direct2/frozen-program/runs/campaign-verifier/receipt.json",
+      "receipt_sha256": "3734317f3eaf9fb177dee29ac6c6776c0913e139148e77d0e6214d62c334d1a8",
+      "returncode": 1,
+      "run_id": "campaign-verifier",
+      "status": "nonzero_exit"
+    },
+    {
+      "charged_cpu_seconds": 4.204446,
+      "charged_wall_seconds": 4.673858282971196,
+      "receipt_path": "direct2/frozen-program/runs/synthetic_A-202612051-ordinary/receipt.json",
+      "receipt_sha256": "be70e35d02137eddc59f4e94dbb90a92a93fe33dc627095595de1820e6fc91fd",
+      "returncode": 0,
+      "run_id": "synthetic_A-202612051-ordinary",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 4.263145,
+      "charged_wall_seconds": 4.692869898979552,
+      "receipt_path": "direct2/frozen-program/runs/synthetic_A-202612051-residual/receipt.json",
+      "receipt_sha256": "58940ef6ca82db352a4545caeebbda5d8593b074d9ee951b82d679c933499c99",
+      "returncode": 0,
+      "run_id": "synthetic_A-202612051-residual",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 4.204134,
+      "charged_wall_seconds": 4.675773409078829,
+      "receipt_path": "direct2/frozen-program/runs/synthetic_B-202612051-ordinary/receipt.json",
+      "receipt_sha256": "9891895177584cd004d196df7e98aeb644eefa1e2629a0a5b6c59f835be494c7",
+      "returncode": 0,
+      "run_id": "synthetic_B-202612051-ordinary",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 4.222904,
+      "charged_wall_seconds": 4.6975334180751815,
+      "receipt_path": "direct2/frozen-program/runs/synthetic_B-202612051-residual/receipt.json",
+      "receipt_sha256": "21a546a619d7b60cb2ce2574eb00a75203eb5beca3f22b982acce18e806a65d1",
+      "returncode": 0,
+      "run_id": "synthetic_B-202612051-residual",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 3.246023,
+      "charged_wall_seconds": 3.3210844609420747,
+      "receipt_path": "direct3/frozen-program/runs/campaign-verifier/receipt.json",
+      "receipt_sha256": "7cd6963a46beb7c75a5fd6053f1c7e4b28b20d873367bdd925ec9545875bad91",
+      "returncode": 1,
+      "run_id": "campaign-verifier",
+      "status": "nonzero_exit"
+    },
+    {
+      "charged_cpu_seconds": 4.16948,
+      "charged_wall_seconds": 4.672809396055527,
+      "receipt_path": "direct3/frozen-program/runs/synthetic_A-202612051-ordinary/receipt.json",
+      "receipt_sha256": "1c7f35651f0773fa0d2a6f270aceb1df153d4529fe48582b44ec42cd01992b15",
+      "returncode": 0,
+      "run_id": "synthetic_A-202612051-ordinary",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 4.210441,
+      "charged_wall_seconds": 4.688963591004722,
+      "receipt_path": "direct3/frozen-program/runs/synthetic_A-202612051-residual/receipt.json",
+      "receipt_sha256": "d3304a0112c1f89005694d7fda7bc6719586e78d9b0d7b9220008393e53621b3",
+      "returncode": 0,
+      "run_id": "synthetic_A-202612051-residual",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 4.26306,
+      "charged_wall_seconds": 4.681487838970497,
+      "receipt_path": "direct3/frozen-program/runs/synthetic_B-202612051-ordinary/receipt.json",
+      "receipt_sha256": "ae8c8f458af5c0ee4e751f91aa9d8b660782524320d529852f1edc9e29fc1fbe",
+      "returncode": 0,
+      "run_id": "synthetic_B-202612051-ordinary",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 4.175644999999999,
+      "charged_wall_seconds": 4.704079904011451,
+      "receipt_path": "direct3/frozen-program/runs/synthetic_B-202612051-residual/receipt.json",
+      "receipt_sha256": "9c3a928063f1ba62946bf72f6e63637cee8f3bffadf4c964c48703407ecdb250",
+      "returncode": 0,
+      "run_id": "synthetic_B-202612051-residual",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 3.243481,
+      "charged_wall_seconds": 3.3165330099873245,
+      "receipt_path": "direct4/frozen-program/runs/campaign-verifier/receipt.json",
+      "receipt_sha256": "42ff8356ca59977e801436ce65f5abd6e1cd58f64d0968ba6f2ad411baa49b0b",
+      "returncode": 1,
+      "run_id": "campaign-verifier",
+      "status": "nonzero_exit"
+    },
+    {
+      "charged_cpu_seconds": 4.252747,
+      "charged_wall_seconds": 4.6787947760894895,
+      "receipt_path": "direct4/frozen-program/runs/synthetic_A-202612051-ordinary/receipt.json",
+      "receipt_sha256": "43989c29c9ba1d380c63d5b9de74f1fa9b748f95f1bf33a70de1e1cf45c2642f",
+      "returncode": 0,
+      "run_id": "synthetic_A-202612051-ordinary",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 4.181527,
+      "charged_wall_seconds": 4.697843098081648,
+      "receipt_path": "direct4/frozen-program/runs/synthetic_A-202612051-residual/receipt.json",
+      "receipt_sha256": "d4fd1463eac8215eb30f75700e055783195ec34c2c97b0a791c4a52c9e28b001",
+      "returncode": 0,
+      "run_id": "synthetic_A-202612051-residual",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 4.190268,
+      "charged_wall_seconds": 4.690803324920125,
+      "receipt_path": "direct4/frozen-program/runs/synthetic_B-202612051-ordinary/receipt.json",
+      "receipt_sha256": "6c315d79dc4cb0a93e76d98000c5e2ff9f68f0f3e3c607d803b32a498bdbb82c",
+      "returncode": 0,
+      "run_id": "synthetic_B-202612051-ordinary",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 4.243222,
+      "charged_wall_seconds": 4.700336348963901,
+      "receipt_path": "direct4/frozen-program/runs/synthetic_B-202612051-residual/receipt.json",
+      "receipt_sha256": "be40284569795a1b944441cd8b695b7048d064417faae3847a6b17fe44b19ab5",
+      "returncode": 0,
+      "run_id": "synthetic_B-202612051-residual",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 3.09152,
+      "charged_wall_seconds": 3.1601120909908786,
+      "receipt_path": "direct5/frozen-program/runs/campaign-aggregator/receipt.json",
+      "receipt_sha256": "bb6b43e09083732f09f76fd0b81dcecb483b4e16cd01957d6447cf74b326b157",
+      "returncode": 0,
+      "run_id": "campaign-aggregator",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 3.119736,
+      "charged_wall_seconds": 3.1887472949456424,
+      "receipt_path": "direct5/frozen-program/runs/campaign-reverify/receipt.json",
+      "receipt_sha256": "73fbbcbfbb434970cf221e919cc7bc4019cd2c989332938ba712d24b90c167a7",
+      "returncode": 0,
+      "run_id": "campaign-reverify",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 3.122307,
+      "charged_wall_seconds": 3.1911856330698356,
+      "receipt_path": "direct5/frozen-program/runs/campaign-scorer/receipt.json",
+      "receipt_sha256": "94be20ffdb2ec84e0b45606ea8a4f71a184191738b2ffed5e18fec9fa43babf5",
+      "returncode": 0,
+      "run_id": "campaign-scorer",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 3.116795,
+      "charged_wall_seconds": 3.189210282987915,
+      "receipt_path": "direct5/frozen-program/runs/campaign-verifier/receipt.json",
+      "receipt_sha256": "9f69dc51a47fd95c8cfbef4e4b7bf409f26821c06670bc9b1f801ce1fd554356",
+      "returncode": 0,
+      "run_id": "campaign-verifier",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 4.209652999999999,
+      "charged_wall_seconds": 4.686394409975037,
+      "receipt_path": "direct5/frozen-program/runs/synthetic_A-202612051-ordinary/receipt.json",
+      "receipt_sha256": "23db9a2273cf66ee8dccca33f52807e2bb980b22fe03a0fa4b546a09c83eb1e8",
+      "returncode": 0,
+      "run_id": "synthetic_A-202612051-ordinary",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 4.292948,
+      "charged_wall_seconds": 4.6833103590179235,
+      "receipt_path": "direct5/frozen-program/runs/synthetic_A-202612051-residual/receipt.json",
+      "receipt_sha256": "1fe0d5882dcfb3eb0177d846062efeec6c9df96c6d81e90281bc32e91215e25e",
+      "returncode": 0,
+      "run_id": "synthetic_A-202612051-residual",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 4.272386,
+      "charged_wall_seconds": 4.673243207973428,
+      "receipt_path": "direct5/frozen-program/runs/synthetic_B-202612051-ordinary/receipt.json",
+      "receipt_sha256": "2fd26a12408576eba01d25d08fb4f4d108591db5c38f61913f67607d90344b7b",
+      "returncode": 0,
+      "run_id": "synthetic_B-202612051-ordinary",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 4.186369,
+      "charged_wall_seconds": 4.685405744006857,
+      "receipt_path": "direct5/frozen-program/runs/synthetic_B-202612051-residual/receipt.json",
+      "receipt_sha256": "52ec5f2de594cb1178263e21dda03f8fe9802f49f22715e639b5efd8ad57f68a",
+      "returncode": 0,
+      "run_id": "synthetic_B-202612051-residual",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 3.255921,
+      "charged_wall_seconds": 3.3269620769424364,
+      "receipt_path": "package3/frozen-program/runs/preflight-aggregator/receipt.json",
+      "receipt_sha256": "ec8a4ab5d5780338a461f969f1184616efc61afdbb4bb68b2e26510b104b2438",
+      "returncode": 1,
+      "run_id": "preflight-aggregator",
+      "status": "nonzero_exit"
+    },
+    {
+      "charged_cpu_seconds": 3.103768,
+      "charged_wall_seconds": 3.1743306589778513,
+      "receipt_path": "package3/frozen-program/runs/preflight-runner/receipt.json",
+      "receipt_sha256": "843340734b841d10682f5f315b39eef6dd4d1f5ca6e67ef83bda17036dc03223",
+      "returncode": 0,
+      "run_id": "preflight-runner",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 3.105416,
+      "charged_wall_seconds": 3.174901459016837,
+      "receipt_path": "package3/frozen-program/runs/preflight-scorer/receipt.json",
+      "receipt_sha256": "971c6a84b436cebcb7b4764125bb92e8c2e25c62aa3e0c8565f44e57fa573ce0",
+      "returncode": 0,
+      "run_id": "preflight-scorer",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 3.107189,
+      "charged_wall_seconds": 3.176173718064092,
+      "receipt_path": "package3/frozen-program/runs/preflight-verifier/receipt.json",
+      "receipt_sha256": "7ca63da2ca65b30dca7e8def34f36c4c055abe8f4e558cb5a1d91a2ad8e07a93",
+      "returncode": 0,
+      "run_id": "preflight-verifier",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 3.103692,
+      "charged_wall_seconds": 3.1749024889431894,
+      "receipt_path": "package5/frozen-program/runs/preflight-aggregator/receipt.json",
+      "receipt_sha256": "6aa879c0a261749413984f90c4326663ac950828210ef21c6bd2f56c73ab36a4",
+      "returncode": 0,
+      "run_id": "preflight-aggregator",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 3.105818,
+      "charged_wall_seconds": 3.176260221051052,
+      "receipt_path": "package5/frozen-program/runs/preflight-runner/receipt.json",
+      "receipt_sha256": "600bd3dfc6be32cd7203fe966254c87a68a1a2643fe7996c49379e38ed03b7f2",
+      "returncode": 0,
+      "run_id": "preflight-runner",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 3.105484,
+      "charged_wall_seconds": 3.1748288549715653,
+      "receipt_path": "package5/frozen-program/runs/preflight-scorer/receipt.json",
+      "receipt_sha256": "7dd534ff75d68fa81d5e0c3f7573d854bb1872f44f2674e7563a23bc8381e606",
+      "returncode": 0,
+      "run_id": "preflight-scorer",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 3.105353,
+      "charged_wall_seconds": 3.174929336993955,
+      "receipt_path": "package5/frozen-program/runs/preflight-verifier/receipt.json",
+      "receipt_sha256": "5b9f69db40b2b6014c3078fdb8a21380c1b1136b1cf5e219f2a2f120f94bc3b0",
+      "returncode": 0,
+      "run_id": "preflight-verifier",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 3.106585,
+      "charged_wall_seconds": 3.1815474421018735,
+      "receipt_path": "package6/frozen-program/runs/preflight-runner/receipt.json",
+      "receipt_sha256": "aa5552c20d4ed9cb586743ad334842702d5614fa884efe23679c9578700df6b8",
+      "returncode": 0,
+      "run_id": "preflight-runner",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 3.24937,
+      "charged_wall_seconds": 3.3228519129334018,
+      "receipt_path": "package6/frozen-program/runs/preflight-verifier/receipt.json",
+      "receipt_sha256": "4ffc2c0652a59441da34b0d694a96a5862da0dccd57f0b68b598b6769ba32116",
+      "returncode": 1,
+      "run_id": "preflight-verifier",
+      "status": "nonzero_exit"
+    },
+    {
+      "charged_cpu_seconds": 3.10864,
+      "charged_wall_seconds": 3.178620964055881,
+      "receipt_path": "package7/frozen-program/runs/preflight-aggregator/receipt.json",
+      "receipt_sha256": "fc37fd785a6c4133b553f6cde027acb61a1574c3ab4b431c1b1b6cac8dfd2025",
+      "returncode": 0,
+      "run_id": "preflight-aggregator",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 3.102043,
+      "charged_wall_seconds": 3.172132086008787,
+      "receipt_path": "package7/frozen-program/runs/preflight-runner/receipt.json",
+      "receipt_sha256": "47556af4c870e9d7a3f23ba825e68d6b8f13f10e0a8410eb4e400b1cd5375cca",
+      "returncode": 0,
+      "run_id": "preflight-runner",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 3.105474,
+      "charged_wall_seconds": 3.1742229579249397,
+      "receipt_path": "package7/frozen-program/runs/preflight-scorer/receipt.json",
+      "receipt_sha256": "6d09b80c3866e0ff88759ffc3d9b998ba330fb4bfd89adefaa9316bf39b97294",
+      "returncode": 0,
+      "run_id": "preflight-scorer",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 3.107932,
+      "charged_wall_seconds": 3.1772929599974304,
+      "receipt_path": "package7/frozen-program/runs/preflight-verifier/receipt.json",
+      "receipt_sha256": "f774a0ba00f383b92d620cf8d51b014471a87c6181cd8eb61ee11196e9ee0cad",
+      "returncode": 0,
+      "run_id": "preflight-verifier",
+      "status": "completed"
+    }
+  ],
+  "note": "Earlier synthetic package-preparation attempts, before direct6 qualification; raw duplicate packages discarded after the final path passed."
+}

@@ -1,0 +1,1 @@
+{"equation":"(sin(x0) / (((3.6532285410208036 - x1) - sin((3.6532285410208036 - sin(sin(x1))))) - sin((sin(sin(sin(x0))) - sin(((x0 - x1) - sin(x1)))))))","training_mse":0.0039298632125627508,"generation":1025,"candidate_evaluations":32832,"elapsed_seconds":1.501311431}

@@ -1,0 +1,1 @@
+{"equation":"((sin((x1 / (((2.0 + x1) + (x1 / 1.1939479307841676)) / x1))) + x0) * sin(sin((((2.0 + (x1 / 1.1939479307841676)) + sin(sin((-2.0)))) / (2.0 - x1)))))","training_mse":0.00057460417538913924,"generation":8455,"candidate_evaluations":270592,"elapsed_seconds":20.001868349999999}

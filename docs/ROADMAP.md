@@ -546,3 +546,16 @@ unchanged singular fit and shares fitting/search allowances. Its prospective
 paired autonomous-search benefit remains unknown: synthetic pipeline admission
 refused before target execution. Keep the production default off until that
 comparison is admitted and measured. See `RANK_AWARE_LM_FALLBACK.md`.
+
+## Residual-guided additive variation
+
+An opt-in `symbolicRegression` mode proposes complete `f + c*g` expressions
+using a grammar-drawn `g` and the existing scalar fitter on training residuals.
+Parents remain available and proposals share the training-loss allowance.
+Deterministic mechanism coverage is complete; the paired prospective screen is
+retained at `research/residual_additive_proposal_20261205/`. Keep the mode
+disabled by default. The screen produced useful residual-fit candidates but no
+numerical recoveries, no established full generating-form recovery, and a
+balanced four-to-four paired error split while reducing candidate throughput.
+It does not support promoting the option as a default or established search
+improvement. See `RESIDUAL_ADDITIVE_PROPOSALS.md` and the study scorecard.

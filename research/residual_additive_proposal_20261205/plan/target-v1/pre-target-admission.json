@@ -1,0 +1,35 @@
+{
+  "adapter_sha256": "3163f9d7daf23310c5de463a0b129340cf49c362434c997a217d375204781b4b",
+  "assessor_sha256": "69e21e8409542a259d481cd65a1f3b6a5c15bae6390962bd253df1730fa0bb9d",
+  "base_sha": "c1332905371cf28a375cd45fb65a851fba34e580",
+  "dispatcher_sha256": "a180f80c614bf97e58d53794a9bde46280c130602c00392bb38ca0a514495edf",
+  "input_sha256": {
+    "A-heldout": "67706e96d7f233a1bf20533db4d7abe95a5b52f635fead6a56f472ebea9fb9b6",
+    "A-training": "b070a138dcae12081e87c950b7bfb900c0e256953aefa85a704ac86fe1d909dc",
+    "B-heldout": "6561f5e8da20d64418931380745b7a339c06710856b328fcf4b6c8c99f5291d4",
+    "B-training": "faa78aa9f1f91ae9c069f0ee4da69c23fdc8b5ca47dbd726234f1a3985dd3ce5"
+  },
+  "ordered_run_ids": [
+    "A-73020261-ordinary",
+    "A-73020261-residual",
+    "B-73020261-residual",
+    "B-73020261-ordinary",
+    "A-73020273-residual",
+    "A-73020273-ordinary",
+    "B-73020273-ordinary",
+    "B-73020273-residual",
+    "A-73020287-ordinary",
+    "A-73020287-residual",
+    "B-73020287-residual",
+    "B-73020287-ordinary",
+    "A-73020299-residual",
+    "A-73020299-ordinary",
+    "B-73020299-ordinary",
+    "B-73020299-residual"
+  ],
+  "program_id": "residual-additive-target-target-v1",
+  "program_sha256": "7020c832d6f6f9d7aa851ebf33ac839b0d34783a6c67854711c77a857d3e8b57",
+  "protocol_source_sha256": "147b1d89e3e6af39c729ba6ccad9cf843e28a9d4cf06b1d3d9b199e76b56132a",
+  "status": "frozen_before_target_execution",
+  "target_search_invocations_reserved": 0
+}

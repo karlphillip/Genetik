@@ -8,6 +8,8 @@
 
 #include <type_traits>
 #include <functional>
+#include <bit>
+#include <cstdint>
 
 // Optional snapshot of a committed search state. The callback receives the
 // already-scored best-so-far member and committed population; it must not alter
@@ -244,70 +246,157 @@ inline double trainingTargetRMS(const RegressionProblem& problem) {
     return scale * rmsFactor;
 }
 
-struct ScaledPositive {
-    double mantissa = 0.0;
+// Small unsigned integer arithmetic for exact dyadic comparisons. This keeps
+// the public header dependency-free while covering the full binary64 exponent
+// range (including sums of squares) without rounded intermediate products.
+struct ExactUInt {
+    std::vector<std::uint32_t> limbs;
+};
+
+inline void trim(ExactUInt& value) {
+    while (!value.limbs.empty() && value.limbs.back() == 0)
+        value.limbs.pop_back();
+}
+
+inline ExactUInt exactUInt(std::uint64_t value) {
+    ExactUInt result;
+    if (value) {
+        result.limbs.push_back(static_cast<std::uint32_t>(value));
+        const auto high = static_cast<std::uint32_t>(value >> 32);
+        if (high)
+            result.limbs.push_back(high);
+    }
+    return result;
+}
+
+inline ExactUInt shiftLeft(ExactUInt value, unsigned bits) {
+    if (value.limbs.empty() || bits == 0)
+        return value;
+    const unsigned words = bits / 32, remainder = bits % 32;
+    std::vector<std::uint32_t> shifted(words, 0);
+    std::uint64_t carry = 0;
+    for (const auto limb : value.limbs) {
+        const std::uint64_t part = (static_cast<std::uint64_t>(limb) << remainder) | carry;
+        shifted.push_back(static_cast<std::uint32_t>(part));
+        carry = part >> 32;
+    }
+    if (carry)
+        shifted.push_back(static_cast<std::uint32_t>(carry));
+    value.limbs = std::move(shifted);
+    return value;
+}
+
+inline ExactUInt addExact(ExactUInt lhs, const ExactUInt& rhs) {
+    lhs.limbs.resize(std::max(lhs.limbs.size(), rhs.limbs.size()), 0);
+    std::uint64_t carry = 0;
+    for (std::size_t i = 0; i < lhs.limbs.size(); ++i) {
+        const std::uint64_t sum = static_cast<std::uint64_t>(lhs.limbs[i]) +
+                                  (i < rhs.limbs.size() ? rhs.limbs[i] : 0) + carry;
+        lhs.limbs[i] = static_cast<std::uint32_t>(sum);
+        carry = sum >> 32;
+    }
+    if (carry)
+        lhs.limbs.push_back(static_cast<std::uint32_t>(carry));
+    return lhs;
+}
+
+inline ExactUInt multiplyExact(const ExactUInt& lhs, const ExactUInt& rhs) {
+    ExactUInt result;
+    if (lhs.limbs.empty() || rhs.limbs.empty())
+        return result;
+    result.limbs.assign(lhs.limbs.size() + rhs.limbs.size(), 0);
+    for (std::size_t i = 0; i < lhs.limbs.size(); ++i) {
+        std::uint64_t carry = 0;
+        for (std::size_t j = 0; j < rhs.limbs.size(); ++j) {
+            const std::uint64_t product = static_cast<std::uint64_t>(lhs.limbs[i]) * rhs.limbs[j] +
+                                          result.limbs[i + j] + carry;
+            result.limbs[i + j] = static_cast<std::uint32_t>(product);
+            carry = product >> 32;
+        }
+        std::size_t position = i + rhs.limbs.size();
+        while (carry) {
+            if (position == result.limbs.size())
+                result.limbs.push_back(0);
+            const std::uint64_t sum = static_cast<std::uint64_t>(result.limbs[position]) + carry;
+            result.limbs[position++] = static_cast<std::uint32_t>(sum);
+            carry = sum >> 32;
+        }
+    }
+    trim(result);
+    return result;
+}
+
+inline int compareExact(const ExactUInt& lhs, const ExactUInt& rhs) {
+    if (lhs.limbs.size() != rhs.limbs.size())
+        return lhs.limbs.size() < rhs.limbs.size() ? -1 : 1;
+    for (std::size_t i = lhs.limbs.size(); i-- > 0;)
+        if (lhs.limbs[i] != rhs.limbs[i])
+            return lhs.limbs[i] < rhs.limbs[i] ? -1 : 1;
+    return 0;
+}
+
+struct ExactDyadic {
+    ExactUInt significand;
     int exponent = 0;
 };
 
-inline ScaledPositive scaledPositive(double value) {
-    if (value == 0.0)
-        return {};
-    int exponent = 0;
-    const double mantissa = std::frexp(value, &exponent);
-    return {mantissa, exponent};
+inline ExactDyadic exactDyadic(double value) {
+    static_assert(sizeof(double) == sizeof(std::uint64_t) &&
+                      std::numeric_limits<double>::is_iec559 &&
+                      std::numeric_limits<double>::digits == 53 &&
+                      std::numeric_limits<double>::max_exponent == 1024,
+                  "exact selector cutoffs require IEEE-754 binary64 doubles");
+    const std::uint64_t bits = std::bit_cast<std::uint64_t>(std::abs(value));
+    const std::uint64_t fraction = bits & ((std::uint64_t{1} << 52) - 1);
+    const unsigned encodedExponent = static_cast<unsigned>((bits >> 52) & 0x7ff);
+    if (encodedExponent == 0)
+        return {exactUInt(fraction), -1074};
+    return {exactUInt((std::uint64_t{1} << 52) | fraction),
+            static_cast<int>(encodedExponent) - 1023 - 52};
 }
 
-inline ScaledPositive multiplyScaled(ScaledPositive lhs, ScaledPositive rhs) {
-    if (lhs.mantissa == 0.0 || rhs.mantissa == 0.0)
-        return {};
-    int adjustment = 0;
-    const double mantissa = std::frexp(lhs.mantissa * rhs.mantissa, &adjustment);
-    return {mantissa, lhs.exponent + rhs.exponent + adjustment};
+inline ExactDyadic multiplyDyadic(const ExactDyadic& lhs, const ExactDyadic& rhs) {
+    return {multiplyExact(lhs.significand, rhs.significand), lhs.exponent + rhs.exponent};
 }
 
-inline int compareScaled(ScaledPositive lhs, ScaledPositive rhs) {
-    if (lhs.mantissa == 0.0 || rhs.mantissa == 0.0)
-        return lhs.mantissa == rhs.mantissa ? 0 : (lhs.mantissa == 0.0 ? -1 : 1);
-    if (lhs.exponent != rhs.exponent)
-        return lhs.exponent < rhs.exponent ? -1 : 1;
-    return lhs.mantissa == rhs.mantissa ? 0 : (lhs.mantissa < rhs.mantissa ? -1 : 1);
+inline ExactDyadic addDyadic(const ExactDyadic& lhs, const ExactDyadic& rhs) {
+    if (lhs.significand.limbs.empty())
+        return rhs;
+    if (rhs.significand.limbs.empty())
+        return lhs;
+    const int exponent = std::min(lhs.exponent, rhs.exponent);
+    return {addExact(shiftLeft(lhs.significand, static_cast<unsigned>(lhs.exponent - exponent)),
+                     shiftLeft(rhs.significand, static_cast<unsigned>(rhs.exponent - exponent))),
+            exponent};
 }
 
-inline ScaledPositive trainingTargetSquaredSum(const RegressionProblem& problem) {
-    double scale = 0.0;
-    double sumSquares = 1.0;
+inline int compareDyadic(const ExactDyadic& lhs, const ExactDyadic& rhs) {
+    if (lhs.significand.limbs.empty() || rhs.significand.limbs.empty())
+        return compareExact(lhs.significand, rhs.significand);
+    const int exponent = std::min(lhs.exponent, rhs.exponent);
+    return compareExact(shiftLeft(lhs.significand, static_cast<unsigned>(lhs.exponent - exponent)),
+                        shiftLeft(rhs.significand, static_cast<unsigned>(rhs.exponent - exponent)));
+}
+
+inline ExactDyadic trainingTargetSquaredSum(const RegressionProblem& problem) {
+    ExactDyadic sum;
     for (const auto& row : problem.trainingRows()) {
-        const double magnitude = std::abs(row.target);
-        if (magnitude == 0.0)
-            continue;
-        if (scale < magnitude) {
-            const double ratio = scale / magnitude;
-            sumSquares = 1.0 + sumSquares * ratio * ratio;
-            scale = magnitude;
-        } else {
-            const double ratio = magnitude / scale;
-            sumSquares += ratio * ratio;
-        }
+        const auto target = exactDyadic(row.target);
+        sum = addDyadic(sum, multiplyDyadic(target, target));
     }
-    if (scale == 0.0)
-        return {};
-    return multiplyScaled(multiplyScaled(scaledPositive(scale), scaledPositive(scale)),
-                          scaledPositive(sumSquares));
+    return sum;
 }
 
-// Compare n*MSE <= tolerance^2*max(n,sum(target_i^2)) as scaled products.
-// Mantissa/exponent arithmetic keeps both sides representable across binary64
-// scales and avoids using an underflowed displayed normalized RMSE to qualify.
-inline bool normalizedRMSEAtMost(double mse, double rowCount, ScaledPositive targetSquaredSum,
-                                 double tolerance) {
-    const ScaledPositive n = scaledPositive(rowCount);
-    const ScaledPositive denominator =
-        compareScaled(n, targetSquaredSum) >= 0 ? n : targetSquaredSum;
-    const ScaledPositive lhs = multiplyScaled(n, scaledPositive(mse));
-    const ScaledPositive toleranceScaled = scaledPositive(tolerance);
-    const ScaledPositive rhs =
-        multiplyScaled(multiplyScaled(toleranceScaled, toleranceScaled), denominator);
-    return compareScaled(lhs, rhs) <= 0;
+// Compare the exact dyadic values represented by the supplied binary64 MSE,
+// tolerance, and targets: n*MSE <= tolerance^2*max(n,sum(target_i^2)).
+inline bool normalizedRMSEAtMost(double mse, const ExactDyadic& targetSquaredSum,
+                                 std::size_t rowCount, double tolerance) {
+    const auto n = ExactDyadic{exactUInt(static_cast<std::uint64_t>(rowCount)), 0};
+    const auto denominator = compareDyadic(n, targetSquaredSum) >= 0 ? n : targetSquaredSum;
+    const auto lhs = multiplyDyadic(n, exactDyadic(mse));
+    const auto tol = exactDyadic(tolerance);
+    const auto rhs = multiplyDyadic(multiplyDyadic(tol, tol), denominator);
+    return compareDyadic(lhs, rhs) <= 0;
 }
 
 inline double normalizedRMSEForDisplay(double mse, double scale) {
@@ -402,7 +491,7 @@ selectAccuracyConstrainedModels(std::span<const ScoredSymbolicModel> candidates,
         throw std::invalid_argument("accuracy-constrained selection requires scalar MSE and a "
                                     "finite nonnegative tolerance");
     const double scale = std::max(1.0, genetik_selection_detail::trainingTargetRMS(training));
-    const double rowCount = static_cast<double>(training.trainingRows().size());
+    const std::size_t rowCount = training.trainingRows().size();
     const auto targetSquaredSum = genetik_selection_detail::trainingTargetSquaredSum(training);
     AccuracyConstrainedSelection result;
     auto betterLoss = [](const AccuracyConstrainedModel& a, const AccuracyConstrainedModel& b) {
@@ -431,8 +520,9 @@ selectAccuracyConstrainedModels(std::span<const ScoredSymbolicModel> candidates,
             genetik_selection_detail::certifyOriginalDivisors(candidate.expression, domain)};
         if (!result.lowestTrainingLoss || betterLoss(model, *result.lowestTrainingLoss))
             result.lowestTrainingLoss = model;
-        if (genetik_selection_detail::normalizedRMSEAtMost(candidate.trainingMSE, rowCount,
-                                                           targetSquaredSum, trainingTolerance) &&
+        if (genetik_selection_detail::normalizedRMSEAtMost(candidate.trainingMSE,
+                                                           targetSquaredSum, rowCount,
+                                                           trainingTolerance) &&
             model.domain.status == DivisionDomainStatus::Certified &&
             (!result.smallestQualified || betterQualified(model, *result.smallestQualified)))
             result.smallestQualified = std::move(model);

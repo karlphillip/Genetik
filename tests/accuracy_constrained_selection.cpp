@@ -101,11 +101,54 @@ int main() {
         require(!belowBoundary.smallestQualified,
                 "next representable tolerance below boundary is rejected");
 
+        // Independent public-result regression over all ordered small integer
+        // target pairs. The zero model is exactly on the tolerance-1 boundary;
+        // the proportional model is exactly on the 2^-20 boundary.
+        const auto proportionalModel = parse("(x0 * 1.00000095367431640625)");
+        const double relativeError = std::ldexp(1.0, -20);
+        auto resultDecision = [&](const std::vector<int>& targets, const Expression& model,
+                                  double tolerance) {
+            std::vector<RegressionRow> pairRows;
+            for (const int target : targets)
+                pairRows.push_back({{static_cast<double>(target)}, static_cast<double>(target)});
+            const auto pairProblem = RegressionProblem::create(pairRows, {31, 8, 8});
+            ExpressionCandidate scored(model, pairProblem);
+            scored.calculateFitness();
+            require(scored.fitnessState() == FitnessState::Valid,
+                    "public result fixture receives a valid MSE score");
+            SymbolicRegressionResult result;
+            result.best = std::move(scored);
+            const double lower = targets.front(), upper = targets.back();
+            return selectAccuracyConstrainedModels(
+                       result, *pairProblem,
+                       FiniteBox{{std::min(lower, upper)}, {std::max(lower, upper)}}, tolerance)
+                .smallestQualified.has_value();
+        };
+        for (int first = 1; first <= 16; ++first)
+            for (int second = 1; second <= 16; ++second) {
+                const std::vector<int> pair{first, second};
+                require(resultDecision(pair, zero, 1.0),
+                        "zero model accepted at exact tolerance-1 boundary");
+                require(!resultDecision(pair, zero, std::nextafter(1.0, 0.0)),
+                        "zero model rejected immediately below tolerance-1 boundary");
+                require(resultDecision(pair, proportionalModel, relativeError),
+                        "proportional model accepted at exact 2^-20 boundary");
+                require(
+                    !resultDecision(pair, proportionalModel, std::nextafter(relativeError, 0.0)),
+                    "proportional model rejected immediately below 2^-20 boundary");
+            }
+        const std::vector<int> ordered{1, 2, 7}, reversed{7, 2, 1};
+        for (const double tolerance :
+             {1.0, std::nextafter(1.0, 0.0), relativeError, std::nextafter(relativeError, 0.0)}) {
+            const Expression& model = tolerance > 0.5 ? zero : proportionalModel;
+            require(resultDecision(ordered, model, tolerance) ==
+                        resultDecision(reversed, model, tolerance),
+                    "target-row permutation leaves exact eligibility unchanged");
+        }
+
         // Unequal targets exercise the squared cutoff directly. Scaling both
         // observations by (1 + 2^-20) gives an exact relative RMSE of 2^-20;
         // the adjacent smaller tolerance must not pass due to sqrt/RMS rounding.
-        const double relativeError = std::ldexp(1.0, -20);
-        const auto proportionalModel = parse("(x0 * 1.00000095367431640625)");
         for (const std::vector<double>& targets :
              {std::vector<double>{3.0, 5.0}, std::vector<double>{1.0, 5.0}}) {
             std::vector<RegressionRow> proportionalRows;

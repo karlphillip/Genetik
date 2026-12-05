@@ -62,8 +62,9 @@ struct ResidualAdditiveProposal {
     Expression startingExpression;
     ConstantFitResult fit;
 };
-inline std::pair<Expression, std::size_t> makeResidualAdditiveExpression(
-    const Expression& parent, const Expression& term, ExpressionLimits limits) {
+inline std::pair<Expression, std::size_t> makeResidualAdditiveExpression(const Expression& parent,
+                                                                         const Expression& term,
+                                                                         ExpressionLimits limits) {
     if (parent.variableCount() != term.variableCount())
         throw std::invalid_argument("residual additive term schema differs from parent");
     const auto parentNodes = parent.nodes();
@@ -78,21 +79,26 @@ inline std::pair<Expression, std::size_t> makeResidualAdditiveExpression(
     nodes.push_back(ExpressionNode::binary(ExpressionKind::Add));
     return {Expression(nodes, parent.variableCount(), limits), coefficient};
 }
-inline ResidualAdditiveProposal fitResidualAdditiveTerm(
-    const Expression& parent, const Expression& term, TrainingObjective& objective,
-    const ConstantFitConfig& config = {}) {
+inline ResidualAdditiveProposal fitResidualAdditiveTerm(const Expression& parent,
+                                                        const Expression& term,
+                                                        TrainingObjective& objective,
+                                                        const ConstantFitConfig& config = {}) {
     const auto checkedParent = objective.problem()->checkedExpression(parent);
     const auto checkedTerm = objective.problem()->checkedExpression(term);
     if (checkedParent.variableCount() != checkedTerm.variableCount())
         throw std::invalid_argument("residual additive term schema differs from parent");
-    auto [proposed, coefficient] = makeResidualAdditiveExpression(
-        checkedParent, checkedTerm, objective.problem()->limits());
+    auto [proposed, coefficient] =
+        makeResidualAdditiveExpression(checkedParent, checkedTerm, objective.problem()->limits());
     const std::array<std::size_t, 1> selected{coefficient};
     auto boundedConfig = config;
-    boundedConfig.lower = std::max(boundedConfig.lower, -objective.problem()->limits().maxAbsConstant);
-    boundedConfig.upper = std::min(boundedConfig.upper, objective.problem()->limits().maxAbsConstant);
-    if (boundedConfig.lower > 0 || boundedConfig.upper < 0 || boundedConfig.lower > boundedConfig.upper)
-        throw std::invalid_argument("residual coefficient bounds must include zero and an admissible value");
+    boundedConfig.lower =
+        std::max(boundedConfig.lower, -objective.problem()->limits().maxAbsConstant);
+    boundedConfig.upper =
+        std::min(boundedConfig.upper, objective.problem()->limits().maxAbsConstant);
+    if (boundedConfig.lower > 0 || boundedConfig.upper < 0 ||
+        boundedConfig.lower > boundedConfig.upper)
+        throw std::invalid_argument(
+            "residual coefficient bounds must include zero and an admissible value");
     auto fit = fitSelectedConstants(proposed, objective, selected, boundedConfig);
     return {std::move(proposed), std::move(fit)};
 }
@@ -203,7 +209,8 @@ public:
                                       std::shared_ptr<TrainingObjective> objective,
                                       ResidualAdditiveProposalConfig config)
         : base_(problem, grammar, std::move(preparation)), problem_(std::move(problem)),
-          objective_(std::move(objective)), config_(std::move(config)), grammar_(std::move(grammar)) {
+          objective_(std::move(objective)), config_(std::move(config)),
+          grammar_(std::move(grammar)) {
         config_.fitting.lower = std::max(config_.fitting.lower, -problem_->limits().maxAbsConstant);
         config_.fitting.upper = std::min(config_.fitting.upper, problem_->limits().maxAbsConstant);
     }
@@ -217,28 +224,28 @@ public:
         note(candidate.text(), false);
         return candidate;
     }
-    void markElite(ExpressionCandidate& candidate) const { base_.markElite(candidate); }
+    void markElite(ExpressionCandidate& candidate) const {
+        base_.markElite(candidate);
+    }
     void markOffspring(ExpressionCandidate& candidate, const ExpressionCandidate& parent) const {
         base_.markOffspring(candidate, parent);
     }
-    ExpressionCandidate mutation(const ExpressionCandidate& parent, float rate,
-                                std::mt19937& rng) {
+    ExpressionCandidate mutation(const ExpressionCandidate& parent, float rate, std::mt19937& rng) {
         auto child = base_.mutation(parent, rate, rng);
         bool descendant = inherited(parent.text());
         note(child.text(), descendant);
-        if (config_.probability > 0 &&
-            std::bernoulli_distribution(config_.probability)(rng)) {
+        if (config_.probability > 0 && std::bernoulli_distribution(config_.probability)(rng)) {
             ++statistics_.attempts;
             try {
-                auto term = genetik_detail::generateExpression(
-                    rng, baseGrammar().mutationMaxDepth, problem_->dimensions(),
-                    problem_->limits(), baseGrammar());
+                auto term = genetik_detail::generateExpression(rng, baseGrammar().mutationMaxDepth,
+                                                               problem_->dimensions(),
+                                                               problem_->limits(), baseGrammar());
                 const auto before = objective_->work().lossAttempts;
                 const auto beforeRows = objective_->work().rowAttempts;
-                auto [starting, coefficient] = makeResidualAdditiveExpression(
-                    child.expression(), term, problem_->limits());
-                statistics_.proposalNodeVisits += child.expression().nodeCount() +
-                                                  term.nodeCount() + 3;
+                auto [starting, coefficient] =
+                    makeResidualAdditiveExpression(child.expression(), term, problem_->limits());
+                statistics_.proposalNodeVisits +=
+                    child.expression().nodeCount() + term.nodeCount() + 3;
                 if (!base_.grammarAccepts(starting)) {
                     ++statistics_.grammarOrLimitRejections;
                     return child;
@@ -249,8 +256,7 @@ public:
                         return fitResidualAdditiveTerm(child.expression(), term, *objective_,
                                                        config_.fitting);
                     } catch (...) {
-                        statistics_.fittingLossAttempts +=
-                            objective_->work().lossAttempts - before;
+                        statistics_.fittingLossAttempts += objective_->work().lossAttempts - before;
                         statistics_.fittingRowAttempts +=
                             objective_->work().rowAttempts - beforeRows;
                         throw;
@@ -280,24 +286,30 @@ public:
         return child;
     }
     void crossover(const ExpressionCandidate& father, const ExpressionCandidate& mother,
-                   ExpressionCandidate& a, ExpressionCandidate& b, float rate,
-                   std::mt19937& rng) {
+                   ExpressionCandidate& a, ExpressionCandidate& b, float rate, std::mt19937& rng) {
         base_.crossover(father, mother, a, b, rate, rng);
         note(a.text(), inherited(father.text()) || inherited(mother.text()));
         note(b.text(), inherited(father.text()) || inherited(mother.text()));
     }
-    VariationStatistics statistics() const noexcept { return base_.statistics(); }
+    VariationStatistics statistics() const noexcept {
+        return base_.statistics();
+    }
     ResidualProposalStatistics residualStatistics(const ExpressionCandidate* best = nullptr) const {
         auto result = statistics_;
         if (best) {
             const auto it = lineage_.find(best->text());
-            result.winnerLineage = it == lineage_.end() ? "no" : it->second == 2 ? "uncertain"
-                                                               : it->second == 1 ? "yes" : "no";
+            result.winnerLineage = it == lineage_.end() ? "no"
+                                   : it->second == 2    ? "uncertain"
+                                   : it->second == 1    ? "yes"
+                                                        : "no";
         }
         return result;
     }
+
 private:
-    const ExpressionGrammar& baseGrammar() const noexcept { return grammar_; }
+    const ExpressionGrammar& baseGrammar() const noexcept {
+        return grammar_;
+    }
     bool inherited(const std::string& text) const {
         const auto it = lineage_.find(text);
         return it != lineage_.end() && it->second == 1;
@@ -305,7 +317,8 @@ private:
     void note(const std::string& text, bool guided) {
         const int value = guided ? 1 : 0;
         const auto [it, inserted] = lineage_.emplace(text, value);
-        if (!inserted && it->second != value) it->second = 2;
+        if (!inserted && it->second != value)
+            it->second = 2;
     }
     ExpressionVariation base_;
     std::shared_ptr<const RegressionProblem> problem_;
@@ -949,7 +962,9 @@ inline SymbolicRegressionResult runSymbolicSearch(
         if constexpr (std::is_same_v<Ordering, ComplexityPenaltyOrdering>)
             result.bestSelectionScore = ordering.selectionScore(*result.best);
     }
-    if constexpr (requires { ga.variation().residualStatistics(result.best ? &*result.best : nullptr); })
+    if constexpr (requires {
+                      ga.variation().residualStatistics(result.best ? &*result.best : nullptr);
+                  })
         result.residualProposalWork =
             ga.variation().residualStatistics(result.best ? &*result.best : nullptr);
     if constexpr (std::is_same_v<Ordering, ParetoRegressionOrdering>) {
@@ -1059,28 +1074,28 @@ symbolicRegression(std::shared_ptr<const RegressionProblem> problem,
         batch = &initialBatch;
     }
     const auto execute = [&](auto variation) -> SymbolicRegressionResult {
-    switch (config.selectionStrategy) {
-    case SymbolicRegressionConfig::SelectionStrategy::PredictionLoss:
-        return genetik_detail::runSymbolicSearch(
-            problem, config, random, objective, preparation, std::move(variation),
-            ConfiguredRegressionOrdering(config.complexityCosts), nullptr, batch);
-    case SymbolicRegressionConfig::SelectionStrategy::ComplexityPenalty:
-        return genetik_detail::runSymbolicSearch(
-            problem, config, random, objective, preparation, std::move(variation),
-            ComplexityPenaltyOrdering(config.complexityPenalty, config.complexityCosts), nullptr,
-            batch);
-    case SymbolicRegressionConfig::SelectionStrategy::Pareto: {
-        ParetoSelectionWork work;
-        ParetoRegressionOrdering ordering(config.maximumParetoComparisons,
-                                          config.maximumParetoEstimatedMemoryBytes, work,
-                                          config.complexityCosts, problem, config.paretoObjectives,
-                                          config.maximumParetoObjectives);
-        return genetik_detail::runSymbolicSearch(problem, config, random, objective, preparation,
-                                                 std::move(variation), std::move(ordering), &work,
-                                                 batch);
-    }
-    }
-    throw std::invalid_argument("unknown symbolic selection strategy");
+        switch (config.selectionStrategy) {
+        case SymbolicRegressionConfig::SelectionStrategy::PredictionLoss:
+            return genetik_detail::runSymbolicSearch(
+                problem, config, random, objective, preparation, std::move(variation),
+                ConfiguredRegressionOrdering(config.complexityCosts), nullptr, batch);
+        case SymbolicRegressionConfig::SelectionStrategy::ComplexityPenalty:
+            return genetik_detail::runSymbolicSearch(
+                problem, config, random, objective, preparation, std::move(variation),
+                ComplexityPenaltyOrdering(config.complexityPenalty, config.complexityCosts),
+                nullptr, batch);
+        case SymbolicRegressionConfig::SelectionStrategy::Pareto: {
+            ParetoSelectionWork work;
+            ParetoRegressionOrdering ordering(
+                config.maximumParetoComparisons, config.maximumParetoEstimatedMemoryBytes, work,
+                config.complexityCosts, problem, config.paretoObjectives,
+                config.maximumParetoObjectives);
+            return genetik_detail::runSymbolicSearch(problem, config, random, objective,
+                                                     preparation, std::move(variation),
+                                                     std::move(ordering), &work, batch);
+        }
+        }
+        throw std::invalid_argument("unknown symbolic selection strategy");
     };
     if (config.residualAdditiveProposal)
         return execute(genetik_detail::ResidualGuidedExpressionVariation(

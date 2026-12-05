@@ -24,7 +24,10 @@ The explicit pre-scored span overload remains caller-controlled and treats its
 provided scores as MSE. Target RMS uses a scaled sum-of-squares calculation,
 and qualification compares mantissa/exponent forms so an underflowed displayed
 normalized error cannot qualify a positive-MSE model at zero tolerance. The
-comparison is inclusive and adds no blanket epsilon.
+comparison uses the inclusive squared inequality
+`n * MSE <= tolerance^2 * max(n, sum(target_i^2))` with scaled mantissa/exponent
+arithmetic, so intermediate squares and products do not overflow or underflow.
+It adds no blanket epsilon.
 
 The strict domain check examines each original `Divide` node’s right-hand
 subtree before any algebraic rewriting. It certifies a divisor only when an

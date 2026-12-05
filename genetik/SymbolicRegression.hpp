@@ -244,22 +244,70 @@ inline double trainingTargetRMS(const RegressionProblem& problem) {
     return scale * rmsFactor;
 }
 
-// Compare sqrt(mse) <= tolerance * scale by mantissa/exponent, so neither the
-// displayed normalized error nor the product on the right can underflow or
-// overflow and decide eligibility incorrectly.
-inline bool normalizedRMSEAtMost(double mse, double scale, double tolerance) {
-    if (mse == 0.0)
-        return true;
-    if (tolerance == 0.0)
-        return false;
-    int rmseExponent = 0, scaleExponent = 0, toleranceExponent = 0, productExponent = 0;
-    const double rmseMantissa = std::frexp(std::sqrt(mse), &rmseExponent);
-    const double scaleMantissa = std::frexp(scale, &scaleExponent);
-    const double toleranceMantissa = std::frexp(tolerance, &toleranceExponent);
-    const double productMantissa = std::frexp(scaleMantissa * toleranceMantissa, &productExponent);
-    const int thresholdExponent = scaleExponent + toleranceExponent + productExponent;
-    return rmseExponent < thresholdExponent ||
-           (rmseExponent == thresholdExponent && rmseMantissa <= productMantissa);
+struct ScaledPositive {
+    double mantissa = 0.0;
+    int exponent = 0;
+};
+
+inline ScaledPositive scaledPositive(double value) {
+    if (value == 0.0)
+        return {};
+    int exponent = 0;
+    const double mantissa = std::frexp(value, &exponent);
+    return {mantissa, exponent};
+}
+
+inline ScaledPositive multiplyScaled(ScaledPositive lhs, ScaledPositive rhs) {
+    if (lhs.mantissa == 0.0 || rhs.mantissa == 0.0)
+        return {};
+    int adjustment = 0;
+    const double mantissa = std::frexp(lhs.mantissa * rhs.mantissa, &adjustment);
+    return {mantissa, lhs.exponent + rhs.exponent + adjustment};
+}
+
+inline int compareScaled(ScaledPositive lhs, ScaledPositive rhs) {
+    if (lhs.mantissa == 0.0 || rhs.mantissa == 0.0)
+        return lhs.mantissa == rhs.mantissa ? 0 : (lhs.mantissa == 0.0 ? -1 : 1);
+    if (lhs.exponent != rhs.exponent)
+        return lhs.exponent < rhs.exponent ? -1 : 1;
+    return lhs.mantissa == rhs.mantissa ? 0 : (lhs.mantissa < rhs.mantissa ? -1 : 1);
+}
+
+inline ScaledPositive trainingTargetSquaredSum(const RegressionProblem& problem) {
+    double scale = 0.0;
+    double sumSquares = 1.0;
+    for (const auto& row : problem.trainingRows()) {
+        const double magnitude = std::abs(row.target);
+        if (magnitude == 0.0)
+            continue;
+        if (scale < magnitude) {
+            const double ratio = scale / magnitude;
+            sumSquares = 1.0 + sumSquares * ratio * ratio;
+            scale = magnitude;
+        } else {
+            const double ratio = magnitude / scale;
+            sumSquares += ratio * ratio;
+        }
+    }
+    if (scale == 0.0)
+        return {};
+    return multiplyScaled(multiplyScaled(scaledPositive(scale), scaledPositive(scale)),
+                          scaledPositive(sumSquares));
+}
+
+// Compare n*MSE <= tolerance^2*max(n,sum(target_i^2)) as scaled products.
+// Mantissa/exponent arithmetic keeps both sides representable across binary64
+// scales and avoids using an underflowed displayed normalized RMSE to qualify.
+inline bool normalizedRMSEAtMost(double mse, double rowCount, ScaledPositive targetSquaredSum,
+                                 double tolerance) {
+    const ScaledPositive n = scaledPositive(rowCount);
+    const ScaledPositive denominator =
+        compareScaled(n, targetSquaredSum) >= 0 ? n : targetSquaredSum;
+    const ScaledPositive lhs = multiplyScaled(n, scaledPositive(mse));
+    const ScaledPositive toleranceScaled = scaledPositive(tolerance);
+    const ScaledPositive rhs =
+        multiplyScaled(multiplyScaled(toleranceScaled, toleranceScaled), denominator);
+    return compareScaled(lhs, rhs) <= 0;
 }
 
 inline double normalizedRMSEForDisplay(double mse, double scale) {
@@ -354,6 +402,8 @@ selectAccuracyConstrainedModels(std::span<const ScoredSymbolicModel> candidates,
         throw std::invalid_argument("accuracy-constrained selection requires scalar MSE and a "
                                     "finite nonnegative tolerance");
     const double scale = std::max(1.0, genetik_selection_detail::trainingTargetRMS(training));
+    const double rowCount = static_cast<double>(training.trainingRows().size());
+    const auto targetSquaredSum = genetik_selection_detail::trainingTargetSquaredSum(training);
     AccuracyConstrainedSelection result;
     auto betterLoss = [](const AccuracyConstrainedModel& a, const AccuracyConstrainedModel& b) {
         if (a.trainingMSE != b.trainingMSE)
@@ -381,8 +431,8 @@ selectAccuracyConstrainedModels(std::span<const ScoredSymbolicModel> candidates,
             genetik_selection_detail::certifyOriginalDivisors(candidate.expression, domain)};
         if (!result.lowestTrainingLoss || betterLoss(model, *result.lowestTrainingLoss))
             result.lowestTrainingLoss = model;
-        if (genetik_selection_detail::normalizedRMSEAtMost(candidate.trainingMSE, scale,
-                                                           trainingTolerance) &&
+        if (genetik_selection_detail::normalizedRMSEAtMost(candidate.trainingMSE, rowCount,
+                                                           targetSquaredSum, trainingTolerance) &&
             model.domain.status == DivisionDomainStatus::Certified &&
             (!result.smallestQualified || betterQualified(model, *result.smallestQualified)))
             result.smallestQualified = std::move(model);

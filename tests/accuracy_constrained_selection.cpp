@@ -101,6 +101,44 @@ int main() {
         require(!belowBoundary.smallestQualified,
                 "next representable tolerance below boundary is rejected");
 
+        // Unequal targets exercise the squared cutoff directly. Scaling both
+        // observations by (1 + 2^-20) gives an exact relative RMSE of 2^-20;
+        // the adjacent smaller tolerance must not pass due to sqrt/RMS rounding.
+        const double relativeError = std::ldexp(1.0, -20);
+        const auto proportionalModel = parse("(x0 * 1.00000095367431640625)");
+        for (const std::vector<double>& targets :
+             {std::vector<double>{3.0, 5.0}, std::vector<double>{1.0, 5.0}}) {
+            std::vector<RegressionRow> proportionalRows;
+            double targetSquares = 0.0;
+            double low = targets.front(), high = targets.front();
+            for (double target : targets) {
+                proportionalRows.push_back({{target}, target});
+                targetSquares += target * target;
+                low = std::min(low, target);
+                high = std::max(high, target);
+            }
+            const auto proportionalProblem =
+                RegressionProblem::create(proportionalRows, {31, 8, 8});
+            ExpressionCandidate proportionalCandidate(proportionalModel, proportionalProblem);
+            proportionalCandidate.calculateFitness();
+            const double expectedMSE = std::ldexp(targetSquares / targets.size(), -40);
+            require(proportionalCandidate.fitnessState() == FitnessState::Valid &&
+                        proportionalCandidate.fitness() == expectedMSE,
+                    "public scorer preserves exact 2^-20 proportional-error MSE");
+            const std::vector<ScoredSymbolicModel> proportionalScore{
+                {proportionalModel, proportionalCandidate.fitness()}};
+            const FiniteBox proportionalDomain{{low}, {high}};
+            const auto exactRelativeCutoff = selectAccuracyConstrainedModels(
+                proportionalScore, *proportionalProblem, proportionalDomain, relativeError);
+            const auto belowRelativeCutoff = selectAccuracyConstrainedModels(
+                proportionalScore, *proportionalProblem, proportionalDomain,
+                std::nextafter(relativeError, 0.0));
+            require(exactRelativeCutoff.smallestQualified.has_value(),
+                    "unequal-target exact normalized-RMSE cutoff is inclusive");
+            require(!belowRelativeCutoff.smallestQualified,
+                    "unequal-target next representable lower cutoff is rejected");
+        }
+
         // The displayed normalized error can underflow to zero even though the
         // scorer returned positive MSE. Eligibility must use scaled comparison.
         const double huge = std::ldexp(1.0, 1000);

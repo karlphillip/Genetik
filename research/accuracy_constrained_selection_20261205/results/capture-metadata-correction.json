@@ -1,0 +1,14 @@
+{
+  "purpose": "Offline correction of generation labels only; frozen snapshots are unchanged.",
+  "rule": "The atomic snapshot field generation records bestGeneration. The search stdout published_generations field records the final committed generation boundary. Both are retained distinctly.",
+  "runs": {
+    "A-202612701": {"snapshot_generation_historical": 1820, "best_generation": 1820, "published_generations": 2070},
+    "A-202612702": {"snapshot_generation_historical": 1994, "best_generation": 1994, "published_generations": 2137},
+    "A-202612703": {"snapshot_generation_historical": 1765, "best_generation": 1765, "published_generations": 1842},
+    "A-202612704": {"snapshot_generation_historical": 1599, "best_generation": 1599, "published_generations": 1729},
+    "B-202612711": {"snapshot_generation_historical": 2016, "best_generation": 2016, "published_generations": 2785},
+    "B-202612712": {"snapshot_generation_historical": 1046, "best_generation": 1046, "published_generations": 2472},
+    "B-202612713": {"snapshot_generation_historical": 1128, "best_generation": 1128, "published_generations": 2583},
+    "B-202612714": {"snapshot_generation_historical": 2698, "best_generation": 2698, "published_generations": 3038}
+  }
+}

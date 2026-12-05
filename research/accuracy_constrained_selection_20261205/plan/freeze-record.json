@@ -1,0 +1,17 @@
+{
+  "assessor_source_sha256": "9600c4b1e76bd7ed4eb674a8a14c8687861c8758111f3ea3f50407f9355a27b4",
+  "base_sha": "4e4b6c2de8581e65e5b44ce2e9cb174e37cb87ad",
+  "binary_archive_sha256": "a9cf5486355157a84a92b62dd02476f2007685cd1057bce9aedf6c2d8e6f5699",
+  "binary_sha256": "d47636c08dfa7596ecb8f547ffae0156d78a22eef9f64619fca097681e775879",
+  "bounded_program_sha256": "f0cbb5420fb0dbc7e034ada27d7721e0e9b791b1097044e0bc723c7ed2421b8e",
+  "candidate_search_launches": 8,
+  "charged_cpu_ceiling_seconds": 1012,
+  "charged_wall_ceiling_seconds": 1076,
+  "data_manifest_sha256": "cbd63817ed0ec064716441997019e4d3f84ca63500ab788cccbc28fb189627a8",
+  "freeze_complete_before_target_execution": true,
+  "frozen_program_sha256": "f0cbb5420fb0dbc7e034ada27d7721e0e9b791b1097044e0bc723c7ed2421b8e",
+  "search_source_sha256": "a454aebd6bd7046712671fa7d7ee517eb992770bd379edb81712c91fc0df5225",
+  "study_plan_sha256": "c6549399c50d9906cd446cf2d3334f07712a142f30bcb94e75ed49ef7280a61f",
+  "target_execution_started": false,
+  "total_program_invocations": 12
+}

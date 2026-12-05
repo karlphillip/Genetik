@@ -1,0 +1,156 @@
+{
+  "assessment": {
+    "domain": "every original source-level divisor checked on closed [-1,1] before cancellation",
+    "heldout_access": "after all selector outputs per trajectory frozen",
+    "metric": "held-out RMSE / max(1, training-target RMS)",
+    "pair_question": "strict 1e-6 selector has fewer nodes and held-out recovery at <=1e-6 relative to lowest-training-loss selector",
+    "recovery_threshold": 1e-06,
+    "structure": "exact SymPy identity after algebraic rearrangement and rational rescaling; approximate component coefficient agreement reported separately; undecidable labels remain uncertain"
+  },
+  "balanced_run_order": [
+    {
+      "run_id": "A-202612701",
+      "seed": 202612701,
+      "task": "A"
+    },
+    {
+      "run_id": "B-202612711",
+      "seed": 202612711,
+      "task": "B"
+    },
+    {
+      "run_id": "A-202612702",
+      "seed": 202612702,
+      "task": "A"
+    },
+    {
+      "run_id": "B-202612712",
+      "seed": 202612712,
+      "task": "B"
+    },
+    {
+      "run_id": "A-202612703",
+      "seed": 202612703,
+      "task": "A"
+    },
+    {
+      "run_id": "B-202612713",
+      "seed": 202612713,
+      "task": "B"
+    },
+    {
+      "run_id": "A-202612704",
+      "seed": 202612704,
+      "task": "A"
+    },
+    {
+      "run_id": "B-202612714",
+      "seed": 202612714,
+      "task": "B"
+    }
+  ],
+  "base_sha": "4e4b6c2de8581e65e5b44ce2e9cb174e37cb87ad",
+  "budget": {
+    "charged_cpu_ceiling_seconds": 1012,
+    "charged_wall_ceiling_seconds": 1076,
+    "each_search_cpu_seconds": 107,
+    "each_search_wall_seconds": 115,
+    "invocations": 12,
+    "post_stages": 4,
+    "supervisor_cpu_seconds": 8,
+    "target_search_launches": 8
+  },
+  "data": {
+    "generator": "source/generate_inputs.py",
+    "grid": "x_i=-0.985 + 1.97*i/30, i=0..30",
+    "heldout_grid": "x_j=-0.99 + 1.98*(j+0.5)/32, j=0..31; disjoint from training",
+    "heldout_rows": 32,
+    "sha256": {
+      "task-A-heldout.csv": "6abf1bd5ca14edede2c1dede1727cdafb44296d13964fd045d9fd28ee2f3a4f3",
+      "task-A-training.csv": "901ba2d4bae06035707051a42452b558129dfca99b7e5c6ba8ab8244a75041c5",
+      "task-B-heldout.csv": "34c6ec909a5dca3516da914ac2c9109a1261753caccf91b3be7606e201513f26",
+      "task-B-training.csv": "66a9b20fed8b07d44428eba39672ca3f02c156a2d498e7702e71ef5ba46e1ee5"
+    },
+    "training_rows": 31
+  },
+  "failure_handling": {
+    "failed_launch_consumes_slot": true,
+    "missing_stdout": "use latest atomically committed snapshot if present, with capture state/generation/elapsed; otherwise missing model",
+    "process_status_separate_from_capture": "true"
+  },
+  "search": {
+    "candidate_evaluation_limit": 10000000,
+    "coefficient_fit": "ordinary serial LM; bounds [-8,8]; max loss attempts 64; sweeps 16; proposals 1024; iterations/objective/Jacobian caps 64; math ops 1,000,000",
+    "continuous_literal_bounds": [
+      -8,
+      8
+    ],
+    "elites": 2,
+    "entry_point": "public symbolicRegression",
+    "expression_limits": {
+      "absolute_constant": 8,
+      "depth": 8,
+      "nodes": 31
+    },
+    "grammar": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "sin",
+      "powi(x,2)"
+    ],
+    "max_generation_attempts": 1000000,
+    "one_core": true,
+    "pareto": "prediction loss and node count, maximum frontier 48, same already-evaluated trajectory",
+    "population": 48,
+    "stop": "return at first committed generation boundary at or after 100 seconds from launch; outer bounded wall cap 115 seconds with 8 CPU seconds reserved for supervisor",
+    "training_loss_attempt_limit": 1000000000
+  },
+  "seeds": {
+    "A": [
+      202612701,
+      202612702,
+      202612703,
+      202612704
+    ],
+    "B": [
+      202612711,
+      202612712,
+      202612713,
+      202612714
+    ]
+  },
+  "selectors": {
+    "candidate_set": "union of public best-so-far candidate and public final Pareto frontier, identical inputs to all selectors; no fitting or prediction work during selection",
+    "complexity": "Expression::nodeCount; every operator and terminal counts one; signed literal is one terminal",
+    "lowest_loss": "minimum training MSE, ties by fewer nodes then canonical expression",
+    "missing_qualifier": "retain explicit missing result; no replacement candidate",
+    "simple_selectors": "among source-domain-valid candidates with valid training fitness, minimize node count; tie by training MSE then canonical expression",
+    "thresholds": {
+      "training_normalized_rmse_0.01": 0.01,
+      "training_normalized_rmse_1e-6": 1e-06
+    }
+  },
+  "study": "accuracy-constrained equation selection from one ordinary Pareto search trajectory",
+  "tasks": {
+    "A": {
+      "domain": [
+        -1,
+        1
+      ],
+      "family": "pole-free rational",
+      "formula": "(0.47 + 0.29*x - 0.08*x^2)/(1.2 + 0.17*x + 0.05*x^2)",
+      "source_denominator": "1.2 + 0.17*x + 0.05*x^2"
+    },
+    "B": {
+      "domain": [
+        -1,
+        1
+      ],
+      "family": "rational plus sinusoidal",
+      "formula": "(0.38 - 0.14*x + 0.06*x^2)/(1.15 - 0.13*x + 0.04*x^2) + 0.23*sin(0.85*x)",
+      "source_denominator": "1.15 - 0.13*x + 0.04*x^2"
+    }
+  }
+}

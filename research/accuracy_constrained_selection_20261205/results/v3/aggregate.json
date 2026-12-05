@@ -1,0 +1,120 @@
+{
+  "changed_eligibility_count": 0,
+  "pairs": [
+    {
+      "lowest_error": 5.1281241443995654e-08,
+      "lowest_nodes": 27,
+      "lowest_recovered": true,
+      "outcome": "strict_smaller_and_recovered",
+      "seed": 202612701,
+      "strict_error": 7.342868797903504e-07,
+      "strict_fewer_nodes": true,
+      "strict_nodes": 18,
+      "strict_recovered": true,
+      "task": "A"
+    },
+    {
+      "lowest_error": 4.2655002419360044e-08,
+      "lowest_nodes": 18,
+      "lowest_recovered": true,
+      "outcome": "strict_recovered_not_smaller",
+      "seed": 202612711,
+      "strict_error": 4.2655002419360044e-08,
+      "strict_fewer_nodes": false,
+      "strict_nodes": 18,
+      "strict_recovered": true,
+      "task": "B"
+    },
+    {
+      "lowest_error": 6.901554564634987e-08,
+      "lowest_nodes": 28,
+      "lowest_recovered": true,
+      "outcome": "strict_smaller_and_recovered",
+      "seed": 202612702,
+      "strict_error": 3.7624951542649203e-07,
+      "strict_fewer_nodes": true,
+      "strict_nodes": 22,
+      "strict_recovered": true,
+      "task": "A"
+    },
+    {
+      "lowest_error": 7.308112835583145e-07,
+      "lowest_nodes": 18,
+      "lowest_recovered": true,
+      "outcome": "strict_recovered_not_smaller",
+      "seed": 202612712,
+      "strict_error": 7.308112835583145e-07,
+      "strict_fewer_nodes": false,
+      "strict_nodes": 18,
+      "strict_recovered": true,
+      "task": "B"
+    },
+    {
+      "lowest_error": 1.0696355135127952e-07,
+      "lowest_nodes": 23,
+      "lowest_recovered": true,
+      "outcome": "strict_smaller_and_recovered",
+      "seed": 202612703,
+      "strict_error": 8.681022698218452e-07,
+      "strict_fewer_nodes": true,
+      "strict_nodes": 21,
+      "strict_recovered": true,
+      "task": "A"
+    },
+    {
+      "lowest_error": 1.9047076148801546e-08,
+      "lowest_nodes": 24,
+      "lowest_recovered": true,
+      "outcome": "strict_smaller_and_recovered",
+      "seed": 202612713,
+      "strict_error": 8.263900452468402e-08,
+      "strict_fewer_nodes": true,
+      "strict_nodes": 18,
+      "strict_recovered": true,
+      "task": "B"
+    },
+    {
+      "lowest_error": 8.629128584453101e-08,
+      "lowest_nodes": 27,
+      "lowest_recovered": true,
+      "outcome": "strict_smaller_and_recovered",
+      "seed": 202612704,
+      "strict_error": 2.869170694034561e-07,
+      "strict_fewer_nodes": true,
+      "strict_nodes": 19,
+      "strict_recovered": true,
+      "task": "A"
+    },
+    {
+      "lowest_error": 9.694377449024915e-07,
+      "lowest_nodes": 18,
+      "lowest_recovered": true,
+      "outcome": "incomplete_missing_model",
+      "seed": 202612714,
+      "strict_error": null,
+      "strict_fewer_nodes": null,
+      "strict_nodes": null,
+      "strict_recovered": null,
+      "task": "B"
+    }
+  ],
+  "selected_equation_or_availability_changes": [],
+  "summary": {
+    "A": {
+      "incomplete_pairs": 0,
+      "lowest_loss_recoveries": 4,
+      "planned_pairs": 4,
+      "strict_recoveries": 4,
+      "strict_smaller_and_recovered": 4,
+      "strict_ties_with_recovery": 0
+    },
+    "B": {
+      "incomplete_pairs": 1,
+      "lowest_loss_recoveries": 4,
+      "planned_pairs": 4,
+      "strict_recoveries": 3,
+      "strict_smaller_and_recovered": 1,
+      "strict_ties_with_recovery": 2
+    }
+  }
+}

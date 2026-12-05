@@ -1,0 +1,20 @@
+{
+  "generator": "source/generate_inputs.py",
+  "heldout_grid": "x_j=-0.99 + 1.98*(j+0.5)/32, j=0..31; disjoint from training",
+  "numeric_format": "binary64 formula evaluation; CSV .17g",
+  "row_counts": {
+    "heldout": 32,
+    "training": 31
+  },
+  "sha256": {
+    "task-A-heldout.csv": "6abf1bd5ca14edede2c1dede1727cdafb44296d13964fd045d9fd28ee2f3a4f3",
+    "task-A-training.csv": "901ba2d4bae06035707051a42452b558129dfca99b7e5c6ba8ab8244a75041c5",
+    "task-B-heldout.csv": "34c6ec909a5dca3516da914ac2c9109a1261753caccf91b3be7606e201513f26",
+    "task-B-training.csv": "66a9b20fed8b07d44428eba39672ca3f02c156a2d498e7702e71ef5ba46e1ee5"
+  },
+  "tasks": {
+    "A": "(0.47 + 0.29*x - 0.08*x^2)/(1.2 + 0.17*x + 0.05*x^2)",
+    "B": "(0.38 - 0.14*x + 0.06*x^2)/(1.15 - 0.13*x + 0.04*x^2) + 0.23*sin(0.85*x)"
+  },
+  "training_grid": "x_i=-0.985 + 1.97*i/30, i=0..30"
+}

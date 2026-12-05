@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/source/bounded_dispatch.py", line 148, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/source/bounded_dispatch.py", line 98, in main
+    selected=select({'selector_candidates':candidates,'seed':item['seed']},cfg['training_paths'][item['task']],item['task'])
+             ^^^^^^
+NameError: name 'select' is not defined. Did you mean: 'selected'? Or did you forget to import 'select'?

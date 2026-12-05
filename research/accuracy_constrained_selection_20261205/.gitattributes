@@ -1,0 +1,3 @@
+# Keep frozen CSV byte streams (including their original CRLF terminators) intact.
+inputs/*.csv -text whitespace=cr-at-eol
+qualification/*.csv -text whitespace=cr-at-eol

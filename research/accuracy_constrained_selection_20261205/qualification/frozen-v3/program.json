@@ -1,0 +1,248 @@
+{
+  "artifacts": [
+    {
+      "id": "runtime-0",
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/source/capture_adapter.cpp",
+      "role": "runtime-dependency",
+      "sha256": "076454973fa9273876cf42f88b45b66c653923e8de4e0a4ebf42e83d7a792ecf"
+    },
+    {
+      "id": "runtime-1",
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/source/bounded_dispatch.py",
+      "role": "runtime-dependency",
+      "sha256": "3374db4f519ac4ec3b3696857aa5da87117410b5aeedf70cd29d9c9fddb96069"
+    },
+    {
+      "id": "runtime-2",
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/source/assess_select.py",
+      "role": "runtime-dependency",
+      "sha256": "fbaa5ce50252b79e6566ea9c05122874b7196bca904bc07affb1554e2482bd89"
+    },
+    {
+      "id": "runtime-3",
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/SymbolicRegression.hpp",
+      "role": "runtime-dependency",
+      "sha256": "4943355eab275851ea1b719e6484315c13af9835bead2f95c8b0cf2f6b904dd7"
+    },
+    {
+      "id": "runtime-4",
+      "path": "/tmp/accuracy-capture-adapter",
+      "role": "runtime-dependency",
+      "sha256": "16f8431dcdeebab3f888e37db7c523cc05f048700e31756161b4ade118930c10"
+    },
+    {
+      "id": "runtime-5",
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/qualification/training.csv",
+      "role": "runtime-dependency",
+      "sha256": "679f48800a24faf5dbdc64b19dc4238c7819e67fb91f1153d3c1cb6ebb9d49c4"
+    },
+    {
+      "id": "runtime-6",
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/qualification/heldout.csv",
+      "role": "runtime-dependency",
+      "sha256": "7e3be8f2d1a6189cb4bd8102f856705e657faf1d7bab3d45073f81ab25f6a9e5"
+    },
+    {
+      "id": "config-qual-full-100s",
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/qualification/configs/qual-full-100s.json",
+      "role": "run-config",
+      "sha256": "a1d0ed60e505e76b04b7436832ca78b53f33886fd392653d7d536b642cf5e6a1"
+    },
+    {
+      "id": "config-qual-forced-timeout",
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/qualification/configs/qual-forced-timeout.json",
+      "role": "run-config",
+      "sha256": "f21d5678cd7166dc8b9a79f6c818c54b4def2935456a3259cf13832a4305cf95"
+    },
+    {
+      "id": "config-qual-freeze",
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/qualification/configs/qual-freeze.json",
+      "role": "run-config",
+      "sha256": "6a3c914b2f1a216e82eaef67fb3cfc04477b61c00423279b6acc0c12bbba3685"
+    },
+    {
+      "id": "config-qual-score",
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/qualification/configs/qual-score.json",
+      "role": "run-config",
+      "sha256": "a230c76829a8dbc4d4bb9730f914a0128181dc3e2977ad32552db981c836cea1"
+    },
+    {
+      "id": "config-qual-aggregate",
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/qualification/configs/qual-aggregate.json",
+      "role": "run-config",
+      "sha256": "9a5be17b92911ec831b8ac7c48461123471aca0ea15264add23205310ade8c47"
+    }
+  ],
+  "command": {
+    "args": [
+      "-c",
+      "0",
+      "/usr/bin/python3.12",
+      "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/source/bounded_dispatch.py"
+    ],
+    "environment": {
+      "LANG": "C",
+      "LC_ALL": "C",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "executable": "/usr/bin/taskset",
+    "runtime_files": [
+      {
+        "path": "/usr/bin/taskset",
+        "sha256": "ddd2f16366b29b9887de9185059ceb085fa3fd3952a685047255bca02d6b5c25"
+      },
+      {
+        "path": "/usr/bin/python3.12",
+        "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/source/capture_adapter.cpp",
+        "sha256": "076454973fa9273876cf42f88b45b66c653923e8de4e0a4ebf42e83d7a792ecf"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/source/bounded_dispatch.py",
+        "sha256": "3374db4f519ac4ec3b3696857aa5da87117410b5aeedf70cd29d9c9fddb96069"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/source/assess_select.py",
+        "sha256": "fbaa5ce50252b79e6566ea9c05122874b7196bca904bc07affb1554e2482bd89"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/SymbolicRegression.hpp",
+        "sha256": "4943355eab275851ea1b719e6484315c13af9835bead2f95c8b0cf2f6b904dd7"
+      },
+      {
+        "path": "/tmp/accuracy-capture-adapter",
+        "sha256": "16f8431dcdeebab3f888e37db7c523cc05f048700e31756161b4ade118930c10"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/qualification/training.csv",
+        "sha256": "679f48800a24faf5dbdc64b19dc4238c7819e67fb91f1153d3c1cb6ebb9d49c4"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/qualification/heldout.csv",
+        "sha256": "7e3be8f2d1a6189cb4bd8102f856705e657faf1d7bab3d45073f81ab25f6a9e5"
+      }
+    ],
+    "sha256": "ddd2f16366b29b9887de9185059ceb085fa3fd3952a685047255bca02d6b5c25",
+    "version": "taskset single-core; Python 3.12.3"
+  },
+  "kind": "bounded_program",
+  "limits": {
+    "max_address_space_bytes": 2147483648,
+    "max_cpu_seconds": 120,
+    "max_file_bytes": 1073741824,
+    "max_invocations": 5,
+    "max_output_bytes": 16777216,
+    "max_stdin_bytes": 65536,
+    "max_total_cpu_seconds": 192,
+    "max_total_wall_seconds": 226,
+    "max_wall_seconds": 120
+  },
+  "phase_plan": [
+    {
+      "phase_id": "preflight",
+      "run_ids": []
+    },
+    {
+      "phase_id": "campaign",
+      "run_ids": [
+        "qual-full-100s",
+        "qual-forced-timeout"
+      ]
+    },
+    {
+      "phase_id": "verification",
+      "run_ids": [
+        "qual-freeze"
+      ]
+    },
+    {
+      "phase_id": "scoring",
+      "run_ids": [
+        "qual-score"
+      ]
+    },
+    {
+      "phase_id": "aggregation",
+      "run_ids": [
+        "qual-aggregate"
+      ]
+    },
+    {
+      "phase_id": "recovery",
+      "run_ids": []
+    }
+  ],
+  "program_budget": {
+    "ledger_dir": "/home/karlphillip/.local/state/genetik/research-process-ledgers/accuracy-constrained-selection-qualification-20261205-v2",
+    "max_lifetime_cpu_seconds": 192,
+    "max_lifetime_invocations": 5,
+    "max_lifetime_wall_seconds": 226,
+    "program_id": "accuracy-constrained-selection-qualification-20261205-v2"
+  },
+  "protocol_id": "accuracy-constrained-selection-qualification-20261205-v2",
+  "runs": [
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 107,
+      "max_supervisor_cpu_seconds": 8,
+      "max_wall_seconds": 115,
+      "phase_id": "campaign",
+      "run_id": "qual-full-100s",
+      "stdin_artifact": "config-qual-full-100s"
+    },
+    {
+      "args": [
+        "search"
+      ],
+      "max_cpu_seconds": 5,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 6,
+      "phase_id": "campaign",
+      "run_id": "qual-forced-timeout",
+      "stdin_artifact": "config-qual-forced-timeout"
+    },
+    {
+      "args": [
+        "freeze_qualification"
+      ],
+      "max_cpu_seconds": 20,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 30,
+      "phase_id": "verification",
+      "run_id": "qual-freeze",
+      "stdin_artifact": "config-qual-freeze"
+    },
+    {
+      "args": [
+        "score_qualification"
+      ],
+      "max_cpu_seconds": 20,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 30,
+      "phase_id": "scoring",
+      "run_id": "qual-score",
+      "stdin_artifact": "config-qual-score"
+    },
+    {
+      "args": [
+        "aggregate_qualification"
+      ],
+      "max_cpu_seconds": 20,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 30,
+      "phase_id": "aggregation",
+      "run_id": "qual-aggregate",
+      "stdin_artifact": "config-qual-aggregate"
+    }
+  ],
+  "schema": 1,
+  "source_commit": "4e4b6c2de8581e65e5b44ce2e9cb174e37cb87ad"
+}

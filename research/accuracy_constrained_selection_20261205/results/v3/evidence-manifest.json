@@ -1,0 +1,15 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "genetik/SymbolicRegression.hpp": "59dfcf65d1d8d904a82ef8ba820e9dd5fc994e860435e37c4e95a17609768e34",
+    "research/accuracy_constrained_selection_20261205/results/v3/CORRECTION.md": "391b89a509fb3d7b9d6272626fa45b1a192615a29f7f7e222c00231827268fd3",
+    "research/accuracy_constrained_selection_20261205/results/v3/aggregate.json": "49f4fc93e32de2f131c7b152d3e57eb9a71a3f3def56b099fa669e819ed3ad05",
+    "research/accuracy_constrained_selection_20261205/results/v3/assessment.json": "d641ed6b2eb5aa92768febd1576e01139495a5214896619ea616c0b46da02541",
+    "research/accuracy_constrained_selection_20261205/results/v3/candidate-assessments.json": "7f8244fa05aee67edfb4a5b9537ea0120efb02f756ddb980155055ed65a1481b",
+    "research/accuracy_constrained_selection_20261205/results/v3/frozen-selectors.json": "6acf394ea8b1ffac213f6f9595e1f7319ba12d8942643127760df525fe85f1ab",
+    "research/accuracy_constrained_selection_20261205/source/assess_select_v3.py": "27a4960ddb75f40849750094526e1b4ba3d4d7d234dc74c09d91a5e22b3ec8dd",
+    "research/accuracy_constrained_selection_20261205/source/test_assess_select_sound_domain.py": "155c0ec31ae85cafbf253f9eaadf03a55e177ef6a0ebce5baeddd1c4a9950e68",
+    "research/accuracy_constrained_selection_20261205/source/verify_evidence_v3.py": "eb2200b423a69b53e91e462a29311bd4ea580bf87e9ba1629d6d67b86d59799a",
+    "tests/symbolic_regression.cpp": "48eb27617730ca03c59f725b8cc972604633a6f32fe6208e8d4cb42e86d6570b"
+  }
+}

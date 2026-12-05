@@ -257,6 +257,74 @@ static void budgetsAndRepeatability() {
     RandomContext invalid(22);
     const auto noValid=symbolicRegression(invalidData,config,invalid);
     check(noValid.stoppingReason==SearchStop::NoViableCandidates && !noValid.best && noValid.candidateEvaluations==6,"all-invalid search initialization terminates");
+    auto observedConfig = config;
+    observedConfig.maxEvaluations = 24;
+    observedConfig.maxGenerationAttempts = 3;
+    observedConfig.selectionStrategy = SymbolicRegressionConfig::SelectionStrategy::Pareto;
+    observedConfig.maximumParetoFrontier = 6;
+    std::vector<SymbolicRegressionSnapshot> snapshots;
+    observedConfig.generationSnapshot = [&](const SymbolicRegressionSnapshot& snapshot) {
+        snapshots.push_back(snapshot);
+        return false;
+    };
+    RandomContext plainRandom(511), observedRandom(511);
+    auto plainConfig = observedConfig;
+    plainConfig.generationSnapshot = {};
+    const auto plain = symbolicRegression(problem, plainConfig, plainRandom);
+    const auto observed = symbolicRegression(problem, observedConfig, observedRandom);
+    check(snapshots.size() == 4 && snapshots.front().generation == 0 &&
+              snapshots.back().generation == 3,
+          "observer captures initialized and committed generations");
+    check(plain.best->text() == observed.best->text() &&
+              plain.best->fitness() == observed.best->fitness() &&
+              plain.candidateEvaluations == observed.candidateEvaluations &&
+              plain.trainingWork == observed.trainingWork &&
+              plainRandom.engine() == observedRandom.engine(),
+          "disabled and observing searches retain identical model, work and RNG");
+    check(snapshots.back().best.text() == observed.best->text() &&
+              !snapshots.back().committedCandidates.empty(),
+          "observer snapshot carries the committed best and already-scored Pareto population");
+
+    auto stopAtInitialization = observedConfig;
+    std::vector<SymbolicRegressionSnapshot> initializationSnapshots;
+    stopAtInitialization.generationSnapshot = [&](const SymbolicRegressionSnapshot& snapshot) {
+        initializationSnapshots.push_back(snapshot);
+        return true;
+    };
+    RandomContext initializationRandom(881);
+    const auto initializationStopped =
+        symbolicRegression(problem, stopAtInitialization, initializationRandom);
+    check(initializationSnapshots.size() == 1 && initializationSnapshots.front().generation == 0 &&
+              initializationSnapshots.front().committedCandidates.size() ==
+                  stopAtInitialization.population,
+          "true snapshot callback requests cancellation immediately after initialization");
+    check(initializationStopped.best &&
+              initializationStopped.best->text() == initializationSnapshots.front().best.text() &&
+              initializationStopped.bestGeneration == 0 &&
+              initializationStopped.attemptedGenerations == 0 &&
+              initializationStopped.publishedGenerations == 0 &&
+              initializationStopped.candidateEvaluations == stopAtInitialization.population &&
+              initializationStopped.stoppingReason == SearchStop::Cancelled,
+          "initialization cancellation returns the committed incumbent, counters, and stop reason");
+
+    auto stopAfterTwo = observedConfig;
+    std::vector<SymbolicRegressionSnapshot> laterSnapshots;
+    stopAfterTwo.generationSnapshot = [&](const SymbolicRegressionSnapshot& snapshot) {
+        laterSnapshots.push_back(snapshot);
+        return snapshot.generation == 2;
+    };
+    RandomContext laterRandom(511);
+    const auto laterStopped = symbolicRegression(problem, stopAfterTwo, laterRandom);
+    check(laterSnapshots.size() == 3 && laterSnapshots[0].generation == 0 &&
+              laterSnapshots[1].generation == 1 && laterSnapshots[2].generation == 2,
+          "true snapshot callback can request cancellation after a later committed generation");
+    check(laterStopped.best && laterStopped.best->text() == laterSnapshots.back().best.text() &&
+              laterStopped.bestGeneration &&
+              *laterStopped.bestGeneration <= laterSnapshots.back().generation &&
+              laterStopped.attemptedGenerations == 2 && laterStopped.publishedGenerations == 2 &&
+              laterStopped.candidateEvaluations == stopAfterTwo.population * 3 &&
+              laterStopped.stoppingReason == SearchStop::Cancelled,
+          "later cancellation returns the committed incumbent, counters, and stop reason");
 }
 static void huberLmSymbolicRefinement() {
     RegressionObjectiveConfig objective;

@@ -1,0 +1,10 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "research/accuracy_constrained_selection_20261205/results/v4/CORRECTION.md": "57ad451ee0ac90fe75c25d23949e72be917134bdb13529957dba33a8cd5c4f03",
+    "research/accuracy_constrained_selection_20261205/results/v4/verification.json": "2303a58c40bacee2d41a9f4b5671f7bcbf0a1de72b42c332300c27ebda18e511",
+    "research/accuracy_constrained_selection_20261205/source/v4/assess_select_v4.py": "8bc54fb211ae376a1e66e75efbedba2e6bb1029e661ae8095d40b41346edd2aa",
+    "research/accuracy_constrained_selection_20261205/source/v4/test_assess_select_sound_domain_v4.py": "370a5134896aa4cd1824950349d42c43a67ebd35a38a7be502687c8592d4eb55",
+    "research/accuracy_constrained_selection_20261205/source/v4/verify_evidence_v4.py": "9335a006b5b98a6af416f9cc3cf3253a0f58ef3afbdd9504df941b3bbf3babde"
+  }
+}

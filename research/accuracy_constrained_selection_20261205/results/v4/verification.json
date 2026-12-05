@@ -1,0 +1,14 @@
+{
+  "candidates": 160,
+  "domain_status_changes": 0,
+  "eligibility_changes": 0,
+  "frozen_sets": 8,
+  "historical_manifest_files": 136,
+  "historical_score_changes": 0,
+  "paired_rows": 8,
+  "prior_additive_manifest_files": 10,
+  "selected_changes": 0,
+  "selector_rows": 24,
+  "status": "verified",
+  "strict_smaller_and_recovered": 5
+}

@@ -121,7 +121,7 @@ Applying the 1e-6 selector offline to the two captured #103 trajectories found a
 
 ## Recommendation
 
-The strict training-accuracy constraint often removed unnecessary structure on A while keeping held-out recovery, but it simplified only one B trajectory and one strict qualifier was missing. The evidence supports keeping accuracy-constrained selection as an offline or opt-in model-selection policy for confirmation, not replacing the ordinary lowest-loss default: the Pareto candidate set can lack a strict qualifier, and structural recovery remained unresolved for most selected forms.
+The strict training-accuracy constraint often returned fewer nodes on A while keeping held-out recovery; it did so on only one B trajectory, and one strict qualifier was missing. The evidence supports keeping accuracy-constrained selection as an offline or opt-in model-selection policy for confirmation, not replacing the ordinary lowest-loss default: the Pareto candidate set can lack a strict qualifier, and structural recovery remained unresolved for most selected forms.
 
 ## Reproduction and evidence
 

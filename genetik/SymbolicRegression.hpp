@@ -4,6 +4,7 @@
 #include "GeneticAlgorithm.hpp"
 #include "Population.hpp"
 #include "SymbolicSelection.hpp"
+#include "PolynomialBounds.hpp"
 
 #include <type_traits>
 #include <functional>
@@ -123,6 +124,237 @@ struct SymbolicRegressionResult {
     std::vector<SymbolicParetoPoint> paretoFrontier;
     RankAwareFallbackStatistics rankAwareFallbackWork;
 };
+
+// A frozen, already-scored scalar MSE model. Construct these from the incumbent
+// and Pareto points returned by symbolicRegression; selection never fits or
+// evaluates a candidate again.
+struct ScoredSymbolicModel {
+    Expression expression;
+    double trainingMSE;
+};
+
+enum class DivisionDomainStatus { Certified, Uncertified };
+struct DivisionDomainAssessment {
+    DivisionDomainStatus status = DivisionDomainStatus::Uncertified;
+    std::size_t originalDivisors = 0;
+    std::string reason;
+};
+struct AccuracyConstrainedModel {
+    Expression expression;
+    double trainingMSE = 0;
+    double trainingNormalizedRMSE = 0;
+    std::size_t physicalNodes = 0;
+    DivisionDomainAssessment domain;
+};
+struct AccuracyConstrainedSelection {
+    std::optional<AccuracyConstrainedModel> lowestTrainingLoss;
+    std::optional<AccuracyConstrainedModel> smallestQualified;
+    bool qualifierFound = false;
+    std::string outcome = "no_candidates";
+};
+
+namespace genetik_selection_detail {
+inline std::optional<genetik_bounds_detail::Interval>
+encloseDivisorArithmetic(const Expression& expression, const FiniteBox& box) {
+    using I = genetik_bounds_detail::Interval;
+    if (box.lower.size() != expression.variableCount() ||
+        box.upper.size() != expression.variableCount())
+        return {};
+    std::vector<I> stack;
+    stack.reserve(expression.nodeCount());
+    for (const auto& node : expression.nodes()) {
+        const auto kind = node.kind();
+        if (kind == ExpressionKind::Variable) {
+            const auto index = node.variableIndex();
+            stack.push_back({box.lower[index], box.upper[index]});
+        } else if (kind == ExpressionKind::Constant) {
+            stack.push_back({node.constantValue(), node.constantValue()});
+        } else if (kind == ExpressionKind::Powi) {
+            if (stack.empty())
+                return {};
+            const auto base = stack.back();
+            stack.pop_back();
+            I value{1.0, 1.0};
+            for (unsigned power = 0; power < node.exponent(); ++power)
+                value = genetik_bounds_detail::multiply(value, base);
+            stack.push_back(value);
+        } else if (kind == ExpressionKind::Sin || kind == ExpressionKind::Cos) {
+            if (stack.empty())
+                return {};
+            stack.back() = {-1.0, 1.0};
+        } else if (kind == ExpressionKind::Exp) {
+            if (stack.empty())
+                return {};
+            const auto argument = stack.back();
+            stack.pop_back();
+            const double lower = std::exp(argument.lo), upper = std::exp(argument.hi);
+            stack.push_back({std::max(0.0, genetik_bounds_detail::down(lower)),
+                             genetik_bounds_detail::up(upper)});
+        } else {
+            if (stack.size() < 2)
+                return {};
+            const auto right = stack.back();
+            stack.pop_back();
+            const auto left = stack.back();
+            stack.pop_back();
+            if (kind == ExpressionKind::Add)
+                stack.push_back(genetik_bounds_detail::add(left, right));
+            else if (kind == ExpressionKind::Subtract)
+                stack.push_back(genetik_bounds_detail::subtract(left, right));
+            else if (kind == ExpressionKind::Multiply)
+                stack.push_back(genetik_bounds_detail::multiply(left, right));
+            else if (kind == ExpressionKind::Divide) {
+                if (!(right.hi < 0 || right.lo > 0))
+                    return {};
+                const std::array<double, 4> quotients{left.lo / right.lo, left.lo / right.hi,
+                                                      left.hi / right.lo, left.hi / right.hi};
+                if (std::any_of(quotients.begin(), quotients.end(),
+                                [](double value) { return !std::isfinite(value); }))
+                    stack.push_back({-std::numeric_limits<double>::infinity(),
+                                     std::numeric_limits<double>::infinity()});
+                else {
+                    const auto [low, high] =
+                        std::minmax_element(quotients.begin(), quotients.end());
+                    stack.push_back(
+                        {genetik_bounds_detail::down(*low), genetik_bounds_detail::up(*high)});
+                }
+            } else
+                return {};
+        }
+    }
+    if (stack.size() != 1)
+        return {};
+    return stack.back();
+}
+
+inline double trainingTargetRMS(const RegressionProblem& problem) {
+    long double magnitude = 0;
+    for (const auto& row : problem.trainingRows()) {
+        const long double y = row.target;
+        magnitude = std::hypot(magnitude, y);
+    }
+    return static_cast<double>(magnitude / std::sqrt(problem.trainingRows().size()));
+}
+
+inline DivisionDomainAssessment certifyOriginalDivisors(const Expression& expression,
+                                                        const FiniteBox& box) {
+    DivisionDomainAssessment result;
+    if (box.lower.size() != expression.variableCount() ||
+        box.upper.size() != expression.variableCount()) {
+        result.reason = "domain_schema_mismatch";
+        return result;
+    }
+    for (std::size_t i = 0; i < box.lower.size(); ++i) {
+        if (!std::isfinite(box.lower[i]) || !std::isfinite(box.upper[i]) ||
+            box.lower[i] > box.upper[i]) {
+            result.reason = "invalid_finite_domain_box";
+            return result;
+        }
+    }
+    const auto nodes = expression.nodes();
+    for (std::size_t i = 0; i < nodes.size(); ++i) {
+        const auto kind = nodes[i].kind();
+        const bool supported = kind == ExpressionKind::Variable ||
+                               kind == ExpressionKind::Constant || kind == ExpressionKind::Add ||
+                               kind == ExpressionKind::Subtract ||
+                               kind == ExpressionKind::Multiply || kind == ExpressionKind::Divide ||
+                               kind == ExpressionKind::Sin || kind == ExpressionKind::Cos ||
+                               kind == ExpressionKind::Exp ||
+                               (kind == ExpressionKind::Powi && nodes[i].exponent() <= 8);
+        if (!supported) {
+            result.reason = "unsupported_operator_for_division_domain_certificate";
+            return result;
+        }
+        if (kind == ExpressionKind::Divide) {
+            ++result.originalDivisors;
+            const auto [begin, end] = expressionSubtree(expression, i - 1);
+            Expression divisor(std::span<const ExpressionNode>(nodes).subspan(begin, end - begin),
+                               expression.variableCount(), expression.limits());
+            // This enclosure is over the unmodified source subtree. Arithmetic
+            // division inside it is evaluated only after its own denominator
+            // interval has been separated from zero.
+            const auto enclosure = encloseDivisorArithmetic(divisor, box);
+            if (!enclosure || !(enclosure->hi < 0 || enclosure->lo > 0)) {
+                result.reason = enclosure ? "original_divisor_not_separated_from_zero"
+                                          : "unsupported_or_inconclusive_original_divisor";
+                return result;
+            }
+        }
+    }
+    result.status = DivisionDomainStatus::Certified;
+    result.reason =
+        result.originalDivisors ? "all_original_divisors_separated_from_zero" : "no_division_nodes";
+    return result;
+}
+} // namespace genetik_selection_detail
+
+// Select from immutable training scores only. The strict result is the fewest
+// physical nodes meeting normalized training RMSE <= tolerance and having a
+// certified original-division domain. Equal sizes break by MSE then canonical
+// Expression::toString(). Native constants are their stored binary64 values;
+// this API does not parse source-decimal literals or simplify expressions.
+inline AccuracyConstrainedSelection
+selectAccuracyConstrainedModels(std::span<const ScoredSymbolicModel> candidates,
+                                const RegressionProblem& training, const FiniteBox& domain,
+                                double trainingTolerance) {
+    if (training.objective().loss != RegressionLoss::MeanSquaredError ||
+        training.trainingRows().empty() || !std::isfinite(trainingTolerance) ||
+        trainingTolerance < 0)
+        throw std::invalid_argument("accuracy-constrained selection requires scalar MSE and a "
+                                    "finite nonnegative tolerance");
+    const double scale = std::max(1.0, genetik_selection_detail::trainingTargetRMS(training));
+    AccuracyConstrainedSelection result;
+    auto betterLoss = [](const AccuracyConstrainedModel& a, const AccuracyConstrainedModel& b) {
+        if (a.trainingMSE != b.trainingMSE)
+            return a.trainingMSE < b.trainingMSE;
+        if (a.physicalNodes != b.physicalNodes)
+            return a.physicalNodes < b.physicalNodes;
+        return a.expression.toString() < b.expression.toString();
+    };
+    auto betterQualified = [](const AccuracyConstrainedModel& a,
+                              const AccuracyConstrainedModel& b) {
+        if (a.physicalNodes != b.physicalNodes)
+            return a.physicalNodes < b.physicalNodes;
+        if (a.trainingMSE != b.trainingMSE)
+            return a.trainingMSE < b.trainingMSE;
+        return a.expression.toString() < b.expression.toString();
+    };
+    for (const auto& candidate : candidates) {
+        if (!std::isfinite(candidate.trainingMSE) || candidate.trainingMSE < 0 ||
+            candidate.expression.variableCount() != training.dimensions())
+            throw std::invalid_argument("invalid pre-scored symbolic candidate");
+        AccuracyConstrainedModel model{
+            candidate.expression, candidate.trainingMSE, std::sqrt(candidate.trainingMSE) / scale,
+            candidate.expression.nodeCount(),
+            genetik_selection_detail::certifyOriginalDivisors(candidate.expression, domain)};
+        if (!result.lowestTrainingLoss || betterLoss(model, *result.lowestTrainingLoss))
+            result.lowestTrainingLoss = model;
+        if (model.trainingNormalizedRMSE <= trainingTolerance &&
+            model.domain.status == DivisionDomainStatus::Certified &&
+            (!result.smallestQualified || betterQualified(model, *result.smallestQualified)))
+            result.smallestQualified = std::move(model);
+    }
+    result.qualifierFound = result.smallestQualified.has_value();
+    result.outcome = result.qualifierFound       ? "qualifier_found"
+                     : result.lowestTrainingLoss ? "no_qualifying_domain_certified_model"
+                                                 : "no_candidates";
+    return result;
+}
+
+// Convenience adapter for the public search result. It consumes only the
+// incumbent and already-scored returned Pareto candidates.
+inline AccuracyConstrainedSelection
+selectAccuracyConstrainedModels(const SymbolicRegressionResult& search,
+                                const RegressionProblem& training, const FiniteBox& domain,
+                                double trainingTolerance) {
+    std::vector<ScoredSymbolicModel> candidates;
+    if (search.best && search.best->fitnessState() == FitnessState::Valid)
+        candidates.push_back({search.best->expression(), search.best->fitness()});
+    for (const auto& point : search.paretoFrontier)
+        if (point.candidate.fitnessState() == FitnessState::Valid)
+            candidates.push_back({point.candidate.expression(), point.predictionLoss});
+    return selectAccuracyConstrainedModels(candidates, training, domain, trainingTolerance);
+}
 
 namespace genetik_detail {
 template <class Variation, class Ordering>
@@ -358,7 +590,7 @@ runSymbolicSearch(std::shared_ptr<const RegressionProblem> problem,
                              std::move(preparation), std::move(variation), RegressionOrdering{},
                              nullptr);
 }
-}
+} // namespace genetik_detail
 
 // Ordinary configuration retains the original construction and random draw order.
 inline SymbolicRegressionResult

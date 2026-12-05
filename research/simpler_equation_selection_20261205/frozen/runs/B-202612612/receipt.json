@@ -1,0 +1,82 @@
+{
+  "charged_cpu_seconds": 125.0,
+  "charged_wall_seconds": 120.02928973198868,
+  "combined_output_bytes": 0,
+  "command": [
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/source/bounded_dispatch.py",
+    "search"
+  ],
+  "completed_at_unix_ns": 1796428437074559785,
+  "cpu_limit_reached": false,
+  "cpu_seconds": 103.70075899999999,
+  "estimated_combined_peak_rss_bytes": 96575488,
+  "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+  "harness_diagnostic": null,
+  "input_slot_hashes": {},
+  "input_slot_paths": {},
+  "invocation_id": "000005-e7a4de488ecf42fc844dde8bd3fb5a2f",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 117,
+    "max_file_bytes": 16777216,
+    "max_invocations": 13,
+    "max_output_bytes": 16777216,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 1180,
+    "max_total_wall_seconds": 1200,
+    "max_wall_seconds": 117
+  },
+  "max_supervisor_cpu_seconds": 8.0,
+  "memory_limit_reached": false,
+  "orphaned_process_group": true,
+  "output_limit_reached": false,
+  "output_slot_paths": {},
+  "output_slots": {},
+  "peak_process_group_rss_bytes": 55140352,
+  "phase_id": "campaign",
+  "process_group_cpu_seconds": 98.57,
+  "process_group_rss_available": true,
+  "protocol_sha256": "bc340397b1655a67ac4140e2afd656055d5b5e6ca6ce4e2efa7320fb63b5db99",
+  "reserved_at_unix_ns": 1796428319922922555,
+  "returncode": -15,
+  "run_id": "B-202612612",
+  "runtime_files": [
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/source/bounded_dispatch.py",
+      "sha256": "e0de6e0fa45a1800b51a67705efe3db8c7d5a186a25c3cc5e79bce00d8e779a4"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/source/assess_select.py",
+      "sha256": "fbaa5ce50252b79e6566ea9c05122874b7196bca904bc07affb1554e2482bd89"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/binaries/search_adapter",
+      "sha256": "8a4cd752f0ae2f640d06aa033571afc6f1e321f47258b18c6d4bd74d3b5c5919"
+    }
+  ],
+  "stage_id": null,
+  "status": "timed_out",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdin_artifact": "cfg-B-202612612",
+  "stdin_bytes_sent": 366,
+  "stdin_bytes_total": 366,
+  "stdin_delivery_complete": true,
+  "stdin_sha256": "f62a081978829014d139c3aea3fc297fa9aec523a2c5b6e16fa27f4e87e38f1c",
+  "stdout_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "supervisor_cpu_is_lower_bound": true,
+  "supervisor_cpu_seconds": 5.130758999999999,
+  "supervisor_peak_rss_bytes": 41435136,
+  "supervisor_wall_seconds": 0.11615168594289571,
+  "target_cpu_seconds": 98.57,
+  "target_wall_seconds": 117.02928973198868,
+  "timed_out": true,
+  "total_invocation_wall_seconds": 117.14544141793158,
+  "waited_child_cpu_seconds": 0.5268189999999999,
+  "waited_child_peak_rss_bytes": 50421760,
+  "wall_seconds": 117.14544141793158,
+  "worker_process_tree_cpu_seconds": 103.88530200000001,
+  "worker_process_tree_peak_rss_bytes": 50421760
+}

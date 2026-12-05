@@ -1,0 +1,6 @@
+{
+  "binary": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/binaries/search_adapter",
+  "seed": 202612611,
+  "stop_seconds": 100,
+  "training_csv": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/inputs/task-B-training.csv"
+}

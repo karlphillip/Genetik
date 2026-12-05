@@ -1,0 +1,12 @@
+{
+  "freeze_run_id": "freeze-selectors",
+  "heldout_csvs": {
+    "A": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/inputs/task-A-heldout.csv",
+    "B": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/inputs/task-B-heldout.csv"
+  },
+  "package": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/frozen",
+  "training_csvs": {
+    "A": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/inputs/task-A-training.csv",
+    "B": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/inputs/task-B-training.csv"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "charged_cpu_seconds": 932.662219,
+  "charged_wall_seconds": 931.5407846990274,
+  "invocations": 9,
+  "program_id": "simpler-equation-selection-targets-20261205-v1",
+  "rows": [
+    {
+      "charged_cpu_seconds": 125.0,
+      "charged_wall_seconds": 120.03614304901566,
+      "invocation_id": "000002-2981dd88b9064c47bb4b16b11125b9ef",
+      "returncode": -15,
+      "run_id": "A-202612601",
+      "status": "timed_out",
+      "total_invocation_wall_seconds": 117.15443877398502
+    },
+    {
+      "charged_cpu_seconds": 92.463496,
+      "charged_wall_seconds": 103.7998510870384,
+      "invocation_id": "000004-eda98c3938264918be8161665e8affb7",
+      "returncode": 0,
+      "run_id": "A-202612602",
+      "status": "completed",
+      "total_invocation_wall_seconds": 100.91999829199631
+    },
+    {
+      "charged_cpu_seconds": 125.0,
+      "charged_wall_seconds": 120.02701719093602,
+      "invocation_id": "000006-7f11aed227ef4642acb072091eb747d4",
+      "returncode": -15,
+      "run_id": "A-202612603",
+      "status": "timed_out",
+      "total_invocation_wall_seconds": 117.14398551697377
+    },
+    {
+      "charged_cpu_seconds": 125.0,
+      "charged_wall_seconds": 120.05636975297239,
+      "invocation_id": "000008-d3af5cfa84c644c9a534d08a0b08b751",
+      "returncode": -15,
+      "run_id": "A-202612604",
+      "status": "timed_out",
+      "total_invocation_wall_seconds": 117.18169569189195
+    },
+    {
+      "charged_cpu_seconds": 86.549447,
+      "charged_wall_seconds": 103.76530547207221,
+      "invocation_id": "000003-d106ce35a17f48418f563cdf696a6d15",
+      "returncode": 0,
+      "run_id": "B-202612611",
+      "status": "completed",
+      "total_invocation_wall_seconds": 100.9010318890214
+    },
+    {
+      "charged_cpu_seconds": 125.0,
+      "charged_wall_seconds": 120.02928973198868,
+      "invocation_id": "000005-e7a4de488ecf42fc844dde8bd3fb5a2f",
+      "returncode": -15,
+      "run_id": "B-202612612",
+      "status": "timed_out",
+      "total_invocation_wall_seconds": 117.14544141793158
+    },
+    {
+      "charged_cpu_seconds": 125.0,
+      "charged_wall_seconds": 120.04870702500921,
+      "invocation_id": "000007-3527c3dd822944cba3fb19b24aaaf8db",
+      "returncode": -15,
+      "run_id": "B-202612613",
+      "status": "timed_out",
+      "total_invocation_wall_seconds": 117.16830611706246
+    },
+    {
+      "charged_cpu_seconds": 125.0,
+      "charged_wall_seconds": 120.03977984003723,
+      "invocation_id": "000009-2c065a784e9f405f9f788c25ba9f8d9f",
+      "returncode": -15,
+      "run_id": "B-202612614",
+      "status": "timed_out",
+      "total_invocation_wall_seconds": 117.15489975200035
+    },
+    {
+      "charged_cpu_seconds": 3.649276,
+      "charged_wall_seconds": 3.738321549957618,
+      "invocation_id": "000001-1202c01cce0b4d3dbb734d09408c419d",
+      "returncode": 0,
+      "run_id": "preflight-check",
+      "status": "completed",
+      "total_invocation_wall_seconds": 0.8591677029617131
+    }
+  ],
+  "source": "derived additively from the nine preserved bounded-runner receipts; no live ledger mutation or reinterpretation"
+}

@@ -1,0 +1,378 @@
+{
+  "frozen_selectors_sha256": "2f7f882cff536ce7c14e7dbf48f0caee63181753e2b015cf504a6dba79c77a0c",
+  "pairs": {
+    "A": [
+      {
+        "delta_simplest_minus_lowest": null,
+        "lowest_normalized_rmse": null,
+        "outcome": "incomplete",
+        "seed": 202612601,
+        "simplest_normalized_rmse": null
+      },
+      {
+        "delta_simplest_minus_lowest": 0.005934737442959442,
+        "lowest_normalized_rmse": 2.4520487269559087e-08,
+        "outcome": "simplest_higher_error",
+        "seed": 202612602,
+        "simplest_normalized_rmse": 0.005934761963446712
+      },
+      {
+        "delta_simplest_minus_lowest": null,
+        "lowest_normalized_rmse": null,
+        "outcome": "incomplete",
+        "seed": 202612603,
+        "simplest_normalized_rmse": null
+      },
+      {
+        "delta_simplest_minus_lowest": null,
+        "lowest_normalized_rmse": null,
+        "outcome": "incomplete",
+        "seed": 202612604,
+        "simplest_normalized_rmse": null
+      }
+    ],
+    "B": [
+      {
+        "delta_simplest_minus_lowest": 0.003584609696770484,
+        "lowest_normalized_rmse": 5.315824178326744e-08,
+        "outcome": "simplest_higher_error",
+        "seed": 202612611,
+        "simplest_normalized_rmse": 0.0035846628550122673
+      },
+      {
+        "delta_simplest_minus_lowest": null,
+        "lowest_normalized_rmse": null,
+        "outcome": "incomplete",
+        "seed": 202612612,
+        "simplest_normalized_rmse": null
+      },
+      {
+        "delta_simplest_minus_lowest": null,
+        "lowest_normalized_rmse": null,
+        "outcome": "incomplete",
+        "seed": 202612613,
+        "simplest_normalized_rmse": null
+      },
+      {
+        "delta_simplest_minus_lowest": null,
+        "lowest_normalized_rmse": null,
+        "outcome": "incomplete",
+        "seed": 202612614,
+        "simplest_normalized_rmse": null
+      }
+    ]
+  },
+  "rows": [
+    {
+      "domain": {
+        "status": "not_assessed"
+      },
+      "equation": null,
+      "heldout_rmse": null,
+      "model_available": false,
+      "nodes": null,
+      "normalized_rmse": null,
+      "process_status": "timed_out",
+      "recovered": false,
+      "run_id": "A-202612601",
+      "seed": 202612601,
+      "selector": "ordinary_lowest_training_loss",
+      "task": "A",
+      "training_mse": null,
+      "training_normalized_rmse": null
+    },
+    {
+      "domain": {
+        "status": "not_assessed"
+      },
+      "equation": null,
+      "heldout_rmse": null,
+      "model_available": false,
+      "nodes": null,
+      "normalized_rmse": null,
+      "process_status": "timed_out",
+      "recovered": false,
+      "run_id": "A-202612601",
+      "seed": 202612601,
+      "selector": "simplest_valid_training_qualifier",
+      "task": "A",
+      "training_mse": null,
+      "training_normalized_rmse": null
+    },
+    {
+      "domain": {
+        "divisor_count": 0,
+        "divisors": [],
+        "status": "valid_proven"
+      },
+      "equation": "((((x0 * ((x0 * (-0.12846837719252727)) - (-0.57226917739824323))) - 2.5031100736059577) - sin((x0 - ((x0 * 0.0057182696572909922) - (-6.7396134951121711))))) * ((x0 * 0.0063937360264635298) - 0.20171014086824393))",
+      "heldout_rmse": 5.315824178326744e-08,
+      "heldout_rows": 32,
+      "model_available": true,
+      "nodes": 24,
+      "normalized_rmse": 5.315824178326744e-08,
+      "process_status": "completed",
+      "recovered": true,
+      "run_id": "B-202612611",
+      "seed": 202612611,
+      "selector": "ordinary_lowest_training_loss",
+      "task": "B",
+      "training_mse": 3.3128591037352612e-15,
+      "training_normalized_rmse": 5.75574417754582e-08,
+      "training_target_rms": 0.4397307410258202
+    },
+    {
+      "domain": {
+        "divisor_count": 0,
+        "divisors": [],
+        "status": "valid_proven"
+      },
+      "equation": "(((-3.8229074218567884) - sin((x0 - 1.319093017653163))) * (-0.14564356950194565))",
+      "heldout_rmse": 0.0035846628550122673,
+      "heldout_rows": 32,
+      "model_available": true,
+      "nodes": 8,
+      "normalized_rmse": 0.0035846628550122673,
+      "process_status": "completed",
+      "recovered": false,
+      "run_id": "B-202612611",
+      "seed": 202612611,
+      "selector": "simplest_valid_training_qualifier",
+      "task": "B",
+      "training_mse": 1.5011405851509422e-05,
+      "training_normalized_rmse": 0.003874455555495433,
+      "training_target_rms": 0.4397307410258202
+    },
+    {
+      "domain": {
+        "divisor_count": 0,
+        "divisors": [],
+        "status": "valid_proven"
+      },
+      "equation": "(((0.0049349833469558005 * powi(x0,2)) - (-0.45925925423436964)) - (powi(((((0.012346132308584192 * x0) - (-0.098652040377172304)) * x0) - 0.43929140617842299),2) * (x0 + ((((0.0017631102158280018 * x0) - (-0.0089496759086248323)) * powi(x0,2)) * powi(x0,2)))))",
+      "heldout_rmse": 2.4520487269559087e-08,
+      "heldout_rows": 32,
+      "model_available": true,
+      "nodes": 31,
+      "normalized_rmse": 2.4520487269559087e-08,
+      "process_status": "completed",
+      "recovered": true,
+      "run_id": "A-202612602",
+      "seed": 202612602,
+      "selector": "ordinary_lowest_training_loss",
+      "task": "A",
+      "training_mse": 6.694488425796205e-16,
+      "training_normalized_rmse": 2.5873709486264635e-08,
+      "training_target_rms": 0.5035578944339137
+    },
+    {
+      "domain": {
+        "divisor_count": 1,
+        "divisors": [
+          {
+            "minimum_absolute_lower_bound": 1.639611384702123,
+            "source_divisor": "x - -2.639611384702123",
+            "status": "valid_proven"
+          }
+        ],
+        "status": "valid_proven"
+      },
+      "equation": "(1.2264453657871437 / (x0 - (-2.639611384702123)))",
+      "heldout_rmse": 0.005934761963446712,
+      "heldout_rows": 32,
+      "model_available": true,
+      "nodes": 5,
+      "normalized_rmse": 0.005934761963446712,
+      "process_status": "completed",
+      "recovered": false,
+      "run_id": "A-202612602",
+      "seed": 202612602,
+      "selector": "simplest_valid_training_qualifier",
+      "task": "A",
+      "training_mse": 4.019969438782863e-05,
+      "training_normalized_rmse": 0.006340322893025925,
+      "training_target_rms": 0.5035578944339137
+    },
+    {
+      "domain": {
+        "status": "not_assessed"
+      },
+      "equation": null,
+      "heldout_rmse": null,
+      "model_available": false,
+      "nodes": null,
+      "normalized_rmse": null,
+      "process_status": "timed_out",
+      "recovered": false,
+      "run_id": "B-202612612",
+      "seed": 202612612,
+      "selector": "ordinary_lowest_training_loss",
+      "task": "B",
+      "training_mse": null,
+      "training_normalized_rmse": null
+    },
+    {
+      "domain": {
+        "status": "not_assessed"
+      },
+      "equation": null,
+      "heldout_rmse": null,
+      "model_available": false,
+      "nodes": null,
+      "normalized_rmse": null,
+      "process_status": "timed_out",
+      "recovered": false,
+      "run_id": "B-202612612",
+      "seed": 202612612,
+      "selector": "simplest_valid_training_qualifier",
+      "task": "B",
+      "training_mse": null,
+      "training_normalized_rmse": null
+    },
+    {
+      "domain": {
+        "status": "not_assessed"
+      },
+      "equation": null,
+      "heldout_rmse": null,
+      "model_available": false,
+      "nodes": null,
+      "normalized_rmse": null,
+      "process_status": "timed_out",
+      "recovered": false,
+      "run_id": "A-202612603",
+      "seed": 202612603,
+      "selector": "ordinary_lowest_training_loss",
+      "task": "A",
+      "training_mse": null,
+      "training_normalized_rmse": null
+    },
+    {
+      "domain": {
+        "status": "not_assessed"
+      },
+      "equation": null,
+      "heldout_rmse": null,
+      "model_available": false,
+      "nodes": null,
+      "normalized_rmse": null,
+      "process_status": "timed_out",
+      "recovered": false,
+      "run_id": "A-202612603",
+      "seed": 202612603,
+      "selector": "simplest_valid_training_qualifier",
+      "task": "A",
+      "training_mse": null,
+      "training_normalized_rmse": null
+    },
+    {
+      "domain": {
+        "status": "not_assessed"
+      },
+      "equation": null,
+      "heldout_rmse": null,
+      "model_available": false,
+      "nodes": null,
+      "normalized_rmse": null,
+      "process_status": "timed_out",
+      "recovered": false,
+      "run_id": "B-202612613",
+      "seed": 202612613,
+      "selector": "ordinary_lowest_training_loss",
+      "task": "B",
+      "training_mse": null,
+      "training_normalized_rmse": null
+    },
+    {
+      "domain": {
+        "status": "not_assessed"
+      },
+      "equation": null,
+      "heldout_rmse": null,
+      "model_available": false,
+      "nodes": null,
+      "normalized_rmse": null,
+      "process_status": "timed_out",
+      "recovered": false,
+      "run_id": "B-202612613",
+      "seed": 202612613,
+      "selector": "simplest_valid_training_qualifier",
+      "task": "B",
+      "training_mse": null,
+      "training_normalized_rmse": null
+    },
+    {
+      "domain": {
+        "status": "not_assessed"
+      },
+      "equation": null,
+      "heldout_rmse": null,
+      "model_available": false,
+      "nodes": null,
+      "normalized_rmse": null,
+      "process_status": "timed_out",
+      "recovered": false,
+      "run_id": "A-202612604",
+      "seed": 202612604,
+      "selector": "ordinary_lowest_training_loss",
+      "task": "A",
+      "training_mse": null,
+      "training_normalized_rmse": null
+    },
+    {
+      "domain": {
+        "status": "not_assessed"
+      },
+      "equation": null,
+      "heldout_rmse": null,
+      "model_available": false,
+      "nodes": null,
+      "normalized_rmse": null,
+      "process_status": "timed_out",
+      "recovered": false,
+      "run_id": "A-202612604",
+      "seed": 202612604,
+      "selector": "simplest_valid_training_qualifier",
+      "task": "A",
+      "training_mse": null,
+      "training_normalized_rmse": null
+    },
+    {
+      "domain": {
+        "status": "not_assessed"
+      },
+      "equation": null,
+      "heldout_rmse": null,
+      "model_available": false,
+      "nodes": null,
+      "normalized_rmse": null,
+      "process_status": "timed_out",
+      "recovered": false,
+      "run_id": "B-202612614",
+      "seed": 202612614,
+      "selector": "ordinary_lowest_training_loss",
+      "task": "B",
+      "training_mse": null,
+      "training_normalized_rmse": null
+    },
+    {
+      "domain": {
+        "status": "not_assessed"
+      },
+      "equation": null,
+      "heldout_rmse": null,
+      "model_available": false,
+      "nodes": null,
+      "normalized_rmse": null,
+      "process_status": "timed_out",
+      "recovered": false,
+      "run_id": "B-202612614",
+      "seed": 202612614,
+      "selector": "simplest_valid_training_qualifier",
+      "task": "B",
+      "training_mse": null,
+      "training_normalized_rmse": null
+    }
+  ],
+  "status": "assessed"
+}

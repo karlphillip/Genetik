@@ -1,0 +1,18 @@
+{
+  "package": "/home/karlphillip/workspaces/Genetik-simpler-equations-screen-20261204/research/simpler_equation_selection_20261205/frozen",
+  "score_run_id": "score-frozen",
+  "seeds": {
+    "A": [
+      202612601,
+      202612602,
+      202612603,
+      202612604
+    ],
+    "B": [
+      202612611,
+      202612612,
+      202612613,
+      202612614
+    ]
+  }
+}

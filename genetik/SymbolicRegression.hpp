@@ -520,9 +520,8 @@ selectAccuracyConstrainedModels(std::span<const ScoredSymbolicModel> candidates,
             genetik_selection_detail::certifyOriginalDivisors(candidate.expression, domain)};
         if (!result.lowestTrainingLoss || betterLoss(model, *result.lowestTrainingLoss))
             result.lowestTrainingLoss = model;
-        if (genetik_selection_detail::normalizedRMSEAtMost(candidate.trainingMSE,
-                                                           targetSquaredSum, rowCount,
-                                                           trainingTolerance) &&
+        if (genetik_selection_detail::normalizedRMSEAtMost(candidate.trainingMSE, targetSquaredSum,
+                                                           rowCount, trainingTolerance) &&
             model.domain.status == DivisionDomainStatus::Certified &&
             (!result.smallestQualified || betterQualified(model, *result.smallestQualified)))
             result.smallestQualified = std::move(model);

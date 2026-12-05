@@ -8,9 +8,12 @@
 #include <type_traits>
 #include <functional>
 
-// Optional observation of a committed search state. The callback receives the
+// Optional snapshot of a committed search state. The callback receives the
 // already-scored best-so-far member and committed population; it must not alter
-// search state. The default empty callback preserves ordinary search behavior.
+// search state. Returning true requests cancellation at that committed
+// boundary (including generation zero after initialization). The result keeps
+// the incumbent and committed generation counters. The default empty callback
+// preserves ordinary search behavior.
 struct SymbolicRegressionSnapshot {
     std::uint64_t generation;
     ExpressionCandidate best;

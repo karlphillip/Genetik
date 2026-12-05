@@ -283,7 +283,8 @@ inline void validateMSEOrigin(const ExpressionCandidate& candidate,
     const auto origin = candidate.problem();
     if (!origin || origin->objective().loss != RegressionLoss::MeanSquaredError ||
         !sameTrainingRows(*origin, requestedTraining))
-        throw std::invalid_argument("search result candidate was not scored on the supplied MSE training data");
+        throw std::invalid_argument(
+            "search result candidate was not scored on the supplied MSE training data");
 }
 
 inline DivisionDomainAssessment certifyOriginalDivisors(const Expression& expression,

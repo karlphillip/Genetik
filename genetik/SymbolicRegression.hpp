@@ -4,9 +4,12 @@
 #include "GeneticAlgorithm.hpp"
 #include "Population.hpp"
 #include "SymbolicSelection.hpp"
+#include "PolynomialBounds.hpp"
 
 #include <type_traits>
 #include <functional>
+#include <bit>
+#include <cstdint>
 
 // Optional snapshot of a committed search state. The callback receives the
 // already-scored best-so-far member and committed population; it must not alter
@@ -123,6 +126,434 @@ struct SymbolicRegressionResult {
     std::vector<SymbolicParetoPoint> paretoFrontier;
     RankAwareFallbackStatistics rankAwareFallbackWork;
 };
+
+// A frozen, already-scored scalar MSE model. Construct these from the incumbent
+// and Pareto points returned by symbolicRegression; selection never fits or
+// evaluates a candidate again.
+struct ScoredSymbolicModel {
+    Expression expression;
+    double trainingMSE;
+};
+
+enum class DivisionDomainStatus { Certified, Uncertified };
+struct DivisionDomainAssessment {
+    DivisionDomainStatus status = DivisionDomainStatus::Uncertified;
+    std::size_t originalDivisors = 0;
+    std::string reason;
+};
+struct AccuracyConstrainedModel {
+    Expression expression;
+    double trainingMSE = 0;
+    double trainingNormalizedRMSE = 0;
+    std::size_t physicalNodes = 0;
+    DivisionDomainAssessment domain;
+};
+struct AccuracyConstrainedSelection {
+    std::optional<AccuracyConstrainedModel> lowestTrainingLoss;
+    std::optional<AccuracyConstrainedModel> smallestQualified;
+    bool qualifierFound = false;
+    std::string outcome = "no_candidates";
+};
+
+namespace genetik_selection_detail {
+inline std::optional<genetik_bounds_detail::Interval>
+encloseDivisorArithmetic(const Expression& expression, const FiniteBox& box) {
+    using I = genetik_bounds_detail::Interval;
+    if (box.lower.size() != expression.variableCount() ||
+        box.upper.size() != expression.variableCount())
+        return {};
+    std::vector<I> stack;
+    stack.reserve(expression.nodeCount());
+    for (const auto& node : expression.nodes()) {
+        const auto kind = node.kind();
+        if (kind == ExpressionKind::Variable) {
+            const auto index = node.variableIndex();
+            stack.push_back({box.lower[index], box.upper[index]});
+        } else if (kind == ExpressionKind::Constant) {
+            stack.push_back({node.constantValue(), node.constantValue()});
+        } else if (kind == ExpressionKind::Powi) {
+            if (stack.empty())
+                return {};
+            const auto base = stack.back();
+            stack.pop_back();
+            I value{1.0, 1.0};
+            for (unsigned power = 0; power < node.exponent(); ++power)
+                value = genetik_bounds_detail::multiply(value, base);
+            stack.push_back(value);
+        } else if (kind == ExpressionKind::Sin || kind == ExpressionKind::Cos) {
+            if (stack.empty())
+                return {};
+            stack.back() = {-1.0, 1.0};
+        } else {
+            if (stack.size() < 2)
+                return {};
+            const auto right = stack.back();
+            stack.pop_back();
+            const auto left = stack.back();
+            stack.pop_back();
+            if (kind == ExpressionKind::Add)
+                stack.push_back(genetik_bounds_detail::add(left, right));
+            else if (kind == ExpressionKind::Subtract)
+                stack.push_back(genetik_bounds_detail::subtract(left, right));
+            else if (kind == ExpressionKind::Multiply)
+                stack.push_back(genetik_bounds_detail::multiply(left, right));
+            else if (kind == ExpressionKind::Divide) {
+                if (!(right.hi < 0 || right.lo > 0))
+                    return {};
+                const std::array<double, 4> quotients{left.lo / right.lo, left.lo / right.hi,
+                                                      left.hi / right.lo, left.hi / right.hi};
+                if (std::any_of(quotients.begin(), quotients.end(),
+                                [](double value) { return !std::isfinite(value); }))
+                    stack.push_back({-std::numeric_limits<double>::infinity(),
+                                     std::numeric_limits<double>::infinity()});
+                else {
+                    const auto [low, high] =
+                        std::minmax_element(quotients.begin(), quotients.end());
+                    stack.push_back(
+                        {genetik_bounds_detail::down(*low), genetik_bounds_detail::up(*high)});
+                }
+            } else
+                return {};
+        }
+    }
+    if (stack.size() != 1)
+        return {};
+    return stack.back();
+}
+
+inline double trainingTargetRMS(const RegressionProblem& problem) {
+    // Scaled sum of squares (LAPACK's lassq pattern) stays within binary64 even
+    // when long double has the same exponent range as double.
+    double scale = 0.0;
+    double sumSquares = 1.0;
+    for (const auto& row : problem.trainingRows()) {
+        const double magnitude = std::abs(row.target);
+        if (magnitude == 0.0)
+            continue;
+        if (scale < magnitude) {
+            const double ratio = scale / magnitude;
+            sumSquares = 1.0 + sumSquares * ratio * ratio;
+            scale = magnitude;
+        } else {
+            const double ratio = magnitude / scale;
+            sumSquares += ratio * ratio;
+        }
+    }
+    if (scale == 0.0)
+        return 0.0;
+    const double rmsFactor =
+        std::min(1.0, std::sqrt(sumSquares / static_cast<double>(problem.trainingRows().size())));
+    return scale * rmsFactor;
+}
+
+// Small unsigned integer arithmetic for exact dyadic comparisons. This keeps
+// the public header dependency-free while covering the full binary64 exponent
+// range (including sums of squares) without rounded intermediate products.
+struct ExactUInt {
+    std::vector<std::uint32_t> limbs;
+};
+
+inline void trim(ExactUInt& value) {
+    while (!value.limbs.empty() && value.limbs.back() == 0)
+        value.limbs.pop_back();
+}
+
+inline ExactUInt exactUInt(std::uint64_t value) {
+    ExactUInt result;
+    if (value) {
+        result.limbs.push_back(static_cast<std::uint32_t>(value));
+        const auto high = static_cast<std::uint32_t>(value >> 32);
+        if (high)
+            result.limbs.push_back(high);
+    }
+    return result;
+}
+
+inline ExactUInt shiftLeft(ExactUInt value, unsigned bits) {
+    if (value.limbs.empty() || bits == 0)
+        return value;
+    const unsigned words = bits / 32, remainder = bits % 32;
+    std::vector<std::uint32_t> shifted(words, 0);
+    std::uint64_t carry = 0;
+    for (const auto limb : value.limbs) {
+        const std::uint64_t part = (static_cast<std::uint64_t>(limb) << remainder) | carry;
+        shifted.push_back(static_cast<std::uint32_t>(part));
+        carry = part >> 32;
+    }
+    if (carry)
+        shifted.push_back(static_cast<std::uint32_t>(carry));
+    value.limbs = std::move(shifted);
+    return value;
+}
+
+inline ExactUInt addExact(ExactUInt lhs, const ExactUInt& rhs) {
+    lhs.limbs.resize(std::max(lhs.limbs.size(), rhs.limbs.size()), 0);
+    std::uint64_t carry = 0;
+    for (std::size_t i = 0; i < lhs.limbs.size(); ++i) {
+        const std::uint64_t sum = static_cast<std::uint64_t>(lhs.limbs[i]) +
+                                  (i < rhs.limbs.size() ? rhs.limbs[i] : 0) + carry;
+        lhs.limbs[i] = static_cast<std::uint32_t>(sum);
+        carry = sum >> 32;
+    }
+    if (carry)
+        lhs.limbs.push_back(static_cast<std::uint32_t>(carry));
+    return lhs;
+}
+
+inline ExactUInt multiplyExact(const ExactUInt& lhs, const ExactUInt& rhs) {
+    ExactUInt result;
+    if (lhs.limbs.empty() || rhs.limbs.empty())
+        return result;
+    result.limbs.assign(lhs.limbs.size() + rhs.limbs.size(), 0);
+    for (std::size_t i = 0; i < lhs.limbs.size(); ++i) {
+        std::uint64_t carry = 0;
+        for (std::size_t j = 0; j < rhs.limbs.size(); ++j) {
+            const std::uint64_t product = static_cast<std::uint64_t>(lhs.limbs[i]) * rhs.limbs[j] +
+                                          result.limbs[i + j] + carry;
+            result.limbs[i + j] = static_cast<std::uint32_t>(product);
+            carry = product >> 32;
+        }
+        std::size_t position = i + rhs.limbs.size();
+        while (carry) {
+            if (position == result.limbs.size())
+                result.limbs.push_back(0);
+            const std::uint64_t sum = static_cast<std::uint64_t>(result.limbs[position]) + carry;
+            result.limbs[position++] = static_cast<std::uint32_t>(sum);
+            carry = sum >> 32;
+        }
+    }
+    trim(result);
+    return result;
+}
+
+inline int compareExact(const ExactUInt& lhs, const ExactUInt& rhs) {
+    if (lhs.limbs.size() != rhs.limbs.size())
+        return lhs.limbs.size() < rhs.limbs.size() ? -1 : 1;
+    for (std::size_t i = lhs.limbs.size(); i-- > 0;)
+        if (lhs.limbs[i] != rhs.limbs[i])
+            return lhs.limbs[i] < rhs.limbs[i] ? -1 : 1;
+    return 0;
+}
+
+struct ExactDyadic {
+    ExactUInt significand;
+    int exponent = 0;
+};
+
+inline ExactDyadic exactDyadic(double value) {
+    static_assert(sizeof(double) == sizeof(std::uint64_t) &&
+                      std::numeric_limits<double>::is_iec559 &&
+                      std::numeric_limits<double>::digits == 53 &&
+                      std::numeric_limits<double>::max_exponent == 1024,
+                  "exact selector cutoffs require IEEE-754 binary64 doubles");
+    const std::uint64_t bits = std::bit_cast<std::uint64_t>(std::abs(value));
+    const std::uint64_t fraction = bits & ((std::uint64_t{1} << 52) - 1);
+    const unsigned encodedExponent = static_cast<unsigned>((bits >> 52) & 0x7ff);
+    if (encodedExponent == 0)
+        return {exactUInt(fraction), -1074};
+    return {exactUInt((std::uint64_t{1} << 52) | fraction),
+            static_cast<int>(encodedExponent) - 1023 - 52};
+}
+
+inline ExactDyadic multiplyDyadic(const ExactDyadic& lhs, const ExactDyadic& rhs) {
+    return {multiplyExact(lhs.significand, rhs.significand), lhs.exponent + rhs.exponent};
+}
+
+inline ExactDyadic addDyadic(const ExactDyadic& lhs, const ExactDyadic& rhs) {
+    if (lhs.significand.limbs.empty())
+        return rhs;
+    if (rhs.significand.limbs.empty())
+        return lhs;
+    const int exponent = std::min(lhs.exponent, rhs.exponent);
+    return {addExact(shiftLeft(lhs.significand, static_cast<unsigned>(lhs.exponent - exponent)),
+                     shiftLeft(rhs.significand, static_cast<unsigned>(rhs.exponent - exponent))),
+            exponent};
+}
+
+inline int compareDyadic(const ExactDyadic& lhs, const ExactDyadic& rhs) {
+    if (lhs.significand.limbs.empty() || rhs.significand.limbs.empty())
+        return compareExact(lhs.significand, rhs.significand);
+    const int exponent = std::min(lhs.exponent, rhs.exponent);
+    return compareExact(shiftLeft(lhs.significand, static_cast<unsigned>(lhs.exponent - exponent)),
+                        shiftLeft(rhs.significand, static_cast<unsigned>(rhs.exponent - exponent)));
+}
+
+inline ExactDyadic trainingTargetSquaredSum(const RegressionProblem& problem) {
+    ExactDyadic sum;
+    for (const auto& row : problem.trainingRows()) {
+        const auto target = exactDyadic(row.target);
+        sum = addDyadic(sum, multiplyDyadic(target, target));
+    }
+    return sum;
+}
+
+// Compare the exact dyadic values represented by the supplied binary64 MSE,
+// tolerance, and targets: n*MSE <= tolerance^2*max(n,sum(target_i^2)).
+inline bool normalizedRMSEAtMost(double mse, const ExactDyadic& targetSquaredSum,
+                                 std::size_t rowCount, double tolerance) {
+    const auto n = ExactDyadic{exactUInt(static_cast<std::uint64_t>(rowCount)), 0};
+    const auto denominator = compareDyadic(n, targetSquaredSum) >= 0 ? n : targetSquaredSum;
+    const auto lhs = multiplyDyadic(n, exactDyadic(mse));
+    const auto tol = exactDyadic(tolerance);
+    const auto rhs = multiplyDyadic(multiplyDyadic(tol, tol), denominator);
+    return compareDyadic(lhs, rhs) <= 0;
+}
+
+inline double normalizedRMSEForDisplay(double mse, double scale) {
+    return std::sqrt(mse) / scale;
+}
+
+inline bool sameTrainingRows(const RegressionProblem& lhs, const RegressionProblem& rhs) {
+    const auto& left = lhs.trainingRows();
+    const auto& right = rhs.trainingRows();
+    if (left.size() != right.size() || lhs.dimensions() != rhs.dimensions())
+        return false;
+    for (std::size_t row = 0; row < left.size(); ++row) {
+        if (left[row].target != right[row].target || left[row].inputs != right[row].inputs)
+            return false;
+    }
+    return true;
+}
+
+inline void validateMSEOrigin(const ExpressionCandidate& candidate,
+                              const RegressionProblem& requestedTraining) {
+    const auto origin = candidate.problem();
+    if (!origin || origin->objective().loss != RegressionLoss::MeanSquaredError ||
+        !sameTrainingRows(*origin, requestedTraining))
+        throw std::invalid_argument(
+            "search result candidate was not scored on the supplied MSE training data");
+}
+
+inline DivisionDomainAssessment certifyOriginalDivisors(const Expression& expression,
+                                                        const FiniteBox& box) {
+    DivisionDomainAssessment result;
+    if (box.lower.size() != expression.variableCount() ||
+        box.upper.size() != expression.variableCount()) {
+        result.reason = "domain_schema_mismatch";
+        return result;
+    }
+    for (std::size_t i = 0; i < box.lower.size(); ++i) {
+        if (!std::isfinite(box.lower[i]) || !std::isfinite(box.upper[i]) ||
+            box.lower[i] > box.upper[i]) {
+            result.reason = "invalid_finite_domain_box";
+            return result;
+        }
+    }
+    const auto nodes = expression.nodes();
+    for (std::size_t i = 0; i < nodes.size(); ++i) {
+        const auto kind = nodes[i].kind();
+        const bool supported = kind == ExpressionKind::Variable ||
+                               kind == ExpressionKind::Constant || kind == ExpressionKind::Add ||
+                               kind == ExpressionKind::Subtract ||
+                               kind == ExpressionKind::Multiply || kind == ExpressionKind::Divide ||
+                               kind == ExpressionKind::Sin || kind == ExpressionKind::Cos ||
+                               kind == ExpressionKind::Exp ||
+                               (kind == ExpressionKind::Powi && nodes[i].exponent() <= 8);
+        if (!supported) {
+            result.reason = "unsupported_operator_for_division_domain_certificate";
+            return result;
+        }
+        if (kind == ExpressionKind::Divide) {
+            ++result.originalDivisors;
+            const auto [begin, end] = expressionSubtree(expression, i - 1);
+            Expression divisor(std::span<const ExpressionNode>(nodes).subspan(begin, end - begin),
+                               expression.variableCount(), expression.limits());
+            // This enclosure is over the unmodified source subtree. Arithmetic
+            // division inside it is evaluated only after its own denominator
+            // interval has been separated from zero.
+            const auto enclosure = encloseDivisorArithmetic(divisor, box);
+            if (!enclosure || !(enclosure->hi < 0 || enclosure->lo > 0)) {
+                result.reason = enclosure ? "original_divisor_not_separated_from_zero"
+                                          : "unsupported_or_inconclusive_original_divisor";
+                return result;
+            }
+        }
+    }
+    result.status = DivisionDomainStatus::Certified;
+    result.reason =
+        result.originalDivisors ? "all_original_divisors_separated_from_zero" : "no_division_nodes";
+    return result;
+}
+} // namespace genetik_selection_detail
+
+// Select from immutable training scores only. The strict result is the fewest
+// physical nodes meeting normalized training RMSE <= tolerance and having a
+// certified original-division domain. Equal sizes break by MSE then canonical
+// Expression::toString(). Native constants are their stored binary64 values;
+// this API does not parse source-decimal literals or simplify expressions.
+inline AccuracyConstrainedSelection
+selectAccuracyConstrainedModels(std::span<const ScoredSymbolicModel> candidates,
+                                const RegressionProblem& training, const FiniteBox& domain,
+                                double trainingTolerance) {
+    if (training.objective().loss != RegressionLoss::MeanSquaredError ||
+        training.trainingRows().empty() || !std::isfinite(trainingTolerance) ||
+        trainingTolerance < 0)
+        throw std::invalid_argument("accuracy-constrained selection requires scalar MSE and a "
+                                    "finite nonnegative tolerance");
+    const double scale = std::max(1.0, genetik_selection_detail::trainingTargetRMS(training));
+    const std::size_t rowCount = training.trainingRows().size();
+    const auto targetSquaredSum = genetik_selection_detail::trainingTargetSquaredSum(training);
+    AccuracyConstrainedSelection result;
+    auto betterLoss = [](const AccuracyConstrainedModel& a, const AccuracyConstrainedModel& b) {
+        if (a.trainingMSE != b.trainingMSE)
+            return a.trainingMSE < b.trainingMSE;
+        if (a.physicalNodes != b.physicalNodes)
+            return a.physicalNodes < b.physicalNodes;
+        return a.expression.toString() < b.expression.toString();
+    };
+    auto betterQualified = [](const AccuracyConstrainedModel& a,
+                              const AccuracyConstrainedModel& b) {
+        if (a.physicalNodes != b.physicalNodes)
+            return a.physicalNodes < b.physicalNodes;
+        if (a.trainingMSE != b.trainingMSE)
+            return a.trainingMSE < b.trainingMSE;
+        return a.expression.toString() < b.expression.toString();
+    };
+    for (const auto& candidate : candidates) {
+        if (!std::isfinite(candidate.trainingMSE) || candidate.trainingMSE < 0 ||
+            candidate.expression.variableCount() != training.dimensions())
+            throw std::invalid_argument("invalid pre-scored symbolic candidate");
+        AccuracyConstrainedModel model{
+            candidate.expression, candidate.trainingMSE,
+            genetik_selection_detail::normalizedRMSEForDisplay(candidate.trainingMSE, scale),
+            candidate.expression.nodeCount(),
+            genetik_selection_detail::certifyOriginalDivisors(candidate.expression, domain)};
+        if (!result.lowestTrainingLoss || betterLoss(model, *result.lowestTrainingLoss))
+            result.lowestTrainingLoss = model;
+        if (genetik_selection_detail::normalizedRMSEAtMost(candidate.trainingMSE, targetSquaredSum,
+                                                           rowCount, trainingTolerance) &&
+            model.domain.status == DivisionDomainStatus::Certified &&
+            (!result.smallestQualified || betterQualified(model, *result.smallestQualified)))
+            result.smallestQualified = std::move(model);
+    }
+    result.qualifierFound = result.smallestQualified.has_value();
+    result.outcome = result.qualifierFound       ? "qualifier_found"
+                     : result.lowestTrainingLoss ? "no_qualifying_domain_certified_model"
+                                                 : "no_candidates";
+    return result;
+}
+
+// Convenience adapter for the public search result. It consumes only the
+// incumbent and already-scored returned Pareto candidates.
+inline AccuracyConstrainedSelection
+selectAccuracyConstrainedModels(const SymbolicRegressionResult& search,
+                                const RegressionProblem& training, const FiniteBox& domain,
+                                double trainingTolerance) {
+    std::vector<ScoredSymbolicModel> candidates;
+    if (search.best && search.best->fitnessState() == FitnessState::Valid) {
+        genetik_selection_detail::validateMSEOrigin(*search.best, training);
+        candidates.push_back({search.best->expression(), search.best->fitness()});
+    }
+    for (const auto& point : search.paretoFrontier)
+        if (point.candidate.fitnessState() == FitnessState::Valid) {
+            genetik_selection_detail::validateMSEOrigin(point.candidate, training);
+            if (point.predictionLoss != point.candidate.fitness())
+                throw std::invalid_argument(
+                    "Pareto prediction loss differs from cached candidate fitness");
+            candidates.push_back({point.candidate.expression(), point.candidate.fitness()});
+        }
+    return selectAccuracyConstrainedModels(candidates, training, domain, trainingTolerance);
+}
 
 namespace genetik_detail {
 template <class Variation, class Ordering>
@@ -358,7 +789,7 @@ runSymbolicSearch(std::shared_ptr<const RegressionProblem> problem,
                              std::move(preparation), std::move(variation), RegressionOrdering{},
                              nullptr);
 }
-}
+} // namespace genetik_detail
 
 // Ordinary configuration retains the original construction and random draw order.
 inline SymbolicRegressionResult

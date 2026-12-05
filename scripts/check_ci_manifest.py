@@ -61,6 +61,8 @@ PORTABLE = {
     'genetik_minimum_description_length_contracts', 'genetik_polynomial_bounds_contracts',
     'genetik_conservation_discovery_contracts',
     'genetik_symbolic_selection_contracts', 'genetik_selection_strategies_quickstart',
+    'genetik_accuracy_constrained_selection_contracts',
+    'genetik_accuracy_constrained_selection_quickstart',
     'genetik_multi_component_template_contracts', 'genetik_multi_component_templates_quickstart',
     'genetik_automatic_separable_contracts', 'genetik_automatic_separable_quickstart',
     'genetik_expression_contracts', 'genetik_fitness_publication',

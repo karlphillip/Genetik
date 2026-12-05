@@ -1,0 +1,9 @@
+{
+  "frozen_path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/qualification/frozen-selection.json",
+  "package": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/qualification/frozen",
+  "snapshots": {
+    "qual-forced-timeout": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/qualification/snapshots/qual-forced-timeout/latest.json",
+    "qual-full-100s": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/qualification/snapshots/qual-full-100s/latest.json"
+  },
+  "training_csv": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/qualification/training.csv"
+}

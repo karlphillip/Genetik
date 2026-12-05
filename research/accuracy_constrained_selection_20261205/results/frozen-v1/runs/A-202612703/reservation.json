@@ -1,0 +1,436 @@
+{
+  "command": [
+    "/usr/bin/taskset",
+    "-c",
+    "0",
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/source/bounded_dispatch.py",
+    "search"
+  ],
+  "executable_sha256": "ddd2f16366b29b9887de9185059ceb085fa3fd3952a685047255bca02d6b5c25",
+  "input_slot_hashes": {},
+  "input_slot_paths": {},
+  "invocation_id": "000005-bba09b543be7466cb8183289d117b0c2",
+  "limits": {
+    "max_address_space_bytes": 2147483648,
+    "max_cpu_seconds": 120,
+    "max_file_bytes": 1073741824,
+    "max_invocations": 12,
+    "max_output_bytes": 16777216,
+    "max_stdin_bytes": 65536,
+    "max_total_cpu_seconds": 1012,
+    "max_total_wall_seconds": 1076,
+    "max_wall_seconds": 120
+  },
+  "max_supervisor_cpu_seconds": 8.0,
+  "output_slot_paths": {},
+  "phase_id": "campaign",
+  "protocol_sha256": "f0cbb5420fb0dbc7e034ada27d7721e0e9b791b1097044e0bc723c7ed2421b8e",
+  "reserved_at_unix_ns": 1796440392489608990,
+  "run_id": "A-202612703",
+  "runtime_files": [
+    {
+      "path": "/usr/bin/taskset",
+      "sha256": "ddd2f16366b29b9887de9185059ceb085fa3fd3952a685047255bca02d6b5c25"
+    },
+    {
+      "path": "/usr/bin/python3.12",
+      "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/source/capture_adapter.cpp",
+      "sha256": "a454aebd6bd7046712671fa7d7ee517eb992770bd379edb81712c91fc0df5225"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/source/bounded_dispatch.py",
+      "sha256": "de63c20b9348fb00b5dd562e8e6c4183708ac3b3aa4b36320eb3aaded3597609"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/source/assess_select.py",
+      "sha256": "9600c4b1e76bd7ed4eb674a8a14c8687861c8758111f3ea3f50407f9355a27b4"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/source/generate_inputs.py",
+      "sha256": "35f6e8333706ac6496b783b74f7a4b13d158d8541fb2abc0c6f810f56feec527"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/source/prepare_targets.py",
+      "sha256": "cc3020e556ec13722dde490f7c861a37017d3dc011da255abaec6698e42db39a"
+    },
+    {
+      "path": "/tmp/accuracy-capture-adapter-target",
+      "sha256": "d47636c08dfa7596ecb8f547ffae0156d78a22eef9f64619fca097681e775879"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/AdvancedLinearAlgebra.hpp",
+      "sha256": "a73c9ea6974b4666a1e6344120b842515527bef6aa5b3fccb2658335e46aacb0"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/AutomaticSeparableRegression.hpp",
+      "sha256": "5d082fc88d9d0f6c1a78c180455a4d2f40b0f31ebd33a25e30106c310af6191d"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/BoundedBigInteger.hpp",
+      "sha256": "d773fe75f012655ea606edcd59c945ecfd80cbc7eaf62067d1d18b093f1d39a5"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/BoundedRational.hpp",
+      "sha256": "c8e25e8173284d1a8a2f080ff4c1aeaba534ff177ab161840486ef7d595a3362"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/BoundedTensor.hpp",
+      "sha256": "3fecb7154386ca3cce5d59f2b34cbc62099f06ebb62724b4920f366c937c3b63"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/ComplexExpression.hpp",
+      "sha256": "5ea2f25bd9ca556b60f11283ca26dcf51fc8c0c61dd4855822a5188f4688afd8"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/ComplexExpressionParsing.hpp",
+      "sha256": "80f1a1084038a9010f01f944c384ba414634401206ba69977f5f6d1174af10af"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/ComplexSymbolicRegression.hpp",
+      "sha256": "6f74b40433bbc35782fc9b59a033b6de680a5e1edfb2258a9ad2a9c993d90559"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/ConservationDiscovery.hpp",
+      "sha256": "484a1fc00812ab711d63cf156182ab1b6356fc7e2601db7cb5c14372e20fc23d"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/ConstantFitting.hpp",
+      "sha256": "5828d9e9730cfea8143984a5f51b1934731fb8e320a776e7408c810f445f178f"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/ConstructiveRecurrenceSynthesis.hpp",
+      "sha256": "cdbf22bf9632bf991032693ea1b830ef929aeefdde7074aef4dd1ef506086008"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/Creature.hpp",
+      "sha256": "7dbb1323d0c59f562e466b194d1e0612628b3b152f8b48a27e722c9c53dafd2e"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/Creature_i.hpp",
+      "sha256": "5978301e156e0df86a48f87c0a72d03e88fefbccc98ea5147e35f4953ec29989"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/CustomScalarOperator.hpp",
+      "sha256": "b1b6549812a3766b013abf92e6a18b86eb9bdb83a86091007be0ed24f14ed0c5"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/DerivativeRegression.hpp",
+      "sha256": "8fc99e480728c01b812867e1306ce1fe58ae1a1eb6ad0f0cd08091a6602cd579"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/DimensionalRegression.hpp",
+      "sha256": "4e7c5350a5f4e75342ae9f8f20454d5777c44415ae64c6dd4cdea4703336bab5"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/DiscreteConditionalComposition.hpp",
+      "sha256": "b1cc63a66ba226180b851800ca4aaaccf1dd50826562d050dfd6e98eae368e37"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/DiscreteConditionalGrammarSynthesis.hpp",
+      "sha256": "b350632c1ce10a5b3a4082f6533cc851b0d9c4892d52e6319db498f3dbfe17de"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/DiscreteExpression.hpp",
+      "sha256": "d846121a83f636febc8d543a856c44fe8bb5a6d9b4826c7eee11eae5417f0ae4"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/DiscreteExpressionCheckpoint.hpp",
+      "sha256": "b1bcabd82c8b9ecede5f11aae7437b3ada0957883118cecefd776c3d44356b64"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/DiscreteExpressionComponents.hpp",
+      "sha256": "c141e107617c323bf176c4adbb98337ff62282f3bbafe475429964cb19db84fd"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/DiscreteExpressionDomainComparison.hpp",
+      "sha256": "b555889a14e34a3554305c6fa034d545837ba0aa82e23b56c876b276fb224bcf"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/DiscreteExpressionFormatting.hpp",
+      "sha256": "24da0995b58cc1f362aecfb07768e28443c3370777e1d67a82fa1ce00f8c8387"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/DiscreteExpressionParsing.hpp",
+      "sha256": "1721616acad4b9117b4e88ddd254b744cb25744fc39635378a705f921cfa85e7"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/DiscreteExpressionSpecification.hpp",
+      "sha256": "e800e207c9df995ad3fb6ed479a039fa11bf677357c5e5b6439995e8dd9fe9d8"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/DiscreteRegression.hpp",
+      "sha256": "b0e9e1cdd12531d9e838604e5d134574c6ba053ec18650fe32b89c08b0943aeb"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/DiscreteRunCheckpoint.hpp",
+      "sha256": "ab01ded5854562c9c087ba8bdb23691a9c38227ae016eb26ecb2aa5b15593c25"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/DiscreteSymbolicRegression.hpp",
+      "sha256": "efd31777eb5321fa68922d9e8baab6a375d2b1dc7f3d2eaa87bfd0f613923763"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/DiscreteVariation.hpp",
+      "sha256": "272905d5d90fa78fcbb916ae0fb6ec6618711ea80c71be2e21404b9d5024c9b1"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/EquationArchive.hpp",
+      "sha256": "2fc64f9d06de932cc9f1d2fbd3b3d99880acd15fccb58ab45c9d1ca9cc411444"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/EvaluatedCandidate.hpp",
+      "sha256": "c3e39a75d034241e294fb6d71fa1c2849f7f22c3a28a0fd35b2436a5af25ec07"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/Execution.hpp",
+      "sha256": "eb32c202865a865251ae2d55e770204115fb9fcd77d155b95fb1b83b5d4f615f"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/Expression.hpp",
+      "sha256": "9c9234708a0aedfa37818ae7ebc7a9ed34b8aeb4f8d92dc15eb5304962faa11c"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/ExpressionDerivative.hpp",
+      "sha256": "e2ca5474e6437a3f11dcd40a49171f4351a8512e75584f32b7c33962aad2593b"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/ExpressionFormatting.hpp",
+      "sha256": "cfe64738bc269bc98a7a475badc808b3d84d864c851b186c864d320de024dc39"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/ExpressionParsing.hpp",
+      "sha256": "33f9d9ca9ab79a135d865c4124e0a845856e68d552a14a36ee3faec6d45e2387"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/ExpressionSecondDerivative.hpp",
+      "sha256": "f3fa24b8abd792e3ad77e2d8f0d19b9f544c9ad808811989f8da4aabd037744d"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/ExpressionVariation.hpp",
+      "sha256": "002afd545a7e663a8d99e316a383929fd15858f41c30fb88f64569c3fad6c848"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/FiniteStatistics.hpp",
+      "sha256": "1687cb59db641909706e393a709338c96252f551c013cfd76e152e60e58d1200"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/Fitness.hpp",
+      "sha256": "24015b92cb5ff0e2a905409d6269f732612727ac58836022a81cd83747916454"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/GeneticAlgorithm.hpp",
+      "sha256": "61439e97f6ded2ab5fea8bf3c96c56734df78df4039429805f46b59c335a2796"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/GeneticAlgorithm_i.hpp",
+      "sha256": "e5bdd509cb67c013fe745964c19d967ffb98f2e53f27b3f234e951c3fa398f1e"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/InformationCriteria.hpp",
+      "sha256": "3c33345a56936d74587601f0ac0a35aed28c157ecd5c92335b346d5f2328be12"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/IntegerRecurrence.hpp",
+      "sha256": "5245ccdcd181715fb61ba6d0293d5d530b19a7716c365527c874e7c93be0028c"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/IntegralExpression.hpp",
+      "sha256": "0b1402662f5f521e9e6e90837b1699caea5306b824cd5bf0dd57a10ffe19fc7a"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/IntegralRegression.hpp",
+      "sha256": "e60a5483869ca7891f0c11aa6c2fb868a5fa07edae92b0a4146a3f4d3ea4dd64"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/LevenbergMarquardt.hpp",
+      "sha256": "c60ad22d2648f08daa7c6983b89489d456afa02615aca7e00fdf864647055209"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/MathematicalConstraints.hpp",
+      "sha256": "f3c527b7f72115f91fc98ce4bbb612b2b3da235b21e909426c013d4e4198e714"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/MinimumDescriptionLength.hpp",
+      "sha256": "485c9863dad4629790f7aff39ceda45f2c74de14c2894e0a2b30697c9d490e81"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/MixedExpression.hpp",
+      "sha256": "5f03115404ecb2be8694e7b67a2b1782c76240130a340721bef67ddbda0c140e"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/MixedIntegerCheckpoint.hpp",
+      "sha256": "41a00d3b5727d9d35a2be06f4cd4a8af6364f9f628eec305986520c6b1d7517c"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/MixedRegression.hpp",
+      "sha256": "a6ce74dcdb3019ae159a26bcabcd22323e3c702778eb7c2e0ac5746df59bc3a9"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/MultiComponentTemplateRegression.hpp",
+      "sha256": "230b748dd0fb0dc7807ba828a65b98100388962e163f384cbae3cbb7cf382d81"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/MultivariateRationalFunctionRegression.hpp",
+      "sha256": "8a90aa9416d765beb48dd53cd69dedd021eda95f9842ebfb8d368b242e7beeed"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/ObservedDifferentialSystem.hpp",
+      "sha256": "3b47a923d3f38011e16a0c923890775a895110f8217faa685bddfb9e2101c7b6"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/ParameterDerivatives.hpp",
+      "sha256": "0ec062fd97670fcf17f954a00b9964dcd1edd1139260b34c58580becd56a32c0"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/PhysicalDimensions.hpp",
+      "sha256": "5fe98067e7a9130c7619a173d6b8bbcc4ad69bc17f34dfcf421369fafffe66c8"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/PolynomialBounds.hpp",
+      "sha256": "1a6ac215d9ee5c4dbac5ee89e7813cec94192bba3e6f73e02372261d2304cafd"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/PolynomialConservationDiscovery.hpp",
+      "sha256": "d888e2d05ca3f09d3540145a5c9a460a386688322393e0c1dd66a65d85ce7487"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/Population.hpp",
+      "sha256": "9f8626ea56ca2ae60562d08815416fbc14203e313f5f7f815b23997834f1e0f4"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/Population_i.hpp",
+      "sha256": "8b076e5ae0c47f6c4bde7807e719ed54f5813f9926838fbb41e58d7d2ec62f13"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/QuantizedConstraints.hpp",
+      "sha256": "a5ffacaa4e5a463b5d6de1b1d611c684d54e550656d1e357bd6fbc914a35dbee"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/RandomContext.hpp",
+      "sha256": "5ce9bf257d625b07cb8b5829e4083a4a5c21a79225b6b46144b6ac695a5102dd"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/RationalFunctionRegression.hpp",
+      "sha256": "7ca97715cfb6cdc0acc7c88413ccb7b7fde7887bea9b5d6fd4802acf5d478f73"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/RationalSymbolicRegression.hpp",
+      "sha256": "0c97b9766e40e2e7431a6faa63ef670d3abfb605772423366290d6574111e256"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/Regression.hpp",
+      "sha256": "b185a103e0050ad527e848e5f414c23eca6ed5359d656d39185a636f3f186183"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/RunCheckpoint.hpp",
+      "sha256": "34f49d2b691e853c124373c494ff0d65868287d7828af5225a32b1b3247fb085"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/ScalarExpressionCheckpoint.hpp",
+      "sha256": "c1008c8edb8d77e12d17a1fa0cb33085669cfc2160918d94b40c9dc6cf5c598c"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/ScalarExpressionTemplate.hpp",
+      "sha256": "a516e8cc78ae6040a1ca738287d238ad67e0a7a5d47a6376abdf8df62db8a226"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/ScalarMathematicsRun.hpp",
+      "sha256": "f33cfe32eb1b6a69d38b817084afc86d48b08ad3c125d4b547edd6fb10a7620e"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/ScalarTemplateRegression.hpp",
+      "sha256": "d0e15c50751f4fc17cb872d5969f344603b423ac25b96b52c6ea113ff726c65e"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/ScalarVariation.hpp",
+      "sha256": "3237b5eca26785484e1cf7a9d6d078cfc4a63cf69d0298f073afbae0c6f0da9c"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/ScientificEquationSystem.hpp",
+      "sha256": "922ae1603d25f15e088b400357c5783be676feb2ad8dba98ed417b66140526c2"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/ScientificLevenbergMarquardt.hpp",
+      "sha256": "4c28b964d5233d4c19f3f4621c1d564a88c947984c1f952b11584c0c007cf208"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/ScientificRegression.hpp",
+      "sha256": "545b951dbf7395f86d456e5ad009b9aae4a438e0dc586b473c130176bfe902f1"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/ScientificWork.hpp",
+      "sha256": "46dc6ffc84beb400dfbfb2ec37aab99eeebe38b19049e95f58477acbb624daad"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/SymbolicAlgebra.hpp",
+      "sha256": "7c5a5ec4997bc222615de6f438632acd5df078682e0bfea17e2b36a14494f701"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/SymbolicRegression.hpp",
+      "sha256": "4943355eab275851ea1b719e6484315c13af9835bead2f95c8b0cf2f6b904dd7"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/SymbolicSelection.hpp",
+      "sha256": "4fafac2974a8279e0a8fa2602f9555526c7cb1b605661717c9eb2fdc0eae443a"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/TypedConstantFitting.hpp",
+      "sha256": "33b3a10d12bc3558ea18a1510647033e24b79c7267f0b1b1b68390cb7c1b2e5b"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/TypedExpression.hpp",
+      "sha256": "f9dde2dbeb6052014c63581e4a9f3e9ab38d159328a578f4182936fa9a3670be"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/TypedExpressionParsing.hpp",
+      "sha256": "dfcb084f569e0072e6c2fee932055bd1d1ec8c2bfdbbb28c076b6eb0bf0fa96f"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/TypedRegression.hpp",
+      "sha256": "66b3692b2dd7ec35e76e3e274be17ca2a86c8f24eabae05044f6aff460360b1b"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/TypedSymbolicRegression.hpp",
+      "sha256": "414e782ac9b516d56af3364627c3a632b29b21a30f0a68802493a660e03e0646"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/TypedValue.hpp",
+      "sha256": "415f424d4bc18e97114a7674c4a685ceed46be06512f8582ce49b229f32770d7"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/TypedVariation.hpp",
+      "sha256": "07d52f9ec7daebf0720bdb526a421294bca705c13088a4290db51fb36f7cd4e0"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/Version.hpp",
+      "sha256": "6c4611c4066bac094c5807e4db5c8d893f65aa0a534172c662cfe5bf114e625b"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/detail/AdvancedInteger.hpp",
+      "sha256": "534f58771e1474b81b237c8b975b5c8aa3da7f49f0fb58052d4160d6e50bb630"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/detail/ExpressionParser.hpp",
+      "sha256": "ba15b99695538e56aa2a87563faa7c3fca40c86fefee71342fba288dc49bfe62"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/detail/ScalarOperators.hpp",
+      "sha256": "257c3e0a75136f2097a1aae18f1677e58451021c623ff9230b3ffde74c988dcd"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/detail/ScientificScalar.hpp",
+      "sha256": "838d3fd8184e919308bfdb24dd1443bcc0a3de821f87dc24658260891b9db836"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/detail/ScopedTiming.hpp",
+      "sha256": "437eda1f2e179b87b1ef68561a07b421b3b2d734ab4539d14046b6d946c9a5b3"
+    }
+  ],
+  "stage_id": null,
+  "stdin_artifact": "config-A-202612703",
+  "stdin_sha256": "6204c719a628f5aef27a263e74d4e4e222f886cb2d8ee6ee0132ebfbff22d770"
+}

@@ -1,0 +1,109 @@
+{
+  "charged_cpu_seconds": 8.0,
+  "charged_wall_seconds": 9.033245487953536,
+  "combined_output_bytes": 0,
+  "command": [
+    "/usr/bin/taskset",
+    "-c",
+    "0",
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/source/bounded_dispatch.py",
+    "search"
+  ],
+  "completed_at_unix_ns": 1796439497000037286,
+  "cpu_limit_reached": false,
+  "cpu_seconds": 5.051712,
+  "estimated_combined_peak_rss_bytes": 92647424,
+  "executable_sha256": "ddd2f16366b29b9887de9185059ceb085fa3fd3952a685047255bca02d6b5c25",
+  "harness_diagnostic": null,
+  "input_slot_hashes": {},
+  "input_slot_paths": {},
+  "invocation_id": "000002-e97cffdb1ff34a22ac19745867aaeece",
+  "limits": {
+    "max_address_space_bytes": 2147483648,
+    "max_cpu_seconds": 120,
+    "max_file_bytes": 1073741824,
+    "max_invocations": 5,
+    "max_output_bytes": 16777216,
+    "max_stdin_bytes": 65536,
+    "max_total_cpu_seconds": 192,
+    "max_total_wall_seconds": 226,
+    "max_wall_seconds": 120
+  },
+  "max_supervisor_cpu_seconds": 3.0,
+  "memory_limit_reached": false,
+  "orphaned_process_group": true,
+  "output_limit_reached": false,
+  "output_slot_paths": {},
+  "output_slots": {},
+  "peak_process_group_rss_bytes": 51343360,
+  "phase_id": "campaign",
+  "process_group_cpu_seconds": 4.61,
+  "process_group_rss_available": true,
+  "protocol_sha256": "b653b2f86c040722973a42213c71edddad5c9da0cffd1a18c95cdf31c297d43f",
+  "reserved_at_unix_ns": 1796439490833352079,
+  "returncode": -15,
+  "run_id": "qual-forced-timeout",
+  "runtime_files": [
+    {
+      "path": "/usr/bin/taskset",
+      "sha256": "ddd2f16366b29b9887de9185059ceb085fa3fd3952a685047255bca02d6b5c25"
+    },
+    {
+      "path": "/usr/bin/python3.12",
+      "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/source/capture_adapter.cpp",
+      "sha256": "076454973fa9273876cf42f88b45b66c653923e8de4e0a4ebf42e83d7a792ecf"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/source/bounded_dispatch.py",
+      "sha256": "3374db4f519ac4ec3b3696857aa5da87117410b5aeedf70cd29d9c9fddb96069"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/source/assess_select.py",
+      "sha256": "fbaa5ce50252b79e6566ea9c05122874b7196bca904bc07affb1554e2482bd89"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/genetik/SymbolicRegression.hpp",
+      "sha256": "4943355eab275851ea1b719e6484315c13af9835bead2f95c8b0cf2f6b904dd7"
+    },
+    {
+      "path": "/tmp/accuracy-capture-adapter",
+      "sha256": "16f8431dcdeebab3f888e37db7c523cc05f048700e31756161b4ade118930c10"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/qualification/training.csv",
+      "sha256": "679f48800a24faf5dbdc64b19dc4238c7819e67fb91f1153d3c1cb6ebb9d49c4"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/qualification/heldout.csv",
+      "sha256": "7e3be8f2d1a6189cb4bd8102f856705e657faf1d7bab3d45073f81ab25f6a9e5"
+    }
+  ],
+  "stage_id": null,
+  "status": "timed_out",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdin_artifact": "config-qual-forced-timeout",
+  "stdin_bytes_sent": 503,
+  "stdin_bytes_total": 503,
+  "stdin_delivery_complete": true,
+  "stdin_sha256": "f21d5678cd7166dc8b9a79f6c818c54b4def2935456a3259cf13832a4305cf95",
+  "stdout_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "supervisor_cpu_is_lower_bound": true,
+  "supervisor_cpu_seconds": 0.441712,
+  "supervisor_peak_rss_bytes": 41304064,
+  "supervisor_wall_seconds": 0.12693183205556124,
+  "target_cpu_seconds": 4.61,
+  "target_wall_seconds": 6.033245487953536,
+  "timed_out": true,
+  "total_invocation_wall_seconds": 6.1601773200090975,
+  "waited_child_cpu_seconds": 0.544987,
+  "waited_child_peak_rss_bytes": 46755840,
+  "wall_seconds": 6.1601773200090975,
+  "worker_process_tree_cpu_seconds": 5.259320000000001,
+  "worker_process_tree_peak_rss_bytes": 46755840
+}

@@ -257,6 +257,33 @@ static void budgetsAndRepeatability() {
     RandomContext invalid(22);
     const auto noValid=symbolicRegression(invalidData,config,invalid);
     check(noValid.stoppingReason==SearchStop::NoViableCandidates && !noValid.best && noValid.candidateEvaluations==6,"all-invalid search initialization terminates");
+    auto observedConfig = config;
+    observedConfig.maxEvaluations = 24;
+    observedConfig.maxGenerationAttempts = 3;
+    observedConfig.selectionStrategy = SymbolicRegressionConfig::SelectionStrategy::Pareto;
+    observedConfig.maximumParetoFrontier = 6;
+    std::vector<SymbolicRegressionSnapshot> snapshots;
+    observedConfig.generationSnapshot = [&](const SymbolicRegressionSnapshot& snapshot) {
+        snapshots.push_back(snapshot);
+        return false;
+    };
+    RandomContext plainRandom(511), observedRandom(511);
+    auto plainConfig = observedConfig;
+    plainConfig.generationSnapshot = {};
+    const auto plain = symbolicRegression(problem, plainConfig, plainRandom);
+    const auto observed = symbolicRegression(problem, observedConfig, observedRandom);
+    check(snapshots.size() == 4 && snapshots.front().generation == 0 &&
+              snapshots.back().generation == 3,
+          "observer captures initialized and committed generations");
+    check(plain.best->text() == observed.best->text() &&
+              plain.best->fitness() == observed.best->fitness() &&
+              plain.candidateEvaluations == observed.candidateEvaluations &&
+              plain.trainingWork == observed.trainingWork &&
+              plainRandom.engine() == observedRandom.engine(),
+          "disabled and observing searches retain identical model, work and RNG");
+    check(snapshots.back().best.text() == observed.best->text() &&
+              !snapshots.back().committedCandidates.empty(),
+          "observer snapshot carries the committed best and already-scored Pareto population");
 }
 static void huberLmSymbolicRefinement() {
     RegressionObjectiveConfig objective;

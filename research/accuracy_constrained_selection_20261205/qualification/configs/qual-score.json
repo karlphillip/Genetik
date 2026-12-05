@@ -1,0 +1,6 @@
+{
+  "frozen_path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/qualification/frozen-selection.json",
+  "heldout_csv": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/qualification/heldout.csv",
+  "scores_path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/qualification/scores.json",
+  "training_csv": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/qualification/training.csv"
+}

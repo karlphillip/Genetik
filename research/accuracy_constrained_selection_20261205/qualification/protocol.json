@@ -1,0 +1,21 @@
+{
+  "adapter_source_sha256": "076454973fa9273876cf42f88b45b66c653923e8de4e0a4ebf42e83d7a792ecf",
+  "binary_sha256": "16f8431dcdeebab3f888e37db7c523cc05f048700e31756161b4ade118930c10",
+  "forced_timeout": "6-second outer wall cap; internal stop at 110 seconds; stdout expected empty; atomic snapshot must remain usable",
+  "full_run": "100-second internal stop under actual bounded runner",
+  "heldout_rows": 32,
+  "kind": "synthetic_capture_qualification",
+  "program_sha256": "246476bfe2146cee43930c466579e8cea5146499dd0c8d24d53a44a4f1e08224",
+  "selector_thresholds": [
+    0.01,
+    1e-06
+  ],
+  "snapshot_contract": "atomic latest JSON tagged by run_id, generation, and elapsed seconds; only already-scored candidates",
+  "synthetic_target": "0.41 + 0.33*sin(0.73*x)",
+  "training_rows": 31,
+  "work_budget": {
+    "invocations": 5,
+    "max_charged_cpu_seconds": 192,
+    "max_charged_wall_seconds": 226
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "accounting_scope": "program_lifetime",
+  "cpu_seconds_charged": 107.808622,
+  "event_count": 11,
+  "frozen_protocol_sha256": "b653b2f86c040722973a42213c71edddad5c9da0cffd1a18c95cdf31c297d43f",
+  "invocations_reserved": 5,
+  "kind": "bounded_program_ledger",
+  "ledger_head": "2689630bc86719403ce4c91619b030b36712cd45d23e4c37da92685af2c86301",
+  "max_lifetime_cpu_seconds": 192,
+  "max_lifetime_invocations": 5,
+  "max_lifetime_wall_seconds": 226,
+  "pending": null,
+  "program_id": "accuracy-constrained-selection-qualification-20261205-v2",
+  "qualification_status": "preflight_pending",
+  "schema": 1,
+  "wall_seconds_charged": 124.65662814979441
+}

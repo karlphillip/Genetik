@@ -1,0 +1,84 @@
+{
+  "frozen_path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/results/frozen-selectors.json",
+  "package": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/results/frozen-v1",
+  "runs": [
+    {
+      "config": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/plan/run-configs/A-202612701.json",
+      "run_id": "A-202612701",
+      "seed": 202612701,
+      "snapshot_path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/results/snapshots/A-202612701/latest.json",
+      "task": "A",
+      "training_csv": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/inputs/task-A-training.csv"
+    },
+    {
+      "config": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/plan/run-configs/B-202612711.json",
+      "run_id": "B-202612711",
+      "seed": 202612711,
+      "snapshot_path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/results/snapshots/B-202612711/latest.json",
+      "task": "B",
+      "training_csv": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/inputs/task-B-training.csv"
+    },
+    {
+      "config": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/plan/run-configs/A-202612702.json",
+      "run_id": "A-202612702",
+      "seed": 202612702,
+      "snapshot_path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/results/snapshots/A-202612702/latest.json",
+      "task": "A",
+      "training_csv": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/inputs/task-A-training.csv"
+    },
+    {
+      "config": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/plan/run-configs/B-202612712.json",
+      "run_id": "B-202612712",
+      "seed": 202612712,
+      "snapshot_path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/results/snapshots/B-202612712/latest.json",
+      "task": "B",
+      "training_csv": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/inputs/task-B-training.csv"
+    },
+    {
+      "config": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/plan/run-configs/A-202612703.json",
+      "run_id": "A-202612703",
+      "seed": 202612703,
+      "snapshot_path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/results/snapshots/A-202612703/latest.json",
+      "task": "A",
+      "training_csv": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/inputs/task-A-training.csv"
+    },
+    {
+      "config": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/plan/run-configs/B-202612713.json",
+      "run_id": "B-202612713",
+      "seed": 202612713,
+      "snapshot_path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/results/snapshots/B-202612713/latest.json",
+      "task": "B",
+      "training_csv": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/inputs/task-B-training.csv"
+    },
+    {
+      "config": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/plan/run-configs/A-202612704.json",
+      "run_id": "A-202612704",
+      "seed": 202612704,
+      "snapshot_path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/results/snapshots/A-202612704/latest.json",
+      "task": "A",
+      "training_csv": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/inputs/task-A-training.csv"
+    },
+    {
+      "config": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/plan/run-configs/B-202612714.json",
+      "run_id": "B-202612714",
+      "seed": 202612714,
+      "snapshot_path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/results/snapshots/B-202612714/latest.json",
+      "task": "B",
+      "training_csv": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/inputs/task-B-training.csv"
+    }
+  ],
+  "snapshots": {
+    "A-202612701": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/results/snapshots/A-202612701/latest.json",
+    "A-202612702": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/results/snapshots/A-202612702/latest.json",
+    "A-202612703": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/results/snapshots/A-202612703/latest.json",
+    "A-202612704": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/results/snapshots/A-202612704/latest.json",
+    "B-202612711": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/results/snapshots/B-202612711/latest.json",
+    "B-202612712": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/results/snapshots/B-202612712/latest.json",
+    "B-202612713": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/results/snapshots/B-202612713/latest.json",
+    "B-202612714": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/results/snapshots/B-202612714/latest.json"
+  },
+  "training_paths": {
+    "A": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/inputs/task-A-training.csv",
+    "B": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/inputs/task-B-training.csv"
+  }
+}

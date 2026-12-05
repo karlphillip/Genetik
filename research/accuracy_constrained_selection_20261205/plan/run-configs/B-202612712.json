@@ -1,0 +1,8 @@
+{
+  "binary": "/tmp/accuracy-capture-adapter-target",
+  "run_id": "B-202612712",
+  "seed": 202612712,
+  "snapshot_path": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/results/snapshots/B-202612712/latest.json",
+  "stop_seconds": 100,
+  "training_csv": "/home/karlphillip/workspaces/Genetik-accuracy-constrained-selection-20261205/research/accuracy_constrained_selection_20261205/inputs/task-B-training.csv"
+}

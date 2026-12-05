@@ -8,6 +8,18 @@
 #include <type_traits>
 #include <functional>
 
+// Optional observation of a committed search state. The callback receives the
+// already-scored best-so-far member and committed population; it must not alter
+// search state. The default empty callback preserves ordinary search behavior.
+struct SymbolicRegressionSnapshot {
+    std::uint64_t generation;
+    ExpressionCandidate best;
+    std::vector<ExpressionCandidate> committedCandidates;
+    SymbolicRegressionSnapshot(std::uint64_t g, ExpressionCandidate b,
+                               std::vector<ExpressionCandidate> candidates)
+        : generation(g), best(std::move(b)), committedCandidates(std::move(candidates)) {}
+};
+
 struct InitialExpressionBatch {
     std::vector<Expression> expressions;
     std::uint64_t workUnits = 0;
@@ -42,6 +54,7 @@ struct SymbolicRegressionConfig {
     std::size_t maximumParetoObjectives = 4;
     std::size_t initialExpressionSlots = 0;
     std::uint64_t maximumInitializerWorkUnits = 0;
+    std::function<bool(const SymbolicRegressionSnapshot&)> generationSnapshot;
 };
 enum class SearchStop {
     ExactTrainingFit,
@@ -231,7 +244,20 @@ inline SymbolicRegressionResult runSymbolicSearch(
         }
     }
     auto previous = population.bestSeen();
-    for (;;) {
+    const auto publishSnapshot = [&] {
+        if (!config.generationSnapshot)
+            return false;
+        const auto best = population.bestSeen();
+        if (!best)
+            return false;
+        SymbolicRegressionSnapshot snapshot(population.generation().value_or(0), *best,
+                                            population.selectionView());
+        return config.generationSnapshot(snapshot);
+    };
+    const bool stopAfterInitial = publishSnapshot();
+    if (stopAfterInitial)
+        result.stoppingReason = SearchStop::Cancelled;
+    for (; !stopAfterInitial;) {
         const auto best = population.bestSeen();
         if (!best) { result.stoppingReason = SearchStop::NoViableCandidates; break; }
         if (best->fitness() <= config.trainingLossThreshold) {
@@ -270,6 +296,10 @@ inline SymbolicRegressionResult runSymbolicSearch(
                     {objective->work().lossAttempts, *population.generation(), current->fitness()});
         }
         previous = current;
+        if (publishSnapshot()) {
+            result.stoppingReason = SearchStop::Cancelled;
+            break;
+        }
     }
     result.best = population.bestSeen(); result.bestGeneration = population.bestGeneration();
     if (result.best)

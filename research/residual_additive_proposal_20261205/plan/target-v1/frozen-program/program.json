@@ -1,0 +1,547 @@
+{
+  "artifacts": [
+    {
+      "id": "A-training",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-A-training.csv",
+      "role": "training",
+      "row_role": "training",
+      "sha256": "b070a138dcae12081e87c950b7bfb900c0e256953aefa85a704ac86fe1d909dc",
+      "task_id": "A"
+    },
+    {
+      "id": "A-heldout",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-A-heldout.csv",
+      "role": "assessment",
+      "row_role": "heldout",
+      "sha256": "67706e96d7f233a1bf20533db4d7abe95a5b52f635fead6a56f472ebea9fb9b6",
+      "task_id": "A"
+    },
+    {
+      "id": "B-training",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-B-training.csv",
+      "role": "training",
+      "row_role": "training",
+      "sha256": "faa78aa9f1f91ae9c069f0ee4da69c23fdc8b5ca47dbd726234f1a3985dd3ce5",
+      "task_id": "B"
+    },
+    {
+      "id": "B-heldout",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-B-heldout.csv",
+      "role": "assessment",
+      "row_role": "heldout",
+      "sha256": "6561f5e8da20d64418931380745b7a339c06710856b328fcf4b6c8c99f5291d4",
+      "task_id": "B"
+    },
+    {
+      "id": "run-matrix",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/run-matrix.json",
+      "role": "study-protocol",
+      "sha256": "ac440f9677d9a7ca043b6b258ebdb8e6e49d051a8a10963e18120acbc497184e"
+    },
+    {
+      "id": "python",
+      "path": "/usr/bin/python3.12",
+      "role": "pipeline-executable",
+      "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1"
+    },
+    {
+      "id": "dispatcher",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/source/bounded_dispatch.py",
+      "role": "pipeline-dependency",
+      "sha256": "a180f80c614bf97e58d53794a9bde46280c130602c00392bb38ca0a514495edf"
+    },
+    {
+      "id": "search-adapter",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/out/residual-additive-build/search_adapter",
+      "role": "pipeline-dependency",
+      "sha256": "3163f9d7daf23310c5de463a0b129340cf49c362434c997a217d375204781b4b"
+    },
+    {
+      "id": "input-generator",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/source/generate_inputs.py",
+      "role": "data-generator",
+      "sha256": "5fc0a493619f195d53baad37bebbe94cdc98c4236e1f3ffb2cde020377340a76"
+    },
+    {
+      "id": "independent-assessor",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/source/assess_models.py",
+      "role": "independent-assessor",
+      "sha256": "69e21e8409542a259d481cd65a1f3b6a5c15bae6390962bd253df1730fa0bb9d"
+    }
+  ],
+  "command": {
+    "args": [
+      "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/source/bounded_dispatch.py"
+    ],
+    "environment": {
+      "GENETIK_RESIDUAL_ADAPTER": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/out/residual-additive-build/search_adapter",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0"
+    },
+    "executable": "/usr/bin/python3.12",
+    "runtime_files": [
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/source/bounded_dispatch.py",
+        "sha256": "a180f80c614bf97e58d53794a9bde46280c130602c00392bb38ca0a514495edf"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/out/residual-additive-build/search_adapter",
+        "sha256": "3163f9d7daf23310c5de463a0b129340cf49c362434c997a217d375204781b4b"
+      }
+    ],
+    "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+    "version": "3.12.3"
+  },
+  "frozen_artifacts": [
+    {
+      "id": "A-training",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-A-training.csv",
+      "role": "training",
+      "row_role": "training",
+      "sha256": "b070a138dcae12081e87c950b7bfb900c0e256953aefa85a704ac86fe1d909dc",
+      "task_id": "A"
+    },
+    {
+      "id": "A-heldout",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-A-heldout.csv",
+      "role": "assessment",
+      "row_role": "heldout",
+      "sha256": "67706e96d7f233a1bf20533db4d7abe95a5b52f635fead6a56f472ebea9fb9b6",
+      "task_id": "A"
+    },
+    {
+      "id": "B-training",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-B-training.csv",
+      "role": "training",
+      "row_role": "training",
+      "sha256": "faa78aa9f1f91ae9c069f0ee4da69c23fdc8b5ca47dbd726234f1a3985dd3ce5",
+      "task_id": "B"
+    },
+    {
+      "id": "B-heldout",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-B-heldout.csv",
+      "role": "assessment",
+      "row_role": "heldout",
+      "sha256": "6561f5e8da20d64418931380745b7a339c06710856b328fcf4b6c8c99f5291d4",
+      "task_id": "B"
+    },
+    {
+      "id": "run-matrix",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/run-matrix.json",
+      "role": "study-protocol",
+      "sha256": "ac440f9677d9a7ca043b6b258ebdb8e6e49d051a8a10963e18120acbc497184e"
+    },
+    {
+      "id": "python",
+      "path": "/usr/bin/python3.12",
+      "role": "pipeline-executable",
+      "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1"
+    },
+    {
+      "id": "dispatcher",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/source/bounded_dispatch.py",
+      "role": "pipeline-dependency",
+      "sha256": "a180f80c614bf97e58d53794a9bde46280c130602c00392bb38ca0a514495edf"
+    },
+    {
+      "id": "search-adapter",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/out/residual-additive-build/search_adapter",
+      "role": "pipeline-dependency",
+      "sha256": "3163f9d7daf23310c5de463a0b129340cf49c362434c997a217d375204781b4b"
+    },
+    {
+      "id": "input-generator",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/source/generate_inputs.py",
+      "role": "data-generator",
+      "sha256": "5fc0a493619f195d53baad37bebbe94cdc98c4236e1f3ffb2cde020377340a76"
+    },
+    {
+      "id": "independent-assessor",
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/source/assess_models.py",
+      "role": "independent-assessor",
+      "sha256": "69e21e8409542a259d481cd65a1f3b6a5c15bae6390962bd253df1730fa0bb9d"
+    }
+  ],
+  "kind": "bounded_program",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 35,
+    "max_file_bytes": 16777216,
+    "max_invocations": 20,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 710,
+    "max_total_wall_seconds": 770.0,
+    "max_wall_seconds": 40
+  },
+  "phase_plan": [
+    {
+      "phase_id": "preflight",
+      "run_ids": []
+    },
+    {
+      "phase_id": "campaign",
+      "run_ids": [
+        "A-73020261-ordinary",
+        "A-73020261-residual",
+        "B-73020261-residual",
+        "B-73020261-ordinary",
+        "A-73020273-residual",
+        "A-73020273-ordinary",
+        "B-73020273-ordinary",
+        "B-73020273-residual",
+        "A-73020287-ordinary",
+        "A-73020287-residual",
+        "B-73020287-residual",
+        "B-73020287-ordinary",
+        "A-73020299-residual",
+        "A-73020299-ordinary",
+        "B-73020299-ordinary",
+        "B-73020299-residual"
+      ]
+    },
+    {
+      "phase_id": "verification",
+      "run_ids": [
+        "campaign-verifier"
+      ]
+    },
+    {
+      "phase_id": "scoring",
+      "run_ids": [
+        "campaign-scorer"
+      ]
+    },
+    {
+      "phase_id": "aggregation",
+      "run_ids": [
+        "campaign-aggregator"
+      ]
+    },
+    {
+      "phase_id": "recovery",
+      "run_ids": [
+        "campaign-reverify"
+      ]
+    }
+  ],
+  "program_budget": {
+    "ledger_dir": "/home/karlphillip/.local/state/genetik/research-process-ledgers/residual-additive-target-target-v1",
+    "max_lifetime_cpu_seconds": 710,
+    "max_lifetime_invocations": 20,
+    "max_lifetime_wall_seconds": 770.0,
+    "program_id": "residual-additive-target-target-v1"
+  },
+  "protocol_id": "residual-additive-target-target-v1",
+  "runs": [
+    {
+      "args": [
+        "search",
+        "73020261",
+        "ordinary",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-A-training.csv",
+        "20.0",
+        "30.0",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/snapshots/A-73020261-ordinary.json"
+      ],
+      "max_cpu_seconds": 35,
+      "max_wall_seconds": 35.0,
+      "phase_id": "campaign",
+      "run_id": "A-73020261-ordinary",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "search",
+        "73020261",
+        "residual",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-A-training.csv",
+        "20.0",
+        "30.0",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/snapshots/A-73020261-residual.json"
+      ],
+      "max_cpu_seconds": 35,
+      "max_wall_seconds": 35.0,
+      "phase_id": "campaign",
+      "run_id": "A-73020261-residual",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "search",
+        "73020261",
+        "residual",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-B-training.csv",
+        "20.0",
+        "30.0",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/snapshots/B-73020261-residual.json"
+      ],
+      "max_cpu_seconds": 35,
+      "max_wall_seconds": 35.0,
+      "phase_id": "campaign",
+      "run_id": "B-73020261-residual",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "search",
+        "73020261",
+        "ordinary",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-B-training.csv",
+        "20.0",
+        "30.0",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/snapshots/B-73020261-ordinary.json"
+      ],
+      "max_cpu_seconds": 35,
+      "max_wall_seconds": 35.0,
+      "phase_id": "campaign",
+      "run_id": "B-73020261-ordinary",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "search",
+        "73020273",
+        "residual",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-A-training.csv",
+        "20.0",
+        "30.0",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/snapshots/A-73020273-residual.json"
+      ],
+      "max_cpu_seconds": 35,
+      "max_wall_seconds": 35.0,
+      "phase_id": "campaign",
+      "run_id": "A-73020273-residual",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "search",
+        "73020273",
+        "ordinary",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-A-training.csv",
+        "20.0",
+        "30.0",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/snapshots/A-73020273-ordinary.json"
+      ],
+      "max_cpu_seconds": 35,
+      "max_wall_seconds": 35.0,
+      "phase_id": "campaign",
+      "run_id": "A-73020273-ordinary",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "search",
+        "73020273",
+        "ordinary",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-B-training.csv",
+        "20.0",
+        "30.0",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/snapshots/B-73020273-ordinary.json"
+      ],
+      "max_cpu_seconds": 35,
+      "max_wall_seconds": 35.0,
+      "phase_id": "campaign",
+      "run_id": "B-73020273-ordinary",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "search",
+        "73020273",
+        "residual",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-B-training.csv",
+        "20.0",
+        "30.0",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/snapshots/B-73020273-residual.json"
+      ],
+      "max_cpu_seconds": 35,
+      "max_wall_seconds": 35.0,
+      "phase_id": "campaign",
+      "run_id": "B-73020273-residual",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "search",
+        "73020287",
+        "ordinary",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-A-training.csv",
+        "20.0",
+        "30.0",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/snapshots/A-73020287-ordinary.json"
+      ],
+      "max_cpu_seconds": 35,
+      "max_wall_seconds": 35.0,
+      "phase_id": "campaign",
+      "run_id": "A-73020287-ordinary",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "search",
+        "73020287",
+        "residual",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-A-training.csv",
+        "20.0",
+        "30.0",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/snapshots/A-73020287-residual.json"
+      ],
+      "max_cpu_seconds": 35,
+      "max_wall_seconds": 35.0,
+      "phase_id": "campaign",
+      "run_id": "A-73020287-residual",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "search",
+        "73020287",
+        "residual",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-B-training.csv",
+        "20.0",
+        "30.0",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/snapshots/B-73020287-residual.json"
+      ],
+      "max_cpu_seconds": 35,
+      "max_wall_seconds": 35.0,
+      "phase_id": "campaign",
+      "run_id": "B-73020287-residual",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "search",
+        "73020287",
+        "ordinary",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-B-training.csv",
+        "20.0",
+        "30.0",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/snapshots/B-73020287-ordinary.json"
+      ],
+      "max_cpu_seconds": 35,
+      "max_wall_seconds": 35.0,
+      "phase_id": "campaign",
+      "run_id": "B-73020287-ordinary",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "search",
+        "73020299",
+        "residual",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-A-training.csv",
+        "20.0",
+        "30.0",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/snapshots/A-73020299-residual.json"
+      ],
+      "max_cpu_seconds": 35,
+      "max_wall_seconds": 35.0,
+      "phase_id": "campaign",
+      "run_id": "A-73020299-residual",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "search",
+        "73020299",
+        "ordinary",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-A-training.csv",
+        "20.0",
+        "30.0",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/snapshots/A-73020299-ordinary.json"
+      ],
+      "max_cpu_seconds": 35,
+      "max_wall_seconds": 35.0,
+      "phase_id": "campaign",
+      "run_id": "A-73020299-ordinary",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "search",
+        "73020299",
+        "ordinary",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-B-training.csv",
+        "20.0",
+        "30.0",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/snapshots/B-73020299-ordinary.json"
+      ],
+      "max_cpu_seconds": 35,
+      "max_wall_seconds": 35.0,
+      "phase_id": "campaign",
+      "run_id": "B-73020299-ordinary",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "search",
+        "73020299",
+        "residual",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/inputs/target-v1/task-B-training.csv",
+        "20.0",
+        "30.0",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/snapshots/B-73020299-residual.json"
+      ],
+      "max_cpu_seconds": 35,
+      "max_wall_seconds": 35.0,
+      "phase_id": "campaign",
+      "run_id": "B-73020299-residual",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "verify",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/frozen-program"
+      ],
+      "max_cpu_seconds": 15,
+      "max_wall_seconds": 30,
+      "phase_id": "verification",
+      "run_id": "campaign-verifier",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "score",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/frozen-program",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/frozen-program/runs/campaign-verifier/stdout.bin"
+      ],
+      "max_cpu_seconds": 20,
+      "max_wall_seconds": 40,
+      "phase_id": "scoring",
+      "run_id": "campaign-scorer",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "aggregate",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/frozen-program/runs/campaign-scorer/stdout.bin"
+      ],
+      "max_cpu_seconds": 10,
+      "max_wall_seconds": 20,
+      "phase_id": "aggregation",
+      "run_id": "campaign-aggregator",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "verify",
+        "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/plan/target-v1/frozen-program"
+      ],
+      "max_cpu_seconds": 15,
+      "max_wall_seconds": 30,
+      "phase_id": "recovery",
+      "run_id": "campaign-reverify",
+      "stdin_artifact": null
+    }
+  ],
+  "schema": 1,
+  "source_commit": "c1332905371cf28a375cd45fb65a851fba34e580"
+}

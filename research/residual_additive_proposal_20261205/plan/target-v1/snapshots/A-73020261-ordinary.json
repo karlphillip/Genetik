@@ -1,0 +1,1 @@
+{"equation":"(sin((sin(sin(((1.0 + x0) - sin(x0)))) + x0)) + sin((sin(((((-1.0) + x0) + (1.0 + x0)) - sin(x0))) + (0.0056852611772058026 * sin(((x0 * 3.2802457766178588) + sin(2.0)))))))","training_mse":2.5406140870199146e-05,"generation":9152,"candidate_evaluations":292896,"elapsed_seconds":20.007183000000001}

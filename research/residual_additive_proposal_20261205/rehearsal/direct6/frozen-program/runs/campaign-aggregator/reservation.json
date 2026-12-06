@@ -1,0 +1,42 @@
+{
+  "command": [
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/source/bounded_dispatch.py",
+    "aggregate",
+    "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/rehearsal/direct6/frozen-program/runs/campaign-scorer/stdout.bin"
+  ],
+  "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+  "input_slot_hashes": {},
+  "input_slot_paths": {},
+  "invocation_id": "000007-b0f8989c3b164633bfb0cb5ad94b8657",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 20,
+    "max_file_bytes": 16777216,
+    "max_invocations": 8,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 154,
+    "max_total_wall_seconds": 214.0,
+    "max_wall_seconds": 40
+  },
+  "max_supervisor_cpu_seconds": 3.0,
+  "output_slot_paths": {},
+  "phase_id": "aggregation",
+  "protocol_sha256": "a8a0b06fd273a0833fc4605989994709d1ca16cfa698276ad9ad9f5a0f3cf817",
+  "reserved_at_unix_ns": 1796510199733158392,
+  "run_id": "campaign-aggregator",
+  "runtime_files": [
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/research/residual_additive_proposal_20261205/source/bounded_dispatch.py",
+      "sha256": "a180f80c614bf97e58d53794a9bde46280c130602c00392bb38ca0a514495edf"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-residual-additive-proposal-20261205/out/residual-additive-build/search_adapter",
+      "sha256": "3163f9d7daf23310c5de463a0b129340cf49c362434c997a217d375204781b4b"
+    }
+  ],
+  "stage_id": null,
+  "stdin_artifact": null,
+  "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

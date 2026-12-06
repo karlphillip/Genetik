@@ -1,0 +1,1 @@
+{"equation":"((((sin(1.7875392266015044) * x0) / 1.7875392266015044) + (((powi(x1,2) / 2.0) + ((sin(2.0) * x0) * x1)) + (sin((sin(x0) / sin(1.0))) / 1.7875392266015044))) / 2.0)","training_mse":2.9337381480419365e-06,"generation":10529,"candidate_evaluations":336960,"elapsed_seconds":20.000973883}

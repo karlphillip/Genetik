@@ -1,0 +1,1 @@
+{"equation":"powi(sin((((powi(powi(x0,2),2) - powi(((-2.453432869864943) + 0.0),2)) + (sin(sin((-4.0990570647342475))) * ((0.0 + (-4.0990570647342475)) + (x0 + x0)))) * powi(powi(sin(sin((-4.0990570647342475))),2),2))),2)","training_mse":0.00026341777998571919,"generation":814,"candidate_evaluations":26080,"elapsed_seconds":1.5011319700000001}

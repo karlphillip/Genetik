@@ -1,0 +1,1622 @@
+{
+  "artifacts": [
+    {
+      "id": "python-runtime",
+      "path": "/usr/bin/python3.12",
+      "role": "pipeline-dependency",
+      "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1"
+    },
+    {
+      "id": "taskset",
+      "path": "/usr/bin/taskset",
+      "role": "pipeline-executable",
+      "sha256": "ddd2f16366b29b9887de9185059ceb085fa3fd3952a685047255bca02d6b5c25"
+    },
+    {
+      "id": "bounded-stage",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/source/bounded_stage.py",
+      "role": "pipeline-dependency",
+      "sha256": "b76e4df13aadf232069e82526030289fb4a49b705147d682fdb6cd0f77b92065"
+    },
+    {
+      "id": "search-adapter",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/search_adapter",
+      "role": "pipeline-dependency",
+      "sha256": "6b6b189cd5574a687ad214ff8b290996eb5fb06ddf76d23cdfe3a8bfc751afac"
+    },
+    {
+      "id": "search-adapter-source",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/source/search_adapter.cpp",
+      "role": "pipeline-dependency",
+      "sha256": "77662a5aa5dc038a4dfa182dd835f498b44b5ea59afac62cc06e04d8b2cdf54e"
+    },
+    {
+      "id": "protocol-preparer",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/source/prepare_protocol.py",
+      "role": "pipeline-dependency",
+      "sha256": "ef71e3a0f18b0afa55677a14a28769322a32f5325c5999bc425f986e0b003c3a"
+    },
+    {
+      "id": "pretarget-freeze",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/plan/PRETARGET_FREEZE.json",
+      "role": "study-protocol",
+      "sha256": "c445c5045576836c8334ab7e49c3946133d3c50bf4d9ec24eca2f4aba1bd10d6"
+    },
+    {
+      "id": "source-split-manifest",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/inputs/source-manifest.json",
+      "role": "data-manifest",
+      "sha256": "4027a216c7da8631e2da5a6ddfac2bba579298c9351afaec617463dd973c9151"
+    },
+    {
+      "id": "execution-gate",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/scripts/research_execution.py",
+      "role": "execution-gate",
+      "sha256": "db9a9f10e15be497bf81269f0d4db8cb0732536b39f86b62cb3e25b19620ffd2"
+    },
+    {
+      "id": "admission-tool",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/scripts/scientific_pipeline_preflight.py",
+      "role": "admission-tool",
+      "sha256": "0fa9633738709a25ed45ae4f61f4f3827ee0df09f2d79c19dd86990ce1480b14"
+    },
+    {
+      "id": "pipeline-module",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/scripts/research_pipeline.py",
+      "role": "pipeline-dependency",
+      "sha256": "4ad056725423da1ae31552cecfe2771ca16272b0978eb02602e5f4e1c6848c06"
+    },
+    {
+      "id": "runtime-library-00",
+      "path": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+      "role": "pipeline-dependency",
+      "sha256": "6e3cc56b98887cb3cc2a9fe78b6dd4610184aa27bd05d592cb287db93e82d494"
+    },
+    {
+      "id": "runtime-library-01",
+      "path": "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+      "role": "pipeline-dependency",
+      "sha256": "f53b44564070acc56dcae4af78869a7c1338a9a818b1a71015afd388f23c66bd"
+    },
+    {
+      "id": "runtime-library-02",
+      "path": "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1",
+      "role": "pipeline-dependency",
+      "sha256": "f2d3ad2bf0b61f6bc944cc37d7b6ab7f88d2582b41ff989ca164803f56cc5f20"
+    },
+    {
+      "id": "runtime-library-03",
+      "path": "/usr/lib/aarch64-linux-gnu/libm.so.6",
+      "role": "pipeline-dependency",
+      "sha256": "24be585ff27080ba6301d8b3e1c92a54a3832829a9efde744cad4b876a73681a"
+    },
+    {
+      "id": "runtime-library-04",
+      "path": "/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33",
+      "role": "pipeline-dependency",
+      "sha256": "6e3112d35cfc86db7ee85b27e1746f67408e2837ff8628b46386c3eabd5682a4"
+    },
+    {
+      "id": "runtime-library-05",
+      "path": "/usr/lib/aarch64-linux-gnu/libz.so.1.3",
+      "role": "pipeline-dependency",
+      "sha256": "170380b4e7ab28ec86eb090b48df90f84089392cb72fecd5067e5b7a4dc5239f"
+    },
+    {
+      "id": "genetik-header-000",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/AdvancedLinearAlgebra.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "a73c9ea6974b4666a1e6344120b842515527bef6aa5b3fccb2658335e46aacb0"
+    },
+    {
+      "id": "genetik-header-001",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/AutomaticSeparableRegression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "5d082fc88d9d0f6c1a78c180455a4d2f40b0f31ebd33a25e30106c310af6191d"
+    },
+    {
+      "id": "genetik-header-002",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/BoundedBigInteger.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "d773fe75f012655ea606edcd59c945ecfd80cbc7eaf62067d1d18b093f1d39a5"
+    },
+    {
+      "id": "genetik-header-003",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/BoundedRational.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "c8e25e8173284d1a8a2f080ff4c1aeaba534ff177ab161840486ef7d595a3362"
+    },
+    {
+      "id": "genetik-header-004",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/BoundedTensor.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "3fecb7154386ca3cce5d59f2b34cbc62099f06ebb62724b4920f366c937c3b63"
+    },
+    {
+      "id": "genetik-header-005",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/ComplexExpression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "5ea2f25bd9ca556b60f11283ca26dcf51fc8c0c61dd4855822a5188f4688afd8"
+    },
+    {
+      "id": "genetik-header-006",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/ComplexExpressionParsing.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "80f1a1084038a9010f01f944c384ba414634401206ba69977f5f6d1174af10af"
+    },
+    {
+      "id": "genetik-header-007",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/ComplexSymbolicRegression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "6f74b40433bbc35782fc9b59a033b6de680a5e1edfb2258a9ad2a9c993d90559"
+    },
+    {
+      "id": "genetik-header-008",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/ConservationDiscovery.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "484a1fc00812ab711d63cf156182ab1b6356fc7e2601db7cb5c14372e20fc23d"
+    },
+    {
+      "id": "genetik-header-009",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/ConstantFitting.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "263d6af0991afcde03f6f227a418be536f31a23c14cdc468aece76b6c39eb79e"
+    },
+    {
+      "id": "genetik-header-010",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/ConstructiveRecurrenceSynthesis.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "cdbf22bf9632bf991032693ea1b830ef929aeefdde7074aef4dd1ef506086008"
+    },
+    {
+      "id": "genetik-header-011",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/Creature.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "7dbb1323d0c59f562e466b194d1e0612628b3b152f8b48a27e722c9c53dafd2e"
+    },
+    {
+      "id": "genetik-header-012",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/Creature_i.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "5978301e156e0df86a48f87c0a72d03e88fefbccc98ea5147e35f4953ec29989"
+    },
+    {
+      "id": "genetik-header-013",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/CustomScalarOperator.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "b1b6549812a3766b013abf92e6a18b86eb9bdb83a86091007be0ed24f14ed0c5"
+    },
+    {
+      "id": "genetik-header-014",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/DerivativeRegression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "8fc99e480728c01b812867e1306ce1fe58ae1a1eb6ad0f0cd08091a6602cd579"
+    },
+    {
+      "id": "genetik-header-015",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/DimensionalRegression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "4e7c5350a5f4e75342ae9f8f20454d5777c44415ae64c6dd4cdea4703336bab5"
+    },
+    {
+      "id": "genetik-header-016",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/DiscreteConditionalComposition.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "b1cc63a66ba226180b851800ca4aaaccf1dd50826562d050dfd6e98eae368e37"
+    },
+    {
+      "id": "genetik-header-017",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/DiscreteConditionalGrammarSynthesis.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "b350632c1ce10a5b3a4082f6533cc851b0d9c4892d52e6319db498f3dbfe17de"
+    },
+    {
+      "id": "genetik-header-018",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/DiscreteExpression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "d846121a83f636febc8d543a856c44fe8bb5a6d9b4826c7eee11eae5417f0ae4"
+    },
+    {
+      "id": "genetik-header-019",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/DiscreteExpressionCheckpoint.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "b1bcabd82c8b9ecede5f11aae7437b3ada0957883118cecefd776c3d44356b64"
+    },
+    {
+      "id": "genetik-header-020",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/DiscreteExpressionComponents.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "c141e107617c323bf176c4adbb98337ff62282f3bbafe475429964cb19db84fd"
+    },
+    {
+      "id": "genetik-header-021",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/DiscreteExpressionDomainComparison.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "b555889a14e34a3554305c6fa034d545837ba0aa82e23b56c876b276fb224bcf"
+    },
+    {
+      "id": "genetik-header-022",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/DiscreteExpressionFormatting.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "24da0995b58cc1f362aecfb07768e28443c3370777e1d67a82fa1ce00f8c8387"
+    },
+    {
+      "id": "genetik-header-023",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/DiscreteExpressionParsing.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "1721616acad4b9117b4e88ddd254b744cb25744fc39635378a705f921cfa85e7"
+    },
+    {
+      "id": "genetik-header-024",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/DiscreteExpressionSpecification.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "e800e207c9df995ad3fb6ed479a039fa11bf677357c5e5b6439995e8dd9fe9d8"
+    },
+    {
+      "id": "genetik-header-025",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/DiscreteRegression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "b0e9e1cdd12531d9e838604e5d134574c6ba053ec18650fe32b89c08b0943aeb"
+    },
+    {
+      "id": "genetik-header-026",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/DiscreteRunCheckpoint.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "ab01ded5854562c9c087ba8bdb23691a9c38227ae016eb26ecb2aa5b15593c25"
+    },
+    {
+      "id": "genetik-header-027",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/DiscreteSymbolicRegression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "efd31777eb5321fa68922d9e8baab6a375d2b1dc7f3d2eaa87bfd0f613923763"
+    },
+    {
+      "id": "genetik-header-028",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/DiscreteVariation.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "272905d5d90fa78fcbb916ae0fb6ec6618711ea80c71be2e21404b9d5024c9b1"
+    },
+    {
+      "id": "genetik-header-029",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/EquationArchive.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "2fc64f9d06de932cc9f1d2fbd3b3d99880acd15fccb58ab45c9d1ca9cc411444"
+    },
+    {
+      "id": "genetik-header-030",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/EvaluatedCandidate.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "c3e39a75d034241e294fb6d71fa1c2849f7f22c3a28a0fd35b2436a5af25ec07"
+    },
+    {
+      "id": "genetik-header-031",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/Execution.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "eb32c202865a865251ae2d55e770204115fb9fcd77d155b95fb1b83b5d4f615f"
+    },
+    {
+      "id": "genetik-header-032",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/Expression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "9c9234708a0aedfa37818ae7ebc7a9ed34b8aeb4f8d92dc15eb5304962faa11c"
+    },
+    {
+      "id": "genetik-header-033",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/ExpressionDerivative.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "e2ca5474e6437a3f11dcd40a49171f4351a8512e75584f32b7c33962aad2593b"
+    },
+    {
+      "id": "genetik-header-034",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/ExpressionFormatting.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "cfe64738bc269bc98a7a475badc808b3d84d864c851b186c864d320de024dc39"
+    },
+    {
+      "id": "genetik-header-035",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/ExpressionParsing.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "33f9d9ca9ab79a135d865c4124e0a845856e68d552a14a36ee3faec6d45e2387"
+    },
+    {
+      "id": "genetik-header-036",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/ExpressionSecondDerivative.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "f3fa24b8abd792e3ad77e2d8f0d19b9f544c9ad808811989f8da4aabd037744d"
+    },
+    {
+      "id": "genetik-header-037",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/ExpressionVariation.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "002afd545a7e663a8d99e316a383929fd15858f41c30fb88f64569c3fad6c848"
+    },
+    {
+      "id": "genetik-header-038",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/FiniteStatistics.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "1687cb59db641909706e393a709338c96252f551c013cfd76e152e60e58d1200"
+    },
+    {
+      "id": "genetik-header-039",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/Fitness.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "24015b92cb5ff0e2a905409d6269f732612727ac58836022a81cd83747916454"
+    },
+    {
+      "id": "genetik-header-040",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/GeneticAlgorithm.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "61439e97f6ded2ab5fea8bf3c96c56734df78df4039429805f46b59c335a2796"
+    },
+    {
+      "id": "genetik-header-041",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/GeneticAlgorithm_i.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "e5bdd509cb67c013fe745964c19d967ffb98f2e53f27b3f234e951c3fa398f1e"
+    },
+    {
+      "id": "genetik-header-042",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/InformationCriteria.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "3c33345a56936d74587601f0ac0a35aed28c157ecd5c92335b346d5f2328be12"
+    },
+    {
+      "id": "genetik-header-043",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/IntegerRecurrence.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "5245ccdcd181715fb61ba6d0293d5d530b19a7716c365527c874e7c93be0028c"
+    },
+    {
+      "id": "genetik-header-044",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/IntegralExpression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "0b1402662f5f521e9e6e90837b1699caea5306b824cd5bf0dd57a10ffe19fc7a"
+    },
+    {
+      "id": "genetik-header-045",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/IntegralRegression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "e60a5483869ca7891f0c11aa6c2fb868a5fa07edae92b0a4146a3f4d3ea4dd64"
+    },
+    {
+      "id": "genetik-header-046",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/LevenbergMarquardt.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "c60ad22d2648f08daa7c6983b89489d456afa02615aca7e00fdf864647055209"
+    },
+    {
+      "id": "genetik-header-047",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/MathematicalConstraints.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "f3c527b7f72115f91fc98ce4bbb612b2b3da235b21e909426c013d4e4198e714"
+    },
+    {
+      "id": "genetik-header-048",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/MinimumDescriptionLength.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "485c9863dad4629790f7aff39ceda45f2c74de14c2894e0a2b30697c9d490e81"
+    },
+    {
+      "id": "genetik-header-049",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/MixedExpression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "5f03115404ecb2be8694e7b67a2b1782c76240130a340721bef67ddbda0c140e"
+    },
+    {
+      "id": "genetik-header-050",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/MixedIntegerCheckpoint.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "41a00d3b5727d9d35a2be06f4cd4a8af6364f9f628eec305986520c6b1d7517c"
+    },
+    {
+      "id": "genetik-header-051",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/MixedRegression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "a6ce74dcdb3019ae159a26bcabcd22323e3c702778eb7c2e0ac5746df59bc3a9"
+    },
+    {
+      "id": "genetik-header-052",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/MultiComponentTemplateRegression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "230b748dd0fb0dc7807ba828a65b98100388962e163f384cbae3cbb7cf382d81"
+    },
+    {
+      "id": "genetik-header-053",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/MultivariateRationalFunctionRegression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "8a90aa9416d765beb48dd53cd69dedd021eda95f9842ebfb8d368b242e7beeed"
+    },
+    {
+      "id": "genetik-header-054",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/ObservedDifferentialSystem.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "3b47a923d3f38011e16a0c923890775a895110f8217faa685bddfb9e2101c7b6"
+    },
+    {
+      "id": "genetik-header-055",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/ParameterDerivatives.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "0ec062fd97670fcf17f954a00b9964dcd1edd1139260b34c58580becd56a32c0"
+    },
+    {
+      "id": "genetik-header-056",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/PhysicalDimensions.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "5fe98067e7a9130c7619a173d6b8bbcc4ad69bc17f34dfcf421369fafffe66c8"
+    },
+    {
+      "id": "genetik-header-057",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/PolynomialBounds.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "1a6ac215d9ee5c4dbac5ee89e7813cec94192bba3e6f73e02372261d2304cafd"
+    },
+    {
+      "id": "genetik-header-058",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/PolynomialConservationDiscovery.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "d888e2d05ca3f09d3540145a5c9a460a386688322393e0c1dd66a65d85ce7487"
+    },
+    {
+      "id": "genetik-header-059",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/Population.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "9f8626ea56ca2ae60562d08815416fbc14203e313f5f7f815b23997834f1e0f4"
+    },
+    {
+      "id": "genetik-header-060",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/Population_i.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "8b076e5ae0c47f6c4bde7807e719ed54f5813f9926838fbb41e58d7d2ec62f13"
+    },
+    {
+      "id": "genetik-header-061",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/PostSearchLinearCombination.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "8d519d875272a16b46335f0912b940f63f9c9ba41d2087785aa1e20e9ce8b0e4"
+    },
+    {
+      "id": "genetik-header-062",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/QuantizedConstraints.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "a5ffacaa4e5a463b5d6de1b1d611c684d54e550656d1e357bd6fbc914a35dbee"
+    },
+    {
+      "id": "genetik-header-063",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/RandomContext.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "5ce9bf257d625b07cb8b5829e4083a4a5c21a79225b6b46144b6ac695a5102dd"
+    },
+    {
+      "id": "genetik-header-064",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/RationalFunctionRegression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "a1ea4a19d2386c424ae9cbd465fbda00c4ef07fb50b3dfb8252025e26b41eea7"
+    },
+    {
+      "id": "genetik-header-065",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/RationalSymbolicRegression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "0c97b9766e40e2e7431a6faa63ef670d3abfb605772423366290d6574111e256"
+    },
+    {
+      "id": "genetik-header-066",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/Regression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "b185a103e0050ad527e848e5f414c23eca6ed5359d656d39185a636f3f186183"
+    },
+    {
+      "id": "genetik-header-067",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/RunCheckpoint.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "34f49d2b691e853c124373c494ff0d65868287d7828af5225a32b1b3247fb085"
+    },
+    {
+      "id": "genetik-header-068",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/ScalarExpressionCheckpoint.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "c1008c8edb8d77e12d17a1fa0cb33085669cfc2160918d94b40c9dc6cf5c598c"
+    },
+    {
+      "id": "genetik-header-069",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/ScalarExpressionTemplate.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "a516e8cc78ae6040a1ca738287d238ad67e0a7a5d47a6376abdf8df62db8a226"
+    },
+    {
+      "id": "genetik-header-070",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/ScalarMathematicsRun.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "f33cfe32eb1b6a69d38b817084afc86d48b08ad3c125d4b547edd6fb10a7620e"
+    },
+    {
+      "id": "genetik-header-071",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/ScalarTemplateRegression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "d0e15c50751f4fc17cb872d5969f344603b423ac25b96b52c6ea113ff726c65e"
+    },
+    {
+      "id": "genetik-header-072",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/ScalarVariation.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "3237b5eca26785484e1cf7a9d6d078cfc4a63cf69d0298f073afbae0c6f0da9c"
+    },
+    {
+      "id": "genetik-header-073",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/ScientificEquationSystem.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "922ae1603d25f15e088b400357c5783be676feb2ad8dba98ed417b66140526c2"
+    },
+    {
+      "id": "genetik-header-074",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/ScientificLevenbergMarquardt.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "4c28b964d5233d4c19f3f4621c1d564a88c947984c1f952b11584c0c007cf208"
+    },
+    {
+      "id": "genetik-header-075",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/ScientificRegression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "545b951dbf7395f86d456e5ad009b9aae4a438e0dc586b473c130176bfe902f1"
+    },
+    {
+      "id": "genetik-header-076",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/ScientificWork.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "46dc6ffc84beb400dfbfb2ec37aab99eeebe38b19049e95f58477acbb624daad"
+    },
+    {
+      "id": "genetik-header-077",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/SymbolicAlgebra.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "7c5a5ec4997bc222615de6f438632acd5df078682e0bfea17e2b36a14494f701"
+    },
+    {
+      "id": "genetik-header-078",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/SymbolicRegression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "a7a033550a201f513cd0b2e16c1d483bc1fd83b638ce8e41161488f6213cd16e"
+    },
+    {
+      "id": "genetik-header-079",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/SymbolicSelection.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "4fafac2974a8279e0a8fa2602f9555526c7cb1b605661717c9eb2fdc0eae443a"
+    },
+    {
+      "id": "genetik-header-080",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/TypedConstantFitting.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "33b3a10d12bc3558ea18a1510647033e24b79c7267f0b1b1b68390cb7c1b2e5b"
+    },
+    {
+      "id": "genetik-header-081",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/TypedExpression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "f9dde2dbeb6052014c63581e4a9f3e9ab38d159328a578f4182936fa9a3670be"
+    },
+    {
+      "id": "genetik-header-082",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/TypedExpressionParsing.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "dfcb084f569e0072e6c2fee932055bd1d1ec8c2bfdbbb28c076b6eb0bf0fa96f"
+    },
+    {
+      "id": "genetik-header-083",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/TypedRegression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "66b3692b2dd7ec35e76e3e274be17ca2a86c8f24eabae05044f6aff460360b1b"
+    },
+    {
+      "id": "genetik-header-084",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/TypedSymbolicRegression.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "414e782ac9b516d56af3364627c3a632b29b21a30f0a68802493a660e03e0646"
+    },
+    {
+      "id": "genetik-header-085",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/TypedValue.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "415f424d4bc18e97114a7674c4a685ceed46be06512f8582ce49b229f32770d7"
+    },
+    {
+      "id": "genetik-header-086",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/TypedVariation.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "07d52f9ec7daebf0720bdb526a421294bca705c13088a4290db51fb36f7cd4e0"
+    },
+    {
+      "id": "genetik-header-087",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/Version.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "6c4611c4066bac094c5807e4db5c8d893f65aa0a534172c662cfe5bf114e625b"
+    },
+    {
+      "id": "genetik-header-088",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/detail/AdvancedInteger.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "534f58771e1474b81b237c8b975b5c8aa3da7f49f0fb58052d4160d6e50bb630"
+    },
+    {
+      "id": "genetik-header-089",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/detail/ExpressionParser.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "ba15b99695538e56aa2a87563faa7c3fca40c86fefee71342fba288dc49bfe62"
+    },
+    {
+      "id": "genetik-header-090",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/detail/ScalarOperators.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "257c3e0a75136f2097a1aae18f1677e58451021c623ff9230b3ffde74c988dcd"
+    },
+    {
+      "id": "genetik-header-091",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/detail/ScientificScalar.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "838d3fd8184e919308bfdb24dd1443bcc0a3de821f87dc24658260891b9db836"
+    },
+    {
+      "id": "genetik-header-092",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/genetik/detail/ScopedTiming.hpp",
+      "role": "pipeline-dependency",
+      "sha256": "437eda1f2e179b87b1ef68561a07b421b3b2d734ab4539d14046b6d946c9a5b3"
+    },
+    {
+      "control_id": "feynman_I_13_12",
+      "id": "feynman_I_13_12-training",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/inputs/feynman_I_13_12-training.csv",
+      "role": "training",
+      "sha256": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321"
+    },
+    {
+      "control_id": "feynman_I_13_12",
+      "id": "feynman_I_13_12-assessment",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/inputs/feynman_I_13_12-heldout.csv",
+      "role": "assessment",
+      "sha256": "5fee8d10a77558cb07c1ba567369c7aa62e1af80ad755def8271ec0cb9b421f6"
+    },
+    {
+      "control_id": "feynman_I_12_11",
+      "id": "feynman_I_12_11-training",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/inputs/feynman_I_12_11-training.csv",
+      "role": "training",
+      "sha256": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb"
+    },
+    {
+      "control_id": "feynman_I_12_11",
+      "id": "feynman_I_12_11-assessment",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/inputs/feynman_I_12_11-heldout.csv",
+      "role": "assessment",
+      "sha256": "46bf3cd4cca579214b99e937f0e7bbe8477d0475f32d932ab348f36b20328227"
+    },
+    {
+      "id": "config-feynman_I_13_12-202612061",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/plan/run-configs/feynman_I_13_12-202612061.json",
+      "role": "run-config",
+      "sha256": "5c80c008a40af12451306cb5b7bf17dcdb1fec3ba985dce039316c400643537f"
+    },
+    {
+      "id": "config-feynman_I_13_12-202612062",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/plan/run-configs/feynman_I_13_12-202612062.json",
+      "role": "run-config",
+      "sha256": "dcf362ad4bac59b1faed401dd2c4a32ace3feda698305565590610d70e2ad4e2"
+    },
+    {
+      "id": "config-feynman_I_13_12-202612063",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/plan/run-configs/feynman_I_13_12-202612063.json",
+      "role": "run-config",
+      "sha256": "0ecce963151cad935a5ea4a17bc7f5752f2c833b03c193249607ef3391e8b945"
+    },
+    {
+      "id": "config-feynman_I_12_11-202612061",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/plan/run-configs/feynman_I_12_11-202612061.json",
+      "role": "run-config",
+      "sha256": "9870d405d5fcd746f6137e9b1207d8f91ddedc19486a0495fdbd1017f337871c"
+    },
+    {
+      "id": "config-feynman_I_12_11-202612062",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/plan/run-configs/feynman_I_12_11-202612062.json",
+      "role": "run-config",
+      "sha256": "b60f94fa55d6ae2a22443f1fc822ca7c0ad414203746b33e7876ea5e9b253c32"
+    },
+    {
+      "id": "config-feynman_I_12_11-202612063",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/plan/run-configs/feynman_I_12_11-202612063.json",
+      "role": "run-config",
+      "sha256": "52144ec5347b07f5baaa74da7f2e2f9fb69c753b4bd2ec9c21d36666dadaf99f"
+    },
+    {
+      "id": "manifest-verify",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/plan/manifests/verify.json",
+      "role": "run-manifest",
+      "sha256": "6b0d54baad0dbeb58e69d6205410f008d47a8e003a1617fbcbf1af82db6dbdd8"
+    },
+    {
+      "id": "assessment-bundle",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/plan/manifests/heldout-bundle.json",
+      "role": "assessment",
+      "sha256": "17a671cfa0ab229abe679e5b41ab5897e94336fd581e78a2f7b1eb79b064f3ce"
+    },
+    {
+      "id": "manifest-score-all",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/plan/manifests/score-all.json",
+      "role": "run-manifest",
+      "sha256": "48d4bac02b71ffe832df3c7c85a374f461a07a364d8f24decde1c27b5e3900ca"
+    },
+    {
+      "id": "manifest-aggregate",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/plan/manifests/aggregate.json",
+      "role": "run-manifest",
+      "sha256": "6c45e16cbb771fadcfb0c3a1200d75a3e4d724b811b09e47b88bce29865a174c"
+    },
+    {
+      "id": "synthetic-preflight-spec",
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/plan/synthetic-pipeline-preflight.json",
+      "role": "preflight-spec",
+      "sha256": "aaee3f12043e817bdea68ef14e17514589772a92cbaf433c1f62021a383fc299"
+    }
+  ],
+  "controls": [
+    {
+      "assessment_artifact": "feynman_I_13_12-assessment",
+      "assessment_sha256": "5fee8d10a77558cb07c1ba567369c7aa62e1af80ad755def8271ec0cb9b421f6",
+      "id": "feynman_I_13_12",
+      "training_artifact": "feynman_I_13_12-training",
+      "training_sha256": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321"
+    },
+    {
+      "assessment_artifact": "feynman_I_12_11-assessment",
+      "assessment_sha256": "46bf3cd4cca579214b99e937f0e7bbe8477d0475f32d932ab348f36b20328227",
+      "id": "feynman_I_12_11",
+      "training_artifact": "feynman_I_12_11-training",
+      "training_sha256": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb"
+    }
+  ],
+  "kind": "bounded_program",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 117,
+    "max_file_bytes": 1073741824,
+    "max_invocations": 13,
+    "max_output_bytes": 16777216,
+    "max_stdin_bytes": 65536,
+    "max_total_cpu_seconds": 1115,
+    "max_total_wall_seconds": 1248,
+    "max_wall_seconds": 180
+  },
+  "phase_plan": [
+    {
+      "phase_id": "preflight",
+      "run_ids": [
+        "preflight-runner",
+        "preflight-verifier",
+        "preflight-scorer",
+        "preflight-aggregator"
+      ]
+    },
+    {
+      "phase_id": "campaign",
+      "run_ids": [
+        "feynman_I_13_12-202612061",
+        "feynman_I_13_12-202612062",
+        "feynman_I_13_12-202612063",
+        "feynman_I_12_11-202612061",
+        "feynman_I_12_11-202612062",
+        "feynman_I_12_11-202612063"
+      ]
+    },
+    {
+      "phase_id": "verification",
+      "run_ids": [
+        "campaign-verifier"
+      ]
+    },
+    {
+      "phase_id": "scoring",
+      "run_ids": [
+        "campaign-scorer-all"
+      ]
+    },
+    {
+      "phase_id": "aggregation",
+      "run_ids": [
+        "campaign-aggregator"
+      ]
+    },
+    {
+      "phase_id": "recovery",
+      "run_ids": []
+    }
+  ],
+  "pipeline_descriptor": {
+    "schema": 1,
+    "sha256": "c101d8a58d1b8a0a894237197357b118533a0999ec55df2f719be6deb2268e02",
+    "stages": {
+      "aggregator": {
+        "argv": [
+          "/usr/bin/taskset",
+          "-c",
+          "0",
+          "/usr/bin/python3.12",
+          "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/source/bounded_stage.py",
+          "aggregator",
+          "--manifest",
+          "{run_manifest}",
+          "--scores-input",
+          "{scores_input}",
+          "--output",
+          "{report_output}"
+        ],
+        "dependencies": [
+          "python-runtime",
+          "search-adapter",
+          "runtime-library-00",
+          "runtime-library-01",
+          "runtime-library-02",
+          "runtime-library-03",
+          "runtime-library-04",
+          "runtime-library-05"
+        ],
+        "entrypoint_artifact": "bounded-stage",
+        "environment": {
+          "GENETIK_SEARCH_ADAPTER": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/search_adapter",
+          "GENETIK_STUDY_ROOT": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PATH": "/usr/bin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TZ": "UTC"
+        },
+        "executable_artifact": "taskset",
+        "input_roles": [
+          "run_manifest",
+          "scores_input"
+        ],
+        "output_roles": [
+          "report_output"
+        ],
+        "runtime_identity": "CPython 3.12.3, Genetik adapter 6b6b189cd5574a687ad214ff8b290996eb5fb06ddf76d23cdfe3a8bfc751afac, one-core taskset",
+        "version": "study-stage-v1"
+      },
+      "runner": {
+        "argv": [
+          "/usr/bin/taskset",
+          "-c",
+          "0",
+          "/usr/bin/python3.12",
+          "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/source/bounded_stage.py",
+          "runner",
+          "--manifest",
+          "{run_manifest}",
+          "--output",
+          "{candidate_outputs}"
+        ],
+        "dependencies": [
+          "python-runtime",
+          "search-adapter",
+          "runtime-library-00",
+          "runtime-library-01",
+          "runtime-library-02",
+          "runtime-library-03",
+          "runtime-library-04",
+          "runtime-library-05"
+        ],
+        "entrypoint_artifact": "bounded-stage",
+        "environment": {
+          "GENETIK_SEARCH_ADAPTER": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/search_adapter",
+          "GENETIK_STUDY_ROOT": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PATH": "/usr/bin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TZ": "UTC"
+        },
+        "executable_artifact": "taskset",
+        "input_roles": [
+          "run_manifest"
+        ],
+        "output_roles": [
+          "candidate_outputs"
+        ],
+        "runtime_identity": "CPython 3.12.3, Genetik adapter 6b6b189cd5574a687ad214ff8b290996eb5fb06ddf76d23cdfe3a8bfc751afac, one-core taskset",
+        "version": "study-stage-v1"
+      },
+      "scorer": {
+        "argv": [
+          "/usr/bin/taskset",
+          "-c",
+          "0",
+          "/usr/bin/python3.12",
+          "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/source/bounded_stage.py",
+          "scorer",
+          "--manifest",
+          "{run_manifest}",
+          "--candidate-output",
+          "{candidate_outputs}",
+          "--verified-receipts",
+          "{verified_receipts}",
+          "--assessment-bundle",
+          "{assessment_bundle}",
+          "--output",
+          "{scores_output}"
+        ],
+        "dependencies": [
+          "python-runtime",
+          "search-adapter",
+          "runtime-library-00",
+          "runtime-library-01",
+          "runtime-library-02",
+          "runtime-library-03",
+          "runtime-library-04",
+          "runtime-library-05"
+        ],
+        "entrypoint_artifact": "bounded-stage",
+        "environment": {
+          "GENETIK_SEARCH_ADAPTER": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/search_adapter",
+          "GENETIK_STUDY_ROOT": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PATH": "/usr/bin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TZ": "UTC"
+        },
+        "executable_artifact": "taskset",
+        "input_roles": [
+          "run_manifest",
+          "candidate_outputs",
+          "verified_receipts",
+          "assessment_bundle"
+        ],
+        "output_roles": [
+          "scores_output"
+        ],
+        "runtime_identity": "CPython 3.12.3, Genetik adapter 6b6b189cd5574a687ad214ff8b290996eb5fb06ddf76d23cdfe3a8bfc751afac, one-core taskset",
+        "version": "study-stage-v1"
+      },
+      "verifier": {
+        "argv": [
+          "/usr/bin/taskset",
+          "-c",
+          "0",
+          "/usr/bin/python3.12",
+          "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/source/bounded_stage.py",
+          "verifier",
+          "--manifest",
+          "{run_manifest}",
+          "--candidate-output",
+          "{candidate_outputs}",
+          "--output",
+          "{verified_receipts}"
+        ],
+        "dependencies": [
+          "python-runtime",
+          "search-adapter",
+          "runtime-library-00",
+          "runtime-library-01",
+          "runtime-library-02",
+          "runtime-library-03",
+          "runtime-library-04",
+          "runtime-library-05"
+        ],
+        "entrypoint_artifact": "bounded-stage",
+        "environment": {
+          "GENETIK_SEARCH_ADAPTER": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/search_adapter",
+          "GENETIK_STUDY_ROOT": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PATH": "/usr/bin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TZ": "UTC"
+        },
+        "executable_artifact": "taskset",
+        "input_roles": [
+          "run_manifest",
+          "candidate_outputs"
+        ],
+        "output_roles": [
+          "verified_receipts"
+        ],
+        "runtime_identity": "CPython 3.12.3, Genetik adapter 6b6b189cd5574a687ad214ff8b290996eb5fb06ddf76d23cdfe3a8bfc751afac, one-core taskset",
+        "version": "study-stage-v1"
+      }
+    }
+  },
+  "pipeline_identity": {
+    "descriptor_sha256": "c101d8a58d1b8a0a894237197357b118533a0999ec55df2f719be6deb2268e02",
+    "stage_argv_sha256": {
+      "aggregator": "bcfd2713b907d5fc313b69395cb0e154f9cdcfbab7fb5880052fc75540d87616",
+      "runner": "563139769826852adcede3a36df61cffc7a0a3e793f81098e24bc71706a569ff",
+      "scorer": "be7e4c5f7adb03dc4721d77ce3c61f4e592aec7e10f1f043d572e00be82c7fa7",
+      "verifier": "538cee90d87b863ba2c0755740a900def79fb9fca57beb20a4e68b474cbd383e"
+    },
+    "stage_entrypoints": {
+      "aggregator": "bounded-stage",
+      "runner": "bounded-stage",
+      "scorer": "bounded-stage",
+      "verifier": "bounded-stage"
+    }
+  },
+  "preflight_qualification": {
+    "expected_control_count": 2,
+    "expected_score_bindings": [
+      {
+        "control_id": "feynman_I_13_12",
+        "method": "ordinary_lm_trace",
+        "run_id": "feynman_I_13_12-202612061",
+        "seed": 202612061
+      },
+      {
+        "control_id": "feynman_I_13_12",
+        "method": "ordinary_lm_trace",
+        "run_id": "feynman_I_13_12-202612062",
+        "seed": 202612062
+      },
+      {
+        "control_id": "feynman_I_13_12",
+        "method": "ordinary_lm_trace",
+        "run_id": "feynman_I_13_12-202612063",
+        "seed": 202612063
+      },
+      {
+        "control_id": "feynman_I_12_11",
+        "method": "ordinary_lm_trace",
+        "run_id": "feynman_I_12_11-202612061",
+        "seed": 202612061
+      },
+      {
+        "control_id": "feynman_I_12_11",
+        "method": "ordinary_lm_trace",
+        "run_id": "feynman_I_12_11-202612062",
+        "seed": 202612062
+      },
+      {
+        "control_id": "feynman_I_12_11",
+        "method": "ordinary_lm_trace",
+        "run_id": "feynman_I_12_11-202612063",
+        "seed": 202612063
+      }
+    ],
+    "expected_score_run_ids": [
+      "feynman_I_13_12-202612061",
+      "feynman_I_13_12-202612062",
+      "feynman_I_13_12-202612063",
+      "feynman_I_12_11-202612061",
+      "feynman_I_12_11-202612062",
+      "feynman_I_12_11-202612063"
+    ],
+    "spec_artifact_id": "synthetic-preflight-spec",
+    "stage_run_ids": {
+      "aggregator": "preflight-aggregator",
+      "runner": "preflight-runner",
+      "scorer": "preflight-scorer",
+      "verifier": "preflight-verifier"
+    }
+  },
+  "program_budget": {
+    "ledger_dir": "/home/karlphillip/.local/state/genetik/research-process-ledgers/missed-law-search-diagnosis-20261206-v1",
+    "max_lifetime_cpu_seconds": 1800,
+    "max_lifetime_invocations": 13,
+    "max_lifetime_wall_seconds": 1800,
+    "program_id": "missed-law-search-diagnosis-20261206-v1"
+  },
+  "protocol_id": "missed-law-search-diagnosis-20261206-v1",
+  "run_matrix": [
+    {
+      "assessment_artifact": "feynman_I_13_12-assessment",
+      "control_id": "feynman_I_13_12",
+      "method": "ordinary_lm_trace",
+      "run_id": "feynman_I_13_12-202612061",
+      "seed": 202612061,
+      "training_artifact": "feynman_I_13_12-training"
+    },
+    {
+      "assessment_artifact": "feynman_I_13_12-assessment",
+      "control_id": "feynman_I_13_12",
+      "method": "ordinary_lm_trace",
+      "run_id": "feynman_I_13_12-202612062",
+      "seed": 202612062,
+      "training_artifact": "feynman_I_13_12-training"
+    },
+    {
+      "assessment_artifact": "feynman_I_13_12-assessment",
+      "control_id": "feynman_I_13_12",
+      "method": "ordinary_lm_trace",
+      "run_id": "feynman_I_13_12-202612063",
+      "seed": 202612063,
+      "training_artifact": "feynman_I_13_12-training"
+    },
+    {
+      "assessment_artifact": "feynman_I_12_11-assessment",
+      "control_id": "feynman_I_12_11",
+      "method": "ordinary_lm_trace",
+      "run_id": "feynman_I_12_11-202612061",
+      "seed": 202612061,
+      "training_artifact": "feynman_I_12_11-training"
+    },
+    {
+      "assessment_artifact": "feynman_I_12_11-assessment",
+      "control_id": "feynman_I_12_11",
+      "method": "ordinary_lm_trace",
+      "run_id": "feynman_I_12_11-202612062",
+      "seed": 202612062,
+      "training_artifact": "feynman_I_12_11-training"
+    },
+    {
+      "assessment_artifact": "feynman_I_12_11-assessment",
+      "control_id": "feynman_I_12_11",
+      "method": "ordinary_lm_trace",
+      "run_id": "feynman_I_12_11-202612063",
+      "seed": 202612063,
+      "training_artifact": "feynman_I_12_11-training"
+    }
+  ],
+  "runs": [
+    {
+      "max_cpu_seconds": 117,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 117,
+      "phase_id": "preflight",
+      "run_id": "preflight-runner",
+      "slot_bindings": {
+        "run_manifest": {
+          "kind": "controller_file",
+          "path": "inputs/preflight-runner.json"
+        }
+      },
+      "stage_id": "runner",
+      "stdin_artifact": null
+    },
+    {
+      "max_cpu_seconds": 20,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 30,
+      "phase_id": "preflight",
+      "run_id": "preflight-verifier",
+      "slot_bindings": {
+        "candidate_outputs": {
+          "kind": "run_output",
+          "run_id": "preflight-runner",
+          "slot": "candidate_outputs"
+        },
+        "run_manifest": {
+          "kind": "controller_file",
+          "path": "inputs/preflight-verifier.json"
+        }
+      },
+      "stage_id": "verifier",
+      "stdin_artifact": null
+    },
+    {
+      "max_cpu_seconds": 20,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 30,
+      "phase_id": "preflight",
+      "run_id": "preflight-scorer",
+      "slot_bindings": {
+        "assessment_bundle": {
+          "kind": "controller_file",
+          "path": "inputs/preflight-assessment.json"
+        },
+        "candidate_outputs": {
+          "kind": "run_output",
+          "run_id": "preflight-runner",
+          "slot": "candidate_outputs"
+        },
+        "run_manifest": {
+          "kind": "controller_file",
+          "path": "inputs/preflight-scorer.json"
+        },
+        "verified_receipts": {
+          "kind": "run_output",
+          "run_id": "preflight-verifier",
+          "slot": "verified_receipts"
+        }
+      },
+      "stage_id": "scorer",
+      "stdin_artifact": null
+    },
+    {
+      "max_cpu_seconds": 20,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 30,
+      "phase_id": "preflight",
+      "run_id": "preflight-aggregator",
+      "slot_bindings": {
+        "run_manifest": {
+          "kind": "controller_file",
+          "path": "inputs/preflight-aggregator.json"
+        },
+        "scores_input": {
+          "kind": "run_output",
+          "run_id": "preflight-scorer",
+          "slot": "scores_output"
+        }
+      },
+      "stage_id": "aggregator",
+      "stdin_artifact": null
+    },
+    {
+      "max_cpu_seconds": 117,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 117,
+      "phase_id": "campaign",
+      "run_id": "feynman_I_13_12-202612061",
+      "slot_bindings": {
+        "run_manifest": {
+          "artifact_id": "config-feynman_I_13_12-202612061",
+          "kind": "artifact"
+        }
+      },
+      "stage_id": "runner",
+      "stdin_artifact": null
+    },
+    {
+      "max_cpu_seconds": 117,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 117,
+      "phase_id": "campaign",
+      "run_id": "feynman_I_13_12-202612062",
+      "slot_bindings": {
+        "run_manifest": {
+          "artifact_id": "config-feynman_I_13_12-202612062",
+          "kind": "artifact"
+        }
+      },
+      "stage_id": "runner",
+      "stdin_artifact": null
+    },
+    {
+      "max_cpu_seconds": 117,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 117,
+      "phase_id": "campaign",
+      "run_id": "feynman_I_13_12-202612063",
+      "slot_bindings": {
+        "run_manifest": {
+          "artifact_id": "config-feynman_I_13_12-202612063",
+          "kind": "artifact"
+        }
+      },
+      "stage_id": "runner",
+      "stdin_artifact": null
+    },
+    {
+      "max_cpu_seconds": 117,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 117,
+      "phase_id": "campaign",
+      "run_id": "feynman_I_12_11-202612061",
+      "slot_bindings": {
+        "run_manifest": {
+          "artifact_id": "config-feynman_I_12_11-202612061",
+          "kind": "artifact"
+        }
+      },
+      "stage_id": "runner",
+      "stdin_artifact": null
+    },
+    {
+      "max_cpu_seconds": 117,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 117,
+      "phase_id": "campaign",
+      "run_id": "feynman_I_12_11-202612062",
+      "slot_bindings": {
+        "run_manifest": {
+          "artifact_id": "config-feynman_I_12_11-202612062",
+          "kind": "artifact"
+        }
+      },
+      "stage_id": "runner",
+      "stdin_artifact": null
+    },
+    {
+      "max_cpu_seconds": 117,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 117,
+      "phase_id": "campaign",
+      "run_id": "feynman_I_12_11-202612063",
+      "slot_bindings": {
+        "run_manifest": {
+          "artifact_id": "config-feynman_I_12_11-202612063",
+          "kind": "artifact"
+        }
+      },
+      "stage_id": "runner",
+      "stdin_artifact": null
+    },
+    {
+      "max_cpu_seconds": 60,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 90,
+      "phase_id": "verification",
+      "run_id": "campaign-verifier",
+      "slot_bindings": {
+        "candidate_outputs": [
+          {
+            "kind": "run_output",
+            "run_id": "feynman_I_13_12-202612061",
+            "slot": "candidate_outputs"
+          },
+          {
+            "kind": "run_output",
+            "run_id": "feynman_I_13_12-202612062",
+            "slot": "candidate_outputs"
+          },
+          {
+            "kind": "run_output",
+            "run_id": "feynman_I_13_12-202612063",
+            "slot": "candidate_outputs"
+          },
+          {
+            "kind": "run_output",
+            "run_id": "feynman_I_12_11-202612061",
+            "slot": "candidate_outputs"
+          },
+          {
+            "kind": "run_output",
+            "run_id": "feynman_I_12_11-202612062",
+            "slot": "candidate_outputs"
+          },
+          {
+            "kind": "run_output",
+            "run_id": "feynman_I_12_11-202612063",
+            "slot": "candidate_outputs"
+          }
+        ],
+        "run_manifest": {
+          "artifact_id": "manifest-verify",
+          "kind": "artifact"
+        }
+      },
+      "stage_id": "verifier",
+      "stdin_artifact": null
+    },
+    {
+      "max_cpu_seconds": 117,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 180,
+      "phase_id": "scoring",
+      "run_id": "campaign-scorer-all",
+      "slot_bindings": {
+        "assessment_bundle": {
+          "artifact_id": "assessment-bundle",
+          "kind": "artifact"
+        },
+        "candidate_outputs": [
+          {
+            "kind": "run_output",
+            "run_id": "feynman_I_13_12-202612061",
+            "slot": "candidate_outputs"
+          },
+          {
+            "kind": "run_output",
+            "run_id": "feynman_I_13_12-202612062",
+            "slot": "candidate_outputs"
+          },
+          {
+            "kind": "run_output",
+            "run_id": "feynman_I_13_12-202612063",
+            "slot": "candidate_outputs"
+          },
+          {
+            "kind": "run_output",
+            "run_id": "feynman_I_12_11-202612061",
+            "slot": "candidate_outputs"
+          },
+          {
+            "kind": "run_output",
+            "run_id": "feynman_I_12_11-202612062",
+            "slot": "candidate_outputs"
+          },
+          {
+            "kind": "run_output",
+            "run_id": "feynman_I_12_11-202612063",
+            "slot": "candidate_outputs"
+          }
+        ],
+        "run_manifest": {
+          "artifact_id": "manifest-score-all",
+          "kind": "artifact"
+        },
+        "verified_receipts": {
+          "kind": "run_output",
+          "run_id": "campaign-verifier",
+          "slot": "verified_receipts"
+        }
+      },
+      "stage_id": "scorer",
+      "stdin_artifact": null
+    },
+    {
+      "max_cpu_seconds": 20,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 30,
+      "phase_id": "aggregation",
+      "run_id": "campaign-aggregator",
+      "slot_bindings": {
+        "run_manifest": {
+          "artifact_id": "manifest-aggregate",
+          "kind": "artifact"
+        },
+        "scores_input": {
+          "kind": "run_output",
+          "run_id": "campaign-scorer-all",
+          "slot": "scores_output"
+        }
+      },
+      "stage_id": "aggregator",
+      "stdin_artifact": null
+    }
+  ],
+  "schema": 1,
+  "source_commit": "a877a41b9ec34dc8c2e8d7509f2283c1545a569f",
+  "study_plan": {
+    "assessment": {
+      "accurate_lost_candidate": "screen all saved observations with finite training score and normalized training RMSE <= 1e-3, plus every symbolic match; independent held-out score after selection freeze",
+      "heldout": "score frozen public-API winner after all six winners frozen; RMSE/max(1,RMS(training y)) <= 1e-6",
+      "pareto": "not configured by the ordinary prediction-loss search; report not applicable",
+      "subtrees": "search each captured pre-fit and post-fit expression for predeclared law constituents; exact match separately from whole-law match",
+      "unknown_policy": "a missing trace row or inconclusive symbolic/domain result remains unknown",
+      "whole_law": "exact symbolic equivalence after algebraic rearrangement and only if all candidate source divisors are certified nonzero over [1,5]^5"
+    },
+    "base_sha": "a877a41b9ec34dc8c2e8d7509f2283c1545a569f",
+    "capture": {
+      "hook": "RefinementDiagnostics::trace on ConstantRefinement::prepare plus SymbolicRegressionConfig::generationSnapshot",
+      "record_fields": [
+        "generation",
+        "elapsed_seconds",
+        "pre_fit_expression",
+        "pre_fit_training_fitness",
+        "post_fit_expression",
+        "post_fit_training_fitness",
+        "fit_completed"
+      ],
+      "snapshot": "fsync append of committed population at each generation plus atomic latest.json",
+      "trace_max_records_per_run": 1000000,
+      "trace_output": "line-oriented JSON, write-through system call; dropped records explicitly counted"
+    },
+    "configuration": {
+      "LM_iterations": 64,
+      "LM_jacobian_evaluations": 64,
+      "LM_loss_tolerance": 1e-24,
+      "LM_mathematical_operations": 1000000,
+      "LM_objective_evaluations": 64,
+      "candidate_evaluation_limit": 18446744073709551615,
+      "continuous_literals": {
+        "probability": 1.0,
+        "range": [
+          -8,
+          8
+        ]
+      },
+      "crossover_rate": 0.9,
+      "elites": 2,
+      "entrypoint": "public symbolicRegression",
+      "fit_bounds": [
+        -8,
+        8
+      ],
+      "fit_initial_step": 1.0,
+      "fit_loss_attempts": 64,
+      "fit_minimum_step": 1e-06,
+      "fit_proposals": 2048,
+      "fit_sweeps": 32,
+      "fitter": "ordinary serial Levenberg-Marquardt",
+      "initial_max_depth": 8,
+      "internal_graceful_stop_seconds": 110,
+      "max_abs_constant": 8,
+      "max_depth": 8,
+      "max_generation_attempts": 4294967295,
+      "max_nodes": 25,
+      "mutation_max_depth": 8,
+      "mutation_rate": 0.35,
+      "operators": [
+        "+",
+        "-",
+        "*",
+        "/",
+        "sin"
+      ],
+      "population": 128,
+      "rank_tolerance": 1e-10,
+      "selection": "ordinary PredictionLoss ordering and best-seen candidate; fitting does not select over candidates",
+      "training_loss_attempt_limit": 18446744073709551615
+    },
+    "existing_inputs": {
+      "anonymous_columns": [
+        "x0",
+        "x1",
+        "x2",
+        "x3",
+        "x4"
+      ],
+      "heldout_rows": 2048,
+      "heldout_sha256": {
+        "feynman_I_12_11": "46bf3cd4cca579214b99e937f0e7bbe8477d0475f32d932ab348f36b20328227",
+        "feynman_I_13_12": "5fee8d10a77558cb07c1ba567369c7aa62e1af80ad755def8271ec0cb9b421f6"
+      },
+      "search_receives_training_only": true,
+      "shared_frozen_split": true,
+      "source_study": "research/pmlb_external_discovery_20261206",
+      "training_rows": 512,
+      "training_sha256": {
+        "feynman_I_12_11": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb",
+        "feynman_I_13_12": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321"
+      }
+    },
+    "recommendation_basis": "earliest verified whole-law stage or strongest partial expression observed; compare accuracy, validity, training scores, retained population and final winner; no production defaults change",
+    "resources": {
+      "MKL_NUM_THREADS": 1,
+      "OMP_NUM_THREADS": 1,
+      "OPENBLAS_NUM_THREADS": 1,
+      "bounded_supervisor_reserve_seconds": 3,
+      "bounded_worker_wall_seconds": 117,
+      "max_address_space_bytes": 536870912,
+      "outer_elapsed_seconds_per_target_search_including_startup": 120,
+      "qualification_and_scoring_costs_separate_from_target_search_budget": true,
+      "single_core": 0,
+      "target_max_elapsed_seconds": 720
+    },
+    "run_order": [
+      {
+        "run_id": "feynman_I_13_12-202612061",
+        "seed": 202612061,
+        "task": "feynman_I_13_12"
+      },
+      {
+        "run_id": "feynman_I_13_12-202612062",
+        "seed": 202612062,
+        "task": "feynman_I_13_12"
+      },
+      {
+        "run_id": "feynman_I_13_12-202612063",
+        "seed": 202612063,
+        "task": "feynman_I_13_12"
+      },
+      {
+        "run_id": "feynman_I_12_11-202612061",
+        "seed": 202612061,
+        "task": "feynman_I_12_11"
+      },
+      {
+        "run_id": "feynman_I_12_11-202612062",
+        "seed": 202612062,
+        "task": "feynman_I_12_11"
+      },
+      {
+        "run_id": "feynman_I_12_11-202612063",
+        "seed": 202612063,
+        "task": "feynman_I_12_11"
+      }
+    ],
+    "search_retry_policy": "none; every scheduled run remains recorded, including missing exports and timeouts",
+    "seeds": [
+      202612061,
+      202612062,
+      202612063
+    ],
+    "source_commit": "a877a41b9ec34dc8c2e8d7509f2283c1545a569f",
+    "study": "ordinary Genetik search diagnosis for the two misses in PR #109",
+    "target_search_slots": 6,
+    "task_order": [
+      "feynman_I_13_12",
+      "feynman_I_12_11"
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "base_sha": "a877a41b9ec34dc8c2e8d7509f2283c1545a569f",
+  "freeze_record_created_before_target_execution": true,
+  "heldout_sha256": {
+    "feynman_I_12_11": "46bf3cd4cca579214b99e937f0e7bbe8477d0475f32d932ab348f36b20328227",
+    "feynman_I_13_12": "5fee8d10a77558cb07c1ba567369c7aa62e1af80ad755def8271ec0cb9b421f6"
+  },
+  "plan_sha256": "c445c5045576836c8334ab7e49c3946133d3c50bf4d9ec24eca2f4aba1bd10d6",
+  "preflight_spec_sha256": "aaee3f12043e817bdea68ef14e17514589772a92cbaf433c1f62021a383fc299",
+  "protocol_sha256": "91d653d29f70fb38e276f5d2ba247d10bc2b459083b4d7d399131644d764eb59",
+  "target_max_worker_seconds": 702,
+  "target_runs": [
+    {
+      "assessment_artifact": "feynman_I_13_12-assessment",
+      "control_id": "feynman_I_13_12",
+      "method": "ordinary_lm_trace",
+      "run_id": "feynman_I_13_12-202612061",
+      "seed": 202612061,
+      "training_artifact": "feynman_I_13_12-training"
+    },
+    {
+      "assessment_artifact": "feynman_I_13_12-assessment",
+      "control_id": "feynman_I_13_12",
+      "method": "ordinary_lm_trace",
+      "run_id": "feynman_I_13_12-202612062",
+      "seed": 202612062,
+      "training_artifact": "feynman_I_13_12-training"
+    },
+    {
+      "assessment_artifact": "feynman_I_13_12-assessment",
+      "control_id": "feynman_I_13_12",
+      "method": "ordinary_lm_trace",
+      "run_id": "feynman_I_13_12-202612063",
+      "seed": 202612063,
+      "training_artifact": "feynman_I_13_12-training"
+    },
+    {
+      "assessment_artifact": "feynman_I_12_11-assessment",
+      "control_id": "feynman_I_12_11",
+      "method": "ordinary_lm_trace",
+      "run_id": "feynman_I_12_11-202612061",
+      "seed": 202612061,
+      "training_artifact": "feynman_I_12_11-training"
+    },
+    {
+      "assessment_artifact": "feynman_I_12_11-assessment",
+      "control_id": "feynman_I_12_11",
+      "method": "ordinary_lm_trace",
+      "run_id": "feynman_I_12_11-202612062",
+      "seed": 202612062,
+      "training_artifact": "feynman_I_12_11-training"
+    },
+    {
+      "assessment_artifact": "feynman_I_12_11-assessment",
+      "control_id": "feynman_I_12_11",
+      "method": "ordinary_lm_trace",
+      "run_id": "feynman_I_12_11-202612063",
+      "seed": 202612063,
+      "training_artifact": "feynman_I_12_11-training"
+    }
+  ],
+  "target_slots": 6,
+  "target_supervisor_reserve_seconds": 18,
+  "training_sha256": {
+    "feynman_I_12_11": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb",
+    "feynman_I_13_12": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321"
+  }
+}

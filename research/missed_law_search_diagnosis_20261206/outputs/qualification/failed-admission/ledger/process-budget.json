@@ -1,0 +1,17 @@
+{
+  "accounting_scope": "program_lifetime",
+  "cpu_seconds_charged": 3.270748,
+  "event_count": 3,
+  "frozen_protocol_sha256": "91d653d29f70fb38e276f5d2ba247d10bc2b459083b4d7d399131644d764eb59",
+  "invocations_reserved": 1,
+  "kind": "bounded_program_ledger",
+  "ledger_head": "af96ca87081e5831c054eb24c8788d2eb441d1ac912331cb806b6fab5f65bbc1",
+  "max_lifetime_cpu_seconds": 1800,
+  "max_lifetime_invocations": 13,
+  "max_lifetime_wall_seconds": 1800,
+  "pending": null,
+  "program_id": "missed-law-search-diagnosis-20261206-v1",
+  "qualification_status": "preflight_pending",
+  "schema": 1,
+  "wall_seconds_charged": 3.457821400021203
+}

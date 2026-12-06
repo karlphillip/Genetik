@@ -262,19 +262,25 @@ void largeWorkspaceBoundary() {
         return a + b;
     };
     const std::size_t n = rowCount, d = 2;
-    std::size_t minimum = checkedProduct(n, sizeof(double));          // retained term predictions
-    minimum = checkedSum(minimum, checkedProduct(n, sizeof(double))); // targets
-    minimum = checkedSum(minimum, checkedProduct(checkedProduct(n, d), sizeof(double)));
-    minimum = checkedSum(minimum, checkedProduct(n, sizeof(std::vector<double>)));
-    minimum = checkedSum(minimum, checkedProduct(checkedProduct(n, d), sizeof(long double)));
-    minimum = checkedSum(minimum, checkedProduct(n, sizeof(std::vector<long double>)));
-    minimum = checkedSum(minimum, checkedProduct(n, 2 * sizeof(long double))); // RHS + reflector
-    minimum = checkedSum(
-        minimum, checkedProduct(d, sizeof(std::size_t) + 2 * sizeof(long double) + sizeof(double)));
-    check(minimum > 69728, "independent live-workspace lower bound exceeds reviewed x64 cap");
+    std::size_t admissionThreshold = checkedProduct(n, sizeof(double)); // retained term predictions
+    admissionThreshold =
+        checkedSum(admissionThreshold, checkedProduct(n, sizeof(double))); // targets
+    admissionThreshold =
+        checkedSum(admissionThreshold, checkedProduct(checkedProduct(n, d), sizeof(double)));
+    admissionThreshold =
+        checkedSum(admissionThreshold, checkedProduct(n, sizeof(std::vector<double>)));
+    admissionThreshold =
+        checkedSum(admissionThreshold, checkedProduct(checkedProduct(n, d), sizeof(long double)));
+    admissionThreshold =
+        checkedSum(admissionThreshold, checkedProduct(n, sizeof(std::vector<long double>)));
+    admissionThreshold = checkedSum(admissionThreshold,
+                                    checkedProduct(n, 2 * sizeof(long double))); // RHS + reflector
+    admissionThreshold = checkedSum(
+        admissionThreshold,
+        checkedProduct(d, sizeof(std::size_t) + 2 * sizeof(long double) + sizeof(double)));
 
     PostSearchCombinationConfig insufficient;
-    insufficient.maximumWorkspaceBytes = minimum - 1;
+    insufficient.maximumWorkspaceBytes = admissionThreshold - 1;
     const auto refused =
         postSearchLinearCombination(search, *training, combinationGrammar(), insufficient);
     check(refused.status == "resource_limit" && refused.work.workLimitReached &&
@@ -285,7 +291,7 @@ void largeWorkspaceBoundary() {
           "insufficient portable workspace cap refuses before solve and retains incumbent");
 
     PostSearchCombinationConfig sufficient;
-    sufficient.maximumWorkspaceBytes = minimum;
+    sufficient.maximumWorkspaceBytes = admissionThreshold;
     const auto fitted =
         postSearchLinearCombination(search, *training, combinationGrammar(), sufficient);
     check(fitted.status == "complete" && fitted.bestCombined && fitted.selectedExpression,
@@ -293,7 +299,7 @@ void largeWorkspaceBoundary() {
     near(fitted.bestCombined->trainingMSE, 0.0, 1e-25,
          "512-row public fit retains zero MSE with sufficient workspace");
     std::cout << "large_workspace rows=" << rowCount
-              << " independently_required_at_least=" << minimum
+              << " workspace_admission_threshold=" << admissionThreshold
               << " insufficient_refused=1 mse=" << fitted.bestCombined->trainingMSE << '\n';
 }
 

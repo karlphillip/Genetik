@@ -1,0 +1,9 @@
+run_id,task,api_status,selected_unchanged,incumbent_nodes,selected_nodes,incumbent_normalized_rmse,selected_normalized_rmse,paired_normalized_rmse_change,recovery,source_divisor_status,source_divisor_count,work_units,cpu_seconds,resource_stop,pair_limit_reached
+A-202612701,A,pair_limit,True,27,27,5.1281241443995654e-08,5.1281241443995654e-08,0.0,retained,valid_proven,0,318429,0.08419,False,True
+A-202612702,A,complete,True,28,28,6.901554564634987e-08,6.901554564634987e-08,0.0,retained,valid_proven,0,234274,0.061278,False,False
+A-202612703,A,complete,True,23,23,1.0696355135127952e-07,1.0696355135127952e-07,0.0,retained,valid_proven,0,250389,0.065547,False,False
+A-202612704,A,complete,True,27,27,8.629128584453101e-08,8.629128584453101e-08,0.0,retained,valid_proven,0,255512,0.066837,False,False
+B-202612711,B,complete,True,18,18,4.2655002419360044e-08,4.2655002419360044e-08,0.0,retained,valid_proven,0,172449,0.046018,False,False
+B-202612712,B,complete,True,18,18,7.308112835583145e-07,7.308112835583145e-07,0.0,retained,valid_proven,3,112391,0.029468,False,False
+B-202612713,B,complete,True,24,24,1.9047076148801546e-08,1.9047076148801546e-08,0.0,retained,valid_proven,0,161574,0.04394,False,False
+B-202612714,B,complete,True,18,18,9.694377449024915e-07,9.694377449024915e-07,0.0,retained,valid_proven,1,207500,0.05614,False,False

@@ -1,0 +1,10 @@
+{
+  "all_selected_expressions_equal_incumbents": true,
+  "calls": 8,
+  "evolutionary_searches": 0,
+  "frozen_before_heldout_scoring": true,
+  "heldout_rows_not_used_for_selection": true,
+  "pool_count": 8,
+  "sha256": "0f58771d53ae6594d2e5cea1f5da1e5b5e31c37fe34a52eaa4f59eb83778cb5d",
+  "target_selection_file": "research/pr107_postsearch_retrospective_20261206/target-selections.tsv"
+}

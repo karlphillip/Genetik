@@ -1,0 +1,1 @@
+{"expression": "(x0 + x0) + 1.0", "reproduced_public_predictions": true, "independent_training_mse": 0.0}

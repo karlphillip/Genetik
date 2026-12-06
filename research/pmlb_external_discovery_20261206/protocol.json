@@ -1,0 +1,129 @@
+{
+  "study": "prospective external symbolic-equation discovery comparison",
+  "status": "qualified and frozen before target searches",
+  "base_sha": "12335a850f83473b9095568a62977b92c7ddf2e6",
+  "datasets": [
+    "feynman_I_12_1",
+    "feynman_I_13_12",
+    "feynman_I_12_11"
+  ],
+  "dataset_source": {
+    "repository": "https://github.com/EpistasisLab/pmlb",
+    "snapshot_commit": "7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68",
+    "file_hashes_are_sha256_of_pinned_git_lfs_payloads": true
+  },
+  "split": {
+    "selection": "SHA-256 rank of source row index using dataset name, split seed, and index; first 512 training, next 2048 held-out; preserve source order within each split",
+    "split_seed": 2026120606,
+    "training_rows_per_task": 512,
+    "heldout_rows_per_task": 2048,
+    "disjoint": true,
+    "shared_by_all_frameworks_and_seeds": true,
+    "input_columns": "anonymous x0..xN-1; target y",
+    "search_and_fit_access": "training CSV only; no reference equations, original semantic column names, or held-out rows"
+  },
+  "operators": ["+", "-", "*", "/", "sin"],
+  "seeds": [202612061, 202612062, 202612063],
+  "paired_seeds_shared_across_tasks_and_frameworks": true,
+  "task_order": ["feynman_I_12_1", "feynman_I_13_12", "feynman_I_12_11"],
+  "run_order": "For each task in task_order, run seed 202612061 in Genetik/PySR/PyOperon order, seed 202612062 in PySR/PyOperon/Genetik order, and seed 202612063 in PyOperon/Genetik/PySR order.",
+  "target_search_slots": 27,
+  "configuration": {
+    "common_resources": {
+      "cpu_affinity": [0],
+      "outer_wall_seconds_per_search_including_startup": 120,
+      "maximum_target_search_wall_seconds": 3240,
+      "memory_cap_gib_from_qualified_runner": 6,
+      "OMP_NUM_THREADS": 1,
+      "OPENBLAS_NUM_THREADS": 1,
+      "MKL_NUM_THREADS": 1,
+      "retry_policy": "none; each scheduled slot is recorded once, including timeout, failure, and missing export"
+    },
+    "Genetik": {
+      "method": "ordinary symbolicRegression with ordinary Levenberg-Marquardt constant fitting",
+      "population": 128,
+      "maximum_nodes": 25,
+      "maximum_depth": 8,
+      "continuous_literal_range": [-8, 8],
+      "continuous_probability": 1.0,
+      "initial_max_depth": 8,
+      "mutation_max_depth": 8,
+      "fit_coefficient_bounds": [-8, 8],
+      "fit_loss_attempts": 64,
+      "fit_sweeps": 32,
+      "fit_proposals": 2048,
+      "LM_iterations": 64,
+      "LM_objective_evaluations": 64,
+      "LM_jacobian_evaluations": 64,
+      "LM_arithmetic_operations": 1000000,
+      "internal_graceful_stop_seconds": 110,
+      "selection": "ordinary public API best candidate by its training fitness"
+    },
+    "PySR": {
+      "version": "2.7.2",
+      "SymbolicRegression_jl": "2.7.2",
+      "Julia": "1.10.3",
+      "binary_operators": ["+", "-", "*", "/"],
+      "unary_operators": ["sin"],
+      "maximum_size": 25,
+      "maximum_depth": 8,
+      "populations": 1,
+      "population_size": 64,
+      "loss": "L2DistLoss; linear scale",
+      "constant_optimizer": "BFGS",
+      "optimizer_restarts": 2,
+      "optimizer_function_call_limit": 10000,
+      "constant_optimization_probability": 0.14,
+      "parallelism": "serial",
+      "deterministic": true,
+      "internal_timeout_seconds": 110,
+      "selection": "minimum native training loss, then lower complexity, then lexical equation"
+    },
+    "PyOperon": {
+      "version": "0.6.2",
+      "core_commit": "fad10f087c592812b1a9ecfabce669f37bf459f7",
+      "allowed_symbols": ["add", "sub", "mul", "div", "sin", "constant", "variable"],
+      "population_size": 128,
+      "pool_size": 128,
+      "generations": 1000000,
+      "maximum_evaluations": 1000000000,
+      "maximum_length": 25,
+      "maximum_depth": 8,
+      "initialization_maximum_length": 10,
+      "initialization_maximum_depth": 5,
+      "objectives": ["c2"],
+      "model_selection": "mean_squared_error",
+      "constant_optimizer": "LM; 10 iterations",
+      "local_search_probability": 1.0,
+      "lamarckian_probability": 1.0,
+      "model_scale_term": false,
+      "model_intercept_term": false,
+      "native_max_time_seconds": 110,
+      "threads": 1,
+      "selection": "minimum training MSE, then length, then lexical normalized expression"
+    }
+  },
+  "qualification": {
+    "synthetic_input_count": 5,
+    "synthetic_training_rows": 96,
+    "successful_exports_independently_parsed_and_scored": 3,
+    "short_deadline_capture_probes": 3,
+    "qualification_time_and_cpu_are_separate_from_target_search_budget": true,
+    "probe_cap_seconds": 0.25
+  },
+  "selection": {
+    "per_search": "framework adapter's frozen training-only selection rule",
+    "per_task_framework_winner_across_seeds": "minimum independently recomputed training MSE; then fewer nodes; then lexical equation; then lower seed",
+    "training_export_validation": "parse equation, evaluate all training rows, require finite predictions, compare to framework public prediction vector when provided",
+    "heldout_access": "only after outputs/selection-freeze.json hashes all 27 records, training verification rows, and selected winners"
+  },
+  "scoring": {
+    "primary_recovery": "held-out RMSE / max(1, RMS(training targets)) <= 1e-6",
+    "continuous_error": "held-out RMSE and normalized RMSE reported independently of recovery",
+    "expression_size": "one per variable or numeric literal, one per operator; signed numeric literal counts as one terminal",
+    "symbolic_equivalence": "compare to the published PMLB law after selection freeze; report proved, disproved, or undecidable separately from numerical recovery",
+    "source_domain": "published variable intervals; preserve each original source-level division; report valid, invalid, or uncertain conservatively",
+    "model_selection": "training rows only; held-out scoring begins only after the selected-winner freeze"
+  },
+  "production_defaults": "unchanged"
+}

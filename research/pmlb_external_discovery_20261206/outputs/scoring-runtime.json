@@ -1,0 +1,13 @@
+{
+  "child_system_cpu_seconds": 0.287806,
+  "child_user_cpu_seconds": 19.802278,
+  "command": [
+    "taskset",
+    "-c",
+    "0",
+    "python3",
+    "research/pmlb_external_discovery_20261206/source/score_frozen_results.py"
+  ],
+  "elapsed_seconds": 26.86496321496088,
+  "stdout": "{\"heldout_csv_sha256\": {\"inputs/splits/feynman_I_12_1-heldout.csv\": \"78e9a40b42541457f6051218730326e5a2557238f98a842edda710d4380d4001\", \"inputs/splits/feynman_I_12_11-heldout.csv\": \"46bf3cd4cca579214b99e937f0e7bbe8477d0475f32d932ab348f36b20328227\", \"inputs/splits/feynman_I_13_12-heldout.csv\": \"5fee8d10a77558cb07c1ba567369c7aa62e1af80ad755def8271ec0cb9b421f6\"}, \"heldout_rows_per_task\": {\"feynman_I_12_1\": 2048, \"feynman_I_12_11\": 2048, \"feynman_I_13_12\": 2048}, \"scores_sha256\": \"d6472213bba8424cf55dc2d10e23eaef5c91a322bf04f6758b7708f8cb1b561c\", \"selection_freeze_sha256\": \"179d3bc3672207c47ff2235dc890086bec4f5f346fa807e07c2675cd4f0989b7\", \"stage\": \"held-out scoring after training-only selection freeze\", \"target_slots_scored\": 27, \"winner_rows\": 9, \"winner_scorecard_sha256\": \"b6300b6be779bac46a12f2647e6220a9bc1a18c541b5319150d33778f5709b0f\"}"
+}

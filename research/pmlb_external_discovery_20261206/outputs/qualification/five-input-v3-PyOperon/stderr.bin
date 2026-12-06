@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/source/run_operon.py", line 8, in <module>
+    t=time.monotonic();import pyoperon.sklearn as operon_sklearn
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'pyoperon'

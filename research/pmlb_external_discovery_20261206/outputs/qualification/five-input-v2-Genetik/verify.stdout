@@ -1,0 +1,1 @@
+{"expression": "(1.0 + (2.0 * x0))", "reproduced_public_predictions": "independent expression parsed and scored", "independent_training_mse": 0.0}

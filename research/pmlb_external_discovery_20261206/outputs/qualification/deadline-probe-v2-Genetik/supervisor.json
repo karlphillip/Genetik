@@ -1,0 +1,30 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "0",
+    "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/out/pmlb-discovery-genetik",
+    "730001",
+    "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/inputs/synthetic-five-input.csv",
+    "110"
+  ],
+  "cwd": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206",
+  "cpu_affinity": [
+    0
+  ],
+  "worker_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "wall_cap_seconds": 0.25,
+  "memory_cap_gib": 6.0,
+  "outcome": "wall_timeout",
+  "exit_code": -15,
+  "wall_seconds": 0.2735129890497774,
+  "cpu_seconds": 0.22,
+  "peak_rss_gib": 0.0043487548828125,
+  "peak_process_threads": 2,
+  "stdout": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/outputs/qualification/deadline-probe-v2-Genetik/stdout.bin",
+  "stderr": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/outputs/qualification/deadline-probe-v2-Genetik/stderr.bin"
+}

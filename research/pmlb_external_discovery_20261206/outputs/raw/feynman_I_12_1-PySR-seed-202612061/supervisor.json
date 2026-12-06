@@ -1,0 +1,38 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "0",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/pysr/bin/python",
+    "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/source/run_pysr.py",
+    "--seed",
+    "202612061",
+    "--task",
+    "feynman_I_12_1",
+    "--train",
+    "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/inputs/splits/feynman_I_12_1-training.csv",
+    "--output",
+    "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/outputs/raw/feynman_I_12_1-PySR-seed-202612061/adapter.json",
+    "--seconds",
+    "110"
+  ],
+  "cwd": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206",
+  "cpu_affinity": [
+    0
+  ],
+  "worker_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "wall_cap_seconds": 120.0,
+  "memory_cap_gib": 6.0,
+  "outcome": "wall_timeout",
+  "exit_code": -15,
+  "wall_seconds": 120.27236855798401,
+  "cpu_seconds": 91.0,
+  "peak_rss_gib": 0.8558273315429688,
+  "peak_process_threads": 3,
+  "stdout": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/outputs/raw/feynman_I_12_1-PySR-seed-202612061/stdout.bin",
+  "stderr": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/outputs/raw/feynman_I_12_1-PySR-seed-202612061/stderr.bin"
+}

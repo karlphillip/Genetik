@@ -1,0 +1,19 @@
+{
+  "heldout_files_read": false,
+  "run_records_sha256": "aec03c0253c424b3bf05c40aa7b24a42d2f3348f9fad0ccedf3dc6e3f1534dde",
+  "selected_winners_sha256": "98fb55c8f8bc2c886607917148adecebb61a9b348a19c2e03f197775b05ba50e",
+  "stage": "training-only model selections frozen before independent held-out scoring",
+  "target_slots": 27,
+  "task_framework_selections": 9,
+  "training_csv_sha256": {
+    "inputs/splits/feynman_I_12_1-training.csv": "d73de3027b0ca8d464cfa9004d4fe1960199251de0524accfc285a7214b147a1",
+    "inputs/splits/feynman_I_12_11-training.csv": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb",
+    "inputs/splits/feynman_I_13_12-training.csv": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321"
+  },
+  "training_row_counts": {
+    "inputs/splits/feynman_I_12_1-training.csv": 512,
+    "inputs/splits/feynman_I_12_11-training.csv": 512,
+    "inputs/splits/feynman_I_13_12-training.csv": 512
+  },
+  "training_verification_sha256": "3f8a7ec7dd1f32a0195b54b31a3f368fa741fba214203a08c8b41686e73a1d9d"
+}

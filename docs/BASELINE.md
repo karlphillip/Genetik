@@ -1494,16 +1494,3 @@ choosing an already scored model adds no fitting or prediction work. Synthetic
 regressions cover exhaustion before any valid model, exhaustion after two valid
 models, and normal completion, with independently recomputed expression scores.
 See `CONSTRUCTIVE_RATIONAL_REGRESSION.md`.
-
-## Residual-guided additive proposals (2026-12)
-
-Scalar `symbolicRegression` has an opt-in residual proposal policy that builds
-`f + c*g` from an ordinary-grammar subtree `g` and fits only the new
-coefficient against training rows. It retains the parent and routes admissible
-complete expressions through ordinary grammar checks, checked scoring and
-selection. The fit shares the search training-loss allowance. Disabled mode
-preserves the base initializer and RNG draw sequence. Checkpointed scalar
-mathematics runs reject the opt-in until their identity can capture the added
-state. The synthetic mechanism cases and prospective two-task comparison are
-retained at `RESIDUAL_ADDITIVE_PROPOSALS.md` and
-`research/residual_additive_proposal_20261205/`.

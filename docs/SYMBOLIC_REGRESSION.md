@@ -78,32 +78,6 @@ Mutation selects a uniform root/leaf and generates a new subtree using the mutat
 
 VariationStatistics records attempted initializations, mutation/crossover proposals, structural rejections, separate fallback counts and actual expression changes (including constant changes). Crossover proposals count pairs, changes count children. Counts and consumed draws are not refunded if later preparation/evaluation aborts. Counters reject overflow rather than wrapping. These are attempted-work diagnostics, not a count of only published changes.
 
-## Opt-in residual additive proposals
-
-`SymbolicRegressionConfig::residualAdditiveProposal` enables a search-only
-variation policy. With its configured probability after an ordinary mutation,
-the policy draws a subtree from the active expression grammar, constructs the
-complete `f + c*g` tree with `c` initialized to zero, and fits only that new
-literal using the existing selected-constant fitter on training observations.
-The original parent remains in the population's normal parent/elite flow. A
-proposal is returned only when the fit improves training loss; the complete
-expression is checked against the configured grammar and expression limits
-before fitting and is scored through ordinary checked evaluation and selection.
-In particular, division by zero remains invalid; the proposal path does not
-cancel, protect, or repair source divisors.
-
-The residual fit shares `maxTrainingLossAttempts` with candidate scoring and
-uses the configured residual fitter's local limits. `ResidualProposalStatistics`
-reports attempts, generated/fitted/useful proposals, grammar or size rejections,
-invalid starts, proposal node visits, fitting rows/loss attempts, optimizer work,
-and the winning equation's recorded lineage (`yes`, `no`, `uncertain`, or
-`unavailable`). The default is disabled and leaves ordinary initialization,
-RNG draw order, and search behavior unchanged. The feature currently requires
-serial `symbolicRegression`; checkpointed `ScalarMathematicsRun` rejects an
-enabled residual option because that codec does not represent residual-proposal
-state. See [RESIDUAL_ADDITIVE_PROPOSALS.md](RESIDUAL_ADDITIVE_PROPOSALS.md) for
-the deterministic mechanism cases and prospective evidence.
-
 ## Budget and failure boundary
 
 The high-level symbolicRegression driver validates configuration and requires a context with zero prior managed evaluation calls. It initializes through ExpressionVariation, then uses the ordinary Population/GeneticAlgorithm loop. It adds only boundary budget/stopping control: it does not implement another transaction or replacement mechanism.

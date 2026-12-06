@@ -303,11 +303,10 @@ class ScalarMathematicsRun {
                          RandomContext &random, RestoreTag)
         : problem_(problem), config_(c), random_(random) {
         if (random.evaluationAttempts() != 0 || c.population < 2 || c.population > 100000 ||
-            c.elites >= c.population || !c.fitEveryGenerations ||
-            !std::isfinite(c.trainingLossThreshold) || c.trainingLossThreshold < 0 ||
-            c.diagnostics || !std::isfinite(c.crossoverRate) || !std::isfinite(c.mutationRate) ||
-            c.crossoverRate < 0 || c.crossoverRate > 1 || c.mutationRate < 0 ||
-            c.mutationRate > 1 || c.residualAdditiveProposal)
+            c.elites >= c.population || !c.fitEveryGenerations || !std::isfinite(c.trainingLossThreshold) ||
+            c.trainingLossThreshold < 0 || c.diagnostics || !std::isfinite(c.crossoverRate) ||
+            !std::isfinite(c.mutationRate) || c.crossoverRate < 0 || c.crossoverRate > 1 ||
+            c.mutationRate < 0 || c.mutationRate > 1)
             throw std::invalid_argument("fresh bounded scalar mathematics run/configuration required");
         if (c.fitting && (c.fitting->rankAware || c.fitting->rankAwareFallback))
             throw std::invalid_argument(

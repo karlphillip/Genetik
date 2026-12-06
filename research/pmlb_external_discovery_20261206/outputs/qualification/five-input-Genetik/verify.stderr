@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/source/verify_export.py", line 31, in <module>
+    row=json.loads(a.export.read_text().splitlines()[-1]);expr=row['expression'];pred=evaluate(expr,x)
+                                                               ~~~^^^^^^^^^^^^^^
+KeyError: 'expression'

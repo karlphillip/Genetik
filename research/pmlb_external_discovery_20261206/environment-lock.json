@@ -1,0 +1,52 @@
+{
+  "Genetik": {
+    "binary_path": "out/pmlb-discovery-genetik",
+    "binary_sha256": "7c96d1d7816ce6b9dcbe3a494b9d9369d62d6e918da87441c30e4f1c37894268",
+    "build": "g++ 13.3.0; C++20; -O1 -fno-fast-math -ffp-contract=off -pthread",
+    "revision": "12335a850f83473b9095568a62977b92c7ddf2e6"
+  },
+  "PyOperon": {
+    "core_commit": "fad10f087c592812b1a9ecfabce669f37bf459f7",
+    "native_extension_sha256": "8cf4ae786b210cd51a30f7283dacc85b0569f4d775c03b1893bee4e269a2bd42",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "python": "3.12.3",
+    "release": "0.6.2",
+    "requirements_sha256": "de440f5ae3c09c3fafe9ea5434332f08d8f5b066e7711a80bcadefe1cf66bfc1",
+    "scikit_learn": "1.9.1",
+    "source_commit": "adf7e0e34041238e22e7ff7cd4330451de97bb36"
+  },
+  "PySR": {
+    "SymbolicRegression_jl": "2.7.2",
+    "julia": "1.10.3",
+    "julia_binary_sha256": "6de6a155f05d46c105e569c41846bf2f2871da97da95da7494e751c613d01d30",
+    "julia_manifest_sha256": "d5a286d5926b088ed4a3935c59750ab6fbedd7b57486c33cfee16c9e2605140d",
+    "julia_project_sha256": "82b5f5e3878bc2035aa96730adf82354a3bee1b1950299deb489b6f31310b732",
+    "juliacall": "0.9.36",
+    "juliapkg": "0.1.28",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "python": "3.12.3",
+    "release": "2.7.2",
+    "requirements_sha256": "919c27fe1e9115e2bc6e2ea21d768c3349be95965f7aaaf2686294824ff18696",
+    "source_commit": "04d550c446db6594f399e8686831c1bee801975c"
+  },
+  "pmlb": {
+    "datasets": [
+      "feynman_I_12_1",
+      "feynman_I_13_12",
+      "feynman_I_12_11"
+    ],
+    "repository": "https://github.com/EpistasisLab/pmlb",
+    "snapshot_commit": "7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68"
+  },
+  "qualification_sha256": "1bb5bdacf76d7cfe417b01be2520792776a54b896fb240a7c75f591e74653c64",
+  "runtime_paths": {
+    "julia_depot": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/julia-depot",
+    "julia_exe": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/runtimes/julia-1.10.3/bin/julia",
+    "julia_project": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/julia-project-1103",
+    "operon_python": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/operon/bin/python",
+    "pyoperon_extension": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/pyoperon-extension/pyoperon.cpython-312-aarch64-linux-gnu.so",
+    "pysr_python": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/pysr/bin/python"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "base_sha": "12335a850f83473b9095568a62977b92c7ddf2e6",
+  "freeze_stage": "pre-target, before any target search",
+  "genetik_binary_path": "out/pmlb-discovery-genetik",
+  "genetik_binary_sha256": "7c96d1d7816ce6b9dcbe3a494b9d9369d62d6e918da87441c30e4f1c37894268",
+  "heldout_access_policy": "campaign and training selection must not read held-out CSV bytes; held-out scoring begins only after selection-freeze.json",
+  "protocol_sha256": "e378e8c1ca6b1a9eff499a74be1c60166031bdef99323751ae4fde428050e573",
+  "runtime_paths": {
+    "julia_depot": {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/julia-depot"
+    },
+    "julia_exe": {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/runtimes/julia-1.10.3/bin/julia",
+      "sha256": "6de6a155f05d46c105e569c41846bf2f2871da97da95da7494e751c613d01d30"
+    },
+    "julia_project": {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/julia-project-1103"
+    },
+    "operon_python": {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/operon/bin/python",
+      "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1"
+    },
+    "pyoperon_extension": {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/pyoperon-extension/pyoperon.cpython-312-aarch64-linux-gnu.so",
+      "sha256": "8cf4ae786b210cd51a30f7283dacc85b0569f4d775c03b1893bee4e269a2bd42"
+    },
+    "pysr_python": {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/pysr/bin/python",
+      "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1"
+    }
+  },
+  "seeds": [
+    202612061,
+    202612062,
+    202612063
+  ],
+  "source_sha256": {
+    "environment-lock.json": "fbeeae0d17ab9ecfa4973b84e5a05121718613b25600adf1f0f7fce21e4b4d25",
+    "inputs/split-manifest.json": "4027a216c7da8631e2da5a6ddfac2bba579298c9351afaec617463dd973c9151",
+    "inputs/synthetic-five-input.csv": "1b34d6f852476bea9292013ef13a62319207840e786c41fb05c8c3d4798046f2",
+    "outputs/qualification/qualification.json": "1bb5bdacf76d7cfe417b01be2520792776a54b896fb240a7c75f591e74653c64",
+    "source/make_synthetic.py": "0fac48bb40b79feeda800ebf6b96b3b6ebe266ba90b4376d614e0b3164594f39",
+    "source/prepare_splits.py": "6f13e08b991b0f43471aaad37c0b354b36b602bb0b7a55e64c511bd8c764a47b",
+    "source/qualify_adapters.py": "5e2ce18854acee88c3e041a986bcee612d0e99f79db450428654bab2757e1d29",
+    "source/run_campaign.py": "6f0ba1ae9febaa2c8f954485c6099c15a467917ce90e26ac53e09a74f720c1ae",
+    "source/run_genetik.cpp": "ea076eb97788cb93bcbf0c48bf77ef313a79b84844cda26f9624b88a0f553201",
+    "source/run_operon.py": "63278aba0c23c32d3e015b6300eb5dac5e11d15e4c426d0ce5444da9222e5a22",
+    "source/run_pysr.py": "3bc03c33dd74b52c2d3c463ce5a38746fef9edc5db443d01e15d4d7729872e2c",
+    "source/select_training_winners.py": "fe5d7cb00e740803956c98cbcb727e0d60e079938ad24f3cdccb8c759c089aee",
+    "source/supervise_run.py": "76381e4ca7a8a099f8520db3e7ac89b16abef9139fa9968c21f00b2760b2408a",
+    "source/verify_export.py": "49ee9c0a3d018c2cf2b44b6de854a11d16c09d5c91c8daff7bbd181f117331ab",
+    "source/verify_training_exports.py": "52848bfd0f8e5a5d11c8f5c1c25f28a186557bbec822133ec83ce5cedae5dc83"
+  },
+  "target_slots": 27,
+  "training_csv_sha256": {
+    "inputs/splits/feynman_I_12_1-training.csv": "d73de3027b0ca8d464cfa9004d4fe1960199251de0524accfc285a7214b147a1",
+    "inputs/splits/feynman_I_12_11-training.csv": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb",
+    "inputs/splits/feynman_I_13_12-training.csv": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321"
+  }
+}

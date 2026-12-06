@@ -1,0 +1,1 @@
+{"seed":730001,"equation":"(1.0 + (2.0 * x0))","training_mse":0,"nodes":5,"candidate_evaluations":768,"training_loss_attempts":10871,"fitting_loss_attempts":10871,"lm_objective_evaluations":10742,"lm_jacobian_evaluations":4549,"lm_arithmetic":14530760,"stop":"exact_training_fit","search_seconds":1.176976435,"cpu_seconds":0.87937100000000001,"wall_seconds":1.17767735}

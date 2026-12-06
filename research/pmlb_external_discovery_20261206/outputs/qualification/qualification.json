@@ -1,0 +1,267 @@
+{
+  "deadline_capture_checks": [
+    {
+      "explicit_timeout_preserved": true,
+      "framework": "Genetik",
+      "supervisor": {
+        "adapter_export_exists": false,
+        "command": [
+          "taskset",
+          "-c",
+          "0",
+          "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/out/pmlb-discovery-genetik",
+          "730001",
+          "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/inputs/synthetic-five-input.csv",
+          "110"
+        ],
+        "cpu_affinity": [
+          0
+        ],
+        "cpu_seconds": 0.25,
+        "cwd": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206",
+        "exit_code": -15,
+        "memory_cap_gib": 6.0,
+        "outcome": "wall_timeout",
+        "peak_process_threads": 2,
+        "peak_rss_gib": 0.004344940185546875,
+        "stderr": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/outputs/qualification/deadline-probe-v4-Genetik/stderr.bin",
+        "stdout": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/outputs/qualification/deadline-probe-v4-Genetik/stdout.bin",
+        "wall_cap_seconds": 0.25,
+        "wall_seconds": 0.26906011800747365,
+        "worker_env": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "wrapper_exit_code": 1
+      }
+    },
+    {
+      "explicit_timeout_preserved": true,
+      "framework": "PySR",
+      "supervisor": {
+        "adapter_export_exists": false,
+        "command": [
+          "taskset",
+          "-c",
+          "0",
+          "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/pysr/bin/python",
+          "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/source/run_pysr.py",
+          "--seed",
+          "730001",
+          "--task",
+          "synthetic5",
+          "--train",
+          "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/inputs/synthetic-five-input.csv",
+          "--output",
+          "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/outputs/qualification/deadline-probe-v4-PySR/adapter.json",
+          "--seconds",
+          "110"
+        ],
+        "cpu_affinity": [
+          0
+        ],
+        "cpu_seconds": 0.21,
+        "cwd": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206",
+        "exit_code": -15,
+        "memory_cap_gib": 6.0,
+        "outcome": "wall_timeout",
+        "peak_process_threads": 1,
+        "peak_rss_gib": 0.03150177001953125,
+        "stderr": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/outputs/qualification/deadline-probe-v4-PySR/stderr.bin",
+        "stdout": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/outputs/qualification/deadline-probe-v4-PySR/stdout.bin",
+        "wall_cap_seconds": 0.25,
+        "wall_seconds": 0.27734836796298623,
+        "worker_env": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "wrapper_exit_code": 1
+      }
+    },
+    {
+      "explicit_timeout_preserved": true,
+      "framework": "PyOperon",
+      "supervisor": {
+        "adapter_export_exists": false,
+        "command": [
+          "taskset",
+          "-c",
+          "0",
+          "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/operon/bin/python",
+          "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/source/run_operon.py",
+          "--seed",
+          "730001",
+          "--train",
+          "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/inputs/synthetic-five-input.csv",
+          "--output",
+          "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/outputs/qualification/deadline-probe-v4-PyOperon/adapter.json",
+          "--seconds",
+          "110"
+        ],
+        "cpu_affinity": [
+          0
+        ],
+        "cpu_seconds": 0.25,
+        "cwd": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206",
+        "exit_code": -15,
+        "memory_cap_gib": 6.0,
+        "outcome": "wall_timeout",
+        "peak_process_threads": 1,
+        "peak_rss_gib": 0.03521728515625,
+        "stderr": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/outputs/qualification/deadline-probe-v4-PyOperon/stderr.bin",
+        "stdout": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/outputs/qualification/deadline-probe-v4-PyOperon/stdout.bin",
+        "wall_cap_seconds": 0.25,
+        "wall_seconds": 0.27946282201446593,
+        "worker_env": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "wrapper_exit_code": 1
+      }
+    }
+  ],
+  "input_count": 5,
+  "successful_export_checks": [
+    {
+      "export_sha256": "2fcd78d490bbaf5931b299ba1c56831b4f31500346278f520444be779b08ebca",
+      "framework": "Genetik",
+      "supervisor": {
+        "adapter_export_exists": true,
+        "command": [
+          "taskset",
+          "-c",
+          "0",
+          "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/out/pmlb-discovery-genetik",
+          "730001",
+          "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/inputs/synthetic-five-input.csv",
+          "20"
+        ],
+        "cpu_affinity": [
+          0
+        ],
+        "cpu_seconds": 0.83,
+        "cwd": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206",
+        "exit_code": 0,
+        "memory_cap_gib": 6.0,
+        "outcome": "completed",
+        "peak_process_threads": 2,
+        "peak_rss_gib": 0.00437164306640625,
+        "stderr": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/outputs/qualification/five-input-v4-Genetik/stderr.bin",
+        "stdout": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/outputs/qualification/five-input-v4-Genetik/stdout.bin",
+        "wall_cap_seconds": 120.0,
+        "wall_seconds": 0.9757468290627003,
+        "worker_env": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "wrapper_exit_code": 0
+      },
+      "verifier": {
+        "expression": "(1.0 + (2.0 * x0))",
+        "independent_training_mse": 0.0,
+        "reproduced_public_predictions": "independent expression parsed and scored"
+      }
+    },
+    {
+      "export_sha256": "76adb73cefa24a16783994cae762ea21595d7faa4d0662d132a728667d0b7328",
+      "framework": "PySR",
+      "supervisor": {
+        "adapter_export_exists": true,
+        "command": [
+          "taskset",
+          "-c",
+          "0",
+          "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/pysr/bin/python",
+          "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/source/run_pysr.py",
+          "--seed",
+          "730001",
+          "--task",
+          "synthetic5",
+          "--train",
+          "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/inputs/synthetic-five-input.csv",
+          "--output",
+          "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/outputs/qualification/five-input-v4-PySR/adapter.json",
+          "--seconds",
+          "20"
+        ],
+        "cpu_affinity": [
+          0
+        ],
+        "cpu_seconds": 77.06,
+        "cwd": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206",
+        "exit_code": 0,
+        "memory_cap_gib": 6.0,
+        "outcome": "completed",
+        "peak_process_threads": 3,
+        "peak_rss_gib": 0.86236572265625,
+        "stderr": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/outputs/qualification/five-input-v4-PySR/stderr.bin",
+        "stdout": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/outputs/qualification/five-input-v4-PySR/stdout.bin",
+        "wall_cap_seconds": 120.0,
+        "wall_seconds": 86.53096268395893,
+        "worker_env": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "wrapper_exit_code": 0
+      },
+      "verifier": {
+        "expression": "(x0 + x0) + 1.0",
+        "independent_training_mse": 0.0,
+        "reproduced_public_predictions": true
+      }
+    },
+    {
+      "export_sha256": "b52b07fac62264a69b8bda7000fbdc2ba369c97e1ea2ee30546372c5c1069ea7",
+      "framework": "PyOperon",
+      "supervisor": {
+        "adapter_export_exists": true,
+        "command": [
+          "taskset",
+          "-c",
+          "0",
+          "/home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/venvs/operon/bin/python",
+          "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/source/run_operon.py",
+          "--seed",
+          "730001",
+          "--train",
+          "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/inputs/synthetic-five-input.csv",
+          "--output",
+          "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/outputs/qualification/five-input-v4-PyOperon/adapter.json",
+          "--seconds",
+          "20"
+        ],
+        "cpu_affinity": [
+          0
+        ],
+        "cpu_seconds": 20.5,
+        "cwd": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206",
+        "exit_code": 0,
+        "memory_cap_gib": 6.0,
+        "outcome": "completed",
+        "peak_process_threads": 2,
+        "peak_rss_gib": 0.13944244384765625,
+        "stderr": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/outputs/qualification/five-input-v4-PyOperon/stderr.bin",
+        "stdout": "/home/karlphillip/workspaces/Genetik-pmlb-three-framework-prospective-20261206/research/pmlb_external_discovery_20261206/outputs/qualification/five-input-v4-PyOperon/stdout.bin",
+        "wall_cap_seconds": 120.0,
+        "wall_seconds": 63.191844893968664,
+        "worker_env": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "wrapper_exit_code": 0
+      },
+      "verifier": {
+        "expression": "(((sin(sin(0.13210827112197876)) * ((-0.92029708623886108) + ((-1.04619133472442627) * x0))) - (0.00000000000000000 * ((-4.54812383651733398) * x0))) + ((-0.00000001595596544) * x4))",
+        "independent_training_mse": 3.936046378608206,
+        "reproduced_public_predictions": true
+      }
+    }
+  ],
+  "synthetic_sha256": "1b34d6f852476bea9292013ef13a62319207840e786c41fb05c8c3d4798046f2"
+}

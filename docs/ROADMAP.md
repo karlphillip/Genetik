@@ -546,3 +546,15 @@ unchanged singular fit and shares fitting/search allowances. Its prospective
 paired autonomous-search benefit remains unknown: synthetic pipeline admission
 refused before target execution. Keep the production default off until that
 comparison is admitted and measured. See `RANK_AWARE_LM_FALLBACK.md`.
+
+## Post-search linear combinations
+
+An opt-in post-search fitter now tries a bounded intercept plus one or two
+expressions already retained by the ordinary training search. It uses unweighted
+MSE and the existing bounded Householder least-squares solver, then admits a
+normal checked expression only when the grammar and full expression limits
+accept it. The original winner is preserved on failure or lack of improvement.
+The exact supplied-term fixture and public-path synthetic results are
+documented in `POST_SEARCH_LINEAR_COMBINATION.md`. Autonomous target value and
+the cost/benefit of larger retained pools remain unmeasured; no production
+default is enabled.

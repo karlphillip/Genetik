@@ -1494,3 +1494,14 @@ choosing an already scored model adds no fitting or prediction work. Synthetic
 regressions cover exhaustion before any valid model, exhaustion after two valid
 models, and normal completion, with independently recomputed expression scores.
 See `CONSTRUCTIVE_RATIONAL_REGRESSION.md`.
+
+## Opt-in post-search linear combinations (2026-12)
+
+An additive public selector fits an intercept plus one or two expressions from
+the completed ordinary search's returned incumbent/Pareto archive using bounded
+unweighted MSE least squares. It returns the original winner and the best
+eligible combination, replacing the winner only on strict training-MSE
+improvement. Candidate records, pair fits and shared evaluation/solver work are
+bounded; work exhaustion preserves the incumbent. No search calls, RNG draws,
+fitting cadence, or defaults change. The supplied-term exact fixture and public
+search synthetic qualification are in `POST_SEARCH_LINEAR_COMBINATION.md`.

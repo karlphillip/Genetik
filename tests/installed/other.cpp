@@ -3,6 +3,7 @@
 #include <DiscreteExpressionDomainComparison.hpp>
 #include <RationalFunctionRegression.hpp>
 #include <MultivariateRationalFunctionRegression.hpp>
+#include <PostSearchLinearCombination.hpp>
 // Overlapping complete public-header use in a separately compiled translation unit.
 bool symbolic_check() {
     const auto discreteInput=DiscreteExpression::variable(0,1);
@@ -105,4 +106,23 @@ bool multivariate_rational_check() {
     if(!prediction||std::abs(*prediction-1.25)>1e-10)return false;
     const auto domain=mr::assessDomain(model,{-0.1,0.1,-0.1,0.1});
     return mr::modelIsConsistent(model)&&domain.status==mr::DomainAssessmentStatus::Valid;
+}
+
+
+bool post_search_combination_check() {
+    const auto problem = RegressionProblem::create({{{-1}, 0}, {{0}, 1}, {{1}, 2}}, {16, 6, 8});
+    const auto x = Expression::variable(0, 1, problem->limits());
+    ExpressionCandidate candidate(x, problem);
+    candidate.calculateFitness();
+    SymbolicRegressionResult search;
+    search.best = candidate;
+    ExpressionGrammar grammar;
+    grammar.continuousProbability = 1;
+    grammar.continuousLower = -8;
+    grammar.continuousUpper = 8;
+    PostSearchCombinationConfig config;
+    config.maximumWorkUnits = 10000;
+    const auto result = postSearchLinearCombination(search, *problem, grammar, config);
+    return result.bestCombined && result.replacedIncumbent &&
+           problem->measure(result.bestCombined->expression).loss.score() < 1e-20;
 }

@@ -21,6 +21,7 @@ is not a C++ namespace migration.
 | Scalar templates | ScalarExpressionTemplate, ScalarTemplateProblem, scalarTemplateRegression | [One-site templates](SCALAR_TEMPLATES.md) |
 | Search | symbolicRegression, SymbolicRegressionConfig/Result | [Symbolic regression](SYMBOLIC_REGRESSION.md) |
 | Fitting/work | TrainingObjective, fitConstants, ConstantFitConfig | [Constant fitting](CONSTANT_FITTING.md) |
+| Post-search combination | postSearchLinearCombination, PostSearchCombinationConfig/Result | [Training-only expression combinations](POST_SEARCH_LINEAR_COMBINATION.md) |
 | Scheduling | fitEveryGenerations (default 1) | [Cadence](FITTING_CADENCE.md) |
 | Domains | Divide, unary Log (opt-in grammar) | [Strict arithmetic](STRICT_ARITHMETIC.md) |
 | Discrete mathematics | DiscreteExpression, DiscreteSpecification, compareDiscreteExpressionsOnBox | [Discrete expressions and bounded comparison](DISCRETE_EXPRESSIONS.md) |

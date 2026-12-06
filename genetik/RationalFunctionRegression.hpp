@@ -26,68 +26,111 @@ struct RationalPredictionResult {
 };
 
 namespace genetik_rational_detail {
-struct LeastSquaresResult { std::vector<double> coefficients; double pivotRatio = 1.0; };
+struct LeastSquaresResult {
+    std::vector<double> coefficients;
+    double pivotRatio = 1.0;
+};
+class LeastSquaresWorkLimitExceeded final : public std::length_error {
+public:
+    LeastSquaresWorkLimitExceeded() : std::length_error("least-squares work allowance") {}
+};
 inline LeastSquaresResult householderLeastSquaresDetailed(
-    const std::vector<std::vector<double>>& design,
-    const std::vector<double>& targetValues,
-    std::size_t maximumRows = 10000,
-    std::size_t maximumColumns = 16,
-    std::size_t maximumBytes = 32 * 1024 * 1024) {
-    if (design.empty() || design.size() != targetValues.size() ||
-        design.front().empty() || design.size() > maximumRows ||
-        design.front().size() > design.size() ||
+    const std::vector<std::vector<double>>& design, const std::vector<double>& targetValues,
+    std::size_t maximumRows = 10000, std::size_t maximumColumns = 16,
+    std::size_t maximumBytes = 32 * 1024 * 1024, std::uint64_t* workUnits = nullptr,
+    std::uint64_t maximumWorkUnits = std::numeric_limits<std::uint64_t>::max()) {
+    if (design.empty() || design.size() != targetValues.size() || design.front().empty() ||
+        design.size() > maximumRows || design.front().size() > design.size() ||
         design.front().size() > maximumColumns)
         throw std::invalid_argument("least-squares shape or resource limit");
     const std::size_t n = design.size(), d = design.front().size();
     if (n > maximumBytes / sizeof(long double) / d)
         throw std::length_error("least-squares workspace limit");
+    const auto charge = [&] {
+        if (!workUnits)
+            return;
+        if (*workUnits >= maximumWorkUnits)
+            throw LeastSquaresWorkLimitExceeded();
+        ++*workUnits;
+    };
     std::vector<std::vector<long double>> a(n, std::vector<long double>(d));
     std::vector<long double> b(n);
     for (std::size_t i = 0; i < n; ++i) {
         if (design[i].size() != d || !std::isfinite(targetValues[i]))
             throw std::invalid_argument("least-squares data");
+        charge();
         b[i] = targetValues[i];
         for (std::size_t j = 0; j < d; ++j) {
             if (!std::isfinite(design[i][j]))
                 throw std::invalid_argument("least-squares data");
+            charge();
             a[i][j] = design[i][j];
         }
     }
     std::vector<std::size_t> permutation(d);
-    for (std::size_t j = 0; j < d; ++j) permutation[j] = j;
-    long double largestDiagonal = 0, smallestDiagonal = std::numeric_limits<long double>::infinity();
+    for (std::size_t j = 0; j < d; ++j)
+        permutation[j] = j;
+    long double largestDiagonal = 0,
+                smallestDiagonal = std::numeric_limits<long double>::infinity();
     for (std::size_t k = 0; k < d; ++k) {
         std::size_t pivot = k;
         long double norm = 0;
         for (std::size_t j = k; j < d; ++j) {
             long double columnNorm = 0;
-            for (std::size_t i = k; i < n; ++i) columnNorm = std::hypot(columnNorm, a[i][j]);
-            if (columnNorm > norm) { norm = columnNorm; pivot = j; }
+            for (std::size_t i = k; i < n; ++i) {
+                charge();
+                columnNorm = std::hypot(columnNorm, a[i][j]);
+            }
+            if (columnNorm > norm) {
+                norm = columnNorm;
+                pivot = j;
+            }
         }
-        if (k == 0) largestDiagonal = norm;
+        if (k == 0)
+            largestDiagonal = norm;
         const auto threshold = largestDiagonal * 128 * std::numeric_limits<long double>::epsilon() *
-                               static_cast<long double>(std::max(n,d));
-        if (!std::isfinite(norm) || norm <= threshold) throw std::invalid_argument("rank-deficient or ill-conditioned design");
+                               static_cast<long double>(std::max(n, d));
+        if (!std::isfinite(norm) || norm <= threshold)
+            throw std::invalid_argument("rank-deficient or ill-conditioned design");
         if (pivot != k) {
-            for (std::size_t i = 0; i < n; ++i) std::swap(a[i][k], a[i][pivot]);
+            for (std::size_t i = 0; i < n; ++i)
+                std::swap(a[i][k], a[i][pivot]);
             std::swap(permutation[k], permutation[pivot]);
         }
         const auto alpha = -std::copysign(norm, a[k][k]);
         std::vector<long double> v(n - k);
-        for (std::size_t i = k; i < n; ++i) v[i-k] = a[i][k];
+        for (std::size_t i = k; i < n; ++i) {
+            charge();
+            v[i - k] = a[i][k];
+        }
         v[0] -= alpha;
         long double vv = 0;
-        for (auto value : v) vv += value * value;
+        for (auto value : v) {
+            charge();
+            vv += value * value;
+        }
         if (!(vv > 0) || !std::isfinite(vv))
             throw std::invalid_argument("rank-deficient reflector");
         for (std::size_t j = k; j < d; ++j) {
             long double dot = 0;
-            for (std::size_t i = k; i < n; ++i) dot += v[i-k] * a[i][j];
-            for (std::size_t i = k; i < n; ++i) a[i][j] -= 2 * v[i-k] * dot / vv;
+            for (std::size_t i = k; i < n; ++i) {
+                charge();
+                dot += v[i - k] * a[i][j];
+            }
+            for (std::size_t i = k; i < n; ++i) {
+                charge();
+                a[i][j] -= 2 * v[i - k] * dot / vv;
+            }
         }
         long double dot = 0;
-        for (std::size_t i = k; i < n; ++i) dot += v[i-k] * b[i];
-        for (std::size_t i = k; i < n; ++i) b[i] -= 2 * v[i-k] * dot / vv;
+        for (std::size_t i = k; i < n; ++i) {
+            charge();
+            dot += v[i - k] * b[i];
+        }
+        for (std::size_t i = k; i < n; ++i) {
+            charge();
+            b[i] -= 2 * v[i - k] * dot / vv;
+        }
         const auto diagonal = std::abs(a[k][k]);
         largestDiagonal = std::max(largestDiagonal, diagonal);
         smallestDiagonal = std::min(smallestDiagonal, diagonal);
@@ -96,24 +139,29 @@ inline LeastSquaresResult householderLeastSquaresDetailed(
     std::vector<long double> x(d);
     for (std::size_t k = d; k-- > 0;) {
         long double value = b[k];
-        for (std::size_t j = k + 1; j < d; ++j) value -= a[k][j] * x[j];
-        const auto rankThreshold = largestDiagonal * 128 * std::numeric_limits<long double>::epsilon() *
+        for (std::size_t j = k + 1; j < d; ++j) {
+            charge();
+            value -= a[k][j] * x[j];
+        }
+        charge();
+        const auto rankThreshold = largestDiagonal * 128 *
+                                   std::numeric_limits<long double>::epsilon() *
                                    static_cast<long double>(std::max(n, d));
         if (!std::isfinite(a[k][k]) || std::abs(a[k][k]) <= rankThreshold)
             throw std::invalid_argument("rank-deficient triangular system");
         x[k] = value / a[k][k];
         const auto original = permutation[k];
         result[original] = static_cast<double>(x[k]);
-        if (!std::isfinite(result[original])) throw std::overflow_error("nonfinite least-squares coefficient");
+        if (!std::isfinite(result[original]))
+            throw std::overflow_error("nonfinite least-squares coefficient");
     }
     return {std::move(result), static_cast<double>(smallestDiagonal / largestDiagonal)};
 }
-inline std::vector<double> householderLeastSquares(
-    const std::vector<std::vector<double>>& design,
-    const std::vector<double>& targetValues,
-    std::size_t maximumRows = 10000,
-    std::size_t maximumColumns = 16,
-    std::size_t maximumBytes = 32 * 1024 * 1024) {
+inline std::vector<double> householderLeastSquares(const std::vector<std::vector<double>>& design,
+                                                   const std::vector<double>& targetValues,
+                                                   std::size_t maximumRows = 10000,
+                                                   std::size_t maximumColumns = 16,
+                                                   std::size_t maximumBytes = 32 * 1024 * 1024) {
     return householderLeastSquaresDetailed(design, targetValues, maximumRows,
                                            maximumColumns, maximumBytes).coefficients;
 }

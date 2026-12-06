@@ -4,7 +4,11 @@
 
 This is a **retrospective** evaluation: PR #104's historical held-out outcomes were already known before these eight post-search calls. The task worktree started from freshly fetched `origin/main` at `1ae82a48ce5a20b02edeb68fabd5a9c4a540caa0` (the PR #107 merge). The archive's 136-file v1 checksum manifest and five-file v4 addendum match. The v3 addendum's evidence files match except its recorded `genetik/SymbolicRegression.hpp` checksum, which differs because #107 changed that header after the earlier archive; no archived data or ledger file changed.
 
-The eight saved snapshots were verified against those manifests. In each, `best_so_far` exactly matches the first committed candidate. That incumbent was supplied as `SymbolicRegressionResult.best`; the remaining archived candidates were supplied as the retained frontier, preserving their order. The original task training CSVs and expression settings were used.
+The eight saved snapshots were verified against those manifests. The v3 manifest's `genetik/SymbolicRegression.hpp` hash is the historical file at the pinned #104 merge (`b3c828ff63e77f578d274ed57b72b3dcf236119b`, SHA-256 `59dfcf65d1d8d904a82ef8ba820e9dd5fc994e860435e37c4e95a17609768e34`). PR #105 changed that header; its merge (`c1332905371cf28a375cd45fb65a851fba34e580`) has SHA-256 `a7a033550a201f513cd0b2e16c1d483bc1fd83b638ce8e41161488f6213cd16e`, which PR #107 preserved at `1ae82a48ce5a20b02edeb68fabd5a9c4a540caa0`. The read-only verifier checks the historical bytes at all three pinned revisions.
+
+In #104, the `ExpressionGrammar` discrete constant set was its default `{-2, -1, 0, 1, 2}`; the replay explicitly set `{-8, 8}`. Both used the same continuous literal interval `[-8, 8]`. Thus the replay added the discrete `+8` endpoint while retaining the shared continuous range. An audit of all 160 equations in the saved ordered pools found no `+8` literal, so this discrete-set difference excluded no original term. No refitting or search was performed for this correction.
+
+In each pool, `best_so_far` exactly matches the first committed candidate. That incumbent was supplied as `SymbolicRegressionResult.best`; the remaining archived candidates were supplied as the retained frontier, preserving their order. The original task training CSVs and expression limits were used.
 
 Before target fitting, [PRETARGET_FREEZE.json](PRETARGET_FREEZE.json) fixed the snapshot and input hashes, one shared grammar/configuration, limits, API tie order, scoring procedure, and retrospective label. The frozen API settings were pool size 32, at most 256 pairs, 31 rows, 32 MiB workspace, 1,000,000 work units, and source-divisor certification over closed `[-1,1]`. The original grammar was `+ - * / sin powi(x,2)` with expression limits 31 nodes, depth 8, absolute constants 8, and 1,024 arithmetic operations. Fitting and selection used training rows only.
 
@@ -12,7 +16,7 @@ The public API recomputed training MSE for every one of the 160 archived candida
 
 ## Eight-pool scorecard
 
-Paired error change is selected NRMSE minus incumbent NRMSE, so negative would be better. `work` is the API's charged work-unit total; CPU is process CPU time around the API call. All equations stayed unchanged, so expression size is unchanged. `valid_proven` is the corrected source-divisor assessment on `[-1,1]`.
+Paired error change is selected NRMSE minus incumbent NRMSE, so negative would be better. Work units and CPU seconds are measurements of the executed configuration: `work` is the API's charged work-unit total, and the runner measured API process CPU with `std::clock()` around each call. The plan's mention of wall time does not describe an available measurement; no API-call wall-time value was recorded. All equations stayed unchanged, so expression size is unchanged. `valid_proven` is the corrected source-divisor assessment on `[-1,1]`.
 
 | Pool | API result | Incumbent → selected NRMSE | Δ NRMSE | Recovery | Nodes | Divisors | Added work | CPU (s) |
 |---|---|---:|---:|---|---:|---|---:|---:|
@@ -26,7 +30,7 @@ Paired error change is selected NRMSE minus incumbent NRMSE, so negative would b
 | B-202612714 | complete | 9.69437745e-07 → 9.69437745e-07 | +0 | retained | 18 → 18 | valid_proven (1) | 207,500 | 0.0561 |
 
 
-All eight selections were unchanged: 0 improved held-out errors, 0 worsened errors, and recovery was retained in 8/8. There were no work-limit resource stops or failures. A-202612701 reached the configured 256-pair cap (`pair_limit`) after 318,429 work units; the other seven completed. Total added work was 1,712,518 units and total API CPU time was 0.4534 seconds. Source-divisor validity was `valid_proven` in all eight; B-202612712 had three original source divisors, B-202612714 had one, and the other pools had none.
+All eight selections were unchanged: 0 improved held-out errors, 0 worsened errors, and recovery was retained in 8/8. There were no work-limit resource stops or failures. A-202612701 reached the configured 256-pair cap (`pair_limit`) after 318,429 work units; the other seven completed. Total measured work was 1,712,518 units and total API process CPU time was 0.4534 seconds. Source-divisor validity was `valid_proven` in all eight; B-202612712 had three original source divisors, B-202612714 had one, and the other pools had none.
 
 ## Largest gain and loss
 

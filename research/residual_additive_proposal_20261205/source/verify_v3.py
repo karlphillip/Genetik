@@ -19,6 +19,7 @@ EXPECTED = {
     "genetik/ScalarMathematicsRun.hpp",
     "genetik/SymbolicRegression.hpp",
     "tests/CMakeLists.txt",
+    "tests/CTestCategories.txt",
     "scripts/check_ci_manifest.py",
 }
 

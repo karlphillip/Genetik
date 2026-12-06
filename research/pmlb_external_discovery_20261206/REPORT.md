@@ -10,7 +10,7 @@ This is a three-task screen comparing ordinary Genetik, PySR, and PyOperon. The 
 | feynman_I_13_12 | 0/1 | 1/1 | 0/1 |
 | feynman_I_12_11 | 0/1 | 1/1 | 0/1 |
 
-At the task/framework level, Genetik recovered **1/3**, PySR **3/3**, and PyOperon **0/3**. Each PySR recovery came from a timed-out run's saved Hall-of-Fame export, not a completed outer slot. PySR's selected I.12.11 equation is symbolically equivalent after exact cancellation; its I.13.12 equation passes the numerical threshold but is not exactly equivalent because the saved expression retains a tiny nonzero term. Genetik exactly recovered the three-node I.12.1 product.
+At the task/framework level, Genetik recovered **1/3**, PySR **3/3**, and PyOperon **0/3**. The saved-equation assessment records PySR recovery in all three tasks. All nine PySR slots timed out, and retained contemporaneous evidence identifies none of their equations as present by the 120-second deadline; availability is unknown for every slot. The two counts are reported separately below. PySR's selected I.12.11 equation is symbolically equivalent after exact cancellation; its I.13.12 equation passes the numerical threshold but is not exactly equivalent because the saved expression retains a tiny nonzero term. Genetik exactly recovered the three-node I.12.1 product.
 
 ## Frozen inputs and protocol
 
@@ -62,6 +62,55 @@ Changes are PySR or PyOperon normalized RMSE minus Genetik normalized RMSE for t
 | feynman_I_12_11 | 202612061 | 0.2349363 | 3.218633e-16 | -0.2349363 | 0.0002352598 | -0.234701 |
 | feynman_I_12_11 | 202612062 | 0.250144 | 3.376242e-16 | -0.250144 | 1.19763e-05 | -0.2501321 |
 | feynman_I_12_11 | 202612063 | 0.1305573 | 3.254328e-16 | -0.1305573 | 0.0002471823 | -0.1303101 |
+
+### Per-seed recovery and PySR deadline availability
+
+“Saved equation” recovery uses the exported expression scored in the frozen assessment. “Deadline-confirmed” counts only a contemporaneous record proving the selected equation existed by launch +120 s; unknown slots are not counted as confirmed failures or successes. The PySR run records identify `capture_source` as `persisted hall-of-fame fallback`; their supervisor records show `wall_timeout`. No in-process equation-capture event, timestamped Hall-of-Fame update, or deadline snapshot was retained. The CSV Hall of Fame was read after supervisor exit and therefore proves saved-equation presence only.
+
+| Task | Seed | Genetik saved recovery | PySR saved recovery | PySR deadline-confirmed recovery | PySR availability | PyOperon saved recovery |
+|---|---:|---|---|---|---|---|
+| feynman_I_12_1 | 202612061 | yes | yes | no | deadline availability unknown | no |
+| feynman_I_12_1 | 202612062 | yes | yes | no | deadline availability unknown | no |
+| feynman_I_12_1 | 202612063 | yes | yes | no | deadline availability unknown | no |
+| feynman_I_13_12 | 202612061 | no | yes | no | deadline availability unknown | no |
+| feynman_I_13_12 | 202612062 | no | yes | no | deadline availability unknown | no |
+| feynman_I_13_12 | 202612063 | no | yes | no | deadline availability unknown | no |
+| feynman_I_12_11 | 202612061 | no | yes | no | deadline availability unknown | no |
+| feynman_I_12_11 | 202612062 | no | yes | no | deadline availability unknown | no |
+| feynman_I_12_11 | 202612063 | no | yes | no | deadline availability unknown | no |
+
+The full per-slot deadline source citations are recorded in [the PySR deadline audit](outputs/pysr-deadline-audit.csv). Each row cites that slot’s `run-record.json` and `supervisor.json`; these establish post-exit fallback capture and timeout, not the timestamp when the equation first entered the Hall of Fame.
+
+### Retrospective exact candidates in saved PySR halls of fame
+
+This is a post hoc scan of the nine saved Hall-of-Fame CSVs, not the benchmark’s training-selected result. Exact symbolic simplification verified the candidate against the published law. Divisors were checked over the declared source box `[1,5]^N`: the inverse-distance candidates divide only by positive input variables; the product and sine-law candidates have no divisors. For each task, the frozen PySR winner remained the training-selected seed 202612063 (equation shown in that task’s scorecard); the “frozen winner” column gives its common-node count.
+
+| Task | Seed | Smallest exact HOF complexity | Exact HOF candidate | Frozen winner (seed; nodes) |
+|---|---:|---:|---|---|
+| feynman_I_12_1 | 202612061 | 3 | `x1 * x0` | 202612063; 25 |
+| feynman_I_12_1 | 202612062 | 3 | `x1 * x0` | 202612063; 25 |
+| feynman_I_12_1 | 202612063 | 3 | `x0 * x1` | 202612063; 25 |
+| feynman_I_13_12 | 202612061 | 13 | `(x2 - x3) * (x1 * ((x4 / (x3 / x0)) / x2))` | 202612063; 23 |
+| feynman_I_13_12 | 202612062 | 13 | `((x1 / (x3 / x0)) / (x2 / x4)) * (x2 - x3)` | 202612063; 23 |
+| feynman_I_13_12 | 202612063 | 13 | `(((x2 - x3) * (x1 * x0)) / x2) * (x4 / x3)` | 202612063; 23 |
+| feynman_I_12_11 | 202612061 | 10 | `(((x3 * x2) * sin(x4)) + x1) * x0` | 202612063; 22 |
+| feynman_I_12_11 | 202612062 | 10 | `(x1 + ((x3 * x2) * sin(x4))) * x0` | 202612063; 22 |
+| feynman_I_12_11 | 202612063 | 10 | `x0 * (x1 + ((x3 * x2) * sin(x4)))` | 202612063; 22 |
+
+The machine-readable per-seed result, with its source Hall-of-Fame path and domain-validity decision, is in [pysr-hof-retrospective.csv](outputs/pysr-hof-retrospective.csv). These exact alternatives do not replace or alter the frozen winners.
+
+### What Genetik artifacts establish on the two missed tasks
+
+For I.13.12 and I.12.11, each saved Genetik `adapter.json`/`run-record.json` records candidate-evaluation count and the final returned equation; the final returned candidate was not numerically recovered. The artifacts do not contain candidate lineage or population snapshots, so they cannot establish whether an equivalent expression was ever generated or retained. The task-level training selection still chose seed 202612063 in both tasks; its equation is the final selected equation shown in the scorecard below.
+
+| Task | Seed | Candidate evaluations recorded | Target law generated? | Target law retained? | Final returned common nodes | Recovery |
+|---|---:|---:|---|---|---:|---|
+| feynman_I_13_12 | 202612061 | 8,082 | unknown | unknown | 24 | no |
+| feynman_I_13_12 | 202612062 | 6,070 | unknown | unknown | 25 | no |
+| feynman_I_13_12 | 202612063 | 6,854 | unknown | unknown | 25 | no |
+| feynman_I_12_11 | 202612061 | 8,220 | unknown | unknown | 25 | no |
+| feynman_I_12_11 | 202612062 | 7,883 | unknown | unknown | 22 | no |
+| feynman_I_12_11 | 202612063 | 7,334 | unknown | unknown | 25 | no |
 
 ### All 27 scheduled seed outcomes
 

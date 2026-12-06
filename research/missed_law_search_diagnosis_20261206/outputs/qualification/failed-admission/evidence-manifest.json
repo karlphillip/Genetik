@@ -1,9 +1,14 @@
 {
   "files": [
     {
-      "bytes": 916,
+      "bytes": 82088,
+      "path": "ConstantFitting.hpp.preformat",
+      "sha256": "263d6af0991afcde03f6f227a418be536f31a23c14cdc468aece76b6c39eb79e"
+    },
+    {
+      "bytes": 978,
       "path": "SHA256SUMS",
-      "sha256": "b29719a0dfb4e55b4abda79a1be5a7896b74473f14b1eaa4f745bf682a97d003"
+      "sha256": "d06cd599d2db33f7ece252b7d07c57cee9473bdb9e5c3a5c764332af637b45b1"
     },
     {
       "bytes": 770,

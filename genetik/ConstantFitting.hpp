@@ -1333,11 +1333,16 @@ public:
             }
             catch(...) {
                 recordWork();++statistics_.abortedFits;
-                recordDiagnostic(false,objective_->work().fittingImproved!=before.fittingImproved);
+                recordDiagnostic(false,
+                                 objective_->work().fittingImproved != before.fittingImproved);
                 if (diagnostic && diagnostic->trace) {
                     try {
-                        diagnostic->trace({context.generation, expression.toString(), {},
-                                           Fitness{}, Fitness{}, false});
+                        diagnostic->trace({context.generation,
+                                           expression.toString(),
+                                           {},
+                                           Fitness{},
+                                           Fitness{},
+                                           false});
                     } catch (...) {
                         // Observation must never replace the original fit failure.
                     }
@@ -1348,8 +1353,8 @@ public:
         if (diagnostic && diagnostic->trace) {
             try {
                 diagnostic->trace({context.generation, expression.toString(),
-                                   result.expression.toString(), result.startingLoss,
-                                   result.loss, true});
+                                   result.expression.toString(), result.startingLoss, result.loss,
+                                   true});
             } catch (...) {
                 // Observation must never change scoring, fitting, or publication.
             }

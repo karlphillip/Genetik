@@ -14,6 +14,8 @@ The bounded runner recorded the failed `preflight-runner` invocation under proto
 
 The qualification stopped during the first fixed-work, trace-on rehearsal. Thus the planned 128-evaluation trace-on/off parity and forced-timeout/latest-snapshot checks were not completed. No trace, snapshot, candidate output, or qualification receipt was produced. The exact stderr, reservation, receipt, frozen inputs, synthetic inputs, and ledger state are retained under `outputs/qualification/failed-admission/`.
 
+After the refusal, hosted CI identified a formatting issue in the optional trace hook. The changed lines were formatted on the PR branch. The exact pre-format `ConstantFitting.hpp` bytes used by the frozen adapter are retained as `outputs/qualification/failed-admission/ConstantFitting.hpp.preformat` (SHA256 `263d6af0991afcde03f6f227a418be536f31a23c14cdc468aece76b6c39eb79e`). The frozen protocol points to that hash at the source path, so the current formatted header no longer matches its pinned input. The consumed protocol cannot be reused.
+
 ## Evidence and limits
 
 The source commit is `a877a41b9ec34dc8c2e8d7509f2283c1545a569f`, fetched from `origin/main` into the task worktree before preparation. The two #109 training and held-out splits and their hashes are listed in `inputs/source-manifest.json`; target manifests expose training paths only. `plan/PRETARGET_FREEZE.json` and `plan/freeze-record.json` preserve the planned settings and work limits. `plan/bounded-program-protocol.json` is the exact frozen protocol. The one failed admission launch and its measured resources are not target-search work.

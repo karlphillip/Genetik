@@ -91,15 +91,28 @@ inline bool constantAllowed(double value, const ExpressionGrammar& grammar) {
              value == grammar.continuousLower));
 }
 
+inline bool exponentLiteralAllowed(double value, const ExpressionGrammar& grammar) {
+    return std::find(grammar.realExponents.begin(), grammar.realExponents.end(), value) !=
+           grammar.realExponents.end();
+}
+
 inline bool expressionAllowed(const Expression& expression, const ExpressionGrammar& grammar) {
     if (!genetik_detail::extendedGrammarAccepts(expression, grammar))
         return false;
-    for (const auto& node : expression.nodes()) {
+    const auto nodes = expression.nodes();
+    for (std::size_t index = 0; index < nodes.size(); ++index) {
+        const auto& node = nodes[index];
         const auto kind = node.kind();
         if (kind == ExpressionKind::Variable)
             continue;
         if (kind == ExpressionKind::Constant) {
-            if (!constantAllowed(node.constantValue(), grammar))
+            // In postfix Pow expressions, the immediately preceding literal is
+            // the exponent. Admit it from the exponent source without making
+            // that value available as an ordinary fitted coefficient.
+            const bool isExponent =
+                index + 1 < nodes.size() && nodes[index + 1].kind() == ExpressionKind::Pow;
+            if (!(isExponent && exponentLiteralAllowed(node.constantValue(), grammar)) &&
+                !constantAllowed(node.constantValue(), grammar))
                 return false;
             continue;
         }
@@ -125,6 +138,51 @@ inline bool expressionAllowed(const Expression& expression, const ExpressionGram
         }
     }
     return true;
+}
+
+inline bool checkedAdd(std::size_t left, std::size_t right, std::size_t& result) {
+    if (right > std::numeric_limits<std::size_t>::max() - left)
+        return false;
+    result = left + right;
+    return true;
+}
+
+inline bool checkedMultiply(std::size_t left, std::size_t right, std::size_t& result) {
+    if (left != 0 && right > std::numeric_limits<std::size_t>::max() / left)
+        return false;
+    result = left * right;
+    return true;
+}
+
+inline bool workspaceFits(std::size_t rows, std::size_t termCount, std::size_t columns,
+                          std::size_t byteLimit) {
+    // All term prediction vectors and targets remain live while a design and
+    // the Householder solver's matrix, RHS, reflector, and small work vectors
+    // are allocated. Include per-row vector objects and allocation slack
+    // conservatively for vector<vector<double>> design storage.
+    std::size_t predictions = 0, targets = 0, designCells = 0, designBytes = 0;
+    std::size_t solverCells = 0, solverBytes = 0, solverVectors = 0, total = 0;
+    if (!checkedMultiply(termCount, rows, predictions) ||
+        !checkedMultiply(predictions, sizeof(double), predictions) ||
+        !checkedMultiply(rows, sizeof(double), targets) ||
+        !checkedMultiply(rows, columns, designCells) ||
+        !checkedMultiply(designCells, sizeof(double), designBytes) ||
+        (columns != 0 &&
+         !checkedMultiply(rows, sizeof(std::vector<double>) + 2 * sizeof(void*), solverVectors)) ||
+        !checkedMultiply(rows, columns, solverCells) ||
+        !checkedMultiply(solverCells, sizeof(long double), solverBytes))
+        return false;
+    std::size_t solverRhs = 0, solverReflector = 0;
+    if (!checkedMultiply(rows, 2 * sizeof(long double), solverRhs) ||
+        !checkedAdd(solverBytes, solverRhs, solverBytes) ||
+        !checkedMultiply(columns, sizeof(std::size_t) + 2 * sizeof(long double) + sizeof(double),
+                         solverReflector) ||
+        !checkedAdd(solverBytes, solverReflector, solverBytes) ||
+        !checkedAdd(solverBytes, solverVectors, solverBytes) ||
+        !checkedAdd(predictions, targets, total) || !checkedAdd(total, designBytes, total) ||
+        !checkedAdd(total, solverBytes, total))
+        return false;
+    return total <= byteLimit;
 }
 
 inline std::optional<Expression> build(const std::vector<Expression>& terms,
@@ -178,8 +236,8 @@ postSearchLinearCombination(const SymbolicRegressionResult& search,
     using namespace post_search_combination_detail;
     if (training.objective().loss != RegressionLoss::MeanSquaredError)
         throw std::invalid_argument("post-search linear combination requires ordinary MSE");
-    if (!config.maximumCandidatePool || !config.maximumPairsConsidered || !config.maximumRows ||
-        !config.maximumWorkspaceBytes || !config.maximumWorkUnits)
+    if (!config.maximumCandidatePool || !config.maximumRows || !config.maximumWorkspaceBytes ||
+        !config.maximumWorkUnits)
         throw std::invalid_argument("post-search combination limits must be positive");
     genetik_detail::validateExpressionGrammar(training.dimensions(), training.limits(), grammar);
 
@@ -264,9 +322,14 @@ postSearchLinearCombination(const SymbolicRegressionResult& search,
         return result;
     }
 
-    std::vector<EvaluatedTerm> terms;
-    terms.reserve(pool.size());
     const auto rows = training.trainingRows().size();
+    std::vector<EvaluatedTerm> terms;
+    if (!workspaceFits(rows, pool.size(), 0, config.maximumWorkspaceBytes)) {
+        work.workLimitReached = true;
+        result.status = "resource_limit";
+        return result;
+    }
+    terms.reserve(pool.size());
     for (auto& expression : pool) {
         EvaluatedTerm term{expression, {}};
         term.values.reserve(rows);
@@ -301,6 +364,11 @@ postSearchLinearCombination(const SymbolicRegressionResult& search,
     }
 
     std::vector<double> targets;
+    if (!workspaceFits(rows, terms.size(), 0, config.maximumWorkspaceBytes)) {
+        work.workLimitReached = true;
+        result.status = "resource_limit";
+        return result;
+    }
     targets.reserve(rows);
     for (const auto& row : training.trainingRows()) {
         if (work.totalWorkUnits == config.maximumWorkUnits) {
@@ -326,7 +394,7 @@ postSearchLinearCombination(const SymbolicRegressionResult& search,
             ++work.twoTermFits;
         } else
             ++work.singleTermFits;
-        if (rows > config.maximumWorkspaceBytes / sizeof(long double) / columns) {
+        if (!workspaceFits(rows, terms.size(), columns, config.maximumWorkspaceBytes)) {
             work.workLimitReached = true;
             output.status = "resource_limit";
             return false;
@@ -439,14 +507,21 @@ postSearchLinearCombination(const SymbolicRegressionResult& search,
         return true;
     };
 
+    // Always evaluate every eligible singleton. The pair budget is only for
+    // two-term models and cannot starve the cheaper intercept-plus-one fits.
     for (std::size_t i = 0; i < terms.size(); ++i) {
-        if (!consider(i, std::nullopt, result))
+        if (!consider(i, std::nullopt, result) || result.status == "resource_limit")
             break;
-        for (std::size_t j = i + 1; j < terms.size(); ++j)
-            if (!consider(i, j, result))
+    }
+    if (result.status != "resource_limit") {
+        for (std::size_t i = 0; i < terms.size(); ++i) {
+            for (std::size_t j = i + 1; j < terms.size(); ++j) {
+                if (!consider(i, j, result))
+                    break;
+            }
+            if (result.status == "resource_limit" || result.status == "pair_limit")
                 break;
-        if (result.status == "resource_limit" || result.status == "pair_limit")
-            break;
+        }
     }
     if (result.status != "resource_limit" && result.bestCombined && result.originalTrainingMSE &&
         result.bestCombined->trainingMSE < *result.originalTrainingMSE) {

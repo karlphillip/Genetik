@@ -28,8 +28,13 @@ as well as `selectedExpression` and status; a work-limit stop preserves the
 incumbent even if a partial combined fit was found.
 
 `maximumCandidatePool` bounds examined archive records (the incumbent followed
-by returned Pareto points), `maximumPairsConsidered` bounds two-term fits, and
-`maximumRows` plus `maximumWorkspaceBytes` bound solve dimensions and storage.
+by returned Pareto points), `maximumPairsConsidered` bounds two-term fits only;
+all eligible one-term fits are attempted before pair enumeration. `maximumRows`
+and `maximumWorkspaceBytes` bound solve dimensions and the combined live term
+prediction, target, design, and least-squares scratch storage. Workspace sizes
+are checked with overflow-safe arithmetic before the corresponding buffers are
+allocated. A `Pow` exponent literal may come from `realExponents` in exponent
+position; this does not admit it as an ordinary fitted coefficient.
 Each candidate is used once per pool, so exact duplicate representations do not
 create rank-deficient duplicate columns. `maximumWorkUnits` is shared across
 candidate grammar validation, training term evaluations, design preparation,

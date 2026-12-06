@@ -1,5 +1,6 @@
 #include <PostSearchLinearCombination.hpp>
 
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <ctime>
@@ -144,6 +145,26 @@ void duplicateInvalidAndBudgetCases() {
     check(pairLimitResult.status == "pair_limit" && pairLimitResult.work.pairsConsidered == 1,
           "two-term solve attempts are bounded");
 
+    std::vector<RegressionRow> cubicRows;
+    for (double value : {-2., -1., 0., 1., 2.})
+        cubicRows.push_back({{value}, 3.0 + value * value * value});
+    const auto cubicTraining = RegressionProblem::create(cubicRows, limits);
+    const auto x3 = Expression::power(x, 3, limits);
+    SymbolicRegressionResult cubicSearch;
+    cubicSearch.best = scored(x, cubicTraining);
+    addFrontier(cubicSearch, scored(x2, cubicTraining));
+    addFrontier(cubicSearch, scored(x3, cubicTraining));
+    auto cubicGrammar = combinationGrammar();
+    cubicGrammar.exponents.push_back(3);
+    const auto singlesBeforePairLimit =
+        postSearchLinearCombination(cubicSearch, *cubicTraining, cubicGrammar, onePair);
+    check(singlesBeforePairLimit.work.singleTermFits == 3 &&
+              singlesBeforePairLimit.work.pairsConsidered == 1 &&
+              singlesBeforePairLimit.status == "pair_limit",
+          "pair cap must not limit the eligible singleton fits");
+    near(singlesBeforePairLimit.bestCombined->trainingMSE, 0.0, 1e-25,
+         "all single terms are considered before the pair cap");
+
     ExpressionCandidate invalidCandidate(zeroHole, training);
     invalidCandidate.calculateFitness();
     check(invalidCandidate.fitnessState() == FitnessState::Invalid,
@@ -183,6 +204,64 @@ void duplicateInvalidAndBudgetCases() {
               stopped.originalWinner->sameRepresentation(*stopped.selectedExpression) &&
               !stopped.replacedIncumbent,
           "resource exhaustion preserves the ordinary incumbent");
+
+    // The workspace budget includes retained term predictions, target rows,
+    // the design matrix, and simultaneous Householder scratch.
+    std::vector<RegressionRow> workspaceRows;
+    for (double value : {-2., -1., 0., 1., 2.})
+        workspaceRows.push_back({{value}, 1.0 + 2.0 * value - 3.0 * value * value});
+    const auto workspaceTraining = RegressionProblem::create(workspaceRows, limits);
+    SymbolicRegressionResult workspaceCase;
+    workspaceCase.best = scored(x, workspaceTraining);
+    addFrontier(workspaceCase, scored(add(x, x2, limits), workspaceTraining));
+    PostSearchCombinationConfig tightWorkspace;
+    tightWorkspace.maximumWorkspaceBytes = 1;
+    const auto refused = postSearchLinearCombination(workspaceCase, *workspaceTraining,
+                                                     combinationGrammar(), tightWorkspace);
+    check(refused.status == "resource_limit" && refused.work.workLimitReached &&
+              refused.originalWinner && refused.selectedExpression &&
+              refused.selectedExpression->sameRepresentation(*refused.originalWinner) &&
+              !refused.replacedIncumbent,
+          "tight workspace cap refuses before work buffers and preserves incumbent");
+    PostSearchCombinationConfig sufficientWorkspace;
+    sufficientWorkspace.maximumWorkspaceBytes = 16 * 1024;
+    const auto completed = postSearchLinearCombination(workspaceCase, *workspaceTraining,
+                                                       combinationGrammar(), sufficientWorkspace);
+    check(completed.status == "complete" && completed.bestCombined &&
+              completed.bestCombined->trainingMSE < *completed.originalTrainingMSE,
+          "sufficient simultaneous-workspace cap completes the same fit");
+}
+
+void realExponentGrammarCase() {
+    const ExpressionLimits limits{31, 8, 8};
+    const auto x = Expression::variable(0, 1, limits);
+    const auto sqrtX = Expression::binary(K::Pow, x, Expression::constant(0.5, 1, limits), limits);
+    std::vector<RegressionRow> rows;
+    for (double value : {1., 4., 9., 16.})
+        rows.push_back({{value}, 1.0 + 2.0 * std::sqrt(value)});
+    const auto training = RegressionProblem::create(rows, limits);
+    SymbolicRegressionResult search;
+    search.best = scored(sqrtX, training);
+    addFrontier(search, scored(sqrtX, training));
+    ExpressionGrammar grammar;
+    grammar.operators = {K::Add, K::Multiply, K::Pow};
+    grammar.realExponents = {0.5};
+    grammar.constants = {1.0, 2.0};
+    check(post_search_combination_detail::expressionAllowed(sqrtX, grammar),
+          "grammar-generated Pow literal is admitted from realExponents");
+    const auto halfCoefficient =
+        Expression::binary(K::Multiply, Expression::constant(0.5, 1, limits), sqrtX, limits);
+    check(!post_search_combination_detail::expressionAllowed(halfCoefficient, grammar),
+          "real exponent source does not admit 0.5 as an ordinary coefficient");
+    const auto result = postSearchLinearCombination(search, *training, grammar);
+    check(result.bestCombined && result.work.expressionBuildRejections == 0,
+          "Pow exponent from realExponents is valid in exponent position");
+    near(result.bestCombined->trainingMSE, 0.0, 1e-24, "real-exponent term fits 1+2 sqrt(x)");
+    near(result.bestCombined->intercept, 1.0, 1e-12, "real-exponent fit intercept");
+    near(result.bestCombined->coefficients.front(), 2.0, 1e-12, "real-exponent fit coefficient");
+    check(std::find(grammar.constants.begin(), grammar.constants.end(), 0.5) ==
+              grammar.constants.end(),
+          "exponent source does not add 0.5 to ordinary coefficient constants");
 }
 
 void publicSearchQualification() {
@@ -273,6 +352,7 @@ int main() {
     std::cout << std::setprecision(17);
     suppliedTermFixture();
     duplicateInvalidAndBudgetCases();
+    realExponentGrammarCase();
     publicSearchQualification();
     std::cout << "post-search linear combination contracts passed\n";
 }

@@ -158,17 +158,17 @@ inline bool workspaceFits(std::size_t rows, std::size_t termCount, std::size_t c
                           std::size_t byteLimit) {
     // All term prediction vectors and targets remain live while a design and
     // the Householder solver's matrix, RHS, reflector, and small work vectors
-    // are allocated. Include per-row vector objects and allocation slack
-    // conservatively for vector<vector<double>> design storage.
+    // are allocated. Count both row-vector tables and each matrix's element
+    // buffer, along with the solver's simultaneously live row buffers.
     std::size_t predictions = 0, targets = 0, designCells = 0, designBytes = 0;
-    std::size_t solverCells = 0, solverBytes = 0, solverVectors = 0, total = 0;
+    std::size_t solverCells = 0, solverBytes = 0, solverVectors = 0, designVectors = 0, total = 0;
     if (!checkedMultiply(termCount, rows, predictions) ||
         !checkedMultiply(predictions, sizeof(double), predictions) ||
         !checkedMultiply(rows, sizeof(double), targets) ||
         !checkedMultiply(rows, columns, designCells) ||
         !checkedMultiply(designCells, sizeof(double), designBytes) ||
-        (columns != 0 &&
-         !checkedMultiply(rows, sizeof(std::vector<double>) + 2 * sizeof(void*), solverVectors)) ||
+        (columns != 0 && (!checkedMultiply(rows, sizeof(std::vector<long double>), solverVectors) ||
+                          !checkedMultiply(rows, sizeof(std::vector<double>), designVectors))) ||
         !checkedMultiply(rows, columns, solverCells) ||
         !checkedMultiply(solverCells, sizeof(long double), solverBytes))
         return false;
@@ -179,6 +179,7 @@ inline bool workspaceFits(std::size_t rows, std::size_t termCount, std::size_t c
                          solverReflector) ||
         !checkedAdd(solverBytes, solverReflector, solverBytes) ||
         !checkedAdd(solverBytes, solverVectors, solverBytes) ||
+        !checkedAdd(designBytes, designVectors, designBytes) ||
         !checkedAdd(predictions, targets, total) || !checkedAdd(total, designBytes, total) ||
         !checkedAdd(total, solverBytes, total))
         return false;

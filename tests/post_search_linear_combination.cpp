@@ -6,6 +6,7 @@
 #include <ctime>
 #include <iomanip>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -232,6 +233,70 @@ void duplicateInvalidAndBudgetCases() {
           "sufficient simultaneous-workspace cap completes the same fit");
 }
 
+void largeWorkspaceBoundary() {
+    constexpr std::size_t rowCount = 512;
+    const ExpressionLimits limits{31, 8, 8};
+    const auto x = Expression::variable(0, 1, limits);
+    std::vector<RegressionRow> rows;
+    rows.reserve(rowCount);
+    for (std::size_t i = 0; i < rowCount; ++i) {
+        const double value = static_cast<double>(i) / static_cast<double>(rowCount);
+        rows.push_back({{value}, 1.0 + 2.0 * value});
+    }
+    const auto training = RegressionProblem::create(rows, limits);
+    SymbolicRegressionResult search;
+    search.best = scored(x, training);
+
+    // Independent lower-bound calculation for simultaneously live prediction,
+    // target and double design buffers, plus the long-double matrix, RHS,
+    // reflector, and both row-vector tables. This intentionally does not call
+    // the estimator under test.
+    const auto checkedProduct = [](std::size_t a, std::size_t b) {
+        if (a && b > std::numeric_limits<std::size_t>::max() / a)
+            throw std::runtime_error("test workspace arithmetic overflow");
+        return a * b;
+    };
+    const auto checkedSum = [](std::size_t a, std::size_t b) {
+        if (b > std::numeric_limits<std::size_t>::max() - a)
+            throw std::runtime_error("test workspace arithmetic overflow");
+        return a + b;
+    };
+    const std::size_t n = rowCount, d = 2;
+    std::size_t minimum = checkedProduct(n, sizeof(double));          // retained term predictions
+    minimum = checkedSum(minimum, checkedProduct(n, sizeof(double))); // targets
+    minimum = checkedSum(minimum, checkedProduct(checkedProduct(n, d), sizeof(double)));
+    minimum = checkedSum(minimum, checkedProduct(n, sizeof(std::vector<double>)));
+    minimum = checkedSum(minimum, checkedProduct(checkedProduct(n, d), sizeof(long double)));
+    minimum = checkedSum(minimum, checkedProduct(n, sizeof(std::vector<long double>)));
+    minimum = checkedSum(minimum, checkedProduct(n, 2 * sizeof(long double))); // RHS + reflector
+    minimum = checkedSum(
+        minimum, checkedProduct(d, sizeof(std::size_t) + 2 * sizeof(long double) + sizeof(double)));
+    check(minimum > 69728, "independent live-workspace lower bound exceeds reviewed x64 cap");
+
+    PostSearchCombinationConfig insufficient;
+    insufficient.maximumWorkspaceBytes = minimum - 1;
+    const auto refused =
+        postSearchLinearCombination(search, *training, combinationGrammar(), insufficient);
+    check(refused.status == "resource_limit" && refused.work.workLimitReached &&
+              refused.work.designPreparationUnits == 0 && refused.work.leastSquaresWorkUnits == 0 &&
+              refused.originalWinner && refused.selectedExpression &&
+              refused.selectedExpression->sameRepresentation(*refused.originalWinner) &&
+              !refused.replacedIncumbent,
+          "insufficient portable workspace cap refuses before solve and retains incumbent");
+
+    PostSearchCombinationConfig sufficient;
+    sufficient.maximumWorkspaceBytes = minimum;
+    const auto fitted =
+        postSearchLinearCombination(search, *training, combinationGrammar(), sufficient);
+    check(fitted.status == "complete" && fitted.bestCombined && fitted.selectedExpression,
+          "portable sufficient workspace cap completes public fit");
+    near(fitted.bestCombined->trainingMSE, 0.0, 1e-25,
+         "512-row public fit retains zero MSE with sufficient workspace");
+    std::cout << "large_workspace rows=" << rowCount
+              << " independently_required_at_least=" << minimum
+              << " insufficient_refused=1 mse=" << fitted.bestCombined->trainingMSE << '\n';
+}
+
 void realExponentGrammarCase() {
     const ExpressionLimits limits{31, 8, 8};
     const auto x = Expression::variable(0, 1, limits);
@@ -352,6 +417,7 @@ int main() {
     std::cout << std::setprecision(17);
     suppliedTermFixture();
     duplicateInvalidAndBudgetCases();
+    largeWorkspaceBoundary();
     realExponentGrammarCase();
     publicSearchQualification();
     std::cout << "post-search linear combination contracts passed\n";

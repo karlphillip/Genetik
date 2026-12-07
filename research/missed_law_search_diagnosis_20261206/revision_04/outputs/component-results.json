@@ -1,7 +1,7 @@
 {
   "method": {
-    "exact": "simplified symbolic equality of an observed subtree, admitted only when all divisions in that original subtree have denominator intervals excluding zero on [1,5]^5",
-    "false_negative_correction": "The I.13.12 reciprocal components were re-scanned over each archived before-fit trace prefix using the corrected symbolic matcher.",
+    "comparison_filter": "skip only when the target requires a variable absent from the source subtree; operator and size differences never skip comparison",
+    "exact": "exact rational cancellation of each possible observed subtree, admitted only when all divisions in that original subtree have denominator intervals excluding zero on [1,5]^5",
     "loose_shapes": "separately labeled AST structure; never counted as exact",
     "ordering": "elapsed_seconds ascending; ties trace_before, trace_after, snapshot_candidate, snapshot_leader; then sequence, generation, candidate index"
   },
@@ -567,10 +567,16 @@
             "exact_support_subtrees": {
               "outer_x0": "x0",
               "sin_x4": "sin(x4)",
-              "x1": "x1"
+              "x1": "x0 * x1 / x0"
             },
             "loose_structural_shapes": [],
             "unsafe_simplified_component_subtrees": [
+              {
+                "component": "x1",
+                "divisor_details": [],
+                "source_divisors": "valid",
+                "subtree": "x0 * x1 / x0"
+              },
               {
                 "component": "outer_x0",
                 "divisor_details": [],
@@ -653,10 +659,16 @@
             "exact_support_subtrees": {
               "outer_x0": "x0",
               "sin_x4": "sin(x4)",
-              "x1": "x1"
+              "x1": "x0 * x1 / x0"
             },
             "loose_structural_shapes": [],
             "unsafe_simplified_component_subtrees": [
+              {
+                "component": "x1",
+                "divisor_details": [],
+                "source_divisors": "valid",
+                "subtree": "x0 * x1 / x0"
+              },
               {
                 "component": "outer_x0",
                 "divisor_details": [],
@@ -844,6 +856,12 @@
             },
             "loose_structural_shapes": [],
             "unsafe_simplified_component_subtrees": [
+              {
+                "component": "x1",
+                "divisor_details": [],
+                "source_divisors": "valid",
+                "subtree": "x1"
+              },
               {
                 "component": "x1",
                 "divisor_details": [],
@@ -1482,6 +1500,12 @@
             },
             "loose_structural_shapes": [],
             "unsafe_simplified_component_subtrees": [
+              {
+                "component": "x1",
+                "divisor_details": [],
+                "source_divisors": "valid",
+                "subtree": "x1"
+              },
               {
                 "component": "x1",
                 "divisor_details": [],

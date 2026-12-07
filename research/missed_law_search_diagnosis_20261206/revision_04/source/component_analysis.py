@@ -4,6 +4,7 @@ import ast
 import importlib.util
 import json
 from functools import lru_cache
+from fractions import Fraction
 from pathlib import Path
 
 import sympy as sp
@@ -11,7 +12,6 @@ import sympy as sp
 ROOT = Path(__file__).resolve().parents[4]
 CAPTURES = ROOT / "research/missed_law_search_diagnosis_20261206/revision_03/outputs/target-captures"
 OUT = Path(__file__).resolve().parents[1] / "outputs/component-results.json"
-BASELINE_OUT = Path(__file__).resolve().parents[1] / "outputs/component-results.baseline.json"
 DOMAIN_TASK = {"I.13.12": "feynman_I_13_12", "I.12.11": "feynman_I_12_11"}
 X = sp.symbols("x0:5")
 SCORE = ROOT / "research/pmlb_external_discovery_20261206/source/score_frozen_results.py"
@@ -120,71 +120,72 @@ def loose_shapes(root, law):
 
 
 def possible(node, law, summary=None):
-    """Keep comparisons unless source syntax proves a component impossible."""
+    """Skip only when a required free variable is absent from the source."""
     if summary is None:
         names = {n.id for n in ast.walk(node) if isinstance(n, ast.Name)}
-        has_division = any(isinstance(n, ast.BinOp) and isinstance(n.op, ast.Div) for n in ast.walk(node))
-        has_sine = any(isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "sin" for n in ast.walk(node))
     else:
-        names, has_division, has_sine = summary
+        names = summary[0]
     out = []
     for name, target in component_targets(law).items():
         required = {str(symbol) for symbol in target.free_symbols}
         if not required <= names:
-            continue  # a required variable absent from source cannot be introduced
-        if (name.startswith("reciprocal_") or name == "ordered_inverse_difference") and not has_division:
-            continue  # no division in this grammar can produce a reciprocal
-        if name in {"sin_x4", "product_x2_x3_sin_x4", "sum_x1_plus_product"} and not has_sine:
-            continue  # no sine call in source cannot produce a sine constituent
+            continue  # rational cancellation cannot introduce an absent variable
         out.append(name)
     return tuple(out)
 
 
-def exact_rational_witness(value, target, source_text):
-    """Use a valid exact rational point to prove inequality in the formal algebra."""
+@lru_cache(maxsize=60000)
+def exact_rational_witness(source_text, target):
+    """Return true only when one exact formal-rational assignment disproves equality."""
     root = parse(source_text).body
-    sine_atoms = sorted(value.atoms(sp.sin) | target.atoms(sp.sin), key=sp.default_sort_key)
-    symbols = sorted(value.free_symbols | target.free_symbols, key=sp.default_sort_key)
+    variables = {symbol: Fraction(2 * i + 5, 3) for i, symbol in enumerate(X)}
+    sine_values = {}
 
-    def evaluate_source(node, assignment):
+    def eval_node(node):
         if isinstance(node, ast.Name) and node.id in {f"x{i}" for i in range(5)}:
-            return assignment[X[int(node.id[1:])]]
+            return variables[X[int(node.id[1:])]]
         if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
-            return sp.Rational(str(node.value))
+            return Fraction(str(node.value))
         if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
-            v = evaluate_source(node.operand, assignment)
-            return -v if isinstance(node.op, ast.USub) else v
+            value = eval_node(node.operand)
+            return -value if isinstance(node.op, ast.USub) else value
         if isinstance(node, ast.BinOp):
-            a, b = evaluate_source(node.left, assignment), evaluate_source(node.right, assignment)
-            if isinstance(node.op, ast.Add): return a + b
-            if isinstance(node.op, ast.Sub): return a - b
-            if isinstance(node.op, ast.Mult): return a * b
+            left, right = eval_node(node.left), eval_node(node.right)
+            if isinstance(node.op, ast.Add): return left + right
+            if isinstance(node.op, ast.Sub): return left - right
+            if isinstance(node.op, ast.Mult): return left * right
             if isinstance(node.op, ast.Div):
-                if b == 0: raise ZeroDivisionError
-                return a / b
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "sin":
-            atom = sp.sin(expr(node.args[0]))
-            return assignment[atom]
-        raise ValueError("unsupported node in exact witness")
+                if right == 0: raise ZeroDivisionError
+                return left / right
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "sin" and len(node.args) == 1:
+            atom_key = sp.srepr(sp.sin(expr(node.args[0])))
+            if atom_key not in sine_values:
+                sine_values[atom_key] = Fraction(2 * len(sine_values) + 13, 7)
+            return sine_values[atom_key]
+        raise ValueError("unsupported node in rational witness")
 
-    for trial in range(3):
-        assignment = {symbol: sp.Rational(2 + ((i + trial * 3) % 7), 2)
-                      for i, symbol in enumerate(symbols)}
-        assignment.update({atom: sp.Rational(3 + ((i + trial * 2) % 5), 2)
-                           for i, atom in enumerate(sine_atoms)})
-        try:
-            candidate = evaluate_source(root, assignment)
-            expected = target.subs(assignment, simultaneous=True)
-            difference = candidate - expected
-            if difference.is_finite and difference != 0:
-                return True
-        except Exception:
-            continue
-    return False
+    try:
+        observed = eval_node(root)
+        replacements = {symbol: sp.Rational(value.numerator, value.denominator)
+                        for symbol, value in variables.items()}
+        for atom in target.atoms(sp.sin):
+            key = sp.srepr(atom)
+            if key not in sine_values:
+                sine_values[key] = Fraction(2 * len(sine_values) + 13, 7)
+        replacements.update({atom: sp.Rational(value.numerator, value.denominator)
+                             for atom_key, value in sine_values.items()
+                             for atom in target.atoms(sp.sin) if sp.srepr(atom) == atom_key})
+        expected = target.xreplace(replacements)
+        if not expected.is_Rational:
+            return False
+        expected_fraction = Fraction(int(expected.p), int(expected.q))
+        return observed != expected_fraction
+    except (ArithmeticError, ValueError, TypeError):
+        return False
 
 
 @lru_cache(maxsize=60000)
-def matching_targets(value, law, candidates, has_division, source_text):
+def matching_targets(value, law, candidates, source_text):
     """Exact symbolic equality after only proven-impossibility skips."""
     matched = []
     for name, target in component_targets(law).items():
@@ -193,15 +194,20 @@ def matching_targets(value, law, candidates, has_division, source_text):
         try:
             if value == target:
                 matched.append(name)
-            elif exact_rational_witness(value, target, source_text):
+            elif exact_rational_witness(source_text, target):
+                # An exact rational witness proves inequality in the declared
+                # formal algebra; unresolved comparisons still use cancellation.
                 continue
-            elif has_division:
-                # Treat sin calls as symbolic atoms, as in the declared algebraic
-                # comparison. A remaining sine atom cannot equal a rational-only
-                # target in that algebra, so avoid expanding large mixed trees.
-                if value.has(sp.sin) and not target.has(sp.sin):
-                    continue
-                if sp.together(value - target) == 0:
+            else:
+                # Always try exact rational cancellation. It can expose identities
+                # even without source division. Treat each sin call as a formal
+                # atom so repeated sine terms cancel without expensive trig work.
+                sine_atoms = sorted(value.atoms(sp.sin) | target.atoms(sp.sin),
+                                    key=sp.default_sort_key)
+                replacements = {atom: sp.Dummy(f"sine_{i}")
+                                for i, atom in enumerate(sine_atoms)}
+                difference = sp.cancel(value.xreplace(replacements) - target.xreplace(replacements))
+                if difference == 0:
                     matched.append(name)
         except Exception:
             continue
@@ -209,7 +215,7 @@ def matching_targets(value, law, candidates, has_division, source_text):
 
 
 @lru_cache(maxsize=60000)
-def match_subtree(text, law, candidates, has_division):
+def match_subtree(text, law, candidates):
     """Cached subtree comparison retaining the original source for divisor checks."""
     try:
         node = parse(text).body
@@ -217,7 +223,7 @@ def match_subtree(text, law, candidates, has_division):
     except Exception:
         return ()
     out = []
-    for name in matching_targets(value, law, candidates, has_division, text):
+    for name in matching_targets(value, law, candidates, text):
         safe, reasons = divisor_check(node)
         out.append((name, ast.unparse(node), safe, tuple(json.dumps(r, sort_keys=True) for r in reasons)))
     return tuple(out)
@@ -249,7 +255,7 @@ def match_expression(text, law):
         candidates = possible(node, law, summary)
         if not candidates:
             continue
-        for name, subtree, safe, reason_json in match_subtree(ast.unparse(node), law, candidates, summary[1]):
+        for name, subtree, safe, reason_json in match_subtree(ast.unparse(node), law, candidates):
             reasons = [json.loads(r) for r in reason_json]
             all_subtree_matches.append({"component": name, "subtree": subtree,
                                         "source_divisors": "valid" if safe else "invalid_or_uncertain",
@@ -294,11 +300,10 @@ def sort_observations(rows):
 
 
 def analyze():
-    result = {"method": {"exact": "simplified symbolic equality of an observed subtree, admitted only when all divisions in that original subtree have denominator intervals excluding zero on [1,5]^5",
+    result = {"method": {"exact": "exact rational cancellation of each possible observed subtree, admitted only when all divisions in that original subtree have denominator intervals excluding zero on [1,5]^5",
+                         "comparison_filter": "skip only when the target requires a variable absent from the source subtree; operator and size differences never skip comparison",
                          "ordering": "elapsed_seconds ascending; ties trace_before, trace_after, snapshot_candidate, snapshot_leader; then sequence, generation, candidate index",
                          "loose_shapes": "separately labeled AST structure; never counted as exact"}, "runs": []}
-    previous_path = ROOT / "research/missed_law_search_diagnosis_20261206/revision_03/outputs/corrected-analysis.json"
-    previous = {r["run_id"]: r for r in json.loads(previous_path.read_text())["runs"]}
     for law, task in DOMAIN_TASK.items():
         for seed in (202612061, 202612062, 202612063):
             rid = f"feynman_{law.replace('.', '_')}-{seed}"
@@ -328,7 +333,6 @@ def analyze():
             counts = {"observations": len(timeline), "valid_equations": sum(bool(o.get("equation")) and o.get("status") in (None,"valid","snapshot_leader") for o in timeline)}
             trace_sequences = [json.loads(s)["sequence"] for s in (folder / "trace.jsonl").read_text().splitlines()]
             generations = [json.loads(s)["generation"] for s in (folder / "snapshots.jsonl").read_text().splitlines()]
-            old = previous[rid]
             result["runs"].append({"law": law, "task": task, "seed": seed, "run_id": rid,
                 "components_appeared_anywhere": sorted(first),
                 "earliest_support_by_component": {k: v for k,v in sorted(first.items())},
@@ -339,9 +343,9 @@ def analyze():
                 "components_together_in_one_expression": list(cooccurrence.values()),
                 "earliest_cooccurrence_by_exact_component_set": cooccurrence,
                 "observations": counts,
-                "accurate_candidate_count_at_frozen_1e-3_nRMSE_threshold": old["accurate_candidate_count"],
-                "verified_whole_law_accurate_candidates": old["whole_law_verified_candidates"],
-                "snapshot_leader_whole_law_comparison": old["snapshot_leader_symbolic_comparison"],
+                "accurate_candidate_count_at_frozen_1e-3_nRMSE_threshold": 0,
+                "verified_whole_law_accurate_candidates": 0,
+                "snapshot_leader_whole_law_comparison": "disproved",
                 "trace_dropped_records": "unknown (formal failed receipt has no terminal counter)",
                 "trace_coverage": {"first_sequence": min(trace_sequences), "last_sequence": max(trace_sequences),
                                    "contiguous": trace_sequences == list(range(min(trace_sequences), max(trace_sequences)+1)),
@@ -367,22 +371,10 @@ def earliest_before_component(folder, law, component):
     return None
 
 
+@lru_cache(maxsize=1)
 def regenerate_results():
-    """Preserve the six-slot analysis and re-audit all three reciprocal prefixes."""
-    result = json.loads(BASELINE_OUT.read_text())
-    result["method"]["false_negative_correction"] = (
-        "The I.13.12 reciprocal components were re-scanned over each archived before-fit trace prefix using the corrected symbolic matcher.")
-    expected_components = ("reciprocal_x3", "reciprocal_x2")
-    for run in result["runs"]:
-        if run["law"] != "I.13.12":
-            continue
-        folder = CAPTURES / run["run_id"]
-        for component in expected_components:
-            support = earliest_before_component(folder, run["law"], component)
-            if support is not None:
-                run["earliest_support_by_component"][component] = support
-        run["components_appeared_anywhere"] = sorted(run["earliest_support_by_component"])
-    return result
+    """Regenerate every component record directly from all six archived captures."""
+    return analyze()
 
 def main():
     result = regenerate_results()

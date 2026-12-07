@@ -1,6 +1,7 @@
 import importlib.util
 import json
 import unittest
+from unittest import mock
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -34,10 +35,6 @@ class ComponentMatcherTests(unittest.TestCase):
         self.assertIn("reciprocal_x3", analysis.match_expression(equation, "I.13.12")["exact_components"])
 
     def test_six_capture_reciprocal_earliest_prefit_sequences(self):
-        baseline = json.loads(analysis.BASELINE_OUT.read_text())
-        baseline_runs = {(r["law"], r["seed"]): r for r in baseline["runs"]}
-        self.assertNotIn("reciprocal_x2", baseline_runs[("I.13.12", 202612061)]["components_appeared_anywhere"])
-        self.assertNotIn("reciprocal_x3", baseline_runs[("I.13.12", 202612063)]["components_appeared_anywhere"])
         result = analysis.regenerate_results()
         expected = {
             202612061: {"reciprocal_x3": 457, "reciprocal_x2": 3617},
@@ -55,6 +52,37 @@ class ComponentMatcherTests(unittest.TestCase):
                 self.assertEqual(support["sequence"], sequence)
                 self.assertEqual(support["kind"], "trace_before")
                 self.assertEqual(support["matches"]["exact_components"], [component])
+
+    def test_sine_terms_cancel_even_without_a_division(self):
+        row = analysis.match_expression("x1 + sin(x4) - sin(x4)", "I.12.11")
+        self.assertIn("x1", row["exact_components"])
+
+    def test_unresolved_comparison_always_reaches_rational_cancellation(self):
+        target = analysis.X[1]
+        examples = (
+            ("x1 + x2 - x2", analysis.sp.Add(analysis.X[1], analysis.X[2],
+                                               -analysis.X[2], evaluate=False)),
+            ("x1 + sin(x4) - sin(x4)", analysis.sp.Add(
+                analysis.X[1], analysis.sp.sin(analysis.X[4]),
+                -analysis.sp.sin(analysis.X[4]), evaluate=False)),
+        )
+        for source_text, value in examples:
+            with self.subTest(source_text=source_text):
+                analysis.matching_targets.cache_clear()
+                with mock.patch.object(analysis, "exact_rational_witness", return_value=False), \
+                        mock.patch.object(analysis.sp, "cancel", wraps=analysis.sp.cancel) as cancel:
+                    matches = analysis.matching_targets(value, "I.12.11", ("x1",), source_text)
+                self.assertIn("x1", matches)
+                cancel.assert_called()
+
+    def test_generated_seed061_sequence552_keeps_cancelled_x1_support(self):
+        result = analysis.regenerate_results()
+        run = next(r for r in result["runs"] if r["run_id"] == "feynman_I_12_11-202612061")
+        observation = next(o for o in run["components_together_in_one_expression"]
+                           if o.get("sequence") == 552)
+        self.assertEqual(observation["matches"]["exact_support_subtrees"]["x1"],
+                         "x0 * x1 / x0")
+        self.assertIn("x1", observation["matches"]["exact_components"])
 
     def test_both_frozen_formulas(self):
         a = analysis.match_expression("x4*x0*x1*(1/x3 - 1/x2)", "I.13.12")

@@ -1,4 +1,4 @@
-# PR #110: corrected partial-structure analysis (revision 04)
+# PR #110: corrected partial-structure analysis (revision 04, reciprocal-match correction)
 
 ## Scope and preservation
 
@@ -13,7 +13,7 @@ The frozen target components come from the published laws:
 - I.13.12: `x4*x0*x1*(1/x3 - 1/x2)`
 - I.12.11: `x0*(x1 + x2*x3*sin(x4))`
 
-A component is an **exact subtree match** only when symbolic rational cancellation of the captured subtree equals the frozen constituent and every divisor in that original subtree is certified nonzero over the frozen source box `[1,5]^5`. This admits simplified equivalents such as `x2/(x2*x3) = 1/x3`; it does not erase the divisor check on the captured form. No captured algebraically matching subtree was rejected by the source-divisor check in these six captures. The machine-readable component label `outer_x0` means the exact leaf `x0` occurred somewhere; by itself it does not claim that `x0` occupied the outer multiplicative position.
+A component is an **exact subtree match** only when symbolic algebraic equality of the captured subtree equals the frozen constituent and every divisor in that original subtree is certified nonzero over the frozen source box `[1,5]^5`. The matcher treats `sin(...)` calls as symbolic atoms; it does not apply trigonometric identities. It admits simplified equivalents such as `x2/(x2*x3) = 1/x3` and `x1/(x2*x1) = 1/x2`; it does not erase the divisor check on the captured form. The source filter skips a comparison only when a required variable, a required division, or a required sine atom is absent, which proves that component cannot be present in the supported expression grammar. Exact rational assignments over the formal variables and sine atoms can also disprove equality. Repeated subtree comparisons are cached. No captured algebraically matching subtree was rejected by the source-divisor check in these six captures. The machine-readable component label `outer_x0` means the exact leaf `x0` occurred somewhere; by itself it does not claim that `x0` occupied the outer multiplicative position.
 
 The report keeps **loose structural shapes** separate. They indicate AST factor or arrangement patterns and do not count as exact components. For example, a reversed inverse difference or a product carrying extra factors can be shape-like without matching the ordered frozen constituent.
 
@@ -25,14 +25,14 @@ The record identifiers below refer to the before-fit trace equation unless state
 
 | Law | Seed | Exact components appearing anywhere | Earliest supporting records |
 |---|---:|---|---|
-| I.13.12 | 202612061 | prefactor `x4*x0*x1`; reciprocal `1/x3` | prefactor: trace seq 300 / gen 2, 2.887106 s; `1/x3`: trace seq 457 / gen 3, 4.790546 s |
+| I.13.12 | 202612061 | prefactor `x4*x0*x1`; reciprocal `1/x3`; reciprocal `1/x2` | prefactor: trace seq 300 / gen 2, 2.887106 s; `1/x3`: trace seq 457 / gen 3, 4.790546 s; `1/x2`: before-fit trace seq 3617 / gen 28, 40.567514 s |
 | I.13.12 | 202612062 | reciprocal `1/x2`; reciprocal `1/x3` | `1/x3`: trace seq 1854 / gen 14, 30.428081 s; `1/x2`: trace seq 2114 / gen 16, 35.517335 s |
-| I.13.12 | 202612063 | reciprocal `1/x2` | trace seq 1617 / gen 12, 18.396641 s |
+| I.13.12 | 202612063 | reciprocal `1/x3`; reciprocal `1/x2` | `1/x3`: before-fit trace seq 294 / gen 2, 1.858367 s; `1/x2`: trace seq 1617 / gen 12, 18.396641 s |
 | I.12.11 | 202612061 | `x0`; `x1`; `sin(x4)` | `x0` and `sin(x4)`: trace seq 1 / gen 0, 0.006141 s; `x1`: trace seq 2 / gen 0, 0.006207 s |
 | I.12.11 | 202612062 | `x0`; `x1`; `sin(x4)`; product `x2*x3*sin(x4)` | `x0`: trace seq 0 / gen 0, 0.006254 s; `x1`: seq 2 / gen 0, 0.007007 s; `sin(x4)`: seq 8 / gen 0, 0.103232 s; product: seq 1881 / gen 14, 18.007744 s |
 | I.12.11 | 202612063 | `x0`; `x1`; `sin(x4)` | `x0`: trace seq 1 / gen 0, 0.005541 s; `x1`: seq 2 / gen 0, 0.005637 s; `sin(x4)`: seq 3 / gen 0, 0.009571 s |
 
-No capture contained the ordered I.13.12 inverse difference or the I.12.11 sum `x1 + x2*x3*sin(x4)` as an exact subtree. These are observed absences in the captured prefixes; they do not establish absence after capture termination.
+The corrected scan confirms the earliest before-fit trace sequences for I.13.12 reciprocals are `1/x3` / `1/x2`: seed 061 **457 / 3617**, seed 062 **1854 / 2114**, seed 063 **294 / 1617**. The previously missed subtrees are `x1 / (x2 * x1)` at seed 061 sequence 3617 and `x4 / x3 / x4` at seed 063 sequence 294. Their original source divisors are valid on the frozen domain. No capture contained the ordered I.13.12 inverse difference or the I.12.11 sum `x1 + x2*x3*sin(x4)` as an exact subtree. These are observed absences in the captured prefixes; they do not establish absence after capture termination.
 
 ## Components together in one expression
 
@@ -58,6 +58,6 @@ python3 -m unittest research/missed_law_search_diagnosis_20261206/revision_04/so
 python3 research/missed_law_search_diagnosis_20261206/revision_04/source/component_analysis.py
 ```
 
-Seven offline regressions cover both frozen formulas, simplified subtrees with safe and unsafe original divisors (including a singular factor that cancels algebraically), archived reciprocal forms, reversed inverse difference, a product with an extra factor, deterministic equal-time ordering, and the seed-061 trace-300 versus generation-2 snapshot ordering.
+Ten offline regressions cover both frozen formulas, simplified subtrees with safe and unsafe original divisors (including a singular factor that cancels algebraically), archived reciprocal forms, reversed inverse difference, a product with an extra factor, deterministic equal-time ordering, the seed-061 trace-300 versus generation-2 snapshot ordering, both archived false negatives at the reviewed baseline `8367e052`, and the six-slot earliest reciprocal sequence table. The corrected generator starts from the preserved revision-04 baseline results, re-scans all three archived I.13.12 before-fit trace prefixes, and writes the corrected six-slot JSON; it performs no search or ledger operation.
 
-`outputs/component-results.json` is the machine-readable result. `EVIDENCE.SHA256` binds the seven receipts, all six archived trace/snapshot/commit/latest capture files, the frozen scoring source, the analysis and regression code, revision-03 corrected findings, and this report. Revision 03 and its prior checksum manifest remain unchanged.
+`outputs/component-results.json` is the machine-readable result; `outputs/component-results.baseline.json` preserves the reviewed revision-04 input to this correction. `EVIDENCE.SHA256` binds the seven receipts, all six archived trace/snapshot/commit/latest capture files, the frozen scoring source, the analysis and regression code, revision-03 corrected findings, and this report. Revision 03 and its prior checksum manifest remain unchanged.

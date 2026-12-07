@@ -1,6 +1,7 @@
 {
   "method": {
     "exact": "simplified symbolic equality of an observed subtree, admitted only when all divisions in that original subtree have denominator intervals excluding zero on [1,5]^5",
+    "false_negative_correction": "The I.13.12 reciprocal components were re-scanned over each archived before-fit trace prefix using the corrected symbolic matcher.",
     "loose_shapes": "separately labeled AST structure; never counted as exact",
     "ordering": "elapsed_seconds ascending; ties trace_before, trace_after, snapshot_candidate, snapshot_leader; then sequence, generation, candidate index"
   },
@@ -9,6 +10,7 @@
       "accurate_candidate_count_at_frozen_1e-3_nRMSE_threshold": 0,
       "components_appeared_anywhere": [
         "prefactor_x4_x0_x1",
+        "reciprocal_x2",
         "reciprocal_x3"
       ],
       "components_together_in_one_expression": [],
@@ -42,6 +44,33 @@
           "sequence": 300,
           "status": "valid",
           "training_mse": 15074582.956948502
+        },
+        "reciprocal_x2": {
+          "elapsed_seconds": 40.567514,
+          "equation": "((sin((((x1 / (x2 * x1)) * 1.9655135075179508) * x2)) / sin((-1.6765827104251816))) + ((x2 - x3) * x1))",
+          "generation": 28,
+          "kind": "trace_before",
+          "matches": {
+            "exact_components": [
+              "reciprocal_x2"
+            ],
+            "exact_support_subtrees": {
+              "reciprocal_x2": "x1 / (x2 * x1)"
+            },
+            "loose_structural_shapes": [],
+            "unsafe_simplified_component_subtrees": [
+              {
+                "component": "reciprocal_x2",
+                "divisor_details": [],
+                "source_divisors": "valid",
+                "subtree": "x1 / (x2 * x1)"
+              }
+            ]
+          },
+          "phase_rank": 0,
+          "sequence": 3617,
+          "status": "valid",
+          "training_mse": 39.98103741198364
         },
         "reciprocal_x3": {
           "elapsed_seconds": 4.790546,
@@ -278,7 +307,8 @@
     {
       "accurate_candidate_count_at_frozen_1e-3_nRMSE_threshold": 0,
       "components_appeared_anywhere": [
-        "reciprocal_x2"
+        "reciprocal_x2",
+        "reciprocal_x3"
       ],
       "components_together_in_one_expression": [],
       "earliest_cooccurrence_by_exact_component_set": {},
@@ -309,6 +339,35 @@
           "sequence": 1617,
           "status": "valid",
           "training_mse": 91.28756034768782
+        },
+        "reciprocal_x3": {
+          "elapsed_seconds": 1.858367,
+          "equation": "(((sin((x4 / x1)) * sin(7.952520622096257)) * sin((x4 / (6.6001040603610974 + x2)))) * ((x3 * x4) - ((x4 / x3) / x4)))",
+          "generation": 2,
+          "kind": "trace_before",
+          "matches": {
+            "exact_components": [
+              "reciprocal_x3"
+            ],
+            "exact_support_subtrees": {
+              "reciprocal_x3": "x4 / x3 / x4"
+            },
+            "loose_structural_shapes": [
+              "reciprocal_denominator_shape"
+            ],
+            "unsafe_simplified_component_subtrees": [
+              {
+                "component": "reciprocal_x3",
+                "divisor_details": [],
+                "source_divisors": "valid",
+                "subtree": "x4 / x3 / x4"
+              }
+            ]
+          },
+          "phase_rank": 0,
+          "sequence": 294,
+          "status": "valid",
+          "training_mse": 117.81042514124466
         }
       },
       "earliest_support_by_loose_shape": {

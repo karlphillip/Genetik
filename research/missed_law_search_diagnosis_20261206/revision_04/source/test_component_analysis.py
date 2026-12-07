@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import unittest
 from pathlib import Path
 
@@ -9,6 +10,52 @@ spec.loader.exec_module(analysis)
 
 
 class ComponentMatcherTests(unittest.TestCase):
+    def archived_before_equation(self, run_id, sequence):
+        path = analysis.CAPTURES / run_id / "trace.jsonl"
+        for line in path.read_text().splitlines():
+            row = json.loads(line)
+            if row["sequence"] == sequence:
+                self.assertEqual(row["type"], "fit")
+                return row["before_equation"]
+        self.fail(f"missing archived trace row {run_id} sequence {sequence}")
+
+    def test_archived_false_negative_seed061_sequence3617(self):
+        # At reviewed baseline 8367e05 the legacy variable/operator/size filters
+        # skipped this subtree; x1/(x2*x1) simplifies to the target 1/x2.
+        equation = self.archived_before_equation("feynman_I_13_12-202612061", 3617)
+        self.assertIn("x1 / (x2 * x1)", equation)
+        self.assertIn("reciprocal_x2", analysis.match_expression(equation, "I.13.12")["exact_components"])
+
+    def test_archived_false_negative_seed063_sequence294(self):
+        # At reviewed baseline 8367e05 the legacy filters skipped this subtree;
+        # (x4/x3)/x4 simplifies to 1/x3 and has safe original divisors on [1,5]^5.
+        equation = self.archived_before_equation("feynman_I_13_12-202612063", 294)
+        self.assertIn("(x4 / x3) / x4", equation)
+        self.assertIn("reciprocal_x3", analysis.match_expression(equation, "I.13.12")["exact_components"])
+
+    def test_six_capture_reciprocal_earliest_prefit_sequences(self):
+        baseline = json.loads(analysis.BASELINE_OUT.read_text())
+        baseline_runs = {(r["law"], r["seed"]): r for r in baseline["runs"]}
+        self.assertNotIn("reciprocal_x2", baseline_runs[("I.13.12", 202612061)]["components_appeared_anywhere"])
+        self.assertNotIn("reciprocal_x3", baseline_runs[("I.13.12", 202612063)]["components_appeared_anywhere"])
+        result = analysis.regenerate_results()
+        expected = {
+            202612061: {"reciprocal_x3": 457, "reciprocal_x2": 3617},
+            202612062: {"reciprocal_x3": 1854, "reciprocal_x2": 2114},
+            202612063: {"reciprocal_x3": 294, "reciprocal_x2": 1617},
+        }
+        for run in result["runs"]:
+            if run["law"] != "I.13.12":
+                continue
+            for component, sequence in expected[run["seed"]].items():
+                support = run["earliest_support_by_component"].get(component)
+                self.assertIsNotNone(support, (run["seed"], component))
+                self.assertEqual(support["kind"], "trace_before")
+                self.assertEqual(support["matches"]["exact_components"], [component])
+                self.assertEqual(support["sequence"], sequence)
+                self.assertEqual(support["kind"], "trace_before")
+                self.assertEqual(support["matches"]["exact_components"], [component])
+
     def test_both_frozen_formulas(self):
         a = analysis.match_expression("x4*x0*x1*(1/x3 - 1/x2)", "I.13.12")
         self.assertEqual(set(a["exact_components"]), {"prefactor_x4_x0_x1", "reciprocal_x3", "reciprocal_x2", "ordered_inverse_difference"})

@@ -1,6 +1,6 @@
 # PR #110 missed-law search diagnosis: corrected current report
 
-The current analysis uses the six saved PR #110 target captures and a disposable synthetic supervisor diagnosis. Read [revision 03](revision_03/REPORT.md) for the corrected target comparison, snapshot score diagnostics, capture limits, synthetic before/after measurements, and evidence manifest. It preserves the original reports and does not rerun targets.
+The current analysis uses the six saved PR #110 target captures and a disposable synthetic supervisor diagnosis. Read [revision 04](revision_04/REPORT.md) for the corrected six-capture component analysis, the reciprocal matcher regressions, snapshot score diagnostics, capture limits, reused synthetic supervisor measurements, and evidence manifest. It preserves the original reports and does not rerun targets.
 
 The original admission-refusal report follows unchanged below; its bytes are also preserved at [REPORT.initial.md](revision_03/REPORT.initial.md).
 

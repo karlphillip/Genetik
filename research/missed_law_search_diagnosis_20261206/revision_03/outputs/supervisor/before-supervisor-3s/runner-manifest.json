@@ -1,0 +1,18 @@
+{
+  "mode": "campaign",
+  "runs": [
+    {
+      "capture": {
+        "snapshot_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/revision_03/outputs/supervisor/before-supervisor-3s/capture/snapshots.jsonl",
+        "trace_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/revision_03/outputs/supervisor/before-supervisor-3s/capture/trace.jsonl"
+      },
+      "control_id": "synthetic",
+      "method": "ordinary_lm_trace",
+      "run_id": "synthetic-supervisor-identical-fixture",
+      "seed": 202612061,
+      "training_artifact": "synthetic-training",
+      "training_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/revision_03/outputs/supervisor/synthetic-five-input-512.csv",
+      "training_sha256": "797b17fc008f7c5d37ca9cad1c87bde7b8d9f039151d74afb3bbeeb2162c6d8d"
+    }
+  ]
+}

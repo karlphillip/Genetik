@@ -156,9 +156,36 @@ class ChargedPreflightTests(unittest.TestCase):
         self.result(self.process("admit-charged-program", *args))
         self.assertEqual(state_file.read_bytes(), recorded)
         receipt = self.old / "runs/preflight-runner/receipt.json"
+        receipt.chmod(0o600)
         receipt.write_bytes(receipt.read_bytes() + b" ")
         self.result(self.process("admit-charged-program", *args), 3)
         self.assertEqual(state_file.read_bytes(), recorded)
+
+    def assert_damaged_admission_refuses_without_ledger_write(self, damage):
+        args = self.admission()
+        self.result(self.process("admit-charged-program", *args))
+        program = self.destination / "program.json"
+        marker = self.destination / "PROGRAM.sha256"
+        program.chmod(0o600)
+        marker.chmod(0o600)
+        damage(program, marker)
+        state_before = (self.ledger / "process-budget.json").read_bytes()
+        events_before = (self.ledger / "process-events.jsonl").read_bytes()
+        self.result(self.process("admit-charged-program", *args), 3)
+        self.assertEqual((self.ledger / "process-budget.json").read_bytes(), state_before)
+        self.assertEqual((self.ledger / "process-events.jsonl").read_bytes(), events_before)
+
+    def test_retry_refuses_missing_program_file(self):
+        self.assert_damaged_admission_refuses_without_ledger_write(
+            lambda program, marker: program.unlink())
+
+    def test_retry_refuses_changed_protocol_bytes(self):
+        self.assert_damaged_admission_refuses_without_ledger_write(
+            lambda program, marker: program.write_bytes(program.read_bytes() + b" "))
+
+    def test_retry_refuses_bad_checksum_marker(self):
+        self.assert_damaged_admission_refuses_without_ledger_write(
+            lambda program, marker: marker.write_text("0" * 64 + "  program.json\n"))
 
     def test_interrupted_reservation_blocks_relaunch(self):
         self.result(self.process("admit-charged-program", *self.admission()))

@@ -3211,6 +3211,21 @@ def _charged_event(directory: Path, protocol: dict, digest: str) -> dict:
 
 def _check_charged_package(directory: Path, config: dict, digest: str,
                            *, activate: bool = False) -> None:
+    def validate_destination() -> None:
+        # A committed admission event does not make a damaged local package
+        # safe to treat as a successful retry or use for cache recovery.
+        try:
+            admitted_protocol, admitted_digest = _read_frozen_program_unchecked(directory)
+        except (OSError, UnicodeError, json.JSONDecodeError, GateError) as error:
+            raise GateError("charged continuation destination package is missing or invalid") from error
+        if admitted_digest != digest or admitted_protocol != config["protocol"]:
+            raise GateError("charged continuation destination package differs from the admitted protocol")
+
+    # Initial admission creates the destination below. Existing destinations
+    # are checked before any ledger interaction; newly created ones are checked
+    # immediately after the atomic package write.
+    if directory.exists():
+        validate_destination()
     ledger = config["ledger_dir"]
     event = _charged_event(directory, config["protocol"], digest)
     with (ledger / "process-budget.lock").open("a+b") as lock:
@@ -3224,11 +3239,14 @@ def _check_charged_package(directory: Path, config: dict, digest: str,
             _verify_process_ledger(ledger, state, missed_law.PREDECESSOR)
             _check_charged_prefix(state, events)
             _write_successor_package(directory, config["protocol"], digest, event)
+            validate_destination()
             _atomic_write_successor_record(record, event)
             events = _read_process_ledger_events(ledger)
         if (len(events) < 4 or events[3] != event
                 or json.loads((directory / "SUCCESSOR.json").read_bytes()) != event):
             raise GateError("charged admission conflicts with the registered successor or package")
+        # Recheck under the ledger lock immediately before cache repair/return.
+        validate_destination()
         # A committed event is authoritative after interruption before the cache rename.
         if state.get("frozen_protocol_sha256") == missed_law.PREDECESSOR:
             if len(events) != 4:

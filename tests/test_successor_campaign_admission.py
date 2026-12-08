@@ -62,6 +62,33 @@ class SuccessorAdmissionTests(unittest.TestCase):
                          "charged_cpu_seconds": receipt["charged_cpu_seconds"],
                          "charged_wall_seconds": receipt["charged_wall_seconds"]}
             previous = gate._append_event(self.ledger / "process-events.jsonl", completed, previous)
+        # The historical preflight event intentionally retains its original
+        # receipt path. On the host that path is the durable evidence mount;
+        # CI does not have the original developer's filesystem. Model that
+        # mount by redirecting only that exact path to the byte-identical
+        # receipt copied into this disposable fixture.
+        preflight_event = next(event for event in gate._read_process_ledger_events(self.ledger)
+                               if event.get("event") == "completed"
+                               and event.get("run_id") == "preflight-runner")
+        self.archived_preflight_path = Path(preflight_event["receipt_path"])
+        self.local_preflight_path = self.receipt_dir / "preflight-runner-receipt.json"
+        original_is_file = Path.is_file
+        original_open = Path.open
+
+        def fixture_is_file(path, *args, **kwargs):
+            return original_is_file(self.local_preflight_path if path == self.archived_preflight_path else path,
+                                    *args, **kwargs)
+
+        def fixture_open(path, *args, **kwargs):
+            return original_open(self.local_preflight_path if path == self.archived_preflight_path else path,
+                                 *args, **kwargs)
+
+        self.receipt_mount_patches = [
+            mock.patch.object(Path, "is_file", new=fixture_is_file),
+            mock.patch.object(Path, "open", new=fixture_open),
+        ]
+        for patcher in self.receipt_mount_patches:
+            patcher.start()
         events = gate._read_process_ledger_events(self.ledger)
         archived = json.loads((LEDGER_ARCHIVE / "process-budget.json").read_bytes())
         archived.update(frozen_protocol_sha256=PREDECESSOR_SHA, qualification_status="saved_evidence_accepted",
@@ -78,6 +105,8 @@ class SuccessorAdmissionTests(unittest.TestCase):
 
     def tearDown(self):
         self.config_patcher.stop()
+        for patcher in self.receipt_mount_patches:
+            patcher.stop()
         self.tmp.cleanup()
 
     def fake_validate(self, protocol, **kwargs):

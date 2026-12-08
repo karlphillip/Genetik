@@ -57,6 +57,16 @@ class ComponentMatcherTests(unittest.TestCase):
         row = analysis.match_expression("x1 + sin(x4) - sin(x4)", "I.12.11")
         self.assertIn("x1", row["exact_components"])
 
+    def test_witness_respects_sine_canonicalization(self):
+        law = "I.13.12"
+        name = "prefactor_x4_x0_x1"
+        target = analysis.component_targets(law)[name]
+        for zero in ("sin(0)", "sin(-x2) + sin(x2)"):
+            equation = f"x4 * ((x0 + 1) * x1 - x1 + {zero})"
+            with self.subTest(zero=zero):
+                self.assertFalse(analysis.exact_rational_witness(equation, target))
+                self.assertIn(name, analysis.match_expression(equation, law)["exact_components"])
+
     def test_unresolved_comparison_always_reaches_rational_cancellation(self):
         target = analysis.X[1]
         examples = (

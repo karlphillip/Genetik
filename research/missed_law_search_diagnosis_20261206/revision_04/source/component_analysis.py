@@ -158,10 +158,18 @@ def exact_rational_witness(source_text, target):
                 if right == 0: raise ZeroDivisionError
                 return left / right
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "sin" and len(node.args) == 1:
-            atom_key = sp.srepr(sp.sin(expr(node.args[0])))
+            value = sp.sin(expr(node.args[0]))
+            if value.is_Rational:
+                return Fraction(int(value.p), int(value.q))
+            # SymPy can pull a minus sign out of a sine. Assign the underlying
+            # atom once so both signs use the same formal value.
+            sign, atom = value.as_coeff_Mul()
+            if atom.func is not sp.sin or sign not in (-1, 1):
+                raise ValueError("sine simplified before witness substitution")
+            atom_key = sp.srepr(atom)
             if atom_key not in sine_values:
                 sine_values[atom_key] = Fraction(2 * len(sine_values) + 13, 7)
-            return sine_values[atom_key]
+            return int(sign) * sine_values[atom_key]
         raise ValueError("unsupported node in rational witness")
 
     try:

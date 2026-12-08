@@ -36,6 +36,12 @@ from bounded_process import run_bounded_process
 from research_pipeline import PipelineDescriptorError, validate_descriptor as validate_pipeline_descriptor, expand_argv as expand_pipeline_argv
 
 
+SUCCESSOR_STUDY = Path(__file__).resolve().parents[1] / "research/missed_law_successor_experiment_20261208"
+SUCCESSOR_POLICY_PATH = SUCCESSOR_STUDY / "plan/APPEND_ONLY_SUCCESSOR_ADMISSION.json"
+SUCCESSOR_POLICY_SHA256 = "c07f253d51afd04ef076fccb98ab7a302d2bab240e124d2127bca788b47439e1"
+SUCCESSOR_PROPOSAL_SHA256 = "63b106368a71ee37ec80bca090f8e9f3e621e8d29a69a4b1c5dc6325d38e1653"
+
+
 REQUIRED_LIMITS = {
     "max_solver_invocations",
     "max_query_wall_seconds",
@@ -2354,6 +2360,25 @@ def _active_protocol_sha256(events: list[dict]) -> str:
                 or event.get("protocol_sha256") != event.get("successor_protocol_sha256")):
             raise GateError("charged continuation does not extend the reviewed failed invocation")
         _require_sha256(event["protocol_sha256"], "charged continuation protocol SHA256")
+        campaign_successors = [item for item in events if item.get("event") == "successor_campaign_admitted"]
+        if campaign_successors:
+            campaign = campaign_successors[0]
+            position = events.index(campaign)
+            if (len(campaign_successors) != 1
+                    or campaign.get("event_index") != position
+                    or campaign.get("previous_hash") != events[position - 1].get("event_sha256")
+                    or campaign.get("predecessor_protocol_sha256") != event.get("protocol_sha256")
+                    or campaign.get("predecessor_event_chain_head") != campaign.get("previous_hash")
+                    or campaign.get("prior_invocation_cap") != 13
+                    or campaign.get("successor_invocation_cap") != 16
+                    or campaign.get("proposal_sha256") != SUCCESSOR_PROPOSAL_SHA256):
+                raise GateError("successor campaign admission does not append to its exact reviewed predecessor")
+            _require_sha256(campaign.get("successor_protocol_sha256"), "campaign successor protocol SHA256")
+            for later in events[position + 1:]:
+                if (later.get("event") == "successor_campaign_admitted"
+                        or later.get("protocol_sha256") != campaign["successor_protocol_sha256"]):
+                    raise GateError("post-admission ledger events are not exclusive to the frozen successor")
+            return campaign["successor_protocol_sha256"]
         return event["protocol_sha256"]
     if len(successors) > 1:
         raise GateError("bounded-process ledger permits only one pre-execution protocol successor")
@@ -2402,7 +2427,13 @@ def _verify_process_ledger(directory: Path, state: dict, expected_protocol_sha25
             }}
            if state.get("accounting_scope") == "prospective_continuation_only" else {})}
     identity = _process_ledger_identity({**identity_args, "frozen_protocol_sha256": active_sha})
-    creation_identity = _process_ledger_identity({**identity_args, "frozen_protocol_sha256": genesis_sha})
+    creation_args = copy.deepcopy(identity_args)
+    campaign_amendments = [event for event in events if event.get("event") == "successor_campaign_admitted"]
+    if campaign_amendments:
+        if len(campaign_amendments) != 1 or campaign_amendments[0].get("prior_invocation_cap") != 13:
+            raise GateError("successor invocation-cap amendment is not one-time")
+        creation_args["budget"]["max_lifetime_invocations"] = campaign_amendments[0]["prior_invocation_cap"]
+    creation_identity = _process_ledger_identity({**creation_args, "frozen_protocol_sha256": genesis_sha})
     if not events or any(state.get(key) != value for key, value in identity.items()):
         raise GateError("bounded-process ledger identity mismatch")
     if events[0].get("event") != "created" or any(events[0].get(k) != v for k, v in creation_identity.items()):
@@ -3274,10 +3305,259 @@ def charged_program_protocol(predecessor_dir: Path, adapter: Path, destination: 
     return digest
 
 
+def _successor_policy() -> dict:
+    raw = SUCCESSOR_POLICY_PATH.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != SUCCESSOR_POLICY_SHA256:
+        raise GateError("successor-admission policy checksum mismatch")
+    policy = json.loads(raw)
+    proposal = SUCCESSOR_STUDY / "plan/SUCCESSOR_PROPOSAL.json"
+    if (sha256_file(proposal) != policy.get("proposal_sha256")
+            or policy.get("proposal_sha256") != SUCCESSOR_PROPOSAL_SHA256):
+        raise GateError("reviewed successor proposal bytes changed")
+    predecessor_protocol = SUCCESSOR_STUDY / "inputs/predecessor-continuation-program.json"
+    predecessor_record = SUCCESSOR_STUDY / "inputs/predecessor-admission-record.json"
+    if (sha256_file(predecessor_protocol) != policy.get("predecessor_protocol_artifact_sha256")
+            or policy.get("predecessor_protocol_artifact_sha256") != policy.get("predecessor_protocol_sha256")
+            or sha256_file(predecessor_record) != policy.get("predecessor_admission_record_sha256")):
+        raise GateError("archived predecessor protocol or admission record changed")
+    return policy
+
+
+def _verify_successor_predecessor_receipts(ledger: Path, state: dict, events: list[dict],
+                                           policy: dict) -> list[dict]:
+    """Reconcile every one of the seven completed calls with pinned receipt bytes."""
+    expected = {item["run_id"]: item for item in policy["expected_completed_receipts"]}
+    completions = [event for event in events if event.get("event") == "completed"]
+    if len(completions) != len(expected) or {event.get("run_id") for event in completions} != set(expected):
+        raise GateError("predecessor ledger must contain exactly the seven reviewed completed receipts")
+    reservation_events = [event for event in events if event.get("event") == "reserved"]
+    reservations = {event.get("invocation_id"): event for event in reservation_events}
+    if (len(reservation_events) != 7 or len(reservations) != 7
+            or any(event.get("invocation_id") not in reservations for event in completions)):
+        raise GateError("predecessor reservations do not pair one-to-one with the seven receipts")
+    archive = SUCCESSOR_STUDY.parent / "missed_law_search_diagnosis_20261206/revision_03/outputs/receipts"
+    bindings = []
+    for event in completions:
+        run_id = event["run_id"]
+        item = expected[run_id]
+        archive_name = "preflight-runner-receipt.json" if run_id == "preflight-runner" else f"{run_id}.json"
+        archive_path = archive / archive_name
+        if sha256_file(archive_path) != item["receipt_sha256"]:
+            raise GateError(f"pinned predecessor receipt bytes changed: {archive_name}")
+        if (event.get("stage_id", item["stage_id"]) != item["stage_id"] or event.get("status") != item["status"]
+                or event.get("receipt_sha256") != item["receipt_sha256"]
+                or event.get("charged_cpu_seconds") != item["charged_cpu_seconds"]
+                or event.get("charged_wall_seconds") != item["charged_wall_seconds"]):
+            raise GateError(f"predecessor ledger receipt/stage/charge mismatch for {run_id}")
+        receipt_path = Path(event.get("receipt_path", ""))
+        if not receipt_path.is_file() or sha256_file(receipt_path) != item["receipt_sha256"]:
+            raise GateError(f"live predecessor receipt bytes missing or changed for {run_id}")
+        receipt = json.loads(receipt_path.read_bytes())
+        if (receipt.get("run_id") != run_id or receipt.get("stage_id") != item["stage_id"]
+                or receipt.get("status") != item["status"]
+                or receipt.get("charged_cpu_seconds") != item["charged_cpu_seconds"]
+                or receipt.get("charged_wall_seconds") != item["charged_wall_seconds"]
+                or receipt.get("invocation_id") != event.get("invocation_id")):
+            raise GateError(f"receipt payload does not match its ledger event for {run_id}")
+        expected_protocol = (policy["predecessor_base_protocol_sha256"] if run_id == "preflight-runner"
+                             else policy["predecessor_protocol_sha256"])
+        if event.get("protocol_sha256") != expected_protocol:
+            raise GateError(f"predecessor receipt protocol mismatch for {run_id}")
+        reservation = reservations[event["invocation_id"]]
+        if (reservation.get("run_id") != run_id
+                or reservation.get("stage_id", item["stage_id"]) != item["stage_id"]
+                or reservation.get("protocol_sha256") != expected_protocol):
+            raise GateError(f"predecessor reservation identity mismatch for {run_id}")
+        bindings.append({"run_id": run_id, "stage_id": item["stage_id"], "status": item["status"],
+                         "receipt_sha256": item["receipt_sha256"],
+                         "charged_cpu_seconds": item["charged_cpu_seconds"],
+                         "charged_wall_seconds": item["charged_wall_seconds"],
+                         "invocation_id": event["invocation_id"]})
+    bindings.sort(key=lambda binding: binding["run_id"])
+    cpu = sum(item["charged_cpu_seconds"] for item in bindings)
+    wall = sum(item["charged_wall_seconds"] for item in bindings)
+    if (state.get("max_lifetime_invocations") != policy["expected_predecessor_lifetime_invocation_cap"]
+            or state.get("invocations_reserved") != 7 or state.get("pending") is not None
+            or not math.isclose(cpu, 723.270748, rel_tol=0, abs_tol=1e-12)
+            or not math.isclose(wall, 723.4578214000212, rel_tol=0, abs_tol=1e-12)
+            or not math.isclose(state.get("cpu_seconds_charged", -1), cpu, rel_tol=0, abs_tol=1e-9)
+            or not math.isclose(state.get("wall_seconds_charged", -1), wall, rel_tol=0, abs_tol=1e-9)):
+        raise GateError("predecessor lifetime count, unresolved reservation, or aggregate charges differ")
+    if (cpu + policy["successor_cpu_reservation_seconds"] > policy["lifetime_cpu_cap_seconds"]
+            or wall + policy["successor_wall_reservation_seconds"] > policy["lifetime_wall_cap_seconds"]
+            or state["invocations_reserved"] + 9 > policy["successor_lifetime_invocation_cap"]):
+        raise GateError("successor reservation would exhaust a lifetime resource cap")
+    return bindings
+
+
+def _make_successor_campaign_protocol(predecessor: dict, policy: dict, ledger_head: str,
+                                      receipt_bindings: list[dict]) -> dict:
+    protocol = copy.deepcopy(predecessor)
+    if (protocol.get("protocol_id") != "missed-law-search-diagnosis-20261206-v1-qualified-r02"
+            or protocol.get("limits", {}).get("max_invocations") != 9
+            or [run.get("run_id") for run in protocol.get("runs", [])] != policy["successor_run_order"]
+            or [run_id for phase in protocol.get("phase_plan", []) for run_id in phase["run_ids"]]
+            != policy["successor_run_order"]):
+        raise GateError("predecessor protocol does not contain the exact frozen nine-slot campaign")
+    protocol["protocol_id"] = "missed-law-search-diagnosis-20261206-v1-successor-r01"
+    # Keep the saved qualification binding for protocol validation. The
+    # successor marker below makes repeated task/seed IDs new executions.
+    gate_artifact = next((artifact for artifact in protocol["artifacts"]
+                          if artifact.get("id") == "execution-gate"), None)
+    if gate_artifact is None:
+        raise GateError("predecessor protocol lacks its pinned execution gate")
+    gate_artifact.update(path=str(Path(__file__).resolve()), sha256=sha256_file(Path(__file__).resolve()))
+    protocol["program_budget"]["max_lifetime_invocations"] = policy["successor_lifetime_invocation_cap"]
+    if (protocol["program_budget"].get("max_lifetime_cpu_seconds") != policy["lifetime_cpu_cap_seconds"]
+            or protocol["program_budget"].get("max_lifetime_wall_seconds") != policy["lifetime_wall_cap_seconds"]):
+        raise GateError("successor must preserve the existing 1,800-second lifetime CPU/wall caps")
+    protocol["limits"].update(max_invocations=9,
+                              max_total_cpu_seconds=policy["successor_cpu_reservation_seconds"],
+                              max_total_wall_seconds=policy["successor_wall_reservation_seconds"])
+    for run in protocol["runs"]:
+        run["max_supervisor_cpu_seconds"] = 8
+    protocol["successor_campaign_admission"] = {
+        "proposal_sha256": policy["proposal_sha256"],
+        "admission_policy_sha256": SUCCESSOR_POLICY_SHA256,
+        "predecessor_protocol_sha256": policy["predecessor_protocol_sha256"],
+        "predecessor_event_chain_head": ledger_head,
+        "predecessor_receipts": receipt_bindings,
+        "invocation_cap_amendment": {"from": 13, "to": 16},
+        "run_order": policy["successor_run_order"],
+        "reservation": {"cpu_seconds": 971, "wall_seconds": 1029},
+        "output_isolation": "new-successor-package-runs-directory",
+    }
+    return protocol
+
+
+def _campaign_admission_event(destination: Path, policy: dict, predecessor_sha: str,
+                              successor_sha: str, previous_hash: str, event_index: int,
+                              receipt_bindings: list[dict]) -> dict:
+    event = {"event": "successor_campaign_admitted", "event_index": event_index,
+             "previous_hash": previous_hash, "predecessor_event_chain_head": previous_hash,
+             "predecessor_protocol_sha256": predecessor_sha,
+             "successor_protocol_sha256": successor_sha,
+             "successor_program_dir": str(destination.resolve()),
+             "proposal_sha256": policy["proposal_sha256"],
+             "admission_policy_sha256": SUCCESSOR_POLICY_SHA256,
+             "prior_invocation_cap": 13, "successor_invocation_cap": 16,
+             "receipt_bindings": receipt_bindings}
+    event["event_sha256"] = sha256_bytes(compact_json(event))
+    return event
+
+
+def successor_campaign_protocol(predecessor_dir: Path, destination: Path,
+                                reviewed_proposal_sha256: str) -> str:
+    """Append a reviewed nine-slot successor to the exact seven-receipt live ledger."""
+    policy = _successor_policy()
+    if reviewed_proposal_sha256 != policy["proposal_sha256"]:
+        raise GateError("successor proposal does not match the reviewed SHA256")
+    predecessor_protocol, predecessor_sha = _read_frozen_program_unchecked(predecessor_dir)
+    if predecessor_sha != policy["predecessor_protocol_sha256"]:
+        raise GateError("successor predecessor protocol digest differs from the reviewed package")
+    predecessor_config = _validate_bounded_program(predecessor_protocol)
+    ledger = predecessor_config["ledger_dir"]
+    if destination.resolve() == predecessor_dir.resolve() or destination.resolve().is_relative_to(predecessor_dir.resolve()):
+        raise GateError("successor output package must have an isolated directory outside the predecessor")
+    lock_fd = os.open(ledger / "process-budget.lock", os.O_CREAT | os.O_RDWR, 0o600)
+    with os.fdopen(lock_fd, "r+b") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        state = json.loads((ledger / "process-budget.json").read_bytes())
+        events = _read_process_ledger_events(ledger)
+        already_admitted = [item for item in events if item.get("event") == "successor_campaign_admitted"]
+        if already_admitted:
+            if len(already_admitted) != 1:
+                raise GateError("successor admission ledger contains duplicate campaign events")
+            saved = already_admitted[0]
+            if (saved.get("proposal_sha256") != policy["proposal_sha256"]
+                    or saved.get("admission_policy_sha256") != SUCCESSOR_POLICY_SHA256
+                    or saved.get("predecessor_protocol_sha256") != predecessor_sha
+                    or saved.get("successor_program_dir") != str(destination.resolve())
+                    or saved.get("prior_invocation_cap") != 13
+                    or saved.get("successor_invocation_cap") != 16):
+                raise GateError("existing successor admission is bound to different reviewed inputs")
+            if _active_protocol_sha256(events) != saved.get("successor_protocol_sha256"):
+                raise GateError("existing successor admission is not the active ledger protocol")
+            protocol, digest = _read_frozen_program_unchecked(destination)
+            config = _validate_bounded_program(protocol)
+            _check_successor_campaign_package(destination, config, digest, saved, events)
+            if state.get("frozen_protocol_sha256") == predecessor_sha:
+                if len(events) != events.index(saved) + 1:
+                    raise GateError("cannot recover a stale successor cache after successor execution began")
+                state.update(frozen_protocol_sha256=digest, max_lifetime_invocations=16,
+                             ledger_head=events[-1]["event_sha256"], event_count=len(events))
+                _replace_process_budget(ledger, state)
+            _verify_process_ledger(ledger, state, digest)
+            return digest
+        if _active_protocol_sha256(events) != predecessor_sha:
+            raise GateError("live ledger no longer has the reviewed predecessor protocol active")
+        if (not events or events[-1]["event_sha256"] != state.get("ledger_head")
+                or len(events) != state.get("event_count") or state.get("pending") is not None):
+            raise GateError("successor admission requires a consistent ledger head and no pending invocation")
+        _verify_process_ledger(ledger, state, predecessor_sha)
+        bindings = _verify_successor_predecessor_receipts(ledger, state, events, policy)
+        protocol = _make_successor_campaign_protocol(predecessor_protocol, policy,
+                                                     state["ledger_head"], bindings)
+        config = _validate_bounded_program(protocol)
+        if (config["program_id"] != predecessor_config["program_id"]
+                or config["ledger_dir"] != ledger):
+            raise GateError("successor changed its persistent program or ledger identity")
+        digest = sha256_bytes(canonical_json(protocol))
+        event = _campaign_admission_event(destination, policy, predecessor_sha, digest,
+                                         state["ledger_head"], len(events), bindings)
+        # A package created before an interrupted append is retryable only if
+        # it is byte-identical to this exact current-head proposal.
+        _write_successor_package(destination, protocol, digest, event)
+        _check_successor_campaign_package(destination, config, digest, event, events)
+        new_head = _append_event(ledger / "process-events.jsonl",
+                                 {key: value for key, value in event.items()
+                                  if key not in {"event_sha256", "previous_hash"}},
+                                 state["ledger_head"])
+        committed_events = _read_process_ledger_events(ledger)
+        if (committed_events[-1]["event_sha256"] != new_head
+                or committed_events[-1].get("event") != "successor_campaign_admitted"):
+            raise GateError("successor admission event was not durably appended")
+        # The event, not the replaceable budget cache, is authoritative on retry.
+        state.update(frozen_protocol_sha256=digest, max_lifetime_invocations=16,
+                     ledger_head=new_head, event_count=len(committed_events))
+        _replace_process_budget(ledger, state)
+        _verify_process_ledger(ledger, state, digest)
+        return digest
+
+
+def _check_successor_campaign_package(directory: Path, config: dict, digest: str,
+                                      event: dict, events: list[dict]) -> None:
+    try:
+        protocol, package_digest = _read_frozen_program_unchecked(directory)
+        saved = json.loads((directory / "SUCCESSOR.json").read_bytes())
+    except (OSError, UnicodeError, json.JSONDecodeError, GateError) as error:
+        raise GateError("successor campaign package is missing or invalid") from error
+    if package_digest != digest or protocol != config["protocol"] or saved != event:
+        raise GateError("successor campaign package differs from the reviewed admission")
+    registered = [item for item in events if item.get("event") == "successor_campaign_admitted"]
+    if registered and (len(registered) != 1 or registered[0] != event):
+        raise GateError("successor campaign package conflicts with the append-only ledger event")
+
+
 def _reconcile_active_protocol(directory: Path, config: dict, digest: str) -> None:
     ledger = config["ledger_dir"]
     state_path = ledger / "process-budget.json"
     successor_path = ledger / "protocol-successor.json"
+    if "successor_campaign_admission" in config["protocol"]:
+        policy = _successor_policy()
+        if config["protocol"]["successor_campaign_admission"].get("proposal_sha256") != policy["proposal_sha256"]:
+            raise GateError("successor campaign proposal binding changed")
+        state = json.loads(state_path.read_bytes())
+        events = _read_process_ledger_events(ledger)
+        event = next((item for item in events if item.get("event") == "successor_campaign_admitted"), None)
+        if (event is None or event.get("successor_protocol_sha256") != digest
+                or event.get("successor_program_dir") != str(directory.resolve())
+                or state.get("frozen_protocol_sha256") != digest
+                or state.get("max_lifetime_invocations") != 16):
+            raise GateError("successor campaign is not the active append-only ledger admission")
+        _check_successor_campaign_package(directory, config, digest, event, events)
+        _verify_process_ledger(ledger, state, digest)
+        return
     if "charged_preflight_continuation" in config["protocol"]:
         if config["protocol"]["charged_preflight_continuation"] != missed_law.qualification(missed_law.STUDY):
             raise GateError("charged continuation qualification evidence changed")
@@ -3600,7 +3880,8 @@ def _authorize_program_run(directory: Path, config: dict, protocol_sha: str, run
         events = _verify_process_ledger(ledger_dir, state, protocol_sha, config.get("continuation_plan"))
         protocol_events = [e for e in events if e.get("protocol_sha256") == protocol_sha]
         continuation = config.get("continuation_plan")
-        if "charged_preflight_continuation" in config["protocol"]:
+        if ("charged_preflight_continuation" in config["protocol"]
+                and "successor_campaign_admission" not in config["protocol"]):
             recorded = _completed_charged_run(directory, protocol_events, run_id)
             if recorded is not None:
                 return recorded
@@ -6563,6 +6844,11 @@ def main(argv: list[str] | None = None) -> int:
             charged.add_argument("--reviewed-sha256", required=True)
         else:
             charged.add_argument("--write-proposal", type=Path, help="write the exact reviewable protocol bytes")
+    campaign_successor = commands.add_parser(
+        "admit-successor-campaign", help="append the reviewed nine-slot missed-law successor to its charged ledger")
+    campaign_successor.add_argument("--predecessor-dir", type=Path, required=True)
+    campaign_successor.add_argument("--destination", type=Path, required=True)
+    campaign_successor.add_argument("--reviewed-proposal-sha256", required=True)
     run_program_parser = commands.add_parser("run-program", help="execute one allowlisted bounded-program invocation")
     run_program_parser.add_argument("--protocol-dir", type=Path, required=True)
     run_program_parser.add_argument("--run-id", required=True)
@@ -6591,6 +6877,9 @@ def main(argv: list[str] | None = None) -> int:
                                           getattr(args, "destination", None),
                                           getattr(args, "reviewed_sha256", None),
                                           getattr(args, "write_proposal", None)))
+        elif args.command == "admit-successor-campaign":
+            print(successor_campaign_protocol(args.predecessor_dir, args.destination,
+                                              args.reviewed_proposal_sha256))
         elif args.command == "run-program":
             result = run_program(args.protocol_dir, args.run_id)
             print(json.dumps(result, sort_keys=True))

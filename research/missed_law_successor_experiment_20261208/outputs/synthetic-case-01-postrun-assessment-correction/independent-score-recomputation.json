@@ -1,0 +1,13 @@
+{
+  "assessment_sha256": "5528328ac43bb7cba0bbb4e249c17d497bf0f0dc3427b5aaaa97804646fa9682",
+  "campaign_mse": 5.695967439380205,
+  "campaign_normalized_rmse": 1.7108922780189681,
+  "candidate_file_sha256": "1a6bf70895f7cafaa25e9651061e1682e7fcee140d7188b6a35dde8d0a15dc69",
+  "equation": "((0.42804545690851203 * x0) + (((sin(4.4193679942301785) * ((-1.3919713441233386) + sin((x0 + (-0.014037510233041395))))) * sin(x3)) * sin(((-1.3480631746442651) * sin((sin(x4) + (-1.1307032000835882)))))))",
+  "mse": 5.6959674393802056,
+  "normalized_rmse": 1.7108922780189681,
+  "rows": 256,
+  "score_file_sha256": "0ddd53faa0f8f010bb5a629e73e4cb81b7def5d0ad1474f5575fafa8129efb46",
+  "status": "independent_recomputation_passed",
+  "training_sha256": "dd17fa4273d3fa93836a84ed8c0263c0cf23e98a74fd1ed64d65a08321716971"
+}

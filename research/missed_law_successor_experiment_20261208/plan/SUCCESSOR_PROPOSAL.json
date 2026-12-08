@@ -1,0 +1,307 @@
+{
+  "assessment": {
+    "accurate_lost_candidate": "screen all saved observations with finite training score and normalized training RMSE <= 1e-3, plus every symbolic match; independent held-out score after selection freeze",
+    "heldout": "score frozen public-API winner after all six winners frozen; RMSE/max(1,RMS(training y)) <= 1e-6",
+    "pareto": "not configured by the ordinary prediction-loss search; report not applicable",
+    "subtrees": "search each captured pre-fit and post-fit expression for predeclared law constituents; exact match separately from whole-law match",
+    "unknown_policy": "a missing trace row or inconclusive symbolic/domain result remains unknown",
+    "whole_law": "exact symbolic equivalence after algebraic rearrangement and only if all candidate source divisors are certified nonzero over [1,5]^5"
+  },
+  "base_sha": "5e3a87f5213a27b7e14a5b8ca9dd38c938aa7808",
+  "budget_decision": {
+    "additional_invocation_slots_requested": 3,
+    "admission": "not currently admissible: requires independently reviewed append-only amendment binding all seven receipts and requesting three invocation slots",
+    "cumulative_cpu_seconds": 1694.270748,
+    "cumulative_wall_seconds": 1752.4578214000212,
+    "existing_charged_cpu_seconds": 723.270748,
+    "existing_charged_wall_seconds": 723.4578214000212,
+    "existing_lifetime_invocation_cap": 13,
+    "existing_receipts": 7,
+    "lifetime_cpu_cap": 1800,
+    "lifetime_wall_cap": 1800,
+    "new_cpu_breakdown": {
+      "campaign_aggregator_worker_and_supervisor": 28,
+      "campaign_scorer_worker_and_supervisor": 125,
+      "campaign_verifier_worker_and_supervisor": 68,
+      "search_supervisor": 48,
+      "search_worker": 702
+    },
+    "new_cpu_seconds": 971,
+    "new_invocation_sequence": [
+      "six ordered searches",
+      "campaign-verifier",
+      "campaign-scorer-all",
+      "campaign-aggregator"
+    ],
+    "new_invocations": 9,
+    "new_wall_breakdown": {
+      "campaign_aggregator_outer": 33,
+      "campaign_scorer_outer": 183,
+      "campaign_verifier_outer": 93,
+      "six_searches_outer": 720
+    },
+    "new_wall_seconds": 1029,
+    "remaining_cpu_seconds": 105.729252,
+    "remaining_wall_seconds": 47.5421785999788,
+    "requested_lifetime_invocation_cap": 16
+  },
+  "capture": {
+    "hook": "RefinementDiagnostics::trace on ConstantRefinement::prepare plus SymbolicRegressionConfig::generationSnapshot",
+    "record_fields": [
+      "generation",
+      "elapsed_seconds",
+      "pre_fit_expression",
+      "pre_fit_training_fitness",
+      "post_fit_expression",
+      "post_fit_training_fitness",
+      "fit_completed"
+    ],
+    "snapshot": "fsync append of committed population at each generation plus atomic latest.json",
+    "trace_max_records_per_run": 1000000,
+    "trace_output": "line-oriented JSON, write-through system call; dropped records explicitly counted"
+  },
+  "configuration": {
+    "LM_iterations": 64,
+    "LM_jacobian_evaluations": 64,
+    "LM_loss_tolerance": 1e-24,
+    "LM_mathematical_operations": 1000000,
+    "LM_objective_evaluations": 64,
+    "candidate_evaluation_limit": 18446744073709551615,
+    "continuous_literals": {
+      "probability": 1.0,
+      "range": [
+        -8,
+        8
+      ]
+    },
+    "crossover_rate": 0.9,
+    "elites": 2,
+    "entrypoint": "public symbolicRegression",
+    "fit_bounds": [
+      -8,
+      8
+    ],
+    "fit_initial_step": 1.0,
+    "fit_loss_attempts": 64,
+    "fit_minimum_step": 1e-06,
+    "fit_proposals": 2048,
+    "fit_sweeps": 32,
+    "fitter": "ordinary serial Levenberg-Marquardt",
+    "initial_max_depth": 8,
+    "internal_graceful_stop_seconds": 110,
+    "max_abs_constant": 8,
+    "max_depth": 8,
+    "max_generation_attempts": 4294967295,
+    "max_nodes": 25,
+    "mutation_max_depth": 8,
+    "mutation_rate": 0.35,
+    "operators": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "sin"
+    ],
+    "population": 128,
+    "rank_tolerance": 1e-10,
+    "selection": "ordinary PredictionLoss ordering and best-seen candidate; fitting does not select over candidates",
+    "training_loss_attempt_limit": 18446744073709551615
+  },
+  "execution_pins": {
+    "bounded_process_sha256": "edf7603fa6c385c303e49270334f589656e68ce069570a3ea2b5cdd63ae31bf8",
+    "bounded_stage_sha256": "d976be3427203a6ec53aa734091e4c8013335425bff683071519c93d3dbdd924",
+    "python_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+    "qualified_adapter_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/search_adapter-qualified-r02",
+    "qualified_adapter_sha256": "66a84703a4e16c4d5a23398128844bcfff5e412acaeb18c06d9490bccd9b1a0f",
+    "representative_runner_sha256": "ab1d945a849d1cf58bfcd93be8aa3d019aff04f2acc1d484393082430da748ed",
+    "taskset_sha256": "ddd2f16366b29b9887de9185059ceb085fa3fd3952a685047255bca02d6b5c25"
+  },
+  "existing_continuation_protocol_sha256": "818773a460b83fce57baea8efd856b517dcd6b474957a3ede5e2dd0dc23d2517",
+  "existing_inputs": {
+    "anonymous_columns": [
+      "x0",
+      "x1",
+      "x2",
+      "x3",
+      "x4"
+    ],
+    "heldout_rows": 2048,
+    "heldout_sha256": {
+      "feynman_I_12_11": "46bf3cd4cca579214b99e937f0e7bbe8477d0475f32d932ab348f36b20328227",
+      "feynman_I_13_12": "5fee8d10a77558cb07c1ba567369c7aa62e1af80ad755def8271ec0cb9b421f6"
+    },
+    "search_receives_training_only": true,
+    "shared_frozen_split": true,
+    "source_study": "research/pmlb_external_discovery_20261206",
+    "training_rows": 512,
+    "training_sha256": {
+      "feynman_I_12_11": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb",
+      "feynman_I_13_12": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321"
+    }
+  },
+  "existing_protocol_sha256": "91d653d29f70fb38e276f5d2ba247d10bc2b459083b4d7d399131644d764eb59",
+  "original_frozen_plan_sha256": "c445c5045576836c8334ab7e49c3946133d3c50bf4d9ec24eca2f4aba1bd10d6",
+  "predecessor_receipts": [
+    {
+      "charged_cpu_seconds": 120.0,
+      "charged_wall_seconds": 120.0,
+      "file": "feynman_I_12_11-202612061.json",
+      "outcome": "supervisor_cpu_limit",
+      "sha256": "25dfe9412f805f637efd490aa44f1ff790c70b4d23078fdbdda799751dc290a4"
+    },
+    {
+      "charged_cpu_seconds": 120.0,
+      "charged_wall_seconds": 120.0,
+      "file": "feynman_I_12_11-202612062.json",
+      "outcome": "supervisor_cpu_limit",
+      "sha256": "a7357cddadf3f2b813fad6813bfbd7bc915d7b906164c99d4220bf3e0005986b"
+    },
+    {
+      "charged_cpu_seconds": 120.0,
+      "charged_wall_seconds": 120.0,
+      "file": "feynman_I_12_11-202612063.json",
+      "outcome": "supervisor_cpu_limit",
+      "sha256": "a199b2e6feb7f8a9a7fba05fbe761c9ee35234649b03827db3ced3cc574f5759"
+    },
+    {
+      "charged_cpu_seconds": 120.0,
+      "charged_wall_seconds": 120.0,
+      "file": "feynman_I_13_12-202612061.json",
+      "outcome": "supervisor_cpu_limit",
+      "sha256": "2946776b01eab2b05bc36ff2faa7e2fb2974da1d7ba82bdc70a47fe489844dee"
+    },
+    {
+      "charged_cpu_seconds": 120.0,
+      "charged_wall_seconds": 120.0,
+      "file": "feynman_I_13_12-202612062.json",
+      "outcome": "supervisor_cpu_limit",
+      "sha256": "1582c6cc330d14717ee263cfa15b63808d8ae6096e7bff76bcf54cbf1f2986c3"
+    },
+    {
+      "charged_cpu_seconds": 120.0,
+      "charged_wall_seconds": 120.0,
+      "file": "feynman_I_13_12-202612063.json",
+      "outcome": "supervisor_cpu_limit",
+      "sha256": "5453663b4a0aeb15eaa90daef486e22f31b6f25b0e6649fe42488e334907b552"
+    },
+    {
+      "charged_cpu_seconds": 3.270748,
+      "charged_wall_seconds": 3.457821400021203,
+      "file": "preflight-runner-receipt.json",
+      "outcome": "nonzero_exit",
+      "sha256": "61555147a48479b2eeecdd64d6a755a2c03779c721b871244f981c086e6b7914"
+    }
+  ],
+  "prior_qualification_evidence": {
+    "accepted_stages": [
+      "actual CLI with distinct config and CSV paths; parsed candidate JSON from disk",
+      "128-evaluation trace on/off parity; trace on 128 rows, zero drops; trace off zero rows and no trace file",
+      "actual candidate export through runner, verifier, scorer, aggregator with independent prediction and MSE recomputation",
+      "forced timeout recovered latest committed snapshot durably available by cutoff, from that same run"
+    ],
+    "limits": "reuse saved qualification; do not replay the four qualification invocations; prior timeout final CPU/evaluation counters remain unavailable",
+    "revision_02_cli_regression_sha256": "79aa40a00c720fa9425967b3737297ba5b383b2ae6a78dbc969571c2f85a6b2d",
+    "revision_02_outputs_sha256": "c17e1d446d529fc0819977e50b33a8e35326ff359bd9e4029c3e1969d57c7e8a"
+  },
+  "proposal_status": "draft; no live admission or target execution",
+  "qualification_and_scoring_costs_separate_from_target_search_budget": true,
+  "recommendation_basis": "earliest verified whole-law stage or strongest partial expression observed; compare accuracy, validity, training scores, retained population and final winner; no production defaults change",
+  "resources": {
+    "MKL_NUM_THREADS": 1,
+    "OMP_NUM_THREADS": 1,
+    "OPENBLAS_NUM_THREADS": 1,
+    "bounded_supervisor_reserve_seconds": 8,
+    "bounded_worker_wall_seconds": 117,
+    "max_address_space_bytes": 536870912,
+    "outer_elapsed_seconds_per_target_search_including_startup": 120,
+    "outer_hard_wall_seconds": 120,
+    "qualification_and_scoring_costs_separate_from_target_search_budget": true,
+    "single_core": 0,
+    "startup_included_in_worker_wall": true,
+    "supervisor_cpu_seconds_per_search": 8,
+    "target_max_elapsed_seconds": 720,
+    "worker_cpu_seconds_per_search": 117,
+    "worker_wall_seconds": 117
+  },
+  "run_order": [
+    {
+      "run_id": "feynman_I_13_12-202612061",
+      "seed": 202612061,
+      "task": "feynman_I_13_12"
+    },
+    {
+      "run_id": "feynman_I_13_12-202612062",
+      "seed": 202612062,
+      "task": "feynman_I_13_12"
+    },
+    {
+      "run_id": "feynman_I_13_12-202612063",
+      "seed": 202612063,
+      "task": "feynman_I_13_12"
+    },
+    {
+      "run_id": "feynman_I_12_11-202612061",
+      "seed": 202612061,
+      "task": "feynman_I_12_11"
+    },
+    {
+      "run_id": "feynman_I_12_11-202612062",
+      "seed": 202612062,
+      "task": "feynman_I_12_11"
+    },
+    {
+      "run_id": "feynman_I_12_11-202612063",
+      "seed": 202612063,
+      "task": "feynman_I_12_11"
+    }
+  ],
+  "search_retry_policy": "none; every scheduled run remains recorded, including missing exports and timeouts",
+  "seeds": [
+    202612061,
+    202612062,
+    202612063
+  ],
+  "source_commit": "5e3a87f5213a27b7e14a5b8ca9dd38c938aa7808",
+  "study": "prospective successor campaign proposal; target searches remain pending review",
+  "supervisor_measurements": {
+    "eight_second_arm": {
+      "candidate_export": true,
+      "outcome": "completed at internal 110-second graceful stop",
+      "outer_wall_seconds": 110.429942583,
+      "snapshots": 42,
+      "supervisor_cpu_seconds": 3.61016,
+      "total_cpu_seconds": 77.486025,
+      "trace_records": 5439,
+      "worker_cpu_seconds": 73.875865
+    },
+    "historical_source": "research/missed_law_search_diagnosis_20261206/revision_03/REPORT.md",
+    "interpretation": "8 seconds covers measured supervisor CPU with headroom; 3-second outer hard fallback remains separate. Existing CPU and wall enforcement controls passed in archived study.",
+    "three_second_arm": {
+      "candidate_export": false,
+      "outcome": "supervisor_cpu_limit",
+      "outer_wall_seconds": 106.648,
+      "snapshots": 41,
+      "supervisor_cpu_seconds": null,
+      "trace_records": 5261,
+      "unknown_counters": [
+        "supervisor CPU",
+        "worker CPU"
+      ],
+      "worker_cpu_seconds": null
+    }
+  },
+  "synthetic_fixture": {
+    "assessment_rows": 256,
+    "assessment_sha256": "35780291691f79f864ef0eb64d249f761d7a571c4936e564570d67c9630d16b0",
+    "generator_sha256": "9e98331e57d41942500f468f5b196294ce3b56d709ffdf5d9fcbeed12663f2e9",
+    "inputs": 5,
+    "not_target_data": true,
+    "training_rows": 512,
+    "training_sha256": "dd17fa4273d3fa93836a84ed8c0263c0cf23e98a74fd1ed64d65a08321716971"
+  },
+  "target_search_slots": 6,
+  "task_order": [
+    "feynman_I_13_12",
+    "feynman_I_12_11"
+  ]
+}

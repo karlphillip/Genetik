@@ -8,6 +8,7 @@ PORTABLE = {
     "genetik_research_execution_contracts",
     "genetik_research_program_execution_contracts",
     "genetik_charged_preflight_contracts",
+    "genetik_successor_campaign_admission_contracts",
     "genetik_coordinator_supervisor_contracts",
     "genetik_bounded_interactive_session_contracts",
     "genetik_specification_revision_contracts",

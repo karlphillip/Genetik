@@ -1,0 +1,33 @@
+{
+  "adapter_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/search_adapter-qualified-r02",
+  "adapter_sha256": "66a84703a4e16c4d5a23398128844bcfff5e412acaeb18c06d9490bccd9b1a0f",
+  "base_main_sha": "5e3a87f5213a27b7e14a5b8ca9dd38c938aa7808",
+  "bounded_process_sha256": "edf7603fa6c385c303e49270334f589656e68ce069570a3ea2b5cdd63ae31bf8",
+  "bounded_stage_sha256": "d976be3427203a6ec53aa734091e4c8013335425bff683071519c93d3dbdd924",
+  "configuration": {
+    "core": 0,
+    "internal_graceful_stop_seconds": 110,
+    "outer_hard_wall_seconds": 120,
+    "seed": 202612061,
+    "stages": [
+      "runner",
+      "verifier",
+      "scorer",
+      "aggregator"
+    ],
+    "startup_included": true,
+    "supervisor_cpu_seconds": 8,
+    "worker_cpu_seconds": 117,
+    "worker_wall_seconds": 117
+  },
+  "fixture_generator_sha256": "9e98331e57d41942500f468f5b196294ce3b56d709ffdf5d9fcbeed12663f2e9",
+  "kind": "pre-synthetic execution freeze",
+  "live_ledger_writes_authorized": 0,
+  "one_synthetic_case_only": true,
+  "output_directory": "/home/karlphillip/workspaces/primeResearcher/Genetik-data/research-runs/genetik-successor-experiment-20261208/synthetic-case-01",
+  "proposal_sha256": "63b106368a71ee37ec80bca090f8e9f3e621e8d29a69a4b1c5dc6325d38e1653",
+  "synthetic_assessment_sha256": "35780291691f79f864ef0eb64d249f761d7a571c4936e564570d67c9630d16b0",
+  "synthetic_runner_sha256": "ab1d945a849d1cf58bfcd93be8aa3d019aff04f2acc1d484393082430da748ed",
+  "synthetic_training_sha256": "dd17fa4273d3fa93836a84ed8c0263c0cf23e98a74fd1ed64d65a08321716971",
+  "target_searches_authorized": 0
+}

@@ -46,7 +46,7 @@ The previous lifetime cap is 13 invocations, leaving six. The requested campaign
 | Aggregator | 20 | 8 | 28 | 30 + 3 = 33 |
 | **New campaign total** | **899** | **72** | **971** | **1,029** |
 
-With the original lifetime CPU and wall caps still at 1,800 each, the existing receipts plus the proposed new caps would total **1,694.270748 CPU-seconds** and **1,752.4578214000212 wall-seconds**, leaving **105.729252 CPU-seconds** and **47.5421785999788 wall-seconds** of headroom. The requested nine-slot continuation uses 10 of 16 lifetime invocations including the original seven; six remain, but confer no search authorization. The current gate would require an independently reviewed append-only amendment binding all seven completed receipts, and an implementation that admits exactly the six frozen search slots and three scoring stages. This PR does not change or write the live ledger.
+With the original lifetime CPU and wall caps still at 1,800 each, the existing receipts plus the proposed new caps would total **1,694.270748 CPU-seconds** and **1,752.4578214000212 wall-seconds**, leaving **105.729252 CPU-seconds** and **47.5421785999788 wall-seconds** of headroom. The requested nine-slot continuation plus the seven prior receipts consumes all 16 lifetime invocations; none remain after it. The three-slot increase from 13 to 16 is allocated to the verifier, scorer, and aggregator after the six frozen searches. The current gate would require an independently reviewed append-only amendment binding all seven completed receipts, and an implementation that admits exactly the six frozen search slots and three scoring stages. This PR does not change or write the live ledger.
 
 ## One bounded representative synthetic case
 

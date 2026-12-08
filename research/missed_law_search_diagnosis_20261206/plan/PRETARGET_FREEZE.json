@@ -1,0 +1,153 @@
+{
+  "assessment": {
+    "accurate_lost_candidate": "screen all saved observations with finite training score and normalized training RMSE <= 1e-3, plus every symbolic match; independent held-out score after selection freeze",
+    "heldout": "score frozen public-API winner after all six winners frozen; RMSE/max(1,RMS(training y)) <= 1e-6",
+    "pareto": "not configured by the ordinary prediction-loss search; report not applicable",
+    "subtrees": "search each captured pre-fit and post-fit expression for predeclared law constituents; exact match separately from whole-law match",
+    "unknown_policy": "a missing trace row or inconclusive symbolic/domain result remains unknown",
+    "whole_law": "exact symbolic equivalence after algebraic rearrangement and only if all candidate source divisors are certified nonzero over [1,5]^5"
+  },
+  "base_sha": "a877a41b9ec34dc8c2e8d7509f2283c1545a569f",
+  "capture": {
+    "hook": "RefinementDiagnostics::trace on ConstantRefinement::prepare plus SymbolicRegressionConfig::generationSnapshot",
+    "record_fields": [
+      "generation",
+      "elapsed_seconds",
+      "pre_fit_expression",
+      "pre_fit_training_fitness",
+      "post_fit_expression",
+      "post_fit_training_fitness",
+      "fit_completed"
+    ],
+    "snapshot": "fsync append of committed population at each generation plus atomic latest.json",
+    "trace_max_records_per_run": 1000000,
+    "trace_output": "line-oriented JSON, write-through system call; dropped records explicitly counted"
+  },
+  "configuration": {
+    "LM_iterations": 64,
+    "LM_jacobian_evaluations": 64,
+    "LM_loss_tolerance": 1e-24,
+    "LM_mathematical_operations": 1000000,
+    "LM_objective_evaluations": 64,
+    "candidate_evaluation_limit": 18446744073709551615,
+    "continuous_literals": {
+      "probability": 1.0,
+      "range": [
+        -8,
+        8
+      ]
+    },
+    "crossover_rate": 0.9,
+    "elites": 2,
+    "entrypoint": "public symbolicRegression",
+    "fit_bounds": [
+      -8,
+      8
+    ],
+    "fit_initial_step": 1.0,
+    "fit_loss_attempts": 64,
+    "fit_minimum_step": 1e-06,
+    "fit_proposals": 2048,
+    "fit_sweeps": 32,
+    "fitter": "ordinary serial Levenberg-Marquardt",
+    "initial_max_depth": 8,
+    "internal_graceful_stop_seconds": 110,
+    "max_abs_constant": 8,
+    "max_depth": 8,
+    "max_generation_attempts": 4294967295,
+    "max_nodes": 25,
+    "mutation_max_depth": 8,
+    "mutation_rate": 0.35,
+    "operators": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "sin"
+    ],
+    "population": 128,
+    "rank_tolerance": 1e-10,
+    "selection": "ordinary PredictionLoss ordering and best-seen candidate; fitting does not select over candidates",
+    "training_loss_attempt_limit": 18446744073709551615
+  },
+  "existing_inputs": {
+    "anonymous_columns": [
+      "x0",
+      "x1",
+      "x2",
+      "x3",
+      "x4"
+    ],
+    "heldout_rows": 2048,
+    "heldout_sha256": {
+      "feynman_I_12_11": "46bf3cd4cca579214b99e937f0e7bbe8477d0475f32d932ab348f36b20328227",
+      "feynman_I_13_12": "5fee8d10a77558cb07c1ba567369c7aa62e1af80ad755def8271ec0cb9b421f6"
+    },
+    "search_receives_training_only": true,
+    "shared_frozen_split": true,
+    "source_study": "research/pmlb_external_discovery_20261206",
+    "training_rows": 512,
+    "training_sha256": {
+      "feynman_I_12_11": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb",
+      "feynman_I_13_12": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321"
+    }
+  },
+  "recommendation_basis": "earliest verified whole-law stage or strongest partial expression observed; compare accuracy, validity, training scores, retained population and final winner; no production defaults change",
+  "resources": {
+    "MKL_NUM_THREADS": 1,
+    "OMP_NUM_THREADS": 1,
+    "OPENBLAS_NUM_THREADS": 1,
+    "bounded_supervisor_reserve_seconds": 3,
+    "bounded_worker_wall_seconds": 117,
+    "max_address_space_bytes": 536870912,
+    "outer_elapsed_seconds_per_target_search_including_startup": 120,
+    "qualification_and_scoring_costs_separate_from_target_search_budget": true,
+    "single_core": 0,
+    "target_max_elapsed_seconds": 720
+  },
+  "run_order": [
+    {
+      "run_id": "feynman_I_13_12-202612061",
+      "seed": 202612061,
+      "task": "feynman_I_13_12"
+    },
+    {
+      "run_id": "feynman_I_13_12-202612062",
+      "seed": 202612062,
+      "task": "feynman_I_13_12"
+    },
+    {
+      "run_id": "feynman_I_13_12-202612063",
+      "seed": 202612063,
+      "task": "feynman_I_13_12"
+    },
+    {
+      "run_id": "feynman_I_12_11-202612061",
+      "seed": 202612061,
+      "task": "feynman_I_12_11"
+    },
+    {
+      "run_id": "feynman_I_12_11-202612062",
+      "seed": 202612062,
+      "task": "feynman_I_12_11"
+    },
+    {
+      "run_id": "feynman_I_12_11-202612063",
+      "seed": 202612063,
+      "task": "feynman_I_12_11"
+    }
+  ],
+  "search_retry_policy": "none; every scheduled run remains recorded, including missing exports and timeouts",
+  "seeds": [
+    202612061,
+    202612062,
+    202612063
+  ],
+  "source_commit": "a877a41b9ec34dc8c2e8d7509f2283c1545a569f",
+  "study": "ordinary Genetik search diagnosis for the two misses in PR #109",
+  "target_search_slots": 6,
+  "task_order": [
+    "feynman_I_13_12",
+    "feynman_I_12_11"
+  ]
+}

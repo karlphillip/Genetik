@@ -1,0 +1,1 @@
+{"control_id":"synthetic-b","role":"training","rows":[{"expected":-3.0,"inputs":[-3.0,0.0,0.0,0.0,0.0]},{"expected":-1.0,"inputs":[-1.0,0.0,0.0,0.0,0.0]},{"expected":1.0,"inputs":[1.0,0.0,0.0,0.0,0.0]},{"expected":3.0,"inputs":[3.0,0.0,0.0,0.0,0.0]}]}

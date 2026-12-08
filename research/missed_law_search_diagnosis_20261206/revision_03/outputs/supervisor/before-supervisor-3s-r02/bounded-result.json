@@ -1,0 +1,22 @@
+{
+  "candidate_output_exists": false,
+  "cpu_seconds": null,
+  "harness_diagnostic": "isolated supervisor failed before writing a complete result",
+  "outer_wall_seconds": 106.64954013098031,
+  "peak_rss_bytes": null,
+  "process_group_rss_available": false,
+  "returncode": -24,
+  "snapshot_rows": 41,
+  "status": "supervisor_cpu_limit",
+  "stderr": "",
+  "stdout": "",
+  "supervisor_cpu_limit_seconds": 3,
+  "supervisor_cpu_seconds": null,
+  "supervisor_wall_seconds": null,
+  "target_cpu_seconds": null,
+  "target_wall_seconds": null,
+  "trace_rows": 5261,
+  "wall_seconds": 106.64818339096382,
+  "worker_process_tree_cpu_seconds": 3.5107619999999997,
+  "worker_process_tree_peak_rss_bytes": 18874368
+}

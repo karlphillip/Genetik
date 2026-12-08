@@ -1,0 +1,95 @@
+{
+  "mode": "score",
+  "runs": [
+    {
+      "assessment_artifact": "feynman_I_13_12-assessment",
+      "assessment_sha256": "5fee8d10a77558cb07c1ba567369c7aa62e1af80ad755def8271ec0cb9b421f6",
+      "capture": {
+        "snapshot_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/outputs/raw/feynman_I_13_12-202612061/snapshots.jsonl",
+        "trace_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/outputs/raw/feynman_I_13_12-202612061/trace.jsonl"
+      },
+      "control_id": "feynman_I_13_12",
+      "method": "ordinary_lm_trace",
+      "run_id": "feynman_I_13_12-202612061",
+      "seed": 202612061,
+      "training_artifact": "feynman_I_13_12-training",
+      "training_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/inputs/feynman_I_13_12-training.csv",
+      "training_sha256": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321"
+    },
+    {
+      "assessment_artifact": "feynman_I_13_12-assessment",
+      "assessment_sha256": "5fee8d10a77558cb07c1ba567369c7aa62e1af80ad755def8271ec0cb9b421f6",
+      "capture": {
+        "snapshot_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/outputs/raw/feynman_I_13_12-202612062/snapshots.jsonl",
+        "trace_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/outputs/raw/feynman_I_13_12-202612062/trace.jsonl"
+      },
+      "control_id": "feynman_I_13_12",
+      "method": "ordinary_lm_trace",
+      "run_id": "feynman_I_13_12-202612062",
+      "seed": 202612062,
+      "training_artifact": "feynman_I_13_12-training",
+      "training_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/inputs/feynman_I_13_12-training.csv",
+      "training_sha256": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321"
+    },
+    {
+      "assessment_artifact": "feynman_I_13_12-assessment",
+      "assessment_sha256": "5fee8d10a77558cb07c1ba567369c7aa62e1af80ad755def8271ec0cb9b421f6",
+      "capture": {
+        "snapshot_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/outputs/raw/feynman_I_13_12-202612063/snapshots.jsonl",
+        "trace_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/outputs/raw/feynman_I_13_12-202612063/trace.jsonl"
+      },
+      "control_id": "feynman_I_13_12",
+      "method": "ordinary_lm_trace",
+      "run_id": "feynman_I_13_12-202612063",
+      "seed": 202612063,
+      "training_artifact": "feynman_I_13_12-training",
+      "training_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/inputs/feynman_I_13_12-training.csv",
+      "training_sha256": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321"
+    },
+    {
+      "assessment_artifact": "feynman_I_12_11-assessment",
+      "assessment_sha256": "46bf3cd4cca579214b99e937f0e7bbe8477d0475f32d932ab348f36b20328227",
+      "capture": {
+        "snapshot_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/outputs/raw/feynman_I_12_11-202612061/snapshots.jsonl",
+        "trace_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/outputs/raw/feynman_I_12_11-202612061/trace.jsonl"
+      },
+      "control_id": "feynman_I_12_11",
+      "method": "ordinary_lm_trace",
+      "run_id": "feynman_I_12_11-202612061",
+      "seed": 202612061,
+      "training_artifact": "feynman_I_12_11-training",
+      "training_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/inputs/feynman_I_12_11-training.csv",
+      "training_sha256": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb"
+    },
+    {
+      "assessment_artifact": "feynman_I_12_11-assessment",
+      "assessment_sha256": "46bf3cd4cca579214b99e937f0e7bbe8477d0475f32d932ab348f36b20328227",
+      "capture": {
+        "snapshot_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/outputs/raw/feynman_I_12_11-202612062/snapshots.jsonl",
+        "trace_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/outputs/raw/feynman_I_12_11-202612062/trace.jsonl"
+      },
+      "control_id": "feynman_I_12_11",
+      "method": "ordinary_lm_trace",
+      "run_id": "feynman_I_12_11-202612062",
+      "seed": 202612062,
+      "training_artifact": "feynman_I_12_11-training",
+      "training_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/inputs/feynman_I_12_11-training.csv",
+      "training_sha256": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb"
+    },
+    {
+      "assessment_artifact": "feynman_I_12_11-assessment",
+      "assessment_sha256": "46bf3cd4cca579214b99e937f0e7bbe8477d0475f32d932ab348f36b20328227",
+      "capture": {
+        "snapshot_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/outputs/raw/feynman_I_12_11-202612063/snapshots.jsonl",
+        "trace_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/outputs/raw/feynman_I_12_11-202612063/trace.jsonl"
+      },
+      "control_id": "feynman_I_12_11",
+      "method": "ordinary_lm_trace",
+      "run_id": "feynman_I_12_11-202612063",
+      "seed": 202612063,
+      "training_artifact": "feynman_I_12_11-training",
+      "training_path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/inputs/feynman_I_12_11-training.csv",
+      "training_sha256": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb"
+    }
+  ]
+}

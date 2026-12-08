@@ -57,6 +57,15 @@ inline void mergeLMWork(LMWork& a,const LMWork& b){
 // Optional bounded, run-owned observation. It NEVER supplies fitness or avoids computation.
 struct RefinementDiagnostics {
     struct Entry {Expression expression;std::uint64_t requests=0;bool priorOutput=false;};
+    // Optional, caller-owned observation of the exact expression and score on
+    // either side of one scheduled refinement attempt. The callback never
+    // supplies fitness or changes the preparation result.
+    struct TraceRecord {
+        std::uint64_t generation = 0;
+        std::string beforeExpression, afterExpression;
+        Fitness beforeFitness, afterFitness;
+        bool completed = false;
+    };
     explicit RefinementDiagnostics(std::size_t capacity=1024):capacity(capacity) {
         if(capacity==0 || capacity>4096)throw std::invalid_argument("diagnostic capacity must be 1..4096");
     }
@@ -67,6 +76,7 @@ struct RefinementDiagnostics {
     std::uint64_t previousOutput=0,previousOutputImproved=0,previousOutputUnchanged=0,previousOutputLosses=0;
     double datasetSeconds=0,fittingDatasetSeconds=0,fittingSeconds=0,preparationSeconds=0,generationSeconds=0,publicationSeconds=0;
     LMWork optimizerWork{};
+    std::function<void(const TraceRecord&)> trace;
     void recordOptimizerWork(const LMWork& w){mergeLMWork(optimizerWork,w);}
     Entry* findOrInsert(const Expression& expression) {
         const auto key=expression.toString();auto it=expressions.find(key);
@@ -1323,9 +1333,32 @@ public:
             }
             catch(...) {
                 recordWork();++statistics_.abortedFits;
-                recordDiagnostic(false,objective_->work().fittingImproved!=before.fittingImproved);throw;
+                recordDiagnostic(false,
+                                 objective_->work().fittingImproved != before.fittingImproved);
+                if (diagnostic && diagnostic->trace) {
+                    try {
+                        diagnostic->trace({context.generation,
+                                           expression.toString(),
+                                           {},
+                                           Fitness{},
+                                           Fitness{},
+                                           false});
+                    } catch (...) {
+                        // Observation must never replace the original fit failure.
+                    }
+                }
+                throw;
             }
         }();
+        if (diagnostic && diagnostic->trace) {
+            try {
+                diagnostic->trace({context.generation, expression.toString(),
+                                   result.expression.toString(), result.startingLoss, result.loss,
+                                   true});
+            } catch (...) {
+                // Observation must never change scoring, fitting, or publication.
+            }
+        }
         bool rankOverflow = false;
         mergeRankWork(rankSelectionWork_, result.rankSelectionWork, rankOverflow);
         if (rankOverflow)

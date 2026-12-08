@@ -31,6 +31,7 @@ import uuid
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from scientific_pipeline_preflight import (PreflightError, effective_coordinator_address_space_limit,
                                            validate_runtime_limits, verify_admission)
+import missed_law_continuation as missed_law
 from bounded_process import run_bounded_process
 from research_pipeline import PipelineDescriptorError, validate_descriptor as validate_pipeline_descriptor, expand_argv as expand_pipeline_argv
 
@@ -1225,7 +1226,15 @@ def _validate_bounded_program(protocol: object, *, allow_legacy_predecessor: boo
                 raise GateError("final verifier candidate_outputs must bind every campaign output in frozen order")
     qualification = protocol.get("preflight_qualification") if descriptor_raw is not None else None
     recovery_qualification = protocol.get("recovery_qualification") if amended and descriptor_raw is not None else None
-    if descriptor_raw is not None:
+    charged = protocol.get("charged_preflight_continuation")
+    if charged is not None:
+        if (amended or descriptor_raw is None or qualification is not None
+                or program_id != missed_law.PROGRAM or not isinstance(charged, dict)
+                or charged.get("ledger_head") != missed_law.HEAD
+                or charged.get("predecessor_sha256") != missed_law.PREDECESSOR
+                or flattened != missed_law.SLOTS or phase_plan[0]["run_ids"]):
+            raise GateError("invalid charged-preflight continuation contract")
+    elif descriptor_raw is not None:
         if not isinstance(qualification, dict) or set(qualification) != {"stage_run_ids", "expected_score_run_ids", "expected_control_count", "expected_score_bindings", "spec_artifact_id"}:
             raise GateError("descriptor protocol requires a frozen preflight_qualification contract")
         stage_ids = qualification["stage_run_ids"]
@@ -2295,7 +2304,7 @@ def _read_process_ledger_events(directory: Path) -> list[dict]:
     successor = json.loads(successor_path.read_text()) if successor_path.exists() else None
     if successor is not None:
         claimed = successor.pop("event_sha256", None)
-        if (successor.get("event") != "protocol_successor_authorized"
+        if (successor.get("event") not in {"protocol_successor_authorized", "charged_preflight_admitted"}
                 or claimed != sha256_bytes(compact_json(successor))):
             raise GateError("protocol-successor record checksum/type is invalid")
         successor["event_sha256"] = claimed
@@ -2333,6 +2342,19 @@ def _active_protocol_sha256(events: list[dict]) -> str:
     genesis = events[0].get("frozen_protocol_sha256")
     _require_sha256(genesis, "ledger creation protocol SHA256")
     successors = [event for event in events if event.get("event") == "protocol_successor_authorized"]
+    charged = [event for event in events if event.get("event") == "charged_preflight_admitted"]
+    if charged:
+        event = charged[0]
+        if (len(charged) != 1 or successors or len(events) < 4 or events[3] != event
+                or event.get("event_index") != 3 or genesis != missed_law.PREDECESSOR
+                or events[0].get("program_id") != missed_law.PROGRAM
+                or event.get("previous_hash") != missed_law.HEAD
+                or events[2].get("event_sha256") != missed_law.HEAD
+                or events[2].get("receipt_sha256") != missed_law.RECEIPT
+                or event.get("protocol_sha256") != event.get("successor_protocol_sha256")):
+            raise GateError("charged continuation does not extend the reviewed failed invocation")
+        _require_sha256(event["protocol_sha256"], "charged continuation protocol SHA256")
+        return event["protocol_sha256"]
     if len(successors) > 1:
         raise GateError("bounded-process ledger permits only one pre-execution protocol successor")
     if not successors:
@@ -2418,6 +2440,10 @@ def _verify_process_ledger(directory: Path, state: dict, expected_protocol_sha25
     if len(qualification_events) > 1:
         raise GateError("bounded-process preflight qualification is not one-shot")
     qualification_status = "qualified" if qualification_events else "preflight_pending"
+    if any(e.get("event") == "charged_preflight_admitted" for e in events):
+        if qualification_events:
+            raise GateError("charged continuation cannot replay qualification")
+        qualification_status = "saved_evidence_accepted"
     if state.get("qualification_status", "preflight_pending") != qualification_status:
         raise GateError("bounded-process qualification state disagrees with event ledger")
     invocation_cap, cpu_cap, wall_cap = _process_budget_caps(state)
@@ -2642,6 +2668,8 @@ def freeze_program_protocol(source: Path, destination: Path) -> str:
     raw = source.read_bytes()
     protocol = json.loads(raw)
     config = _validate_bounded_program(protocol)
+    if "charged_preflight_continuation" in protocol:
+        raise GateError("use admit-charged-program on the existing charged ledger")
     if config["pipeline_descriptor"] is not None:
         requested = config["limits"]["max_address_space_bytes"]
         effective = effective_coordinator_address_space_limit()
@@ -3158,10 +3186,105 @@ def _read_frozen_program_unchecked(directory: Path) -> tuple[dict, str]:
     return protocol, digest
 
 
+def _check_charged_prefix(state: dict, events: list[dict]) -> None:
+    if ([e.get("event") for e in events] != ["created", "reserved", "completed"]
+            or events[-1]["event_sha256"] != missed_law.HEAD
+            or state.get("ledger_head") != missed_law.HEAD or state.get("event_count") != 3
+            or state.get("frozen_protocol_sha256") != missed_law.PREDECESSOR
+            or state.get("qualification_status") != "preflight_pending"
+            or state.get("invocations_reserved") != 1 or state.get("pending") is not None
+            or state.get("cpu_seconds_charged") != events[-1]["charged_cpu_seconds"]
+            or state.get("wall_seconds_charged") != events[-1]["charged_wall_seconds"]
+            or any(state.get(k) != v for k, v in events[0].items()
+                   if k not in {"event", "previous_hash", "event_sha256"})):
+        raise GateError("charged predecessor state differs from the reviewed ledger head or charge")
+
+
+def _charged_event(directory: Path, protocol: dict, digest: str) -> dict:
+    event = {"event": "charged_preflight_admitted", "event_index": 3,
+             "previous_hash": missed_law.HEAD, "protocol_sha256": digest,
+             "successor_protocol_sha256": digest, "successor_program_dir": str(directory.resolve()),
+             "evidence": protocol["charged_preflight_continuation"]}
+    event["event_sha256"] = sha256_bytes(compact_json(event))
+    return event
+
+
+def _check_charged_package(directory: Path, config: dict, digest: str,
+                           *, activate: bool = False) -> None:
+    def validate_destination() -> None:
+        # A committed admission event does not make a damaged local package
+        # safe to treat as a successful retry or use for cache recovery.
+        try:
+            admitted_protocol, admitted_digest = _read_frozen_program_unchecked(directory)
+        except (OSError, UnicodeError, json.JSONDecodeError, GateError) as error:
+            raise GateError("charged continuation destination package is missing or invalid") from error
+        if admitted_digest != digest or admitted_protocol != config["protocol"]:
+            raise GateError("charged continuation destination package differs from the admitted protocol")
+
+    # Initial admission creates the destination below. Existing destinations
+    # are checked before any ledger interaction; newly created ones are checked
+    # immediately after the atomic package write.
+    if directory.exists():
+        validate_destination()
+    ledger = config["ledger_dir"]
+    event = _charged_event(directory, config["protocol"], digest)
+    with (ledger / "process-budget.lock").open("a+b") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        state = json.loads((ledger / "process-budget.json").read_bytes())
+        events = _read_process_ledger_events(ledger)
+        record = ledger / "protocol-successor.json"
+        if not record.exists():
+            if not activate:
+                raise GateError("charged continuation has not been admitted")
+            _verify_process_ledger(ledger, state, missed_law.PREDECESSOR)
+            _check_charged_prefix(state, events)
+            _write_successor_package(directory, config["protocol"], digest, event)
+            validate_destination()
+            _atomic_write_successor_record(record, event)
+            events = _read_process_ledger_events(ledger)
+        if (len(events) < 4 or events[3] != event
+                or json.loads((directory / "SUCCESSOR.json").read_bytes()) != event):
+            raise GateError("charged admission conflicts with the registered successor or package")
+        # Recheck under the ledger lock immediately before cache repair/return.
+        validate_destination()
+        # A committed event is authoritative after interruption before the cache rename.
+        if state.get("frozen_protocol_sha256") == missed_law.PREDECESSOR:
+            if len(events) != 4:
+                raise GateError("cannot recover a stale charged predecessor cache after execution")
+            _check_charged_prefix(state, events[:3])
+            state.update(frozen_protocol_sha256=digest, qualification_status="saved_evidence_accepted",
+                         ledger_head=event["event_sha256"], event_count=4)
+            _replace_process_budget(ledger, state)
+        _verify_process_ledger(ledger, state, digest)
+
+
+def charged_program_protocol(predecessor_dir: Path, adapter: Path, destination: Path | None,
+                             reviewed_sha256: str | None = None, proposal: Path | None = None) -> str:
+    protocol = missed_law.make_protocol(predecessor_dir, adapter)
+    config = _validate_bounded_program(protocol)
+    if config["limits"]["max_address_space_bytes"] > effective_coordinator_address_space_limit():
+        raise GateError("charged continuation exceeds the effective coordinator memory ceiling")
+    digest = sha256_bytes(canonical_json(protocol))
+    if proposal is not None:
+        write_exclusive(proposal, canonical_json(protocol))
+    if destination is not None:
+        if reviewed_sha256 != digest:
+            raise GateError("charged successor differs from the reviewed protocol SHA256")
+        _check_charged_package(destination, config, digest, activate=True)
+    return digest
+
+
 def _reconcile_active_protocol(directory: Path, config: dict, digest: str) -> None:
     ledger = config["ledger_dir"]
     state_path = ledger / "process-budget.json"
     successor_path = ledger / "protocol-successor.json"
+    if "charged_preflight_continuation" in config["protocol"]:
+        if config["protocol"]["charged_preflight_continuation"] != missed_law.qualification(missed_law.STUDY):
+            raise GateError("charged continuation qualification evidence changed")
+        _check_charged_package(directory, config, digest)
+        return
+    if successor_path.exists() and json.loads(successor_path.read_bytes()).get("event") == "charged_preflight_admitted":
+        raise GateError("predecessor is inactive after charged continuation admission")
     initial_state = json.loads(state_path.read_text())
     if not successor_path.exists() and initial_state.get("frozen_protocol_sha256") == digest:
         initial_events = _read_process_ledger_events(ledger)
@@ -3450,7 +3573,23 @@ def resolve_active_successor_program(directory: Path) -> Path:
     return successor_dir
 
 
-def _authorize_program_run(directory: Path, config: dict, protocol_sha: str, run_id: str) -> None:
+def _completed_charged_run(directory: Path, events: list[dict], run_id: str) -> dict | None:
+    for event in events:
+        if event.get("event") == "completed" and event.get("run_id") == run_id:
+            path = directory / "runs" / run_id / "receipt.json"
+            if str(path.resolve()) != event["receipt_path"]:
+                raise GateError("charged replay receipt path mismatch")
+            receipt = json.loads(missed_law.read_pinned(path, event["receipt_sha256"]))
+            if receipt["invocation_id"] != event["invocation_id"] or receipt["status"] != event["status"]:
+                raise GateError("charged replay receipt identity mismatch")
+            for output in receipt.get("output_slots", {}).values():
+                if sha256_file(Path(output["path"])) != output["sha256"]:
+                    raise GateError("charged replay output changed")
+            return receipt
+    return None
+
+
+def _authorize_program_run(directory: Path, config: dict, protocol_sha: str, run_id: str) -> dict | None:
     """Authorize a phase before any input artifact is opened or hashed."""
     run = config["run_by_id"][run_id]
     ledger_dir = config["ledger_dir"]
@@ -3461,6 +3600,10 @@ def _authorize_program_run(directory: Path, config: dict, protocol_sha: str, run
         events = _verify_process_ledger(ledger_dir, state, protocol_sha, config.get("continuation_plan"))
         protocol_events = [e for e in events if e.get("protocol_sha256") == protocol_sha]
         continuation = config.get("continuation_plan")
+        if "charged_preflight_continuation" in config["protocol"]:
+            recorded = _completed_charged_run(directory, protocol_events, run_id)
+            if recorded is not None:
+                return recorded
         if continuation is not None:
             if _pending_coordinator_supervision(protocol_events):
                 raise GateError("coordinator phase awaits its supervised-worker resource receipt")
@@ -3473,7 +3616,7 @@ def _authorize_program_run(directory: Path, config: dict, protocol_sha: str, run
                     or active_phase.get("pid") != os.getpid()):
                 raise GateError("continuation invocation requires its measured coordinator phase to be open")
         else:
-            qualified = any(e.get("event") == "qualified" for e in protocol_events)
+            qualified = any(e.get("event") in {"qualified", "charged_preflight_admitted"} for e in protocol_events)
             if config.get("pipeline_descriptor") is not None and run["phase_id"] != "preflight" and not qualified:
                 raise GateError("campaign and later phases require successful preflight qualification")
         if state.get("pending") is not None:
@@ -3682,7 +3825,9 @@ def run_program(directory: Path, run_id: str) -> dict:
         active_guard = _ACTIVE_COORDINATOR_GUARD
         if not isinstance(active_guard, dict):
             raise GateError("continuation run-program requires the enforced coordinator_phase_guard")
-    _authorize_program_run(directory, config, protocol_sha, run_id)
+    recorded = _authorize_program_run(directory, config, protocol_sha, run_id)
+    if recorded is not None:
+        return recorded
     pipeline_mode = config.get("pipeline_descriptor") is not None
     run_dir = directory / "runs" / run_id
     input_bytes = b""
@@ -3714,6 +3859,10 @@ def run_program(directory: Path, run_id: str) -> dict:
         events = _verify_process_ledger(ledger_dir, state, protocol_sha, config.get("continuation_plan"))
         protocol_events = [e for e in events if e.get("protocol_sha256") == protocol_sha]
         continuation = config.get("continuation_plan")
+        if "charged_preflight_continuation" in config["protocol"]:
+            recorded = _completed_charged_run(directory, protocol_events, run_id)
+            if recorded is not None:
+                return recorded
         if continuation is not None:
             if state.get("terminal_status") is not None:
                 raise GateError(f"continuation stopped after {state['terminal_status']}")
@@ -3737,7 +3886,7 @@ def run_program(directory: Path, run_id: str) -> dict:
                     or active_phase.get("pid") != os.getpid()):
                 raise GateError("continuation invocation requires its measured coordinator phase to be open")
         else:
-            qualified = any(e.get("event") == "qualified" for e in protocol_events)
+            qualified = any(e.get("event") in {"qualified", "charged_preflight_admitted"} for e in protocol_events)
             if pipeline_mode and run["phase_id"] != "preflight" and not qualified:
                 raise GateError("campaign and later phases require successful preflight qualification")
         if pipeline_mode:
@@ -4066,7 +4215,7 @@ def verify_program(directory: Path) -> dict:
                     raise GateError(f"bounded-program input slot {slot} is missing or hash-mismatched")
         receipt_checks.append({"run_id": receipt["run_id"], "status": receipt["status"],
                                "receipt_sha256": event["receipt_sha256"]})
-    protocol_qualified = any(e.get("event") == "qualified" and e.get("protocol_sha256") == protocol_sha
+    protocol_qualified = any(e.get("event") in {"qualified", "charged_preflight_admitted"} and e.get("protocol_sha256") == protocol_sha
                              for e in events)
     valid = state.get("pending") is None and (
         config.get("pipeline_descriptor") is None or protocol_qualified)
@@ -4084,6 +4233,8 @@ def qualify_program(directory: Path) -> dict:
     protocol, config, protocol_sha = read_frozen_program(directory)
     if config.get("pipeline_descriptor") is None:
         raise GateError("qualification events require descriptor-mode bounded protocol")
+    if "charged_preflight_continuation" in protocol:
+        raise GateError("charged continuation already binds the archived qualification")
     # Qualification must not trust mutable paths merely because an earlier
     # receipt once named them. Recheck the full captured evidence first.
     verify_program(directory)
@@ -6403,6 +6554,15 @@ def main(argv: list[str] | None = None) -> int:
                                    help="retained rational-seeded refusal authorizing the preflight limits-only correction")
     successor_program.add_argument("--preflight-limits-source", type=Path,
                                    help="hash-pinned passing rehearsal supplying the preflight limits object")
+    for operation in ("plan-charged-program", "admit-charged-program"):
+        charged = commands.add_parser(operation, help="validate or admit the missed-law charged continuation")
+        charged.add_argument("--predecessor-dir", type=Path, required=True)
+        charged.add_argument("--adapter", type=Path, required=True)
+        if operation == "admit-charged-program":
+            charged.add_argument("--destination", type=Path, required=True)
+            charged.add_argument("--reviewed-sha256", required=True)
+        else:
+            charged.add_argument("--write-proposal", type=Path, help="write the exact reviewable protocol bytes")
     run_program_parser = commands.add_parser("run-program", help="execute one allowlisted bounded-program invocation")
     run_program_parser.add_argument("--protocol-dir", type=Path, required=True)
     run_program_parser.add_argument("--run-id", required=True)
@@ -6426,6 +6586,11 @@ def main(argv: list[str] | None = None) -> int:
                                                 args.preflight_limits_refusal,
                                                 args.preflight_limits_source)
             print(digest)
+        elif args.command in {"plan-charged-program", "admit-charged-program"}:
+            print(charged_program_protocol(args.predecessor_dir, args.adapter,
+                                          getattr(args, "destination", None),
+                                          getattr(args, "reviewed_sha256", None),
+                                          getattr(args, "write_proposal", None)))
         elif args.command == "run-program":
             result = run_program(args.protocol_dir, args.run_id)
             print(json.dumps(result, sort_keys=True))

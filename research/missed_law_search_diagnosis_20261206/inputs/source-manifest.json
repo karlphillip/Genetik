@@ -1,0 +1,50 @@
+{
+  "pmlb_commit": "7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68",
+  "pmlb_repository": "https://github.com/EpistasisLab/pmlb",
+  "selection": "Rank source row indices by SHA-256 of dataset name, split seed, and index; first 512 train, next 2048 held-out; preserve source order within each split.",
+  "split_seed": 2026120606,
+  "tasks": [
+    {
+      "dataset": "feynman_I_12_1",
+      "heldout_rows": 2048,
+      "input_count": 2,
+      "source_rows": 100000,
+      "split_csv_sha256": {
+        "inputs/splits/feynman_I_12_1-heldout.csv": "78e9a40b42541457f6051218730326e5a2557238f98a842edda710d4380d4001",
+        "inputs/splits/feynman_I_12_1-training.csv": "d73de3027b0ca8d464cfa9004d4fe1960199251de0524accfc285a7214b147a1"
+      },
+      "split_indices_sha256": "cccb01e3c245365c8a88bd825b61f93cb3290f9281ea61dbe223a11ce15ee527",
+      "training_rows": 512,
+      "upstream_file": "datasets/feynman_I_12_1/feynman_I_12_1.tsv.gz",
+      "upstream_sha256": "9e1ec477e8af8356c3b731f8815f19b57bb404bd7c1629a2020bc9d90b0c028a"
+    },
+    {
+      "dataset": "feynman_I_13_12",
+      "heldout_rows": 2048,
+      "input_count": 5,
+      "source_rows": 100000,
+      "split_csv_sha256": {
+        "inputs/splits/feynman_I_13_12-heldout.csv": "5fee8d10a77558cb07c1ba567369c7aa62e1af80ad755def8271ec0cb9b421f6",
+        "inputs/splits/feynman_I_13_12-training.csv": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321"
+      },
+      "split_indices_sha256": "8c1b6a7a74f3ec1b162049d8d1d3306080076a5d79c8870b6d99e11aa05b0dca",
+      "training_rows": 512,
+      "upstream_file": "datasets/feynman_I_13_12/feynman_I_13_12.tsv.gz",
+      "upstream_sha256": "76f7da5887312e52fdf5c412b82f47eeadba34a9bea06b9c72379eed76ef5029"
+    },
+    {
+      "dataset": "feynman_I_12_11",
+      "heldout_rows": 2048,
+      "input_count": 5,
+      "source_rows": 100000,
+      "split_csv_sha256": {
+        "inputs/splits/feynman_I_12_11-heldout.csv": "46bf3cd4cca579214b99e937f0e7bbe8477d0475f32d932ab348f36b20328227",
+        "inputs/splits/feynman_I_12_11-training.csv": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb"
+      },
+      "split_indices_sha256": "1834f05ed863d05fdd88d47df5391900f5627c6ac1659d1d7d406e9c1cd4ca09",
+      "training_rows": 512,
+      "upstream_file": "datasets/feynman_I_12_11/feynman_I_12_11.tsv.gz",
+      "upstream_sha256": "4f3e3e20b8bbb92e7f35d7eb0bb80dcfdf28bafc48a7fb51f0fd868d8ba64ed6"
+    }
+  ]
+}

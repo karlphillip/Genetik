@@ -1,0 +1,17 @@
+{
+  "adapter_binary_sha256": "66a84703a4e16c4d5a23398128844bcfff5e412acaeb18c06d9490bccd9b1a0f",
+  "adapter_source_sha256": "776cfccfb58475132c0e92c949b9e24677a751fd2bc895b5cf3eee620902ed68",
+  "best_generation": 0,
+  "candidate_evaluations": 128,
+  "compiled_by_test": true,
+  "config_path": "distinct-run-config.tsv",
+  "cpu_seconds": 0.030419,
+  "equation": "((x0 + 0.49999999999999994) * 2.0)",
+  "invocation_wall_seconds": 0.032770844,
+  "paths_distinct": true,
+  "result_file_sha256": "88fd7493e52521e6e714208423f719c452f3092254322b81df3ce008feedcd76",
+  "status": "passed",
+  "training_csv_path": "training.csv",
+  "training_loss_attempts": 870,
+  "training_mse": 3.0814879110195774e-33
+}

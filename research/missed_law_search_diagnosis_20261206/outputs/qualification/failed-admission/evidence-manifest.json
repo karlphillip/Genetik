@@ -1,0 +1,95 @@
+{
+  "files": [
+    {
+      "bytes": 82088,
+      "path": "ConstantFitting.hpp.preformat",
+      "sha256": "263d6af0991afcde03f6f227a418be536f31a23c14cdc468aece76b6c39eb79e"
+    },
+    {
+      "bytes": 978,
+      "path": "SHA256SUMS",
+      "sha256": "d06cd599d2db33f7ece252b7d07c57cee9473bdb9e5c3a5c764332af637b45b1"
+    },
+    {
+      "bytes": 770,
+      "path": "controller-inputs/preflight-aggregator.json",
+      "sha256": "1b7e6ae475e86c82f6a23c9bb5d2d220cf9a15dfdd49cbc2060ce2560a351986"
+    },
+    {
+      "bytes": 3,
+      "path": "controller-inputs/preflight-assessment.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "bytes": 1845,
+      "path": "controller-inputs/preflight-runner.json",
+      "sha256": "90010fce0892c42e00990d06e2f627bbef412753061ec1ca91b5e500d0f8815d"
+    },
+    {
+      "bytes": 2773,
+      "path": "controller-inputs/preflight-scorer.json",
+      "sha256": "3df2936a6d0533ce9175bbac5a587e219ee1be252f7223b09fe105594ae22c59"
+    },
+    {
+      "bytes": 2773,
+      "path": "controller-inputs/preflight-verifier.json",
+      "sha256": "3df2936a6d0533ce9175bbac5a587e219ee1be252f7223b09fe105594ae22c59"
+    },
+    {
+      "bytes": 638,
+      "path": "ledger/process-budget.json",
+      "sha256": "33802fc0f75d305f310b7ee433b92f2aca59862b20f9812534c92637dd90c120"
+    },
+    {
+      "bytes": 4429,
+      "path": "ledger/process-events.jsonl",
+      "sha256": "f97664041ff2007c763b05cc1e8a37304c97556d59b6ddcfb94bc8a445778b26"
+    },
+    {
+      "bytes": 576,
+      "path": "runs/preflight-runner/five-input-training.csv.gz",
+      "sha256": "44a92c07fea253588ba07c963f9c268605023d42a0e5ca4f5d52df67391e323b"
+    },
+    {
+      "bytes": 4786,
+      "path": "runs/preflight-runner/receipt.json",
+      "sha256": "61555147a48479b2eeecdd64d6a755a2c03779c721b871244f981c086e6b7914"
+    },
+    {
+      "bytes": 3340,
+      "path": "runs/preflight-runner/reservation.json",
+      "sha256": "64fdf7f7b53e44d2a1a933a9c100ccae0c0970f8fe3e534d85abfd03caf56bcb"
+    },
+    {
+      "bytes": 472,
+      "path": "runs/preflight-runner/stderr.bin.gz",
+      "sha256": "89818d5f75b4d858633395ca248d6e54f1ff9d57134c942b7ba5e75326b6c145"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/preflight-runner/stdout.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 263,
+      "path": "synthetic-inputs/synthetic-feynman_I_12_11-assessment.json",
+      "sha256": "fd2985fc26a8b29a7b5f0087a2877550c2761c537b4f022713fa88f3921275ba"
+    },
+    {
+      "bytes": 559,
+      "path": "synthetic-inputs/synthetic-feynman_I_12_11-training.json",
+      "sha256": "cf7f06f008c33a3d5d5d7226086adc3aed37ae6d35eb27ff6c35f9b8063b2e6b"
+    },
+    {
+      "bytes": 261,
+      "path": "synthetic-inputs/synthetic-feynman_I_13_12-assessment.json",
+      "sha256": "3899a2b4bc4b004df88e73900d34ab7858c99e807baa33192e1c892d2044651e"
+    },
+    {
+      "bytes": 561,
+      "path": "synthetic-inputs/synthetic-feynman_I_13_12-training.json",
+      "sha256": "7a47685d6958e919784505ec630f0e280c507ceac2c5cc4343805e739d9b995d"
+    }
+  ],
+  "status": "admission_failed_before_target_execution"
+}

@@ -1,0 +1,75 @@
+{
+  "csv_artifacts": [
+    {
+      "archived_path": "synthetic-qualification/runner-work/capture-qualification/five-input-training.csv.gz",
+      "gzip_sha256": "063aca536cc5373a56fbcaa4628a65a641732453bcd0315e3d01c4659d658026",
+      "raw_bytes": 2600,
+      "raw_sha256": "c8a346d92f067032510e82ef14387413b92c65bd77814d31910483dd6362b1ef",
+      "restored_path": "synthetic-qualification/runner-work/capture-qualification/five-input-training.csv"
+    },
+    {
+      "archived_path": "synthetic-qualification/runner-work/synthetic-adapter-runs/synthetic-a-810001/training.csv.gz",
+      "gzip_sha256": "a6fa3611f50e986b1ae28b59aea3ed3706f288d5763f290734b69df49839d091",
+      "raw_bytes": 147,
+      "raw_sha256": "c705a98d4fa5f4a614323ce2de7dd94032318124a3bf555de444f675bd5d8198",
+      "restored_path": "synthetic-qualification/runner-work/synthetic-adapter-runs/synthetic-a-810001/training.csv"
+    },
+    {
+      "archived_path": "synthetic-qualification/runner-work/synthetic-adapter-runs/synthetic-a-810002/training.csv.gz",
+      "gzip_sha256": "a6fa3611f50e986b1ae28b59aea3ed3706f288d5763f290734b69df49839d091",
+      "raw_bytes": 147,
+      "raw_sha256": "c705a98d4fa5f4a614323ce2de7dd94032318124a3bf555de444f675bd5d8198",
+      "restored_path": "synthetic-qualification/runner-work/synthetic-adapter-runs/synthetic-a-810002/training.csv"
+    },
+    {
+      "archived_path": "synthetic-qualification/runner-work/synthetic-adapter-runs/synthetic-b-810001/training.csv.gz",
+      "gzip_sha256": "8046443f9c4ddfe7ebdcc86835b7d402f0e5d6388d4db7011ed94a13a1997405",
+      "raw_bytes": 122,
+      "raw_sha256": "8c8866f5dac955637b76408a025943b728ab63fc217240aaac7ed77cf3a5a623",
+      "restored_path": "synthetic-qualification/runner-work/synthetic-adapter-runs/synthetic-b-810001/training.csv"
+    },
+    {
+      "archived_path": "synthetic-qualification/runner-work/synthetic-adapter-runs/synthetic-b-810002/training.csv.gz",
+      "gzip_sha256": "8046443f9c4ddfe7ebdcc86835b7d402f0e5d6388d4db7011ed94a13a1997405",
+      "raw_bytes": 122,
+      "raw_sha256": "8c8866f5dac955637b76408a025943b728ab63fc217240aaac7ed77cf3a5a623",
+      "restored_path": "synthetic-qualification/runner-work/synthetic-adapter-runs/synthetic-b-810002/training.csv"
+    },
+    {
+      "archived_path": "synthetic-qualification-02/runner-work/capture-qualification/five-input-training.csv.gz",
+      "gzip_sha256": "063aca536cc5373a56fbcaa4628a65a641732453bcd0315e3d01c4659d658026",
+      "raw_bytes": 2600,
+      "raw_sha256": "c8a346d92f067032510e82ef14387413b92c65bd77814d31910483dd6362b1ef",
+      "restored_path": "synthetic-qualification-02/runner-work/capture-qualification/five-input-training.csv"
+    },
+    {
+      "archived_path": "synthetic-qualification-02/runner-work/synthetic-adapter-runs/synthetic-a-810001/training.csv.gz",
+      "gzip_sha256": "a6fa3611f50e986b1ae28b59aea3ed3706f288d5763f290734b69df49839d091",
+      "raw_bytes": 147,
+      "raw_sha256": "c705a98d4fa5f4a614323ce2de7dd94032318124a3bf555de444f675bd5d8198",
+      "restored_path": "synthetic-qualification-02/runner-work/synthetic-adapter-runs/synthetic-a-810001/training.csv"
+    },
+    {
+      "archived_path": "synthetic-qualification-02/runner-work/synthetic-adapter-runs/synthetic-a-810002/training.csv.gz",
+      "gzip_sha256": "a6fa3611f50e986b1ae28b59aea3ed3706f288d5763f290734b69df49839d091",
+      "raw_bytes": 147,
+      "raw_sha256": "c705a98d4fa5f4a614323ce2de7dd94032318124a3bf555de444f675bd5d8198",
+      "restored_path": "synthetic-qualification-02/runner-work/synthetic-adapter-runs/synthetic-a-810002/training.csv"
+    },
+    {
+      "archived_path": "synthetic-qualification-02/runner-work/synthetic-adapter-runs/synthetic-b-810001/training.csv.gz",
+      "gzip_sha256": "8046443f9c4ddfe7ebdcc86835b7d402f0e5d6388d4db7011ed94a13a1997405",
+      "raw_bytes": 122,
+      "raw_sha256": "8c8866f5dac955637b76408a025943b728ab63fc217240aaac7ed77cf3a5a623",
+      "restored_path": "synthetic-qualification-02/runner-work/synthetic-adapter-runs/synthetic-b-810001/training.csv"
+    },
+    {
+      "archived_path": "synthetic-qualification-02/runner-work/synthetic-adapter-runs/synthetic-b-810002/training.csv.gz",
+      "gzip_sha256": "8046443f9c4ddfe7ebdcc86835b7d402f0e5d6388d4db7011ed94a13a1997405",
+      "raw_bytes": 122,
+      "raw_sha256": "8c8866f5dac955637b76408a025943b728ab63fc217240aaac7ed77cf3a5a623",
+      "restored_path": "synthetic-qualification-02/runner-work/synthetic-adapter-runs/synthetic-b-810002/training.csv"
+    }
+  ],
+  "schema": 1
+}

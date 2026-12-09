@@ -1,5 +1,16 @@
 # Genetik conventions
 
+## Autonomous work on an assigned task
+
+Carry authorized work through diagnosis, correction, regression testing and review
+of the revised head. Use the [review guide](docs/AUTONOMOUS_REVIEW.md) when
+choosing tests, evaluating a benchmark or deciding whether a PR is ready.
+Resolve reproducible in-scope failures directly. For a review-only assignment,
+report findings with their reproductions. When an external dependency or decision
+requires Karl, finish independent checks and identify the smallest action needed.
+The branch lifecycle below and research execution rules govern publication,
+integration and live campaign work.
+
 ## Required source-task branch lifecycle
 
 - Before editing or investigating, fetch `origin/main`, record its full SHA,

@@ -80,14 +80,30 @@ the rate draw separately. Count invalid siblings as retained unchanged parents
 in the opt-in arm, not as inserted offspring. For a final population slot that
 uses only child A, count child B as not inserted and not scored.
 
+For these fields, `left/right_inserted` means a legal crossover-produced child
+was placed in and committed with the next population; a retained parent in an
+illegal direction is not an inserted crossover child. `left/right_produced`
+and `left/right_legal_child_offered` include a legal output even when the final
+slot leaves that direction unused. `left/right_mutation_changed` reports whether
+mutation changed the directional candidate after crossover (or after the
+unchanged-parent fallback), when that candidate was placed in the prospective
+generation. This keeps mutation of a carried parent visible without calling it
+a crossover-child insertion. Mutation is counted even if later publication
+fails. An unused final-slot direction is not mutated. `left/right_scored`
+counts inserted crossover children actually scored at the generation boundary;
+`single_legal_scored` is the subset from exactly-one-legal proposals. A proposal
+with one legal direction remains in the proposal denominator when its legal
+child is not inserted or never scored, but contributes no improvement numerator.
+
 The opt-in attribution fields emitted by the runner distinguish proposal
 legality (`left/right_legal_proposals`, `left/right_only_proposals`,
 `both_legal_proposals`, `neither_legal_proposals`), offered legal children,
 next-generation insertion, mutation changes, and scored inserted children.
 `single_legal_beat_parent_best` counts retained single-legal children whose
 post-mutation training score strictly beat the best valid member of the parent
-generation; ties do not count as improvement. Counts are per run and must be
-reported by arm before pooling.
+generation; ties do not count as improvement. The score is associated with that
+individual through scoring and ranking, rather than inferred from its pre-ranking
+slot. Counts are per run and must be reported by arm before pooling.
 
 The comparator is the best valid training score in the parent generation. Exact
 training ties follow the existing selector: lower node count, then faithful

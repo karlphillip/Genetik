@@ -19,7 +19,57 @@ All six runner receipts have status `completed` and return code 0; each search s
 | I.12.11 | 202612062 | completed; graceful stop | yes | 24 | 0.279915184 | disproved | valid | outer_x0, product_x2_x3_sin_x4, sin_x4, x1 |
 | I.12.11 | 202612063 | completed; graceful stop | yes | 25 | 0.156257495 | disproved | valid | outer_x0, product_x2_x3_sin_x4, sin_x4, x1 |
 
-Numerical recovery uses the frozen normalized-RMSE threshold `1e-6`; none of the six winners recovered numerically. The symbolic assessment reports `disproved` for every selected equation. The source-divisor interval checker certifies four equations as valid and returns uncertain for I.13.12 seeds 202612061 and 202612063. Those two uncertainty results are retained explicitly; neither is promoted to valid. The whole-law comparator separately found counterexamples for all six winners.
+**Outcome: 6/6 exports verified; 0/6 numerical recoveries.** Numerical recovery uses the frozen held-out normalized-RMSE threshold `1e-6`; the lost-candidate screen uses its separately frozen training threshold `1e-3`. The source-divisor interval checker certifies four selected equations as valid and returns uncertain for I.13.12 seeds 202612061 and 202612063. Those uncertainty results are retained explicitly; neither is promoted to valid. The complete-law saved-observation scan and its unresolved comparisons are detailed below.
+
+## Frozen lost-candidate screen
+
+Each before-fit trace equation, after-fit trace equation, snapshot candidate, and snapshot leader is a separate observation. Repeated expressions remain repeated observations. Training NRMSE uses the frozen scorer denominator `max(1, sqrt(mean(training_y^2)))`; the threshold is `1e-3`. The independent cross-check aggregate is reproduced exactly: **115,051 finite observations and zero numerical hits at `1e-3`**. There were 115,117 observations total, 66 missing/nonfinite scores, and zero observations qualifying by either numerical threshold or verified whole-law match.
+
+| Task | Seed | Trace before | Trace after | Snapshot candidates | Snapshot leaders | Finite | Missing/nonfinite | Minimum training NRMSE | At `1e-3` | Repeated equation observations | Exact repeated source/score records |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| I.13.12 | 202612061 | 7684 | 7684 | 7680 | 60 | 23093 | 15 | 0.418597 | 0 | 12997 | 2454 |
+| I.13.12 | 202612062 | 5356 | 5356 | 5248 | 41 | 15995 | 6 | 0.519074 | 0 | 8573 | 1450 |
+| I.13.12 | 202612063 | 5701 | 5701 | 5632 | 44 | 17063 | 15 | 0.351639 | 0 | 9188 | 1612 |
+| I.12.11 | 202612061 | 6739 | 6739 | 6656 | 52 | 20177 | 9 | 0.246840 | 0 | 11385 | 2482 |
+| I.12.11 | 202612062 | 6151 | 6151 | 6144 | 48 | 18485 | 9 | 0.263604 | 0 | 10297 | 1912 |
+| I.12.11 | 202612063 | 6771 | 6771 | 6656 | 52 | 20238 | 12 | 0.156276 | 0 | 11408 | 2263 |
+| **Total** |  | 38,402 | 38,402 | 38,016 | 297 | 115,051 | 66 | — | 0 | 63,848 | 12,173 |
+
+Repeated equation observations equal equation-bearing observations minus unique equation strings within the seed. Exact repeated source/score records require the same source category, equation, and training MSE. All instances were included in score, missing-value, and threshold counts; deduplication was used only to avoid repeating the same symbolic comparison.
+
+## Complete target-law scan of saved expressions and subtrees
+
+Both frozen laws were compared with every distinct saved equation and every source subtree in before/after-fit traces, generation snapshot candidates, and snapshot leaders. A subtree was skipped only if one or more required variables `x0`–`x4` were absent. Possible comparisons used exact symbolic simplification; a nonzero in-domain high-precision witness records a disproof. Every exact symbolic match is checked against the original source divisions on `[1,5]^5` before acceptance. No verified whole-law expression or subtree was found. Unresolved comparisons remain unknown rather than being counted as disproved.
+
+| Task | Seed | Unique equations | Missing required input | Direct counterexamples | Direct unresolved | Possible subtrees | Subtree counterexamples | Subtree unresolved | Valid whole-law matches | Selected winner divisor check |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| I.13.12 | 202612061 | 10111 | 9371 | 738 | 2 | 579 | 578 | 1 | 0 | uncertain |
+| I.13.12 | 202612062 | 7428 | 7250 | 178 | 0 | 149 | 149 | 0 | 0 | valid |
+| I.13.12 | 202612063 | 7890 | 7494 | 395 | 1 | 227 | 227 | 0 | 0 | uncertain |
+| I.12.11 | 202612061 | 8801 | 7374 | 1427 | 0 | 841 | 841 | 0 | 0 | valid |
+| I.12.11 | 202612062 | 8197 | 7084 | 1113 | 0 | 309 | 309 | 0 | 0 | valid |
+| I.12.11 | 202612063 | 8842 | 7812 | 1030 | 0 | 412 | 412 | 0 | 0 | valid |
+
+Selected-winner counterexamples are saved in `outputs/lost-candidate-screen.json` with the in-domain input tuple, evaluated candidate/reference values, residual, and source-divisor interval result. I.13.12 seed 202612061 has two unresolved direct-equation comparisons and one unresolved subtree comparison; seed 202612063 has one unresolved direct-equation comparison. All other possible full-equation and subtree comparisons were disproved by witnesses, and no exact symbolic matches were found.
+
+## Snapshot coverage and generation accounting
+
+Coverage is derived from generation snapshots and `snapshot-commits.jsonl`, reconciled against exported `attempted_generations` and `published_generations`. Every run has contiguous snapshots from generation zero and a durable commit record for each saved generation. The exports report one fewer published generation than attempted generations, while the last snapshot is still durable. Snapshot persistence and publication counters are separate observations.
+
+| Task | Seed | Snapshot range | Generation snapshots | Durable commit records | Attempted | Published | Snapshots/attempts reconcile | Commit records match snapshots |
+|---|---:|---|---:|---:|---:|---:|---|---|
+| I.13.12 | 202612061 | 0–59 | 60 | 60 | 60 | 59 | True | True |
+| I.13.12 | 202612062 | 0–40 | 41 | 41 | 41 | 40 | True | True |
+| I.13.12 | 202612063 | 0–43 | 44 | 44 | 44 | 43 | True | True |
+| I.12.11 | 202612061 | 0–51 | 52 | 52 | 52 | 51 | True | True |
+| I.12.11 | 202612062 | 0–47 | 48 | 48 | 48 | 47 | True | True |
+| I.12.11 | 202612063 | 0–51 | 52 | 52 | 52 | 51 | True | True |
+
+### Requested trace checkpoints
+
+For `feynman_I_12_11-202612062`, sequence 5272 is generation 41 at 87.554081 s; its before/after training MSE is 31,745.456051355894. The generation-41 snapshot is durably committed, contains the same after-fit equation once, and does not select it as leader. The export records 48 attempted and 47 published generations, placing generation 41 within the published counter range. The saved bytes therefore do not support describing sequence 5272 as belonging to an unpublished generation. The final captured generation is 47, with a durable snapshot/commit but one fewer published count than attempted.
+
+For `feynman_I_12_11-202612063`, sequence 6485 is generation 50 at 103.337007 s; training MSE changes from 623.5842918315844 before fit to 619.1812759431002 after fit. Generation 50 is within the export’s 51 published generations; its snapshot and commit are present, and the same after-fit equation occurs once among candidates but is not the generation leader.
 
 ## Selected equations and resource charges
 

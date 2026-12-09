@@ -149,10 +149,19 @@
       "run_id": "feynman_I_13_12-202612061",
       "seed": 202612061,
       "snapshot_coverage": {
-        "contiguous": true,
-        "first_generation": 0,
-        "last_generation": 59,
-        "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+        "attempted_counter_reconciles_to_snapshots": true,
+        "commit_generation_first": 0,
+        "commit_generation_last": 59,
+        "commit_generations_match_snapshots": true,
+        "durable_commit_records": 60,
+        "exported_attempted_generations": 60,
+        "exported_published_generations": 59,
+        "last_attempted_generation_is_unpublished": true,
+        "published_counter_reconciles_to_durable_generations": true,
+        "snapshot_generation_first": 0,
+        "snapshot_generation_last": 59,
+        "snapshot_generations": 60,
+        "snapshot_generations_contiguous_from_zero": true
       },
       "symbolically_matching_subtrees_rejected_by_source_divisor_check": {
         "count": 0,
@@ -281,10 +290,19 @@
       "run_id": "feynman_I_13_12-202612062",
       "seed": 202612062,
       "snapshot_coverage": {
-        "contiguous": true,
-        "first_generation": 0,
-        "last_generation": 40,
-        "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+        "attempted_counter_reconciles_to_snapshots": true,
+        "commit_generation_first": 0,
+        "commit_generation_last": 40,
+        "commit_generations_match_snapshots": true,
+        "durable_commit_records": 41,
+        "exported_attempted_generations": 41,
+        "exported_published_generations": 40,
+        "last_attempted_generation_is_unpublished": true,
+        "published_counter_reconciles_to_durable_generations": true,
+        "snapshot_generation_first": 0,
+        "snapshot_generation_last": 40,
+        "snapshot_generations": 41,
+        "snapshot_generations_contiguous_from_zero": true
       },
       "symbolically_matching_subtrees_rejected_by_source_divisor_check": {
         "count": 0,
@@ -415,10 +433,19 @@
       "run_id": "feynman_I_13_12-202612063",
       "seed": 202612063,
       "snapshot_coverage": {
-        "contiguous": true,
-        "first_generation": 0,
-        "last_generation": 43,
-        "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+        "attempted_counter_reconciles_to_snapshots": true,
+        "commit_generation_first": 0,
+        "commit_generation_last": 43,
+        "commit_generations_match_snapshots": true,
+        "durable_commit_records": 44,
+        "exported_attempted_generations": 44,
+        "exported_published_generations": 43,
+        "last_attempted_generation_is_unpublished": true,
+        "published_counter_reconciles_to_durable_generations": true,
+        "snapshot_generation_first": 0,
+        "snapshot_generation_last": 43,
+        "snapshot_generations": 44,
+        "snapshot_generations_contiguous_from_zero": true
       },
       "symbolically_matching_subtrees_rejected_by_source_divisor_check": {
         "count": 0,
@@ -925,10 +952,19 @@
       "run_id": "feynman_I_12_11-202612061",
       "seed": 202612061,
       "snapshot_coverage": {
-        "contiguous": true,
-        "first_generation": 0,
-        "last_generation": 51,
-        "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+        "attempted_counter_reconciles_to_snapshots": true,
+        "commit_generation_first": 0,
+        "commit_generation_last": 51,
+        "commit_generations_match_snapshots": true,
+        "durable_commit_records": 52,
+        "exported_attempted_generations": 52,
+        "exported_published_generations": 51,
+        "last_attempted_generation_is_unpublished": true,
+        "published_counter_reconciles_to_durable_generations": true,
+        "snapshot_generation_first": 0,
+        "snapshot_generation_last": 51,
+        "snapshot_generations": 52,
+        "snapshot_generations_contiguous_from_zero": true
       },
       "symbolically_matching_subtrees_rejected_by_source_divisor_check": {
         "count": 0,
@@ -1619,10 +1655,19 @@
       "run_id": "feynman_I_12_11-202612062",
       "seed": 202612062,
       "snapshot_coverage": {
-        "contiguous": true,
-        "first_generation": 0,
-        "last_generation": 47,
-        "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+        "attempted_counter_reconciles_to_snapshots": true,
+        "commit_generation_first": 0,
+        "commit_generation_last": 47,
+        "commit_generations_match_snapshots": true,
+        "durable_commit_records": 48,
+        "exported_attempted_generations": 48,
+        "exported_published_generations": 47,
+        "last_attempted_generation_is_unpublished": true,
+        "published_counter_reconciles_to_durable_generations": true,
+        "snapshot_generation_first": 0,
+        "snapshot_generation_last": 47,
+        "snapshot_generations": 48,
+        "snapshot_generations_contiguous_from_zero": true
       },
       "symbolically_matching_subtrees_rejected_by_source_divisor_check": {
         "count": 0,
@@ -2353,10 +2398,19 @@
       "run_id": "feynman_I_12_11-202612063",
       "seed": 202612063,
       "snapshot_coverage": {
-        "contiguous": true,
-        "first_generation": 0,
-        "last_generation": 51,
-        "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+        "attempted_counter_reconciles_to_snapshots": true,
+        "commit_generation_first": 0,
+        "commit_generation_last": 51,
+        "commit_generations_match_snapshots": true,
+        "durable_commit_records": 52,
+        "exported_attempted_generations": 52,
+        "exported_published_generations": 51,
+        "last_attempted_generation_is_unpublished": true,
+        "published_counter_reconciles_to_durable_generations": true,
+        "snapshot_generation_first": 0,
+        "snapshot_generation_last": 51,
+        "snapshot_generations": 52,
+        "snapshot_generations_contiguous_from_zero": true
       },
       "symbolically_matching_subtrees_rejected_by_source_divisor_check": {
         "count": 0,

@@ -3,6 +3,9 @@
   "campaign": {
     "assessment_slots": 3,
     "candidate_exports": 6,
+    "candidate_exports_verified": 6,
+    "numerical_recoveries": 0,
+    "outcome": "6/6 exports verified; 0/6 numerical recoveries",
     "result": "complete",
     "search_slots": 6,
     "total_new_invocations": 9
@@ -158,10 +161,19 @@
         "run_id": "feynman_I_13_12-202612061",
         "seed": 202612061,
         "snapshot_coverage": {
-          "contiguous": true,
-          "first_generation": 0,
-          "last_generation": 59,
-          "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+          "attempted_counter_reconciles_to_snapshots": true,
+          "commit_generation_first": 0,
+          "commit_generation_last": 59,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_records": 60,
+          "exported_attempted_generations": 60,
+          "exported_published_generations": 59,
+          "last_attempted_generation_is_unpublished": true,
+          "published_counter_reconciles_to_durable_generations": true,
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 59,
+          "snapshot_generations": 60,
+          "snapshot_generations_contiguous_from_zero": true
         },
         "symbolically_matching_subtrees_rejected_by_source_divisor_check": {
           "count": 0,
@@ -290,10 +302,19 @@
         "run_id": "feynman_I_13_12-202612062",
         "seed": 202612062,
         "snapshot_coverage": {
-          "contiguous": true,
-          "first_generation": 0,
-          "last_generation": 40,
-          "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+          "attempted_counter_reconciles_to_snapshots": true,
+          "commit_generation_first": 0,
+          "commit_generation_last": 40,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_records": 41,
+          "exported_attempted_generations": 41,
+          "exported_published_generations": 40,
+          "last_attempted_generation_is_unpublished": true,
+          "published_counter_reconciles_to_durable_generations": true,
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 40,
+          "snapshot_generations": 41,
+          "snapshot_generations_contiguous_from_zero": true
         },
         "symbolically_matching_subtrees_rejected_by_source_divisor_check": {
           "count": 0,
@@ -424,10 +445,19 @@
         "run_id": "feynman_I_13_12-202612063",
         "seed": 202612063,
         "snapshot_coverage": {
-          "contiguous": true,
-          "first_generation": 0,
-          "last_generation": 43,
-          "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+          "attempted_counter_reconciles_to_snapshots": true,
+          "commit_generation_first": 0,
+          "commit_generation_last": 43,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_records": 44,
+          "exported_attempted_generations": 44,
+          "exported_published_generations": 43,
+          "last_attempted_generation_is_unpublished": true,
+          "published_counter_reconciles_to_durable_generations": true,
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 43,
+          "snapshot_generations": 44,
+          "snapshot_generations_contiguous_from_zero": true
         },
         "symbolically_matching_subtrees_rejected_by_source_divisor_check": {
           "count": 0,
@@ -934,10 +964,19 @@
         "run_id": "feynman_I_12_11-202612061",
         "seed": 202612061,
         "snapshot_coverage": {
-          "contiguous": true,
-          "first_generation": 0,
-          "last_generation": 51,
-          "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+          "attempted_counter_reconciles_to_snapshots": true,
+          "commit_generation_first": 0,
+          "commit_generation_last": 51,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_records": 52,
+          "exported_attempted_generations": 52,
+          "exported_published_generations": 51,
+          "last_attempted_generation_is_unpublished": true,
+          "published_counter_reconciles_to_durable_generations": true,
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 51,
+          "snapshot_generations": 52,
+          "snapshot_generations_contiguous_from_zero": true
         },
         "symbolically_matching_subtrees_rejected_by_source_divisor_check": {
           "count": 0,
@@ -1628,10 +1667,19 @@
         "run_id": "feynman_I_12_11-202612062",
         "seed": 202612062,
         "snapshot_coverage": {
-          "contiguous": true,
-          "first_generation": 0,
-          "last_generation": 47,
-          "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+          "attempted_counter_reconciles_to_snapshots": true,
+          "commit_generation_first": 0,
+          "commit_generation_last": 47,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_records": 48,
+          "exported_attempted_generations": 48,
+          "exported_published_generations": 47,
+          "last_attempted_generation_is_unpublished": true,
+          "published_counter_reconciles_to_durable_generations": true,
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 47,
+          "snapshot_generations": 48,
+          "snapshot_generations_contiguous_from_zero": true
         },
         "symbolically_matching_subtrees_rejected_by_source_divisor_check": {
           "count": 0,
@@ -2362,10 +2410,19 @@
         "run_id": "feynman_I_12_11-202612063",
         "seed": 202612063,
         "snapshot_coverage": {
-          "contiguous": true,
-          "first_generation": 0,
-          "last_generation": 51,
-          "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+          "attempted_counter_reconciles_to_snapshots": true,
+          "commit_generation_first": 0,
+          "commit_generation_last": 51,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_records": 52,
+          "exported_attempted_generations": 52,
+          "exported_published_generations": 51,
+          "last_attempted_generation_is_unpublished": true,
+          "published_counter_reconciles_to_durable_generations": true,
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 51,
+          "snapshot_generations": 52,
+          "snapshot_generations_contiguous_from_zero": true
         },
         "symbolically_matching_subtrees_rejected_by_source_divisor_check": {
           "count": 0,
@@ -2382,6 +2439,456 @@
         "trace_dropped_records": 0
       }
     ]
+  },
+  "lost_candidate_screen": {
+    "aggregate": {
+      "finite_observations": 115051,
+      "missing_or_nonfinite_observations": 66,
+      "numerical_hits_at_1e_3": 0,
+      "qualifying_observations": 0,
+      "repeated_equation_observations": 63848,
+      "total_observations": 115117,
+      "verified_whole_law_observations": 0
+    },
+    "qualifying_rule": "training NRMSE <= 1e-3 or verified whole-law symbolic match with source divisors valid",
+    "runs": [
+      {
+        "minimum_finite_training_nrmse": 0.4185969249992078,
+        "observation_counts": {
+          "equation_observations": 23108,
+          "finite": 23093,
+          "missing_or_nonfinite": 15,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 12997,
+          "repeated_identical_source_score_records": 2454,
+          "snapshot_candidates": 7680,
+          "snapshot_leaders": 60,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 23108,
+          "trace_after_fit": 7684,
+          "trace_before_fit": 7684,
+          "unique_equations": 10111
+        },
+        "qualifying_observations": [],
+        "requested_trace_checkpoint": null,
+        "run_id": "feynman_I_13_12-202612061",
+        "seed": 202612061,
+        "selected_winner_whole_law_check": {
+          "counterexample": {
+            "candidate_value": "-10.662090735322832417710836809497788851068190719224",
+            "difference": "2.1740631108310137361353170366560573027779631269302118134713631166223411664529338",
+            "reference_value": "-12.836153846153846153846153846153846153846153846154",
+            "x": [
+              "3",
+              "41/10",
+              "3/2",
+              "13/5",
+              "37/10"
+            ]
+          },
+          "source_divisor_validity": "uncertain",
+          "status": "disproved"
+        },
+        "snapshot_coverage": {
+          "attempted_counter_reconciles_to_snapshots": true,
+          "commit_generation_first": 0,
+          "commit_generation_last": 59,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_records": 60,
+          "exported_attempted_generations": 60,
+          "exported_published_generations": 59,
+          "last_attempted_generation_is_unpublished": true,
+          "published_counter_reconciles_to_durable_generations": true,
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 59,
+          "snapshot_generations": 60,
+          "snapshot_generations_contiguous_from_zero": true
+        },
+        "task_id": "feynman_I_13_12",
+        "threshold": 0.001,
+        "training_score_normalization": "sqrt(training_mse) / max(1, sqrt(mean(training_y^2)))",
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 9371,
+          "direct_equations_unresolved": 2,
+          "direct_equations_with_counterexample": 738,
+          "disproved_subtree_comparisons": 578,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 579,
+          "unique_equations_scanned": 10111,
+          "unresolved_subtree_comparisons": 1
+        }
+      },
+      {
+        "minimum_finite_training_nrmse": 0.5190742356706206,
+        "observation_counts": {
+          "equation_observations": 16001,
+          "finite": 15995,
+          "missing_or_nonfinite": 6,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 8573,
+          "repeated_identical_source_score_records": 1450,
+          "snapshot_candidates": 5248,
+          "snapshot_leaders": 41,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 16001,
+          "trace_after_fit": 5356,
+          "trace_before_fit": 5356,
+          "unique_equations": 7428
+        },
+        "qualifying_observations": [],
+        "requested_trace_checkpoint": null,
+        "run_id": "feynman_I_13_12-202612062",
+        "seed": 202612062,
+        "selected_winner_whole_law_check": {
+          "counterexample": {
+            "candidate_value": "-9.0477867466066950055216207283717531647500666892663",
+            "difference": "3.7883670995471511483245331177820929890960871568875502646973000200386120125927846",
+            "reference_value": "-12.836153846153846153846153846153846153846153846154",
+            "x": [
+              "3",
+              "41/10",
+              "3/2",
+              "13/5",
+              "37/10"
+            ]
+          },
+          "source_divisor_validity": "valid",
+          "status": "disproved"
+        },
+        "snapshot_coverage": {
+          "attempted_counter_reconciles_to_snapshots": true,
+          "commit_generation_first": 0,
+          "commit_generation_last": 40,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_records": 41,
+          "exported_attempted_generations": 41,
+          "exported_published_generations": 40,
+          "last_attempted_generation_is_unpublished": true,
+          "published_counter_reconciles_to_durable_generations": true,
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 40,
+          "snapshot_generations": 41,
+          "snapshot_generations_contiguous_from_zero": true
+        },
+        "task_id": "feynman_I_13_12",
+        "threshold": 0.001,
+        "training_score_normalization": "sqrt(training_mse) / max(1, sqrt(mean(training_y^2)))",
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 7250,
+          "direct_equations_unresolved": 0,
+          "direct_equations_with_counterexample": 178,
+          "disproved_subtree_comparisons": 149,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 149,
+          "unique_equations_scanned": 7428,
+          "unresolved_subtree_comparisons": 0
+        }
+      },
+      {
+        "minimum_finite_training_nrmse": 0.35163943764485656,
+        "observation_counts": {
+          "equation_observations": 17078,
+          "finite": 17063,
+          "missing_or_nonfinite": 15,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 9188,
+          "repeated_identical_source_score_records": 1612,
+          "snapshot_candidates": 5632,
+          "snapshot_leaders": 44,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 17078,
+          "trace_after_fit": 5701,
+          "trace_before_fit": 5701,
+          "unique_equations": 7890
+        },
+        "qualifying_observations": [],
+        "requested_trace_checkpoint": null,
+        "run_id": "feynman_I_13_12-202612063",
+        "seed": 202612063,
+        "selected_winner_whole_law_check": {
+          "counterexample": {
+            "candidate_value": "-10.032058899121066337598054429124977624506490292854",
+            "difference": "2.8040949470327798162480994170288685293396635533001684615384615384615384615384615",
+            "reference_value": "-12.836153846153846153846153846153846153846153846154",
+            "x": [
+              "3",
+              "41/10",
+              "3/2",
+              "13/5",
+              "37/10"
+            ]
+          },
+          "source_divisor_validity": "uncertain",
+          "status": "disproved"
+        },
+        "snapshot_coverage": {
+          "attempted_counter_reconciles_to_snapshots": true,
+          "commit_generation_first": 0,
+          "commit_generation_last": 43,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_records": 44,
+          "exported_attempted_generations": 44,
+          "exported_published_generations": 43,
+          "last_attempted_generation_is_unpublished": true,
+          "published_counter_reconciles_to_durable_generations": true,
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 43,
+          "snapshot_generations": 44,
+          "snapshot_generations_contiguous_from_zero": true
+        },
+        "task_id": "feynman_I_13_12",
+        "threshold": 0.001,
+        "training_score_normalization": "sqrt(training_mse) / max(1, sqrt(mean(training_y^2)))",
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 7494,
+          "direct_equations_unresolved": 1,
+          "direct_equations_with_counterexample": 395,
+          "disproved_subtree_comparisons": 227,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 227,
+          "unique_equations_scanned": 7890,
+          "unresolved_subtree_comparisons": 0
+        }
+      },
+      {
+        "minimum_finite_training_nrmse": 0.2468395452982957,
+        "observation_counts": {
+          "equation_observations": 20186,
+          "finite": 20177,
+          "missing_or_nonfinite": 9,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 11385,
+          "repeated_identical_source_score_records": 2482,
+          "snapshot_candidates": 6656,
+          "snapshot_leaders": 52,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 20186,
+          "trace_after_fit": 6739,
+          "trace_before_fit": 6739,
+          "unique_equations": 8801
+        },
+        "qualifying_observations": [],
+        "requested_trace_checkpoint": null,
+        "run_id": "feynman_I_12_11-202612061",
+        "seed": 202612061,
+        "selected_winner_whole_law_check": {
+          "counterexample": {
+            "candidate_value": "0.43904117598178615055476263033313576911727869949627",
+            "difference": "-5.6618759753888432548791391489627274735887136977398560073033165620629102039228939",
+            "reference_value": "6.1009171513706294054339017792958632427059923972361",
+            "x": [
+              "3",
+              "41/10",
+              "3/2",
+              "13/5",
+              "37/10"
+            ]
+          },
+          "source_divisor_validity": "valid",
+          "status": "disproved"
+        },
+        "snapshot_coverage": {
+          "attempted_counter_reconciles_to_snapshots": true,
+          "commit_generation_first": 0,
+          "commit_generation_last": 51,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_records": 52,
+          "exported_attempted_generations": 52,
+          "exported_published_generations": 51,
+          "last_attempted_generation_is_unpublished": true,
+          "published_counter_reconciles_to_durable_generations": true,
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 51,
+          "snapshot_generations": 52,
+          "snapshot_generations_contiguous_from_zero": true
+        },
+        "task_id": "feynman_I_12_11",
+        "threshold": 0.001,
+        "training_score_normalization": "sqrt(training_mse) / max(1, sqrt(mean(training_y^2)))",
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 7374,
+          "direct_equations_unresolved": 0,
+          "direct_equations_with_counterexample": 1427,
+          "disproved_subtree_comparisons": 841,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 841,
+          "unique_equations_scanned": 8801,
+          "unresolved_subtree_comparisons": 0
+        }
+      },
+      {
+        "minimum_finite_training_nrmse": 0.2636042525063792,
+        "observation_counts": {
+          "equation_observations": 18494,
+          "finite": 18485,
+          "missing_or_nonfinite": 9,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 10297,
+          "repeated_identical_source_score_records": 1912,
+          "snapshot_candidates": 6144,
+          "snapshot_leaders": 48,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 18494,
+          "trace_after_fit": 6151,
+          "trace_before_fit": 6151,
+          "unique_equations": 8197
+        },
+        "qualifying_observations": [],
+        "requested_trace_checkpoint": {
+          "after_equation": "((((-0.0083864494062678464) / (sin((-6.7396692033402399)) / x3)) + (x0 - (-1.6354882049660153))) * ((x4 * (-6.6505513132054856)) * (sin((-6.5451768694114625)) * (x0 + x3))))",
+          "after_equation_is_snapshot_leader": false,
+          "after_equation_matching_snapshot_candidates": 1,
+          "after_training_mse": 31745.456051355894,
+          "before_training_mse": 31745.456051355894,
+          "elapsed_seconds": 87.554081,
+          "fit_completed": true,
+          "generation": 41,
+          "generation_counter_classification": "published",
+          "generation_snapshot_durable": true,
+          "sequence": 5272,
+          "task_id": "feynman_I_12_11-202612062"
+        },
+        "run_id": "feynman_I_12_11-202612062",
+        "seed": 202612062,
+        "selected_winner_whole_law_check": {
+          "counterexample": {
+            "candidate_value": "-1.6184239094609815405136715625257988024957810767002",
+            "difference": "-7.7193410608316109459475733418216620452017734739362900375884053312475202398443565",
+            "reference_value": "6.1009171513706294054339017792958632427059923972361",
+            "x": [
+              "3",
+              "41/10",
+              "3/2",
+              "13/5",
+              "37/10"
+            ]
+          },
+          "source_divisor_validity": "valid",
+          "status": "disproved"
+        },
+        "snapshot_coverage": {
+          "attempted_counter_reconciles_to_snapshots": true,
+          "commit_generation_first": 0,
+          "commit_generation_last": 47,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_records": 48,
+          "exported_attempted_generations": 48,
+          "exported_published_generations": 47,
+          "last_attempted_generation_is_unpublished": true,
+          "published_counter_reconciles_to_durable_generations": true,
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 47,
+          "snapshot_generations": 48,
+          "snapshot_generations_contiguous_from_zero": true
+        },
+        "task_id": "feynman_I_12_11",
+        "threshold": 0.001,
+        "training_score_normalization": "sqrt(training_mse) / max(1, sqrt(mean(training_y^2)))",
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 7084,
+          "direct_equations_unresolved": 0,
+          "direct_equations_with_counterexample": 1113,
+          "disproved_subtree_comparisons": 309,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 309,
+          "unique_equations_scanned": 8197,
+          "unresolved_subtree_comparisons": 0
+        }
+      },
+      {
+        "minimum_finite_training_nrmse": 0.15627588709363055,
+        "observation_counts": {
+          "equation_observations": 20250,
+          "finite": 20238,
+          "missing_or_nonfinite": 12,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 11408,
+          "repeated_identical_source_score_records": 2263,
+          "snapshot_candidates": 6656,
+          "snapshot_leaders": 52,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 20250,
+          "trace_after_fit": 6771,
+          "trace_before_fit": 6771,
+          "unique_equations": 8842
+        },
+        "qualifying_observations": [],
+        "requested_trace_checkpoint": {
+          "after_equation": "((x4 * (sin((x1 + (sin(x4) * x0))) + (sin(x4) * (x3 * x2)))) - (x2 - sin((x3 / (-0.11853566187981134)))))",
+          "after_equation_is_snapshot_leader": false,
+          "after_equation_matching_snapshot_candidates": 1,
+          "after_training_mse": 619.1812759431002,
+          "before_training_mse": 623.5842918315844,
+          "elapsed_seconds": 103.337007,
+          "fit_completed": true,
+          "generation": 50,
+          "generation_counter_classification": "published",
+          "generation_snapshot_durable": true,
+          "sequence": 6485,
+          "task_id": "feynman_I_12_11-202612063"
+        },
+        "run_id": "feynman_I_12_11-202612063",
+        "seed": 202612063,
+        "selected_winner_whole_law_check": {
+          "counterexample": {
+            "candidate_value": "9.2566127169064621977948241591845493478130627844782",
+            "difference": "3.1556955655358327923609223798886861051070703872420470715133894860978614003187130",
+            "reference_value": "6.1009171513706294054339017792958632427059923972361",
+            "x": [
+              "3",
+              "41/10",
+              "3/2",
+              "13/5",
+              "37/10"
+            ]
+          },
+          "source_divisor_validity": "valid",
+          "status": "disproved"
+        },
+        "snapshot_coverage": {
+          "attempted_counter_reconciles_to_snapshots": true,
+          "commit_generation_first": 0,
+          "commit_generation_last": 51,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_records": 52,
+          "exported_attempted_generations": 52,
+          "exported_published_generations": 51,
+          "last_attempted_generation_is_unpublished": true,
+          "published_counter_reconciles_to_durable_generations": true,
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 51,
+          "snapshot_generations": 52,
+          "snapshot_generations_contiguous_from_zero": true
+        },
+        "task_id": "feynman_I_12_11",
+        "threshold": 0.001,
+        "training_score_normalization": "sqrt(training_mse) / max(1, sqrt(mean(training_y^2)))",
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 7812,
+          "direct_equations_unresolved": 0,
+          "direct_equations_with_counterexample": 1030,
+          "disproved_subtree_comparisons": 412,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 412,
+          "unique_equations_scanned": 8842,
+          "unresolved_subtree_comparisons": 0
+        }
+      }
+    ],
+    "screen": "frozen lost-candidate screen; every saved observation counted, including repetitions",
+    "training_score_normalization": "sqrt(training_mse) / max(1, sqrt(mean(training_y^2)))"
   },
   "protocol_sha256": "8b58a85640f382a8d81d926ff84d3ef94a551367b830bdf3d628ddc412bf2246",
   "runs": [
@@ -2425,16 +2932,56 @@
       "export_sha256": "e0214287859b0057be41cf6239cbe511616b630d7db53fa64467c300d7984ec0",
       "expression_nodes": 20,
       "heldout_nrmse": 0.4055183417384289,
+      "lost_candidate_screen": {
+        "minimum_finite_training_nrmse": 0.4185969249992078,
+        "observation_counts": {
+          "equation_observations": 23108,
+          "finite": 23093,
+          "missing_or_nonfinite": 15,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 12997,
+          "repeated_identical_source_score_records": 2454,
+          "snapshot_candidates": 7680,
+          "snapshot_leaders": 60,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 23108,
+          "trace_after_fit": 7684,
+          "trace_before_fit": 7684,
+          "unique_equations": 10111
+        },
+        "qualifying_observations": [],
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 9371,
+          "direct_equations_unresolved": 2,
+          "direct_equations_with_counterexample": 738,
+          "disproved_subtree_comparisons": 578,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 579,
+          "unique_equations_scanned": 10111,
+          "unresolved_subtree_comparisons": 1
+        }
+      },
       "numerical_recovery_1e_6": false,
       "returncode": 0,
       "run_id": "feynman_I_13_12-202612061",
       "search_stop": "cancelled",
       "seed": 202612061,
       "snapshot_coverage": {
-        "contiguous": true,
-        "first_generation": 0,
-        "last_generation": 59,
-        "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+        "attempted_counter_reconciles_to_snapshots": true,
+        "commit_generation_first": 0,
+        "commit_generation_last": 59,
+        "commit_generations_match_snapshots": true,
+        "durable_commit_records": 60,
+        "exported_attempted_generations": 60,
+        "exported_published_generations": 59,
+        "last_attempted_generation_is_unpublished": true,
+        "published_counter_reconciles_to_durable_generations": true,
+        "snapshot_generation_first": 0,
+        "snapshot_generation_last": 59,
+        "snapshot_generations": 60,
+        "snapshot_generations_contiguous_from_zero": true
       },
       "source_divisor_validity": "uncertain",
       "task": "feynman_I_13_12",
@@ -2447,13 +2994,14 @@
       "trace_components_together": [],
       "trace_coverage": {
         "contiguous": true,
+        "dropped_records": 0,
         "first_sequence": 0,
         "last_sequence": 7683,
-        "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+        "tail_after_capture": "complete through the candidate's internal graceful stop"
       },
       "trace_dropped": 0,
       "trace_records": 7684,
-      "trace_tail": "unknown; supervisor terminated before terminal counter",
+      "trace_tail": "complete through the candidate's internal graceful stop",
       "whole_law_equivalence": "disproved"
     },
     {
@@ -2486,16 +3034,56 @@
       "export_sha256": "8d9ccd44c0a44ab183322a33f9918051cbf6110884091c66eeb6e2e529a25898",
       "expression_nodes": 23,
       "heldout_nrmse": 0.5060827216190563,
+      "lost_candidate_screen": {
+        "minimum_finite_training_nrmse": 0.5190742356706206,
+        "observation_counts": {
+          "equation_observations": 16001,
+          "finite": 15995,
+          "missing_or_nonfinite": 6,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 8573,
+          "repeated_identical_source_score_records": 1450,
+          "snapshot_candidates": 5248,
+          "snapshot_leaders": 41,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 16001,
+          "trace_after_fit": 5356,
+          "trace_before_fit": 5356,
+          "unique_equations": 7428
+        },
+        "qualifying_observations": [],
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 7250,
+          "direct_equations_unresolved": 0,
+          "direct_equations_with_counterexample": 178,
+          "disproved_subtree_comparisons": 149,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 149,
+          "unique_equations_scanned": 7428,
+          "unresolved_subtree_comparisons": 0
+        }
+      },
       "numerical_recovery_1e_6": false,
       "returncode": 0,
       "run_id": "feynman_I_13_12-202612062",
       "search_stop": "cancelled",
       "seed": 202612062,
       "snapshot_coverage": {
-        "contiguous": true,
-        "first_generation": 0,
-        "last_generation": 40,
-        "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+        "attempted_counter_reconciles_to_snapshots": true,
+        "commit_generation_first": 0,
+        "commit_generation_last": 40,
+        "commit_generations_match_snapshots": true,
+        "durable_commit_records": 41,
+        "exported_attempted_generations": 41,
+        "exported_published_generations": 40,
+        "last_attempted_generation_is_unpublished": true,
+        "published_counter_reconciles_to_durable_generations": true,
+        "snapshot_generation_first": 0,
+        "snapshot_generation_last": 40,
+        "snapshot_generations": 41,
+        "snapshot_generations_contiguous_from_zero": true
       },
       "source_divisor_validity": "valid",
       "task": "feynman_I_13_12",
@@ -2507,13 +3095,14 @@
       "trace_components_together": [],
       "trace_coverage": {
         "contiguous": true,
+        "dropped_records": 0,
         "first_sequence": 0,
         "last_sequence": 5355,
-        "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+        "tail_after_capture": "complete through the candidate's internal graceful stop"
       },
       "trace_dropped": 0,
       "trace_records": 5356,
-      "trace_tail": "unknown; supervisor terminated before terminal counter",
+      "trace_tail": "complete through the candidate's internal graceful stop",
       "whole_law_equivalence": "disproved"
     },
     {
@@ -2546,16 +3135,56 @@
       "export_sha256": "9d9da8560c8324830ee8dbcbe8fe73de2158771910ab7a0545f9c3a7faad143a",
       "expression_nodes": 25,
       "heldout_nrmse": 0.3576216529520511,
+      "lost_candidate_screen": {
+        "minimum_finite_training_nrmse": 0.35163943764485656,
+        "observation_counts": {
+          "equation_observations": 17078,
+          "finite": 17063,
+          "missing_or_nonfinite": 15,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 9188,
+          "repeated_identical_source_score_records": 1612,
+          "snapshot_candidates": 5632,
+          "snapshot_leaders": 44,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 17078,
+          "trace_after_fit": 5701,
+          "trace_before_fit": 5701,
+          "unique_equations": 7890
+        },
+        "qualifying_observations": [],
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 7494,
+          "direct_equations_unresolved": 1,
+          "direct_equations_with_counterexample": 395,
+          "disproved_subtree_comparisons": 227,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 227,
+          "unique_equations_scanned": 7890,
+          "unresolved_subtree_comparisons": 0
+        }
+      },
       "numerical_recovery_1e_6": false,
       "returncode": 0,
       "run_id": "feynman_I_13_12-202612063",
       "search_stop": "cancelled",
       "seed": 202612063,
       "snapshot_coverage": {
-        "contiguous": true,
-        "first_generation": 0,
-        "last_generation": 43,
-        "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+        "attempted_counter_reconciles_to_snapshots": true,
+        "commit_generation_first": 0,
+        "commit_generation_last": 43,
+        "commit_generations_match_snapshots": true,
+        "durable_commit_records": 44,
+        "exported_attempted_generations": 44,
+        "exported_published_generations": 43,
+        "last_attempted_generation_is_unpublished": true,
+        "published_counter_reconciles_to_durable_generations": true,
+        "snapshot_generation_first": 0,
+        "snapshot_generation_last": 43,
+        "snapshot_generations": 44,
+        "snapshot_generations_contiguous_from_zero": true
       },
       "source_divisor_validity": "uncertain",
       "task": "feynman_I_13_12",
@@ -2567,13 +3196,14 @@
       "trace_components_together": [],
       "trace_coverage": {
         "contiguous": true,
+        "dropped_records": 0,
         "first_sequence": 0,
         "last_sequence": 5700,
-        "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+        "tail_after_capture": "complete through the candidate's internal graceful stop"
       },
       "trace_dropped": 0,
       "trace_records": 5701,
-      "trace_tail": "unknown; supervisor terminated before terminal counter",
+      "trace_tail": "complete through the candidate's internal graceful stop",
       "whole_law_equivalence": "disproved"
     },
     {
@@ -2618,16 +3248,56 @@
       "export_sha256": "f9372945cd041b236c56b871d803733a96ce2a913a479d4b700561a3f02b01da",
       "expression_nodes": 24,
       "heldout_nrmse": 0.244513161608695,
+      "lost_candidate_screen": {
+        "minimum_finite_training_nrmse": 0.2468395452982957,
+        "observation_counts": {
+          "equation_observations": 20186,
+          "finite": 20177,
+          "missing_or_nonfinite": 9,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 11385,
+          "repeated_identical_source_score_records": 2482,
+          "snapshot_candidates": 6656,
+          "snapshot_leaders": 52,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 20186,
+          "trace_after_fit": 6739,
+          "trace_before_fit": 6739,
+          "unique_equations": 8801
+        },
+        "qualifying_observations": [],
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 7374,
+          "direct_equations_unresolved": 0,
+          "direct_equations_with_counterexample": 1427,
+          "disproved_subtree_comparisons": 841,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 841,
+          "unique_equations_scanned": 8801,
+          "unresolved_subtree_comparisons": 0
+        }
+      },
       "numerical_recovery_1e_6": false,
       "returncode": 0,
       "run_id": "feynman_I_12_11-202612061",
       "search_stop": "cancelled",
       "seed": 202612061,
       "snapshot_coverage": {
-        "contiguous": true,
-        "first_generation": 0,
-        "last_generation": 51,
-        "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+        "attempted_counter_reconciles_to_snapshots": true,
+        "commit_generation_first": 0,
+        "commit_generation_last": 51,
+        "commit_generations_match_snapshots": true,
+        "durable_commit_records": 52,
+        "exported_attempted_generations": 52,
+        "exported_published_generations": 51,
+        "last_attempted_generation_is_unpublished": true,
+        "published_counter_reconciles_to_durable_generations": true,
+        "snapshot_generation_first": 0,
+        "snapshot_generation_last": 51,
+        "snapshot_generations": 52,
+        "snapshot_generations_contiguous_from_zero": true
       },
       "source_divisor_validity": "valid",
       "task": "feynman_I_12_11",
@@ -2658,13 +3328,14 @@
       ],
       "trace_coverage": {
         "contiguous": true,
+        "dropped_records": 0,
         "first_sequence": 0,
         "last_sequence": 6738,
-        "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+        "tail_after_capture": "complete through the candidate's internal graceful stop"
       },
       "trace_dropped": 0,
       "trace_records": 6739,
-      "trace_tail": "unknown; supervisor terminated before terminal counter",
+      "trace_tail": "complete through the candidate's internal graceful stop",
       "whole_law_equivalence": "disproved"
     },
     {
@@ -2719,16 +3390,56 @@
       "export_sha256": "6019064293cc1785efa4fea2e506ad984e634b28b17578f98e1b9ac844235d72",
       "expression_nodes": 24,
       "heldout_nrmse": 0.2799151835333427,
+      "lost_candidate_screen": {
+        "minimum_finite_training_nrmse": 0.2636042525063792,
+        "observation_counts": {
+          "equation_observations": 18494,
+          "finite": 18485,
+          "missing_or_nonfinite": 9,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 10297,
+          "repeated_identical_source_score_records": 1912,
+          "snapshot_candidates": 6144,
+          "snapshot_leaders": 48,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 18494,
+          "trace_after_fit": 6151,
+          "trace_before_fit": 6151,
+          "unique_equations": 8197
+        },
+        "qualifying_observations": [],
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 7084,
+          "direct_equations_unresolved": 0,
+          "direct_equations_with_counterexample": 1113,
+          "disproved_subtree_comparisons": 309,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 309,
+          "unique_equations_scanned": 8197,
+          "unresolved_subtree_comparisons": 0
+        }
+      },
       "numerical_recovery_1e_6": false,
       "returncode": 0,
       "run_id": "feynman_I_12_11-202612062",
       "search_stop": "cancelled",
       "seed": 202612062,
       "snapshot_coverage": {
-        "contiguous": true,
-        "first_generation": 0,
-        "last_generation": 47,
-        "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+        "attempted_counter_reconciles_to_snapshots": true,
+        "commit_generation_first": 0,
+        "commit_generation_last": 47,
+        "commit_generations_match_snapshots": true,
+        "durable_commit_records": 48,
+        "exported_attempted_generations": 48,
+        "exported_published_generations": 47,
+        "last_attempted_generation_is_unpublished": true,
+        "published_counter_reconciles_to_durable_generations": true,
+        "snapshot_generation_first": 0,
+        "snapshot_generation_last": 47,
+        "snapshot_generations": 48,
+        "snapshot_generations_contiguous_from_zero": true
       },
       "source_divisor_validity": "valid",
       "task": "feynman_I_12_11",
@@ -2765,13 +3476,14 @@
       ],
       "trace_coverage": {
         "contiguous": true,
+        "dropped_records": 0,
         "first_sequence": 0,
         "last_sequence": 6150,
-        "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+        "tail_after_capture": "complete through the candidate's internal graceful stop"
       },
       "trace_dropped": 0,
       "trace_records": 6151,
-      "trace_tail": "unknown; supervisor terminated before terminal counter",
+      "trace_tail": "complete through the candidate's internal graceful stop",
       "whole_law_equivalence": "disproved"
     },
     {
@@ -2828,16 +3540,56 @@
       "export_sha256": "c878214908fda34d016663cd4c909fc89db3e86061544e6826b4afb05e8ed187",
       "expression_nodes": 25,
       "heldout_nrmse": 0.15625749548097756,
+      "lost_candidate_screen": {
+        "minimum_finite_training_nrmse": 0.15627588709363055,
+        "observation_counts": {
+          "equation_observations": 20250,
+          "finite": 20238,
+          "missing_or_nonfinite": 12,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 11408,
+          "repeated_identical_source_score_records": 2263,
+          "snapshot_candidates": 6656,
+          "snapshot_leaders": 52,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 20250,
+          "trace_after_fit": 6771,
+          "trace_before_fit": 6771,
+          "unique_equations": 8842
+        },
+        "qualifying_observations": [],
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 7812,
+          "direct_equations_unresolved": 0,
+          "direct_equations_with_counterexample": 1030,
+          "disproved_subtree_comparisons": 412,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 412,
+          "unique_equations_scanned": 8842,
+          "unresolved_subtree_comparisons": 0
+        }
+      },
       "numerical_recovery_1e_6": false,
       "returncode": 0,
       "run_id": "feynman_I_12_11-202612063",
       "search_stop": "cancelled",
       "seed": 202612063,
       "snapshot_coverage": {
-        "contiguous": true,
-        "first_generation": 0,
-        "last_generation": 51,
-        "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+        "attempted_counter_reconciles_to_snapshots": true,
+        "commit_generation_first": 0,
+        "commit_generation_last": 51,
+        "commit_generations_match_snapshots": true,
+        "durable_commit_records": 52,
+        "exported_attempted_generations": 52,
+        "exported_published_generations": 51,
+        "last_attempted_generation_is_unpublished": true,
+        "published_counter_reconciles_to_durable_generations": true,
+        "snapshot_generation_first": 0,
+        "snapshot_generation_last": 51,
+        "snapshot_generations": 52,
+        "snapshot_generations_contiguous_from_zero": true
       },
       "source_divisor_validity": "valid",
       "task": "feynman_I_12_11",
@@ -2875,13 +3627,14 @@
       ],
       "trace_coverage": {
         "contiguous": true,
+        "dropped_records": 0,
         "first_sequence": 0,
         "last_sequence": 6770,
-        "tail_after_capture": "unknown; supervisor terminated before terminal counter"
+        "tail_after_capture": "complete through the candidate's internal graceful stop"
       },
       "trace_dropped": 0,
       "trace_records": 6771,
-      "trace_tail": "unknown; supervisor terminated before terminal counter",
+      "trace_tail": "complete through the candidate's internal graceful stop",
       "whole_law_equivalence": "disproved"
     }
   ],

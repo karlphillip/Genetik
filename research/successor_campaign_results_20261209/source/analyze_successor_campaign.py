@@ -3,14 +3,10 @@
 import argparse
 import importlib.util
 import json
-import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 STUDY = ROOT / "research/pmlb_external_discovery_20261206"
-REV04 = ROOT / "research/missed_law_search_diagnosis_20261206/revision_04/source"
-
-
 def load_module(name, path):
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
@@ -28,7 +24,10 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
 
     scorer = load_module("frozen_scorer", STUDY / "source/score_frozen_results.py")
-    components = load_module("revision04_component_analysis", REV04 / "component_analysis.py")
+    # The previously reviewed trace-only component analysis is archived as an
+    # input. Preserve those results verbatim; this revision adds a separate
+    # whole-law/lost-candidate sweep over the raw captures.
+    component_results = json.loads((out / "trace-components.json").read_text())
     lost_screen = load_module("successor_lost_candidate_screen",
                               Path(__file__).with_name("screen_saved_observations.py"))
     whole_law_check = lost_screen.make_whole_law_checker(scorer)
@@ -53,38 +52,6 @@ def main():
     }
     (out / "lost-candidate-screen.json").write_text(json.dumps(lost_output, indent=2, sort_keys=True) + "\n")
 
-    # The reviewed revision-04 comparator operates on the original six-file
-    # capture layout. Create a temporary symlink view of this successor's own
-    # capture files; do not copy, edit, or overwrite either evidence package.
-    with tempfile.TemporaryDirectory(prefix="successor-captures-") as temp:
-        capture_root = Path(temp)
-        for task in ("feynman_I_13_12", "feynman_I_12_11"):
-            for seed in (202612061, 202612062, 202612063):
-                run_id = f"{task}-{seed}"
-                view = capture_root / run_id
-                view.mkdir()
-                source = package / "runs" / run_id / "capture"
-                for name in ("trace.jsonl", "snapshots.jsonl"):
-                    (view / name).symlink_to(source / name)
-        components.CAPTURES = capture_root
-        def trace_only_observations(folder, law):
-            rows = []
-            for line in (folder / "trace.jsonl").read_text().splitlines():
-                row = json.loads(line)
-                for phase_rank, phase in enumerate(("before", "after")):
-                    rows.append({
-                        "elapsed_seconds": row["elapsed_seconds"],
-                        "kind": "trace_" + phase,
-                        "phase_rank": phase_rank,
-                        "sequence": row["sequence"],
-                        "generation": row.get("generation"),
-                        "equation": row.get(phase + "_equation"),
-                        "training_mse": row.get(phase + "_training_mse"),
-                        "status": row.get(phase + "_status"),
-                    })
-            return components.sort_observations(rows)
-        components.observations = trace_only_observations
-        component_results = components.analyze()
     for component_run in component_results["runs"]:
         lost = lost_by_run[component_run["run_id"]]
         component_run["snapshot_coverage"] = lost["snapshot_coverage"]

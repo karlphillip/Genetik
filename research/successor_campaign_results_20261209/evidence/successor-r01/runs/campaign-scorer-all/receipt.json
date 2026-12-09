@@ -1,0 +1,152 @@
+{
+  "charged_cpu_seconds": 9.705646,
+  "charged_wall_seconds": 5.137167498935014,
+  "combined_output_bytes": 0,
+  "command": [
+    "/usr/bin/taskset",
+    "-c",
+    "0",
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/revision_02/source/bounded_stage.py",
+    "scorer",
+    "--manifest",
+    "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/plan/manifests/score-all.json",
+    "--candidate-output",
+    "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01/runs/feynman_I_13_12-202612061/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01/runs/feynman_I_13_12-202612062/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01/runs/feynman_I_13_12-202612063/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01/runs/feynman_I_12_11-202612061/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01/runs/feynman_I_12_11-202612062/outputs/candidate_outputs.json",
+    "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01/runs/feynman_I_12_11-202612063/outputs/candidate_outputs.json",
+    "--verified-receipts",
+    "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01/runs/campaign-verifier/outputs/verified_receipts.json",
+    "--assessment-bundle",
+    "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/plan/manifests/heldout-bundle.json",
+    "--output",
+    "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01/runs/campaign-scorer-all/outputs/scores_output.json"
+  ],
+  "completed_at_unix_ns": 1796832313387007291,
+  "cpu_limit_reached": false,
+  "cpu_seconds": 1.9406199999999998,
+  "estimated_combined_peak_rss_bytes": 77279232,
+  "executable_sha256": "ddd2f16366b29b9887de9185059ceb085fa3fd3952a685047255bca02d6b5c25",
+  "harness_diagnostic": null,
+  "input_slot_hashes": {
+    "assessment_bundle": "17a671cfa0ab229abe679e5b41ab5897e94336fd581e78a2f7b1eb79b064f3ce",
+    "candidate_outputs": [
+      "e0214287859b0057be41cf6239cbe511616b630d7db53fa64467c300d7984ec0",
+      "8d9ccd44c0a44ab183322a33f9918051cbf6110884091c66eeb6e2e529a25898",
+      "9d9da8560c8324830ee8dbcbe8fe73de2158771910ab7a0545f9c3a7faad143a",
+      "f9372945cd041b236c56b871d803733a96ce2a913a479d4b700561a3f02b01da",
+      "6019064293cc1785efa4fea2e506ad984e634b28b17578f98e1b9ac844235d72",
+      "c878214908fda34d016663cd4c909fc89db3e86061544e6826b4afb05e8ed187"
+    ],
+    "run_manifest": "48d4bac02b71ffe832df3c7c85a374f461a07a364d8f24decde1c27b5e3900ca",
+    "verified_receipts": "a5ee7aa2ff0bc170f7e08d0f60f6e3ad800b63f5a434eb10652659c89c4ad241"
+  },
+  "input_slot_paths": {
+    "assessment_bundle": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/plan/manifests/heldout-bundle.json",
+    "candidate_outputs": [
+      "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01/runs/feynman_I_13_12-202612061/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01/runs/feynman_I_13_12-202612062/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01/runs/feynman_I_13_12-202612063/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01/runs/feynman_I_12_11-202612061/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01/runs/feynman_I_12_11-202612062/outputs/candidate_outputs.json",
+      "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01/runs/feynman_I_12_11-202612063/outputs/candidate_outputs.json"
+    ],
+    "run_manifest": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/plan/manifests/score-all.json",
+    "verified_receipts": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01/runs/campaign-verifier/outputs/verified_receipts.json"
+  },
+  "invocation_id": "000015-3ebeb523f8fe44dbba24cef74db3475a",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 117,
+    "max_file_bytes": 1073741824,
+    "max_invocations": 9,
+    "max_output_bytes": 16777216,
+    "max_stdin_bytes": 65536,
+    "max_total_cpu_seconds": 971,
+    "max_total_wall_seconds": 1029,
+    "max_wall_seconds": 180
+  },
+  "max_supervisor_cpu_seconds": 8.0,
+  "memory_limit_reached": false,
+  "orphaned_process_group": false,
+  "output_limit_reached": false,
+  "output_slot_paths": {
+    "scores_output": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01/runs/campaign-scorer-all/outputs/scores_output.json"
+  },
+  "output_slots": {
+    "scores_output": {
+      "bytes": 236943,
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01/runs/campaign-scorer-all/outputs/scores_output.json",
+      "sha256": "2ed45f0fca1433b8eb463290a41d105ca67ca852d88143ec4d55c73db5eea4df"
+    }
+  },
+  "peak_process_group_rss_bytes": 22208512,
+  "phase_id": "scoring",
+  "process_group_cpu_seconds": 1.54,
+  "process_group_rss_available": true,
+  "protocol_sha256": "8b58a85640f382a8d81d926ff84d3ef94a551367b830bdf3d628ddc412bf2246",
+  "reserved_at_unix_ns": 1796832311118893307,
+  "returncode": 0,
+  "run_id": "campaign-scorer-all",
+  "runtime_files": [
+    {
+      "path": "/usr/bin/python3.12",
+      "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/search_adapter-qualified-r02",
+      "sha256": "66a84703a4e16c4d5a23398128844bcfff5e412acaeb18c06d9490bccd9b1a0f"
+    },
+    {
+      "path": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+      "sha256": "6e3cc56b98887cb3cc2a9fe78b6dd4610184aa27bd05d592cb287db93e82d494"
+    },
+    {
+      "path": "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+      "sha256": "f53b44564070acc56dcae4af78869a7c1338a9a818b1a71015afd388f23c66bd"
+    },
+    {
+      "path": "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1",
+      "sha256": "f2d3ad2bf0b61f6bc944cc37d7b6ab7f88d2582b41ff989ca164803f56cc5f20"
+    },
+    {
+      "path": "/usr/lib/aarch64-linux-gnu/libm.so.6",
+      "sha256": "24be585ff27080ba6301d8b3e1c92a54a3832829a9efde744cad4b876a73681a"
+    },
+    {
+      "path": "/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33",
+      "sha256": "6e3112d35cfc86db7ee85b27e1746f67408e2837ff8628b46386c3eabd5682a4"
+    },
+    {
+      "path": "/usr/lib/aarch64-linux-gnu/libz.so.1.3",
+      "sha256": "170380b4e7ab28ec86eb090b48df90f84089392cb72fecd5067e5b7a4dc5239f"
+    }
+  ],
+  "stage_id": "scorer",
+  "status": "completed",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdin_artifact": null,
+  "stdin_bytes_sent": 0,
+  "stdin_bytes_total": 0,
+  "stdin_delivery_complete": true,
+  "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "supervisor_cpu_is_lower_bound": true,
+  "supervisor_cpu_seconds": 0.234974,
+  "supervisor_peak_rss_bytes": 55070720,
+  "supervisor_wall_seconds": 0.12304355809465051,
+  "target_cpu_seconds": 1.7056459999999998,
+  "target_wall_seconds": 2.137167498935014,
+  "timed_out": false,
+  "total_invocation_wall_seconds": 2.2602110570296645,
+  "waited_child_cpu_seconds": 1.7056459999999998,
+  "waited_child_peak_rss_bytes": 22732800,
+  "wall_seconds": 2.2602110570296645,
+  "worker_process_tree_cpu_seconds": 1.9727070000000002,
+  "worker_process_tree_peak_rss_bytes": 55070720
+}

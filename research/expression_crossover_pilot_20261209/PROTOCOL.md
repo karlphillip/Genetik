@@ -58,10 +58,12 @@ and missing export remain scheduled outcomes; no retries or substitutions.
 Both arms enable `recordCrossoverAttribution`; the opt-in arm additionally sets
 `retainSingleLegalCrossoverChild`. The runner emits aggregate attribution in a
 JSON line only when enabled. The paired arms receive the same seed and data. Within the six tasks, the
-configuration uses that task's active dimensions, the default expression
-limits (`maxNodes=1023`, `maxDepth=64`, default operation limit), the default
-grammar, no initializers, no fitting, and serial execution. A larger realized proposal
-count in baseline is allowed and reported: the variant can stop earlier after
+configuration uses that task's active dimensions (the remaining anonymous
+columns are present in the CSV but excluded from the grammar), the explicitly
+listed node/depth/operation limits of 31/6/8, the default grammar, no
+initializers, no fitting, and serial execution. This is the single frozen
+configuration for every task and seed. A larger realized proposal count in
+baseline is allowed and reported: the variant can stop earlier after
 retaining one child. Both arms are still bounded by the same evaluation, loss,
 CPU, wall, and generation caps. Record CPU and wall separately, along with
 actual candidate/loss work.

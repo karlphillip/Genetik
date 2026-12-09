@@ -2,7 +2,6 @@ import concurrent.futures
 import hashlib
 import json
 import shutil
-import subprocess
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -132,16 +131,10 @@ class PredecessorExecutionGateArtifactTests(unittest.TestCase):
         self.assert_ledger_unchanged()
 
     def test_corrupted_archived_bytes_are_rejected_without_state_changes(self):
-        original_run = subprocess.run
-
-        def corrupted_git_object(command, *args, **kwargs):
-            result = original_run(command, *args, **kwargs)
-            if command[:2] == ["git", "cat-file"]:
-                return subprocess.CompletedProcess(command, 0, b"corrupted archived bytes", b"")
-            return result
-
-        with mock.patch.object(gate.subprocess, "run", side_effect=corrupted_git_object):
-            with self.assertRaisesRegex(gate.GateError, "historical predecessor execution-gate provenance mismatch"):
+        corrupted_archive = self.root / "corrupt-predecessor-execution-gate.py.gz"
+        corrupted_archive.write_bytes(b"corrupted archived bytes")
+        with mock.patch.object(gate, "PREDECESSOR_EXECUTION_GATE_ARCHIVE_PATH", corrupted_archive):
+            with self.assertRaisesRegex(gate.GateError, "execution-gate archive checksum mismatch"):
                 self.validate()
         self.assert_ledger_unchanged()
 

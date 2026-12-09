@@ -11,6 +11,7 @@ import argparse
 import copy
 from contextlib import ExitStack, contextmanager
 import fcntl
+import gzip
 import hashlib
 import json
 import math
@@ -45,6 +46,10 @@ SUCCESSOR_PREDECESSOR_PROTOCOL_SHA256 = "818773a460b83fce57baea8efd856b517dcd6b4
 PREDECESSOR_EXECUTION_GATE_COMMIT = "b3c20edc015905be21db9e406cfca37add57b6e8"
 PREDECESSOR_EXECUTION_GATE_GIT_PATH = "scripts/research_execution.py"
 PREDECESSOR_EXECUTION_GATE_SHA256 = "368998029516f13939cd92d648699b4465c477ad03b4da2fa8e22c1114592c50"
+PREDECESSOR_EXECUTION_GATE_ARCHIVE_PATH = (
+    SUCCESSOR_STUDY / "inputs/predecessor-execution-gate.py.gz"
+)
+PREDECESSOR_EXECUTION_GATE_ARCHIVE_SHA256 = "fbe9c08299250b34d87f7ee7221544670a987700bc5e1ce1e9b714bd6402593e"
 
 
 REQUIRED_LIMITS = {
@@ -995,25 +1000,29 @@ def continuation_remaining_run_ids(plan: dict, events: list[dict]) -> list[str]:
 
 
 def _reviewed_predecessor_execution_gate_bytes() -> bytes:
-    """Load the exact historical gate source pinned by the admitted predecessor."""
-    repository = Path(__file__).resolve().parents[1]
-    object_name = f"{PREDECESSOR_EXECUTION_GATE_COMMIT}:{PREDECESSOR_EXECUTION_GATE_GIT_PATH}"
+    """Load archived source bytes from the pinned commit/path provenance record."""
     try:
-        result = subprocess.run(
-            ["git", "cat-file", "blob", object_name], cwd=repository,
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False,
-        )
+        archive = PREDECESSOR_EXECUTION_GATE_ARCHIVE_PATH.read_bytes()
     except OSError as error:
         raise GateError("reviewed historical predecessor execution-gate bytes are unavailable") from error
-    if result.returncode != 0:
-        raise GateError("reviewed historical predecessor execution-gate bytes are unavailable")
-    observed_sha256 = sha256_bytes(result.stdout)
+    archive_sha256 = sha256_bytes(archive)
+    if archive_sha256 != PREDECESSOR_EXECUTION_GATE_ARCHIVE_SHA256:
+        raise GateError(
+            "historical predecessor execution-gate archive checksum mismatch: "
+            f"expected {PREDECESSOR_EXECUTION_GATE_ARCHIVE_SHA256}, observed {archive_sha256}"
+        )
+    try:
+        historical_bytes = gzip.decompress(archive)
+    except (OSError, EOFError) as error:
+        raise GateError("historical predecessor execution-gate archive is corrupt") from error
+    observed_sha256 = sha256_bytes(historical_bytes)
     if observed_sha256 != PREDECESSOR_EXECUTION_GATE_SHA256:
         raise GateError(
-            "reviewed historical predecessor execution-gate provenance mismatch: "
+            "reviewed historical predecessor execution-gate provenance mismatch "
+            f"for {PREDECESSOR_EXECUTION_GATE_COMMIT}:{PREDECESSOR_EXECUTION_GATE_GIT_PATH}: "
             f"expected {PREDECESSOR_EXECUTION_GATE_SHA256}, observed {observed_sha256}"
         )
-    return result.stdout
+    return historical_bytes
 
 
 def _validate_bounded_program(

@@ -34,12 +34,17 @@ commit `b3c20edc015905be21db9e406cfca37add57b6e8`, whose
 `scripts/research_execution.py` blob hashes to
 `368998029516f13939cd92d648699b4465c477ad03b4da2fa8e22c1114592c50`. The
 current historical worktree has newer bytes at that frozen absolute path. For
-this exact authenticated predecessor only, validation reads the pinned Git
-blob and verifies its SHA-256 as provenance. The frozen package digest and all
-other artifact checks remain unchanged; an unrelated artifact mismatch or
-corrupt/missing historical blob still refuses. Successor generation rewrites
-that one artifact to the current reviewed gate path and hash, and the normal
-successor validator continues to require those current bytes.
+this exact authenticated predecessor only, validation reads the compressed
+source archive under `inputs/`. The archive was extracted from the pinned Git
+blob and has SHA-256
+`fbe9c08299250b34d87f7ee7221544670a987700bc5e1ce1e9b714bd6402593e`; after
+decompression its bytes verify against the historical source SHA above. This
+makes provenance validation independent of shallow checkout history. The
+frozen package digest and all other artifact checks remain unchanged; an
+unrelated artifact mismatch or corrupt/missing source archive still refuses.
+Successor generation rewrites that one artifact to the current reviewed gate
+path and hash, and the normal successor validator continues to require those
+current bytes.
 
 The amendment changes the lifetime invocation cap once, from 13 to 16. The
 successor contains exactly these nine invocations in frozen order: the six

@@ -31,14 +31,15 @@ struct VariationStatistics {
     bool operator==(const VariationStatistics&) const = default;
 };
 struct ExpressionCrossoverAttribution {
-    std::uint64_t calls=0, triggeredCalls=0, proposals=0;
-    std::uint64_t leftLegalProposals=0, rightLegalProposals=0;
-    std::uint64_t leftOnlyProposals=0, rightOnlyProposals=0, bothLegalProposals=0, neitherLegalProposals=0;
-    std::uint64_t leftInserted=0, rightInserted=0, leftProduced=0, rightProduced=0;
-    std::uint64_t leftLegalChildOffered=0, rightLegalChildOffered=0;
-    std::uint64_t leftMutationChanged=0, rightMutationChanged=0;
-    std::uint64_t leftScored=0, rightScored=0;
-    std::uint64_t singleLegalRetained=0, singleLegalScored=0, singleLegalBeatParentBest=0;
+    std::uint64_t calls = 0, triggeredCalls = 0, proposals = 0;
+    std::uint64_t leftLegalProposals = 0, rightLegalProposals = 0;
+    std::uint64_t leftOnlyProposals = 0, rightOnlyProposals = 0, bothLegalProposals = 0,
+                  neitherLegalProposals = 0;
+    std::uint64_t leftInserted = 0, rightInserted = 0, leftProduced = 0, rightProduced = 0;
+    std::uint64_t leftLegalChildOffered = 0, rightLegalChildOffered = 0;
+    std::uint64_t leftMutationChanged = 0, rightMutationChanged = 0;
+    std::uint64_t leftScored = 0, rightScored = 0;
+    std::uint64_t singleLegalRetained = 0, singleLegalScored = 0, singleLegalBeatParentBest = 0;
 };
 
 // Half-open postfix subtree interval; operand order is never changed by slicing.
@@ -268,34 +269,50 @@ public:
         if(!problem_)throw std::invalid_argument("expression problem required");
         genetik_detail::validateExpressionGrammar(problem_->dimensions(),problem_->limits(),grammar_);
     }
-    void markElite(ExpressionCandidate& candidate) const {candidate.setPreparationOrigin(PreparationOrigin::Elite);candidate.setCrossoverAuditTag(0);}
+    void markElite(ExpressionCandidate& candidate) const {
+        candidate.setPreparationOrigin(PreparationOrigin::Elite);
+        candidate.setCrossoverAuditTag(0);
+    }
     void markOffspring(ExpressionCandidate& candidate,const ExpressionCandidate& parent) const {
         candidate.setPreparationOrigin(candidate.expression().sameRepresentation(parent.expression()) ?
             PreparationOrigin::UnchangedOffspring:PreparationOrigin::ChangedOffspring);
     }
     VariationStatistics statistics() const noexcept { return statistics_; }
-    const ExpressionCrossoverAttribution& crossoverAttribution() const noexcept { return attribution_; }
-    bool recordsCrossoverAttribution() const noexcept { return grammar_.recordCrossoverAttribution; }
-    bool lastCrossoverProduced(bool left) const noexcept { return left ? lastLeftProduced_ : lastRightProduced_; }
-    bool lastCrossoverWasSingleLegal(bool left) const noexcept { return left ? lastLeftSingleLegal_ : lastRightSingleLegal_; }
-    void recordOffspring(std::string_view crossed, std::string_view offspring,
-                         bool left, bool slotUsed, bool committed, bool produced, bool singleLegal) {
-        if (!grammar_.recordCrossoverAttribution) return;
-        const bool childInserted=slotUsed&&committed&&produced;
+    const ExpressionCrossoverAttribution& crossoverAttribution() const noexcept {
+        return attribution_;
+    }
+    bool recordsCrossoverAttribution() const noexcept {
+        return grammar_.recordCrossoverAttribution;
+    }
+    bool lastCrossoverProduced(bool left) const noexcept {
+        return left ? lastLeftProduced_ : lastRightProduced_;
+    }
+    bool lastCrossoverWasSingleLegal(bool left) const noexcept {
+        return left ? lastLeftSingleLegal_ : lastRightSingleLegal_;
+    }
+    void recordOffspring(std::string_view crossed, std::string_view offspring, bool left,
+                         bool slotUsed, bool committed, bool produced, bool singleLegal) {
+        if (!grammar_.recordCrossoverAttribution)
+            return;
+        const bool childInserted = slotUsed && committed && produced;
         count(left ? attribution_.leftInserted : attribution_.rightInserted, childInserted);
-        count(left ? attribution_.leftLegalChildOffered : attribution_.rightLegalChildOffered, produced);
+        count(left ? attribution_.leftLegalChildOffered : attribution_.rightLegalChildOffered,
+              produced);
         count(left ? attribution_.leftProduced : attribution_.rightProduced, produced);
         count(left ? attribution_.leftMutationChanged : attribution_.rightMutationChanged,
-              slotUsed && crossed!=offspring);
-        count(attribution_.singleLegalRetained,childInserted&&singleLegal);
+              slotUsed && crossed != offspring);
+        count(attribution_.singleLegalRetained, childInserted && singleLegal);
     }
-    void recordOffspringScored(bool left, bool scored, bool singleLegal,
-                               double score, double parentBest) {
-        if (!grammar_.recordCrossoverAttribution) return;
-        if(scored)count(left ? attribution_.leftScored : attribution_.rightScored);
-        if(scored&&singleLegal) {
+    void recordOffspringScored(bool left, bool scored, bool singleLegal, double score,
+                               double parentBest) {
+        if (!grammar_.recordCrossoverAttribution)
+            return;
+        if (scored)
+            count(left ? attribution_.leftScored : attribution_.rightScored);
+        if (scored && singleLegal) {
             count(attribution_.singleLegalScored);
-            if(std::isfinite(score)&&score<parentBest)count(attribution_.singleLegalBeatParentBest);
+            if (std::isfinite(score) && score < parentBest)
+                count(attribution_.singleLegalBeatParentBest);
         }
     }
     void restoreStatistics(const VariationStatistics& state) {
@@ -378,39 +395,48 @@ public:
                    ExpressionCandidate& a, ExpressionCandidate& b, float rate, std::mt19937& rng) {
         requireProblem(father); requireProblem(mother);
         ExpressionCandidate left = father, right = mother;
-        lastLeftProduced_=lastRightProduced_=false;
-        lastLeftSingleLegal_=lastRightSingleLegal_=false;
-        const bool triggered=std::uniform_real_distribution<float>(0, 1)(rng) < rate;
-        if(grammar_.recordCrossoverAttribution) {
+        lastLeftProduced_ = lastRightProduced_ = false;
+        lastLeftSingleLegal_ = lastRightSingleLegal_ = false;
+        const bool triggered = std::uniform_real_distribution<float>(0, 1)(rng) < rate;
+        if (grammar_.recordCrossoverAttribution) {
             count(attribution_.calls);
-            count(attribution_.triggeredCalls,triggered);
+            count(attribution_.triggeredCalls, triggered);
         }
         if (triggered) {
             bool accepted = false;
             for (std::size_t i = 0; i < grammar_.proposalLimit; ++i) {
                 count(statistics_.crossoverProposals);
-                if(grammar_.recordCrossoverAttribution)count(attribution_.proposals);
+                if (grammar_.recordCrossoverAttribution)
+                    count(attribution_.proposals);
                 const auto fr = index(father.expression().nodeCount(), rng), mr = index(mother.expression().nodeCount(), rng);
                 const auto fs = subtree(father.expression(), fr), ms = subtree(mother.expression(), mr);
                 auto la = replaceExpressionSubtree(father.expression(), fr, ms, problem_->limits());
                 auto rb = replaceExpressionSubtree(mother.expression(), mr, fs, problem_->limits());
-                const bool leftLegal = la && genetik_detail::extendedGrammarAccepts(*la,grammar_);
-                const bool rightLegal = rb && genetik_detail::extendedGrammarAccepts(*rb,grammar_);
-                if(grammar_.recordCrossoverAttribution) {
-                    count(attribution_.leftLegalProposals,leftLegal);
-                    count(attribution_.rightLegalProposals,rightLegal);
-                    if(leftLegal&&rightLegal)count(attribution_.bothLegalProposals);
-                    else if(leftLegal)count(attribution_.leftOnlyProposals);
-                    else if(rightLegal)count(attribution_.rightOnlyProposals);
-                    else count(attribution_.neitherLegalProposals);
+                const bool leftLegal = la && genetik_detail::extendedGrammarAccepts(*la, grammar_);
+                const bool rightLegal = rb && genetik_detail::extendedGrammarAccepts(*rb, grammar_);
+                if (grammar_.recordCrossoverAttribution) {
+                    count(attribution_.leftLegalProposals, leftLegal);
+                    count(attribution_.rightLegalProposals, rightLegal);
+                    if (leftLegal && rightLegal)
+                        count(attribution_.bothLegalProposals);
+                    else if (leftLegal)
+                        count(attribution_.leftOnlyProposals);
+                    else if (rightLegal)
+                        count(attribution_.rightOnlyProposals);
+                    else
+                        count(attribution_.neitherLegalProposals);
                 }
                 if (!leftLegal || !rightLegal) {
                     count(statistics_.structuralRejections);
                     if (grammar_.retainSingleLegalCrossoverChild && leftLegal != rightLegal) {
-                        if (leftLegal) left.replaceExpression(*la);
-                        if (rightLegal) right.replaceExpression(*rb);
-                        lastLeftProduced_=leftLegal; lastRightProduced_=rightLegal;
-                        lastLeftSingleLegal_=leftLegal; lastRightSingleLegal_=rightLegal;
+                        if (leftLegal)
+                            left.replaceExpression(*la);
+                        if (rightLegal)
+                            right.replaceExpression(*rb);
+                        lastLeftProduced_ = leftLegal;
+                        lastRightProduced_ = rightLegal;
+                        lastLeftSingleLegal_ = leftLegal;
+                        lastRightSingleLegal_ = rightLegal;
                         count(statistics_.crossoverChanges,
                               (left.text() != father.text()) + (right.text() != mother.text()));
                         accepted = true;
@@ -419,7 +445,7 @@ public:
                     continue;
                 }
                 left.replaceExpression(*la); right.replaceExpression(*rb);
-                lastLeftProduced_=lastRightProduced_=true;
+                lastLeftProduced_ = lastRightProduced_ = true;
                 count(statistics_.crossoverChanges, (left.text() != father.text()) + (right.text() != mother.text()));
                 accepted = true; break;
             }
@@ -450,7 +476,7 @@ private:
     const ExpressionGrammar grammar_;
     VariationStatistics statistics_;
     ExpressionCrossoverAttribution attribution_;
-    bool lastLeftProduced_=false,lastRightProduced_=false;
-    bool lastLeftSingleLegal_=false,lastRightSingleLegal_=false;
+    bool lastLeftProduced_ = false, lastRightProduced_ = false;
+    bool lastLeftSingleLegal_ = false, lastRightSingleLegal_ = false;
     std::shared_ptr<RegressionPreparation> preparation_;
 };

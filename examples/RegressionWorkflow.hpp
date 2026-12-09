@@ -122,25 +122,26 @@ inline void printResult(const SymbolicRegressionResult& result,std::uint64_t all
              <<" seconds="<<seconds<<" stop="<<searchStopName(result.stoppingReason)<<'\n';
     if(result.best)std::cout<<"nodes="<<result.best->expression().nodeCount()<<" depth="<<result.best->expression().depth()
                             <<" expression="<<result.best->text()<<'\n';
-    const auto& a=result.crossoverAttribution;
-    if(a.calls)std::cout<<"{\"crossover_attribution\":{\"calls\":"<<a.calls
-        <<",\"triggered_calls\":"<<a.triggeredCalls<<",\"proposals\":"<<a.proposals
-        <<",\"left_legal_proposals\":"<<a.leftLegalProposals
-        <<",\"right_legal_proposals\":"<<a.rightLegalProposals
-        <<",\"left_only_proposals\":"<<a.leftOnlyProposals
-        <<",\"right_only_proposals\":"<<a.rightOnlyProposals
-        <<",\"both_legal_proposals\":"<<a.bothLegalProposals
-        <<",\"neither_legal_proposals\":"<<a.neitherLegalProposals
-        <<",\"left_inserted\":"<<a.leftInserted<<",\"right_inserted\":"<<a.rightInserted
-        <<",\"left_legal_child_offered\":"<<a.leftLegalChildOffered
-        <<",\"right_legal_child_offered\":"<<a.rightLegalChildOffered
-        <<",\"left_mutation_changed\":"<<a.leftMutationChanged
-        <<",\"right_mutation_changed\":"<<a.rightMutationChanged
-        <<",\"left_scored\":"<<a.leftScored<<",\"right_scored\":"<<a.rightScored
-        <<",\"single_legal_retained\":"<<a.singleLegalRetained
-        <<",\"single_legal_scored\":"<<a.singleLegalScored
-        <<",\"single_legal_beat_parent_best\":"<<a.singleLegalBeatParentBest
-        <<"}}\n";
+    const auto& a = result.crossoverAttribution;
+    if (a.calls)
+        std::cout << "{\"crossover_attribution\":{\"calls\":" << a.calls
+                  << ",\"triggered_calls\":" << a.triggeredCalls << ",\"proposals\":" << a.proposals
+                  << ",\"left_legal_proposals\":" << a.leftLegalProposals
+                  << ",\"right_legal_proposals\":" << a.rightLegalProposals
+                  << ",\"left_only_proposals\":" << a.leftOnlyProposals
+                  << ",\"right_only_proposals\":" << a.rightOnlyProposals
+                  << ",\"both_legal_proposals\":" << a.bothLegalProposals
+                  << ",\"neither_legal_proposals\":" << a.neitherLegalProposals
+                  << ",\"left_inserted\":" << a.leftInserted
+                  << ",\"right_inserted\":" << a.rightInserted
+                  << ",\"left_legal_child_offered\":" << a.leftLegalChildOffered
+                  << ",\"right_legal_child_offered\":" << a.rightLegalChildOffered
+                  << ",\"left_mutation_changed\":" << a.leftMutationChanged
+                  << ",\"right_mutation_changed\":" << a.rightMutationChanged
+                  << ",\"left_scored\":" << a.leftScored << ",\"right_scored\":" << a.rightScored
+                  << ",\"single_legal_retained\":" << a.singleLegalRetained
+                  << ",\"single_legal_scored\":" << a.singleLegalScored
+                  << ",\"single_legal_beat_parent_best\":" << a.singleLegalBeatParentBest << "}}\n";
 }
 inline void printPredictionReport(const std::string& label,const PredictionReport& report) {
     std::cout<<"dataset="<<label<<" max_abs_error=";

@@ -398,7 +398,15 @@ public:
     ExpressionCandidate(ExpressionCandidate&&) noexcept = default;
     ExpressionCandidate& operator=(ExpressionCandidate other) noexcept { swap(other); return *this; }
     void swap(ExpressionCandidate& other) noexcept {
-        swapEvaluation(other); contextOwner_.swap(other.contextOwner_); problem_.swap(other.problem_); expression_.swap(other.expression_); text_.swap(other.text_); preparation_.swap(other.preparation_); parentPreparation_.swap(other.parentPreparation_); std::swap(context_,other.context_); std::swap(crossoverAuditTag_,other.crossoverAuditTag_);
+        swapEvaluation(other);
+        contextOwner_.swap(other.contextOwner_);
+        problem_.swap(other.problem_);
+        expression_.swap(other.expression_);
+        text_.swap(other.text_);
+        preparation_.swap(other.preparation_);
+        parentPreparation_.swap(other.parentPreparation_);
+        std::swap(context_, other.context_);
+        std::swap(crossoverAuditTag_, other.crossoverAuditTag_);
     }
     bool parallelEvaluationSafe() const noexcept override {
         return typeid(*this)==typeid(ExpressionCandidate) && problem_ && problem_->parallelEvaluationSafe() && (!contextOwner_ || contextOwner_->parallelEvaluationSafe()) && (!preparation_ || preparation_->parallelEvaluationSafe());
@@ -432,8 +440,12 @@ public:
     void setPreparationOrigin(PreparationOrigin origin) noexcept {context_.origin=origin;}
     // Transient, invocation-local attribution survives ranking and fitting but is
     // deliberately not part of expression identity or checkpoint serialization.
-    void setCrossoverAuditTag(std::uint64_t tag) noexcept { crossoverAuditTag_=tag; }
-    std::uint64_t crossoverAuditTag() const noexcept { return crossoverAuditTag_; }
+    void setCrossoverAuditTag(std::uint64_t tag) noexcept {
+        crossoverAuditTag_ = tag;
+    }
+    std::uint64_t crossoverAuditTag() const noexcept {
+        return crossoverAuditTag_;
+    }
     const Expression& expression() const noexcept { return expression_; }
     const std::string& text() const noexcept { return text_; }
     std::shared_ptr<const RegressionProblem> problem() const noexcept { return problem_; }
@@ -464,7 +476,7 @@ private:
     std::shared_ptr<RegressionPreparation> preparation_;
     std::shared_ptr<RegressionPreparation> parentPreparation_;
     PreparationContext context_;
-    std::uint64_t crossoverAuditTag_=0;
+    std::uint64_t crossoverAuditTag_ = 0;
 };
 
 // Exact objective comparison, then hard complexity, then deterministic representation order.

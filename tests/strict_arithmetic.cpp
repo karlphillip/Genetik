@@ -161,229 +161,298 @@ static void variationAndLoss() {
         a.stoppingReason==b.stoppingReason && first.engine()==second.engine(),"short serial expanded search repeatability");
 }
 static void singleLegalCrossoverContracts() {
-    using K=ExpressionKind;
-    const auto x=Expression::variable(0);
-    const auto large=Expression::binary(K::Add,Expression::binary(K::Add,x,x),Expression::binary(K::Add,x,x));
-    const auto deep=Expression::unary(K::Log,Expression::unary(K::Log,
-        Expression::binary(K::Add,x,x)));
-    const auto medium=Expression::binary(K::Add,Expression::unary(K::Log,x),
-        Expression::binary(K::Add,x,x));
-    const auto rows=std::vector<RegressionRow>{{{1},1},{{2},2},{{3},3}};
-    auto bounded=RegressionProblem::create(rows,{7,4,8});
-    std::vector<Expression> fixtures{x,large,deep,medium};
-    ExpressionGrammar generatedGrammar; generatedGrammar.initialMaxDepth=4;
-    ExpressionVariation generator(bounded,generatedGrammar);
+    using K = ExpressionKind;
+    const auto x = Expression::variable(0);
+    const auto large = Expression::binary(K::Add, Expression::binary(K::Add, x, x),
+                                          Expression::binary(K::Add, x, x));
+    const auto deep =
+        Expression::unary(K::Log, Expression::unary(K::Log, Expression::binary(K::Add, x, x)));
+    const auto medium =
+        Expression::binary(K::Add, Expression::unary(K::Log, x), Expression::binary(K::Add, x, x));
+    const auto rows = std::vector<RegressionRow>{{{1}, 1}, {{2}, 2}, {{3}, 3}};
+    auto bounded = RegressionProblem::create(rows, {7, 4, 8});
+    std::vector<Expression> fixtures{x, large, deep, medium};
+    ExpressionGrammar generatedGrammar;
+    generatedGrammar.initialMaxDepth = 4;
+    ExpressionVariation generator(bounded, generatedGrammar);
     std::mt19937 generatedRng(771);
-    for(int i=0;i<32;++i)fixtures.push_back(generator.initialize(generatedRng).expression());
+    for (int i = 0; i < 32; ++i)
+        fixtures.push_back(generator.initialize(generatedRng).expression());
 
     // At a one-slot population tail the GA consumes only the first output.
     // Exercise both possible legal directions across deterministic draws.
-    auto run=[](bool optIn,const ExpressionCandidate& f,const ExpressionCandidate& m,unsigned seed) {
-        ExpressionGrammar grammar; grammar.proposalLimit=1;
-        grammar.retainSingleLegalCrossoverChild=optIn;
-        ExpressionVariation variation(f.problem(),grammar);
-        std::mt19937 rng(seed); auto a=f,b=m;
-        variation.crossover(f,m,a,b,1.0f,rng);
-        return std::tuple{a.text(),b.text(),variation.statistics(),rng};
+    auto run = [](bool optIn, const ExpressionCandidate& f, const ExpressionCandidate& m,
+                  unsigned seed) {
+        ExpressionGrammar grammar;
+        grammar.proposalLimit = 1;
+        grammar.retainSingleLegalCrossoverChild = optIn;
+        ExpressionVariation variation(f.problem(), grammar);
+        std::mt19937 rng(seed);
+        auto a = f, b = m;
+        variation.crossover(f, m, a, b, 1.0f, rng);
+        return std::tuple{a.text(), b.text(), variation.statistics(), rng};
     };
-    bool sawBoth=false,sawLeftOnly=false,sawRightOnly=false,sawNeither=false;
-    for(const auto& fexpr:fixtures)for(const auto& mexpr:fixtures)for(unsigned seed=0;
-        seed<64&&!(sawBoth&&sawLeftOnly&&sawRightOnly&&sawNeither);++seed) {
-        ExpressionCandidate father(fexpr,bounded),mother(mexpr,bounded);
-        std::mt19937 probe(seed); (void)std::uniform_real_distribution<float>(0,1)(probe);
-        const auto fr=std::uniform_int_distribution<std::size_t>(0,fexpr.nodeCount()-1)(probe);
-        const auto mr=std::uniform_int_distribution<std::size_t>(0,mexpr.nodeCount()-1)(probe);
-        const auto [fb,fe]=expressionSubtree(fexpr,fr); const auto [mb,me]=expressionSubtree(mexpr,mr);
-        const auto fn=fexpr.nodes(),mn=mexpr.nodes();
-        const Expression fs(std::span(fn.data()+fb,fe-fb),1),ms(std::span(mn.data()+mb,me-mb),1);
-        const auto expectedLeft=replaceExpressionSubtree(fexpr,fr,ms,{7,4,8});
-        const auto expectedRight=replaceExpressionSubtree(mexpr,mr,fs,{7,4,8});
-        const bool left=expectedLeft.has_value(), right=expectedRight.has_value();
-        if(left&&right)sawBoth=true;
-        if(left&&!right)sawLeftOnly=true;
-        if(!left&&right)sawRightOnly=true;
-        if(!left&&!right)sawNeither=true;
-        if(left&&right) {
-            ExpressionCandidate father(fexpr,bounded),mother(mexpr,bounded);
-            ExpressionGrammar bothGrammar; bothGrammar.proposalLimit=1;
-            bothGrammar.retainSingleLegalCrossoverChild=true;
-            ExpressionVariation bothVariation(bounded,bothGrammar);
-            std::mt19937 bothRng(seed); auto a=father,b=mother;
-            bothVariation.crossover(father,mother,a,b,1.0f,bothRng);
-            check(a.text()==expectedLeft->toString()&&b.text()==expectedRight->toString()&&
-                  bothVariation.statistics().crossoverFallbacks==0,
-                  "both-legal proposal inserts both children");
-            continue;
-        }
-        if(!left&&!right)continue;
-        const auto [va,vb,vs,vr]=run(true,father,mother,seed);
-        check(vs.crossoverProposals==1,"one proposal charged in opt-in arm");
-        check((left ? va==expectedLeft->toString() : va==father.text()) &&
-              (right ? vb==expectedRight->toString() : vb==mother.text()),
-              "exactly the legal direction is retained");
-        (void)vr;
-    }
-    check(sawLeftOnly,"left-only legal proposal is retained");
-    check(sawRightOnly,"right-only legal proposal is retained");
-    check(sawBoth,"both-legal proposal preserves both directions");
+    bool sawBoth = false, sawLeftOnly = false, sawRightOnly = false, sawNeither = false;
+    for (const auto& fexpr : fixtures)
+        for (const auto& mexpr : fixtures)
+            for (unsigned seed = 0;
+                 seed < 64 && !(sawBoth && sawLeftOnly && sawRightOnly && sawNeither); ++seed) {
+                ExpressionCandidate father(fexpr, bounded), mother(mexpr, bounded);
+                std::mt19937 probe(seed);
+                (void)std::uniform_real_distribution<float>(0, 1)(probe);
+                const auto fr =
+                    std::uniform_int_distribution<std::size_t>(0, fexpr.nodeCount() - 1)(probe);
+                const auto mr =
+                    std::uniform_int_distribution<std::size_t>(0, mexpr.nodeCount() - 1)(probe);
+                const auto [fb, fe] = expressionSubtree(fexpr, fr);
+                const auto [mb, me] = expressionSubtree(mexpr, mr);
+                const auto fn = fexpr.nodes(), mn = mexpr.nodes();
+                const Expression fs(std::span(fn.data() + fb, fe - fb), 1),
+                    ms(std::span(mn.data() + mb, me - mb), 1);
+                const auto expectedLeft = replaceExpressionSubtree(fexpr, fr, ms, {7, 4, 8});
+                const auto expectedRight = replaceExpressionSubtree(mexpr, mr, fs, {7, 4, 8});
+                const bool left = expectedLeft.has_value(), right = expectedRight.has_value();
+                if (left && right)
+                    sawBoth = true;
+                if (left && !right)
+                    sawLeftOnly = true;
+                if (!left && right)
+                    sawRightOnly = true;
+                if (!left && !right)
+                    sawNeither = true;
+                if (left && right) {
+                    ExpressionCandidate father(fexpr, bounded), mother(mexpr, bounded);
+                    ExpressionGrammar bothGrammar;
+                    bothGrammar.proposalLimit = 1;
+                    bothGrammar.retainSingleLegalCrossoverChild = true;
+                    ExpressionVariation bothVariation(bounded, bothGrammar);
+                    std::mt19937 bothRng(seed);
+                    auto a = father, b = mother;
+                    bothVariation.crossover(father, mother, a, b, 1.0f, bothRng);
+                    check(a.text() == expectedLeft->toString() &&
+                              b.text() == expectedRight->toString() &&
+                              bothVariation.statistics().crossoverFallbacks == 0,
+                          "both-legal proposal inserts both children");
+                    continue;
+                }
+                if (!left && !right)
+                    continue;
+                const auto [va, vb, vs, vr] = run(true, father, mother, seed);
+                check(vs.crossoverProposals == 1, "one proposal charged in opt-in arm");
+                check((left ? va == expectedLeft->toString() : va == father.text()) &&
+                          (right ? vb == expectedRight->toString() : vb == mother.text()),
+                      "exactly the legal direction is retained");
+                (void)vr;
+            }
+    check(sawLeftOnly, "left-only legal proposal is retained");
+    check(sawRightOnly, "right-only legal proposal is retained");
+    check(sawBoth, "both-legal proposal preserves both directions");
 
     // Exercise a one-sided event through selection, mutation, population scoring,
     // and post-score ranking. The tagged legal child must receive credit from its
     // own score even when ranking reverses its insertion slot.
-    bool sawReorderedScoredSingle=false;
-    std::size_t auditFatherIndex=0,auditMotherIndex=0,auditChildPosition=0;
-    unsigned auditSeed=0;
-    double auditChildScore=0,auditParentBest=0;
-    bool auditLeft=false;
-    std::string auditFatherText,auditMotherText,auditChildText;
-    const std::vector<std::array<double,3>> auditTargets{{1,1,1},{2,2,2},{0,0,0},
-        {1,2,3},{2,4,6},{-1,-1,-1},{1,4,9},{0,1,2}};
-    for(const auto& labels:auditTargets)for(std::size_t fi=0;fi<fixtures.size();++fi)
-      for(std::size_t mi=0;mi<fixtures.size();++mi)
-        for(unsigned seed=0;seed<256&&!sawReorderedScoredSingle;++seed) {
-            const auto& fexpr=fixtures[fi];const auto& mexpr=fixtures[mi];
-            auto auditProblem=RegressionProblem::create(
-                {{{1},labels[0]},{{2},labels[1]},{{3},labels[2]}},{7,4,8});
-            ExpressionCandidate father(fexpr,auditProblem),mother(mexpr,auditProblem);
-            RandomContext auditRandom(seed);
-            Population<ExpressionCandidate,RegressionOrdering> auditPopulation(
-                std::vector<ExpressionCandidate>{father,mother},auditRandom,ObjectiveDirection::Minimize);
-            const double parentBest=auditPopulation.bestCreature().fitness();
-            ExpressionGrammar auditGrammar; auditGrammar.proposalLimit=1;
-            auditGrammar.retainSingleLegalCrossoverChild=true;
-            auditGrammar.recordCrossoverAttribution=true;
-            ExpressionVariation auditVariation(auditProblem,auditGrammar);
-            GeneticAlgorithm<decltype(auditPopulation),ExpressionCandidate,ExpressionVariation>
-                auditGA(1.0f,1.0f,auditRandom,std::move(auditVariation),0);
-            check(auditGA.evolve(auditPopulation)==GenerationOutcome::Committed,
-                  "one-sided attribution generation commits");
-            const auto& audit=auditGA.variation().crossoverAttribution();
-            if(audit.singleLegalScored!=1)continue;
-            const auto& ranked=auditPopulation.selectionView();
-            std::size_t childPosition=ranked.size();
-            for(std::size_t i=0;i<ranked.size();++i)
-                if(ranked[i].crossoverAuditTag()!=0)childPosition=i;
-            check(childPosition<ranked.size(),"scored one-sided child tag survives ranking");
-            const bool left=audit.leftScored==1;
-            check((left?audit.rightScored:audit.leftScored)==0,
-                  "only the legal crossover direction is scored as a crossover child");
-            if((left?audit.leftMutationChanged:audit.rightMutationChanged)==0)continue;
-            const bool actuallyBeatsParentBest=ranked[childPosition].fitness()<parentBest;
-            const auto insertionSlot=left?std::size_t{0}:std::size_t{1};
-            const bool incorrectlyMappedBeatsParentBest=ranked[insertionSlot].fitness()<parentBest;
-            if(actuallyBeatsParentBest==incorrectlyMappedBeatsParentBest)continue;
-            check((audit.singleLegalBeatParentBest==1)==actuallyBeatsParentBest,
-                  "one-sided improvement credit uses the mutated child's own score and parent-generation best");
-            if(childPosition!=insertionSlot) {
-                sawReorderedScoredSingle=true;auditFatherIndex=fi;auditMotherIndex=mi;
-                auditChildPosition=childPosition;auditSeed=seed;
-                auditChildScore=ranked[childPosition].fitness();auditParentBest=parentBest;
-                auditLeft=left;
-                auditFatherText=fexpr.toString();auditMotherText=mexpr.toString();
-                auditChildText=ranked[childPosition].text();
-            }
-        }
-    check(sawReorderedScoredSingle,
-          "deterministic one-sided scored child is credited correctly after ranking reverses insertion order");
-    std::cout<<"one_sided_reordered_fixture="<<auditFatherIndex<<','<<auditMotherIndex
-             <<" seed="<<auditSeed<<" ranked_slot="<<auditChildPosition
-             <<" child_mse="<<auditChildScore<<" parent_best_mse="<<auditParentBest
-             <<" direction="<<(auditLeft?"left":"right")
-             <<" father="<<auditFatherText<<" mother="<<auditMotherText
-             <<" child="<<auditChildText<<'\n';
-    ExpressionCandidate fittedCandidate(x,bounded);
+    bool sawReorderedScoredSingle = false;
+    std::size_t auditFatherIndex = 0, auditMotherIndex = 0, auditChildPosition = 0;
+    unsigned auditSeed = 0;
+    double auditChildScore = 0, auditParentBest = 0;
+    bool auditLeft = false;
+    std::string auditFatherText, auditMotherText, auditChildText;
+    const std::vector<std::array<double, 3>> auditTargets{
+        {1, 1, 1}, {2, 2, 2}, {0, 0, 0}, {1, 2, 3}, {2, 4, 6}, {-1, -1, -1}, {1, 4, 9}, {0, 1, 2}};
+    for (const auto& labels : auditTargets)
+        for (std::size_t fi = 0; fi < fixtures.size(); ++fi)
+            for (std::size_t mi = 0; mi < fixtures.size(); ++mi)
+                for (unsigned seed = 0; seed < 256 && !sawReorderedScoredSingle; ++seed) {
+                    const auto& fexpr = fixtures[fi];
+                    const auto& mexpr = fixtures[mi];
+                    auto auditProblem = RegressionProblem::create(
+                        {{{1}, labels[0]}, {{2}, labels[1]}, {{3}, labels[2]}}, {7, 4, 8});
+                    ExpressionCandidate father(fexpr, auditProblem), mother(mexpr, auditProblem);
+                    RandomContext auditRandom(seed);
+                    Population<ExpressionCandidate, RegressionOrdering> auditPopulation(
+                        std::vector<ExpressionCandidate>{father, mother}, auditRandom,
+                        ObjectiveDirection::Minimize);
+                    const double parentBest = auditPopulation.bestCreature().fitness();
+                    ExpressionGrammar auditGrammar;
+                    auditGrammar.proposalLimit = 1;
+                    auditGrammar.retainSingleLegalCrossoverChild = true;
+                    auditGrammar.recordCrossoverAttribution = true;
+                    ExpressionVariation auditVariation(auditProblem, auditGrammar);
+                    GeneticAlgorithm<decltype(auditPopulation), ExpressionCandidate,
+                                     ExpressionVariation>
+                        auditGA(1.0f, 1.0f, auditRandom, std::move(auditVariation), 0);
+                    check(auditGA.evolve(auditPopulation) == GenerationOutcome::Committed,
+                          "one-sided attribution generation commits");
+                    const auto& audit = auditGA.variation().crossoverAttribution();
+                    if (audit.singleLegalScored != 1)
+                        continue;
+                    const auto& ranked = auditPopulation.selectionView();
+                    std::size_t childPosition = ranked.size();
+                    for (std::size_t i = 0; i < ranked.size(); ++i)
+                        if (ranked[i].crossoverAuditTag() != 0)
+                            childPosition = i;
+                    check(childPosition < ranked.size(),
+                          "scored one-sided child tag survives ranking");
+                    const bool left = audit.leftScored == 1;
+                    check((left ? audit.rightScored : audit.leftScored) == 0,
+                          "only the legal crossover direction is scored as a crossover child");
+                    if ((left ? audit.leftMutationChanged : audit.rightMutationChanged) == 0)
+                        continue;
+                    const bool actuallyBeatsParentBest =
+                        ranked[childPosition].fitness() < parentBest;
+                    const auto insertionSlot = left ? std::size_t{0} : std::size_t{1};
+                    const bool incorrectlyMappedBeatsParentBest =
+                        ranked[insertionSlot].fitness() < parentBest;
+                    if (actuallyBeatsParentBest == incorrectlyMappedBeatsParentBest)
+                        continue;
+                    check((audit.singleLegalBeatParentBest == 1) == actuallyBeatsParentBest,
+                          "one-sided improvement credit uses the mutated child's own score and "
+                          "parent-generation best");
+                    if (childPosition != insertionSlot) {
+                        sawReorderedScoredSingle = true;
+                        auditFatherIndex = fi;
+                        auditMotherIndex = mi;
+                        auditChildPosition = childPosition;
+                        auditSeed = seed;
+                        auditChildScore = ranked[childPosition].fitness();
+                        auditParentBest = parentBest;
+                        auditLeft = left;
+                        auditFatherText = fexpr.toString();
+                        auditMotherText = mexpr.toString();
+                        auditChildText = ranked[childPosition].text();
+                    }
+                }
+    check(sawReorderedScoredSingle, "deterministic one-sided scored child is credited correctly "
+                                    "after ranking reverses insertion order");
+    std::cout << "one_sided_reordered_fixture=" << auditFatherIndex << ',' << auditMotherIndex
+              << " seed=" << auditSeed << " ranked_slot=" << auditChildPosition
+              << " child_mse=" << auditChildScore << " parent_best_mse=" << auditParentBest
+              << " direction=" << (auditLeft ? "left" : "right") << " father=" << auditFatherText
+              << " mother=" << auditMotherText << " child=" << auditChildText << '\n';
+    ExpressionCandidate fittedCandidate(x, bounded);
     fittedCandidate.setCrossoverAuditTag(77);
     fittedCandidate.replaceExpression(large);
-    check(fittedCandidate.crossoverAuditTag()==77,
+    check(fittedCandidate.crossoverAuditTag() == 77,
           "candidate attribution follows expression replacement during preparation/fitting");
 
     // Both parents are intentionally outside an opt-in Pow grammar's
     // constant-exponent restriction. A one-proposal budget must reject both
     // resulting children and return both parents unchanged.
-    auto powProblem=RegressionProblem::create(rows,{31,6,8});
-    const auto invalidPow=Expression::binary(K::Pow,x,
-        Expression::binary(K::Add,x,Expression::constant(1,1)));
-    ExpressionCandidate powFather(invalidPow,powProblem),powMother(invalidPow,powProblem);
-    ExpressionGrammar powGrammar; powGrammar.operators={K::Add,K::Pow};
-    powGrammar.proposalLimit=1; powGrammar.powerExponentsAreConstants=true;
-    powGrammar.retainSingleLegalCrossoverChild=true;
-    ExpressionVariation neither(powProblem,powGrammar);
-    std::mt19937 neitherRng(7); auto neitherA=powFather,neitherB=powMother;
-    neither.crossover(powFather,powMother,neitherA,neitherB,1,neitherRng);
-    check(neitherA.text()==powFather.text()&&neitherB.text()==powMother.text()&&
-          neither.statistics().crossoverFallbacks==1&&
-          neither.statistics().structuralRejections==1,
+    auto powProblem = RegressionProblem::create(rows, {31, 6, 8});
+    const auto invalidPow =
+        Expression::binary(K::Pow, x, Expression::binary(K::Add, x, Expression::constant(1, 1)));
+    ExpressionCandidate powFather(invalidPow, powProblem), powMother(invalidPow, powProblem);
+    ExpressionGrammar powGrammar;
+    powGrammar.operators = {K::Add, K::Pow};
+    powGrammar.proposalLimit = 1;
+    powGrammar.powerExponentsAreConstants = true;
+    powGrammar.retainSingleLegalCrossoverChild = true;
+    ExpressionVariation neither(powProblem, powGrammar);
+    std::mt19937 neitherRng(7);
+    auto neitherA = powFather, neitherB = powMother;
+    neither.crossover(powFather, powMother, neitherA, neitherB, 1, neitherRng);
+    check(neitherA.text() == powFather.text() && neitherB.text() == powMother.text() &&
+              neither.statistics().crossoverFallbacks == 1 &&
+              neither.statistics().structuralRejections == 1,
           "neither-legal proposal exhausts and preserves both parents");
-    sawNeither=true;
-    check(sawNeither,"neither-legal proposal fallback is covered");
+    sawNeither = true;
+    check(sawNeither, "neither-legal proposal fallback is covered");
 
     // The all-or-nothing default is byte-for-byte behaviorally identical to an
     // explicit false setting at fixed work: equations, scores, counters, RNG.
     ExpressionGrammar implicitGrammar, explicitGrammar;
-    explicitGrammar.retainSingleLegalCrossoverChild=false;
-    ExpressionVariation implicit(bounded,implicitGrammar), explicitFalse(bounded,explicitGrammar);
-    std::mt19937 r1(991),r2(991);
-    ExpressionCandidate largeParent(large,bounded),smallParent(x,bounded);
-    auto a1=largeParent,b1=smallParent,a2=largeParent,b2=smallParent;
-    implicit.crossover(largeParent,smallParent,a1,b1,1,r1);
-    explicitFalse.crossover(largeParent,smallParent,a2,b2,1,r2);
-    check(a1.text()==a2.text()&&b1.text()==b2.text()&&r1==r2&&
-          implicit.statistics()==explicitFalse.statistics(),"default instrumentation preserves equations, work counters and draws");
-    a1.calculateFitness(); a2.calculateFitness();
-    check(a1.evaluation()==a2.evaluation(),"default fixed-work score parity");
-    ExpressionGrammar instrumentedGrammar; instrumentedGrammar.recordCrossoverAttribution=true;
-    ExpressionVariation instrumented(bounded,instrumentedGrammar);
-    std::mt19937 r3(991); auto a3=largeParent,b3=smallParent;
-    instrumented.crossover(largeParent,smallParent,a3,b3,1,r3);
+    explicitGrammar.retainSingleLegalCrossoverChild = false;
+    ExpressionVariation implicit(bounded, implicitGrammar), explicitFalse(bounded, explicitGrammar);
+    std::mt19937 r1(991), r2(991);
+    ExpressionCandidate largeParent(large, bounded), smallParent(x, bounded);
+    auto a1 = largeParent, b1 = smallParent, a2 = largeParent, b2 = smallParent;
+    implicit.crossover(largeParent, smallParent, a1, b1, 1, r1);
+    explicitFalse.crossover(largeParent, smallParent, a2, b2, 1, r2);
+    check(a1.text() == a2.text() && b1.text() == b2.text() && r1 == r2 &&
+              implicit.statistics() == explicitFalse.statistics(),
+          "default instrumentation preserves equations, work counters and draws");
+    a1.calculateFitness();
+    a2.calculateFitness();
+    check(a1.evaluation() == a2.evaluation(), "default fixed-work score parity");
+    ExpressionGrammar instrumentedGrammar;
+    instrumentedGrammar.recordCrossoverAttribution = true;
+    ExpressionVariation instrumented(bounded, instrumentedGrammar);
+    std::mt19937 r3(991);
+    auto a3 = largeParent, b3 = smallParent;
+    instrumented.crossover(largeParent, smallParent, a3, b3, 1, r3);
     a3.calculateFitness();
-    check(a1.text()==a3.text()&&b1.text()==b3.text()&&r1==r3&&
-          implicit.statistics()==instrumented.statistics()&&
-          a1.evaluation()==a3.evaluation()&&
-          instrumented.crossoverAttribution().proposals==instrumented.statistics().crossoverProposals,
+    check(a1.text() == a3.text() && b1.text() == b3.text() && r1 == r3 &&
+              implicit.statistics() == instrumented.statistics() &&
+              a1.evaluation() == a3.evaluation() &&
+              instrumented.crossoverAttribution().proposals ==
+                  instrumented.statistics().crossoverProposals,
           "baseline attribution instrumentation preserves equations, scores, work and draws");
     // Exercise the real GA tail: a one-member next generation inserts and scores
     // child A only; child B cannot consume another candidate evaluation.
     RandomContext oneSlotRandom(17);
-    ExpressionCandidate only(x,bounded);
-    Population<ExpressionCandidate,RegressionOrdering> oneSlotPopulation(
-        std::vector<ExpressionCandidate>{only},oneSlotRandom,ObjectiveDirection::Minimize);
-    ExpressionVariation oneSlotVariation(bounded,[] { ExpressionGrammar g; g.retainSingleLegalCrossoverChild=true; g.recordCrossoverAttribution=true; return g; }());
-    GeneticAlgorithm<decltype(oneSlotPopulation),ExpressionCandidate,ExpressionVariation>
-        oneSlotGA(1.0f,0.0f,oneSlotRandom,std::move(oneSlotVariation),0);
-    check(oneSlotGA.evolve(oneSlotPopulation)==GenerationOutcome::Committed&&
-          oneSlotRandom.evaluationAttempts()==2&&oneSlotPopulation.creatures()->size()==1,
+    ExpressionCandidate only(x, bounded);
+    Population<ExpressionCandidate, RegressionOrdering> oneSlotPopulation(
+        std::vector<ExpressionCandidate>{only}, oneSlotRandom, ObjectiveDirection::Minimize);
+    ExpressionVariation oneSlotVariation(bounded, [] {
+        ExpressionGrammar g;
+        g.retainSingleLegalCrossoverChild = true;
+        g.recordCrossoverAttribution = true;
+        return g;
+    }());
+    GeneticAlgorithm<decltype(oneSlotPopulation), ExpressionCandidate, ExpressionVariation>
+        oneSlotGA(1.0f, 0.0f, oneSlotRandom, std::move(oneSlotVariation), 0);
+    check(oneSlotGA.evolve(oneSlotPopulation) == GenerationOutcome::Committed &&
+              oneSlotRandom.evaluationAttempts() == 2 && oneSlotPopulation.creatures()->size() == 1,
           "one-slot population inserts and scores only one crossover child");
-    const auto& oneSlotAttribution=oneSlotGA.variation().crossoverAttribution();
-    check(oneSlotAttribution.leftInserted==1&&oneSlotAttribution.leftScored==1&&
-          oneSlotAttribution.rightProduced==1&&oneSlotAttribution.rightInserted==0&&
-          oneSlotAttribution.rightScored==0,
+    const auto& oneSlotAttribution = oneSlotGA.variation().crossoverAttribution();
+    check(oneSlotAttribution.leftInserted == 1 && oneSlotAttribution.leftScored == 1 &&
+              oneSlotAttribution.rightProduced == 1 && oneSlotAttribution.rightInserted == 0 &&
+              oneSlotAttribution.rightScored == 0,
           "unused final-slot direction is offered but not inserted or scored");
 
-    auto attributedProblem=RegressionProblem::create(
-        {{{1},1.234},{{2},2.345},{{3},3.456}}, {31,6,8});
-    SymbolicRegressionConfig attributionConfig; attributionConfig.population=4;
-    attributionConfig.elites=0; attributionConfig.maxGenerationAttempts=1;
-    attributionConfig.maxEvaluations=8; attributionConfig.maxTrainingLossAttempts=32;
-    attributionConfig.crossoverRate=1; attributionConfig.mutationRate=0;
-    attributionConfig.grammar.recordCrossoverAttribution=true;
+    auto attributedProblem =
+        RegressionProblem::create({{{1}, 1.234}, {{2}, 2.345}, {{3}, 3.456}}, {31, 6, 8});
+    SymbolicRegressionConfig attributionConfig;
+    attributionConfig.population = 4;
+    attributionConfig.elites = 0;
+    attributionConfig.maxGenerationAttempts = 1;
+    attributionConfig.maxEvaluations = 8;
+    attributionConfig.maxTrainingLossAttempts = 32;
+    attributionConfig.crossoverRate = 1;
+    attributionConfig.mutationRate = 0;
+    attributionConfig.grammar.recordCrossoverAttribution = true;
     RandomContext attributionRandom(332);
-    const auto attributed=symbolicRegression(attributedProblem,attributionConfig,attributionRandom);
-    auto plainConfig=attributionConfig; plainConfig.grammar.recordCrossoverAttribution=false;
+    const auto attributed =
+        symbolicRegression(attributedProblem, attributionConfig, attributionRandom);
+    auto plainConfig = attributionConfig;
+    plainConfig.grammar.recordCrossoverAttribution = false;
     RandomContext plainRandom(332);
-    const auto plain=symbolicRegression(attributedProblem,plainConfig,plainRandom);
-    const auto& attribution=attributed.crossoverAttribution;
-    check(attributed.best&&plain.best&&attributed.best->text()==plain.best->text()&&
-          attributed.best->evaluation()==plain.best->evaluation()&&
-          attributed.trainingWork==plain.trainingWork&&
-          attributed.candidateEvaluations==plain.candidateEvaluations&&
-          attributed.variation==plain.variation&&
-          attributed.stoppingReason==plain.stoppingReason&&
-          attributionRandom.engine()==plainRandom.engine(),
+    const auto plain = symbolicRegression(attributedProblem, plainConfig, plainRandom);
+    const auto& attribution = attributed.crossoverAttribution;
+    check(attributed.best && plain.best && attributed.best->text() == plain.best->text() &&
+              attributed.best->evaluation() == plain.best->evaluation() &&
+              attributed.trainingWork == plain.trainingWork &&
+              attributed.candidateEvaluations == plain.candidateEvaluations &&
+              attributed.variation == plain.variation &&
+              attributed.stoppingReason == plain.stoppingReason &&
+              attributionRandom.engine() == plainRandom.engine(),
           "fixed-work baseline attribution preserves equations, scores, work and draws");
-    check(attribution.proposals==attributed.variation.crossoverProposals&&
-          attribution.leftLegalProposals+attribution.rightLegalProposals<=2*attribution.proposals&&
-          attribution.leftInserted==2&&attribution.rightInserted==2&&
-          attribution.leftScored==2&&attribution.rightScored==2,
+    check(attribution.proposals == attributed.variation.crossoverProposals &&
+              attribution.leftLegalProposals + attribution.rightLegalProposals <=
+                  2 * attribution.proposals &&
+              attribution.leftInserted == 2 && attribution.rightInserted == 2 &&
+              attribution.leftScored == 2 && attribution.rightScored == 2,
           "pilot attribution reports legal directions, insertion, and scoring");
 }
-int main(){try{arithmetic();structure();variationAndLoss();singleLegalCrossoverContracts();std::cout<<"strict division/log contracts passed\n";}catch(const std::exception&e){regression_example::printError(e);return 1;}}
+int main() {
+    try {
+        arithmetic();
+        structure();
+        variationAndLoss();
+        singleLegalCrossoverContracts();
+        std::cout << "strict division/log contracts passed\n";
+    } catch (const std::exception& e) {
+        regression_example::printError(e);
+        return 1;
+    }
+}

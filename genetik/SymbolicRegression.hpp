@@ -637,7 +637,7 @@ inline SymbolicRegressionResult runSymbolicSearch(
         result.candidateEvaluations = random.evaluationAttempts(); result.trainingWork = objective->work();
         result.initialWork=result.trainingWork;
         result.variation = variation.statistics();
-        if constexpr(requires { variation.crossoverAttribution(); })
+        if constexpr (requires { variation.crossoverAttribution(); })
             result.crossoverAttribution = variation.crossoverAttribution();
         result.rawInitialBestObjective = preparation->rawInitialBest;
         if (problem->objective().loss == RegressionLoss::MeanSquaredError)
@@ -754,7 +754,7 @@ inline SymbolicRegressionResult runSymbolicSearch(
     result.unpublishedCandidateRequests=random.evaluationAttempts()-committedRequests;
     if(config.diagnostics)config.diagnostics->publicationSeconds=population.publicationSeconds();
     result.candidateEvaluations = random.evaluationAttempts(); result.variation = ga.variation().statistics();
-    if constexpr(requires { ga.variation().crossoverAttribution(); })
+    if constexpr (requires { ga.variation().crossoverAttribution(); })
         result.crossoverAttribution = ga.variation().crossoverAttribution();
     if (paretoWork)
         result.paretoWork = *paretoWork;

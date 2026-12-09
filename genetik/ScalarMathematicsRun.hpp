@@ -352,6 +352,10 @@ class ScalarMathematicsRun {
             }
         }
         w.integer(g.powerExponentsAreConstants);
+        // Keep default/baseline run identities byte-compatible. Opt-in
+        // crossover semantics must nevertheless bind resumable run profiles.
+        if (g.retainSingleLegalCrossoverChild)
+            w.text("single-legal-crossover-child/1");
         for (auto n : {g.initialMaxDepth, g.mutationMaxDepth, g.proposalLimit})
             w.integer(n);
         for (double n :

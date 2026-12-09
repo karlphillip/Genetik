@@ -18,6 +18,9 @@ struct ExpressionGrammar {
     bool powerExponentsAreConstants=true; // only affects opt-in Pow
     std::vector<double> realExponents{.5,1,2}; // initial constant exponent source, fitting remains explicit
     std::vector<CustomScalarOperator> customOperators;
+    // Experimental only. The default retains the historical all-or-nothing
+    // crossover rule and draw sequence.
+    bool retainSingleLegalCrossoverChild = false;
 };
 struct VariationStatistics {
     std::uint64_t initializations = 0, mutationProposals = 0, crossoverProposals = 0;
@@ -347,7 +350,20 @@ public:
                 const auto fs = subtree(father.expression(), fr), ms = subtree(mother.expression(), mr);
                 auto la = replaceExpressionSubtree(father.expression(), fr, ms, problem_->limits());
                 auto rb = replaceExpressionSubtree(mother.expression(), mr, fs, problem_->limits());
-                if (!la || !rb||!genetik_detail::extendedGrammarAccepts(*la,grammar_)||!genetik_detail::extendedGrammarAccepts(*rb,grammar_)) { count(statistics_.structuralRejections); continue; }
+                const bool leftLegal = la && genetik_detail::extendedGrammarAccepts(*la,grammar_);
+                const bool rightLegal = rb && genetik_detail::extendedGrammarAccepts(*rb,grammar_);
+                if (!leftLegal || !rightLegal) {
+                    count(statistics_.structuralRejections);
+                    if (grammar_.retainSingleLegalCrossoverChild && leftLegal != rightLegal) {
+                        if (leftLegal) left.replaceExpression(*la);
+                        if (rightLegal) right.replaceExpression(*rb);
+                        count(statistics_.crossoverChanges,
+                              (left.text() != father.text()) + (right.text() != mother.text()));
+                        accepted = true;
+                        break;
+                    }
+                    continue;
+                }
                 left.replaceExpression(*la); right.replaceExpression(*rb);
                 count(statistics_.crossoverChanges, (left.text() != father.text()) + (right.text() != mother.text()));
                 accepted = true; break;

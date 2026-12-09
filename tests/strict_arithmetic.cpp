@@ -160,4 +160,116 @@ static void variationAndLoss() {
         a.trainingWork==b.trainingWork && a.variation==b.variation && a.candidateEvaluations==b.candidateEvaluations &&
         a.stoppingReason==b.stoppingReason && first.engine()==second.engine(),"short serial expanded search repeatability");
 }
-int main(){try{arithmetic();structure();variationAndLoss();std::cout<<"strict division/log contracts passed\n";}catch(const std::exception&e){regression_example::printError(e);return 1;}}
+static void singleLegalCrossoverContracts() {
+    using K=ExpressionKind;
+    const auto x=Expression::variable(0);
+    const auto large=Expression::binary(K::Add,Expression::binary(K::Add,x,x),Expression::binary(K::Add,x,x));
+    const auto deep=Expression::unary(K::Log,Expression::unary(K::Log,
+        Expression::binary(K::Add,x,x)));
+    const auto medium=Expression::binary(K::Add,Expression::unary(K::Log,x),
+        Expression::binary(K::Add,x,x));
+    const auto rows=std::vector<RegressionRow>{{{1},1},{{2},2},{{3},3}};
+    auto bounded=RegressionProblem::create(rows,{7,4,8});
+    std::vector<Expression> fixtures{x,large,deep,medium};
+    ExpressionGrammar generatedGrammar; generatedGrammar.initialMaxDepth=4;
+    ExpressionVariation generator(bounded,generatedGrammar);
+    std::mt19937 generatedRng(771);
+    for(int i=0;i<32;++i)fixtures.push_back(generator.initialize(generatedRng).expression());
+
+    // At a one-slot population tail the GA consumes only the first output.
+    // Exercise both possible legal directions across deterministic draws.
+    auto run=[](bool optIn,const ExpressionCandidate& f,const ExpressionCandidate& m,unsigned seed) {
+        ExpressionGrammar grammar; grammar.proposalLimit=1;
+        grammar.retainSingleLegalCrossoverChild=optIn;
+        ExpressionVariation variation(f.problem(),grammar);
+        std::mt19937 rng(seed); auto a=f,b=m;
+        variation.crossover(f,m,a,b,1.0f,rng);
+        return std::tuple{a.text(),b.text(),variation.statistics(),rng};
+    };
+    bool sawBoth=false,sawLeftOnly=false,sawRightOnly=false,sawNeither=false;
+    for(const auto& fexpr:fixtures)for(const auto& mexpr:fixtures)for(unsigned seed=0;
+        seed<64&&!(sawBoth&&sawLeftOnly&&sawRightOnly&&sawNeither);++seed) {
+        ExpressionCandidate father(fexpr,bounded),mother(mexpr,bounded);
+        std::mt19937 probe(seed); (void)std::uniform_real_distribution<float>(0,1)(probe);
+        const auto fr=std::uniform_int_distribution<std::size_t>(0,fexpr.nodeCount()-1)(probe);
+        const auto mr=std::uniform_int_distribution<std::size_t>(0,mexpr.nodeCount()-1)(probe);
+        const auto [fb,fe]=expressionSubtree(fexpr,fr); const auto [mb,me]=expressionSubtree(mexpr,mr);
+        const auto fn=fexpr.nodes(),mn=mexpr.nodes();
+        const Expression fs(std::span(fn.data()+fb,fe-fb),1),ms(std::span(mn.data()+mb,me-mb),1);
+        const auto expectedLeft=replaceExpressionSubtree(fexpr,fr,ms,{7,4,8});
+        const auto expectedRight=replaceExpressionSubtree(mexpr,mr,fs,{7,4,8});
+        const bool left=expectedLeft.has_value(), right=expectedRight.has_value();
+        if(left&&right)sawBoth=true;
+        if(left&&!right)sawLeftOnly=true;
+        if(!left&&right)sawRightOnly=true;
+        if(!left&&!right)sawNeither=true;
+        if(left&&right) {
+            ExpressionCandidate father(fexpr,bounded),mother(mexpr,bounded);
+            ExpressionGrammar bothGrammar; bothGrammar.proposalLimit=1;
+            bothGrammar.retainSingleLegalCrossoverChild=true;
+            ExpressionVariation bothVariation(bounded,bothGrammar);
+            std::mt19937 bothRng(seed); auto a=father,b=mother;
+            bothVariation.crossover(father,mother,a,b,1.0f,bothRng);
+            check(a.text()==expectedLeft->toString()&&b.text()==expectedRight->toString()&&
+                  bothVariation.statistics().crossoverFallbacks==0,
+                  "both-legal proposal inserts both children");
+            continue;
+        }
+        if(!left&&!right)continue;
+        const auto [va,vb,vs,vr]=run(true,father,mother,seed);
+        check(vs.crossoverProposals==1,"one proposal charged in opt-in arm");
+        check((left ? va==expectedLeft->toString() : va==father.text()) &&
+              (right ? vb==expectedRight->toString() : vb==mother.text()),
+              "exactly the legal direction is retained");
+        (void)vr;
+    }
+    check(sawLeftOnly,"left-only legal proposal is retained");
+    check(sawRightOnly,"right-only legal proposal is retained");
+    check(sawBoth,"both-legal proposal preserves both directions");
+    // Both parents are intentionally outside an opt-in Pow grammar's
+    // constant-exponent restriction. A one-proposal budget must reject both
+    // resulting children and return both parents unchanged.
+    auto powProblem=RegressionProblem::create(rows,{31,6,8});
+    const auto invalidPow=Expression::binary(K::Pow,x,
+        Expression::binary(K::Add,x,Expression::constant(1,1)));
+    ExpressionCandidate powFather(invalidPow,powProblem),powMother(invalidPow,powProblem);
+    ExpressionGrammar powGrammar; powGrammar.operators={K::Add,K::Pow};
+    powGrammar.proposalLimit=1; powGrammar.powerExponentsAreConstants=true;
+    ExpressionVariation neither(powProblem,powGrammar);
+    std::mt19937 neitherRng(7); auto neitherA=powFather,neitherB=powMother;
+    neither.crossover(powFather,powMother,neitherA,neitherB,1,neitherRng);
+    check(neitherA.text()==powFather.text()&&neitherB.text()==powMother.text()&&
+          neither.statistics().crossoverFallbacks==1&&
+          neither.statistics().structuralRejections==1,
+          "neither-legal proposal exhausts and preserves both parents");
+    sawNeither=true;
+    check(sawNeither,"neither-legal proposal fallback is covered");
+
+    // The all-or-nothing default is byte-for-byte behaviorally identical to an
+    // explicit false setting at fixed work: equations, scores, counters, RNG.
+    ExpressionGrammar implicitGrammar, explicitGrammar;
+    explicitGrammar.retainSingleLegalCrossoverChild=false;
+    ExpressionVariation implicit(bounded,implicitGrammar), explicitFalse(bounded,explicitGrammar);
+    std::mt19937 r1(991),r2(991);
+    ExpressionCandidate largeParent(large,bounded),smallParent(x,bounded);
+    auto a1=largeParent,b1=smallParent,a2=largeParent,b2=smallParent;
+    implicit.crossover(largeParent,smallParent,a1,b1,1,r1);
+    explicitFalse.crossover(largeParent,smallParent,a2,b2,1,r2);
+    check(a1.text()==a2.text()&&b1.text()==b2.text()&&r1==r2&&
+          implicit.statistics()==explicitFalse.statistics(),"default instrumentation preserves equations, work counters and draws");
+    a1.calculateFitness(); a2.calculateFitness();
+    check(a1.evaluation()==a2.evaluation(),"default fixed-work score parity");
+    // Exercise the real GA tail: a one-member next generation inserts and scores
+    // child A only; child B cannot consume another candidate evaluation.
+    RandomContext oneSlotRandom(17);
+    ExpressionCandidate only(large,bounded);
+    Population<ExpressionCandidate,RegressionOrdering> oneSlotPopulation(
+        std::vector<ExpressionCandidate>{only},oneSlotRandom,ObjectiveDirection::Minimize);
+    ExpressionVariation oneSlotVariation(bounded,[] { ExpressionGrammar g; g.retainSingleLegalCrossoverChild=true; return g; }());
+    GeneticAlgorithm<decltype(oneSlotPopulation),ExpressionCandidate,ExpressionVariation>
+        oneSlotGA(1.0f,0.0f,oneSlotRandom,std::move(oneSlotVariation),0);
+    check(oneSlotGA.evolve(oneSlotPopulation)==GenerationOutcome::Committed&&
+          oneSlotRandom.evaluationAttempts()==2&&oneSlotPopulation.creatures()->size()==1,
+          "one-slot population inserts and scores only one crossover child");
+}
+int main(){try{arithmetic();structure();variationAndLoss();singleLegalCrossoverContracts();std::cout<<"strict division/log contracts passed\n";}catch(const std::exception&e){regression_example::printError(e);return 1;}}

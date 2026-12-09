@@ -41,6 +41,10 @@ SUCCESSOR_POLICY_PATH = SUCCESSOR_STUDY / "plan/APPEND_ONLY_SUCCESSOR_ADMISSION.
 SUCCESSOR_POLICY_SHA256 = "054eb1bab709f72a251704bf25c77ec0c7ca85631a47d91778883d355bcc6904"
 SUCCESSOR_PROPOSAL_SHA256 = "63b106368a71ee37ec80bca090f8e9f3e621e8d29a69a4b1c5dc6325d38e1653"
 SUCCESSOR_PREDECESSOR_EVENT_CHAIN_HEAD = "b48463e4850eae338ab4633ffcf667785a3bdab7c882d51d37529bed520b4fd4"
+SUCCESSOR_PREDECESSOR_PROTOCOL_SHA256 = "818773a460b83fce57baea8efd856b517dcd6b474957a3ede5e2dd0dc23d2517"
+PREDECESSOR_EXECUTION_GATE_COMMIT = "b3c20edc015905be21db9e406cfca37add57b6e8"
+PREDECESSOR_EXECUTION_GATE_GIT_PATH = "scripts/research_execution.py"
+PREDECESSOR_EXECUTION_GATE_SHA256 = "368998029516f13939cd92d648699b4465c477ad03b4da2fa8e22c1114592c50"
 
 
 REQUIRED_LIMITS = {
@@ -990,10 +994,44 @@ def continuation_remaining_run_ids(plan: dict, events: list[dict]) -> list[str]:
             if run_id not in reserved and run_id not in retired]
 
 
-def _validate_bounded_program(protocol: object, *, allow_legacy_predecessor: bool = False) -> dict:
+def _reviewed_predecessor_execution_gate_bytes() -> bytes:
+    """Load the exact historical gate source pinned by the admitted predecessor."""
+    repository = Path(__file__).resolve().parents[1]
+    object_name = f"{PREDECESSOR_EXECUTION_GATE_COMMIT}:{PREDECESSOR_EXECUTION_GATE_GIT_PATH}"
+    try:
+        result = subprocess.run(
+            ["git", "cat-file", "blob", object_name], cwd=repository,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False,
+        )
+    except OSError as error:
+        raise GateError("reviewed historical predecessor execution-gate bytes are unavailable") from error
+    if result.returncode != 0:
+        raise GateError("reviewed historical predecessor execution-gate bytes are unavailable")
+    observed_sha256 = sha256_bytes(result.stdout)
+    if observed_sha256 != PREDECESSOR_EXECUTION_GATE_SHA256:
+        raise GateError(
+            "reviewed historical predecessor execution-gate provenance mismatch: "
+            f"expected {PREDECESSOR_EXECUTION_GATE_SHA256}, observed {observed_sha256}"
+        )
+    return result.stdout
+
+
+def _validate_bounded_program(
+    protocol: object,
+    *,
+    allow_legacy_predecessor: bool = False,
+    authenticated_predecessor_protocol_sha256: str | None = None,
+) -> dict:
     """Validate the separate pinned-process protocol (not the solver schema)."""
     if not isinstance(protocol, dict) or protocol.get("schema") != 1 or protocol.get("kind") != "bounded_program":
         raise GateError("unsupported bounded-program protocol")
+    historical_execution_gate = None
+    if authenticated_predecessor_protocol_sha256 is not None:
+        observed_protocol_sha256 = sha256_bytes(canonical_json(protocol))
+        if (authenticated_predecessor_protocol_sha256 != SUCCESSOR_PREDECESSOR_PROTOCOL_SHA256
+                or observed_protocol_sha256 != SUCCESSOR_PREDECESSOR_PROTOCOL_SHA256):
+            raise GateError("historical execution-gate exception requires the authenticated predecessor package")
+        historical_execution_gate = _reviewed_predecessor_execution_gate_bytes()
     source_commit = protocol.get("source_commit")
     if not isinstance(source_commit, str) or re.fullmatch(r"[0-9a-f]{40}", source_commit) is None:
         raise GateError("source_commit must be a full lowercase Git SHA1")
@@ -1109,7 +1147,15 @@ def _validate_bounded_program(protocol: object, *, allow_legacy_predecessor: boo
         if artifact_id in artifacts_by_id or path in artifact_paths:
             raise GateError(f"artifact identity is duplicate: {artifact_id}")
         if must_read and (not path.is_file() or sha256_file(path) != item["sha256"]):
-            raise GateError(f"artifact identity is missing or hash-mismatched: {artifact_id}")
+            historical_gate_matches = (
+                historical_execution_gate is not None
+                and artifact_id == "execution-gate"
+                and item.get("role") == "execution-gate"
+                and item.get("sha256") == PREDECESSOR_EXECUTION_GATE_SHA256
+                and sha256_bytes(historical_execution_gate) == item["sha256"]
+            )
+            if not historical_gate_matches:
+                raise GateError(f"artifact identity is missing or hash-mismatched: {artifact_id}")
         artifacts_by_id[artifact_id] = {**item, "path": str(path)}
         artifact_paths.add(path)
     runs = protocol.get("runs")
@@ -3516,7 +3562,10 @@ def successor_campaign_protocol(predecessor_dir: Path, destination: Path,
     predecessor_protocol, predecessor_sha = _read_frozen_program_unchecked(predecessor_dir)
     if predecessor_sha != policy["predecessor_protocol_sha256"]:
         raise GateError("successor predecessor protocol digest differs from the reviewed package")
-    predecessor_config = _validate_bounded_program(predecessor_protocol)
+    predecessor_config = _validate_bounded_program(
+        predecessor_protocol,
+        authenticated_predecessor_protocol_sha256=predecessor_sha,
+    )
     ledger = predecessor_config["ledger_dir"]
     if destination.resolve() == predecessor_dir.resolve() or destination.resolve().is_relative_to(predecessor_dir.resolve()):
         raise GateError("successor output package must have an isolated directory outside the predecessor")

@@ -2,6 +2,7 @@ import concurrent.futures
 import hashlib
 import json
 import shutil
+import subprocess
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -23,6 +24,132 @@ PREDECESSOR_FILE = STUDY / "inputs/predecessor-continuation-program.json"
 LEDGER_ARCHIVE = REPO / "research/missed_law_search_diagnosis_20261206/outputs/qualification/failed-admission/ledger"
 RECEIPTS = REPO / "research/missed_law_search_diagnosis_20261206/revision_03/outputs/receipts"
 PREDECESSOR_SHA = "818773a460b83fce57baea8efd856b517dcd6b474957a3ede5e2dd0dc23d2517"
+HISTORICAL_EXECUTION_GATE_SHA = "368998029516f13939cd92d648699b4465c477ad03b4da2fa8e22c1114592c50"
+
+
+class PredecessorExecutionGateArtifactTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="predecessor-gate-artifact-")
+        self.root = Path(self.tmp.name)
+        self.ledger_root = self.root / "process-ledgers"
+        self.ledger = self.ledger_root / "predecessor-validation-fixture"
+        self.ledger.mkdir(parents=True)
+        self.state_path = self.ledger / "process-budget.json"
+        self.events_path = self.ledger / "process-events.jsonl"
+        self.state_path.write_bytes(b"disposable ledger cache\n")
+        self.events_path.write_bytes(b"disposable event history\n")
+        self.ledger_before = (self.state_path.read_bytes(), self.events_path.read_bytes())
+        self.process_ledger_patch = mock.patch.object(gate, "PROCESS_LEDGER_ROOT", self.ledger_root)
+        self.process_ledger_patch.start()
+
+        frozen_predecessor = json.loads(PREDECESSOR_FILE.read_bytes())
+        frozen_gate = next(item for item in frozen_predecessor["artifacts"]
+                           if item["id"] == "execution-gate")
+        execution_gate_path = Path(frozen_gate["path"])
+        self.assertEqual(frozen_gate["sha256"], HISTORICAL_EXECUTION_GATE_SHA)
+        self.other_path = self.root / "other-required-artifact.json"
+        self.other_path.write_bytes(b"pinned required artifact")
+        self.training_path = self.root / "training.bin"
+        self.training_path.write_bytes(b"input")
+        python = Path(sys.executable).resolve()
+        python_sha = hashlib.sha256(python.read_bytes()).hexdigest()
+        self.protocol = {
+            "schema": 1,
+            "kind": "bounded_program",
+            "protocol_id": "predecessor-gate-validation-fixture",
+            "source_commit": "a" * 40,
+            "program_budget": {
+                "program_id": "predecessor-validation-fixture",
+                "ledger_dir": str(self.ledger),
+                "max_lifetime_invocations": 1,
+                "max_lifetime_cpu_seconds": 4,
+                "max_lifetime_wall_seconds": 4,
+            },
+            "command": {
+                "executable": str(python),
+                "sha256": python_sha,
+                "version": sys.version.split()[0],
+                "args": [],
+                "environment": {"PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C"},
+                "runtime_files": [],
+            },
+            "artifacts": [
+                {"id": "execution-gate", "path": str(execution_gate_path),
+                 "sha256": HISTORICAL_EXECUTION_GATE_SHA, "role": "execution-gate"},
+                {"id": "other-required", "path": str(self.other_path),
+                 "sha256": hashlib.sha256(self.other_path.read_bytes()).hexdigest(), "role": "input"},
+                {"id": "training", "path": str(self.training_path),
+                 "sha256": hashlib.sha256(self.training_path.read_bytes()).hexdigest(), "role": "training"},
+            ],
+            "limits": {
+                "max_invocations": 1,
+                "max_total_cpu_seconds": 4,
+                "max_total_wall_seconds": 4,
+                "max_cpu_seconds": 1,
+                "max_wall_seconds": 1,
+                "max_address_space_bytes": 512 * 1024 * 1024,
+                "max_stdin_bytes": 1024,
+                "max_output_bytes": 1024,
+                "max_file_bytes": 1024,
+            },
+            "runs": [{"run_id": "preflight-fixture", "phase_id": "preflight",
+                       "stdin_artifact": "training"}],
+            "phase_plan": [
+                {"phase_id": phase, "run_ids": ["preflight-fixture"] if phase == "preflight" else []}
+                for phase in ("preflight", "campaign", "verification", "scoring", "aggregation", "recovery")
+            ],
+        }
+        self.protocol_sha = hashlib.sha256(gate.canonical_json(self.protocol)).hexdigest()
+        self.protocol_pin_patch = mock.patch.object(
+            gate, "SUCCESSOR_PREDECESSOR_PROTOCOL_SHA256", self.protocol_sha)
+        self.protocol_pin_patch.start()
+
+    def tearDown(self):
+        self.protocol_pin_patch.stop()
+        self.process_ledger_patch.stop()
+        self.tmp.cleanup()
+
+    def validate(self):
+        return gate._validate_bounded_program(
+            self.protocol,
+            authenticated_predecessor_protocol_sha256=self.protocol_sha,
+        )
+
+    def assert_ledger_unchanged(self):
+        self.assertEqual((self.state_path.read_bytes(), self.events_path.read_bytes()), self.ledger_before)
+
+    def test_exact_archived_bytes_authorize_only_the_historical_gate_mismatch(self):
+        predecessor_bytes = PREDECESSOR_FILE.read_bytes()
+        self.assertEqual(hashlib.sha256(predecessor_bytes).hexdigest(), PREDECESSOR_SHA)
+        historical_bytes = gate._reviewed_predecessor_execution_gate_bytes()
+        self.assertEqual(hashlib.sha256(historical_bytes).hexdigest(), HISTORICAL_EXECUTION_GATE_SHA)
+        worktree_path = Path(self.protocol["artifacts"][0]["path"])
+        observed_worktree_sha = (hashlib.sha256(worktree_path.read_bytes()).hexdigest()
+                                 if worktree_path.is_file() else None)
+        self.assertNotEqual(observed_worktree_sha, HISTORICAL_EXECUTION_GATE_SHA)
+        config = self.validate()
+        self.assertEqual(config["artifacts"]["execution-gate"]["sha256"], HISTORICAL_EXECUTION_GATE_SHA)
+        self.assert_ledger_unchanged()
+
+    def test_corrupted_archived_bytes_are_rejected_without_state_changes(self):
+        original_run = subprocess.run
+
+        def corrupted_git_object(command, *args, **kwargs):
+            result = original_run(command, *args, **kwargs)
+            if command[:2] == ["git", "cat-file"]:
+                return subprocess.CompletedProcess(command, 0, b"corrupted archived bytes", b"")
+            return result
+
+        with mock.patch.object(gate.subprocess, "run", side_effect=corrupted_git_object):
+            with self.assertRaisesRegex(gate.GateError, "historical predecessor execution-gate provenance mismatch"):
+                self.validate()
+        self.assert_ledger_unchanged()
+
+    def test_other_required_artifact_mismatch_is_not_covered_by_the_exception(self):
+        self.other_path.write_bytes(b"changed required artifact")
+        with self.assertRaisesRegex(gate.GateError, "artifact identity is missing or hash-mismatched: other-required"):
+            self.validate()
+        self.assert_ledger_unchanged()
 
 
 class SuccessorAdmissionTests(unittest.TestCase):
@@ -152,6 +279,9 @@ class SuccessorAdmissionTests(unittest.TestCase):
         amendment = events[-1]
         protocol, marker_digest = gate._read_frozen_program_unchecked(self.destination)
         self.assertEqual(digest, marker_digest)
+        execution_gate = next(item for item in protocol["artifacts"] if item["id"] == "execution-gate")
+        self.assertEqual(Path(execution_gate["path"]).resolve(), Path(gate.__file__).resolve())
+        self.assertEqual(execution_gate["sha256"], hashlib.sha256(Path(gate.__file__).read_bytes()).hexdigest())
         self.assertEqual(amendment["event"], "successor_campaign_admitted")
         self.assertEqual(amendment["predecessor_event_chain_head"], events[-2]["event_sha256"])
         self.assertEqual(len(amendment["receipt_bindings"]), 7)

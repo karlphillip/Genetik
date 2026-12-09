@@ -1,0 +1,18 @@
+{
+  "event": "charged_preflight_admitted",
+  "event_index": 3,
+  "event_sha256": "bf60a7ad44bc8b7a273fb88e0310b43b66b30a5602d9f20637021cd525c12cc5",
+  "evidence": {
+    "completed_synthetic_evaluations": 896,
+    "ledger_head": "af96ca87081e5831c054eb24c8788d2eb441d1ac912331cb806b6fab5f65bbc1",
+    "predecessor_sha256": "91d653d29f70fb38e276f5d2ba247d10bc2b459083b4d7d399131644d764eb59",
+    "qualification_outputs_sha256": "c17e1d446d529fc0819977e50b33a8e35326ff359bd9e4029c3e1969d57c7e8a",
+    "receipt_sha256": "61555147a48479b2eeecdd64d6a755a2c03779c721b871244f981c086e6b7914",
+    "timeout_cpu_seconds": null,
+    "timeout_evaluations": null
+  },
+  "previous_hash": "af96ca87081e5831c054eb24c8788d2eb441d1ac912331cb806b6fab5f65bbc1",
+  "protocol_sha256": "818773a460b83fce57baea8efd856b517dcd6b474957a3ede5e2dd0dc23d2517",
+  "successor_program_dir": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/continuation-r02",
+  "successor_protocol_sha256": "818773a460b83fce57baea8efd856b517dcd6b474957a3ede5e2dd0dc23d2517"
+}

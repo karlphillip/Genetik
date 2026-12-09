@@ -248,6 +248,9 @@ set_tests_properties(genetik_research_program_execution_contracts PROPERTIES
 add_test(NAME genetik_charged_preflight_contracts COMMAND
     ${Python3_EXECUTABLE} -B ${PROJECT_SOURCE_DIR}/tests/test_charged_preflight.py)
 set_tests_properties(genetik_charged_preflight_contracts PROPERTIES TIMEOUT 90)
+add_test(NAME genetik_successor_campaign_admission_contracts COMMAND
+    ${Python3_EXECUTABLE} -B ${PROJECT_SOURCE_DIR}/tests/test_successor_campaign_admission.py)
+set_tests_properties(genetik_successor_campaign_admission_contracts PROPERTIES TIMEOUT 90)
 add_test(NAME genetik_coordinator_supervisor_contracts COMMAND ${CMAKE_COMMAND} -E env
     "PYTHONDONTWRITEBYTECODE=1"
     "PYTHONPYCACHEPREFIX=${CMAKE_CURRENT_BINARY_DIR}/python-cache"

@@ -1,0 +1,91 @@
+{
+  "expected_completed_receipts": [
+    {
+      "charged_cpu_seconds": 120.0,
+      "charged_wall_seconds": 120.0,
+      "receipt_sha256": "25dfe9412f805f637efd490aa44f1ff790c70b4d23078fdbdda799751dc290a4",
+      "run_id": "feynman_I_12_11-202612061",
+      "stage_id": "runner",
+      "status": "supervisor_cpu_limit"
+    },
+    {
+      "charged_cpu_seconds": 120.0,
+      "charged_wall_seconds": 120.0,
+      "receipt_sha256": "a7357cddadf3f2b813fad6813bfbd7bc915d7b906164c99d4220bf3e0005986b",
+      "run_id": "feynman_I_12_11-202612062",
+      "stage_id": "runner",
+      "status": "supervisor_cpu_limit"
+    },
+    {
+      "charged_cpu_seconds": 120.0,
+      "charged_wall_seconds": 120.0,
+      "receipt_sha256": "a199b2e6feb7f8a9a7fba05fbe761c9ee35234649b03827db3ced3cc574f5759",
+      "run_id": "feynman_I_12_11-202612063",
+      "stage_id": "runner",
+      "status": "supervisor_cpu_limit"
+    },
+    {
+      "charged_cpu_seconds": 120.0,
+      "charged_wall_seconds": 120.0,
+      "receipt_sha256": "2946776b01eab2b05bc36ff2faa7e2fb2974da1d7ba82bdc70a47fe489844dee",
+      "run_id": "feynman_I_13_12-202612061",
+      "stage_id": "runner",
+      "status": "supervisor_cpu_limit"
+    },
+    {
+      "charged_cpu_seconds": 120.0,
+      "charged_wall_seconds": 120.0,
+      "receipt_sha256": "1582c6cc330d14717ee263cfa15b63808d8ae6096e7bff76bcf54cbf1f2986c3",
+      "run_id": "feynman_I_13_12-202612062",
+      "stage_id": "runner",
+      "status": "supervisor_cpu_limit"
+    },
+    {
+      "charged_cpu_seconds": 120.0,
+      "charged_wall_seconds": 120.0,
+      "receipt_sha256": "5453663b4a0aeb15eaa90daef486e22f31b6f25b0e6649fe42488e334907b552",
+      "run_id": "feynman_I_13_12-202612063",
+      "stage_id": "runner",
+      "status": "supervisor_cpu_limit"
+    },
+    {
+      "charged_cpu_seconds": 3.270748,
+      "charged_wall_seconds": 3.457821400021203,
+      "receipt_sha256": "61555147a48479b2eeecdd64d6a755a2c03779c721b871244f981c086e6b7914",
+      "run_id": "preflight-runner",
+      "stage_id": "runner",
+      "status": "nonzero_exit"
+    }
+  ],
+  "expected_predecessor_lifetime_invocation_cap": 13,
+  "kind": "append_only_successor_admission",
+  "lifetime_cpu_cap_seconds": 1800,
+  "lifetime_wall_cap_seconds": 1800,
+  "output_policy": "new immutable program package; every output and candidate export is rooted under its own runs/ directory; predecessor outputs are never inputs",
+  "predecessor_admission_record_artifact": "research/missed_law_successor_experiment_20261208/inputs/predecessor-admission-record.json",
+  "predecessor_admission_record_sha256": "4c309beee3a0b024cd55cd3968051ae37ab71579a0924e764b5ff59a4c1b59b1",
+  "predecessor_base_protocol_sha256": "91d653d29f70fb38e276f5d2ba247d10bc2b459083b4d7d399131644d764eb59",
+  "predecessor_event_chain_head": "b48463e4850eae338ab4633ffcf667785a3bdab7c882d51d37529bed520b4fd4",
+  "predecessor_protocol_artifact": "research/missed_law_successor_experiment_20261208/inputs/predecessor-continuation-program.json",
+  "predecessor_protocol_artifact_sha256": "818773a460b83fce57baea8efd856b517dcd6b474957a3ede5e2dd0dc23d2517",
+  "predecessor_protocol_sha256": "818773a460b83fce57baea8efd856b517dcd6b474957a3ede5e2dd0dc23d2517",
+  "projected_lifetime_cpu_seconds": 1694.270748,
+  "projected_lifetime_wall_seconds": 1752.4578214000212,
+  "proposal_path": "research/missed_law_successor_experiment_20261208/plan/SUCCESSOR_PROPOSAL.json",
+  "proposal_sha256": "63b106368a71ee37ec80bca090f8e9f3e621e8d29a69a4b1c5dc6325d38e1653",
+  "schema": 1,
+  "successor_cpu_reservation_seconds": 971,
+  "successor_lifetime_invocation_cap": 16,
+  "successor_run_order": [
+    "feynman_I_13_12-202612061",
+    "feynman_I_13_12-202612062",
+    "feynman_I_13_12-202612063",
+    "feynman_I_12_11-202612061",
+    "feynman_I_12_11-202612062",
+    "feynman_I_12_11-202612063",
+    "campaign-verifier",
+    "campaign-scorer-all",
+    "campaign-aggregator"
+  ],
+  "successor_wall_reservation_seconds": 1029
+}

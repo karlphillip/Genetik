@@ -235,6 +235,7 @@ static void singleLegalCrossoverContracts() {
     ExpressionCandidate powFather(invalidPow,powProblem),powMother(invalidPow,powProblem);
     ExpressionGrammar powGrammar; powGrammar.operators={K::Add,K::Pow};
     powGrammar.proposalLimit=1; powGrammar.powerExponentsAreConstants=true;
+    powGrammar.retainSingleLegalCrossoverChild=true;
     ExpressionVariation neither(powProblem,powGrammar);
     std::mt19937 neitherRng(7); auto neitherA=powFather,neitherB=powMother;
     neither.crossover(powFather,powMother,neitherA,neitherB,1,neitherRng);

@@ -29,6 +29,29 @@ def main():
 
     scorer = load_module("frozen_scorer", STUDY / "source/score_frozen_results.py")
     components = load_module("revision04_component_analysis", REV04 / "component_analysis.py")
+    lost_screen = load_module("successor_lost_candidate_screen",
+                              Path(__file__).with_name("screen_saved_observations.py"))
+    whole_law_check = lost_screen.make_whole_law_checker(scorer)
+    lost_runs = [lost_screen.screen_run(package, f"{task}-{seed}", scorer, whole_law_check)
+                 for task in ("feynman_I_13_12", "feynman_I_12_11")
+                 for seed in (202612061, 202612062, 202612063)]
+    lost_by_run = {row["run_id"]: row for row in lost_runs}
+    lost_output = {
+        "screen": "frozen lost-candidate screen; every saved observation counted, including repetitions",
+        "training_score_normalization": "sqrt(training_mse) / max(1, sqrt(mean(training_y^2)))",
+        "qualifying_rule": "training NRMSE <= 1e-3 or verified whole-law symbolic match with source divisors valid",
+        "runs": lost_runs,
+        "aggregate": {
+            "finite_observations": sum(r["observation_counts"]["finite"] for r in lost_runs),
+            "missing_or_nonfinite_observations": sum(r["observation_counts"]["missing_or_nonfinite"] for r in lost_runs),
+            "total_observations": sum(r["observation_counts"]["total"] for r in lost_runs),
+            "numerical_hits_at_1e_3": sum(r["observation_counts"]["qualifying_at_1e_3"] for r in lost_runs),
+            "verified_whole_law_observations": sum(r["observation_counts"]["symbolic_whole_law_qualifying"] for r in lost_runs),
+            "qualifying_observations": sum(r["observation_counts"]["qualifying_union"] for r in lost_runs),
+            "repeated_equation_observations": sum(r["observation_counts"]["repeated_equation_observations"] for r in lost_runs),
+        },
+    }
+    (out / "lost-candidate-screen.json").write_text(json.dumps(lost_output, indent=2, sort_keys=True) + "\n")
 
     # The reviewed revision-04 comparator operates on the original six-file
     # capture layout. Create a temporary symlink view of this successor's own
@@ -63,6 +86,8 @@ def main():
         components.observations = trace_only_observations
         component_results = components.analyze()
     for component_run in component_results["runs"]:
+        lost = lost_by_run[component_run["run_id"]]
+        component_run["snapshot_coverage"] = lost["snapshot_coverage"]
         candidate = json.loads((package / "runs" / component_run["run_id"] /
                                 "outputs/candidate_outputs.json").read_text())[0]
         trace_count = candidate.get("trace_records")
@@ -130,6 +155,13 @@ def main():
                 for key, value in run_component["earliest_support_by_component"].items()
             },
             "trace_tail": run_component["trace_coverage"]["tail_after_capture"],
+            "lost_candidate_screen": {
+                "observation_counts": lost_by_run[run_id]["observation_counts"],
+                "minimum_finite_training_nrmse": lost_by_run[run_id]["minimum_finite_training_nrmse"],
+                "qualifying_observations": lost_by_run[run_id]["qualifying_observations"],
+                "whole_law_scan": lost_by_run[run_id]["whole_law_scan"],
+                "whole_law_matches": lost_by_run[run_id]["whole_law_matches"],
+            },
         })
 
     result = {
@@ -140,7 +172,10 @@ def main():
         "whole_law_rule": "revision-04 symbolic comparator; exact symbolic equivalence required, with source divisors checked over [1,5]^5",
         "trace_rule": "revision-04 exact subtree matching with source-divisor checks; diagnostic only and separate from winner scoring",
         "campaign": {"search_slots": 6, "assessment_slots": 3, "total_new_invocations": 9,
-                     "result": "complete", "candidate_exports": 6},
+                     "result": "complete", "candidate_exports": 6,
+                     "candidate_exports_verified": 6, "numerical_recoveries": 0,
+                     "outcome": "6/6 exports verified; 0/6 numerical recoveries"},
+        "lost_candidate_screen": lost_output,
         "runs": runs,
         "component_analysis": component_results,
     }

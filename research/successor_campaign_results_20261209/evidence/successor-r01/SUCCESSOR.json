@@ -1,0 +1,79 @@
+{
+  "admission_policy_sha256": "054eb1bab709f72a251704bf25c77ec0c7ca85631a47d91778883d355bcc6904",
+  "event": "successor_campaign_admitted",
+  "event_index": 16,
+  "event_sha256": "0ca8f6e9c15f60e576e294fd99e03a995f1e040082a7f23cf7dd45f3195d5970",
+  "predecessor_event_chain_head": "b48463e4850eae338ab4633ffcf667785a3bdab7c882d51d37529bed520b4fd4",
+  "predecessor_protocol_sha256": "818773a460b83fce57baea8efd856b517dcd6b474957a3ede5e2dd0dc23d2517",
+  "previous_hash": "b48463e4850eae338ab4633ffcf667785a3bdab7c882d51d37529bed520b4fd4",
+  "prior_invocation_cap": 13,
+  "proposal_sha256": "63b106368a71ee37ec80bca090f8e9f3e621e8d29a69a4b1c5dc6325d38e1653",
+  "receipt_bindings": [
+    {
+      "charged_cpu_seconds": 120.0,
+      "charged_wall_seconds": 120.0,
+      "invocation_id": "000005-fd3d13271ec34687a6390a3f77f397e4",
+      "receipt_sha256": "25dfe9412f805f637efd490aa44f1ff790c70b4d23078fdbdda799751dc290a4",
+      "run_id": "feynman_I_12_11-202612061",
+      "stage_id": "runner",
+      "status": "supervisor_cpu_limit"
+    },
+    {
+      "charged_cpu_seconds": 120.0,
+      "charged_wall_seconds": 120.0,
+      "invocation_id": "000006-aa000d9384e644049d69cf4a7706c624",
+      "receipt_sha256": "a7357cddadf3f2b813fad6813bfbd7bc915d7b906164c99d4220bf3e0005986b",
+      "run_id": "feynman_I_12_11-202612062",
+      "stage_id": "runner",
+      "status": "supervisor_cpu_limit"
+    },
+    {
+      "charged_cpu_seconds": 120.0,
+      "charged_wall_seconds": 120.0,
+      "invocation_id": "000007-52bb14a4352d47ad92f002e484bc5b4e",
+      "receipt_sha256": "a199b2e6feb7f8a9a7fba05fbe761c9ee35234649b03827db3ced3cc574f5759",
+      "run_id": "feynman_I_12_11-202612063",
+      "stage_id": "runner",
+      "status": "supervisor_cpu_limit"
+    },
+    {
+      "charged_cpu_seconds": 120.0,
+      "charged_wall_seconds": 120.0,
+      "invocation_id": "000002-89df3c2f2b9e49b1807068fae566fd9d",
+      "receipt_sha256": "2946776b01eab2b05bc36ff2faa7e2fb2974da1d7ba82bdc70a47fe489844dee",
+      "run_id": "feynman_I_13_12-202612061",
+      "stage_id": "runner",
+      "status": "supervisor_cpu_limit"
+    },
+    {
+      "charged_cpu_seconds": 120.0,
+      "charged_wall_seconds": 120.0,
+      "invocation_id": "000003-101f3f0d1a054cf8a25ed956cb881656",
+      "receipt_sha256": "1582c6cc330d14717ee263cfa15b63808d8ae6096e7bff76bcf54cbf1f2986c3",
+      "run_id": "feynman_I_13_12-202612062",
+      "stage_id": "runner",
+      "status": "supervisor_cpu_limit"
+    },
+    {
+      "charged_cpu_seconds": 120.0,
+      "charged_wall_seconds": 120.0,
+      "invocation_id": "000004-56ff9df2147c4e85bedcd8493ad7b46b",
+      "receipt_sha256": "5453663b4a0aeb15eaa90daef486e22f31b6f25b0e6649fe42488e334907b552",
+      "run_id": "feynman_I_13_12-202612063",
+      "stage_id": "runner",
+      "status": "supervisor_cpu_limit"
+    },
+    {
+      "charged_cpu_seconds": 3.270748,
+      "charged_wall_seconds": 3.457821400021203,
+      "invocation_id": "000001-7377dc977bfa49ef98a04e38196b0842",
+      "receipt_sha256": "61555147a48479b2eeecdd64d6a755a2c03779c721b871244f981c086e6b7914",
+      "run_id": "preflight-runner",
+      "stage_id": "runner",
+      "status": "nonzero_exit"
+    }
+  ],
+  "successor_invocation_cap": 16,
+  "successor_program_dir": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01",
+  "successor_protocol_sha256": "8b58a85640f382a8d81d926ff84d3ef94a551367b830bdf3d628ddc412bf2246"
+}

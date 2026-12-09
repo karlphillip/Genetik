@@ -1,0 +1,78 @@
+{
+  "command": [
+    "/usr/bin/taskset",
+    "-c",
+    "0",
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/revision_02/source/bounded_stage.py",
+    "runner",
+    "--manifest",
+    "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01/inputs/config-feynman_I_13_12-202612062.json",
+    "--output",
+    "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01/runs/feynman_I_13_12-202612062/outputs/candidate_outputs.json"
+  ],
+  "executable_sha256": "ddd2f16366b29b9887de9185059ceb085fa3fd3952a685047255bca02d6b5c25",
+  "input_slot_hashes": {
+    "run_manifest": "48770a13895aada2c6a04369c0db7bc2ff9fca3605e9451db0afe39fec4297b2"
+  },
+  "input_slot_paths": {
+    "run_manifest": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01/inputs/config-feynman_I_13_12-202612062.json"
+  },
+  "invocation_id": "000009-be0485d88ad44845bc9a420233924d24",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 117,
+    "max_file_bytes": 1073741824,
+    "max_invocations": 9,
+    "max_output_bytes": 16777216,
+    "max_stdin_bytes": 65536,
+    "max_total_cpu_seconds": 971,
+    "max_total_wall_seconds": 1029,
+    "max_wall_seconds": 180
+  },
+  "max_supervisor_cpu_seconds": 8.0,
+  "output_slot_paths": {
+    "candidate_outputs": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01/runs/feynman_I_13_12-202612062/outputs/candidate_outputs.json"
+  },
+  "phase_id": "campaign",
+  "protocol_sha256": "8b58a85640f382a8d81d926ff84d3ef94a551367b830bdf3d628ddc412bf2246",
+  "reserved_at_unix_ns": 1796831718928026369,
+  "run_id": "feynman_I_13_12-202612062",
+  "runtime_files": [
+    {
+      "path": "/usr/bin/python3.12",
+      "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/search_adapter-qualified-r02",
+      "sha256": "66a84703a4e16c4d5a23398128844bcfff5e412acaeb18c06d9490bccd9b1a0f"
+    },
+    {
+      "path": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+      "sha256": "6e3cc56b98887cb3cc2a9fe78b6dd4610184aa27bd05d592cb287db93e82d494"
+    },
+    {
+      "path": "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+      "sha256": "f53b44564070acc56dcae4af78869a7c1338a9a818b1a71015afd388f23c66bd"
+    },
+    {
+      "path": "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1",
+      "sha256": "f2d3ad2bf0b61f6bc944cc37d7b6ab7f88d2582b41ff989ca164803f56cc5f20"
+    },
+    {
+      "path": "/usr/lib/aarch64-linux-gnu/libm.so.6",
+      "sha256": "24be585ff27080ba6301d8b3e1c92a54a3832829a9efde744cad4b876a73681a"
+    },
+    {
+      "path": "/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33",
+      "sha256": "6e3112d35cfc86db7ee85b27e1746f67408e2837ff8628b46386c3eabd5682a4"
+    },
+    {
+      "path": "/usr/lib/aarch64-linux-gnu/libz.so.1.3",
+      "sha256": "170380b4e7ab28ec86eb090b48df90f84089392cb72fecd5067e5b7a4dc5239f"
+    }
+  ],
+  "stage_id": "runner",
+  "stdin_artifact": null,
+  "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

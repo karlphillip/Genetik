@@ -1,0 +1,99 @@
+{
+  "charged_cpu_seconds": 120.0,
+  "charged_wall_seconds": 120.0,
+  "command": [
+    "/usr/bin/taskset",
+    "-c",
+    "0",
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/revision_02/source/bounded_stage.py",
+    "runner",
+    "--manifest",
+    "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/plan/run-configs/feynman_I_13_12-202612061.json",
+    "--output",
+    "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/continuation-r02/runs/feynman_I_13_12-202612061/outputs/candidate_outputs.json"
+  ],
+  "completed_at_unix_ns": 1796653767947594147,
+  "cpu_seconds": null,
+  "executable_sha256": "ddd2f16366b29b9887de9185059ceb085fa3fd3952a685047255bca02d6b5c25",
+  "harness_diagnostic": "isolated supervisor failed before writing a complete result",
+  "input_slot_hashes": {
+    "run_manifest": "5c80c008a40af12451306cb5b7bf17dcdb1fec3ba985dce039316c400643537f"
+  },
+  "input_slot_paths": {
+    "run_manifest": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/research/missed_law_search_diagnosis_20261206/plan/run-configs/feynman_I_13_12-202612061.json"
+  },
+  "invocation_id": "000002-89df3c2f2b9e49b1807068fae566fd9d",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 117,
+    "max_file_bytes": 1073741824,
+    "max_invocations": 9,
+    "max_output_bytes": 16777216,
+    "max_stdin_bytes": 65536,
+    "max_total_cpu_seconds": 926,
+    "max_total_wall_seconds": 1029,
+    "max_wall_seconds": 180
+  },
+  "max_supervisor_cpu_seconds": 3.0,
+  "output_slot_paths": {
+    "candidate_outputs": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/continuation-r02/runs/feynman_I_13_12-202612061/outputs/candidate_outputs.json"
+  },
+  "output_slots": {},
+  "peak_rss_bytes": null,
+  "phase_id": "campaign",
+  "process_group_rss_available": false,
+  "protocol_sha256": "818773a460b83fce57baea8efd856b517dcd6b474957a3ede5e2dd0dc23d2517",
+  "reserved_at_unix_ns": 1796653714735809041,
+  "returncode": -24,
+  "run_id": "feynman_I_13_12-202612061",
+  "runtime_files": [
+    {
+      "path": "/usr/bin/python3.12",
+      "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/search_adapter-qualified-r02",
+      "sha256": "66a84703a4e16c4d5a23398128844bcfff5e412acaeb18c06d9490bccd9b1a0f"
+    },
+    {
+      "path": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+      "sha256": "6e3cc56b98887cb3cc2a9fe78b6dd4610184aa27bd05d592cb287db93e82d494"
+    },
+    {
+      "path": "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+      "sha256": "f53b44564070acc56dcae4af78869a7c1338a9a818b1a71015afd388f23c66bd"
+    },
+    {
+      "path": "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1",
+      "sha256": "f2d3ad2bf0b61f6bc944cc37d7b6ab7f88d2582b41ff989ca164803f56cc5f20"
+    },
+    {
+      "path": "/usr/lib/aarch64-linux-gnu/libm.so.6",
+      "sha256": "24be585ff27080ba6301d8b3e1c92a54a3832829a9efde744cad4b876a73681a"
+    },
+    {
+      "path": "/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33",
+      "sha256": "6e3112d35cfc86db7ee85b27e1746f67408e2837ff8628b46386c3eabd5682a4"
+    },
+    {
+      "path": "/usr/lib/aarch64-linux-gnu/libz.so.1.3",
+      "sha256": "170380b4e7ab28ec86eb090b48df90f84089392cb72fecd5067e5b7a4dc5239f"
+    }
+  ],
+  "stage_id": "runner",
+  "status": "supervisor_cpu_limit",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdin_artifact": null,
+  "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "supervisor_cpu_seconds": null,
+  "supervisor_wall_seconds": null,
+  "target_cpu_seconds": null,
+  "target_wall_seconds": null,
+  "wall_seconds": 53.202985767042264,
+  "worker_process_tree_cpu_seconds": 3.014554,
+  "worker_process_tree_peak_rss_bytes": 55304192
+}

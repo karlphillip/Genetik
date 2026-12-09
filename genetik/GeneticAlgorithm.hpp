@@ -4,7 +4,9 @@
 #include <algorithm>
 #include <exception>
 #include <limits>
+#include <string>
 #include <stdexcept>
+#include <string_view>
 #include <vector>
 
 // One evolve() call is one bounded generation; callers own the stopping policy.
@@ -37,7 +39,11 @@ public:
             if (elites_ >= snapshot->size()) throw std::invalid_argument("elite count must be smaller than population");
             std::vector<C> next;
             next.reserve(snapshot->size());
-            struct AuditedOffspring { bool left; bool singleLegal; };
+            struct AuditedOffspring {
+                bool left, inserted, produced, singleLegal;
+                std::uint64_t tag;
+                std::string crossedText, offspringText;
+            };
             std::vector<AuditedOffspring> auditedOffspring;
             if constexpr(requires { variation_.recordsCrossoverAttribution(); })
                 if (variation_.recordsCrossoverAttribution()) auditedOffspring.reserve(snapshot->size());
@@ -67,45 +73,50 @@ public:
                         singleLegalB=variation_.lastCrossoverWasSingleLegal(false);
                     }
                 auto mutatedA=mutation(a);
-                if constexpr(requires { variation_.recordOffspring(a,mutatedA,true,true,true,true); })
+                if constexpr(requires { variation_.recordOffspring(std::string_view{},std::string_view{},true,true,true,true,true); mutatedA.setCrossoverAuditTag(std::uint64_t{}); })
                     if(variation_.recordsCrossoverAttribution()) {
-                        variation_.recordOffspring(a,mutatedA,true,true,producedA,singleLegalA);
-                        auditedOffspring.push_back({true,singleLegalA});
+                        const auto tag=producedA?static_cast<std::uint64_t>(auditedOffspring.size()+1):0;
+                        mutatedA.setCrossoverAuditTag(tag);
+                        auditedOffspring.push_back({true,true,producedA,singleLegalA,tag,a.text(),mutatedA.text()});
                     }
                 next.push_back(std::move(mutatedA));
                 if constexpr(requires {variation_.markOffspring(next.back(),father);}) variation_.markOffspring(next.back(),father);
                 if (next.size() < snapshot->size()) {
                     auto mutatedB=mutation(b);
-                    if constexpr(requires { variation_.recordOffspring(b,mutatedB,false,true,true,true); })
+                    if constexpr(requires { variation_.recordOffspring(std::string_view{},std::string_view{},false,true,true,true,true); mutatedB.setCrossoverAuditTag(std::uint64_t{}); })
                         if(variation_.recordsCrossoverAttribution()) {
-                            variation_.recordOffspring(b,mutatedB,false,true,producedB,singleLegalB);
-                            auditedOffspring.push_back({false,singleLegalB});
+                            const auto tag=producedB?static_cast<std::uint64_t>(auditedOffspring.size()+1):0;
+                            mutatedB.setCrossoverAuditTag(tag);
+                            auditedOffspring.push_back({false,true,producedB,singleLegalB,tag,b.text(),mutatedB.text()});
                         }
                     next.push_back(std::move(mutatedB));
                     if constexpr(requires {variation_.markOffspring(next.back(),mother);}) variation_.markOffspring(next.back(),mother);
                 } else {
-                    if constexpr(requires { variation_.recordOffspring(b,b,false,false,false,false); })
+                    if constexpr(requires { variation_.recordOffspring(std::string_view{},std::string_view{},false,false,false,false,false); })
                         if(variation_.recordsCrossoverAttribution())
-                            variation_.recordOffspring(b,b,false,false,producedB,singleLegalB);
+                            auditedOffspring.push_back({false,false,producedB,singleLegalB,0,b.text(),b.text()});
                 }
             }
             outcome_ = population.publishGeneration(std::move(next));
-            if (outcome_ == GenerationOutcome::Committed) {
-                ++this->_evolutions;
-                if constexpr(requires { variation_.recordOffspringScored(true,true,true,0.0,0.0); })
-                    if(variation_.recordsCrossoverAttribution()) {
-                        const auto& committed=population.selectionView();
-                        for(std::size_t i=0;i<auditedOffspring.size();++i) {
-                            const auto& candidate=committed[elites_+i];
-                            const bool valid=candidate.fitnessState()==FitnessState::Valid;
-                            const bool scored=candidate.fitnessState()!=FitnessState::Unevaluated;
-                            variation_.recordOffspringScored(auditedOffspring[i].left,scored,
-                                auditedOffspring[i].singleLegal,
-                                valid?candidate.fitness():std::numeric_limits<double>::infinity(),
-                                parentGenerationBest);
-                        }
+            if (outcome_ == GenerationOutcome::Committed) ++this->_evolutions;
+            if constexpr(requires { variation_.recordOffspringScored(true,true,true,0.0,0.0); })
+                if(variation_.recordsCrossoverAttribution()) {
+                    const auto* committed=outcome_==GenerationOutcome::Committed ?
+                        &population.selectionView() : nullptr;
+                    for(const auto& record:auditedOffspring) {
+                        const C* candidate=nullptr;
+                        if constexpr(requires(const C& value) { value.crossoverAuditTag(); })
+                            if(committed&&record.tag!=0)for(const auto& member:*committed)
+                                if(member.crossoverAuditTag()==record.tag){candidate=&member;break;}
+                        const bool scored=candidate&&candidate->fitnessState()!=FitnessState::Unevaluated;
+                        const bool valid=scored&&candidate->fitnessState()==FitnessState::Valid;
+                        variation_.recordOffspring(record.crossedText,record.offspringText,
+                            record.left,record.inserted,committed!=nullptr,record.produced,record.singleLegal);
+                        variation_.recordOffspringScored(record.left,scored&&record.inserted&&record.produced,
+                            record.singleLegal,valid?candidate->fitness():std::numeric_limits<double>::infinity(),
+                            parentGenerationBest);
                     }
-            }
+                }
             return outcome_;
         } catch (...) {
             outcome_ = GenerationOutcome::OperationalFailure;

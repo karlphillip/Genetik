@@ -2,6 +2,7 @@
 #include "Regression.hpp"
 #include <random>
 #include <cstdint>
+#include <string_view>
 
 struct ExpressionGrammar {
     std::vector<ExpressionKind> operators{ExpressionKind::Add, ExpressionKind::Subtract, ExpressionKind::Multiply};
@@ -267,7 +268,7 @@ public:
         if(!problem_)throw std::invalid_argument("expression problem required");
         genetik_detail::validateExpressionGrammar(problem_->dimensions(),problem_->limits(),grammar_);
     }
-    void markElite(ExpressionCandidate& candidate) const {candidate.setPreparationOrigin(PreparationOrigin::Elite);}
+    void markElite(ExpressionCandidate& candidate) const {candidate.setPreparationOrigin(PreparationOrigin::Elite);candidate.setCrossoverAuditTag(0);}
     void markOffspring(ExpressionCandidate& candidate,const ExpressionCandidate& parent) const {
         candidate.setPreparationOrigin(candidate.expression().sameRepresentation(parent.expression()) ?
             PreparationOrigin::UnchangedOffspring:PreparationOrigin::ChangedOffspring);
@@ -277,15 +278,16 @@ public:
     bool recordsCrossoverAttribution() const noexcept { return grammar_.recordCrossoverAttribution; }
     bool lastCrossoverProduced(bool left) const noexcept { return left ? lastLeftProduced_ : lastRightProduced_; }
     bool lastCrossoverWasSingleLegal(bool left) const noexcept { return left ? lastLeftSingleLegal_ : lastRightSingleLegal_; }
-    void recordOffspring(const ExpressionCandidate& crossed, const ExpressionCandidate& offspring,
-                         bool left, bool inserted, bool produced, bool singleLegal) {
+    void recordOffspring(std::string_view crossed, std::string_view offspring,
+                         bool left, bool slotUsed, bool committed, bool produced, bool singleLegal) {
         if (!grammar_.recordCrossoverAttribution) return;
-        count(left ? attribution_.leftInserted : attribution_.rightInserted, inserted);
+        const bool childInserted=slotUsed&&committed&&produced;
+        count(left ? attribution_.leftInserted : attribution_.rightInserted, childInserted);
         count(left ? attribution_.leftLegalChildOffered : attribution_.rightLegalChildOffered, produced);
-        count(left ? attribution_.leftProduced : attribution_.rightProduced, inserted && produced);
+        count(left ? attribution_.leftProduced : attribution_.rightProduced, produced);
         count(left ? attribution_.leftMutationChanged : attribution_.rightMutationChanged,
-              inserted && crossed.text()!=offspring.text());
-        count(attribution_.singleLegalRetained,inserted&&produced&&singleLegal);
+              slotUsed && crossed!=offspring);
+        count(attribution_.singleLegalRetained,childInserted&&singleLegal);
     }
     void recordOffspringScored(bool left, bool scored, bool singleLegal,
                                double score, double parentBest) {

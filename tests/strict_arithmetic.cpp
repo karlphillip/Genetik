@@ -226,6 +226,77 @@ static void singleLegalCrossoverContracts() {
     check(sawLeftOnly,"left-only legal proposal is retained");
     check(sawRightOnly,"right-only legal proposal is retained");
     check(sawBoth,"both-legal proposal preserves both directions");
+
+    // Exercise a one-sided event through selection, mutation, population scoring,
+    // and post-score ranking. The tagged legal child must receive credit from its
+    // own score even when ranking reverses its insertion slot.
+    bool sawReorderedScoredSingle=false;
+    std::size_t auditFatherIndex=0,auditMotherIndex=0,auditChildPosition=0;
+    unsigned auditSeed=0;
+    double auditChildScore=0,auditParentBest=0;
+    bool auditLeft=false;
+    std::string auditFatherText,auditMotherText,auditChildText;
+    const std::vector<std::array<double,3>> auditTargets{{1,1,1},{2,2,2},{0,0,0},
+        {1,2,3},{2,4,6},{-1,-1,-1},{1,4,9},{0,1,2}};
+    for(const auto& labels:auditTargets)for(std::size_t fi=0;fi<fixtures.size();++fi)
+      for(std::size_t mi=0;mi<fixtures.size();++mi)
+        for(unsigned seed=0;seed<256&&!sawReorderedScoredSingle;++seed) {
+            const auto& fexpr=fixtures[fi];const auto& mexpr=fixtures[mi];
+            auto auditProblem=RegressionProblem::create(
+                {{{1},labels[0]},{{2},labels[1]},{{3},labels[2]}},{7,4,8});
+            ExpressionCandidate father(fexpr,auditProblem),mother(mexpr,auditProblem);
+            RandomContext auditRandom(seed);
+            Population<ExpressionCandidate,RegressionOrdering> auditPopulation(
+                std::vector<ExpressionCandidate>{father,mother},auditRandom,ObjectiveDirection::Minimize);
+            const double parentBest=auditPopulation.bestCreature().fitness();
+            ExpressionGrammar auditGrammar; auditGrammar.proposalLimit=1;
+            auditGrammar.retainSingleLegalCrossoverChild=true;
+            auditGrammar.recordCrossoverAttribution=true;
+            ExpressionVariation auditVariation(auditProblem,auditGrammar);
+            GeneticAlgorithm<decltype(auditPopulation),ExpressionCandidate,ExpressionVariation>
+                auditGA(1.0f,1.0f,auditRandom,std::move(auditVariation),0);
+            check(auditGA.evolve(auditPopulation)==GenerationOutcome::Committed,
+                  "one-sided attribution generation commits");
+            const auto& audit=auditGA.variation().crossoverAttribution();
+            if(audit.singleLegalScored!=1)continue;
+            const auto& ranked=auditPopulation.selectionView();
+            std::size_t childPosition=ranked.size();
+            for(std::size_t i=0;i<ranked.size();++i)
+                if(ranked[i].crossoverAuditTag()!=0)childPosition=i;
+            check(childPosition<ranked.size(),"scored one-sided child tag survives ranking");
+            const bool left=audit.leftScored==1;
+            check((left?audit.rightScored:audit.leftScored)==0,
+                  "only the legal crossover direction is scored as a crossover child");
+            if((left?audit.leftMutationChanged:audit.rightMutationChanged)==0)continue;
+            const bool actuallyBeatsParentBest=ranked[childPosition].fitness()<parentBest;
+            const auto insertionSlot=left?std::size_t{0}:std::size_t{1};
+            const bool incorrectlyMappedBeatsParentBest=ranked[insertionSlot].fitness()<parentBest;
+            if(actuallyBeatsParentBest==incorrectlyMappedBeatsParentBest)continue;
+            check((audit.singleLegalBeatParentBest==1)==actuallyBeatsParentBest,
+                  "one-sided improvement credit uses the mutated child's own score and parent-generation best");
+            if(childPosition!=insertionSlot) {
+                sawReorderedScoredSingle=true;auditFatherIndex=fi;auditMotherIndex=mi;
+                auditChildPosition=childPosition;auditSeed=seed;
+                auditChildScore=ranked[childPosition].fitness();auditParentBest=parentBest;
+                auditLeft=left;
+                auditFatherText=fexpr.toString();auditMotherText=mexpr.toString();
+                auditChildText=ranked[childPosition].text();
+            }
+        }
+    check(sawReorderedScoredSingle,
+          "deterministic one-sided scored child is credited correctly after ranking reverses insertion order");
+    std::cout<<"one_sided_reordered_fixture="<<auditFatherIndex<<','<<auditMotherIndex
+             <<" seed="<<auditSeed<<" ranked_slot="<<auditChildPosition
+             <<" child_mse="<<auditChildScore<<" parent_best_mse="<<auditParentBest
+             <<" direction="<<(auditLeft?"left":"right")
+             <<" father="<<auditFatherText<<" mother="<<auditMotherText
+             <<" child="<<auditChildText<<'\n';
+    ExpressionCandidate fittedCandidate(x,bounded);
+    fittedCandidate.setCrossoverAuditTag(77);
+    fittedCandidate.replaceExpression(large);
+    check(fittedCandidate.crossoverAuditTag()==77,
+          "candidate attribution follows expression replacement during preparation/fitting");
+
     // Both parents are intentionally outside an opt-in Pow grammar's
     // constant-exponent restriction. A one-proposal budget must reject both
     // resulting children and return both parents unchanged.
@@ -273,15 +344,20 @@ static void singleLegalCrossoverContracts() {
     // Exercise the real GA tail: a one-member next generation inserts and scores
     // child A only; child B cannot consume another candidate evaluation.
     RandomContext oneSlotRandom(17);
-    ExpressionCandidate only(large,bounded);
+    ExpressionCandidate only(x,bounded);
     Population<ExpressionCandidate,RegressionOrdering> oneSlotPopulation(
         std::vector<ExpressionCandidate>{only},oneSlotRandom,ObjectiveDirection::Minimize);
-    ExpressionVariation oneSlotVariation(bounded,[] { ExpressionGrammar g; g.retainSingleLegalCrossoverChild=true; return g; }());
+    ExpressionVariation oneSlotVariation(bounded,[] { ExpressionGrammar g; g.retainSingleLegalCrossoverChild=true; g.recordCrossoverAttribution=true; return g; }());
     GeneticAlgorithm<decltype(oneSlotPopulation),ExpressionCandidate,ExpressionVariation>
         oneSlotGA(1.0f,0.0f,oneSlotRandom,std::move(oneSlotVariation),0);
     check(oneSlotGA.evolve(oneSlotPopulation)==GenerationOutcome::Committed&&
           oneSlotRandom.evaluationAttempts()==2&&oneSlotPopulation.creatures()->size()==1,
           "one-slot population inserts and scores only one crossover child");
+    const auto& oneSlotAttribution=oneSlotGA.variation().crossoverAttribution();
+    check(oneSlotAttribution.leftInserted==1&&oneSlotAttribution.leftScored==1&&
+          oneSlotAttribution.rightProduced==1&&oneSlotAttribution.rightInserted==0&&
+          oneSlotAttribution.rightScored==0,
+          "unused final-slot direction is offered but not inserted or scored");
 
     auto attributedProblem=RegressionProblem::create(
         {{{1},1.234},{{2},2.345},{{3},3.456}}, {31,6,8});

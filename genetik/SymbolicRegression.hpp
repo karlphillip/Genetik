@@ -98,7 +98,6 @@ struct SymbolicRegressionResult {
     std::optional<std::uint64_t> bestGeneration;
     std::uint64_t attemptedGenerations = 0, publishedGenerations = 0, candidateEvaluations = 0;
     VariationStatistics variation;
-    ExpressionCrossoverAttribution crossoverAttribution;
     TrainingWork trainingWork;
     RegressionSupplementalWork supplementalWork;
     LMWork optimizerWork;
@@ -126,6 +125,8 @@ struct SymbolicRegressionResult {
     ParetoSelectionWork paretoWork;
     std::vector<SymbolicParetoPoint> paretoFrontier;
     RankAwareFallbackStatistics rankAwareFallbackWork;
+    // Appended to preserve positional aggregate initialization of historical fields.
+    ExpressionCrossoverAttribution crossoverAttribution;
 };
 
 // A frozen, already-scored scalar MSE model. Construct these from the incumbent

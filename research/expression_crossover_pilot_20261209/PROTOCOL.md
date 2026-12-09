@@ -101,8 +101,9 @@ score. Define improvement as strictly lower MSE beyond exact floating-point
 equality; tie is not improvement.
 
 Freeze each arm's final training-selected winner before held-out scoring.
-Report held-out normalized RMSE and recovery at `1e-6`, plus paired task/seed
-outcomes. Never use held-out scores to select an equation or tune settings.
+Report held-out NRMSE as `sqrt(heldout MSE) / max(1, training-target RMS)`;
+recovery means NRMSE `<= 1e-6`. Show paired task/seed outcomes. Never use
+held-out scores to select an equation or tune settings.
 
 ## Decision rule
 

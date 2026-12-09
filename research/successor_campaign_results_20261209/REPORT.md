@@ -54,22 +54,28 @@ Selected-winner counterexamples are saved in `outputs/lost-candidate-screen.json
 
 ## Snapshot coverage and generation accounting
 
-Coverage is derived from generation snapshots and `snapshot-commits.jsonl`, reconciled against exported `attempted_generations` and `published_generations`. Every run has contiguous snapshots from generation zero and a durable commit record for each saved generation. The exports report one fewer published generation than attempted generations, while the last snapshot is still durable. Snapshot persistence and publication counters are separate observations.
+Coverage is derived from the actual generation IDs in `snapshots.jsonl` and `snapshot-commits.jsonl`, then checked against exported `attempted_generations` and `published_generations`. Generation 0 is the initial snapshot. A generation whose ID equals `published_generations` is published; only a generation greater than that value is an unpublished attempt. Thus the usual `published_generations = attempted_generations - 1` means the final attempted generation was unpublished, even though its earlier published snapshots and commits remain durable.
 
-| Task | Seed | Snapshot range | Generation snapshots | Durable commit records | Attempted | Published | Snapshots/attempts reconcile | Commit records match snapshots |
+| Task | Seed | Snapshot IDs | Snapshot count | Durable commit IDs | Attempted generation ID | Published through ID | Initial + published IDs reconcile | Commit IDs match snapshots |
 |---|---:|---|---:|---:|---:|---:|---|---|
-| I.13.12 | 202612061 | 0–59 | 60 | 60 | 60 | 59 | True | True |
-| I.13.12 | 202612062 | 0–40 | 41 | 41 | 41 | 40 | True | True |
-| I.13.12 | 202612063 | 0–43 | 44 | 44 | 44 | 43 | True | True |
-| I.12.11 | 202612061 | 0–51 | 52 | 52 | 52 | 51 | True | True |
-| I.12.11 | 202612062 | 0–47 | 48 | 48 | 48 | 47 | True | True |
-| I.12.11 | 202612063 | 0–51 | 52 | 52 | 52 | 51 | True | True |
+| I.13.12 | 202612061 | 0–59 | 60 | 0–59 | 60 | 59 | True | True |
+| I.13.12 | 202612062 | 0–40 | 41 | 0–40 | 41 | 40 | True | True |
+| I.13.12 | 202612063 | 0–43 | 44 | 0–43 | 44 | 43 | True | True |
+| I.12.11 | 202612061 | 0–51 | 52 | 0–51 | 52 | 51 | True | True |
+| I.12.11 | 202612062 | 0–47 | 48 | 0–47 | 48 | 47 | True | True |
+| I.12.11 | 202612063 | 0–51 | 52 | 0–51 | 52 | 51 | True | True |
 
-### Requested trace checkpoints
+### Checkpoint comparison against exported winners
 
-For `feynman_I_12_11-202612062`, sequence 5272 is generation 41 at 87.554081 s; its before/after training MSE is 31,745.456051355894. The generation-41 snapshot is durably committed, contains the same after-fit equation once, and does not select it as leader. The export records 48 attempted and 47 published generations, placing generation 41 within the published counter range. The saved bytes therefore do not support describing sequence 5272 as belonging to an unpublished generation. The final captured generation is 47, with a durable snapshot/commit but one fewer published count than attempted.
+The generated `results.json` stores these checkpoints under their complete run IDs, with trace sequence, snapshot ID, durable commit ID, exported winner training MSE, and the MSE difference. The checkpoints below are separate observations from separate tasks.
 
-For `feynman_I_12_11-202612063`, sequence 6485 is generation 50 at 103.337007 s; training MSE changes from 623.5842918315844 before fit to 619.1812759431002 after fit. Generation 50 is within the export’s 51 published generations; its snapshot and commit are present, and the same after-fit equation occurs once among candidates but is not the generation leader.
+| Full run ID / task | Sequence | Generation | After-fit MSE | Exported winner MSE | After-fit minus winner | Snapshot / durable commit | Classification |
+|---|---:|---:|---:|---:|---:|---|---|
+| `feynman_I_13_12-202612062` / I.13.12 | 5272 | 41 | 24.5627038105 | 24.9398477057 | -0.3771438951 | generation 41 absent from snapshots and commit records | unpublished attempt; published through generation 40 |
+| `feynman_I_12_11-202612062` / I.12.11 | 5272 | 41 | 31,745.4560513559 | 60.6900000209 | +31,684.7660513350 | snapshot and durable commit generation 41; equation occurs once among candidates, not leader | published; counter is 47 |
+| `feynman_I_12_11-202612063` / I.12.11 | 6485 | 50 | 619.1812759431 | 21.3302653992 | +597.8510105439 | snapshot and durable commit generation 50; equation occurs once among candidates, not leader | published; counter is 51 |
+
+For `feynman_I_13_12-202612062`, the trace at sequence 5272 records a completed fit at 108.685896 s. Its after-fit MSE is lower than the exported winner's training MSE, but generation 41 exceeds `published_generations = 40`; there is no generation-41 snapshot or durable commit. It was an unpublished attempt, not a retained or selected winner. For `feynman_I_12_11-202612062`, sequence 5272 at 87.554081 s has identical before/after training MSE 31,745.456051355894. Its generation-41 snapshot and commit are present and it is within the published counter. For `feynman_I_12_11-202612063`, sequence 6485 at 103.337007 s improves its training MSE from 623.5842918315844 to 619.1812759431002; generation 50 is within the published counter. Both I.12.11 checkpoint equations occur once among that generation's candidates, not as the generation leader.
 
 ## Selected equations and resource charges
 
@@ -143,4 +149,4 @@ Trace sequences are contiguous from 0 to the final saved sequence for all six ru
 
 The `evidence/successor-r01/` tree is a byte-for-byte review copy of the admitted successor package’s program/admission records, six run receipts and reservations, candidate exports, traces, snapshots, commit records, latest snapshots, and verifier/scorer/aggregator receipts and outputs. `evidence/predecessor-receipts/` contains the seven predecessor receipt JSON files bound by the admission record. The portable `outputs/CANDIDATE_EXPORTS.SHA256` verifies the six frozen exports using paths relative to the evidence directory. The original runtime package remains at `/home/karlphillip/workspaces/Genetik-missed-law-search-diagnosis-20261206/out/missed-law-search-diagnosis-20261206/successor-r01`. The historical worktree remains pinned at `43a2d99b99188d7a3f78c12a50b1c9a25344ff5e`.
 
-`outputs/results.json` contains the six-slot scorecard, equations, resource charges, symbolic/domain status, lost-candidate screen, and trace-only component records. From a clean checkout, run `python3 -B research/successor_campaign_results_20261209/source/analyze_successor_campaign.py --package-dir research/successor_campaign_results_20261209/evidence/successor-r01 --output-dir research/successor_campaign_results_20261209/outputs`. It regenerates the score JSON and screen from the saved package and frozen scoring source, while preserving the previously archived revision-04 trace-component findings and refreshing their snapshot-coverage fields. `source/screen_saved_observations.py` implements the lost-candidate and complete-law scan. `EVIDENCE.SHA256` binds the report, analysis sources, score outputs, and copied package evidence.
+`outputs/results.json` contains the six-slot scorecard, equations, resource charges, symbolic/domain status, lost-candidate screen, trace-only component records, and full-run-ID checkpoint comparisons. The archived revision-04 component results are an explicit checksum-pinned input at `evidence/archived-trace-components.json`, distinct from generated output. From a clean checkout, create an empty output directory and run `python3 -B research/successor_campaign_results_20261209/source/analyze_successor_campaign.py --package-dir research/successor_campaign_results_20261209/evidence/successor-r01 --component-input research/successor_campaign_results_20261209/evidence/archived-trace-components.json --output-dir /tmp/successor-results-empty`. The analyzer validates the archived input SHA-256, then regenerates `results.json`, `lost-candidate-screen.json`, and `trace-components.json` from that input and the saved package. `source/screen_saved_observations.py` implements the lost-candidate, checkpoint, generation-classification, and complete-law scan. `EVIDENCE.SHA256` binds the report, analysis sources, pinned component input, score outputs, and copied package evidence.

@@ -158,6 +158,21 @@ def scorer_divisor_check(node, task, scorer):
     return not reasons, reasons
 
 
+def generation_classification(generation, published_generations, attempted_generations):
+    """Classify generation IDs; generation zero is the initial snapshot."""
+    if not isinstance(generation, int) or generation < 0:
+        return "unknown"
+    if not isinstance(published_generations, int) or not isinstance(attempted_generations, int):
+        return "unknown"
+    if generation == 0:
+        return "initial_snapshot"
+    if generation <= published_generations:
+        return "published"
+    if generation <= attempted_generations:
+        return "unpublished_attempt"
+    return "unknown"
+
+
 def screen_run(package, run_id, scorer, whole_law_check):
     task, seed_text = run_id.rsplit("-", 1)
     seed = int(seed_text)
@@ -226,10 +241,28 @@ def screen_run(package, run_id, scorer, whole_law_check):
         "commit_generation_last": max(commit_gens) if commit_gens else None,
         "exported_attempted_generations": work.get("attempted_generations"),
         "exported_published_generations": work.get("published_generations"),
-        "attempted_counter_reconciles_to_snapshots": work.get("attempted_generations") == len(snapshot_gens),
-        "published_counter_reconciles_to_durable_generations": work.get("published_generations") == max(0, len(snapshot_gens) - 1),
-        "last_attempted_generation_is_unpublished": bool(snapshot_gens) and
-            work.get("published_generations") == max(0, len(snapshot_gens) - 1),
+        "durable_snapshots_match_initial_plus_published_ids": (
+            isinstance(work.get("published_generations"), int) and
+            snapshot_gens == list(range(work["published_generations"] + 1))),
+        "durable_commit_ids_match_snapshots": commit_gens == snapshot_gens,
+        "final_attempt_generation": work.get("attempted_generations"),
+        "final_attempt_is_unpublished": (
+            isinstance(work.get("attempted_generations"), int) and
+            isinstance(work.get("published_generations"), int) and
+            work["attempted_generations"] > work["published_generations"]),
+        "generation_zero_is_initial_snapshot": bool(snapshot_gens and min(snapshot_gens) == 0),
+        "last_published_generation": work.get("published_generations"),
+        "immediately_following_attempt_generation": (
+            work.get("published_generations") + 1
+            if isinstance(work.get("published_generations"), int) and
+            work.get("attempted_generations", 0) > work.get("published_generations", 0)
+            else None),
+        "last_published_generation_classification": generation_classification(
+            work.get("published_generations"), work.get("published_generations"),
+            work.get("attempted_generations")),
+        "following_attempt_classification": generation_classification(
+            work.get("published_generations", -1) + 1,
+            work.get("published_generations", -1), work.get("attempted_generations", -1)),
     }
     # A concrete, reproducible witness is retained for each frozen winner.
     candidate = json.load(open(run / "outputs/candidate_outputs.json"))[0]
@@ -256,7 +289,8 @@ def screen_run(package, run_id, scorer, whole_law_check):
     except Exception:
         witness = None
     key_trace_record = None
-    key_sequence = {"feynman_I_12_11-202612062": 5272,
+    key_sequence = {"feynman_I_13_12-202612062": 5272,
+                    "feynman_I_12_11-202612062": 5272,
                     "feynman_I_12_11-202612063": 6485}.get(run_id)
     if key_sequence is not None:
         trace_record = next(row for row in jsonl(run / "capture/trace.jsonl")
@@ -266,10 +300,16 @@ def screen_run(package, run_id, scorer, whole_law_check):
         matching_candidates = ([row for row in gen_snapshot.get("candidates", [])
                                 if row.get("equation") == trace_record.get("after_equation")]
                                if gen_snapshot else [])
+        published_generations = work.get("published_generations")
+        attempted_generations = work.get("attempted_generations")
+        after_mse = trace_record.get("after_training_mse")
+        winner_mse = candidate.get("training_mse")
+        gen = trace_record.get("generation")
         key_trace_record = {
-            "task_id": run_id,
+            "run_id": run_id,
+            "task_id": task,
             "sequence": key_sequence,
-            "generation": trace_record.get("generation"),
+            "generation": gen,
             "elapsed_seconds": trace_record.get("elapsed_seconds"),
             "fit_completed": trace_record.get("fit_completed"),
             "before_training_mse": trace_record.get("before_training_mse"),
@@ -280,9 +320,21 @@ def screen_run(package, run_id, scorer, whole_law_check):
             "after_equation_matching_snapshot_candidates": len(matching_candidates),
             "after_equation_is_snapshot_leader": bool(gen_snapshot and
                 gen_snapshot.get("best_equation") == trace_record.get("after_equation")),
-            "generation_counter_classification": (
-                "published" if trace_record.get("generation", 10**9) < work.get("published_generations", 0)
-                else "unpublished_or_unaccounted"),
+            "generation_snapshot_ids": ([{"run_id": run_id, "generation": gen}]
+                                         if gen_snapshot else []),
+            "generation_commit_ids": [
+                {"run_id": commit.get("run_id"), "generation": commit.get("generation")}
+                for commit in commits if commit.get("generation") == gen],
+            "exported_winner_training_mse": winner_mse,
+            "after_fit_minus_winner_training_mse": (
+                after_mse - winner_mse if isinstance(after_mse, (int, float)) and
+                isinstance(winner_mse, (int, float)) else None),
+            "generation_counter_classification": generation_classification(
+                gen, published_generations, attempted_generations),
+            "generation_snapshot_present": gen_snapshot is not None,
+            "durable_commit_present": bool(gen is not None and gen in commit_gens),
+            "published_generations_counter": published_generations,
+            "attempted_generations_counter": attempted_generations,
         }
     repeated_exact_records = len(signatures) - len(set(signatures))
     return {

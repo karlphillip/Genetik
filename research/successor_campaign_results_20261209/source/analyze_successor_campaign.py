@@ -3,10 +3,12 @@
 import argparse
 import importlib.util
 import json
+import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 STUDY = ROOT / "research/pmlb_external_discovery_20261206"
+ARCHIVED_COMPONENT_SHA256 = "a4fb2a19a24443f82e8322d9706bd8468486c1ef81ce4bbf573af0aa837e36af"
 def load_module(name, path):
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
@@ -17,6 +19,8 @@ def load_module(name, path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--package-dir", type=Path, required=True)
+    parser.add_argument("--component-input", type=Path, required=True,
+                        help="checksum-pinned archived revision-04 trace-component JSON")
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     package = args.package_dir.resolve()
@@ -27,7 +31,11 @@ def main():
     # The previously reviewed trace-only component analysis is archived as an
     # input. Preserve those results verbatim; this revision adds a separate
     # whole-law/lost-candidate sweep over the raw captures.
-    component_results = json.loads((out / "trace-components.json").read_text())
+    component_input = args.component_input.resolve()
+    component_digest = hashlib.sha256(component_input.read_bytes()).hexdigest()
+    if component_digest != ARCHIVED_COMPONENT_SHA256:
+        raise SystemExit(f"archived component input checksum mismatch: {component_digest}")
+    component_results = json.loads(component_input.read_text())
     lost_screen = load_module("successor_lost_candidate_screen",
                               Path(__file__).with_name("screen_saved_observations.py"))
     whole_law_check = lost_screen.make_whole_law_checker(scorer)
@@ -131,6 +139,8 @@ def main():
             },
         })
 
+    checkpoints = {row["run_id"]: row["requested_trace_checkpoint"]
+                   for row in lost_runs if row.get("requested_trace_checkpoint") is not None}
     result = {
         "study": "Genetik successor campaign for I.13.12 and I.12.11",
         "protocol_sha256": json.loads((package / "SUCCESSOR.json").read_text())["successor_protocol_sha256"],
@@ -143,6 +153,7 @@ def main():
                      "candidate_exports_verified": 6, "numerical_recoveries": 0,
                      "outcome": "6/6 exports verified; 0/6 numerical recoveries"},
         "lost_candidate_screen": lost_output,
+        "checkpoints": checkpoints,
         "runs": runs,
         "component_analysis": component_results,
     }

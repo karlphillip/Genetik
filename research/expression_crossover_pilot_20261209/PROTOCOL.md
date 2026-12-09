@@ -55,7 +55,9 @@ selection. Per-run hard caps: 45 seconds outer wall time including startup,
 45 CPU-seconds, 16,000 candidate evaluations, and 16,000 training-loss attempts. Timeout, invalid export,
 and missing export remain scheduled outcomes; no retries or substitutions.
 
-The paired arms receive the same seed and data. Within the six tasks, the
+Both arms enable `recordCrossoverAttribution`; the opt-in arm additionally sets
+`retainSingleLegalCrossoverChild`. The runner emits aggregate attribution in a
+JSON line only when enabled. The paired arms receive the same seed and data. Within the six tasks, the
 configuration uses that task's active dimensions, the default expression
 limits (`maxNodes=1023`, `maxDepth=64`, default operation limit), the default
 grammar, no initializers, no fitting, and serial execution. A larger realized proposal
@@ -75,6 +77,15 @@ Also report fractions by arm, including crossover calls with no proposal due to
 the rate draw separately. Count invalid siblings as retained unchanged parents
 in the opt-in arm, not as inserted offspring. For a final population slot that
 uses only child A, count child B as not inserted and not scored.
+
+The opt-in attribution fields emitted by the runner distinguish proposal
+legality (`left/right_legal_proposals`, `left/right_only_proposals`,
+`both_legal_proposals`, `neither_legal_proposals`), offered legal children,
+next-generation insertion, mutation changes, and scored inserted children.
+`single_legal_beat_parent_best` counts retained single-legal children whose
+post-mutation training score strictly beat the best valid member of the parent
+generation; ties do not count as improvement. Counts are per run and must be
+reported by arm before pooling.
 
 The comparator is the best valid training score in the parent generation. Exact
 training ties follow the existing selector: lower node count, then faithful

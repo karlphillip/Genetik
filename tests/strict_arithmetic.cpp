@@ -259,6 +259,16 @@ static void singleLegalCrossoverContracts() {
           implicit.statistics()==explicitFalse.statistics(),"default instrumentation preserves equations, work counters and draws");
     a1.calculateFitness(); a2.calculateFitness();
     check(a1.evaluation()==a2.evaluation(),"default fixed-work score parity");
+    ExpressionGrammar instrumentedGrammar; instrumentedGrammar.recordCrossoverAttribution=true;
+    ExpressionVariation instrumented(bounded,instrumentedGrammar);
+    std::mt19937 r3(991); auto a3=largeParent,b3=smallParent;
+    instrumented.crossover(largeParent,smallParent,a3,b3,1,r3);
+    a3.calculateFitness();
+    check(a1.text()==a3.text()&&b1.text()==b3.text()&&r1==r3&&
+          implicit.statistics()==instrumented.statistics()&&
+          a1.evaluation()==a3.evaluation()&&
+          instrumented.crossoverAttribution().proposals==instrumented.statistics().crossoverProposals,
+          "baseline attribution instrumentation preserves equations, scores, work and draws");
     // Exercise the real GA tail: a one-member next generation inserts and scores
     // child A only; child B cannot consume another candidate evaluation.
     RandomContext oneSlotRandom(17);
@@ -271,5 +281,32 @@ static void singleLegalCrossoverContracts() {
     check(oneSlotGA.evolve(oneSlotPopulation)==GenerationOutcome::Committed&&
           oneSlotRandom.evaluationAttempts()==2&&oneSlotPopulation.creatures()->size()==1,
           "one-slot population inserts and scores only one crossover child");
+
+    auto attributedProblem=RegressionProblem::create(
+        {{{1},1.234},{{2},2.345},{{3},3.456}}, {31,6,8});
+    SymbolicRegressionConfig attributionConfig; attributionConfig.population=4;
+    attributionConfig.elites=0; attributionConfig.maxGenerationAttempts=1;
+    attributionConfig.maxEvaluations=8; attributionConfig.maxTrainingLossAttempts=32;
+    attributionConfig.crossoverRate=1; attributionConfig.mutationRate=0;
+    attributionConfig.grammar.recordCrossoverAttribution=true;
+    RandomContext attributionRandom(332);
+    const auto attributed=symbolicRegression(attributedProblem,attributionConfig,attributionRandom);
+    auto plainConfig=attributionConfig; plainConfig.grammar.recordCrossoverAttribution=false;
+    RandomContext plainRandom(332);
+    const auto plain=symbolicRegression(attributedProblem,plainConfig,plainRandom);
+    const auto& attribution=attributed.crossoverAttribution;
+    check(attributed.best&&plain.best&&attributed.best->text()==plain.best->text()&&
+          attributed.best->evaluation()==plain.best->evaluation()&&
+          attributed.trainingWork==plain.trainingWork&&
+          attributed.candidateEvaluations==plain.candidateEvaluations&&
+          attributed.variation==plain.variation&&
+          attributed.stoppingReason==plain.stoppingReason&&
+          attributionRandom.engine()==plainRandom.engine(),
+          "fixed-work baseline attribution preserves equations, scores, work and draws");
+    check(attribution.proposals==attributed.variation.crossoverProposals&&
+          attribution.leftLegalProposals+attribution.rightLegalProposals<=2*attribution.proposals&&
+          attribution.leftInserted==2&&attribution.rightInserted==2&&
+          attribution.leftScored==2&&attribution.rightScored==2,
+          "pilot attribution reports legal directions, insertion, and scoring");
 }
 int main(){try{arithmetic();structure();variationAndLoss();singleLegalCrossoverContracts();std::cout<<"strict division/log contracts passed\n";}catch(const std::exception&e){regression_example::printError(e);return 1;}}

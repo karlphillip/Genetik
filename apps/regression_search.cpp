@@ -17,7 +17,7 @@ static void usage() {
            "--seed N --loss-budget N [--loss-threshold MSE] [--threads N] [--fit-every N] "
            "[--no-fit] [--operators "
            "add,sub,mul,div,log,sin,cos,exp,sqrt,hypot,powi,asinh,acosh,atanh,sigmoid,softplus,"
-           "sinc] "
+           "sinc] [--single-legal-crossover-child] [--record-crossover-attribution] "
            "[--exponents 0,1,2,3,4,5,6,7,8] [--population N] [--nodes N] [--depth N] "
            "[--discrete-only] [--evaluate FILE ...]\n"
         << "Input order defines x0,x1,...; budget is actual training-loss attempts, 0..10000000.\n";
@@ -34,6 +34,7 @@ int main(int argc,char** argv) {
         std::optional<std::uint32_t> seed;
         std::optional<std::uint64_t> budget;
         std::size_t population=64,nodes=31,depth=6;bool discrete=false;
+        bool retainSingleLegalChild=false,recordCrossoverAttribution=false;
         bool fitting=true;std::uint64_t fitEvery=1;
         std::optional<double> threshold;
         std::optional<std::vector<ExpressionKind>> operators;
@@ -44,6 +45,8 @@ int main(int argc,char** argv) {
             if(option!="--evaluate" && !seen.insert(option).second)throw std::invalid_argument("repeated option "+option);
             if(option=="--discrete-only"){discrete=true;continue;}
             if(option=="--no-fit"){fitting=false;continue;}
+            if(option=="--single-legal-crossover-child"){retainSingleLegalChild=true;continue;}
+            if(option=="--record-crossover-attribution"){recordCrossoverAttribution=true;continue;}
             if(option!="--inputs" && option!="--target" && option!="--seed" && option!="--loss-budget" && option!="--evaluate" && option!="--operators" && option!="--loss-threshold" && option!="--fit-every" && option!="--exponents" && option!="--population" && option!="--nodes" && option!="--depth")
                 throw std::invalid_argument("unknown option "+option);
             if(++i==argc)throw std::invalid_argument("missing value for "+option);
@@ -87,10 +90,15 @@ int main(int argc,char** argv) {
         config.fitEveryGenerations=fitEvery;
         if (operators) config.grammar.operators=*operators;
         if (exponents) config.grammar.exponents=*exponents;
+        config.grammar.retainSingleLegalCrossoverChild=retainSingleLegalChild;
+        config.grammar.recordCrossoverAttribution=recordCrossoverAttribution;
         if(threshold){config.trainingLossThreshold=*threshold;if(config.fitting)config.fitting->lossThreshold=*threshold;}
         if(config.population<=config.elites)throw std::invalid_argument("population must exceed elite count");
         genetik_example::printExecution(execution,config.population);
         printConfig(config);
+        if(retainSingleLegalChild||recordCrossoverAttribution)
+            std::cout<<"single_legal_crossover_child="<<retainSingleLegalChild
+                     <<" record_crossover_attribution="<<recordCrossoverAttribution<<'\n';
         std::cout<<"nodes_limit="<<nodes<<" depth_limit="<<depth<<" absolute_constant_limit=8 constant_source="<<(discrete?"discrete{-2,-1,0,1,2}":"mixed")<<'\n';
         const TableLimits limits;
         std::cout<<"file_byte_limit="<<limits.maxBytes<<" line_byte_limit="<<limits.maxLineBytes

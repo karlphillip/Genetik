@@ -111,6 +111,10 @@ def main():
     assert sum(r["paired_nrmse_change"] > 0 for r in pairs) == 9
     assert sum(r["paired_nrmse_change"] == 0 for r in pairs) == 22
     assert sum(r["baseline_recovered"] for r in pairs) == 27 and sum(r["optin_recovered"] for r in pairs) == 28
+    recovery_gains = sum(r["recovery_change"] == "gain" for r in pairs)
+    recovery_losses = sum(r["recovery_change"] == "loss" for r in pairs)
+    net_recovery_change = sum(bool(r["optin_recovered"]) for r in pairs) - sum(bool(r["baseline_recovered"]) for r in pairs)
+    assert (recovery_gains, recovery_losses, net_recovery_change) == (3, 2, 1)
     task_means = np.array([next(t["mean_paired_nrmse_change"] for t in heldout["per_task"] if t["task_id"] == task) for task in tasks], dtype=np.float64)
     rng = np.random.Generator(np.random.PCG64(202612110))
     draws = np.array([float(np.mean(task_means[rng.integers(0, 6, size=6)])) for _ in range(10000)])
@@ -126,6 +130,15 @@ def main():
              "criterion_1": criterion, "primary_metric_audit": primary,
              "verified_headlines": {"exports": len(slots), "heldout_pairs": len(pairs), "heldout_improvements": 5, "heldout_regressions": 9,
                                     "heldout_ties": 22, "baseline_recoveries": 27, "optin_recoveries": 28,
+                                    "recovery_gains": recovery_gains, "recovery_losses": recovery_losses,
+                                    "net_recovery_change": net_recovery_change,
+                                    "criterion_3_recovery_requirement": {
+                                        "frozen_wording": "improves the count of 1e-6 recoveries by at least three without losing more recoveries than it gains",
+                                        "required_net_increase": 3,
+                                        "observed_net_increase": net_recovery_change,
+                                        "passed": net_recovery_change >= 3,
+                                        "historical_aggregator_check": "pipeline_stage.py tested gross recovery_gains >= 3 and recovery_losses <= recovery_gains; this is retained in the historical aggregate output and does not implement a net increase of three"
+                                    },
                                     "bootstrap": bootstrap}}
     if args.write:
         dump(RESULTS / "offline-assessment/review-audit.json", audit)

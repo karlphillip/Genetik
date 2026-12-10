@@ -67,7 +67,7 @@ Each arm's equation was selected from training information and frozen before sco
 | t06 | 6/6 | 5 | 6 | -0.125261 | 2 / 2 | 7.36e-17 / 3.68e-17 |
 | **Total** | **36/36** | **27** | **28** | — | **5 / 9** | — |
 
-There were 22 tied pairs, three recovery gains, and two recovery losses. No task crossed the frozen 10% median-NRMSE regression limit. The supplementary task-cluster bootstrap equal-task-weighted point estimate is `-0.00606248`; its 95% interval is `[-0.06398440, 0.05743494]`. The interval is available because all 36 scheduled pairs have two finite scores; it includes zero. It is supplementary and does not replace the four written criteria.
+There were 22 tied pairs, three recovery gains, and two recovery losses: the net recovery count increased by one (28 opt-in versus 27 baseline). The frozen criterion requires an increase of at least three recoveries, so this subcondition fails; the separate “without losing more recoveries than it gains” condition passes (2 losses versus 3 gains). No task crossed the frozen 10% median-NRMSE regression limit. The supplementary task-cluster bootstrap equal-task-weighted point estimate is `-0.00606248`; its 95% interval is `[-0.06398440, 0.05743494]`. The interval is available because all 36 scheduled pairs have two finite scores; it includes zero. It is supplementary and does not replace the four written criteria.
 
 ## Primary metric and decision
 
@@ -77,7 +77,9 @@ The primary metric is paired change in best training MSE at matched candidate-ev
 |---|---|---|
 | 1. At least 5% one-sided proposals and at least four tasks with an event | **Ambiguous** | Opt-in-only: fail at 4.198%, 6/6 tasks; both arms pooled: pass at 5.630%, 6/6 tasks. Frozen text does not specify the population. |
 | 2. At least 60% of scored one-sided retained children beat the parent-generation best | **Fail** | 4/4,737 = 0.0844% |
-| 3. At least 22 held-out improvements, at most 8 regressions, at least 3 recovery gains, and no more recovery losses than gains | **Fail** | 5 improvements, 9 regressions, 3 gains, 2 losses |
+| 3. At least 22 held-out improvements, at most 8 regressions, and improve the count of `1e-6` recoveries by at least 3 without losing more recoveries than gained | **Fail** | 5 improvements, 9 regressions; 3 gains, 2 losses; net recovery increase `+1` (28 vs 27), below required `+3` |
+
+The archived aggregator's historical condition checked `recovery_gains >= 3` and `recovery_losses <= recovery_gains`. That checks gross gains, not the frozen requirement to improve the recovery **count** by at least three. Its original aggregate output is preserved byte-for-byte; the corrected interpretation is recorded in [`offline-assessment/review-audit.json`](offline-assessment/review-audit.json), including the exact frozen wording and comparator used by `pipeline_stage.py`.
 | 4. No task median regression over 10%, and median CPU increase at most 10% | **Pass** | No task regression; median opt-in CPU change -0.62% |
 
 **Recommendation:** keep the all-or-nothing behavior as the production default and do not promote single-legal-child retention. This recommendation is unchanged under either reading of criterion 1 because criterion 2 fails and criterion 3 fails. The mechanism was uncommon in the opt-in arm, and credited parent-best improvements were rare among scored one-sided children. The held-out screen did not meet the frozen improvement/regression requirements. Any follow-up should first add event-level mutation-to-improvement attribution and fix the bounded verifier's multi-export argument handling, then receive separate review and authorization. No production default changed.

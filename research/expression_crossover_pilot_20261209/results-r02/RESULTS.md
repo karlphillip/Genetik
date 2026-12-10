@@ -36,7 +36,15 @@ The supplementary offline verification, scoring, and aggregation used 2.464 proc
 
 ## Mechanistic proposal outcomes
 
-The denominator for the one-sided rate is every raw proposal after the crossover-rate draw. Baseline had 8,379 / 120,118 = 6.976% one-sided proposals across 123,845 crossover calls. Opt-in had 4,737 / 112,839 = 4.198% across 125,023 calls; all six tasks had at least one such event.
+The frozen denominator is every raw proposal after the crossover-rate draw (`source-frozen/PROTOCOL.md`, “Attribution and metrics”). Criterion 1 says “in aggregate” but does not state whether its 5% rate is for opt-in only, baseline only, or pooled across both arms; the pre-run protocol separately says to report proposal fractions by arm and does not resolve that scope. I preserve this ambiguity and the frozen criterion without selecting a reading after seeing results.
+
+| Population | One-sided legal proposals / raw proposals | Rate | Crossover calls | Tasks with at least one event |
+|---|---:|---:|---:|---:|
+| Baseline | 8,379 / 120,118 | 6.976% | 123,845 | 6/6 |
+| Opt-in | 4,737 / 112,839 | 4.198% | 125,023 | 6/6 |
+| Both arms pooled | 13,116 / 232,957 | 5.630% | 248,868 | 6/6 |
+
+Under an opt-in-only reading of “in aggregate,” criterion 1 fails the 5% rate threshold (though it meets the four-task requirement). Under a pooled-both-arms reading, criterion 1 passes both requirements. Baseline alone is also above 5% and has events in all six tasks. Since the protocol does not choose between these populations, criterion 1 is **ambiguous**, with both outcomes shown. The frozen protocol and decision rule are unchanged. `offline-assessment/aggregate.json` is preserved as the original deterministic aggregator output; `offline-assessment/review-audit.json` is the correction that supersedes its single-population criterion-1 boolean and adds supported side-specific scores for the 19 partial pairs.
 
 In opt-in, all 4,737 one-sided legal children were inserted and scored. Four strictly beat the best valid score from their parent generation. Thus:
 
@@ -63,16 +71,16 @@ There were 22 tied pairs, three recovery gains, and two recovery losses. No task
 
 ## Primary metric and decision
 
-The primary metric is paired change in best training MSE at matched candidate-evaluation count. The saved discovery-generation and candidate-evaluation records support 17 of 36 pairs at a matched count; 19 are unavailable because at least one selected winner was discovered after the common evaluation count. The 17 supported paired changes average `-0.258564` MSE (negative favors opt-in); task-level means and each status are in [`PRIMARY-METRIC.csv`](PRIMARY-METRIC.csv). By task, supported pair counts and mean changes were t01 5 / 0, t02 2 / 0, t03 2 / +0.799102, t04 4 / -0.001031, t05 3 / -1.199372, and t06 1 / -2.391550. These available pairs are selected by discovery timing, so the headline comparison remains the frozen held-out paired analysis.
+The primary metric is paired change in best training MSE at matched candidate-evaluation count. For each run, the saved final-best candidate's discovery generation identifies its score by the common evaluation boundary only when that generation is at or before the boundary. The archive has terminal candidate exports and final stdout summaries, but no generation snapshots or score trajectory to recover the best score for a later-discovered winner at an earlier count. For each of the 19 unavailable pairs, exactly one arm's final-best candidate had been discovered by the common count: 11 have a supported baseline score and unknown opt-in score; 8 have a supported opt-in score and unknown baseline score. Thus 53/72 individual arm scores are supported, but only 17/36 paired scores are comparable. The 19 unidentifiable sides are left blank in [`PRIMARY-METRIC-REVIEW.csv`](PRIMARY-METRIC-REVIEW.csv), with task, seed, common count, boundary, discovery generation, and support status. The 17 comparable paired changes average `-0.258564` MSE (negative favors opt-in); this mean applies only to those 17 pairs. Per-task comparable-pair counts and means remain in [`PRIMARY-METRIC.csv`](PRIMARY-METRIC.csv).
 
 | Frozen criterion | Result | Evidence |
 |---|---|---|
-| 1. At least 5% one-sided proposals and at least four tasks with an event | **Fail** | 4.198%; events in 6/6 tasks |
+| 1. At least 5% one-sided proposals and at least four tasks with an event | **Ambiguous** | Opt-in-only: fail at 4.198%, 6/6 tasks; both arms pooled: pass at 5.630%, 6/6 tasks. Frozen text does not specify the population. |
 | 2. At least 60% of scored one-sided retained children beat the parent-generation best | **Fail** | 4/4,737 = 0.0844% |
 | 3. At least 22 held-out improvements, at most 8 regressions, at least 3 recovery gains, and no more recovery losses than gains | **Fail** | 5 improvements, 9 regressions, 3 gains, 2 losses |
 | 4. No task median regression over 10%, and median CPU increase at most 10% | **Pass** | No task regression; median opt-in CPU change -0.62% |
 
-**Recommendation:** keep the all-or-nothing behavior as the production default and do not promote single-legal-child retention. The mechanism was uncommon, and credited parent-best improvements were rare among scored one-sided children. The held-out screen did not meet the frozen improvement/regression requirements. Any follow-up should first add event-level mutation-to-improvement attribution and fix the bounded verifier's multi-export argument handling, then receive separate review and authorization. No production default changed.
+**Recommendation:** keep the all-or-nothing behavior as the production default and do not promote single-legal-child retention. This recommendation is unchanged under either reading of criterion 1 because criterion 2 fails and criterion 3 fails. The mechanism was uncommon in the opt-in arm, and credited parent-best improvements were rare among scored one-sided children. The held-out screen did not meet the frozen improvement/regression requirements. Any follow-up should first add event-level mutation-to-improvement attribution and fix the bounded verifier's multi-export argument handling, then receive separate review and authorization. No production default changed.
 
 ## Evidence pointers
 

@@ -1,4 +1,4 @@
-# PySR deadline screen: stopped at qualification
+# 0 target runs; 6 missing outcomes; recovery unavailable
 
 ## Outcome
 
@@ -9,6 +9,47 @@ The frozen comparison remains two laws, three seeds each, with the archived #114
 ## Qualification failure
 
 The bounded invocation `synthetic-pysr-capture-qual-r05` used the real PySR adapter on the synthetic training fixture. Its 17-second worker wall limit plus 3-second gate allowance charged 25 CPU-seconds and 20.104334 wall-seconds. It timed out (worker return code -15), with 14.748253 seconds charged CPU, 13.994462 seconds target CPU, and 0.753791 seconds supervisor CPU. It wrote a 3,041-byte Julia checkpoint and `capture-protocol.json`; it did not write a run record or complete HOF capture. The read-only qualification checker was exercised and failed because `capture/captures.jsonl` did not exist; its recorded result is `outputs/qualification/raw/synthetic-pysr-capture-qual-r05/qualification-check.json`. Thus no complete deadline-qualified artifact can be accepted. The failed receipt is preserved at `outputs/package-r05/runs/synthetic-pysr-capture-qual-r05/receipt.json`; the corresponding raw directory is preserved under `outputs/qualification/raw/`.
+
+## Five-attempt timeline and capture-path diagnosis
+
+The table is reconstructed from each bounded receipt, its pinned `capture_runner.py`, saved `capture-protocol.json`, the r04 `run-record.json`, and the r05 stderr/checker. Receipt reservation and completion are wall-clock timestamps; they do not timestamp the exact `exec` launch. The adapter's `supervisor_started_monotonic_ns` is an exact monotonic origin. Julia initialization, first HOF publication, and observer poll times were not logged. No attempt has a durable capture acknowledgement or `captures.jsonl`.
+
+| Attempt | Receipt reservation → completion (UTC) | Adapter monotonic start | Search/fit evidence | Stop and preserved artifact | HOF observation / durable acknowledgement |
+|---|---:|---|---|---|
+| r01 | 19:24:28.464 → 19:24:33.029 | 1314958538970014 | PySR import failed before `fit()` | `nonzero_exit` after 4.425 worker-wall s: `/usr/bin/python3.12` could not import `pysr` | None / none |
+| r02 | 19:29:59.553 → 19:30:56.729 | 1315289611547114 | `fit()` start and Julia startup not recorded; only 0.75 s target CPU is charged | 57 s worker-wall cap, 3 s gate allowance, SIGTERM; 57.048 worker-wall s and orphaned group | None / none |
+| r03 | 19:35:14.083 → 19:37:06.960 | 1315604171679103 | `fit()` start and Julia startup not recorded | 60 s worker-CPU cap; 120 s total charged wall; SIGKILL. A 3,044-byte checkpoint is preserved, not an HOF | None / none |
+| r04 | 19:41:54.368 → 19:42:05.627 | 1316004457560026 | `fit()` entered at +10.127070 s, then raised `ValueError: tournament_selection_n parameter must be smaller than population_size`; no search completed | Nonzero exit 2; 9.050 worker CPU s and 11.112 worker-wall s | `run-record.json` says capture_count 0 / none |
+| r05 | 19:45:40.245 → 19:45:57.475 | 1316230303594423 | No run record; checkpoint present, but no timestamped Julia-init or fit-start event | 17 s worker-wall cap plus 3 s gate allowance; SIGTERM while Julia was in LLVM; 17.104 worker-wall s, orphaned group | Qualification checker records no capture index / none |
+
+The r02 stop is established as the 57-second worker-wall cap, but its cause before that cap is **unknown**. Its low CPU charge does not distinguish Julia initialization from delayed search start, HOF publication, or capture latency. The earlier freeze's phrase “during runtime startup” is not established by the saved receipt. r03 is a CPU-limit stop. r04 exits with a PySR parameter validation error; the exact effective values are unavailable because its run record omits them and only the old adapter hash, not its bytes, was archived. The frozen summary lists population_size=8, while the later pinned r05 source uses tournament_selection_n=3 and population_size=8; that does not establish what r04 passed. r05 is an elapsed-limit stop before the adapter could write its final run record. r01 is an environment/import failure. The checkpoint mtimes for r03 and r05 are ordinary filesystem timestamps, not monotonic lifecycle events, and do not establish Julia initialization or search start.
+
+The observer itself polls every 100 ms while `model.fit()` blocks. It can copy and validate a complete HOF while fitting is active **if** the producer publishes a stable, closed HOF CSV. The pinned PySR 2.7.2 path does not publish an evolving HOF during search: `PySRRegressor._run()` waits on the Julia `equation_search` call and obtains returned state after it completes; `SymbolicRegression.jl` writes `hall_of_fame.csv` from its final info dump at search completion. The observer can still copy that final file during the brief handoff before `fit()` returns, or if later fit finalization hangs. If the search is still active when the supervisor timeout ends the fit, no complete HOF has been published for this adapter to capture. The live monitor is not evidence that PySR publishes one during search. The existing four synthetic capture-contract tests qualify copying, hashing, cutoff rejection, and interrupted-write preservation for a producer that writes a file; they do not qualify live PySR HOF publication.
+
+This is a producer/export limitation in the pinned PySR integration, not a reproducible defect in the durable capture primitive. I made no adapter change and added no fake-producer “repair” that would not address PySR's lack of mid-search HOF publication. The r04 parameter validation failure is explicit, but the effective parameter values and r04 adapter bytes are unavailable; the later r05 source does not establish what r04 passed. The current records cannot support whether most of r02/r05 time was startup, search, or HOF/capture latency.
+
+For a successor, the minimum additional instrumentation is one run-bound `CLOCK_MONOTONIC` event stream recording: supervisor exec and deadline; adapter imports complete; Julia backend initialized; fit entry/return; search start/stop; producer HOF publication after close/rename (path, inode, generation, size, SHA-256); observer first-seen, stability, writer-open check, validation, copy begin/end; durable acknowledgement after snapshot, index, and directory fsync; and supervisor signal/process-group exit. This separates startup, production, and copy/ack latency without using file mtimes. Events must carry run ID, training hash, and HOF hash/candidate count.
+
+## Successor budget decision
+
+The frozen r05 allocation gave synthetic qualification 17 worker CPU-seconds and 17 worker-wall seconds, with an 8 CPU-second supervisor allowance and a 3 elapsed-second gate allowance. It therefore reserved 25 CPU / 20 elapsed seconds for the qualification invocation. The cap was intentionally short to preserve the six 120-second startup-inclusive search reservations and assessment reservations inside the 995 CPU / 1,020 elapsed ceiling while leaving about 8 seconds for unmetered orchestration margin. It did not test a 120-second qualification path. The earlier 17-second stop is charged and will not be replayed as a target run.
+
+The prior measured subtotal is 205.682812 CPU-seconds and 244.101102 elapsed seconds: 18.356 / 22.412 from external synthetic pipeline preflights and 187.326812 / 221.689102 from five bounded synthetic qualification invocations. The preflights already passed and are reused. The requested successor has one new synthetic qualification, then the same six frozen searches and three assessment stages:
+
+| Component | Worker CPU | Supervisor CPU | Total CPU reservation | Worker elapsed | Gate elapsed | Total elapsed reservation |
+|---|---:|---:|---:|---:|---:|---:|
+| One synthetic qualification | 104 | 8 | 112 | 117 | 3 | 120 |
+| Six target searches | 624 | 48 | 672 | 702 | 18 | 720 |
+| Verifier, scorer, aggregator | 100 | 9 | 109 | 39 | 9 | 48 |
+| Prior measured charges | — | — | 205.682812 | — | — | 244.101102 |
+| Explicit orchestration buffer | — | — | 8 | — | — | 8 |
+| **Requested total** |  |  | **1,106.682812** |  |  | **1,140.101102** |
+
+The bounded gate needs integer ceilings: **1,107 CPU-seconds and 1,141 elapsed seconds total**, which is an amendment of **112 CPU-seconds and 121 elapsed seconds** over the current 995 / 1,020 ceilings. Without the explicit 8 / 8 orchestration buffer, the arithmetic minimum would be 1,098.682812 CPU / 1,132.101102 elapsed, but that cannot cover previously unmetered local orchestration. The buffer is a proposed reservation, not an observed cost. Saved receipt charges and external preflight CPU/elapsed are metered; future assessment charges, local file/hash/protocol overhead, and the five attempts' startup/publication/capture latencies are unavailable.
+
+Each PySR search is capped at 104 worker CPU-seconds plus 8 supervisor CPU-seconds, and 117 worker elapsed seconds plus 3 gate seconds. The 13-second gap between the 104-second worker CPU cap and 117-second worker elapsed cap has two parts: 8 seconds are explicitly reserved for supervisor CPU, and the remaining 5 seconds reflect the global CPU budget after prior charges, fixed assessment/search reservations, and the retained headroom. Worker elapsed remains 117 seconds. The archived #114 Genetik plan reserved 117 worker CPU-seconds per search under the same 120-second outer elapsed cap. Thus the wall-time limits are comparable, but a CPU-bound PySR run may receive 13 fewer worker CPU-seconds; this is a capped wall-time screen, not an equal-CPU comparison. The separately recorded supervisor allowance is inside the 120-second elapsed cap through the 3-second gate reservation; it is not an extra elapsed window.
+
+The exact six-slot assessment matrix, comparator hashes, and entrypoint were preflighted successfully before target execution; the saved check confirms the expected order and does not read held-out values. The saved `outputs/preflight/pysr-deadline-screen-20261210-e17419b201c06c43/pipeline/actual-six-slot-assessment-preflight.json` confirms six ordered rows, six comparator hashes, both training hashes, and `heldout_values_read=false`. That valid preflight is reused. A real synthetic qualification with the intended 120-second envelope and any target run are still pending an independent approval of the amended ceiling above. No target execution is authorized by this report.
 
 ## Six scheduled rows
 

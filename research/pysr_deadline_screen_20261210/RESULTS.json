@@ -2,11 +2,36 @@
   "approved_execution": {
     "assessment_stages": 0,
     "headline": "0 target runs; 6 missing outcomes; recovery unavailable",
-    "new_qualification": "not invoked through the bounded gate",
-    "normal_admission": "not invoked",
+    "new_qualification": "not invoked; normal admission refused before ledger initialization",
+    "normal_admission": "attempted through freeze-program and refused on the pinned admission-preflight-spec artifact identity",
     "out_of_gate_import_probe": "interrupted before PySRRegressor import returned; not a qualified result",
-    "reason": "The out-of-gate import probe used about 31 seconds of unmetered elapsed time, exceeding the approved 8-second orchestration buffer; CPU is unknown, so the remaining reservations cannot be certified under the cumulative ceilings.",
+    "reason": "The revised authorization covered the remaining work prospectively. The normal admission gate refused because the pinned admission-preflight-spec expected SHA-256 1ebdcced289aba4f1504883ecc0df1b8d899a8439035cb3eb8f6676d258aac52 but the available frozen file is 0de03cfebc3e851fdc65be148fa237398270541362efa1847e4c07149e681df3. No qualification process or target search started.",
     "target_runs": 0
+  },
+  "latest_authorized_attempt": {
+    "artifact": "EXECUTION_ATTEMPT_R06.json",
+    "assessment_stages": 0,
+    "bounded_receipts_created": 0,
+    "gate_refusal": "artifact identity is missing or hash-mismatched: admission-preflight-spec",
+    "ledger_initialized": false,
+    "prospective_cpu_seconds_including_orchestration": 0.588038216,
+    "prospective_elapsed_seconds_including_orchestration": 0.64338917,
+    "status": "stopped_before_qualification",
+    "target_searches": 0
+  },
+  "charge_reconciliation": {
+    "historical_metered_charges_cpu_seconds": 205.682812,
+    "historical_metered_charges_elapsed_seconds": 244.101102135133,
+    "historical_lifetime_total_certified": false,
+    "standalone_import_probe_cpu_seconds": null,
+    "standalone_import_probe_elapsed_lower_bound_seconds": 31.2,
+    "latest_admission_attempt_prospective_cpu_seconds": 0.588038216,
+    "latest_admission_attempt_prospective_elapsed_seconds": 0.64338917,
+    "latest_admission_attempt_gate_receipt_charge_cpu_seconds": 0,
+    "latest_admission_attempt_gate_receipt_charge_elapsed_seconds": 0,
+    "authorized_hard_caps_cpu_seconds": 901,
+    "authorized_hard_caps_elapsed_seconds": 896,
+    "six_search_slots_and_assessment_stages_started": 0
   },
   "capture_path_conclusion": "The observer can capture a complete HOF after PySR completes search and publishes its final file, including before fit returns if finalization remains active. PySR 2.7.2 does not publish a changing HOF during search; if search is still active when fit is terminated, no complete HOF is available through this path.",
   "decision_rule": {

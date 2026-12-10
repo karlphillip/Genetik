@@ -1,0 +1,63 @@
+{
+  "attempted_protocol": {
+    "path": "revision_06/bounded-program.json",
+    "sha256": "d5a4636dd15a9ff9e9d8c4e24c80202a99b6a0c93e0531719c3651bc5392c3dc"
+  },
+  "binding": {
+    "artifact_id": "admission-preflight-spec",
+    "expected_sha256": "1ebdcced289aba4f1504883ecc0df1b8d899a8439035cb3eb8f6676d258aac52",
+    "observed_path": "plan/synthetic-pipeline-preflight.json",
+    "observed_sha256": "0de03cfebc3e851fdc65be148fa237398270541362efa1847e4c07149e681df3",
+    "receipt_does_not_bind_expected_spec_hash": true,
+    "receipt_sha256": "a3e092263952842bb7385efde9a9ed9d5719399b71e8df0e42f840ea841d31ad",
+    "receipt_status": "passed"
+  },
+  "command": "python3 -B scripts/research_execution.py freeze-program --protocol <revision_06/bounded-program.json> --destination <revision_06/outputs/package>",
+  "effects": {
+    "assessment_stages_started": 0,
+    "bounded_invocation_receipts_created": 0,
+    "preexisting_receipts_or_ledgers_modified": false,
+    "process_ledger_created": false,
+    "qualification_started": false,
+    "target_searches_started": 0
+  },
+  "execution_record_sha256": "97f94682ac5515843b335fcef48db238ef0d893227fb4dc0217bb2114bc0908b",
+  "historical_charges_preserved": {
+    "cpu_seconds": 205.682812,
+    "elapsed_seconds": 244.101102135133,
+    "lifetime_total_certified": false
+  },
+  "host": "skynet-jr",
+  "measurements": {
+    "admission_cli_process_tree_cpu_seconds": 0.5639449999999999,
+    "combined_prospective_cpu_seconds": 0.588038216,
+    "driver_cpu_seconds": 0.024093216,
+    "elapsed_seconds": 0.64338917,
+    "historical_probe_cpu_seconds": "unknown",
+    "historical_probe_elapsed_lower_bound_seconds": 31.2,
+    "measurement_source": "run_authorized_campaign.py process_time and RUSAGE_CHILDREN deltas plus monotonic clock"
+  },
+  "prospective_budget": {
+    "gate_receipt_charge_cpu_seconds": 0,
+    "gate_receipt_charge_elapsed_seconds": 0,
+    "hard_cap_cpu_seconds": 901,
+    "hard_cap_elapsed_seconds": 896,
+    "orchestration_buffer_included_in_caps": {
+      "cpu_seconds": 8,
+      "elapsed_seconds": 8
+    },
+    "stage_reservations_not_consumed": {
+      "cpu_seconds": 893,
+      "elapsed_seconds": 888
+    },
+    "this_admission_attempt_cpu_seconds": 0.588038216,
+    "this_admission_attempt_elapsed_seconds": 0.64338917
+  },
+  "recovery": "The exact historical spec bytes matching the pinned SHA were not present among the saved preflight artifacts or the current checkout. The mismatch was not bypassed or re-pinned.",
+  "returncode": 3,
+  "reviewed_source_head": "6f570700102f53a2535d2f376f91c1072c99593e",
+  "schema": 1,
+  "status": "admission_refused_before_qualification",
+  "stderr": "research-execution: refused: artifact identity is missing or hash-mismatched: admission-preflight-spec",
+  "user": "karlphillip"
+}

@@ -1,0 +1,213 @@
+{
+  "decision_rule": {
+    "exact_gate": "at least 2/3 exact successes on each law",
+    "performance_gate": "PySR selected-equation mean NRMSE lower than Genetik on each law",
+    "result": "not evaluable"
+  },
+  "outcomes": {
+    "engineering_decision": "not evaluable; qualification failed, so neither criterion is measured",
+    "exact_discovery": {
+      "disproved": 0,
+      "missing_evidence": 6,
+      "proved": 0,
+      "successes": 0,
+      "unresolved": 0
+    },
+    "scheduled_slots": 6,
+    "selected_equation_performance": {
+      "finite_heldout_scores": 0,
+      "missing_evidence": 6,
+      "recoveries_at_1e-6": 0,
+      "selected_equations": 0
+    },
+    "task_comparisons": {
+      "feynman_I_12_11": "unavailable: no finite selected PySR scores for all three seeds",
+      "feynman_I_13_12": "unavailable: no finite selected PySR scores for all three seeds"
+    }
+  },
+  "protocol_revision": "r05",
+  "protocol_sha256": "fd2763b790dd17469b93c05439429cb7630ee3a46aa6932143631fd62d691c8b",
+  "qualification": {
+    "capture_checker": {
+      "check_record": "outputs/qualification/raw/synthetic-pysr-capture-qual-r05/qualification-check.json",
+      "exception_type": "FileNotFoundError",
+      "message": "capture index not present: no complete HOF was captured",
+      "status": "no_qualifying_capture"
+    },
+    "charged_cpu_seconds": 25.0,
+    "charged_wall_seconds": 20.10433422308415,
+    "gate_wall_allowance_seconds": 3,
+    "observed_supervisor_cpu_seconds": 0.753791,
+    "observed_target_cpu_seconds": 13.994461999999999,
+    "observed_wall_seconds": 17.223577495198697,
+    "orphaned_process_group": true,
+    "qualification_passed": false,
+    "reason": "The bounded synthetic PySR invocation timed out before producing a complete Hall-of-Fame capture. Only a Julia checkpoint and capture-protocol.json were written; no run-record or complete HOF exists.",
+    "receipt_sha256": "a9d044db8a2fc1d3b03f98c2e1ce918fce19dc81bb84a9578dd7e3b3c1ca4406",
+    "run_id": "synthetic-pysr-capture-qual-r05",
+    "status": "timed_out",
+    "worker_wall_limit_seconds": 17
+  },
+  "qualification_path_tests": {
+    "actual_pySR_synthetic_qualification": "failed; complete HOF not produced",
+    "capture_contract": "4 passed: complete pre-cutoff accepted; partial and late excluded; earlier valid capture retained across interrupted later write",
+    "six_slot_assessment_preflight": "passed before target; exact six ordered task/seed rows checked, comparator exports verified, held-out values not read"
+  },
+  "qualification_receipts": [
+    {
+      "charged_cpu_seconds": 9.002599,
+      "charged_wall_seconds": 7.425198339158669,
+      "package": "package",
+      "receipt_sha256": "26d0294a2c15313e7fd0a6b1a65c92ffbf778996872ae1c8e89c10c526c5fb7c",
+      "run_id": "synthetic-pysr-capture-qual",
+      "status": "nonzero_exit"
+    },
+    {
+      "charged_cpu_seconds": 68.0,
+      "charged_wall_seconds": 60.047958452953026,
+      "package": "package-r02",
+      "receipt_sha256": "9d23d15c6019beba6ee2533b1adc58039beebfe806e8f39447adad86dd64e584",
+      "run_id": "synthetic-pysr-capture-qual",
+      "status": "timed_out"
+    },
+    {
+      "charged_cpu_seconds": 68.27377100000001,
+      "charged_wall_seconds": 120.0,
+      "package": "package-r03",
+      "receipt_sha256": "0b70e4daedef3e76ae1f35b1c67c6ec413d928209ac7fee6651eae0c19f75375",
+      "run_id": "synthetic-pysr-capture-qual-r03",
+      "status": "cpu_limit"
+    },
+    {
+      "charged_cpu_seconds": 17.050442,
+      "charged_wall_seconds": 14.111611119937152,
+      "package": "package-r04",
+      "receipt_sha256": "5d8604585414ad3e808134b3e2cf3e646d595ccadb4639e602ecea22ad2f3b49",
+      "run_id": "synthetic-pysr-capture-qual-r04",
+      "status": "nonzero_exit"
+    },
+    {
+      "charged_cpu_seconds": 25.0,
+      "charged_wall_seconds": 20.10433422308415,
+      "package": "package-r05",
+      "receipt_sha256": "a9d044db8a2fc1d3b03f98c2e1ce918fce19dc81bb84a9578dd7e3b3c1ca4406",
+      "run_id": "synthetic-pysr-capture-qual-r05",
+      "status": "timed_out"
+    }
+  ],
+  "resource_accounting": {
+    "bounded_synthetic_pySR_qualification_charged_cpu_seconds_all_attempts": 187.32681200000002,
+    "bounded_synthetic_pySR_qualification_charged_elapsed_seconds_all_attempts": 221.689102135133,
+    "ceiling_cpu_seconds": 995,
+    "ceiling_elapsed_seconds": 1020,
+    "cumulative_charged_cpu_seconds": 205.682812,
+    "cumulative_charged_elapsed_seconds": 244.101102135133,
+    "external_synthetic_pipeline_preflight_observed_cpu_seconds": 18.356,
+    "external_synthetic_pipeline_preflight_observed_elapsed_seconds": 22.412,
+    "future_authorized_slots_if_qualification_had_passed": {
+      "cpu_total": 781,
+      "cumulative_ceiling_if_all_remaining_r05_slots_used": {
+        "cpu_seconds": 986.682812,
+        "elapsed_seconds": 1012.101102135133
+      },
+      "elapsed_total": 768,
+      "six_search_cpu_reservations": 672,
+      "six_search_elapsed_reservations": 720,
+      "three_assessment_cpu_reservations": 109,
+      "three_assessment_elapsed_reservations": 48
+    },
+    "note": "The qualification failure consumed its one invocation. No target slots were reserved or launched. Earlier failed qualification attempts and synthetic preflight costs are included in cumulative charges.",
+    "remaining_r05_slots": 9,
+    "unmetered_local_overhead": "Protocol generation, filesystem preparation, integrity checks, and local unit-test/checker invocations were not individually timed. Their aggregate cost is unavailable; the 986.682812 CPU / 1012.101102 elapsed maximum excludes this unmetered local overhead. No target execution followed."
+  },
+  "rows": [
+    {
+      "genetik_export_sha256": "e0214287859b0057be41cf6239cbe511616b630d7db53fa64467c300d7984ec0",
+      "genetik_heldout_nrmse": 0.4055183417384289,
+      "genetik_recovery_1e-6": false,
+      "pysr_capture": "missing",
+      "pysr_exact_discovery": "missing_evidence",
+      "pysr_heldout_nrmse": null,
+      "pysr_recovery_1e-6": null,
+      "pysr_selected_equation": null,
+      "pysr_status": "not_started_qualification_failed",
+      "run_id": "feynman_I_13_12-202612061",
+      "seed": 202612061,
+      "task": "feynman_I_13_12"
+    },
+    {
+      "genetik_export_sha256": "8d9ccd44c0a44ab183322a33f9918051cbf6110884091c66eeb6e2e529a25898",
+      "genetik_heldout_nrmse": 0.5060827216190563,
+      "genetik_recovery_1e-6": false,
+      "pysr_capture": "missing",
+      "pysr_exact_discovery": "missing_evidence",
+      "pysr_heldout_nrmse": null,
+      "pysr_recovery_1e-6": null,
+      "pysr_selected_equation": null,
+      "pysr_status": "not_started_qualification_failed",
+      "run_id": "feynman_I_13_12-202612062",
+      "seed": 202612062,
+      "task": "feynman_I_13_12"
+    },
+    {
+      "genetik_export_sha256": "9d9da8560c8324830ee8dbcbe8fe73de2158771910ab7a0545f9c3a7faad143a",
+      "genetik_heldout_nrmse": 0.3576216529520511,
+      "genetik_recovery_1e-6": false,
+      "pysr_capture": "missing",
+      "pysr_exact_discovery": "missing_evidence",
+      "pysr_heldout_nrmse": null,
+      "pysr_recovery_1e-6": null,
+      "pysr_selected_equation": null,
+      "pysr_status": "not_started_qualification_failed",
+      "run_id": "feynman_I_13_12-202612063",
+      "seed": 202612063,
+      "task": "feynman_I_13_12"
+    },
+    {
+      "genetik_export_sha256": "f9372945cd041b236c56b871d803733a96ce2a913a479d4b700561a3f02b01da",
+      "genetik_heldout_nrmse": 0.244513161608695,
+      "genetik_recovery_1e-6": false,
+      "pysr_capture": "missing",
+      "pysr_exact_discovery": "missing_evidence",
+      "pysr_heldout_nrmse": null,
+      "pysr_recovery_1e-6": null,
+      "pysr_selected_equation": null,
+      "pysr_status": "not_started_qualification_failed",
+      "run_id": "feynman_I_12_11-202612061",
+      "seed": 202612061,
+      "task": "feynman_I_12_11"
+    },
+    {
+      "genetik_export_sha256": "6019064293cc1785efa4fea2e506ad984e634b28b17578f98e1b9ac844235d72",
+      "genetik_heldout_nrmse": 0.2799151835333427,
+      "genetik_recovery_1e-6": false,
+      "pysr_capture": "missing",
+      "pysr_exact_discovery": "missing_evidence",
+      "pysr_heldout_nrmse": null,
+      "pysr_recovery_1e-6": null,
+      "pysr_selected_equation": null,
+      "pysr_status": "not_started_qualification_failed",
+      "run_id": "feynman_I_12_11-202612062",
+      "seed": 202612062,
+      "task": "feynman_I_12_11"
+    },
+    {
+      "genetik_export_sha256": "c878214908fda34d016663cd4c909fc89db3e86061544e6826b4afb05e8ed187",
+      "genetik_heldout_nrmse": 0.15625749548097756,
+      "genetik_recovery_1e-6": false,
+      "pysr_capture": "missing",
+      "pysr_exact_discovery": "missing_evidence",
+      "pysr_heldout_nrmse": null,
+      "pysr_recovery_1e-6": null,
+      "pysr_selected_equation": null,
+      "pysr_status": "not_started_qualification_failed",
+      "run_id": "feynman_I_12_11-202612063",
+      "seed": 202612063,
+      "task": "feynman_I_12_11"
+    }
+  ],
+  "schema": 1,
+  "source_commit": "691b7522b9c5a08461d90374aa0c83d3719f1276",
+  "status": "stopped_before_targets",
+  "study": "Six-slot PySR deadline screen against archived Genetik #114 exports"
+}

@@ -1,0 +1,3904 @@
+{
+  "admission_proposal_sha256": "63b106368a71ee37ec80bca090f8e9f3e621e8d29a69a4b1c5dc6325d38e1653",
+  "campaign": {
+    "assessment_slots": 3,
+    "candidate_exports": 6,
+    "candidate_exports_verified": 6,
+    "numerical_recoveries": 0,
+    "outcome": "6/6 exports verified; 0/6 numerical recoveries",
+    "result": "complete",
+    "search_slots": 6,
+    "total_new_invocations": 9
+  },
+  "checkpoints": {
+    "feynman_I_12_11-202612062": {
+      "after_equation": "((((-0.0083864494062678464) / (sin((-6.7396692033402399)) / x3)) + (x0 - (-1.6354882049660153))) * ((x4 * (-6.6505513132054856)) * (sin((-6.5451768694114625)) * (x0 + x3))))",
+      "after_equation_is_snapshot_leader": false,
+      "after_equation_matching_snapshot_candidates": 1,
+      "after_fit_minus_winner_training_mse": 31684.76605133503,
+      "after_training_mse": 31745.456051355894,
+      "attempted_generations_counter": 48,
+      "before_training_mse": 31745.456051355894,
+      "durable_commit_present": true,
+      "elapsed_seconds": 87.554081,
+      "exported_winner_training_mse": 60.69000002086268,
+      "fit_completed": true,
+      "generation": 41,
+      "generation_commit_ids": [
+        {
+          "generation": 41,
+          "run_id": "feynman_I_12_11-202612062"
+        }
+      ],
+      "generation_counter_classification": "published",
+      "generation_snapshot_durable": true,
+      "generation_snapshot_ids": [
+        {
+          "generation": 41,
+          "run_id": "feynman_I_12_11-202612062"
+        }
+      ],
+      "generation_snapshot_present": true,
+      "published_generations_counter": 47,
+      "run_id": "feynman_I_12_11-202612062",
+      "sequence": 5272,
+      "task_id": "feynman_I_12_11"
+    },
+    "feynman_I_12_11-202612063": {
+      "after_equation": "((x4 * (sin((x1 + (sin(x4) * x0))) + (sin(x4) * (x3 * x2)))) - (x2 - sin((x3 / (-0.11853566187981134)))))",
+      "after_equation_is_snapshot_leader": false,
+      "after_equation_matching_snapshot_candidates": 1,
+      "after_fit_minus_winner_training_mse": 597.8510105439098,
+      "after_training_mse": 619.1812759431002,
+      "attempted_generations_counter": 52,
+      "before_training_mse": 623.5842918315844,
+      "durable_commit_present": true,
+      "elapsed_seconds": 103.337007,
+      "exported_winner_training_mse": 21.33026539919044,
+      "fit_completed": true,
+      "generation": 50,
+      "generation_commit_ids": [
+        {
+          "generation": 50,
+          "run_id": "feynman_I_12_11-202612063"
+        }
+      ],
+      "generation_counter_classification": "published",
+      "generation_snapshot_durable": true,
+      "generation_snapshot_ids": [
+        {
+          "generation": 50,
+          "run_id": "feynman_I_12_11-202612063"
+        }
+      ],
+      "generation_snapshot_present": true,
+      "published_generations_counter": 51,
+      "run_id": "feynman_I_12_11-202612063",
+      "sequence": 6485,
+      "task_id": "feynman_I_12_11"
+    },
+    "feynman_I_13_12-202612062": {
+      "after_equation": "((((-0.91464411119709199) / x2) + ((x2 / x3) - (sin((x2 / x3)) * 0.90228113824626965))) * (((x1 + x4) * x3) + ((-1.0123274986331467) - x3)))",
+      "after_equation_is_snapshot_leader": false,
+      "after_equation_matching_snapshot_candidates": 0,
+      "after_fit_minus_winner_training_mse": -0.37714389513913105,
+      "after_training_mse": 24.562703810522503,
+      "attempted_generations_counter": 41,
+      "before_training_mse": 264.2838976156207,
+      "durable_commit_present": false,
+      "elapsed_seconds": 108.685896,
+      "exported_winner_training_mse": 24.939847705661634,
+      "fit_completed": true,
+      "generation": 41,
+      "generation_commit_ids": [],
+      "generation_counter_classification": "unpublished_attempt",
+      "generation_snapshot_durable": false,
+      "generation_snapshot_ids": [],
+      "generation_snapshot_present": false,
+      "published_generations_counter": 40,
+      "run_id": "feynman_I_13_12-202612062",
+      "sequence": 5272,
+      "task_id": "feynman_I_13_12"
+    }
+  },
+  "component_analysis": {
+    "method": {
+      "comparison_filter": "skip only when the target requires a variable absent from the source subtree; operator and size differences never skip comparison",
+      "exact": "exact rational cancellation of each possible observed subtree, admitted only when all divisions in that original subtree have denominator intervals excluding zero on [1,5]^5",
+      "loose_shapes": "separately labeled AST structure; never counted as exact",
+      "ordering": "elapsed_seconds ascending; ties trace_before, trace_after, snapshot_candidate, snapshot_leader; then sequence, generation, candidate index"
+    },
+    "runs": [
+      {
+        "components_appeared_anywhere": [
+          "prefactor_x4_x0_x1",
+          "reciprocal_x2",
+          "reciprocal_x3"
+        ],
+        "components_together_in_one_expression": [],
+        "earliest_cooccurrence_by_exact_component_set": {},
+        "earliest_support_by_component": {
+          "prefactor_x4_x0_x1": {
+            "elapsed_seconds": 2.971123,
+            "equation": "((x4 * (x1 * x0)) / sin(((-6.3814490916092552) - (-6.3728754298769159))))",
+            "generation": 2,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "prefactor_x4_x0_x1"
+              ],
+              "exact_support_subtrees": {
+                "prefactor_x4_x0_x1": "x4 * (x1 * x0)"
+              },
+              "loose_structural_shapes": [
+                "prefactor_factors_with_possible_extras"
+              ],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "prefactor_x4_x0_x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x4 * (x1 * x0)"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 300,
+            "status": "valid",
+            "training_mse": 15074582.956948502
+          },
+          "reciprocal_x2": {
+            "elapsed_seconds": 40.722314,
+            "equation": "((sin((((x1 / (x2 * x1)) * 1.9655135075179508) * x2)) / sin((-1.6765827104251816))) + ((x2 - x3) * x1))",
+            "generation": 28,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "reciprocal_x2"
+              ],
+              "exact_support_subtrees": {
+                "reciprocal_x2": "x1 / (x2 * x1)"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "reciprocal_x2",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1 / (x2 * x1)"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 3617,
+            "status": "valid",
+            "training_mse": 39.98103741198364
+          },
+          "reciprocal_x3": {
+            "elapsed_seconds": 4.81982,
+            "equation": "(((x0 * 6.8595826570100709) - (-2.5602476562757372)) + ((sin(x0) * (x1 + sin((sin((-0.80416508058649594)) + sin(x0))))) / (4.0397127371005013 / (x2 / (x3 * x2)))))",
+            "generation": 3,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "reciprocal_x3"
+              ],
+              "exact_support_subtrees": {
+                "reciprocal_x3": "x2 / (x3 * x2)"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "reciprocal_x3",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x2 / (x3 * x2)"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 457,
+            "status": "valid",
+            "training_mse": 677.878961024531
+          }
+        },
+        "earliest_support_by_loose_shape": {
+          "prefactor_factors_with_possible_extras": {
+            "elapsed_seconds": 0.529687,
+            "equation": "((sin((sin(x1) / 3.3473193696005872)) * sin((((x4 / sin(0.69059947773083152)) / (-7.1710932914639924)) / sin(sin((1.1026611834529181 / x0)))))) * sin((x2 - sin(3.9685184817611567))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [],
+              "exact_support_subtrees": {},
+              "loose_structural_shapes": [
+                "prefactor_factors_with_possible_extras"
+              ],
+              "unsafe_simplified_component_subtrees": []
+            },
+            "phase_rank": 0,
+            "sequence": 82,
+            "status": "valid",
+            "training_mse": 91.37786556054411
+          },
+          "reciprocal_denominator_shape": {
+            "elapsed_seconds": 0.190821,
+            "equation": "(((x1 / (x0 * (-4.7830580575644834))) - ((-3.7443362327200278) + (x4 - x1))) / ((x0 / (sin(x1) - x2)) - ((sin(x1) / x3) * x0)))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [],
+              "exact_support_subtrees": {},
+              "loose_structural_shapes": [
+                "reciprocal_denominator_shape"
+              ],
+              "unsafe_simplified_component_subtrees": []
+            },
+            "phase_rank": 0,
+            "sequence": 19,
+            "status": "valid",
+            "training_mse": 39901.57658091415
+          }
+        },
+        "law": "I.13.12",
+        "loose_structural_shapes_anywhere": [
+          "prefactor_factors_with_possible_extras",
+          "reciprocal_denominator_shape"
+        ],
+        "observations": {
+          "observations": 15368,
+          "valid_equations": 15358
+        },
+        "run_id": "feynman_I_13_12-202612061",
+        "seed": 202612061,
+        "snapshot_coverage": {
+          "commit_generation_first": 0,
+          "commit_generation_last": 59,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_ids_match_snapshots": true,
+          "durable_commit_records": 60,
+          "durable_snapshots_match_initial_plus_published_ids": true,
+          "exported_attempted_generations": 60,
+          "exported_published_generations": 59,
+          "final_attempt_generation": 60,
+          "final_attempt_is_unpublished": true,
+          "following_attempt_classification": "unpublished_attempt",
+          "generation_zero_is_initial_snapshot": true,
+          "immediately_following_attempt_generation": 60,
+          "last_published_generation": 59,
+          "last_published_generation_classification": "published",
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 59,
+          "snapshot_generations": 60,
+          "snapshot_generations_contiguous_from_zero": true
+        },
+        "symbolically_matching_subtrees_rejected_by_source_divisor_check": {
+          "count": 0,
+          "examples": []
+        },
+        "task": "feynman_I_13_12",
+        "trace_coverage": {
+          "contiguous": true,
+          "dropped_records": 0,
+          "first_sequence": 0,
+          "last_sequence": 7683,
+          "tail_after_capture": "complete through the candidate's internal graceful stop"
+        },
+        "trace_dropped_records": 0
+      },
+      {
+        "components_appeared_anywhere": [
+          "reciprocal_x2",
+          "reciprocal_x3"
+        ],
+        "components_together_in_one_expression": [],
+        "earliest_cooccurrence_by_exact_component_set": {},
+        "earliest_support_by_component": {
+          "reciprocal_x2": {
+            "elapsed_seconds": 36.528308,
+            "equation": "((((-5.4465580452144309) - (-3.6366915430186992)) * sin(sin((x3 - (x3 / (x3 * x2)))))) - sin(((x3 / (x3 * (-0.6722094140736089))) + x3)))",
+            "generation": 16,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "reciprocal_x2"
+              ],
+              "exact_support_subtrees": {
+                "reciprocal_x2": "x3 / (x3 * x2)"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "reciprocal_x2",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x3 / (x3 * x2)"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 2114,
+            "status": "valid",
+            "training_mse": 97.38804370563587
+          },
+          "reciprocal_x3": {
+            "elapsed_seconds": 31.270561,
+            "equation": "(0.072275723036252501 - (sin((sin(((x2 + (-5.8506944969383285)) - (-2.372440965115048))) - sin(((-1.7285743755640022) / 5.8014501137972534)))) * (((-0.43179198457260803) / 7.9999999999857128) - (x3 / (x3 * x3)))))",
+            "generation": 14,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "reciprocal_x3"
+              ],
+              "exact_support_subtrees": {
+                "reciprocal_x3": "x3 / (x3 * x3)"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "reciprocal_x3",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x3 / (x3 * x3)"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 1854,
+            "status": "valid",
+            "training_mse": 89.22570489144151
+          }
+        },
+        "earliest_support_by_loose_shape": {
+          "prefactor_factors_with_possible_extras": {
+            "elapsed_seconds": 0.761466,
+            "equation": "sin(((x1 / x0) * sin(sin((sin((x1 + x0)) + ((x0 * x4) * 2.6274443063941995))))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [],
+              "exact_support_subtrees": {},
+              "loose_structural_shapes": [
+                "prefactor_factors_with_possible_extras"
+              ],
+              "unsafe_simplified_component_subtrees": []
+            },
+            "phase_rank": 0,
+            "sequence": 99,
+            "status": "valid",
+            "training_mse": 92.02208803609771
+          },
+          "reciprocal_denominator_shape": {
+            "elapsed_seconds": 0.265798,
+            "equation": "((5.8488413925470528 * x2) / (((-2.6519652757865115) + (-5.8865125270051415)) * sin((sin(sin(x2)) * ((x0 - x2) / x2)))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [],
+              "exact_support_subtrees": {},
+              "loose_structural_shapes": [
+                "reciprocal_denominator_shape"
+              ],
+              "unsafe_simplified_component_subtrees": []
+            },
+            "phase_rank": 0,
+            "sequence": 35,
+            "status": "valid",
+            "training_mse": 3446128.386556447
+          }
+        },
+        "law": "I.13.12",
+        "loose_structural_shapes_anywhere": [
+          "prefactor_factors_with_possible_extras",
+          "reciprocal_denominator_shape"
+        ],
+        "observations": {
+          "observations": 10712,
+          "valid_equations": 10708
+        },
+        "run_id": "feynman_I_13_12-202612062",
+        "seed": 202612062,
+        "snapshot_coverage": {
+          "commit_generation_first": 0,
+          "commit_generation_last": 40,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_ids_match_snapshots": true,
+          "durable_commit_records": 41,
+          "durable_snapshots_match_initial_plus_published_ids": true,
+          "exported_attempted_generations": 41,
+          "exported_published_generations": 40,
+          "final_attempt_generation": 41,
+          "final_attempt_is_unpublished": true,
+          "following_attempt_classification": "unpublished_attempt",
+          "generation_zero_is_initial_snapshot": true,
+          "immediately_following_attempt_generation": 41,
+          "last_published_generation": 40,
+          "last_published_generation_classification": "published",
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 40,
+          "snapshot_generations": 41,
+          "snapshot_generations_contiguous_from_zero": true
+        },
+        "symbolically_matching_subtrees_rejected_by_source_divisor_check": {
+          "count": 0,
+          "examples": []
+        },
+        "task": "feynman_I_13_12",
+        "trace_coverage": {
+          "contiguous": true,
+          "dropped_records": 0,
+          "first_sequence": 0,
+          "last_sequence": 5355,
+          "tail_after_capture": "complete through the candidate's internal graceful stop"
+        },
+        "trace_dropped_records": 0
+      },
+      {
+        "components_appeared_anywhere": [
+          "reciprocal_x2",
+          "reciprocal_x3"
+        ],
+        "components_together_in_one_expression": [],
+        "earliest_cooccurrence_by_exact_component_set": {},
+        "earliest_support_by_component": {
+          "reciprocal_x2": {
+            "elapsed_seconds": 18.459903,
+            "equation": "((x3 / (x2 * x3)) * sin((2.1641579336391974 * (x2 + x3))))",
+            "generation": 12,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "reciprocal_x2"
+              ],
+              "exact_support_subtrees": {
+                "reciprocal_x2": "x3 / (x2 * x3)"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "reciprocal_x2",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x3 / (x2 * x3)"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 1617,
+            "status": "valid",
+            "training_mse": 91.28756034768782
+          },
+          "reciprocal_x3": {
+            "elapsed_seconds": 2.021212,
+            "equation": "(((sin((x4 / x1)) * sin(7.952520622096257)) * sin((x4 / (6.6001040603610974 + x2)))) * ((x3 * x4) - ((x4 / x3) / x4)))",
+            "generation": 2,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "reciprocal_x3"
+              ],
+              "exact_support_subtrees": {
+                "reciprocal_x3": "x4 / x3 / x4"
+              },
+              "loose_structural_shapes": [
+                "reciprocal_denominator_shape"
+              ],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "reciprocal_x3",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x4 / x3 / x4"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 294,
+            "status": "valid",
+            "training_mse": 117.81042514124466
+          }
+        },
+        "earliest_support_by_loose_shape": {
+          "prefactor_factors_with_possible_extras": {
+            "elapsed_seconds": 0.244464,
+            "equation": "(((x1 * 5.5931178697228745) - x0) * ((((3.0338441806041079 * (-4.4924633811539376)) + sin(4.9171402864062905)) / sin(sin(x3))) * (sin((1.7253913820396267 * 2.3408463549945839)) * x4)))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [],
+              "exact_support_subtrees": {},
+              "loose_structural_shapes": [
+                "prefactor_factors_with_possible_extras"
+              ],
+              "unsafe_simplified_component_subtrees": []
+            },
+            "phase_rank": 0,
+            "sequence": 48,
+            "status": "valid",
+            "training_mse": 697647499.1502001
+          },
+          "reciprocal_denominator_shape": {
+            "elapsed_seconds": 0.013246,
+            "equation": "((((x2 - 2.3664106445555948) + (-1.9383530484956761)) * ((x0 / x2) - sin(x3))) + (6.1882656815000416 / (sin(sin(x0)) / sin((0.73620525313036467 + x2)))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [],
+              "exact_support_subtrees": {},
+              "loose_structural_shapes": [
+                "reciprocal_denominator_shape"
+              ],
+              "unsafe_simplified_component_subtrees": []
+            },
+            "phase_rank": 0,
+            "sequence": 1,
+            "status": "valid",
+            "training_mse": 6746.256445969873
+          }
+        },
+        "law": "I.13.12",
+        "loose_structural_shapes_anywhere": [
+          "prefactor_factors_with_possible_extras",
+          "reciprocal_denominator_shape"
+        ],
+        "observations": {
+          "observations": 11402,
+          "valid_equations": 11392
+        },
+        "run_id": "feynman_I_13_12-202612063",
+        "seed": 202612063,
+        "snapshot_coverage": {
+          "commit_generation_first": 0,
+          "commit_generation_last": 43,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_ids_match_snapshots": true,
+          "durable_commit_records": 44,
+          "durable_snapshots_match_initial_plus_published_ids": true,
+          "exported_attempted_generations": 44,
+          "exported_published_generations": 43,
+          "final_attempt_generation": 44,
+          "final_attempt_is_unpublished": true,
+          "following_attempt_classification": "unpublished_attempt",
+          "generation_zero_is_initial_snapshot": true,
+          "immediately_following_attempt_generation": 44,
+          "last_published_generation": 43,
+          "last_published_generation_classification": "published",
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 43,
+          "snapshot_generations": 44,
+          "snapshot_generations_contiguous_from_zero": true
+        },
+        "symbolically_matching_subtrees_rejected_by_source_divisor_check": {
+          "count": 0,
+          "examples": []
+        },
+        "task": "feynman_I_13_12",
+        "trace_coverage": {
+          "contiguous": true,
+          "dropped_records": 0,
+          "first_sequence": 0,
+          "last_sequence": 5700,
+          "tail_after_capture": "complete through the candidate's internal graceful stop"
+        },
+        "trace_dropped_records": 0
+      },
+      {
+        "components_appeared_anywhere": [
+          "outer_x0",
+          "sin_x4",
+          "x1"
+        ],
+        "components_together_in_one_expression": [
+          {
+            "elapsed_seconds": 0.013175,
+            "equation": "(((-5.0566809735488034) / sin(2.6416274265116453)) / ((((3.5146670613339772 + (-6.4896108194948257)) + ((x0 + (-5.64154336580037)) - x2)) + (x2 - sin(x2))) * (sin(x4) - sin((-1.0289134756846288)))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "sin_x4"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "sin_x4": "sin(x4)"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 1,
+            "status": "valid",
+            "training_mse": 236137.51564487204
+          },
+          {
+            "elapsed_seconds": 0.173284,
+            "equation": "(((sin(sin(sin((-2.3036786427695457)))) / (x0 + x4)) + 5.6231833646537943) + ((sin((-2.7249520426100418)) / sin(x3)) + (sin(7.1461313153243999) - (sin(x1) + sin((-4.6455389516927585))))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 15,
+            "status": "valid",
+            "training_mse": 1881.1635170778325
+          },
+          {
+            "elapsed_seconds": 0.50359,
+            "equation": "(((sin(sin(7.8944773738971268)) - (7.7306999702099564 + 4.1179090877613191)) - (sin(x4) + sin(sin((-0.57408587377005382))))) - sin(((-1.9689460108324894) - (x2 - sin(x1)))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "sin_x4",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "sin_x4": "sin(x4)",
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 43,
+            "status": "valid",
+            "training_mse": 1292.8344617807281
+          },
+          {
+            "elapsed_seconds": 4.115791,
+            "equation": "(sin((x2 / (-1.5454146552151544))) * sin((((x0 * x1) / x0) / (sin(x4) - (x4 - (-0.55716066935531738))))))",
+            "generation": 4,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "sin_x4",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "sin_x4": "sin(x4)",
+                "x1": "x0 * x1 / x0"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0 * x1 / x0"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 552,
+            "status": "valid",
+            "training_mse": 865.5163192118953
+          }
+        ],
+        "earliest_cooccurrence_by_exact_component_set": {
+          "outer_x0+sin_x4": {
+            "elapsed_seconds": 0.013175,
+            "equation": "(((-5.0566809735488034) / sin(2.6416274265116453)) / ((((3.5146670613339772 + (-6.4896108194948257)) + ((x0 + (-5.64154336580037)) - x2)) + (x2 - sin(x2))) * (sin(x4) - sin((-1.0289134756846288)))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "sin_x4"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "sin_x4": "sin(x4)"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 1,
+            "status": "valid",
+            "training_mse": 236137.51564487204
+          },
+          "outer_x0+sin_x4+x1": {
+            "elapsed_seconds": 4.115791,
+            "equation": "(sin((x2 / (-1.5454146552151544))) * sin((((x0 * x1) / x0) / (sin(x4) - (x4 - (-0.55716066935531738))))))",
+            "generation": 4,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "sin_x4",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "sin_x4": "sin(x4)",
+                "x1": "x0 * x1 / x0"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0 * x1 / x0"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 552,
+            "status": "valid",
+            "training_mse": 865.5163192118953
+          },
+          "outer_x0+x1": {
+            "elapsed_seconds": 0.173284,
+            "equation": "(((sin(sin(sin((-2.3036786427695457)))) / (x0 + x4)) + 5.6231833646537943) + ((sin((-2.7249520426100418)) / sin(x3)) + (sin(7.1461313153243999) - (sin(x1) + sin((-4.6455389516927585))))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 15,
+            "status": "valid",
+            "training_mse": 1881.1635170778325
+          },
+          "sin_x4+x1": {
+            "elapsed_seconds": 0.50359,
+            "equation": "(((sin(sin(7.8944773738971268)) - (7.7306999702099564 + 4.1179090877613191)) - (sin(x4) + sin(sin((-0.57408587377005382))))) - sin(((-1.9689460108324894) - (x2 - sin(x1)))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "sin_x4",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "sin_x4": "sin(x4)",
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 43,
+            "status": "valid",
+            "training_mse": 1292.8344617807281
+          }
+        },
+        "earliest_support_by_component": {
+          "outer_x0": {
+            "elapsed_seconds": 0.013175,
+            "equation": "(((-5.0566809735488034) / sin(2.6416274265116453)) / ((((3.5146670613339772 + (-6.4896108194948257)) + ((x0 + (-5.64154336580037)) - x2)) + (x2 - sin(x2))) * (sin(x4) - sin((-1.0289134756846288)))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "sin_x4"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "sin_x4": "sin(x4)"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 1,
+            "status": "valid",
+            "training_mse": 236137.51564487204
+          },
+          "sin_x4": {
+            "elapsed_seconds": 0.013175,
+            "equation": "(((-5.0566809735488034) / sin(2.6416274265116453)) / ((((3.5146670613339772 + (-6.4896108194948257)) + ((x0 + (-5.64154336580037)) - x2)) + (x2 - sin(x2))) * (sin(x4) - sin((-1.0289134756846288)))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "sin_x4"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "sin_x4": "sin(x4)"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 1,
+            "status": "valid",
+            "training_mse": 236137.51564487204
+          },
+          "x1": {
+            "elapsed_seconds": 0.013246,
+            "equation": "x1",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 2,
+            "status": "valid",
+            "training_mse": 803.1820621125526
+          }
+        },
+        "earliest_support_by_loose_shape": {
+          "x0_times_additive_body_shape": {
+            "elapsed_seconds": 7.071504,
+            "equation": "(x3 + (((7.9999999942247744 + (((-3.7763632136731768) * x4) - x1)) * x0) + (x0 + (sin(x2) - x3))))",
+            "generation": 7,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [
+                "x0_times_additive_body_shape"
+              ],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 987,
+            "status": "valid",
+            "training_mse": 1192.518953199035
+          }
+        },
+        "law": "I.12.11",
+        "loose_structural_shapes_anywhere": [
+          "x0_times_additive_body_shape"
+        ],
+        "observations": {
+          "observations": 13478,
+          "valid_equations": 13472
+        },
+        "run_id": "feynman_I_12_11-202612061",
+        "seed": 202612061,
+        "snapshot_coverage": {
+          "commit_generation_first": 0,
+          "commit_generation_last": 51,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_ids_match_snapshots": true,
+          "durable_commit_records": 52,
+          "durable_snapshots_match_initial_plus_published_ids": true,
+          "exported_attempted_generations": 52,
+          "exported_published_generations": 51,
+          "final_attempt_generation": 52,
+          "final_attempt_is_unpublished": true,
+          "following_attempt_classification": "unpublished_attempt",
+          "generation_zero_is_initial_snapshot": true,
+          "immediately_following_attempt_generation": 52,
+          "last_published_generation": 51,
+          "last_published_generation_classification": "published",
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 51,
+          "snapshot_generations": 52,
+          "snapshot_generations_contiguous_from_zero": true
+        },
+        "symbolically_matching_subtrees_rejected_by_source_divisor_check": {
+          "count": 0,
+          "examples": []
+        },
+        "task": "feynman_I_12_11",
+        "trace_coverage": {
+          "contiguous": true,
+          "dropped_records": 0,
+          "first_sequence": 0,
+          "last_sequence": 6738,
+          "tail_after_capture": "complete through the candidate's internal graceful stop"
+        },
+        "trace_dropped_records": 0
+      },
+      {
+        "components_appeared_anywhere": [
+          "outer_x0",
+          "product_x2_x3_sin_x4",
+          "sin_x4",
+          "x1"
+        ],
+        "components_together_in_one_expression": [
+          {
+            "elapsed_seconds": 0.212522,
+            "equation": "(sin((x0 - x3)) * ((x1 - x2) - (x3 / (-0.67890338314545939))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 17,
+            "status": "valid",
+            "training_mse": 886.609980919442
+          },
+          {
+            "elapsed_seconds": 0.214053,
+            "equation": "(((x2 * 2.6182566064258452) - (-6.1755314655033064)) + ((sin(sin(x4)) + sin((-7.6901618570551404))) - sin(x0)))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "sin_x4"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "sin_x4": "sin(x4)"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 18,
+            "status": "valid",
+            "training_mse": 695.3069186937204
+          },
+          {
+            "elapsed_seconds": 0.45397,
+            "equation": "((sin(x4) * (((x1 + x1) * (x2 + (-6.3317939338273632))) * (2.9601006331223338 + (-7.6924860912981234)))) - (sin(x4) + sin(7.9706318922960619)))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "sin_x4",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "sin_x4": "sin(x4)",
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 43,
+            "status": "valid",
+            "training_mse": 4366.596971713292
+          },
+          {
+            "elapsed_seconds": 0.461062,
+            "equation": "(((x3 * sin(6.7413075548776362)) - sin(0.046014831104786325)) + (((sin(x1) / (x0 * (sin(x0) - x3))) + sin(x4)) - (sin((-3.5256290161538955)) - 5.0793042803165402)))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "sin_x4",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "sin_x4": "sin(x4)",
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 45,
+            "status": "valid",
+            "training_mse": 727.4309221207961
+          },
+          {
+            "elapsed_seconds": 20.536836,
+            "equation": "(sin(((x3 * x2) * sin(x4))) + (x0 + 7.9999999999936451))",
+            "generation": 14,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "product_x2_x3_sin_x4",
+                "sin_x4"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "product_x2_x3_sin_x4": "x3 * x2 * sin(x4)",
+                "sin_x4": "sin(x4)"
+              },
+              "loose_structural_shapes": [
+                "x2_x3_sin_x4_product_shape_with_possible_extra_factors"
+              ],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "product_x2_x3_sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x3 * x2 * sin(x4)"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 1881,
+            "status": "valid",
+            "training_mse": 715.6856674658112
+          }
+        ],
+        "earliest_cooccurrence_by_exact_component_set": {
+          "outer_x0+product_x2_x3_sin_x4+sin_x4": {
+            "elapsed_seconds": 20.536836,
+            "equation": "(sin(((x3 * x2) * sin(x4))) + (x0 + 7.9999999999936451))",
+            "generation": 14,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "product_x2_x3_sin_x4",
+                "sin_x4"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "product_x2_x3_sin_x4": "x3 * x2 * sin(x4)",
+                "sin_x4": "sin(x4)"
+              },
+              "loose_structural_shapes": [
+                "x2_x3_sin_x4_product_shape_with_possible_extra_factors"
+              ],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "product_x2_x3_sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x3 * x2 * sin(x4)"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 1881,
+            "status": "valid",
+            "training_mse": 715.6856674658112
+          },
+          "outer_x0+sin_x4": {
+            "elapsed_seconds": 0.214053,
+            "equation": "(((x2 * 2.6182566064258452) - (-6.1755314655033064)) + ((sin(sin(x4)) + sin((-7.6901618570551404))) - sin(x0)))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "sin_x4"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "sin_x4": "sin(x4)"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 18,
+            "status": "valid",
+            "training_mse": 695.3069186937204
+          },
+          "outer_x0+sin_x4+x1": {
+            "elapsed_seconds": 0.461062,
+            "equation": "(((x3 * sin(6.7413075548776362)) - sin(0.046014831104786325)) + (((sin(x1) / (x0 * (sin(x0) - x3))) + sin(x4)) - (sin((-3.5256290161538955)) - 5.0793042803165402)))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "sin_x4",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "sin_x4": "sin(x4)",
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 45,
+            "status": "valid",
+            "training_mse": 727.4309221207961
+          },
+          "outer_x0+x1": {
+            "elapsed_seconds": 0.212522,
+            "equation": "(sin((x0 - x3)) * ((x1 - x2) - (x3 / (-0.67890338314545939))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 17,
+            "status": "valid",
+            "training_mse": 886.609980919442
+          },
+          "sin_x4+x1": {
+            "elapsed_seconds": 0.45397,
+            "equation": "((sin(x4) * (((x1 + x1) * (x2 + (-6.3317939338273632))) * (2.9601006331223338 + (-7.6924860912981234)))) - (sin(x4) + sin(7.9706318922960619)))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "sin_x4",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "sin_x4": "sin(x4)",
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 43,
+            "status": "valid",
+            "training_mse": 4366.596971713292
+          }
+        },
+        "earliest_support_by_component": {
+          "outer_x0": {
+            "elapsed_seconds": 0.010132,
+            "equation": "((((x4 * x4) * x2) - (((-3.2832997410619074) / (-2.5530165659529072)) - 4.148573851496101)) * (1.3943125572100232 / (((x0 / (-7.5117840880352507)) - (sin((-1.5705311124969512)) - x2)) - sin((-3.0653551528668146)))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 0,
+            "status": "valid",
+            "training_mse": 1127.4359308492908
+          },
+          "product_x2_x3_sin_x4": {
+            "elapsed_seconds": 20.536836,
+            "equation": "(sin(((x3 * x2) * sin(x4))) + (x0 + 7.9999999999936451))",
+            "generation": 14,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "product_x2_x3_sin_x4",
+                "sin_x4"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "product_x2_x3_sin_x4": "x3 * x2 * sin(x4)",
+                "sin_x4": "sin(x4)"
+              },
+              "loose_structural_shapes": [
+                "x2_x3_sin_x4_product_shape_with_possible_extra_factors"
+              ],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "product_x2_x3_sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x3 * x2 * sin(x4)"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 1881,
+            "status": "valid",
+            "training_mse": 715.6856674658112
+          },
+          "sin_x4": {
+            "elapsed_seconds": 0.131986,
+            "equation": "(x4 / ((sin(sin(sin((x4 / x4)))) / ((-1.7680062624969297) / sin(x4))) + sin((-6.9032142596354671))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "sin_x4"
+              ],
+              "exact_support_subtrees": {
+                "sin_x4": "sin(x4)"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 8,
+            "status": "valid",
+            "training_mse": 887.5227759365985
+          },
+          "x1": {
+            "elapsed_seconds": 0.010857,
+            "equation": "x1",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 2,
+            "status": "valid",
+            "training_mse": 803.1820621125526
+          }
+        },
+        "earliest_support_by_loose_shape": {
+          "x0_times_additive_body_shape": {
+            "elapsed_seconds": 11.777729,
+            "equation": "((((-0.00090205992848955562) / sin(x1)) + x0) * ((x1 * ((-3.6039017249123857) + x4)) * (x0 * (1.4731302873300689 + x3))))",
+            "generation": 9,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [
+                "x0_times_additive_body_shape"
+              ],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 1257,
+            "status": "valid",
+            "training_mse": 77580.77404531174
+          },
+          "x2_x3_sin_x4_product_shape_with_possible_extra_factors": {
+            "elapsed_seconds": 20.536836,
+            "equation": "(sin(((x3 * x2) * sin(x4))) + (x0 + 7.9999999999936451))",
+            "generation": 14,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "product_x2_x3_sin_x4",
+                "sin_x4"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "product_x2_x3_sin_x4": "x3 * x2 * sin(x4)",
+                "sin_x4": "sin(x4)"
+              },
+              "loose_structural_shapes": [
+                "x2_x3_sin_x4_product_shape_with_possible_extra_factors"
+              ],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "product_x2_x3_sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x3 * x2 * sin(x4)"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 1881,
+            "status": "valid",
+            "training_mse": 715.6856674658112
+          }
+        },
+        "law": "I.12.11",
+        "loose_structural_shapes_anywhere": [
+          "x0_times_additive_body_shape",
+          "x2_x3_sin_x4_product_shape_with_possible_extra_factors"
+        ],
+        "observations": {
+          "observations": 12302,
+          "valid_equations": 12296
+        },
+        "run_id": "feynman_I_12_11-202612062",
+        "seed": 202612062,
+        "snapshot_coverage": {
+          "commit_generation_first": 0,
+          "commit_generation_last": 47,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_ids_match_snapshots": true,
+          "durable_commit_records": 48,
+          "durable_snapshots_match_initial_plus_published_ids": true,
+          "exported_attempted_generations": 48,
+          "exported_published_generations": 47,
+          "final_attempt_generation": 48,
+          "final_attempt_is_unpublished": true,
+          "following_attempt_classification": "unpublished_attempt",
+          "generation_zero_is_initial_snapshot": true,
+          "immediately_following_attempt_generation": 48,
+          "last_published_generation": 47,
+          "last_published_generation_classification": "published",
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 47,
+          "snapshot_generations": 48,
+          "snapshot_generations_contiguous_from_zero": true
+        },
+        "symbolically_matching_subtrees_rejected_by_source_divisor_check": {
+          "count": 0,
+          "examples": []
+        },
+        "task": "feynman_I_12_11",
+        "trace_coverage": {
+          "contiguous": true,
+          "dropped_records": 0,
+          "first_sequence": 0,
+          "last_sequence": 6150,
+          "tail_after_capture": "complete through the candidate's internal graceful stop"
+        },
+        "trace_dropped_records": 0
+      },
+      {
+        "components_appeared_anywhere": [
+          "outer_x0",
+          "product_x2_x3_sin_x4",
+          "sin_x4",
+          "x1"
+        ],
+        "components_together_in_one_expression": [
+          {
+            "elapsed_seconds": 0.00678,
+            "equation": "((sin((-0.25996424334048562)) * sin(x4)) * (((-5.7372475056121051) + x4) * (x0 / (-1.6159323716823444))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "sin_x4"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "sin_x4": "sin(x4)"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 3,
+            "status": "valid",
+            "training_mse": 940.1107318538498
+          },
+          {
+            "elapsed_seconds": 0.219555,
+            "equation": "((x0 / (((x3 - (-3.813646110795859)) + (2.0168808276447958 - sin(x3))) * (sin(x2) - x1))) + (((x1 / 2.4715105107946922) / x0) + sin(sin(x3))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 26,
+            "status": "valid",
+            "training_mse": 870.0746772524465
+          },
+          {
+            "elapsed_seconds": 0.361659,
+            "equation": "((sin(sin((-4.5729517089405407))) - (x4 - (sin((-1.9767349818096145)) * x1))) - (sin(((6.1097254214529073 / (-6.7928637137881189)) / sin(6.7319248524252853))) / (sin(x4) / (x1 + (-7.1878055854079861)))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "sin_x4",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "sin_x4": "sin(x4)",
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 56,
+            "status": "valid",
+            "training_mse": 5765.304008251169
+          },
+          {
+            "elapsed_seconds": 1.006442,
+            "equation": "(sin(sin(x0)) / sin((((sin(x1) + sin(x4)) / sin(sin((-2.0834997398703603)))) + sin(((-4.1902674812157175) - (-6.5625309915592673))))))",
+            "generation": 1,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "sin_x4",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "sin_x4": "sin(x4)",
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 146,
+            "status": "valid",
+            "training_mse": 1051.8001542454012
+          },
+          {
+            "elapsed_seconds": 103.337007,
+            "equation": "((x4 * (sin((x1 + (sin(x4) * x0))) + (sin(x4) * (x3 * x2)))) - (x2 - sin((x3 / (-0.12907764952796397)))))",
+            "generation": 50,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "product_x2_x3_sin_x4",
+                "sin_x4",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "product_x2_x3_sin_x4": "sin(x4) * (x3 * x2)",
+                "sin_x4": "sin(x4)",
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [
+                "x2_x3_sin_x4_product_shape_with_possible_extra_factors"
+              ],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "product_x2_x3_sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4) * (x3 * x2)"
+                },
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                },
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 6485,
+            "status": "valid",
+            "training_mse": 623.5842918315844
+          }
+        ],
+        "earliest_cooccurrence_by_exact_component_set": {
+          "outer_x0+product_x2_x3_sin_x4+sin_x4+x1": {
+            "elapsed_seconds": 103.337007,
+            "equation": "((x4 * (sin((x1 + (sin(x4) * x0))) + (sin(x4) * (x3 * x2)))) - (x2 - sin((x3 / (-0.12907764952796397)))))",
+            "generation": 50,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "product_x2_x3_sin_x4",
+                "sin_x4",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "product_x2_x3_sin_x4": "sin(x4) * (x3 * x2)",
+                "sin_x4": "sin(x4)",
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [
+                "x2_x3_sin_x4_product_shape_with_possible_extra_factors"
+              ],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "product_x2_x3_sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4) * (x3 * x2)"
+                },
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                },
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 6485,
+            "status": "valid",
+            "training_mse": 623.5842918315844
+          },
+          "outer_x0+sin_x4": {
+            "elapsed_seconds": 0.00678,
+            "equation": "((sin((-0.25996424334048562)) * sin(x4)) * (((-5.7372475056121051) + x4) * (x0 / (-1.6159323716823444))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "sin_x4"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "sin_x4": "sin(x4)"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 3,
+            "status": "valid",
+            "training_mse": 940.1107318538498
+          },
+          "outer_x0+sin_x4+x1": {
+            "elapsed_seconds": 1.006442,
+            "equation": "(sin(sin(x0)) / sin((((sin(x1) + sin(x4)) / sin(sin((-2.0834997398703603)))) + sin(((-4.1902674812157175) - (-6.5625309915592673))))))",
+            "generation": 1,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "sin_x4",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "sin_x4": "sin(x4)",
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 146,
+            "status": "valid",
+            "training_mse": 1051.8001542454012
+          },
+          "outer_x0+x1": {
+            "elapsed_seconds": 0.219555,
+            "equation": "((x0 / (((x3 - (-3.813646110795859)) + (2.0168808276447958 - sin(x3))) * (sin(x2) - x1))) + (((x1 / 2.4715105107946922) / x0) + sin(sin(x3))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 26,
+            "status": "valid",
+            "training_mse": 870.0746772524465
+          },
+          "sin_x4+x1": {
+            "elapsed_seconds": 0.361659,
+            "equation": "((sin(sin((-4.5729517089405407))) - (x4 - (sin((-1.9767349818096145)) * x1))) - (sin(((6.1097254214529073 / (-6.7928637137881189)) / sin(6.7319248524252853))) / (sin(x4) / (x1 + (-7.1878055854079861)))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "sin_x4",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "sin_x4": "sin(x4)",
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 56,
+            "status": "valid",
+            "training_mse": 5765.304008251169
+          }
+        },
+        "earliest_support_by_component": {
+          "outer_x0": {
+            "elapsed_seconds": 0.005464,
+            "equation": "((((x2 - 2.3664106445555948) + (-1.9383530484956761)) * ((x0 / x2) - sin(x3))) + (6.1882656815000416 / (sin(sin(x0)) / sin((0.73620525313036467 + x2)))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 1,
+            "status": "valid",
+            "training_mse": 2242579.7570773303
+          },
+          "product_x2_x3_sin_x4": {
+            "elapsed_seconds": 103.337007,
+            "equation": "((x4 * (sin((x1 + (sin(x4) * x0))) + (sin(x4) * (x3 * x2)))) - (x2 - sin((x3 / (-0.12907764952796397)))))",
+            "generation": 50,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "product_x2_x3_sin_x4",
+                "sin_x4",
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "product_x2_x3_sin_x4": "sin(x4) * (x3 * x2)",
+                "sin_x4": "sin(x4)",
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [
+                "x2_x3_sin_x4_product_shape_with_possible_extra_factors"
+              ],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "product_x2_x3_sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4) * (x3 * x2)"
+                },
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                },
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 6485,
+            "status": "valid",
+            "training_mse": 623.5842918315844
+          },
+          "sin_x4": {
+            "elapsed_seconds": 0.00678,
+            "equation": "((sin((-0.25996424334048562)) * sin(x4)) * (((-5.7372475056121051) + x4) * (x0 / (-1.6159323716823444))))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "sin_x4"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "sin_x4": "sin(x4)"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 3,
+            "status": "valid",
+            "training_mse": 940.1107318538498
+          },
+          "x1": {
+            "elapsed_seconds": 0.005553,
+            "equation": "sin(x1)",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "x1"
+              ],
+              "exact_support_subtrees": {
+                "x1": "x1"
+              },
+              "loose_structural_shapes": [],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "x1",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x1"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 2,
+            "status": "valid",
+            "training_mse": 877.0850239447471
+          }
+        },
+        "earliest_support_by_loose_shape": {
+          "x0_times_additive_body_shape": {
+            "elapsed_seconds": 0.351611,
+            "equation": "((((sin(((6.2220496040921383 + 2.0818007352922567) - (-1.8398976312068003))) + (-2.7025220334524018)) * x0) + sin((sin(7.8478657143844597) - sin((sin((-1.6854789339462579)) + 4.3527874428102393))))) - (-0.27609959362817804))",
+            "generation": 0,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0"
+              },
+              "loose_structural_shapes": [
+                "x0_times_additive_body_shape"
+              ],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 53,
+            "status": "valid",
+            "training_mse": 1229.2786196196355
+          },
+          "x2_x3_sin_x4_product_shape_with_possible_extra_factors": {
+            "elapsed_seconds": 63.376818,
+            "equation": "(((((sin(x4) * (x0 * x2)) * ((x2 + x4) * x3)) + sin(sin(x4))) * sin(x4)) - sin(sin(x4)))",
+            "generation": 35,
+            "kind": "trace_before",
+            "matches": {
+              "exact_components": [
+                "outer_x0",
+                "sin_x4"
+              ],
+              "exact_support_subtrees": {
+                "outer_x0": "x0",
+                "sin_x4": "sin(x4)"
+              },
+              "loose_structural_shapes": [
+                "x2_x3_sin_x4_product_shape_with_possible_extra_factors"
+              ],
+              "unsafe_simplified_component_subtrees": [
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "sin_x4",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "sin(x4)"
+                },
+                {
+                  "component": "outer_x0",
+                  "divisor_details": [],
+                  "source_divisors": "valid",
+                  "subtree": "x0"
+                }
+              ]
+            },
+            "phase_rank": 0,
+            "sequence": 4501,
+            "status": "valid",
+            "training_mse": 25544.881763921
+          }
+        },
+        "law": "I.12.11",
+        "loose_structural_shapes_anywhere": [
+          "x0_times_additive_body_shape",
+          "x2_x3_sin_x4_product_shape_with_possible_extra_factors"
+        ],
+        "observations": {
+          "observations": 13542,
+          "valid_equations": 13534
+        },
+        "run_id": "feynman_I_12_11-202612063",
+        "seed": 202612063,
+        "snapshot_coverage": {
+          "commit_generation_first": 0,
+          "commit_generation_last": 51,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_ids_match_snapshots": true,
+          "durable_commit_records": 52,
+          "durable_snapshots_match_initial_plus_published_ids": true,
+          "exported_attempted_generations": 52,
+          "exported_published_generations": 51,
+          "final_attempt_generation": 52,
+          "final_attempt_is_unpublished": true,
+          "following_attempt_classification": "unpublished_attempt",
+          "generation_zero_is_initial_snapshot": true,
+          "immediately_following_attempt_generation": 52,
+          "last_published_generation": 51,
+          "last_published_generation_classification": "published",
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 51,
+          "snapshot_generations": 52,
+          "snapshot_generations_contiguous_from_zero": true
+        },
+        "symbolically_matching_subtrees_rejected_by_source_divisor_check": {
+          "count": 0,
+          "examples": []
+        },
+        "task": "feynman_I_12_11",
+        "trace_coverage": {
+          "contiguous": true,
+          "dropped_records": 0,
+          "first_sequence": 0,
+          "last_sequence": 6770,
+          "tail_after_capture": "complete through the candidate's internal graceful stop"
+        },
+        "trace_dropped_records": 0
+      }
+    ]
+  },
+  "lost_candidate_screen": {
+    "aggregate": {
+      "finite_observations": 115051,
+      "missing_or_nonfinite_observations": 66,
+      "numerical_hits_at_1e_3": 0,
+      "qualifying_observations": 0,
+      "repeated_equation_observations": 63848,
+      "total_observations": 115117,
+      "verified_whole_law_observations": 0
+    },
+    "qualifying_rule": "training NRMSE <= 1e-3 or verified whole-law symbolic match with source divisors valid",
+    "runs": [
+      {
+        "minimum_finite_training_nrmse": 0.4185969249992078,
+        "observation_counts": {
+          "equation_observations": 23108,
+          "finite": 23093,
+          "missing_or_nonfinite": 15,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 12997,
+          "repeated_identical_source_score_records": 2454,
+          "snapshot_candidates": 7680,
+          "snapshot_leaders": 60,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 23108,
+          "trace_after_fit": 7684,
+          "trace_before_fit": 7684,
+          "unique_equations": 10111
+        },
+        "qualifying_observations": [],
+        "requested_trace_checkpoint": null,
+        "run_id": "feynman_I_13_12-202612061",
+        "seed": 202612061,
+        "selected_winner_whole_law_check": {
+          "counterexample": {
+            "candidate_value": "-10.662090735322832417710836809497788851068190719224",
+            "difference": "2.1740631108310137361353170366560573027779631269302118134713631166223411664529338",
+            "reference_value": "-12.836153846153846153846153846153846153846153846154",
+            "x": [
+              "3",
+              "41/10",
+              "3/2",
+              "13/5",
+              "37/10"
+            ]
+          },
+          "source_divisor_validity": "uncertain",
+          "status": "disproved"
+        },
+        "snapshot_coverage": {
+          "commit_generation_first": 0,
+          "commit_generation_last": 59,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_ids_match_snapshots": true,
+          "durable_commit_records": 60,
+          "durable_snapshots_match_initial_plus_published_ids": true,
+          "exported_attempted_generations": 60,
+          "exported_published_generations": 59,
+          "final_attempt_generation": 60,
+          "final_attempt_is_unpublished": true,
+          "following_attempt_classification": "unpublished_attempt",
+          "generation_zero_is_initial_snapshot": true,
+          "immediately_following_attempt_generation": 60,
+          "last_published_generation": 59,
+          "last_published_generation_classification": "published",
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 59,
+          "snapshot_generations": 60,
+          "snapshot_generations_contiguous_from_zero": true
+        },
+        "task_id": "feynman_I_13_12",
+        "threshold": 0.001,
+        "training_score_normalization": "sqrt(training_mse) / max(1, sqrt(mean(training_y^2)))",
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 9371,
+          "direct_equations_unresolved": 2,
+          "direct_equations_with_counterexample": 738,
+          "disproved_subtree_comparisons": 578,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 579,
+          "unique_equations_scanned": 10111,
+          "unresolved_subtree_comparisons": 1
+        }
+      },
+      {
+        "minimum_finite_training_nrmse": 0.5190742356706206,
+        "observation_counts": {
+          "equation_observations": 16001,
+          "finite": 15995,
+          "missing_or_nonfinite": 6,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 8573,
+          "repeated_identical_source_score_records": 1450,
+          "snapshot_candidates": 5248,
+          "snapshot_leaders": 41,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 16001,
+          "trace_after_fit": 5356,
+          "trace_before_fit": 5356,
+          "unique_equations": 7428
+        },
+        "qualifying_observations": [],
+        "requested_trace_checkpoint": {
+          "after_equation": "((((-0.91464411119709199) / x2) + ((x2 / x3) - (sin((x2 / x3)) * 0.90228113824626965))) * (((x1 + x4) * x3) + ((-1.0123274986331467) - x3)))",
+          "after_equation_is_snapshot_leader": false,
+          "after_equation_matching_snapshot_candidates": 0,
+          "after_fit_minus_winner_training_mse": -0.37714389513913105,
+          "after_training_mse": 24.562703810522503,
+          "attempted_generations_counter": 41,
+          "before_training_mse": 264.2838976156207,
+          "durable_commit_present": false,
+          "elapsed_seconds": 108.685896,
+          "exported_winner_training_mse": 24.939847705661634,
+          "fit_completed": true,
+          "generation": 41,
+          "generation_commit_ids": [],
+          "generation_counter_classification": "unpublished_attempt",
+          "generation_snapshot_durable": false,
+          "generation_snapshot_ids": [],
+          "generation_snapshot_present": false,
+          "published_generations_counter": 40,
+          "run_id": "feynman_I_13_12-202612062",
+          "sequence": 5272,
+          "task_id": "feynman_I_13_12"
+        },
+        "run_id": "feynman_I_13_12-202612062",
+        "seed": 202612062,
+        "selected_winner_whole_law_check": {
+          "counterexample": {
+            "candidate_value": "-9.0477867466066950055216207283717531647500666892663",
+            "difference": "3.7883670995471511483245331177820929890960871568875502646973000200386120125927846",
+            "reference_value": "-12.836153846153846153846153846153846153846153846154",
+            "x": [
+              "3",
+              "41/10",
+              "3/2",
+              "13/5",
+              "37/10"
+            ]
+          },
+          "source_divisor_validity": "valid",
+          "status": "disproved"
+        },
+        "snapshot_coverage": {
+          "commit_generation_first": 0,
+          "commit_generation_last": 40,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_ids_match_snapshots": true,
+          "durable_commit_records": 41,
+          "durable_snapshots_match_initial_plus_published_ids": true,
+          "exported_attempted_generations": 41,
+          "exported_published_generations": 40,
+          "final_attempt_generation": 41,
+          "final_attempt_is_unpublished": true,
+          "following_attempt_classification": "unpublished_attempt",
+          "generation_zero_is_initial_snapshot": true,
+          "immediately_following_attempt_generation": 41,
+          "last_published_generation": 40,
+          "last_published_generation_classification": "published",
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 40,
+          "snapshot_generations": 41,
+          "snapshot_generations_contiguous_from_zero": true
+        },
+        "task_id": "feynman_I_13_12",
+        "threshold": 0.001,
+        "training_score_normalization": "sqrt(training_mse) / max(1, sqrt(mean(training_y^2)))",
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 7250,
+          "direct_equations_unresolved": 0,
+          "direct_equations_with_counterexample": 178,
+          "disproved_subtree_comparisons": 149,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 149,
+          "unique_equations_scanned": 7428,
+          "unresolved_subtree_comparisons": 0
+        }
+      },
+      {
+        "minimum_finite_training_nrmse": 0.35163943764485656,
+        "observation_counts": {
+          "equation_observations": 17078,
+          "finite": 17063,
+          "missing_or_nonfinite": 15,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 9188,
+          "repeated_identical_source_score_records": 1612,
+          "snapshot_candidates": 5632,
+          "snapshot_leaders": 44,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 17078,
+          "trace_after_fit": 5701,
+          "trace_before_fit": 5701,
+          "unique_equations": 7890
+        },
+        "qualifying_observations": [],
+        "requested_trace_checkpoint": null,
+        "run_id": "feynman_I_13_12-202612063",
+        "seed": 202612063,
+        "selected_winner_whole_law_check": {
+          "counterexample": {
+            "candidate_value": "-10.032058899121066337598054429124977624506490292854",
+            "difference": "2.8040949470327798162480994170288685293396635533001684615384615384615384615384615",
+            "reference_value": "-12.836153846153846153846153846153846153846153846154",
+            "x": [
+              "3",
+              "41/10",
+              "3/2",
+              "13/5",
+              "37/10"
+            ]
+          },
+          "source_divisor_validity": "uncertain",
+          "status": "disproved"
+        },
+        "snapshot_coverage": {
+          "commit_generation_first": 0,
+          "commit_generation_last": 43,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_ids_match_snapshots": true,
+          "durable_commit_records": 44,
+          "durable_snapshots_match_initial_plus_published_ids": true,
+          "exported_attempted_generations": 44,
+          "exported_published_generations": 43,
+          "final_attempt_generation": 44,
+          "final_attempt_is_unpublished": true,
+          "following_attempt_classification": "unpublished_attempt",
+          "generation_zero_is_initial_snapshot": true,
+          "immediately_following_attempt_generation": 44,
+          "last_published_generation": 43,
+          "last_published_generation_classification": "published",
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 43,
+          "snapshot_generations": 44,
+          "snapshot_generations_contiguous_from_zero": true
+        },
+        "task_id": "feynman_I_13_12",
+        "threshold": 0.001,
+        "training_score_normalization": "sqrt(training_mse) / max(1, sqrt(mean(training_y^2)))",
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 7494,
+          "direct_equations_unresolved": 1,
+          "direct_equations_with_counterexample": 395,
+          "disproved_subtree_comparisons": 227,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 227,
+          "unique_equations_scanned": 7890,
+          "unresolved_subtree_comparisons": 0
+        }
+      },
+      {
+        "minimum_finite_training_nrmse": 0.2468395452982957,
+        "observation_counts": {
+          "equation_observations": 20186,
+          "finite": 20177,
+          "missing_or_nonfinite": 9,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 11385,
+          "repeated_identical_source_score_records": 2482,
+          "snapshot_candidates": 6656,
+          "snapshot_leaders": 52,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 20186,
+          "trace_after_fit": 6739,
+          "trace_before_fit": 6739,
+          "unique_equations": 8801
+        },
+        "qualifying_observations": [],
+        "requested_trace_checkpoint": null,
+        "run_id": "feynman_I_12_11-202612061",
+        "seed": 202612061,
+        "selected_winner_whole_law_check": {
+          "counterexample": {
+            "candidate_value": "0.43904117598178615055476263033313576911727869949627",
+            "difference": "-5.6618759753888432548791391489627274735887136977398560073033165620629102039228939",
+            "reference_value": "6.1009171513706294054339017792958632427059923972361",
+            "x": [
+              "3",
+              "41/10",
+              "3/2",
+              "13/5",
+              "37/10"
+            ]
+          },
+          "source_divisor_validity": "valid",
+          "status": "disproved"
+        },
+        "snapshot_coverage": {
+          "commit_generation_first": 0,
+          "commit_generation_last": 51,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_ids_match_snapshots": true,
+          "durable_commit_records": 52,
+          "durable_snapshots_match_initial_plus_published_ids": true,
+          "exported_attempted_generations": 52,
+          "exported_published_generations": 51,
+          "final_attempt_generation": 52,
+          "final_attempt_is_unpublished": true,
+          "following_attempt_classification": "unpublished_attempt",
+          "generation_zero_is_initial_snapshot": true,
+          "immediately_following_attempt_generation": 52,
+          "last_published_generation": 51,
+          "last_published_generation_classification": "published",
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 51,
+          "snapshot_generations": 52,
+          "snapshot_generations_contiguous_from_zero": true
+        },
+        "task_id": "feynman_I_12_11",
+        "threshold": 0.001,
+        "training_score_normalization": "sqrt(training_mse) / max(1, sqrt(mean(training_y^2)))",
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 7374,
+          "direct_equations_unresolved": 0,
+          "direct_equations_with_counterexample": 1427,
+          "disproved_subtree_comparisons": 841,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 841,
+          "unique_equations_scanned": 8801,
+          "unresolved_subtree_comparisons": 0
+        }
+      },
+      {
+        "minimum_finite_training_nrmse": 0.2636042525063792,
+        "observation_counts": {
+          "equation_observations": 18494,
+          "finite": 18485,
+          "missing_or_nonfinite": 9,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 10297,
+          "repeated_identical_source_score_records": 1912,
+          "snapshot_candidates": 6144,
+          "snapshot_leaders": 48,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 18494,
+          "trace_after_fit": 6151,
+          "trace_before_fit": 6151,
+          "unique_equations": 8197
+        },
+        "qualifying_observations": [],
+        "requested_trace_checkpoint": {
+          "after_equation": "((((-0.0083864494062678464) / (sin((-6.7396692033402399)) / x3)) + (x0 - (-1.6354882049660153))) * ((x4 * (-6.6505513132054856)) * (sin((-6.5451768694114625)) * (x0 + x3))))",
+          "after_equation_is_snapshot_leader": false,
+          "after_equation_matching_snapshot_candidates": 1,
+          "after_fit_minus_winner_training_mse": 31684.76605133503,
+          "after_training_mse": 31745.456051355894,
+          "attempted_generations_counter": 48,
+          "before_training_mse": 31745.456051355894,
+          "durable_commit_present": true,
+          "elapsed_seconds": 87.554081,
+          "exported_winner_training_mse": 60.69000002086268,
+          "fit_completed": true,
+          "generation": 41,
+          "generation_commit_ids": [
+            {
+              "generation": 41,
+              "run_id": "feynman_I_12_11-202612062"
+            }
+          ],
+          "generation_counter_classification": "published",
+          "generation_snapshot_durable": true,
+          "generation_snapshot_ids": [
+            {
+              "generation": 41,
+              "run_id": "feynman_I_12_11-202612062"
+            }
+          ],
+          "generation_snapshot_present": true,
+          "published_generations_counter": 47,
+          "run_id": "feynman_I_12_11-202612062",
+          "sequence": 5272,
+          "task_id": "feynman_I_12_11"
+        },
+        "run_id": "feynman_I_12_11-202612062",
+        "seed": 202612062,
+        "selected_winner_whole_law_check": {
+          "counterexample": {
+            "candidate_value": "-1.6184239094609815405136715625257988024957810767002",
+            "difference": "-7.7193410608316109459475733418216620452017734739362900375884053312475202398443565",
+            "reference_value": "6.1009171513706294054339017792958632427059923972361",
+            "x": [
+              "3",
+              "41/10",
+              "3/2",
+              "13/5",
+              "37/10"
+            ]
+          },
+          "source_divisor_validity": "valid",
+          "status": "disproved"
+        },
+        "snapshot_coverage": {
+          "commit_generation_first": 0,
+          "commit_generation_last": 47,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_ids_match_snapshots": true,
+          "durable_commit_records": 48,
+          "durable_snapshots_match_initial_plus_published_ids": true,
+          "exported_attempted_generations": 48,
+          "exported_published_generations": 47,
+          "final_attempt_generation": 48,
+          "final_attempt_is_unpublished": true,
+          "following_attempt_classification": "unpublished_attempt",
+          "generation_zero_is_initial_snapshot": true,
+          "immediately_following_attempt_generation": 48,
+          "last_published_generation": 47,
+          "last_published_generation_classification": "published",
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 47,
+          "snapshot_generations": 48,
+          "snapshot_generations_contiguous_from_zero": true
+        },
+        "task_id": "feynman_I_12_11",
+        "threshold": 0.001,
+        "training_score_normalization": "sqrt(training_mse) / max(1, sqrt(mean(training_y^2)))",
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 7084,
+          "direct_equations_unresolved": 0,
+          "direct_equations_with_counterexample": 1113,
+          "disproved_subtree_comparisons": 309,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 309,
+          "unique_equations_scanned": 8197,
+          "unresolved_subtree_comparisons": 0
+        }
+      },
+      {
+        "minimum_finite_training_nrmse": 0.15627588709363055,
+        "observation_counts": {
+          "equation_observations": 20250,
+          "finite": 20238,
+          "missing_or_nonfinite": 12,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 11408,
+          "repeated_identical_source_score_records": 2263,
+          "snapshot_candidates": 6656,
+          "snapshot_leaders": 52,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 20250,
+          "trace_after_fit": 6771,
+          "trace_before_fit": 6771,
+          "unique_equations": 8842
+        },
+        "qualifying_observations": [],
+        "requested_trace_checkpoint": {
+          "after_equation": "((x4 * (sin((x1 + (sin(x4) * x0))) + (sin(x4) * (x3 * x2)))) - (x2 - sin((x3 / (-0.11853566187981134)))))",
+          "after_equation_is_snapshot_leader": false,
+          "after_equation_matching_snapshot_candidates": 1,
+          "after_fit_minus_winner_training_mse": 597.8510105439098,
+          "after_training_mse": 619.1812759431002,
+          "attempted_generations_counter": 52,
+          "before_training_mse": 623.5842918315844,
+          "durable_commit_present": true,
+          "elapsed_seconds": 103.337007,
+          "exported_winner_training_mse": 21.33026539919044,
+          "fit_completed": true,
+          "generation": 50,
+          "generation_commit_ids": [
+            {
+              "generation": 50,
+              "run_id": "feynman_I_12_11-202612063"
+            }
+          ],
+          "generation_counter_classification": "published",
+          "generation_snapshot_durable": true,
+          "generation_snapshot_ids": [
+            {
+              "generation": 50,
+              "run_id": "feynman_I_12_11-202612063"
+            }
+          ],
+          "generation_snapshot_present": true,
+          "published_generations_counter": 51,
+          "run_id": "feynman_I_12_11-202612063",
+          "sequence": 6485,
+          "task_id": "feynman_I_12_11"
+        },
+        "run_id": "feynman_I_12_11-202612063",
+        "seed": 202612063,
+        "selected_winner_whole_law_check": {
+          "counterexample": {
+            "candidate_value": "9.2566127169064621977948241591845493478130627844782",
+            "difference": "3.1556955655358327923609223798886861051070703872420470715133894860978614003187130",
+            "reference_value": "6.1009171513706294054339017792958632427059923972361",
+            "x": [
+              "3",
+              "41/10",
+              "3/2",
+              "13/5",
+              "37/10"
+            ]
+          },
+          "source_divisor_validity": "valid",
+          "status": "disproved"
+        },
+        "snapshot_coverage": {
+          "commit_generation_first": 0,
+          "commit_generation_last": 51,
+          "commit_generations_match_snapshots": true,
+          "durable_commit_ids_match_snapshots": true,
+          "durable_commit_records": 52,
+          "durable_snapshots_match_initial_plus_published_ids": true,
+          "exported_attempted_generations": 52,
+          "exported_published_generations": 51,
+          "final_attempt_generation": 52,
+          "final_attempt_is_unpublished": true,
+          "following_attempt_classification": "unpublished_attempt",
+          "generation_zero_is_initial_snapshot": true,
+          "immediately_following_attempt_generation": 52,
+          "last_published_generation": 51,
+          "last_published_generation_classification": "published",
+          "snapshot_generation_first": 0,
+          "snapshot_generation_last": 51,
+          "snapshot_generations": 52,
+          "snapshot_generations_contiguous_from_zero": true
+        },
+        "task_id": "feynman_I_12_11",
+        "threshold": 0.001,
+        "training_score_normalization": "sqrt(training_mse) / max(1, sqrt(mean(training_y^2)))",
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 7812,
+          "direct_equations_unresolved": 0,
+          "direct_equations_with_counterexample": 1030,
+          "disproved_subtree_comparisons": 412,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 412,
+          "unique_equations_scanned": 8842,
+          "unresolved_subtree_comparisons": 0
+        }
+      }
+    ],
+    "screen": "frozen lost-candidate screen; every saved observation counted, including repetitions",
+    "training_score_normalization": "sqrt(training_mse) / max(1, sqrt(mean(training_y^2)))"
+  },
+  "protocol_sha256": "8b58a85640f382a8d81d926ff84d3ef94a551367b830bdf3d628ddc412bf2246",
+  "runs": [
+    {
+      "charged_cpu_seconds": 96.437735,
+      "charged_wall_seconds": 113.2397779498715,
+      "earliest_trace_component_support": {
+        "prefactor_x4_x0_x1": {
+          "elapsed_seconds": 2.971123,
+          "equation": "((x4 * (x1 * x0)) / sin(((-6.3814490916092552) - (-6.3728754298769159))))",
+          "generation": 2,
+          "kind": "trace_before",
+          "sequence": 300,
+          "support_subtrees": {
+            "prefactor_x4_x0_x1": "x4 * (x1 * x0)"
+          }
+        },
+        "reciprocal_x2": {
+          "elapsed_seconds": 40.722314,
+          "equation": "((sin((((x1 / (x2 * x1)) * 1.9655135075179508) * x2)) / sin((-1.6765827104251816))) + ((x2 - x3) * x1))",
+          "generation": 28,
+          "kind": "trace_before",
+          "sequence": 3617,
+          "support_subtrees": {
+            "reciprocal_x2": "x1 / (x2 * x1)"
+          }
+        },
+        "reciprocal_x3": {
+          "elapsed_seconds": 4.81982,
+          "equation": "(((x0 * 6.8595826570100709) - (-2.5602476562757372)) + ((sin(x0) * (x1 + sin((sin((-0.80416508058649594)) + sin(x0))))) / (4.0397127371005013 / (x2 / (x3 * x2)))))",
+          "generation": 3,
+          "kind": "trace_before",
+          "sequence": 457,
+          "support_subtrees": {
+            "reciprocal_x3": "x2 / (x3 * x2)"
+          }
+        }
+      },
+      "equation": "((x1 / (x2 / x4)) / (x3 / ((((x2 - x3) * (x2 - 7.9999999999948219)) * sin((-0.52259133465236807))) + 0.82768199020724298)))",
+      "export_available": true,
+      "export_sha256": "e0214287859b0057be41cf6239cbe511616b630d7db53fa64467c300d7984ec0",
+      "expression_nodes": 20,
+      "heldout_nrmse": 0.4055183417384289,
+      "lost_candidate_screen": {
+        "minimum_finite_training_nrmse": 0.4185969249992078,
+        "observation_counts": {
+          "equation_observations": 23108,
+          "finite": 23093,
+          "missing_or_nonfinite": 15,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 12997,
+          "repeated_identical_source_score_records": 2454,
+          "snapshot_candidates": 7680,
+          "snapshot_leaders": 60,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 23108,
+          "trace_after_fit": 7684,
+          "trace_before_fit": 7684,
+          "unique_equations": 10111
+        },
+        "qualifying_observations": [],
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 9371,
+          "direct_equations_unresolved": 2,
+          "direct_equations_with_counterexample": 738,
+          "disproved_subtree_comparisons": 578,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 579,
+          "unique_equations_scanned": 10111,
+          "unresolved_subtree_comparisons": 1
+        }
+      },
+      "numerical_recovery_1e_6": false,
+      "returncode": 0,
+      "run_id": "feynman_I_13_12-202612061",
+      "search_stop": "cancelled",
+      "seed": 202612061,
+      "snapshot_coverage": {
+        "commit_generation_first": 0,
+        "commit_generation_last": 59,
+        "commit_generations_match_snapshots": true,
+        "durable_commit_ids_match_snapshots": true,
+        "durable_commit_records": 60,
+        "durable_snapshots_match_initial_plus_published_ids": true,
+        "exported_attempted_generations": 60,
+        "exported_published_generations": 59,
+        "final_attempt_generation": 60,
+        "final_attempt_is_unpublished": true,
+        "following_attempt_classification": "unpublished_attempt",
+        "generation_zero_is_initial_snapshot": true,
+        "immediately_following_attempt_generation": 60,
+        "last_published_generation": 59,
+        "last_published_generation_classification": "published",
+        "snapshot_generation_first": 0,
+        "snapshot_generation_last": 59,
+        "snapshot_generations": 60,
+        "snapshot_generations_contiguous_from_zero": true
+      },
+      "source_divisor_validity": "uncertain",
+      "task": "feynman_I_13_12",
+      "termination_status": "completed",
+      "trace_components_appeared": [
+        "prefactor_x4_x0_x1",
+        "reciprocal_x2",
+        "reciprocal_x3"
+      ],
+      "trace_components_together": [],
+      "trace_coverage": {
+        "contiguous": true,
+        "dropped_records": 0,
+        "first_sequence": 0,
+        "last_sequence": 7683,
+        "tail_after_capture": "complete through the candidate's internal graceful stop"
+      },
+      "trace_dropped": 0,
+      "trace_records": 7684,
+      "trace_tail": "complete through the candidate's internal graceful stop",
+      "whole_law_equivalence": "disproved"
+    },
+    {
+      "charged_cpu_seconds": 95.76047200000001,
+      "charged_wall_seconds": 113.30114310188219,
+      "earliest_trace_component_support": {
+        "reciprocal_x2": {
+          "elapsed_seconds": 36.528308,
+          "equation": "((((-5.4465580452144309) - (-3.6366915430186992)) * sin(sin((x3 - (x3 / (x3 * x2)))))) - sin(((x3 / (x3 * (-0.6722094140736089))) + x3)))",
+          "generation": 16,
+          "kind": "trace_before",
+          "sequence": 2114,
+          "support_subtrees": {
+            "reciprocal_x2": "x3 / (x3 * x2)"
+          }
+        },
+        "reciprocal_x3": {
+          "elapsed_seconds": 31.270561,
+          "equation": "(0.072275723036252501 - (sin((sin(((x2 + (-5.8506944969383285)) - (-2.372440965115048))) - sin(((-1.7285743755640022) / 5.8014501137972534)))) * (((-0.43179198457260803) / 7.9999999999857128) - (x3 / (x3 * x3)))))",
+          "generation": 14,
+          "kind": "trace_before",
+          "sequence": 1854,
+          "support_subtrees": {
+            "reciprocal_x3": "x3 / (x3 * x3)"
+          }
+        }
+      },
+      "equation": "((sin((-0.6338538525892774)) + (((x2 / x3) / 2.7456406635924924) - (sin(((-6.7322049408581375) - (x2 / x3))) * 0.21713303691739705))) * (x3 + (x1 / 0.094341371404119093)))",
+      "export_available": true,
+      "export_sha256": "8d9ccd44c0a44ab183322a33f9918051cbf6110884091c66eeb6e2e529a25898",
+      "expression_nodes": 23,
+      "heldout_nrmse": 0.5060827216190563,
+      "lost_candidate_screen": {
+        "minimum_finite_training_nrmse": 0.5190742356706206,
+        "observation_counts": {
+          "equation_observations": 16001,
+          "finite": 15995,
+          "missing_or_nonfinite": 6,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 8573,
+          "repeated_identical_source_score_records": 1450,
+          "snapshot_candidates": 5248,
+          "snapshot_leaders": 41,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 16001,
+          "trace_after_fit": 5356,
+          "trace_before_fit": 5356,
+          "unique_equations": 7428
+        },
+        "qualifying_observations": [],
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 7250,
+          "direct_equations_unresolved": 0,
+          "direct_equations_with_counterexample": 178,
+          "disproved_subtree_comparisons": 149,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 149,
+          "unique_equations_scanned": 7428,
+          "unresolved_subtree_comparisons": 0
+        }
+      },
+      "numerical_recovery_1e_6": false,
+      "returncode": 0,
+      "run_id": "feynman_I_13_12-202612062",
+      "search_stop": "cancelled",
+      "seed": 202612062,
+      "snapshot_coverage": {
+        "commit_generation_first": 0,
+        "commit_generation_last": 40,
+        "commit_generations_match_snapshots": true,
+        "durable_commit_ids_match_snapshots": true,
+        "durable_commit_records": 41,
+        "durable_snapshots_match_initial_plus_published_ids": true,
+        "exported_attempted_generations": 41,
+        "exported_published_generations": 40,
+        "final_attempt_generation": 41,
+        "final_attempt_is_unpublished": true,
+        "following_attempt_classification": "unpublished_attempt",
+        "generation_zero_is_initial_snapshot": true,
+        "immediately_following_attempt_generation": 41,
+        "last_published_generation": 40,
+        "last_published_generation_classification": "published",
+        "snapshot_generation_first": 0,
+        "snapshot_generation_last": 40,
+        "snapshot_generations": 41,
+        "snapshot_generations_contiguous_from_zero": true
+      },
+      "source_divisor_validity": "valid",
+      "task": "feynman_I_13_12",
+      "termination_status": "completed",
+      "trace_components_appeared": [
+        "reciprocal_x2",
+        "reciprocal_x3"
+      ],
+      "trace_components_together": [],
+      "trace_coverage": {
+        "contiguous": true,
+        "dropped_records": 0,
+        "first_sequence": 0,
+        "last_sequence": 5355,
+        "tail_after_capture": "complete through the candidate's internal graceful stop"
+      },
+      "trace_dropped": 0,
+      "trace_records": 5356,
+      "trace_tail": "complete through the candidate's internal graceful stop",
+      "whole_law_equivalence": "disproved"
+    },
+    {
+      "charged_cpu_seconds": 95.390848,
+      "charged_wall_seconds": 113.24991694791242,
+      "earliest_trace_component_support": {
+        "reciprocal_x2": {
+          "elapsed_seconds": 18.459903,
+          "equation": "((x3 / (x2 * x3)) * sin((2.1641579336391974 * (x2 + x3))))",
+          "generation": 12,
+          "kind": "trace_before",
+          "sequence": 1617,
+          "support_subtrees": {
+            "reciprocal_x2": "x3 / (x2 * x3)"
+          }
+        },
+        "reciprocal_x3": {
+          "elapsed_seconds": 2.021212,
+          "equation": "(((sin((x4 / x1)) * sin(7.952520622096257)) * sin((x4 / (6.6001040603610974 + x2)))) * ((x3 * x4) - ((x4 / x3) / x4)))",
+          "generation": 2,
+          "kind": "trace_before",
+          "sequence": 294,
+          "support_subtrees": {
+            "reciprocal_x3": "x4 / x3 / x4"
+          }
+        }
+      },
+      "equation": "((x2 - ((x3 - (-0.011664679870110287)) * 1.0806914393522822)) / (x3 / (((x2 * (-5.0167176410802163)) + (3.3388565057433768 * (x1 + x0))) + ((x2 * x4) * 0.63844943863614656))))",
+      "export_available": true,
+      "export_sha256": "9d9da8560c8324830ee8dbcbe8fe73de2158771910ab7a0545f9c3a7faad143a",
+      "expression_nodes": 25,
+      "heldout_nrmse": 0.3576216529520511,
+      "lost_candidate_screen": {
+        "minimum_finite_training_nrmse": 0.35163943764485656,
+        "observation_counts": {
+          "equation_observations": 17078,
+          "finite": 17063,
+          "missing_or_nonfinite": 15,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 9188,
+          "repeated_identical_source_score_records": 1612,
+          "snapshot_candidates": 5632,
+          "snapshot_leaders": 44,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 17078,
+          "trace_after_fit": 5701,
+          "trace_before_fit": 5701,
+          "unique_equations": 7890
+        },
+        "qualifying_observations": [],
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 7494,
+          "direct_equations_unresolved": 1,
+          "direct_equations_with_counterexample": 395,
+          "disproved_subtree_comparisons": 227,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 227,
+          "unique_equations_scanned": 7890,
+          "unresolved_subtree_comparisons": 0
+        }
+      },
+      "numerical_recovery_1e_6": false,
+      "returncode": 0,
+      "run_id": "feynman_I_13_12-202612063",
+      "search_stop": "cancelled",
+      "seed": 202612063,
+      "snapshot_coverage": {
+        "commit_generation_first": 0,
+        "commit_generation_last": 43,
+        "commit_generations_match_snapshots": true,
+        "durable_commit_ids_match_snapshots": true,
+        "durable_commit_records": 44,
+        "durable_snapshots_match_initial_plus_published_ids": true,
+        "exported_attempted_generations": 44,
+        "exported_published_generations": 43,
+        "final_attempt_generation": 44,
+        "final_attempt_is_unpublished": true,
+        "following_attempt_classification": "unpublished_attempt",
+        "generation_zero_is_initial_snapshot": true,
+        "immediately_following_attempt_generation": 44,
+        "last_published_generation": 43,
+        "last_published_generation_classification": "published",
+        "snapshot_generation_first": 0,
+        "snapshot_generation_last": 43,
+        "snapshot_generations": 44,
+        "snapshot_generations_contiguous_from_zero": true
+      },
+      "source_divisor_validity": "uncertain",
+      "task": "feynman_I_13_12",
+      "termination_status": "completed",
+      "trace_components_appeared": [
+        "reciprocal_x2",
+        "reciprocal_x3"
+      ],
+      "trace_components_together": [],
+      "trace_coverage": {
+        "contiguous": true,
+        "dropped_records": 0,
+        "first_sequence": 0,
+        "last_sequence": 5700,
+        "tail_after_capture": "complete through the candidate's internal graceful stop"
+      },
+      "trace_dropped": 0,
+      "trace_records": 5701,
+      "trace_tail": "complete through the candidate's internal graceful stop",
+      "whole_law_equivalence": "disproved"
+    },
+    {
+      "charged_cpu_seconds": 90.94132,
+      "charged_wall_seconds": 113.2340243908111,
+      "earliest_trace_component_support": {
+        "outer_x0": {
+          "elapsed_seconds": 0.013175,
+          "equation": "(((-5.0566809735488034) / sin(2.6416274265116453)) / ((((3.5146670613339772 + (-6.4896108194948257)) + ((x0 + (-5.64154336580037)) - x2)) + (x2 - sin(x2))) * (sin(x4) - sin((-1.0289134756846288)))))",
+          "generation": 0,
+          "kind": "trace_before",
+          "sequence": 1,
+          "support_subtrees": {
+            "outer_x0": "x0",
+            "sin_x4": "sin(x4)"
+          }
+        },
+        "sin_x4": {
+          "elapsed_seconds": 0.013175,
+          "equation": "(((-5.0566809735488034) / sin(2.6416274265116453)) / ((((3.5146670613339772 + (-6.4896108194948257)) + ((x0 + (-5.64154336580037)) - x2)) + (x2 - sin(x2))) * (sin(x4) - sin((-1.0289134756846288)))))",
+          "generation": 0,
+          "kind": "trace_before",
+          "sequence": 1,
+          "support_subtrees": {
+            "outer_x0": "x0",
+            "sin_x4": "sin(x4)"
+          }
+        },
+        "x1": {
+          "elapsed_seconds": 0.013246,
+          "equation": "x1",
+          "generation": 0,
+          "kind": "trace_before",
+          "sequence": 2,
+          "support_subtrees": {
+            "x1": "x1"
+          }
+        }
+      },
+      "equation": "(((x1 + (((x3 + x2) * sin(x4)) + ((-0.43148188507018648) * sin(sin(x2))))) + ((x3 * sin(x4)) + sin(6.241917149997354))) * x0)",
+      "export_available": true,
+      "export_sha256": "f9372945cd041b236c56b871d803733a96ce2a913a479d4b700561a3f02b01da",
+      "expression_nodes": 24,
+      "heldout_nrmse": 0.244513161608695,
+      "lost_candidate_screen": {
+        "minimum_finite_training_nrmse": 0.2468395452982957,
+        "observation_counts": {
+          "equation_observations": 20186,
+          "finite": 20177,
+          "missing_or_nonfinite": 9,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 11385,
+          "repeated_identical_source_score_records": 2482,
+          "snapshot_candidates": 6656,
+          "snapshot_leaders": 52,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 20186,
+          "trace_after_fit": 6739,
+          "trace_before_fit": 6739,
+          "unique_equations": 8801
+        },
+        "qualifying_observations": [],
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 7374,
+          "direct_equations_unresolved": 0,
+          "direct_equations_with_counterexample": 1427,
+          "disproved_subtree_comparisons": 841,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 841,
+          "unique_equations_scanned": 8801,
+          "unresolved_subtree_comparisons": 0
+        }
+      },
+      "numerical_recovery_1e_6": false,
+      "returncode": 0,
+      "run_id": "feynman_I_12_11-202612061",
+      "search_stop": "cancelled",
+      "seed": 202612061,
+      "snapshot_coverage": {
+        "commit_generation_first": 0,
+        "commit_generation_last": 51,
+        "commit_generations_match_snapshots": true,
+        "durable_commit_ids_match_snapshots": true,
+        "durable_commit_records": 52,
+        "durable_snapshots_match_initial_plus_published_ids": true,
+        "exported_attempted_generations": 52,
+        "exported_published_generations": 51,
+        "final_attempt_generation": 52,
+        "final_attempt_is_unpublished": true,
+        "following_attempt_classification": "unpublished_attempt",
+        "generation_zero_is_initial_snapshot": true,
+        "immediately_following_attempt_generation": 52,
+        "last_published_generation": 51,
+        "last_published_generation_classification": "published",
+        "snapshot_generation_first": 0,
+        "snapshot_generation_last": 51,
+        "snapshot_generations": 52,
+        "snapshot_generations_contiguous_from_zero": true
+      },
+      "source_divisor_validity": "valid",
+      "task": "feynman_I_12_11",
+      "termination_status": "completed",
+      "trace_components_appeared": [
+        "outer_x0",
+        "sin_x4",
+        "x1"
+      ],
+      "trace_components_together": [
+        [
+          "outer_x0",
+          "sin_x4"
+        ],
+        [
+          "outer_x0",
+          "x1"
+        ],
+        [
+          "sin_x4",
+          "x1"
+        ],
+        [
+          "outer_x0",
+          "sin_x4",
+          "x1"
+        ]
+      ],
+      "trace_coverage": {
+        "contiguous": true,
+        "dropped_records": 0,
+        "first_sequence": 0,
+        "last_sequence": 6738,
+        "tail_after_capture": "complete through the candidate's internal graceful stop"
+      },
+      "trace_dropped": 0,
+      "trace_records": 6739,
+      "trace_tail": "complete through the candidate's internal graceful stop",
+      "whole_law_equivalence": "disproved"
+    },
+    {
+      "charged_cpu_seconds": 87.371577,
+      "charged_wall_seconds": 113.30859613395296,
+      "earliest_trace_component_support": {
+        "outer_x0": {
+          "elapsed_seconds": 0.010132,
+          "equation": "((((x4 * x4) * x2) - (((-3.2832997410619074) / (-2.5530165659529072)) - 4.148573851496101)) * (1.3943125572100232 / (((x0 / (-7.5117840880352507)) - (sin((-1.5705311124969512)) - x2)) - sin((-3.0653551528668146)))))",
+          "generation": 0,
+          "kind": "trace_before",
+          "sequence": 0,
+          "support_subtrees": {
+            "outer_x0": "x0"
+          }
+        },
+        "product_x2_x3_sin_x4": {
+          "elapsed_seconds": 20.536836,
+          "equation": "(sin(((x3 * x2) * sin(x4))) + (x0 + 7.9999999999936451))",
+          "generation": 14,
+          "kind": "trace_before",
+          "sequence": 1881,
+          "support_subtrees": {
+            "outer_x0": "x0",
+            "product_x2_x3_sin_x4": "x3 * x2 * sin(x4)",
+            "sin_x4": "sin(x4)"
+          }
+        },
+        "sin_x4": {
+          "elapsed_seconds": 0.131986,
+          "equation": "(x4 / ((sin(sin(sin((x4 / x4)))) / ((-1.7680062624969297) / sin(x4))) + sin((-6.9032142596354671))))",
+          "generation": 0,
+          "kind": "trace_before",
+          "sequence": 8,
+          "support_subtrees": {
+            "sin_x4": "sin(x4)"
+          }
+        },
+        "x1": {
+          "elapsed_seconds": 0.010857,
+          "equation": "x1",
+          "generation": 0,
+          "kind": "trace_before",
+          "sequence": 2,
+          "support_subtrees": {
+            "x1": "x1"
+          }
+        }
+      },
+      "equation": "(((7.0013744062155014 / (x1 / x2)) + (x0 - 2.2825411718714577)) * ((x1 * ((-3.5194558338829394) + x4)) * (sin((-6.4985141467899785)) * ((x0 + (-2.4793074553876333)) + x3))))",
+      "export_available": true,
+      "export_sha256": "6019064293cc1785efa4fea2e506ad984e634b28b17578f98e1b9ac844235d72",
+      "expression_nodes": 24,
+      "heldout_nrmse": 0.2799151835333427,
+      "lost_candidate_screen": {
+        "minimum_finite_training_nrmse": 0.2636042525063792,
+        "observation_counts": {
+          "equation_observations": 18494,
+          "finite": 18485,
+          "missing_or_nonfinite": 9,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 10297,
+          "repeated_identical_source_score_records": 1912,
+          "snapshot_candidates": 6144,
+          "snapshot_leaders": 48,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 18494,
+          "trace_after_fit": 6151,
+          "trace_before_fit": 6151,
+          "unique_equations": 8197
+        },
+        "qualifying_observations": [],
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 7084,
+          "direct_equations_unresolved": 0,
+          "direct_equations_with_counterexample": 1113,
+          "disproved_subtree_comparisons": 309,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 309,
+          "unique_equations_scanned": 8197,
+          "unresolved_subtree_comparisons": 0
+        }
+      },
+      "numerical_recovery_1e_6": false,
+      "returncode": 0,
+      "run_id": "feynman_I_12_11-202612062",
+      "search_stop": "cancelled",
+      "seed": 202612062,
+      "snapshot_coverage": {
+        "commit_generation_first": 0,
+        "commit_generation_last": 47,
+        "commit_generations_match_snapshots": true,
+        "durable_commit_ids_match_snapshots": true,
+        "durable_commit_records": 48,
+        "durable_snapshots_match_initial_plus_published_ids": true,
+        "exported_attempted_generations": 48,
+        "exported_published_generations": 47,
+        "final_attempt_generation": 48,
+        "final_attempt_is_unpublished": true,
+        "following_attempt_classification": "unpublished_attempt",
+        "generation_zero_is_initial_snapshot": true,
+        "immediately_following_attempt_generation": 48,
+        "last_published_generation": 47,
+        "last_published_generation_classification": "published",
+        "snapshot_generation_first": 0,
+        "snapshot_generation_last": 47,
+        "snapshot_generations": 48,
+        "snapshot_generations_contiguous_from_zero": true
+      },
+      "source_divisor_validity": "valid",
+      "task": "feynman_I_12_11",
+      "termination_status": "completed",
+      "trace_components_appeared": [
+        "outer_x0",
+        "product_x2_x3_sin_x4",
+        "sin_x4",
+        "x1"
+      ],
+      "trace_components_together": [
+        [
+          "outer_x0",
+          "x1"
+        ],
+        [
+          "outer_x0",
+          "sin_x4"
+        ],
+        [
+          "sin_x4",
+          "x1"
+        ],
+        [
+          "outer_x0",
+          "sin_x4",
+          "x1"
+        ],
+        [
+          "outer_x0",
+          "product_x2_x3_sin_x4",
+          "sin_x4"
+        ]
+      ],
+      "trace_coverage": {
+        "contiguous": true,
+        "dropped_records": 0,
+        "first_sequence": 0,
+        "last_sequence": 6150,
+        "tail_after_capture": "complete through the candidate's internal graceful stop"
+      },
+      "trace_dropped": 0,
+      "trace_records": 6151,
+      "trace_tail": "complete through the candidate's internal graceful stop",
+      "whole_law_equivalence": "disproved"
+    },
+    {
+      "charged_cpu_seconds": 98.29291500000001,
+      "charged_wall_seconds": 113.27580049401149,
+      "earliest_trace_component_support": {
+        "outer_x0": {
+          "elapsed_seconds": 0.005464,
+          "equation": "((((x2 - 2.3664106445555948) + (-1.9383530484956761)) * ((x0 / x2) - sin(x3))) + (6.1882656815000416 / (sin(sin(x0)) / sin((0.73620525313036467 + x2)))))",
+          "generation": 0,
+          "kind": "trace_before",
+          "sequence": 1,
+          "support_subtrees": {
+            "outer_x0": "x0"
+          }
+        },
+        "product_x2_x3_sin_x4": {
+          "elapsed_seconds": 103.337007,
+          "equation": "((x4 * (sin((x1 + (sin(x4) * x0))) + (sin(x4) * (x3 * x2)))) - (x2 - sin((x3 / (-0.12907764952796397)))))",
+          "generation": 50,
+          "kind": "trace_before",
+          "sequence": 6485,
+          "support_subtrees": {
+            "outer_x0": "x0",
+            "product_x2_x3_sin_x4": "sin(x4) * (x3 * x2)",
+            "sin_x4": "sin(x4)",
+            "x1": "x1"
+          }
+        },
+        "sin_x4": {
+          "elapsed_seconds": 0.00678,
+          "equation": "((sin((-0.25996424334048562)) * sin(x4)) * (((-5.7372475056121051) + x4) * (x0 / (-1.6159323716823444))))",
+          "generation": 0,
+          "kind": "trace_before",
+          "sequence": 3,
+          "support_subtrees": {
+            "outer_x0": "x0",
+            "sin_x4": "sin(x4)"
+          }
+        },
+        "x1": {
+          "elapsed_seconds": 0.005553,
+          "equation": "sin(x1)",
+          "generation": 0,
+          "kind": "trace_before",
+          "sequence": 2,
+          "support_subtrees": {
+            "x1": "x1"
+          }
+        }
+      },
+      "equation": "(((((0.28996336692163438 + x2) * x0) + x2) * (0.63775908060105502 + (sin(x4) * (2.2391777467088967 - sin(x3))))) - ((((-4.5851988391872771) + x2) * x1) + x2))",
+      "export_available": true,
+      "export_sha256": "c878214908fda34d016663cd4c909fc89db3e86061544e6826b4afb05e8ed187",
+      "expression_nodes": 25,
+      "heldout_nrmse": 0.15625749548097756,
+      "lost_candidate_screen": {
+        "minimum_finite_training_nrmse": 0.15627588709363055,
+        "observation_counts": {
+          "equation_observations": 20250,
+          "finite": 20238,
+          "missing_or_nonfinite": 12,
+          "qualifying_at_1e_3": 0,
+          "qualifying_union": 0,
+          "repeated_equation_observations": 11408,
+          "repeated_identical_source_score_records": 2263,
+          "snapshot_candidates": 6656,
+          "snapshot_leaders": 52,
+          "symbolic_whole_law_qualifying": 0,
+          "total": 20250,
+          "trace_after_fit": 6771,
+          "trace_before_fit": 6771,
+          "unique_equations": 8842
+        },
+        "qualifying_observations": [],
+        "whole_law_matches": [],
+        "whole_law_scan": {
+          "direct_equations_missing_required_variables": 7812,
+          "direct_equations_unresolved": 0,
+          "direct_equations_with_counterexample": 1030,
+          "disproved_subtree_comparisons": 412,
+          "matched_observation_count": 0,
+          "source_subtrees_scanned_with_all_five_variables": 412,
+          "unique_equations_scanned": 8842,
+          "unresolved_subtree_comparisons": 0
+        }
+      },
+      "numerical_recovery_1e_6": false,
+      "returncode": 0,
+      "run_id": "feynman_I_12_11-202612063",
+      "search_stop": "cancelled",
+      "seed": 202612063,
+      "snapshot_coverage": {
+        "commit_generation_first": 0,
+        "commit_generation_last": 51,
+        "commit_generations_match_snapshots": true,
+        "durable_commit_ids_match_snapshots": true,
+        "durable_commit_records": 52,
+        "durable_snapshots_match_initial_plus_published_ids": true,
+        "exported_attempted_generations": 52,
+        "exported_published_generations": 51,
+        "final_attempt_generation": 52,
+        "final_attempt_is_unpublished": true,
+        "following_attempt_classification": "unpublished_attempt",
+        "generation_zero_is_initial_snapshot": true,
+        "immediately_following_attempt_generation": 52,
+        "last_published_generation": 51,
+        "last_published_generation_classification": "published",
+        "snapshot_generation_first": 0,
+        "snapshot_generation_last": 51,
+        "snapshot_generations": 52,
+        "snapshot_generations_contiguous_from_zero": true
+      },
+      "source_divisor_validity": "valid",
+      "task": "feynman_I_12_11",
+      "termination_status": "completed",
+      "trace_components_appeared": [
+        "outer_x0",
+        "product_x2_x3_sin_x4",
+        "sin_x4",
+        "x1"
+      ],
+      "trace_components_together": [
+        [
+          "outer_x0",
+          "sin_x4"
+        ],
+        [
+          "outer_x0",
+          "x1"
+        ],
+        [
+          "sin_x4",
+          "x1"
+        ],
+        [
+          "outer_x0",
+          "sin_x4",
+          "x1"
+        ],
+        [
+          "outer_x0",
+          "product_x2_x3_sin_x4",
+          "sin_x4",
+          "x1"
+        ]
+      ],
+      "trace_coverage": {
+        "contiguous": true,
+        "dropped_records": 0,
+        "first_sequence": 0,
+        "last_sequence": 6770,
+        "tail_after_capture": "complete through the candidate's internal graceful stop"
+      },
+      "trace_dropped": 0,
+      "trace_records": 6771,
+      "trace_tail": "complete through the candidate's internal graceful stop",
+      "whole_law_equivalence": "disproved"
+    }
+  ],
+  "scoring": "frozen campaign scorer; held-out rows were not exposed to search; original 1e-6 normalized-RMSE threshold",
+  "study": "Genetik successor campaign for I.13.12 and I.12.11",
+  "trace_rule": "revision-04 exact subtree matching with source-divisor checks; diagnostic only and separate from winner scoring",
+  "whole_law_rule": "revision-04 symbolic comparator; exact symbolic equivalence required, with source divisors checked over [1,5]^5"
+}

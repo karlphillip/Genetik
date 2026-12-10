@@ -1,0 +1,2 @@
+one_sided_reordered_fixture=0,1 seed=5 ranked_slot=1 child_mse=0 parent_best_mse=1.66667 direction=left father=x0 mother=((x0 + x0) + (x0 + x0)) child=(x0 - (x0 - 1.0))
+strict division/log contracts passed

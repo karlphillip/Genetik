@@ -1,0 +1,1 @@
+{"mode":"campaign","runs":[{"arm":"optin","control_id":"t04","dimensions":4,"method":"optin","run_id":"t04-s202612103-optin","seed":202612103,"task_id":"t04","training_artifact":"training-t04","training_sha256":"2e227240347d221b3408386af803ab0a9404ab24cacf107edfaa1c1d949df448"}]}

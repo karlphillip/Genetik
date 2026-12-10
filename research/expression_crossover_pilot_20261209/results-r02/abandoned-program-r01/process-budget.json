@@ -1,0 +1,17 @@
+{
+  "accounting_scope": "program_lifetime",
+  "cpu_seconds_charged": 0.0,
+  "event_count": 1,
+  "frozen_protocol_sha256": "989740abb644aa9d33ecad77f67d2f1127513dad19c3d0f50242fa549dc52460",
+  "invocations_reserved": 0,
+  "kind": "bounded_program_ledger",
+  "ledger_head": "08eef49e2a148076b229444d0966c650dc86e858bd726068b77a064194dc7d31",
+  "max_lifetime_cpu_seconds": 3757,
+  "max_lifetime_invocations": 79,
+  "max_lifetime_wall_seconds": 3822,
+  "pending": null,
+  "program_id": "expression-crossover-pilot-20261209-v1",
+  "qualification_status": "preflight_pending",
+  "schema": 1,
+  "wall_seconds_charged": 0.0
+}

@@ -1,0 +1,1 @@
+{"mode":"campaign","runs":[{"arm":"baseline","control_id":"t04","dimensions":4,"method":"baseline","run_id":"t04-s202612102-baseline","seed":202612102,"task_id":"t04","training_artifact":"training-t04","training_sha256":"2e227240347d221b3408386af803ab0a9404ab24cacf107edfaa1c1d949df448"}]}

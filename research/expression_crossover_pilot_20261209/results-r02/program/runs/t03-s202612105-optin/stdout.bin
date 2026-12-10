@@ -1,0 +1,15 @@
+execution=serial_cpu threads_requested=1 threads_effective=1 effective_definition=task_ceiling_for_population caller_evaluates=1
+population=64 generation_limit=2000 training_loss_limit=16000 outer_request_limit=16000 operators=add,sub,mul operator_selection=uniform_over_structurally_feasible_entries selector=linear_rank elites=2 crossover=.9 mutation=.35 init_depth=4 mutation_depth=3 full_probability=.5 grow_probability=.65 variation_proposal_limit=8 constants_discrete={-2,-1,0,1,2} continuous_probability=0.5 continuous_interval=[-8,8) training_threshold=1e-14 fitting=0 fit_every=1 exponents=0,1,2,3,4,5,6,7,8
+single_legal_crossover_child=1 record_crossover_attribution=1
+nodes_limit=31 depth_limit=6 absolute_constant_limit=8 constant_source=mixed
+file_byte_limit=16777216 line_byte_limit=16384 file_row_limit=50000 column_limit=64 header_name_byte_limit=128 number_byte_limit=256
+training_file=/home/karlphillip/Genetik-data/research-runs/expression-crossover-pilot-20261209/program-r02/runs/t03-s202612105-optin/training.csv training_rows=512 dimensions=3 target_column=y target_file_column=6 seed=202612105
+x0=x0 training_file_column=1
+x1=x1 training_file_column=2
+x2=x2 training_file_column=3
+search_start
+raw_initial_mse=1.5982038127719156 refined_initial_mse=1.5982038127719156 training_mse=0 discovery_stage=offspring discovery_generation=4 attempted_generations=4 published_generations=4 candidate_requests=320 training_loss_attempts=320 unused_allowance=15680 row_attempts=163840 invalid_training_losses=0 fits=0 fitting_loss_attempts=0 fit_proposals=0 accepted=0 invalid_probes=0 infeasible=0 duplicates=0 variation_rejections=0 variation_fallbacks=0 mutation_proposals=77 crossover_proposals=115 mutation_changes=75 crossover_changes=216 ordinary_loss_attempts=320 fitting_baselines=0 fitting_probes=0 fitting_improved=0 schedule_skips=0 unpublished_losses=0 unpublished_rows=0 seconds=0.022042480999999999 stop=training_loss_threshold
+nodes=7 depth=4 expression=(x2 * ((x0 - 0.0) - x1))
+{"crossover_attribution":{"calls":124,"triggered_calls":115,"proposals":115,"left_legal_proposals":115,"right_legal_proposals":115,"left_only_proposals":0,"right_only_proposals":0,"both_legal_proposals":115,"neither_legal_proposals":0,"left_inserted":115,"right_inserted":115,"left_legal_child_offered":115,"right_legal_child_offered":115,"left_mutation_changed":39,"right_mutation_changed":36,"left_scored":115,"right_scored":115,"single_legal_retained":0,"single_legal_scored":0,"single_legal_beat_parent_best":0}}
+dataset=training max_abs_error=0 recovery=1 reporting_prediction_rows=512 invalid_predictions_total=0 invalid_errors_total=0
+selection_finalized evaluation_files=0

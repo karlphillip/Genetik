@@ -1,0 +1,44 @@
+{
+  "arm": "baseline",
+  "attribution": {
+    "both_legal_proposals": 30,
+    "calls": 31,
+    "left_inserted": 30,
+    "left_legal_child_offered": 30,
+    "left_legal_proposals": 30,
+    "left_mutation_changed": 6,
+    "left_only_proposals": 0,
+    "left_scored": 30,
+    "neither_legal_proposals": 0,
+    "proposals": 30,
+    "right_inserted": 30,
+    "right_legal_child_offered": 30,
+    "right_legal_proposals": 30,
+    "right_mutation_changed": 14,
+    "right_only_proposals": 0,
+    "right_scored": 30,
+    "single_legal_beat_parent_best": 0,
+    "single_legal_retained": 0,
+    "single_legal_scored": 0,
+    "triggered_calls": 30
+  },
+  "candidate_sha256": "eb76316af292434af70dfbdbce594d0af4e532921287f6220c17b755b17cdbd1",
+  "equation": "(x0 - (x1 * (-2.0)))",
+  "scores": {
+    "heldout": {
+      "expression": "(x0 - (x1 * (-2.0)))",
+      "independent_training_mse": 6.065007670833878e-32,
+      "reproduced_public_predictions": "independent expression parsed and scored"
+    },
+    "training": {
+      "expression": "(x0 - (x1 * (-2.0)))",
+      "independent_training_mse": 5.258351222224022e-32,
+      "reproduced_public_predictions": "independent expression parsed and scored"
+    }
+  },
+  "search_cpu_seconds": 0.019473,
+  "search_returncode": 0,
+  "search_wall_seconds": 0.020355935906991363,
+  "verifier_cpu_seconds": 2.1406259999999997,
+  "verifier_wall_seconds": 1.454067172948271
+}

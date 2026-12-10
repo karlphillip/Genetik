@@ -1,0 +1,16 @@
+execution=serial_cpu threads_requested=1 threads_effective=1 effective_definition=task_ceiling_for_population caller_evaluates=1
+population=64 generation_limit=2000 training_loss_limit=16000 outer_request_limit=16000 operators=add,sub,mul operator_selection=uniform_over_structurally_feasible_entries selector=linear_rank elites=2 crossover=.9 mutation=.35 init_depth=4 mutation_depth=3 full_probability=.5 grow_probability=.65 variation_proposal_limit=8 constants_discrete={-2,-1,0,1,2} continuous_probability=0.5 continuous_interval=[-8,8) training_threshold=1e-14 fitting=0 fit_every=1 exponents=0,1,2,3,4,5,6,7,8
+single_legal_crossover_child=1 record_crossover_attribution=1
+nodes_limit=31 depth_limit=6 absolute_constant_limit=8 constant_source=mixed
+file_byte_limit=16777216 line_byte_limit=16384 file_row_limit=50000 column_limit=64 header_name_byte_limit=128 number_byte_limit=256
+training_file=/home/karlphillip/Genetik-data/research-runs/expression-crossover-pilot-20261209/program-r02/runs/t06-s202612104-optin/training.csv training_rows=512 dimensions=4 target_column=y target_file_column=6 seed=202612104
+x0=x0 training_file_column=1
+x1=x1 training_file_column=2
+x2=x2 training_file_column=3
+x3=x3 training_file_column=4
+search_start
+raw_initial_mse=2.3940051250271259 refined_initial_mse=2.3940051250271259 training_mse=2.0227154472565397e-32 discovery_stage=offspring discovery_generation=245 attempted_generations=245 published_generations=245 candidate_requests=15744 training_loss_attempts=15744 unused_allowance=256 row_attempts=8060928 invalid_training_losses=0 fits=0 fitting_loss_attempts=0 fit_proposals=0 accepted=0 invalid_probes=0 infeasible=0 duplicates=0 variation_rejections=97 variation_fallbacks=0 mutation_proposals=5252 crossover_proposals=6851 mutation_changes=5030 crossover_changes=9275 ordinary_loss_attempts=15744 fitting_baselines=0 fitting_probes=0 fitting_improved=0 schedule_skips=0 unpublished_losses=0 unpublished_rows=0 seconds=0.95520457299999995 stop=training_loss_threshold
+nodes=7 depth=4 expression=(((x0 * x2) * x1) + x3)
+{"crossover_attribution":{"calls":7595,"triggered_calls":6851,"proposals":6851,"left_legal_proposals":6820,"right_legal_proposals":6811,"left_only_proposals":40,"right_only_proposals":31,"both_legal_proposals":6780,"neither_legal_proposals":0,"left_inserted":6820,"right_inserted":6811,"left_legal_child_offered":6820,"right_legal_child_offered":6811,"left_mutation_changed":2517,"right_mutation_changed":2513,"left_scored":6820,"right_scored":6811,"single_legal_retained":71,"single_legal_scored":71,"single_legal_beat_parent_best":0}}
+dataset=training max_abs_error=8.8817841970012523e-16 recovery=1 reporting_prediction_rows=512 invalid_predictions_total=0 invalid_errors_total=0
+selection_finalized evaluation_files=0

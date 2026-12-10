@@ -1,10 +1,20 @@
 {
+  "approved_execution": {
+    "assessment_stages": 0,
+    "headline": "0 target runs; 6 missing outcomes; recovery unavailable",
+    "new_qualification": "not invoked through the bounded gate",
+    "normal_admission": "not invoked",
+    "out_of_gate_import_probe": "interrupted before PySRRegressor import returned; not a qualified result",
+    "reason": "The out-of-gate import probe used about 31 seconds of unmetered elapsed time, exceeding the approved 8-second orchestration buffer; CPU is unknown, so the remaining reservations cannot be certified under the cumulative ceilings.",
+    "target_runs": 0
+  },
   "capture_path_conclusion": "The observer can capture a complete HOF after PySR completes search and publishes its final file, including before fit returns if finalization remains active. PySR 2.7.2 does not publish a changing HOF during search; if search is still active when fit is terminated, no complete HOF is available through this path.",
   "decision_rule": {
     "exact_gate": "at least 2/3 exact successes on each law",
     "performance_gate": "PySR selected-equation mean NRMSE lower than Genetik on each law",
     "result": "not evaluable"
   },
+  "execution_status_evidence": "APPROVED_EXECUTION_STATUS.json",
   "headline": "0 target runs; 6 missing outcomes; recovery unavailable",
   "outcomes": {
     "engineering_decision": "not evaluable; qualification failed, so neither criterion is measured",
@@ -133,7 +143,7 @@
       "pysr_heldout_nrmse": null,
       "pysr_recovery_1e-6": null,
       "pysr_selected_equation": null,
-      "pysr_status": "not_started_qualification_failed",
+      "pysr_status": "not_started_successor_qualification_not_admitted",
       "run_id": "feynman_I_13_12-202612061",
       "seed": 202612061,
       "task": "feynman_I_13_12"
@@ -147,7 +157,7 @@
       "pysr_heldout_nrmse": null,
       "pysr_recovery_1e-6": null,
       "pysr_selected_equation": null,
-      "pysr_status": "not_started_qualification_failed",
+      "pysr_status": "not_started_successor_qualification_not_admitted",
       "run_id": "feynman_I_13_12-202612062",
       "seed": 202612062,
       "task": "feynman_I_13_12"
@@ -161,7 +171,7 @@
       "pysr_heldout_nrmse": null,
       "pysr_recovery_1e-6": null,
       "pysr_selected_equation": null,
-      "pysr_status": "not_started_qualification_failed",
+      "pysr_status": "not_started_successor_qualification_not_admitted",
       "run_id": "feynman_I_13_12-202612063",
       "seed": 202612063,
       "task": "feynman_I_13_12"
@@ -175,7 +185,7 @@
       "pysr_heldout_nrmse": null,
       "pysr_recovery_1e-6": null,
       "pysr_selected_equation": null,
-      "pysr_status": "not_started_qualification_failed",
+      "pysr_status": "not_started_successor_qualification_not_admitted",
       "run_id": "feynman_I_12_11-202612061",
       "seed": 202612061,
       "task": "feynman_I_12_11"
@@ -189,7 +199,7 @@
       "pysr_heldout_nrmse": null,
       "pysr_recovery_1e-6": null,
       "pysr_selected_equation": null,
-      "pysr_status": "not_started_qualification_failed",
+      "pysr_status": "not_started_successor_qualification_not_admitted",
       "run_id": "feynman_I_12_11-202612062",
       "seed": 202612062,
       "task": "feynman_I_12_11"
@@ -203,7 +213,7 @@
       "pysr_heldout_nrmse": null,
       "pysr_recovery_1e-6": null,
       "pysr_selected_equation": null,
-      "pysr_status": "not_started_qualification_failed",
+      "pysr_status": "not_started_successor_qualification_not_admitted",
       "run_id": "feynman_I_12_11-202612063",
       "seed": 202612063,
       "task": "feynman_I_12_11"
@@ -211,29 +221,15 @@
   ],
   "schema": 1,
   "source_commit": "691b7522b9c5a08461d90374aa0c83d3719f1276",
-  "status": "stopped_before_targets",
+  "status": "stopped_before_normal_admission",
   "study": "Six-slot PySR deadline screen against archived Genetik #114 exports",
   "successor_budget_decision": {
-    "additional_cpu_seconds": 112,
-    "additional_elapsed_seconds": 121,
-    "current_total_cpu_seconds": 995,
-    "current_total_elapsed_seconds": 1020,
-    "decision_required": "Amend the total ceiling to 1,107 CPU-seconds and 1,141 elapsed-seconds before one synthetic qualification or any target run.",
-    "increase_over_current": {
-      "cpu_seconds": 112,
-      "elapsed_seconds": 121
-    },
-    "minimum_with_buffer": {
-      "cpu_seconds": 1107,
-      "elapsed_seconds": 1141
-    },
-    "required_total_cpu_seconds": 1107,
-    "required_total_elapsed_seconds": 1141,
-    "status": "requires amendment; no qualification or target run authorized under current ceiling",
-    "unbuffered_arithmetic_only": {
-      "cpu_seconds": 1098.682812,
-      "elapsed_seconds": 1132.101102135133
-    }
+    "approved_total_cpu_seconds": 1107,
+    "approved_total_elapsed_seconds": 1141,
+    "decision_required": "authorize a revised total ceiling with sufficient elapsed allowance and a defensible CPU allowance for the probe, or stop; do not launch target slots until the remaining reservation fits",
+    "required_additional_cpu_seconds": "unknown because the out-of-gate import probe process CPU was not measured",
+    "required_additional_elapsed_seconds": "at least 23 seconds above the approved ceiling (ceiling at least 1164 seconds); possibly more after exact wall measurement",
+    "status": "approved ceiling no longer covers the full remaining reservations after unmetered setup probe"
   },
   "successor_plan": "SUCCESSOR_PLAN.json"
 }

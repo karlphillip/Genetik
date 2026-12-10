@@ -6,6 +6,16 @@ The campaign stopped before any target search. The required real-adapter synthet
 
 The frozen comparison remains two laws, three seeds each, with the archived #114 Genetik exports as comparator. The frozen runtime was PySR 2.7.2 / Julia 1.10.3 / SymbolicRegression.jl 2.7.2 under CPython 3.12.3, deterministic serial execution on one CPU. The four operators were +, −, ×, ÷ and unary sin. Target search settings, data hashes, training-only HOF selection (native loss, complexity, then lexical equation), and slot order are recorded in `PRETARGET_FREEZE.json` and the r05 frozen package. The actual six-row assessment input was preflighted successfully: exact order and comparator bindings passed, and held-out values were not read. The capture-contract tests passed (4 tests): complete pre-cutoff artifacts qualify; partial and late files do not; an earlier valid capture survives a later interrupted write. Those tests did not substitute for a successful live PySR adapter qualification.
 
+## Approved execution status
+
+The successor budget approval was recorded, but the newly authorized qualification was not admitted through `run-program`. The existing `synthetic-pysr-capture-qual` receipt is archived attempt r01 among the five attempts below; its 9.002599 CPU / 7.425198 elapsed charge is already included in the prior 205.682812 / 244.101102 totals. It is not a new qualification.
+
+During setup, a separate unbounded import probe used the pinned PySR virtual-environment interpreter and frozen import environment. Python entered Julia/PythonCall and CondaPkg initialization; I interrupted it with SIGINT before `PySRRegressor` import returned. The tool wait intervals total about 31 seconds. Process CPU and exact wall duration were not metered. This probe produced no bounded receipt, HOF, or candidate and is not a qualification pass. It was outside the normal gate and is disclosed as unmetered setup overhead.
+
+The approved ceiling was 1,107 CPU-seconds / 1,141 elapsed seconds, inclusive of prior metered charges and the 8/8-second orchestration buffer. The frozen future reservations require 893 CPU / 888 elapsed seconds plus that buffer. The probe exceeded the elapsed buffer by about 23 seconds; its CPU use is unknown. The remaining campaign therefore cannot be certified within the approved ceilings. No target slot or assessment stage was admitted or launched. A new decision is needed to raise the total elapsed ceiling to at least 1,164 seconds using the observed tool-time lower bound, and to provide an additional CPU allowance after the probe's CPU can be bounded. Alternatively, stop the campaign. The unmetered probe does not replace the required normal-path qualification.
+
+`APPROVED_EXECUTION_STATUS.json` records this stop separately from the five preserved bounded attempts. Their receipts, outputs, and charges remain unchanged.
+
 ## Qualification failure
 
 The bounded invocation `synthetic-pysr-capture-qual-r05` used the real PySR adapter on the synthetic training fixture. Its 17-second worker wall limit plus 3-second gate allowance charged 25 CPU-seconds and 20.104334 wall-seconds. It timed out (worker return code -15), with 14.748253 seconds charged CPU, 13.994462 seconds target CPU, and 0.753791 seconds supervisor CPU. It wrote a 3,041-byte Julia checkpoint and `capture-protocol.json`; it did not write a run record or complete HOF capture. The read-only qualification checker was exercised and failed because `capture/captures.jsonl` did not exist; its recorded result is `outputs/qualification/raw/synthetic-pysr-capture-qual-r05/qualification-check.json`. Thus no complete deadline-qualified artifact can be accepted. The failed receipt is preserved at `outputs/package-r05/runs/synthetic-pysr-capture-qual-r05/receipt.json`; the corresponding raw directory is preserved under `outputs/qualification/raw/`.
@@ -49,7 +59,7 @@ The bounded gate needs integer ceilings: **1,107 CPU-seconds and 1,141 elapsed s
 
 Each PySR search is capped at 104 worker CPU-seconds plus 8 supervisor CPU-seconds, and 117 worker elapsed seconds plus 3 gate seconds. The 13-second gap between the 104-second worker CPU cap and 117-second worker elapsed cap has two parts: 8 seconds are explicitly reserved for supervisor CPU, and the remaining 5 seconds reflect the global CPU budget after prior charges, fixed assessment/search reservations, and the retained headroom. Worker elapsed remains 117 seconds. The archived #114 Genetik plan reserved 117 worker CPU-seconds per search under the same 120-second outer elapsed cap. Thus the wall-time limits are comparable, but a CPU-bound PySR run may receive 13 fewer worker CPU-seconds; this is a capped wall-time screen, not an equal-CPU comparison. The separately recorded supervisor allowance is inside the 120-second elapsed cap through the 3-second gate reservation; it is not an extra elapsed window.
 
-The exact six-slot assessment matrix, comparator hashes, and entrypoint were preflighted successfully before target execution; the saved check confirms the expected order and does not read held-out values. The saved `outputs/preflight/pysr-deadline-screen-20261210-e17419b201c06c43/pipeline/actual-six-slot-assessment-preflight.json` confirms six ordered rows, six comparator hashes, both training hashes, and `heldout_values_read=false`. That valid preflight is reused. A real synthetic qualification with the intended 120-second envelope and any target run are still pending an independent approval of the amended ceiling above. No target execution is authorized by this report.
+The exact six-slot assessment matrix, comparator hashes, and entrypoint were preflighted successfully before target execution; the saved check confirms the expected order and does not read held-out values. The saved `outputs/preflight/pysr-deadline-screen-20261210-e17419b201c06c43/pipeline/actual-six-slot-assessment-preflight.json` confirms six ordered rows, six comparator hashes, both training hashes, and `heldout_values_read=false`. That valid preflight is reused. The later ceiling approval authorized one synthetic qualification and conditional target execution, but the normal-path qualification was not admitted after the unmetered import probe exceeded the reserved orchestration margin. No target execution followed.
 
 ## Six scheduled rows
 
@@ -57,12 +67,12 @@ Every slot remains in the denominator. “Missing evidence” means no target ex
 
 | Task | Seed | PySR outcome | PySR exact | PySR selected NRMSE | Genetik held-out NRMSE |
 |---|---:|---|---|---:|---:|
-| feynman_I_13_12 | 202612061 | Not run (qualification failed) | Missing evidence | — | 0.405518341738 |
-| feynman_I_13_12 | 202612062 | Not run (qualification failed) | Missing evidence | — | 0.506082721619 |
-| feynman_I_13_12 | 202612063 | Not run (qualification failed) | Missing evidence | — | 0.357621652952 |
-| feynman_I_12_11 | 202612061 | Not run (qualification failed) | Missing evidence | — | 0.244513161609 |
-| feynman_I_12_11 | 202612062 | Not run (qualification failed) | Missing evidence | — | 0.279915183533 |
-| feynman_I_12_11 | 202612063 | Not run (qualification failed) | Missing evidence | — | 0.156257495481 |
+| feynman_I_13_12 | 202612061 | Not run (successor qualification not admitted) | Missing evidence | — | 0.405518341738 |
+| feynman_I_13_12 | 202612062 | Not run (successor qualification not admitted) | Missing evidence | — | 0.506082721619 |
+| feynman_I_13_12 | 202612063 | Not run (successor qualification not admitted) | Missing evidence | — | 0.357621652952 |
+| feynman_I_12_11 | 202612061 | Not run (successor qualification not admitted) | Missing evidence | — | 0.244513161609 |
+| feynman_I_12_11 | 202612062 | Not run (successor qualification not admitted) | Missing evidence | — | 0.279915183533 |
+| feynman_I_12_11 | 202612063 | Not run (successor qualification not admitted) | Missing evidence | — | 0.156257495481 |
 
 Exact discovery counts are **0 proved, 0 disproved, 0 unresolved, and 6 missing evidence**. Selected-equation performance has **0/6 finite PySR scores** and **0/6 numerical recoveries**; the recovery denominator remains six, with all six outcomes missing. Both task-level paired means are unavailable because no PySR selected score exists for any seed.
 
@@ -84,4 +94,4 @@ Charged-to-date includes nine external synthetic pipeline preflight attempts and
 
 ## Evidence
 
-`RESULTS.json` is the machine-readable six-row result. `EVIDENCE.SHA256` pins the protocol, inputs, comparator evidence, all synthetic qualification receipts, the failed output, and this report. No Genetik search, target PySR run, or live ledger write occurred.
+`RESULTS.json` is the machine-readable six-row result. `EVIDENCE.SHA256` pins the protocol, inputs, comparator evidence, all five bounded qualification receipts, the preserved failure outputs, the approved execution stop record, and this report. No target PySR run, new bounded qualification, assessment invocation, or ledger write occurred during the approved execution attempt.

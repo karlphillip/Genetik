@@ -20,6 +20,7 @@
     "eviction": "FIFO oldest unique donor",
     "donor_source_score": "whole source parent's post-fit training MSE only; no independent subtree fitness",
     "sampling": "after the existing crossover-rate success, one donor choice with probability 0.25; uniform recipient side, recipient root, and archive entry",
+    "timing": "after the crossover-rate draw succeeds and before ordinary parent crossover",
     "max_proposals_per_crossover_call": 1,
     "legal_donor_replacement": "insert one child and retain the other parent unchanged; return to ordinary evaluation/fitting/publication",
     "illegal_donor_replacement": "count rejection and proceed with the original all-or-nothing crossover proposal loop",
@@ -85,6 +86,7 @@
     "absolute_requirement": "at least 2/3 exact discoveries and 2/3 numerical recoveries on each law",
     "paired_benefit": "Compute opt-in recoveries minus baseline recoveries over the six paired seeds; require net >= 2. On each law separately, opt-in recovery count must be at least baseline count.",
     "required_reporting": "all six pairs, continuous held-out NRMSE, paired gains/ties/losses, unavailable outcomes, expression sizes, archive/lineage coverage and dropped records",
+    "numerical_scoring_count": "12 arm selections across six task/seed pairs, frozen using training data only",
     "failure_policy": "retain terminal outcome, no retry/substitution/imputation"
   },
   "resources": {

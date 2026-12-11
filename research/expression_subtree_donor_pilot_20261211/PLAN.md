@@ -40,6 +40,10 @@ crossover proposal loop runs unchanged. An empty archive consumes no donor RNG
 draw and falls through to ordinary crossover. Complete destination node/depth/
 operation limits and grammar validation apply before acceptance.
 
+Donor timing is after the existing crossover-rate draw succeeds and before
+ordinary parent crossover is attempted. If the donor proposal is empty, the
+ordinary parent crossover proceeds at that point.
+
 Both configurations keep the same search settings, expression grammar, fitting,
 seeds, and maximum evaluation/loss-work caps. The baseline has the archive flag
 off. The treatment has it on. The archive's donor candidate is evaluated/fitted
@@ -145,8 +149,9 @@ seconds: each search has a 120-second startup-inclusive outer elapsed limit and
 | One-time orchestration buffer | — | **8** | — | **8** | — | **8 / 8** |
 | **Requested cumulative maximum** | **17** | — | — | — | — | **1,791 CPU / 2,010 elapsed seconds** |
 
-Assessment is deliberately staged: the numerical scorer writes the six training-
-frozen selected-equation scores to its durable output first; the separately
+Assessment is deliberately staged: the numerical scorer writes all 12
+training-frozen arm selections (two configurations for each of six task/seed
+pairs) to its durable output first; the separately
 bounded symbolic assessor then checks captured expressions and checkpoints
 comparisons; aggregation consumes both completed outputs. All 17 invocations,
 the 8/8 orchestration reserve, captures, traces, and archive maintenance are

@@ -59,7 +59,8 @@ def main(argv=None):
     available_cpu = CPU_CAP - prior_cpu - reserve_cpu
     available_wall = WALL_CAP - prior_wall - reserve_wall
     planned_cpu = 8 + 64 + 4 + 3 * 3
-    planned_wall = 8 + 48 + 3 + 3 * 1
+    # The supported gate reserves three wall seconds per invocation.
+    planned_wall = 6 + 42 + 2.4 + 3 * 3
     if planned_cpu > available_cpu or planned_wall > available_wall:
         raise SystemExit("supplemental stages exceed the remaining prospective CPU/elapsed caps")
     if (state.get("invocations_reserved") != 9 or old_results.get("campaign_scorer") != "timed_out_before_scores_output"
@@ -160,12 +161,12 @@ def main(argv=None):
     python = Path("/usr/bin/python3.12")
     stages = [
         {"run_id": "assessment-numeric-r08", "phase_id": "scoring", "args": ["score"],
-         "max_cpu_seconds": 8, "max_wall_seconds": 8, "max_supervisor_cpu_seconds": 3},
+         "max_cpu_seconds": 8, "max_wall_seconds": 6, "max_supervisor_cpu_seconds": 3},
         {"run_id": "assessment-exact-r08", "phase_id": "scoring",
-         "args": ["exact", "--stage-seconds", "35", "--check-seconds", "0.25"],
-         "max_cpu_seconds": 64, "max_wall_seconds": 48, "max_supervisor_cpu_seconds": 3},
+         "args": ["exact", "--stage-seconds", "30", "--check-seconds", "0.25"],
+         "max_cpu_seconds": 64, "max_wall_seconds": 42, "max_supervisor_cpu_seconds": 3},
         {"run_id": "assessment-aggregate-r08", "phase_id": "aggregation", "args": ["aggregate"],
-         "max_cpu_seconds": 4, "max_wall_seconds": 3, "max_supervisor_cpu_seconds": 3},
+         "max_cpu_seconds": 4, "max_wall_seconds": 2.4, "max_supervisor_cpu_seconds": 3},
     ]
     protocol = {
         "schema": 1, "kind": "bounded_program",
@@ -183,7 +184,7 @@ def main(argv=None):
             "max_total_cpu_seconds": planned_cpu,
             "max_total_wall_seconds": planned_wall,
             "max_cpu_seconds": 64,
-            "max_wall_seconds": 48,
+            "max_wall_seconds": 42,
             "max_address_space_bytes": 6442450944,
             "max_stdin_bytes": 1048576,
             "max_output_bytes": 2097152,

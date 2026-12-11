@@ -17,7 +17,7 @@ Each equation is checked against the exact task target and the original source
 divisor rule on the task's frozen `x0..x4 in [1,5]` domain. A candidate is a
 proved witness only when symbolic equivalence is proved and every source
 divisor is certified nonzero. Each comparison has a 0.25-second wall deadline
-inside a 35-second soft assessment deadline and 48-second enforced stage wall;
+inside a 30-second soft assessment deadline and 42-second enforced stage wall.
 unfinished checks remain unresolved. Results cache only under the key
 `(task, frozen domain hash, expression hash)`. All deadline-qualified HOF
 captures are included, not only the training-selected equation.
@@ -33,9 +33,10 @@ preflights. The existing orchestration reserve is 8 seconds of CPU and 8
 seconds elapsed. With the approved caps of 927 CPU-seconds and 918 elapsed
 seconds, r08 may consume at most 92.680463784 CPU-seconds and 63.443911501
 elapsed seconds. The frozen r08 ceilings, including supervisor and bounded
-gate allowances, are 85 CPU-seconds and 62 elapsed seconds across three
-invocations. The remaining headroom is 7.680463784 CPU-seconds and
-1.443911501 elapsed seconds. The original scorer's failed 78 CPU-second,
+gate allowances, are 85 CPU-seconds and 59.4 elapsed seconds across three
+invocations. The supported runner reserves 3 wall seconds per invocation,
+leaving
+7.680463784 CPU-seconds and 4.043911501 elapsed seconds. The original scorer's failed 78 CPU-second,
 30.027291792-second receipt remains charged and is not retried.
 
 The historic lifetime accounting gap remains explicit: the standalone probe

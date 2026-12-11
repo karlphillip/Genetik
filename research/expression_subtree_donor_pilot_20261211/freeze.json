@@ -3,7 +3,7 @@
   "status": "frozen-for-review;target-searches-not-authorized",
   "study_label": "development pilot on previously inspected missed laws",
   "base_main": "d50bc86d3c4a4529e95851dc36c31523ce1cd7b4",
-  "implementation_revision": "237aaf804c87b0b7b69d4b0a7dd9bd79768dc519",
+  "implementation_revision": "eb8e19f24cc87f76365d8f0b6a179a18a4da7465",
   "arms": {
     "baseline": {
       "subtree_donor_archive": false

@@ -1,0 +1,155 @@
+{
+  "schema": "genetik.expression-subtree-donor-pilot/1",
+  "status": "frozen-for-review;target-searches-not-authorized",
+  "study_label": "development pilot on previously inspected missed laws",
+  "base_main": "d50bc86d3c4a4529e95851dc36c31523ce1cd7b4",
+  "implementation_revision": "237aaf804c87b0b7b69d4b0a7dd9bd79768dc519",
+  "arms": {
+    "baseline": {
+      "subtree_donor_archive": false
+    },
+    "opt_in": {
+      "subtree_donor_archive": true
+    }
+  },
+  "archive": {
+    "capacity": 128,
+    "eligible": "rooted operator-bearing subtrees of 2..12 nodes from finite-valid members of successfully committed generations only; full grammar/domain expression validation",
+    "insertion": "after successful generation commit, generation 0 included; members in committed order, postfix roots ascending",
+    "deduplication": "exact faithful expression text; retain oldest record without refresh",
+    "eviction": "FIFO oldest unique donor",
+    "donor_source_score": "whole source parent's post-fit training MSE only; no independent subtree fitness",
+    "sampling": "after the existing crossover-rate success, one donor choice with probability 0.25; uniform recipient side, recipient root, and archive entry",
+    "max_proposals_per_crossover_call": 1,
+    "legal_donor_replacement": "insert one child and retain the other parent unchanged; return to ordinary evaluation/fitting/publication",
+    "illegal_donor_replacement": "count rejection and proceed with the original all-or-nothing crossover proposal loop",
+    "empty": "fall through to ordinary crossover without a donor RNG draw",
+    "work": "donor subtree is not separately evaluated; offspring is scored/fitted as a whole candidate. Archive traversal, deduplication, eviction, and lineage writes are within worker CPU/wall caps."
+  },
+  "tasks": [
+    {
+      "id": "feynman_I_13_12",
+      "target": "x4*x0*x1*(1/x3 - 1/x2)",
+      "domain": "[1,5]^5",
+      "training": "research/pysr_deadline_screen_20261210/revision_07/inputs/training/feynman_I_13_12-training.csv",
+      "training_sha256": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321",
+      "heldout": "research/pysr_deadline_screen_20261210/revision_07/inputs/heldout/feynman_I_13_12-heldout.csv",
+      "heldout_sha256": "5fee8d10a77558cb07c1ba567369c7aa62e1af80ad755def8271ec0cb9b421f6"
+    },
+    {
+      "id": "feynman_I_12_11",
+      "target": "x0*(x1 + x2*x3*sin(x4))",
+      "domain": "[1,5]^5",
+      "training": "research/pysr_deadline_screen_20261210/revision_07/inputs/training/feynman_I_12_11-training.csv",
+      "training_sha256": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb",
+      "heldout": "research/pysr_deadline_screen_20261210/revision_07/inputs/heldout/feynman_I_12_11-heldout.csv",
+      "heldout_sha256": "46bf3cd4cca579214b99e937f0e7bbe8477d0475f32d932ab348f36b20328227"
+    }
+  ],
+  "seeds": [
+    202612061,
+    202612062,
+    202612063
+  ],
+  "run_order": "task order above; seed ascending within each; baseline then opt-in for each pair",
+  "run_count": 12,
+  "search_configuration": {
+    "source_configuration": "research/successor_campaign_results_20261209/evidence/successor-r01/program.json study_plan from reviewed #114; only archive toggle differs",
+    "population": 128,
+    "elites": 2,
+    "crossover_rate": 0.9,
+    "mutation_rate": 0.35,
+    "operators": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "sin"
+    ],
+    "continuous_literals": {
+      "probability": 1.0,
+      "range": "[-8,8)"
+    },
+    "limits": {
+      "nodes": 25,
+      "depth": 8,
+      "max_abs_constant": 8
+    },
+    "fitter": "ordinary serial Levenberg-Marquardt with archived settings",
+    "selection": "PredictionLoss / best-seen; training only",
+    "workers": 1
+  },
+  "outcomes": {
+    "exact_discovery": "prove symbolic equivalence with original source-divisor restrictions; candidate source divisors must remain valid over [1,5]^5",
+    "numerical_recovery": "held-out NRMSE = sqrt(MSE)/max(1, training-target RMS) <= 1e-6",
+    "absolute_requirement": "at least 2/3 exact discoveries and 2/3 numerical recoveries on each law",
+    "paired_benefit": "Compute opt-in recoveries minus baseline recoveries over the six paired seeds; require net >= 2. On each law separately, opt-in recovery count must be at least baseline count.",
+    "required_reporting": "all six pairs, continuous held-out NRMSE, paired gains/ties/losses, unavailable outcomes, expression sizes, archive/lineage coverage and dropped records",
+    "failure_policy": "retain terminal outcome, no retry/substitution/imputation"
+  },
+  "resources": {
+    "search_worker_cpu_seconds": 104,
+    "search_supervisor_cpu_allowance_seconds": 8,
+    "search_worker_wall_seconds_from_launch": 117,
+    "fixed_supervisor_wall_allowance_seconds": 3,
+    "search_outer_elapsed_cap_seconds": 120,
+    "assessment_worker_caps": {
+      "verifier": {
+        "cpu_seconds": 15,
+        "wall_seconds": 20
+      },
+      "numerical_scorer_persist_first": {
+        "cpu_seconds": 45,
+        "wall_seconds": 90
+      },
+      "bounded_symbolic_assessor": {
+        "cpu_seconds": 240,
+        "wall_seconds": 300
+      },
+      "aggregator": {
+        "cpu_seconds": 15,
+        "wall_seconds": 20
+      }
+    },
+    "invocations": 17,
+    "gate_reserved_cpu_seconds": 1783,
+    "gate_reserved_elapsed_seconds": 2002,
+    "one_time_orchestration_reserve_cpu_seconds": 8,
+    "one_time_orchestration_reserve_elapsed_seconds": 8,
+    "maximum_cpu_seconds": 1791,
+    "maximum_elapsed_seconds": 2010,
+    "per_search_output_cap_bytes": 16777216,
+    "address_space_cap_bytes": 536870912
+  },
+  "qualification": {
+    "synthetic_csv": "research/expression_subtree_donor_pilot_20261211/fixtures/qualification.csv",
+    "synthetic_heldout_csv": "research/expression_subtree_donor_pilot_20261211/fixtures/qualification-heldout.csv",
+    "synthetic_heldout_sha256": "63a9c1002dd11f8edfa77bc3331dce4b88d01e7737366a28880dde627062990f",
+    "fixture_manifest": "research/expression_subtree_donor_pilot_20261211/fixtures/FIXTURES.SHA256",
+    "normal_entrypoint": "public symbolicRegression and genetik_regression_search",
+    "must_observe": [
+      "archive insertion",
+      "deduplication",
+      "FIFO eviction",
+      "legal donor proposal",
+      "structural rejection",
+      "ordinary fitting/scoring",
+      "donor child committed",
+      "stable identity through final selection"
+    ],
+    "baseline_off_rng_parity": [
+      "equations",
+      "scores",
+      "candidate/loss work",
+      "RandomContext engine state"
+    ],
+    "target_searches_authorized": false,
+    "evidence": [
+      "research/expression_subtree_donor_pilot_20261211/qualification/QUALIFICATION.md",
+      "research/expression_subtree_donor_pilot_20261211/qualification/cli-run.log",
+      "research/expression_subtree_donor_pilot_20261211/qualification/cli-lineage.jsonl",
+      "research/expression_subtree_donor_pilot_20261211/qualification/independent-assessment.json",
+      "research/expression_subtree_donor_pilot_20261211/qualification/assess_synthetic.py"
+    ]
+  }
+}

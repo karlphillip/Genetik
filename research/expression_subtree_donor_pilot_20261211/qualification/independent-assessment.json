@@ -1,0 +1,15 @@
+{
+  "cli_heldout_mse": 3.041167798197074e-10,
+  "donor_ids_committed": 6,
+  "donor_ids_scored": 6,
+  "donor_proposals": 8,
+  "expression": "(((2.8668742632199837 + 2.3460589983842191) * (-0.25)) * ((x0 * ((x0 * (-1.7673138681673626)) + (x0 + (-2.5346450805664062)))) + (x0 + (-0.95917320251464844))))",
+  "final_selected_candidate_id": 21,
+  "heldout_nrmse": 4.191218461468222e-06,
+  "heldout_rows": 8,
+  "independent_heldout_mse": 3.0411677981970736e-10,
+  "lineage_dropped": 0,
+  "lineage_records": 366,
+  "training_mse": 3.257209070467148e-10,
+  "training_target_rms": 4.16082924427331
+}

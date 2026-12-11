@@ -146,12 +146,33 @@ followup["focused_regression_test_process_tree_cpu_seconds"]=test_timing.get("ch
 followup["focused_regression_test_elapsed_seconds"]=test_timing.get("elapsed_seconds")
 followup["focused_regression_test_is_outside_gate_receipts"]=True
 prior=results["resources"]["combined_conservative_charge_upper"]
-followup["cumulative_conservative_cpu_seconds"]=round(prior["cpu_seconds"]+followup["actual_cpu_seconds"]+gate_charges["cpu_seconds"],9)
-followup["cumulative_conservative_elapsed_seconds"]=round(prior["elapsed_seconds"]+followup["actual_elapsed_seconds"]+gate_charges["elapsed_seconds"],9)
+export_repair=read(E/"qualification/export-repair-r05/RESULTS.json")
+repair_gate_cpu=export_repair["r04_failed_attempt"]["charged_cpu_seconds"]+export_repair["successful_r05"]["cpu_seconds_charged"]
+repair_gate_wall=export_repair["r04_failed_attempt"]["charged_elapsed_seconds"]+export_repair["successful_r05"]["elapsed_seconds_charged"]
+test_timing_path=E/"qualification/export-repair-r05/TEST-TIME.txt"
+for line in test_timing_path.read_text().splitlines():
+    if not any(line.startswith(label+"\t") for label in ("user","sys","real")): continue
+    label, token = line.split("\t",1)
+    seconds=float(token.removeprefix("0m").removesuffix("s"))
+    if label=="user": test_timing["export_repair_user_cpu_seconds"]=seconds
+    elif label=="sys": test_timing["export_repair_system_cpu_seconds"]=seconds
+    else: test_timing["export_repair_elapsed_seconds"]=seconds
+test_cpu=test_timing.get("export_repair_user_cpu_seconds",0)+test_timing.get("export_repair_system_cpu_seconds",0)
+test_elapsed=test_timing.get("export_repair_elapsed_seconds",0)
+followup["export_repair_gate_charges"]={"cpu_seconds":round(repair_gate_cpu,9),"elapsed_seconds":round(repair_gate_wall,9),
+    "r04_failed_attempt_cpu_seconds":export_repair["r04_failed_attempt"]["charged_cpu_seconds"],
+    "r04_failed_attempt_elapsed_seconds":export_repair["r04_failed_attempt"]["charged_elapsed_seconds"],
+    "r05_successful_cpu_seconds":export_repair["successful_r05"]["cpu_seconds_charged"],
+    "r05_successful_elapsed_seconds":export_repair["successful_r05"]["elapsed_seconds_charged"]}
+followup["export_repair_regression_test_process_cpu_seconds"]=round(test_cpu,9)
+followup["export_repair_regression_test_elapsed_seconds"]=round(test_elapsed,9)
+followup["export_repair_regression_test_outside_gate_receipts"]=True
+followup["cumulative_conservative_cpu_seconds"]=round(prior["cpu_seconds"]+followup["actual_cpu_seconds"]+gate_charges["cpu_seconds"]+repair_gate_cpu+test_cpu,9)
+followup["cumulative_conservative_elapsed_seconds"]=round(prior["elapsed_seconds"]+followup["actual_elapsed_seconds"]+gate_charges["elapsed_seconds"]+repair_gate_wall+test_elapsed,9)
 followup["remaining_cpu_seconds"]=round(1791-followup["cumulative_conservative_cpu_seconds"],9)
 followup["remaining_elapsed_seconds"]=round(2010-followup["cumulative_conservative_elapsed_seconds"],9)
 results["supplemental_trace_reassessment"]=reassessment
-results["export_handoff_synthetic_qualification"]={"successful_r04":handoff,
+results["export_handoff_synthetic_qualification"]={"historical_r04_direct_qualification":handoff,
     "failed_rehearsals_preserved":handoff_rehearsals,"runner_binary_sha256":handoff["runner_sha256"],
     "normal_bounded_cli_trials":gate_trials,"successful_normal_bounded_trial":successful_gate,
     "successful_arm_exports":gate_candidate_receipts,
@@ -160,6 +181,18 @@ results["export_handoff_synthetic_qualification"]={"successful_r04":handoff,
       "combined_cpu_reservation_seconds":13,"startup_inclusive_elapsed_reservation_seconds":14,
       "inner_runner_cpu_stop_seconds":7.35,"worker_wall_handoff_reserve_seconds":0.4},
     "both_arms_exported_durably_before_worker_cutoff":True}
+results["export_repair_synthetic_qualification"]=export_repair
+results["resources"]["bounded_export_repair_qualification"]={
+    "gate_charged_cpu_seconds":repair_gate_cpu,"gate_charged_elapsed_seconds":repair_gate_wall,
+    "reserved_cpu_seconds":export_repair["reservation"]["combined_reserved_cpu_seconds"],
+    "reserved_elapsed_seconds":export_repair["reservation"]["combined_reserved_elapsed_seconds"],
+    "focused_regression_process_cpu_seconds":round(test_cpu,9),
+    "focused_regression_elapsed_seconds":round(test_elapsed,9),
+    "remaining_after_actual_charges_cpu_seconds":followup["remaining_cpu_seconds"],
+    "remaining_after_actual_charges_elapsed_seconds":followup["remaining_elapsed_seconds"],
+    "remaining_after_reservations_cpu_seconds":round(38.567194064-export_repair["reservation"]["combined_reserved_cpu_seconds"]-test_cpu,9),
+    "remaining_after_reservations_elapsed_seconds":round(100.939593554-export_repair["reservation"]["combined_reserved_elapsed_seconds"]-test_elapsed,9),
+    "includes_historical_r04_failure":True}
 results["resources"]["followup_metered_assessment"]=followup
 results["resources"]["combined_conservative_charge_upper"]={"cpu_seconds":followup["cumulative_conservative_cpu_seconds"],
     "elapsed_seconds":followup["cumulative_conservative_elapsed_seconds"],"authorized_cpu_cap":1791,
@@ -182,7 +215,7 @@ results["trace_assessment_aggregate"]={"per_pool_expression_observations_includi
 results["recommendation"]=("Keep the all-or-nothing default and do not infer a donor benefit from this campaign. The 12 target outcomes remain 0 exports, so held-out winner recovery is unavailable. "
     "The corrected supplemental screen classified 20,054 per-pool expression observations (including repeated expressions across pools): 20,039 disproved, 15 unresolved, 0 proved, 0 checker errors, 0 timeouts, and 0 uninspected. "
     "After task-bound expression caching, the checkpoint contains 18,857 unique task-expression rows: 18,842 disproved and 15 unresolved. No captured-prefix whole-law witness was proved. "
-    "The normal bounded synthetic path now durably exports the training-selected candidate in both arms before the worker cutoff. The smallest justified successor is an export-repair-only pilot on the same six task/seed pairs, with the donor policy unchanged and a separately reviewed budget; it should establish exportable outcomes before any archive-benefit claim.")
+    "The corrected r05 bounded synthetic path durably exported both a normally returned accurate candidate and the best observed committed prefix in each arm. The prefix qualification does not make the earlier target captures exportable. The smallest justified successor is an export-repair-only pilot on the same six task/seed pairs, with the donor policy unchanged and a separately reviewed budget; it should establish exportable outcomes before any archive-benefit claim.")
 results["successor_proposal"]={"scope":"Add the qualified live trace-to-export handoff to the ordinary search dispatcher, keep both search arms/configuration unchanged, and repeat the same six task/seed pairs once; freeze exports before verifier/scorer/trace assessment.",
     "target_search_invocations":12,"assessment_invocations":["campaign-verifier","campaign-numeric-scorer","campaign-symbolic-assessor","campaign-aggregator"],
     "reservation_arithmetic":{"search_worker_cpu_seconds":1248,"search_supervisor_cpu_seconds":96,
@@ -194,6 +227,8 @@ results["successor_proposal"]={"scope":"Add the qualified live trace-to-export h
       "requested_maximum_cpu_seconds":1679,"requested_maximum_elapsed_seconds":1890},
     "current_approved_envelope_remaining_cpu_seconds":followup["remaining_cpu_seconds"],
     "current_approved_envelope_remaining_elapsed_seconds":followup["remaining_elapsed_seconds"],
+    "additional_cpu_seconds_needed_after_qualification":round(max(0,1679-followup["remaining_cpu_seconds"]),9),
+    "additional_elapsed_seconds_needed_after_qualification":round(max(0,1890-followup["remaining_elapsed_seconds"]),9),
     "status":"requires a new owner-approved allocation; no current remaining cap can admit this target campaign",
     "decision_rule":"Do not change the donor policy or production default from export success alone. Use frozen paired held-out recovery criteria; missing exports remain scheduled failures, and exact trace witnesses remain separate from selected-equation recovery."}
 destination=pathlib.Path(__import__("sys").argv[1]) if len(__import__("sys").argv)>1 else ROOT/"RESULTS.json"

@@ -176,6 +176,7 @@ for revision in ('r01','r02','r03'):
   if arms!=['baseline','subtree-donor']:fail('synthetic gate arms incomplete')
 if sum(r['whole_law_exact_discovery']=='proved' for r in result['slots']): fail('scorecard contains an unbacked exact success')
 # Regenerate in /tmp and compare byte-for-byte; never rewrite the committed scorecard.
+subprocess.run([sys.executable,'-B',str(ROOT/'analysis/verify_export_repair.py')],check=True,capture_output=True,text=True)
 with tempfile.TemporaryDirectory(prefix='subtree-results-verify-') as td:
  candidate=pathlib.Path(td)/'RESULTS.json'
  subprocess.run([sys.executable,'-B',str(ROOT/'analysis/build_results.py'),str(candidate)],check=True,capture_output=True,text=True)

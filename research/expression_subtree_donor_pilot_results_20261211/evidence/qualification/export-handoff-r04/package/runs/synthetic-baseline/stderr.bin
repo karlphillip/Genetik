@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/analysis/bounded_export_qualification.py", line 220, in <module>
+    main()
+  File "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/analysis/bounded_export_qualification.py", line 197, in main
+    normal = run_case(runner, root, arm, hard=False)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/analysis/bounded_export_qualification.py", line 149, in run_case
+    compare_runner_return(returned, traced)
+  File "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/analysis/export_handoff.py", line 186, in compare_runner_return
+    raise AssertionError(f"runner-return/trace selection mismatch: returned={observed!r}, trace={expected!r}")
+AssertionError: runner-return/trace selection mismatch: returned={'candidate_id': 61, 'expression': 'x0', 'nodes': 1, 'training_mse': 0.0}, trace={'candidate_id': 1, 'expression': 'x0', 'nodes': 1, 'training_mse': 0.0}

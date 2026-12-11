@@ -18,6 +18,12 @@ BASELINE = REVISION / "ACCOUNTING_BASELINE.json"
 LEDGER_STATE = REVISION / "outputs/ledger-final/process-budget.json"
 LEDGER_EVENTS = REVISION / "outputs/ledger-final/process-events.jsonl"
 PACKAGE = REVISION / "outputs/package-assessment-r11"
+RUNTIME_SOURCE = REVISION / "inputs/pinned-runtime"
+PINNED_RUNTIME_SHA256 = {
+    "Manifest.toml": "d5a286d5926b088ed4a3935c59750ab6fbedd7b57486c33cfee16c9e2605140d",
+    "SymbolicRegression.jl": "6af0073d8307f2827eb01b02573a2399d4d103719b3a477dde1655c70c94fb7e",
+    "SearchUtils.jl": "4f2af0569f076c0c411ebd615f6d2771d4f3b3e68107d5089634dd215514fd57",
+}
 ASSESSMENT_HISTORY = [
     ("r08", STUDY / "revision_08/outputs/package-assessment-r08/runs/assessment-numeric-r08/receipt.json",
      "used a verified-capture inventory document where the binding document was required"),
@@ -73,6 +79,12 @@ def build() -> dict:
         raise ValueError("exact-law results are not bound to the saved scores")
     if exact["target_equations"] != TARGETS:
         raise ValueError("frozen target equations changed")
+    if {name: sha(RUNTIME_SOURCE / name) for name in PINNED_RUNTIME_SHA256} != PINNED_RUNTIME_SHA256:
+        raise ValueError("pinned SymbolicRegression source evidence changed")
+    runtime_manifest = (RUNTIME_SOURCE / "Manifest.toml").read_text()
+    if ('version = "2.7.2"' not in runtime_manifest
+            or 'git-tree-sha1 = "8e0d7abcac61502142da0e66ee500eef27df49be"' not in runtime_manifest):
+        raise ValueError("runtime manifest does not bind the reviewed SymbolicRegression source")
 
     rows = []
     for score, check, summary in zip(score_rows, exact_rows, agg_rows):
@@ -162,6 +174,11 @@ def build() -> dict:
         "assessment_artifacts": {
             SCORES.name: sha(SCORES), EXACT.name: sha(EXACT), AGGREGATE.name: sha(AGGREGATE),
             INVENTORY.name: sha(INVENTORY),
+        },
+        "pinned_runtime_source_evidence": {
+            "symbolic_regression_version": "2.7.2",
+            "symbolic_regression_git_tree_sha1": "8e0d7abcac61502142da0e66ee500eef27df49be",
+            "sha256": PINNED_RUNTIME_SHA256,
         },
         "accounting": {
             "historical_metered_cpu_seconds_separate": r07_accounting["historic_metered_cpu_seconds_separate"],

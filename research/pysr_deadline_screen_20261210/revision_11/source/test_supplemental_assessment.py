@@ -88,6 +88,8 @@ class SupplementalAssessmentTests(unittest.TestCase):
         self.assertEqual(len(result["slots"]), 6)
         self.assertEqual(result["exact_assessment"]["slot_level_exact_discovery"], "6/6")
         self.assertEqual(result["exact_assessment"]["slot_level_numerical_recovery_at_1e-6"], "6/6")
+        self.assertEqual(result["pinned_runtime_source_evidence"]["symbolic_regression_git_tree_sha1"],
+                         "8e0d7abcac61502142da0e66ee500eef27df49be")
         for row in result["slots"]:
             self.assertEqual(row["termination_status"], "timed_out")
             self.assertFalse(row["returned_runner_export_available"])

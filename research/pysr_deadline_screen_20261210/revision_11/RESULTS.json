@@ -108,6 +108,15 @@
     "total_unique_equations_inspected": 424
   },
   "normalization": "max(1, sqrt(mean(training_target^2)))",
+  "pinned_runtime_source_evidence": {
+    "sha256": {
+      "Manifest.toml": "d5a286d5926b088ed4a3935c59750ab6fbedd7b57486c33cfee16c9e2605140d",
+      "SearchUtils.jl": "4f2af0569f076c0c411ebd615f6d2771d4f3b3e68107d5089634dd215514fd57",
+      "SymbolicRegression.jl": "6af0073d8307f2827eb01b02573a2399d4d103719b3a477dde1655c70c94fb7e"
+    },
+    "symbolic_regression_git_tree_sha1": "8e0d7abcac61502142da0e66ee500eef27df49be",
+    "symbolic_regression_version": "2.7.2"
+  },
   "revision": "r11 assessment-only continuation of the r07 six-search campaign",
   "schema": 1,
   "searches_repeated": 0,

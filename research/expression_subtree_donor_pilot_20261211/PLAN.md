@@ -1,9 +1,9 @@
 # Subtree donor archive development pilot
 
-Status: implementation and synthetic qualification only. The 12 target searches
-are frozen for review and have not run. This is a development pilot on the two
-previously inspected missed laws; held-out rows and tasks are not new independent
-evidence about generalization.
+Status: execution authorized for the frozen bounded campaign. This is a
+development pilot on the two previously inspected missed laws; held-out rows
+and tasks are not new independent evidence about generalization. Search outcomes
+and charges are recorded separately in the results evidence PR.
 
 ## Change under review
 
@@ -101,8 +101,9 @@ settings; ordinary PredictionLoss/best-seen selection. No Pareto selector,
 initializer, task-specific grammar, or target lookup. Candidate-call and training
 loss limits remain the archived effectively unbounded integer caps; the outer
 resource caps below bind execution. The code/source base for #114 is
-`a877a41b9ec34dc8c2e8d7509f2283c1545a569f`; this pilot will bind the final
-implementation commit separately in the machine-readable freeze.
+`a877a41b9ec34dc8c2e8d7509f2283c1545a569f`. The reviewed opt-in
+implementation is pinned to `fa0de4bb396bbf113dd1f160a91293baca554997`;
+the bounded package binds this source revision and its compiled executable.
 
 For each of the six pairs report both arm winners, expression sizes, finite
 continuous held-out NRMSE (`sqrt(MSE)/max(1, training-target RMS)`), and paired
@@ -142,22 +143,43 @@ seconds: each search has a 120-second startup-inclusive outer elapsed limit and
 | Full-window synthetic qualification | 1 | 104 / 104 | 8 | 117 / 117 | 3 | 112 / 120 |
 | Paired target search | 12 | 104 / 1,248 | 96 | 117 / 1,404 | 36 | 1,344 / 1,440 |
 | Verifier | 1 | 15 / 15 | 3 | 20 / 20 | 3 | 18 / 23 |
-| Numerical scorer, persist before symbolic work | 1 | 45 / 45 | 3 | 90 / 90 | 3 | 48 / 93 |
-| Bounded symbolic assessor | 1 | 240 / 240 | 3 | 300 / 300 | 3 | 243 / 303 |
-| Aggregator | 1 | 15 / 15 | 3 | 20 / 20 | 3 | 18 / 23 |
-| **Gate reservations** | **17** | **1,667** | **116** | **1,951** | **51** | **1,783 / 2,002** |
-| One-time orchestration buffer | — | **8** | — | **8** | — | **8 / 8** |
-| **Requested cumulative maximum** | **17** | — | — | — | — | **1,791 CPU / 2,010 elapsed seconds** |
+| Numerical scorer, persist all 12 winners before symbolic work | 1 | 5 / 5 | 3 | 30 / 30 | 3 | 8 / 33 |
+| Bounded symbolic assessor | 1 | 160 / 160 | 3 | 200 / 200 | 3 | 163 / 203 |
+| Aggregator | 1 | 3 / 3 | 3 | 10 / 10 | 3 | 6 / 13 |
+| **Gate reservations** | **17** | **1,535** | **116** | **1,781** | **51** | **1,651 / 1,832** |
+| Package preparation and compiler preflight, charged separately | — | **≤132** | — | **≤170** | — | **≤132 / ≤170** |
+| One-time orchestration allowance | — | **8** | — | **8** | — | **8 / 8** |
+| **Combined maximum** | **17** | — | — | — | — | **1,791 CPU / 2,010 elapsed seconds** |
+| **Authorized cumulative ceiling** | **17** | — | — | — | — | **1,791 CPU / 2,010 elapsed seconds** |
+
+The normal gate reserves worker CPU plus supervisor CPU allowance, and worker
+elapsed plus the fixed supervisor wall allowance exactly once. Package setup is
+charged outside the invocation ledger but inside the cumulative ceiling; its
+conservative bound includes the measured compiler attempts and initial package
+copy. The combined reserved maximum equals the authorized ceiling; execution stops at those prospective caps.
 
 Assessment is deliberately staged: the numerical scorer writes all 12
 training-frozen arm selections (two configurations for each of six task/seed
-pairs) to its durable output first; the separately
-bounded symbolic assessor then checks captured expressions and checkpoints
+pairs) to its durable output first; the separately bounded symbolic assessor
+then checks captured expressions and checkpoints
 comparisons; aggregation consumes both completed outputs. All 17 invocations,
-the 8/8 orchestration reserve, captures, traces, and archive maintenance are
-included exactly once in the proposed ceiling. These are reservations, not
-predicted actual charges. Synthetic qualification and focused local tests are
-not target searches. No target execution is part of this PR.
+the 132/170 setup bound, the 8/8 orchestration allowance, captures, traces, and
+archive maintenance fit within the authorized ceiling. The scorer budget is
+five worker CPU-seconds and 30 worker wall-seconds for 12 saved equations; held-
+out values are read only in that stage after export verification. Symbolic
+checks are independently capped at 160 worker CPU-seconds and 200 worker wall-
+seconds; unfinished checks remain unresolved. These are ceilings, not predicted
+actual charges. Synthetic qualification and focused local tests are not target
+searches. The execution package and target outcomes are maintained separately from this implementation PR.
+
+
+The bounded execution package additionally uses one frozen synthetic run with
+512 distinct five-input rows and target `y=x0`; all five input columns vary and
+the exact terminal makes this a short end-to-end admission-path check. Its CSV
+SHA-256 and the package manifest/protocol digests are recorded in the machine
+freeze and the results evidence package. The search dispatcher reads only its
+training-side run map. Target formulas and held-out paths reside in the separate
+assessment plan imported only by assessment stages.
 
 ## Synthetic qualification fixture
 

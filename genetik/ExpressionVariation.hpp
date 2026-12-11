@@ -27,13 +27,15 @@ struct VariationStatistics {
 };
 
 struct SubtreeDonorStatistics {
-    std::uint64_t insertions=0, duplicateSubtrees=0, evictions=0, maintenanceNodeVisits=0;
-    std::uint64_t donorDraws=0, donorProposals=0, donorStructuralRejections=0, donorLegalChildren=0;
+    std::uint64_t insertions = 0, duplicateSubtrees = 0, evictions = 0, maintenanceNodeVisits = 0;
+    std::uint64_t donorDraws = 0, donorProposals = 0, donorStructuralRejections = 0,
+                  donorLegalChildren = 0;
     bool operator==(const SubtreeDonorStatistics&) const = default;
 };
 
 // Half-open postfix subtree interval; operand order is never changed by slicing.
-inline std::pair<std::size_t, std::size_t> expressionSubtree(const Expression& expression, std::size_t root) {
+inline std::pair<std::size_t, std::size_t> expressionSubtree(const Expression& expression,
+                                                             std::size_t root) {
     const auto nodes = expression.nodes();
     if (root >= nodes.size()) throw std::out_of_range("subtree root outside expression");
     std::vector<std::size_t> starts;
@@ -253,67 +255,125 @@ inline Expression generateExpression(std::mt19937& rng, std::size_t maximumDepth
 
 class ExpressionVariation {
 public:
-    ExpressionVariation(std::shared_ptr<const RegressionProblem> problem, ExpressionGrammar grammar = {},
+    ExpressionVariation(std::shared_ptr<const RegressionProblem> problem,
+                        ExpressionGrammar grammar = {},
                         std::shared_ptr<RegressionPreparation> preparation = {},
                         bool subtreeDonorArchive = false,
                         std::shared_ptr<CandidateLineageTrace> lineage = {})
-        : problem_(std::move(problem)), grammar_(std::move(grammar)), preparation_(std::move(preparation)),
-          subtreeDonorArchive_(subtreeDonorArchive), lineage_(std::move(lineage)) {
-        if(!problem_)throw std::invalid_argument("expression problem required");
-        genetik_detail::validateExpressionGrammar(problem_->dimensions(),problem_->limits(),grammar_);
+        : problem_(std::move(problem)), grammar_(std::move(grammar)),
+          preparation_(std::move(preparation)), subtreeDonorArchive_(subtreeDonorArchive),
+          lineage_(std::move(lineage)) {
+        if (!problem_)
+            throw std::invalid_argument("expression problem required");
+        genetik_detail::validateExpressionGrammar(problem_->dimensions(), problem_->limits(),
+                                                  grammar_);
     }
     void markElite(ExpressionCandidate& candidate) const {candidate.setPreparationOrigin(PreparationOrigin::Elite);}
     void markOffspring(ExpressionCandidate& candidate,const ExpressionCandidate& parent) const {
-        candidate.setPreparationOrigin(candidate.expression().sameRepresentation(parent.expression()) ?
-            PreparationOrigin::UnchangedOffspring:PreparationOrigin::ChangedOffspring);
+        candidate.setPreparationOrigin(
+            candidate.expression().sameRepresentation(parent.expression())
+                ? PreparationOrigin::UnchangedOffspring
+                : PreparationOrigin::ChangedOffspring);
     }
-    VariationStatistics statistics() const noexcept { return statistics_; }
-    SubtreeDonorStatistics subtreeDonorStatistics() const noexcept { return donorStatistics_; }
-    std::size_t subtreeDonorCount() const noexcept { return donors_.size(); }
+    VariationStatistics statistics() const noexcept {
+        return statistics_;
+    }
+    SubtreeDonorStatistics subtreeDonorStatistics() const noexcept {
+        return donorStatistics_;
+    }
+    std::size_t subtreeDonorCount() const noexcept {
+        return donors_.size();
+    }
     void observeCommittedPopulation(const std::vector<ExpressionCandidate>& members,
                                     std::uint64_t generation) {
-        const auto recordCommit=[&]{if(lineage_) for(const auto& member:members) {
-            CandidateLineageEvent event;event.candidateId=member.candidateId();event.parentId=member.lineageParentId();event.donorId=member.lineageDonorId();event.generation=generation;
-            event.stage="committed";event.expression=member.text();event.fitnessState=member.fitnessState()==FitnessState::Valid?"valid":"invalid";
-            if(member.fitnessState()==FitnessState::Valid)event.trainingMse=member.fitness();
-            lineage_->record(std::move(event));
-        }};
-        if (!subtreeDonorArchive_) {recordCommit();return;}
-        for (const auto& parent : members) {
-            if (parent.fitnessState()!=FitnessState::Valid || !std::isfinite(parent.fitness())) continue;
-            const auto& expression=parent.expression();
-            for (std::size_t root=0; root<expression.nodeCount(); ++root) {
-                increment(donorStatistics_.maintenanceNodeVisits);
-                const auto [begin,end]=expressionSubtree(expression,root);
-                const auto nodeCount=end-begin;
-                if (nodeCount<2 || nodeCount>12) continue;
-                const auto nodes=expression.nodes();
-                Expression subtree(std::span(nodes.data()+begin,nodeCount),expression.variableCount(),expression.limits());
-                if(!grammarAccepts(subtree)) continue;
-                const auto key=subtree.toString();
-                if(std::any_of(donors_.begin(),donors_.end(),[&](const auto& d){return d.key==key;})) {
-                    increment(donorStatistics_.duplicateSubtrees); continue;
+        const auto recordCommit = [&] {
+            if (lineage_)
+                for (const auto& member : members) {
+                    CandidateLineageEvent event;
+                    event.candidateId = member.candidateId();
+                    event.parentId = member.lineageParentId();
+                    event.donorId = member.lineageDonorId();
+                    event.generation = generation;
+                    event.stage = "committed";
+                    event.expression = member.text();
+                    event.fitnessState =
+                        member.fitnessState() == FitnessState::Valid ? "valid" : "invalid";
+                    if (member.fitnessState() == FitnessState::Valid)
+                        event.trainingMse = member.fitness();
+                    lineage_->record(std::move(event));
                 }
-                if(donors_.size()==DonorCapacity){donors_.erase(donors_.begin());increment(donorStatistics_.evictions);}
-                DonorRecord record{allocate(nextDonorId_),std::move(subtree),key,parent.candidateId(),parent.text(),parent.fitness(),generation,root};
-                if(lineage_){CandidateLineageEvent event;event.donorId=record.id;event.parentId=record.sourceParentId;event.generation=generation;event.stage="donor_archived";event.expression=record.key;event.sourceParentExpression=record.sourceParent;event.fitnessState="source_parent_training_mse";event.trainingMse=record.sourceParentFitness;lineage_->record(std::move(event));}
-                donors_.push_back(std::move(record));increment(donorStatistics_.insertions);
+        };
+        if (!subtreeDonorArchive_) {
+            recordCommit();
+            return;
+        }
+        for (const auto& parent : members) {
+            if (parent.fitnessState() != FitnessState::Valid || !std::isfinite(parent.fitness()))
+                continue;
+            const auto& expression = parent.expression();
+            for (std::size_t root = 0; root < expression.nodeCount(); ++root) {
+                increment(donorStatistics_.maintenanceNodeVisits);
+                const auto [begin, end] = expressionSubtree(expression, root);
+                const auto nodeCount = end - begin;
+                if (nodeCount < 2 || nodeCount > 12)
+                    continue;
+                const auto nodes = expression.nodes();
+                Expression subtree(std::span(nodes.data() + begin, nodeCount),
+                                   expression.variableCount(), expression.limits());
+                if (!grammarAccepts(subtree))
+                    continue;
+                const auto key = subtree.toString();
+                if (std::any_of(donors_.begin(), donors_.end(),
+                                [&](const auto& d) { return d.key == key; })) {
+                    increment(donorStatistics_.duplicateSubtrees);
+                    continue;
+                }
+                if (donors_.size() == DonorCapacity) {
+                    donors_.erase(donors_.begin());
+                    increment(donorStatistics_.evictions);
+                }
+                DonorRecord record{
+                    allocate(nextDonorId_), std::move(subtree), key,        parent.candidateId(),
+                    parent.text(),          parent.fitness(),   generation, root};
+                if (lineage_) {
+                    CandidateLineageEvent event;
+                    event.donorId = record.id;
+                    event.parentId = record.sourceParentId;
+                    event.generation = generation;
+                    event.stage = "donor_archived";
+                    event.expression = record.key;
+                    event.sourceParentExpression = record.sourceParent;
+                    event.fitnessState = "source_parent_training_mse";
+                    event.trainingMse = record.sourceParentFitness;
+                    lineage_->record(std::move(event));
+                }
+                donors_.push_back(std::move(record));
+                increment(donorStatistics_.insertions);
             }
         }
         recordCommit();
     }
-    static constexpr std::size_t donorCapacity() noexcept { return DonorCapacity; }
-    static constexpr double donorReplacementProbability() noexcept { return DonorReplacementProbability; }
+    static constexpr std::size_t donorCapacity() noexcept {
+        return DonorCapacity;
+    }
+    static constexpr double donorReplacementProbability() noexcept {
+        return DonorReplacementProbability;
+    }
     void restoreStatistics(const VariationStatistics& state) {
-        if(statistics_!=VariationStatistics{} || state.mutationChanges>state.mutationProposals ||
-           state.crossoverProposals>std::numeric_limits<std::uint64_t>::max()/2 || state.crossoverChanges>state.crossoverProposals*2)
+        if (statistics_ != VariationStatistics{} ||
+            state.mutationChanges > state.mutationProposals ||
+            state.crossoverProposals > std::numeric_limits<std::uint64_t>::max() / 2 ||
+            state.crossoverChanges > state.crossoverProposals * 2)
             throw std::invalid_argument("invalid variation checkpoint state");
         statistics_=state;
     }
     ExpressionCandidate initialize(std::mt19937& rng) {
         count(statistics_.initializations);
-        ExpressionCandidate candidate(randomExpression(rng, grammar_.initialMaxDepth), problem_, preparation_);
-        if(subtreeDonorArchive_||lineage_){candidate.setLineage(lineage_,allocate(nextCandidateId_));}
+        ExpressionCandidate candidate(randomExpression(rng, grammar_.initialMaxDepth), problem_,
+                                      preparation_);
+        if (subtreeDonorArchive_ || lineage_) {
+            candidate.setLineage(lineage_, allocate(nextCandidateId_));
+        }
         return candidate;
     }
     ExpressionCandidate initializeFrom(const Expression& expression) {
@@ -322,7 +382,8 @@ public:
         if (!grammarAccepts(checked))
             throw std::invalid_argument("initial expression is outside the configured grammar");
         ExpressionCandidate candidate(checked, problem_, preparation_);
-        if(subtreeDonorArchive_||lineage_)candidate.setLineage(lineage_,allocate(nextCandidateId_));
+        if (subtreeDonorArchive_ || lineage_)
+            candidate.setLineage(lineage_, allocate(nextCandidateId_));
         return candidate;
     }
     bool grammarAccepts(const Expression& expression) const {
@@ -386,31 +447,50 @@ public:
     }
     void crossover(const ExpressionCandidate& father, const ExpressionCandidate& mother,
                    ExpressionCandidate& a, ExpressionCandidate& b, float rate, std::mt19937& rng) {
-        requireProblem(father); requireProblem(mother);
+        requireProblem(father);
+        requireProblem(mother);
         ExpressionCandidate left = father, right = mother;
         if (std::uniform_real_distribution<float>(0, 1)(rng) < rate) {
-            bool donorAccepted=false;
-            if(subtreeDonorArchive_ && !donors_.empty() &&
-               std::bernoulli_distribution(DonorReplacementProbability)(rng)) {
+            bool donorAccepted = false;
+            if (subtreeDonorArchive_ && !donors_.empty() &&
+                std::bernoulli_distribution(DonorReplacementProbability)(rng)) {
                 increment(donorStatistics_.donorDraws);
-                const bool replaceLeft=std::bernoulli_distribution(.5)(rng);
-                const auto& recipient=replaceLeft?father:mother;
-                const auto root=index(recipient.expression().nodeCount(),rng);
-                const auto donorIndex=index(donors_.size(),rng);
-                const auto& donor=donors_[donorIndex];increment(donorStatistics_.donorProposals);
-                auto changed=replaceExpressionSubtree(recipient.expression(),root,donor.expression,problem_->limits());
-                if(changed && grammarAccepts(*changed)) {
-                    auto& child=replaceLeft?left:right;child.replaceExpression(*changed);
-                    const auto id=allocate(nextCandidateId_);
-                    child.setLineage(lineage_,id,recipient.candidateId(),donor.id);
-                    auto& unchanged=replaceLeft?right:left;
-                    const auto unchangedParent=replaceLeft?mother.candidateId():father.candidateId();
-                    unchanged.setLineage(lineage_,allocate(nextCandidateId_),unchangedParent);
-                    increment(donorStatistics_.donorLegalChildren);donorAccepted=true;
-                    if(lineage_){CandidateLineageEvent event;event.candidateId=id;event.parentId=recipient.candidateId();event.donorId=donor.id;event.stage="donor_child_proposed";event.expression=child.text();lineage_->record(std::move(event));}
-                } else increment(donorStatistics_.donorStructuralRejections);
+                const bool replaceLeft = std::bernoulli_distribution(.5)(rng);
+                const auto& recipient = replaceLeft ? father : mother;
+                const auto root = index(recipient.expression().nodeCount(), rng);
+                const auto donorIndex = index(donors_.size(), rng);
+                const auto& donor = donors_[donorIndex];
+                increment(donorStatistics_.donorProposals);
+                auto changed = replaceExpressionSubtree(recipient.expression(), root,
+                                                        donor.expression, problem_->limits());
+                if (changed && grammarAccepts(*changed)) {
+                    auto& child = replaceLeft ? left : right;
+                    child.replaceExpression(*changed);
+                    const auto id = allocate(nextCandidateId_);
+                    child.setLineage(lineage_, id, recipient.candidateId(), donor.id);
+                    auto& unchanged = replaceLeft ? right : left;
+                    const auto unchangedParent =
+                        replaceLeft ? mother.candidateId() : father.candidateId();
+                    unchanged.setLineage(lineage_, allocate(nextCandidateId_), unchangedParent);
+                    increment(donorStatistics_.donorLegalChildren);
+                    donorAccepted = true;
+                    if (lineage_) {
+                        CandidateLineageEvent event;
+                        event.candidateId = id;
+                        event.parentId = recipient.candidateId();
+                        event.donorId = donor.id;
+                        event.stage = "donor_child_proposed";
+                        event.expression = child.text();
+                        lineage_->record(std::move(event));
+                    }
+                } else
+                    increment(donorStatistics_.donorStructuralRejections);
             }
-            if(donorAccepted) { a=std::move(left);b=std::move(right);return; }
+            if (donorAccepted) {
+                a = std::move(left);
+                b = std::move(right);
+                return;
+            }
             bool accepted = false;
             for (std::size_t i = 0; i < grammar_.proposalLimit; ++i) {
                 count(statistics_.crossoverProposals);
@@ -418,27 +498,59 @@ public:
                 const auto fs = subtree(father.expression(), fr), ms = subtree(mother.expression(), mr);
                 auto la = replaceExpressionSubtree(father.expression(), fr, ms, problem_->limits());
                 auto rb = replaceExpressionSubtree(mother.expression(), mr, fs, problem_->limits());
-                if (!la || !rb||!genetik_detail::extendedGrammarAccepts(*la,grammar_)||!genetik_detail::extendedGrammarAccepts(*rb,grammar_)) { count(statistics_.structuralRejections); continue; }
-                left.replaceExpression(*la); right.replaceExpression(*rb);
-                if(subtreeDonorArchive_||lineage_){left.setLineage(lineage_,allocate(nextCandidateId_),father.candidateId());
-                    right.setLineage(lineage_,allocate(nextCandidateId_),mother.candidateId());}
-                count(statistics_.crossoverChanges, (left.text() != father.text()) + (right.text() != mother.text()));
-                accepted = true; break;
+                if (!la || !rb || !genetik_detail::extendedGrammarAccepts(*la, grammar_) ||
+                    !genetik_detail::extendedGrammarAccepts(*rb, grammar_)) {
+                    count(statistics_.structuralRejections);
+                    continue;
+                }
+                left.replaceExpression(*la);
+                right.replaceExpression(*rb);
+                if (subtreeDonorArchive_ || lineage_) {
+                    left.setLineage(lineage_, allocate(nextCandidateId_), father.candidateId());
+                    right.setLineage(lineage_, allocate(nextCandidateId_), mother.candidateId());
+                }
+                count(statistics_.crossoverChanges,
+                      (left.text() != father.text()) + (right.text() != mother.text()));
+                accepted = true;
+                break;
             }
-            if (!accepted) count(statistics_.crossoverFallbacks);
+            if (!accepted)
+                count(statistics_.crossoverFallbacks);
         }
-        if((subtreeDonorArchive_||lineage_)&&left.candidateId()==father.candidateId())left.setLineage(lineage_,allocate(nextCandidateId_),father.candidateId());
-        if((subtreeDonorArchive_||lineage_)&&right.candidateId()==mother.candidateId())right.setLineage(lineage_,allocate(nextCandidateId_),mother.candidateId());
-        a = std::move(left); b = std::move(right);
+        if ((subtreeDonorArchive_ || lineage_) && left.candidateId() == father.candidateId())
+            left.setLineage(lineage_, allocate(nextCandidateId_), father.candidateId());
+        if ((subtreeDonorArchive_ || lineage_) && right.candidateId() == mother.candidateId())
+            right.setLineage(lineage_, allocate(nextCandidateId_), mother.candidateId());
+        a = std::move(left);
+        b = std::move(right);
     }
+
 private:
-    static constexpr std::size_t DonorCapacity=128;
-    static constexpr double DonorReplacementProbability=.25;
-    struct DonorRecord {std::uint64_t id;Expression expression;std::string key;std::uint64_t sourceParentId;std::string sourceParent;double sourceParentFitness;std::uint64_t generation;std::size_t sourceRoot;};
-    static void increment(std::uint64_t& value){if(value==UINT64_MAX)throw std::overflow_error("subtree donor counter exhausted");++value;}
-    static std::uint64_t allocate(std::uint64_t& next){if(next==UINT64_MAX)throw std::overflow_error("subtree donor identity exhausted");return next++;}
+    static constexpr std::size_t DonorCapacity = 128;
+    static constexpr double DonorReplacementProbability = .25;
+    struct DonorRecord {
+        std::uint64_t id;
+        Expression expression;
+        std::string key;
+        std::uint64_t sourceParentId;
+        std::string sourceParent;
+        double sourceParentFitness;
+        std::uint64_t generation;
+        std::size_t sourceRoot;
+    };
+    static void increment(std::uint64_t& value) {
+        if (value == UINT64_MAX)
+            throw std::overflow_error("subtree donor counter exhausted");
+        ++value;
+    }
+    static std::uint64_t allocate(std::uint64_t& next) {
+        if (next == UINT64_MAX)
+            throw std::overflow_error("subtree donor identity exhausted");
+        return next++;
+    }
     static void count(std::uint64_t& value, std::uint64_t amount = 1) {
-        if (amount > std::numeric_limits<std::uint64_t>::max() - value) throw std::overflow_error("variation counter exhausted");
+        if (amount > std::numeric_limits<std::uint64_t>::max() - value)
+            throw std::overflow_error("variation counter exhausted");
         value += amount;
     }
     static std::size_t index(std::size_t count, std::mt19937& rng) {
@@ -459,9 +571,9 @@ private:
     const ExpressionGrammar grammar_;
     VariationStatistics statistics_;
     std::shared_ptr<RegressionPreparation> preparation_;
-    bool subtreeDonorArchive_=false;
+    bool subtreeDonorArchive_ = false;
     std::shared_ptr<CandidateLineageTrace> lineage_;
     std::vector<DonorRecord> donors_;
     SubtreeDonorStatistics donorStatistics_;
-    std::uint64_t nextCandidateId_=1,nextDonorId_=1;
+    std::uint64_t nextCandidateId_ = 1, nextDonorId_ = 1;
 };

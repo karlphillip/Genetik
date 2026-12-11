@@ -351,9 +351,126 @@ static void huberLmSymbolicRefinement() {
               result.best->fitness() == problem->measure(result.best->expression()).loss.score(),
           "ordinary symbolic-regression refinement supports Huber LM");
 }
+static void subtreeDonorArchivePilot() {
+    std::vector<RegressionRow> rows;
+    for(int i=-4;i<=4;++i){const double x=i*.5;rows.push_back({{x},x*x+2*x+1.25});}
+    const auto problem=RegressionProblem::create(rows,{31,6,200});
+    ExpressionGrammar grammar;grammar.operators={K::Add,K::Multiply};grammar.constants={-2,-1,0,1,2};
+    const auto x=Expression::variable(0),one=Expression::constant(1,1);
+    const auto left=add(x,one),right=Expression::binary(K::Multiply,x,x);
+    SymbolicRegressionConfig config;config.population=8;config.elites=2;config.maxGenerationAttempts=3;
+    config.maxEvaluations=32;config.maxTrainingLossAttempts=100'000;config.crossoverRate=1;config.mutationRate=0;
+    config.grammar=grammar;config.initialExpressionSlots=2;config.maximumInitializerWorkUnits=1;
+    config.fitting=ConstantFitConfig{};config.fitting->maxLossAttempts=512;config.fitting->maxSweeps=12;config.fitting->maxProposals=1024;
+    const InitialExpressionProvider provider=[&](const RegressionProblem&,std::size_t,std::uint64_t){
+        InitialExpressionBatch batch;batch.expressions={left,right};batch.workUnits=1;return batch;};
+
+    // Trace-only instrumentation is observational: equations, scores, work, and
+    // coordinator RNG remain identical to the unobserved default-off search.
+    auto plainConfig=config;plainConfig.initialExpressionSlots=0;plainConfig.maximumInitializerWorkUnits=0;
+    plainConfig.fitting.reset();
+    auto observedConfig=plainConfig;observedConfig.candidateLineage=std::make_shared<CandidateLineageTrace>();
+    RandomContext plainRandom(991),observedRandom(991);
+    const auto plain=symbolicRegression(problem,plainConfig,plainRandom);
+    const auto observed=symbolicRegression(problem,observedConfig,observedRandom);
+    check(plain.best&&observed.best&&plain.best->text()==observed.best->text()&&
+          plain.best->fitness()==observed.best->fitness()&&plain.candidateEvaluations==observed.candidateEvaluations&&
+          plain.trainingWork==observed.trainingWork&&plainRandom.engine()==observedRandom.engine(),
+          "default-off lineage instrumentation preserves equations, scores, work, and RNG");
+    ExpressionVariation ordinary(problem,grammar),emptyArchive(problem,grammar,{},true);
+    C emptyFather(left,problem),emptyMother(right,problem),ordinaryLeft=emptyFather,ordinaryRight=emptyMother,
+      archiveLeft=emptyFather,archiveRight=emptyMother;
+    emptyFather.setLineage({},700);emptyMother.setLineage({},701);
+    ordinaryLeft=emptyFather;ordinaryRight=emptyMother;archiveLeft=emptyFather;archiveRight=emptyMother;
+    RandomContext ordinaryRandom(114),emptyRandom(114);
+    ordinary.crossover(emptyFather,emptyMother,ordinaryLeft,ordinaryRight,1,ordinaryRandom.engine());
+    emptyArchive.crossover(emptyFather,emptyMother,archiveLeft,archiveRight,1,emptyRandom.engine());
+    check(emptyArchive.subtreeDonorCount()==0&&archiveLeft.text()==ordinaryLeft.text()&&archiveRight.text()==ordinaryRight.text()&&
+          ordinaryRandom.engine()==emptyRandom.engine()&&emptyArchive.subtreeDonorStatistics().donorDraws==0,
+          "empty opt-in archive falls through to ordinary crossover without donor draws");
+
+    // The full bounded search entry point uses ordinary generation publication,
+    // constant fitting and scoring. Search a deterministic small seed range only
+    // to select a synthetic qualification seed that exercises a legal donor.
+    bool qualified=false;std::uint32_t qualifiedSeed=0;
+    for(std::uint32_t seed=1;seed<=64&&!qualified;++seed){
+        auto pilot=config;pilot.subtreeDonorArchive=true;pilot.candidateLineage=std::make_shared<CandidateLineageTrace>();
+        RandomContext random(seed);const auto result=symbolicRegression(problem,pilot,random,{},provider);
+        if(!result.subtreeDonorWork.donorLegalChildren)continue;
+        std::set<std::uint64_t> donorChildren,scored,committed;
+        for(const auto& event:pilot.candidateLineage->events){
+            if(event.stage=="donor_child_proposed")donorChildren.insert(event.candidateId);
+            if(event.stage=="scored"&&event.fitnessState=="valid")scored.insert(event.candidateId);
+            if(event.stage=="committed")committed.insert(event.candidateId);
+        }
+        for(const auto id:donorChildren)if(scored.count(id)&&committed.count(id))qualified=true;
+        if(qualified){qualifiedSeed=seed;check(result.subtreeDonorWork.insertions>0&&result.best.has_value(),
+            "normal search archives committed donors and returns a selected candidate");
+            check(std::any_of(pilot.candidateLineage->events.begin(),pilot.candidateLineage->events.end(),[&](const auto& e){return e.stage=="final_selected"&&e.candidateId==result.best->candidateId()&&e.trainingMse==std::optional<double>(result.best->fitness());}),
+                  "stable candidate identity reaches the final training-selected winner");
+            for(const auto id:donorChildren)if(scored.count(id)&&committed.count(id)){
+                check(std::any_of(pilot.candidateLineage->events.begin(),pilot.candidateLineage->events.end(),[&](const auto& e){return e.candidateId==id&&e.stage=="before_fit";})&&
+                      std::any_of(pilot.candidateLineage->events.begin(),pilot.candidateLineage->events.end(),[&](const auto& e){return e.candidateId==id&&e.stage=="scored"&&e.fitnessState=="valid";})&&
+                      std::any_of(pilot.candidateLineage->events.begin(),pilot.candidateLineage->events.end(),[&](const auto& e){return e.candidateId==id&&e.stage=="committed";}),
+                      "one donor child identity links variation through fit, score and population commit");
+                break;
+            }
+            std::cout<<"Synthetic subtree-donor qualification: seed="<<qualifiedSeed
+                     <<" candidate_evaluations="<<result.candidateEvaluations
+                     <<" archive_insertions="<<result.subtreeDonorWork.insertions
+                     <<" duplicate_subtrees="<<result.subtreeDonorWork.duplicateSubtrees
+                     <<" evictions="<<result.subtreeDonorWork.evictions
+                     <<" donor_draws="<<result.subtreeDonorWork.donorDraws
+                     <<" donor_proposals="<<result.subtreeDonorWork.donorProposals
+                     <<" legal_children="<<result.subtreeDonorWork.donorLegalChildren
+                     <<" structural_rejections="<<result.subtreeDonorWork.donorStructuralRejections
+                     <<" trace_events="<<pilot.candidateLineage->events.size()
+                     <<" dropped="<<pilot.candidateLineage->droppedEvents
+                     <<" winner_id="<<result.best->candidateId()<<" winner_mse="<<result.best->fitness()<<'\n';
+        }
+    }
+    check(qualified&&qualifiedSeed>0,"synthetic normal-entry qualification scores and commits a donor child");
+
+    // Archive capacity/dedup/eviction and ordinary full-model scoring are
+    // exercised directly at the existing checked subtree replacement boundary.
+    auto archiveTrace=std::make_shared<CandidateLineageTrace>();
+    ExpressionVariation archive(problem,grammar,{},true,archiveTrace);
+    std::vector<C> candidates;candidates.reserve(140);
+    for(int value=0;value<140;++value){C candidate(add(x,Expression::constant(value,1)),problem);candidate.setLineage({},static_cast<std::uint64_t>(value+1));candidate.calculateFitness();candidates.push_back(std::move(candidate));}
+    archive.observeCommittedPopulation(std::vector<C>(candidates.begin(),candidates.begin()+128),0);
+    check(archive.subtreeDonorCount()==128&&archive.subtreeDonorStatistics().insertions==128,
+          "only eligible scored committed subtrees enter the fixed-capacity archive");
+    check(std::any_of(archiveTrace->events.begin(),archiveTrace->events.end(),[](const auto& event){return event.stage=="donor_archived"&&event.fitnessState=="source_parent_training_mse"&&event.trainingMse.has_value()&&!event.sourceParentExpression.empty();}),
+          "donor provenance stores source-parent MSE and never assigns standalone subtree fitness");
+    archive.observeCommittedPopulation(std::vector<C>(candidates.begin(),candidates.begin()+128),1);
+    check(archive.subtreeDonorStatistics().duplicateSubtrees==128&&archive.subtreeDonorStatistics().insertions==128,
+          "exact structural duplicates do not refresh or duplicate archive entries");
+    archive.observeCommittedPopulation(std::vector<C>(candidates.begin()+128,candidates.end()),2);
+    check(archive.subtreeDonorCount()==ExpressionVariation::donorCapacity()&&archive.subtreeDonorStatistics().evictions==12,
+          "oldest unique record is evicted at capacity");
+
+    const auto tightProblem=RegressionProblem::create(rows,{3,2,200});
+    ExpressionVariation bounded(tightProblem,grammar,{},true);
+    std::vector<C> donorSource;
+    for(int value=0;value<4;++value){C candidate(add(x,Expression::constant(value,1)),tightProblem);candidate.calculateFitness();donorSource.push_back(std::move(candidate));}
+    bounded.observeCommittedPopulation(donorSource,0);
+    C father(add(x,one),tightProblem),mother(add(x,Expression::constant(2,1)),tightProblem);
+    father.setLineage({},500);mother.setLineage({},501);father.calculateFitness();mother.calculateFitness();
+    bool legalDonor=false,structuralRejected=false;
+    for(std::uint32_t seed=1;seed<=512&&!(legalDonor&&structuralRejected);++seed){RandomContext random(seed);C a=father,b=mother;const auto before=bounded.subtreeDonorStatistics();bounded.crossover(father,mother,a,b,1,random.engine());const auto after=bounded.subtreeDonorStatistics();
+        if(after.donorStructuralRejections>before.donorStructuralRejections){structuralRejected=true;check(a.expression().nodeCount()<=3&&b.expression().nodeCount()<=3,
+              "donor overgrowth is rejected by complete destination structural limits");
+        }
+        if(after.donorLegalChildren>before.donorLegalChildren){a.calculateFitness();b.calculateFitness();legalDonor=a.fitnessState()==FitnessState::Valid&&b.fitnessState()==FitnessState::Valid;}
+    }
+    check(legalDonor&&bounded.subtreeDonorStatistics().donorStructuralRejections>0,
+          "illegal overgrowth is rejected; legal donor offspring and unchanged sibling receive ordinary full-model scores");
+    CandidateLineageTrace limited;limited.maximumEvents=1;CandidateLineageEvent event;event.stage="one";limited.record(event);limited.record(event);
+    check(limited.events.size()==1&&limited.droppedEvents==1,"lineage instrumentation has an explicit overflow/drop boundary");
+}
 int main() {
     try { lossesAndOwnership(); structureAndLimits(); failuresAndOrdering(); budgetsAndRepeatability();
-        huberLmSymbolicRefinement();
+        huberLmSymbolicRefinement();subtreeDonorArchivePilot();
         std::cout<<"Symbolic regression integration/loss/variation/publication/budget contracts passed\n";
     } catch(const std::exception& e) { std::cerr<<"FAILED: "<<e.what()<<'\n'; return 1; }
 }

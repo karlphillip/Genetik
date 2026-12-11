@@ -1505,3 +1505,15 @@ improvement. Candidate records, pair fits and shared evaluation/solver work are
 bounded; work exhaustion preserves the incumbent. No search calls, RNG draws,
 fitting cadence, or defaults change. The supplied-term exact fixture and public
 search synthetic qualification are in `POST_SEARCH_LINEAR_COMBINATION.md`.
+
+## Subtree donor archive (development only, 2026-12)
+
+An opt-in `SymbolicRegressionConfig::subtreeDonorArchive` experiment collects
+bounded operator subtrees from fully scored committed parents and occasionally
+offers one as a crossover donor. The archive stores the source parent's full
+training MSE and does not calculate standalone subtree fitness. Default-off
+search and RNG/result parity, archive capacity/dedup/eviction, structural
+rejection, and normal fit/score/commit lineage are covered synthetically. The
+12-run paired comparison on the previously inspected I.13.12 and I.12.11 laws
+is frozen but awaits separate execution review; this does not change production
+defaults. See `research/expression_subtree_donor_pilot_20261211/PLAN.md`.

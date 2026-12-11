@@ -201,6 +201,12 @@ target_link_libraries(example_header_EvaluationCorpus PRIVATE genetik_lib)
 
 # Python is development integration tooling only, never an installed dependency.
 find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
+add_test(NAME genetik_subtree_donor_cli_contracts COMMAND ${CMAKE_COMMAND} -E env
+    "PYTHONDONTWRITEBYTECODE=1"
+    "GENETIK_SUBTREE_DONOR_SEARCH=$<TARGET_FILE:genetik_regression_search>"
+    "GENETIK_SUBTREE_DONOR_FIXTURE=${PROJECT_SOURCE_DIR}/research/expression_subtree_donor_pilot_20261211/fixtures/qualification.csv"
+    ${Python3_EXECUTABLE} -B ${PROJECT_SOURCE_DIR}/tests/test_subtree_donor_cli.py)
+set_tests_properties(genetik_subtree_donor_cli_contracts PROPERTIES TIMEOUT 180)
 add_test(NAME genetik_prime_successor_benchmark
     COMMAND ${Python3_EXECUTABLE} -B ${PROJECT_SOURCE_DIR}/tests/test_prime_successor_benchmark.py $<TARGET_FILE:genetik_prime_successor_native>)
 set_tests_properties(genetik_prime_successor_benchmark PROPERTIES TIMEOUT 60)

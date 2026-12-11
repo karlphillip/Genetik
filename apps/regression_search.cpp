@@ -2,6 +2,8 @@
 #include "examples/RegressionData.hpp"
 #include "examples/RegressionWorkflow.hpp"
 #include <chrono>
+#include <fstream>
+#include <filesystem>
 
 using namespace regression_example;
 static std::uint64_t integer(const std::string& text,std::uint64_t maximum,const std::string& name) {
@@ -19,7 +21,7 @@ static void usage() {
            "add,sub,mul,div,log,sin,cos,exp,sqrt,hypot,powi,asinh,acosh,atanh,sigmoid,softplus,"
            "sinc] "
            "[--exponents 0,1,2,3,4,5,6,7,8] [--population N] [--nodes N] [--depth N] "
-           "[--discrete-only] [--evaluate FILE ...]\n"
+           "[--discrete-only] [--subtree-donor-archive] [--lineage-jsonl FILE] [--evaluate FILE ...]\n"
         << "Input order defines x0,x1,...; budget is actual training-loss attempts, 0..10000000.\n";
 }
 int main(int argc,char** argv) {
@@ -30,21 +32,22 @@ int main(int argc,char** argv) {
         if(argc==2 && std::string(argv[1])=="--help"){usage();return 0;}
         if(argc<2){usage();return 1;}
         std::vector<std::string> inputs,evaluations;
-        std::string target;
+        std::string target,lineagePath;
         std::optional<std::uint32_t> seed;
         std::optional<std::uint64_t> budget;
         std::size_t population=64,nodes=31,depth=6;bool discrete=false;
-        bool fitting=true;std::uint64_t fitEvery=1;
+        bool fitting=true,subtreeDonorArchive=false;std::uint64_t fitEvery=1;
         std::optional<double> threshold;
         std::optional<std::vector<ExpressionKind>> operators;
         std::optional<std::vector<unsigned>> exponents;
         std::set<std::string> seen;
         for(int i=2;i<argc;++i) {
             const std::string option=argv[i];
+            if(option=="--subtree-donor-archive") {if(!seen.insert(option).second)throw std::invalid_argument("repeated option "+option);subtreeDonorArchive=true;continue;}
             if(option!="--evaluate" && !seen.insert(option).second)throw std::invalid_argument("repeated option "+option);
             if(option=="--discrete-only"){discrete=true;continue;}
             if(option=="--no-fit"){fitting=false;continue;}
-            if(option!="--inputs" && option!="--target" && option!="--seed" && option!="--loss-budget" && option!="--evaluate" && option!="--operators" && option!="--loss-threshold" && option!="--fit-every" && option!="--exponents" && option!="--population" && option!="--nodes" && option!="--depth")
+            if(option!="--inputs" && option!="--target" && option!="--seed" && option!="--loss-budget" && option!="--evaluate" && option!="--operators" && option!="--loss-threshold" && option!="--fit-every" && option!="--exponents" && option!="--population" && option!="--nodes" && option!="--depth" && option!="--lineage-jsonl")
                 throw std::invalid_argument("unknown option "+option);
             if(++i==argc)throw std::invalid_argument("missing value for "+option);
             const std::string value=argv[i];
@@ -69,6 +72,7 @@ int main(int argc,char** argv) {
             if(option=="--operators")operators=selectOperators(splitColumns(value));
             if(option=="--inputs")inputs=splitColumns(value);
             if(option=="--target")target=std::string(trim(value));
+            if(option=="--lineage-jsonl")lineagePath=value;
             if(option=="--seed")seed=static_cast<std::uint32_t>(integer(value,std::numeric_limits<std::uint32_t>::max(),option));
             if(option=="--loss-budget")budget=integer(value,10000000,option);
             if(option=="--evaluate"){
@@ -88,6 +92,35 @@ int main(int argc,char** argv) {
         if (operators) config.grammar.operators=*operators;
         if (exponents) config.grammar.exponents=*exponents;
         if(threshold){config.trainingLossThreshold=*threshold;if(config.fitting)config.fitting->lossThreshold=*threshold;}
+        config.subtreeDonorArchive=subtreeDonorArchive;
+        std::ofstream lineageFile;
+        if(!lineagePath.empty()) {
+            const auto destination=std::filesystem::weakly_canonical(lineagePath);
+            if(std::filesystem::exists(lineagePath) || destination==std::filesystem::weakly_canonical(argv[1]))
+                throw std::invalid_argument("lineage JSONL output must be a fresh path distinct from training input");
+            for(const auto& evaluation:evaluations)
+                if(destination==std::filesystem::weakly_canonical(evaluation))
+                    throw std::invalid_argument("lineage JSONL output must be distinct from evaluation input");
+            lineageFile.open(lineagePath,std::ios::out|std::ios::trunc);
+            if(!lineageFile)throw std::runtime_error("cannot create lineage JSONL output");
+            auto trace=std::make_shared<CandidateLineageTrace>();
+            trace->sink=[&lineageFile](const CandidateLineageEvent& event){
+                auto quote=[](const std::string& value){std::string out="\"";for(unsigned char ch:value){
+                    if(ch=='\"'||ch=='\\'){out+='\\';out+=static_cast<char>(ch);}
+                    else if(ch=='\n')out+="\\n";else if(ch=='\r')out+="\\r";else if(ch=='\t')out+="\\t";
+                    else if(ch<0x20)throw std::runtime_error("control byte in lineage value");else out+=static_cast<char>(ch);
+                }out+='\"';return out;};
+                lineageFile<<"{\"sequence\":"<<event.sequence<<",\"candidate_id\":"<<event.candidateId
+                    <<",\"parent_id\":"<<event.parentId<<",\"donor_id\":"<<event.donorId
+                    <<",\"generation\":"<<event.generation<<",\"stage\":"<<quote(event.stage)
+                    <<",\"expression\":"<<quote(event.expression)<<",\"fitness_state\":"<<quote(event.fitnessState)
+                    <<",\"training_mse\":";
+                if(event.trainingMse)lineageFile<<*event.trainingMse;else lineageFile<<"null";
+                lineageFile<<",\"source_parent_expression\":"<<quote(event.sourceParentExpression)<<"}\n";
+                lineageFile.flush();if(!lineageFile)throw std::runtime_error("lineage JSONL write failed");
+            };
+            config.candidateLineage=std::move(trace);
+        }
         if(config.population<=config.elites)throw std::invalid_argument("population must exceed elite count");
         genetik_example::printExecution(execution,config.population);
         printConfig(config);
@@ -106,6 +139,19 @@ int main(int argc,char** argv) {
         const auto result=symbolicRegression(problem,config,random,objective);
         const auto seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
         printResult(result,*budget,seconds);
+        std::cout<<"subtree_donor_archive="<<config.subtreeDonorArchive
+                 <<" archive_capacity="<<ExpressionVariation::donorCapacity()
+                 <<" archive_insertions="<<result.subtreeDonorWork.insertions
+                 <<" archive_duplicates="<<result.subtreeDonorWork.duplicateSubtrees
+                 <<" archive_evictions="<<result.subtreeDonorWork.evictions
+                 <<" archive_maintenance_node_visits="<<result.subtreeDonorWork.maintenanceNodeVisits
+                 <<" donor_draws="<<result.subtreeDonorWork.donorDraws
+                 <<" donor_proposals="<<result.subtreeDonorWork.donorProposals
+                 <<" donor_structural_rejections="<<result.subtreeDonorWork.donorStructuralRejections
+                 <<" donor_legal_children="<<result.subtreeDonorWork.donorLegalChildren;
+        if(config.candidateLineage)std::cout<<" lineage_events="<<config.candidateLineage->events.size()
+                 <<" lineage_dropped="<<config.candidateLineage->droppedEvents;
+        std::cout<<'\n';
         if(!result.best)return 2;
         // Candidate selection is finalized; cached training MSE is not recomputed here.
         printPredictionReport("training",predictionReport(result.best->expression(),training.rows));

@@ -14,6 +14,29 @@
 #include <utility>
 #include <vector>
 
+// Optional bounded lineage evidence for controlled symbolic-regression pilots.
+// It is inert unless explicitly attached to a candidate.
+struct CandidateLineageEvent {
+    std::uint64_t sequence = 0, candidateId = 0, parentId = 0, donorId = 0, generation = 0;
+    std::string stage, expression, fitnessState, sourceParentExpression;
+    std::optional<double> trainingMse;
+};
+struct CandidateLineageTrace {
+    std::size_t maximumEvents = 200'000;
+    std::size_t maximumBytes = 12 * 1024 * 1024, recordedBytes = 0;
+    std::vector<CandidateLineageEvent> events;
+    std::uint64_t droppedEvents = 0;
+    std::function<void(const CandidateLineageEvent&)> sink;
+    void record(CandidateLineageEvent event) {
+        const auto bytes=sizeof(CandidateLineageEvent)+event.stage.size()+event.expression.size()+
+            event.fitnessState.size()+event.sourceParentExpression.size();
+        if (events.size() >= maximumEvents || bytes>maximumBytes-recordedBytes) { ++droppedEvents; return; }
+        event.sequence = events.size();
+        if(sink)sink(event);
+        recordedBytes+=bytes; events.push_back(std::move(event));
+    }
+};
+
 struct RegressionRow {
     std::vector<double> inputs;
     double target;
@@ -398,8 +421,15 @@ public:
     ExpressionCandidate(ExpressionCandidate&&) noexcept = default;
     ExpressionCandidate& operator=(ExpressionCandidate other) noexcept { swap(other); return *this; }
     void swap(ExpressionCandidate& other) noexcept {
-        swapEvaluation(other); contextOwner_.swap(other.contextOwner_); problem_.swap(other.problem_); expression_.swap(other.expression_); text_.swap(other.text_); preparation_.swap(other.preparation_); parentPreparation_.swap(other.parentPreparation_); std::swap(context_,other.context_);
+        swapEvaluation(other); contextOwner_.swap(other.contextOwner_); problem_.swap(other.problem_); expression_.swap(other.expression_); text_.swap(other.text_); preparation_.swap(other.preparation_); parentPreparation_.swap(other.parentPreparation_); std::swap(context_,other.context_); lineageTrace_.swap(other.lineageTrace_); std::swap(candidateId_,other.candidateId_); std::swap(parentId_,other.parentId_); std::swap(donorId_,other.donorId_);
     }
+    void setLineage(std::shared_ptr<CandidateLineageTrace> trace, std::uint64_t id,
+                    std::uint64_t parent = 0, std::uint64_t donor = 0) noexcept {
+        lineageTrace_ = std::move(trace); candidateId_ = id; parentId_ = parent; donorId_ = donor;
+    }
+    std::uint64_t candidateId() const noexcept { return candidateId_; }
+    std::uint64_t lineageParentId() const noexcept { return parentId_; }
+    std::uint64_t lineageDonorId() const noexcept { return donorId_; }
     bool parallelEvaluationSafe() const noexcept override {
         return typeid(*this)==typeid(ExpressionCandidate) && problem_ && problem_->parallelEvaluationSafe() && (!contextOwner_ || contextOwner_->parallelEvaluationSafe()) && (!preparation_ || preparation_->parallelEvaluationSafe());
     }
@@ -437,11 +467,17 @@ public:
     std::string stats() override { return text_; }
 protected:
     Fitness prepareEvaluation() override {
-        if (!preparation_) return evaluate(); // preserve numerical/custom evaluator API
+        recordLineage("before_fit", Fitness{});
+        if (!preparation_) {
+            const auto result = evaluate(); // preserve numerical/custom evaluator API
+            recordLineage("scored", result);
+            return result;
+        }
         auto ready = preparation_->prepare(expression_, *problem_,context_);
         if (ready.loss.state() == FitnessState::Unevaluated)
             throw std::logic_error("preparation returned unevaluated fitness");
         replaceExpression(ready.expression); // validate and detach before installation
+        recordLineage("scored", ready.loss);
         return ready.loss;
     }
     Fitness evaluate() const override {
@@ -449,6 +485,16 @@ protected:
         return problem_->measure(expression_).loss;
     }
 private:
+    void recordLineage(const char* stage, Fitness score) const {
+        if (!lineageTrace_) return;
+        CandidateLineageEvent event;
+        event.candidateId=candidateId_;event.parentId=parentId_;event.donorId=donorId_;
+        event.generation=context_.generation;event.stage=stage;event.expression=text_;
+        if(score.state()==FitnessState::Valid){event.fitnessState="valid";event.trainingMse=score.score();}
+        else if(score.state()==FitnessState::Invalid)event.fitnessState="invalid";
+        else event.fitnessState="unevaluated";
+        lineageTrace_->record(std::move(event));
+    }
     static std::shared_ptr<const RegressionProblem> requireProblem(std::shared_ptr<const RegressionProblem> problem) {
         if (!problem) throw std::invalid_argument("regression problem is required");
         return problem;
@@ -460,6 +506,8 @@ private:
     std::shared_ptr<RegressionPreparation> preparation_;
     std::shared_ptr<RegressionPreparation> parentPreparation_;
     PreparationContext context_;
+    std::shared_ptr<CandidateLineageTrace> lineageTrace_;
+    std::uint64_t candidateId_=0,parentId_=0,donorId_=0;
 };
 
 // Exact objective comparison, then hard complexity, then deterministic representation order.

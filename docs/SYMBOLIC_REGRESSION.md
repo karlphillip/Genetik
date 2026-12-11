@@ -76,6 +76,38 @@ Initialization chooses depth uniformly up to the configured cap (clamped to the 
 
 Mutation selects a uniform root/leaf and generates a new subtree using the mutation depth cap. Crossover selects one root from each parent, exchanging their complete subtrees; both children must fit. The configured positive proposal limit bounds rejection attempts. If every proposal is structurally inadmissible, return unchanged parent copies. Valid identical proposals are accepted with zero actual changes. A successful controlled replacement marks fitness Unevaluated even if the expression is unchanged; a fallback/disabled clone may carry its matching cache until publication reevaluates it. Root/internal replacement, different sizes, subtraction order and complete destination depth are tested.
 
+### Opt-in subtree donor archive (development pilot)
+
+`SymbolicRegressionConfig::subtreeDonorArchive` defaults off. When enabled,
+`ExpressionVariation` may insert a bounded donor subtree into one parent during a
+crossover call. It reuses the same checked subtree slicing and complete destination
+replacement/grammar checks; the ordinary generation path still owns fitting,
+scoring and publication. See the [subtree donor pilot plan](../research/expression_subtree_donor_pilot_20261211/PLAN.md)
+for the frozen policy and still-unstarted paired experiment.
+
+The live archive stores unique 2–12-node operator subtrees from valid members of
+successfully committed populations, capacity 128, exact-text deduplication and
+FIFO eviction. Each donor retains its source candidate identity and the source
+parent's full-model training MSE. That score describes the parent only; the
+subtree is not independently fitted or scored. A donor child is fit and scored as
+a complete expression on the ordinary path. Thus a useful component can remain
+available even if its standalone prediction is poor. The opt-in policy samples
+one archive donor with probability 0.25 after a successful crossover-rate draw.
+An empty pool consumes no donor draw and uses ordinary crossover. Invalid donor
+replacements are rejected under full destination limits before the ordinary
+proposal loop runs.
+
+Optional bounded `CandidateLineageTrace` records stable run-local candidate IDs
+through donor variation, pre-fit equation, post-fit score, committed population
+and final selection. The regression-search CLI exposes this only through
+`--subtree-donor-archive` and `--lineage-jsonl FILE`; both options are absent from
+ordinary defaults. Trace saturation is counted, and any dropped tail limits
+absence claims. Archive maintenance and trace writes consume the same metered
+worker CPU/wall budget as search; donor expressions receive no separate objective
+calls. This live archive is distinct from the output-only Pareto `EquationArchive`
+described elsewhere and is not included in the existing scalar checkpoint codec.
+The opt-in path is a development experiment, not a production recommendation.
+
 VariationStatistics records attempted initializations, mutation/crossover proposals, structural rejections, separate fallback counts and actual expression changes (including constant changes). Crossover proposals count pairs, changes count children. Counts and consumed draws are not refunded if later preparation/evaluation aborts. Counters reject overflow rather than wrapping. These are attempted-work diagnostics, not a count of only published changes.
 
 ## Budget and failure boundary

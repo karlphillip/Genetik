@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "purpose": "one fresh synthetic pipeline preflight for the exact archived r07 protocol and spec",
+  "process_tree_cpu_seconds": 25,
+  "elapsed_seconds": 21,
+  "target_execution_authorized": false,
+  "receipt_path": "outputs/preflight/receipt-07.json",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/scientific_pipeline_preflight.py",
+    "--protocol",
+    "research/pysr_deadline_screen_20261210/revision_07/plan/protocol.json",
+    "--spec",
+    "research/pysr_deadline_screen_20261210/revision_07/plan/synthetic-pipeline-preflight.json",
+    "--receipt",
+    "research/pysr_deadline_screen_20261210/revision_07/outputs/preflight/receipt-07.json"
+  ]
+}

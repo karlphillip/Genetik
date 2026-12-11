@@ -638,10 +638,12 @@ inline SymbolicRegressionResult runSymbolicSearch(
                                 : selectionLimitFailure(failure)
                                     ? SearchStop::SelectionResourceLimit
                                     : SearchStop::Cancelled;
-        result.candidateEvaluations = random.evaluationAttempts(); result.trainingWork = objective->work();
-        result.initialWork=result.trainingWork;
+        result.candidateEvaluations = random.evaluationAttempts();
+        result.trainingWork = objective->work();
+        result.initialWork = result.trainingWork;
         result.variation = variation.statistics();
-        result.subtreeDonorWork=variation.subtreeDonorStatistics();
+        if constexpr (requires { variation.subtreeDonorStatistics(); })
+            result.subtreeDonorWork = variation.subtreeDonorStatistics();
         result.rawInitialBestObjective = preparation->rawInitialBest;
         if (problem->objective().loss == RegressionLoss::MeanSquaredError)
             result.rawInitialBestMSE = preparation->rawInitialBest;
@@ -671,10 +673,16 @@ inline SymbolicRegressionResult runSymbolicSearch(
     result.rawInitialBestObjective = preparation->rawInitialBest;
     if (problem->objective().loss == RegressionLoss::MeanSquaredError)
         result.rawInitialBestMSE = preparation->rawInitialBest;
-    GeneticAlgorithm<P, ExpressionCandidate, Variation> ga(config.crossoverRate, config.mutationRate,
-                                                                    random, std::move(variation), config.elites);
-    if(population.generation()&&(config.subtreeDonorArchive||config.candidateLineage))
-        ga.variation().observeCommittedPopulation(population.selectionView(),*population.generation());
+    GeneticAlgorithm<P, ExpressionCandidate, Variation> ga(
+        config.crossoverRate, config.mutationRate, random, std::move(variation), config.elites);
+    if constexpr (requires {
+                      ga.variation().observeCommittedPopulation(population.selectionView(),
+                                                                std::uint64_t{});
+                  }) {
+        if (population.generation() && (config.subtreeDonorArchive || config.candidateLineage))
+            ga.variation().observeCommittedPopulation(population.selectionView(),
+                                                      *population.generation());
+    }
     if (population.bestSeen()) {
         result.initialBestObjective = population.bestSeen()->fitness();
         result.objectiveImprovements.push_back(
@@ -726,10 +734,17 @@ inline SymbolicRegressionResult runSymbolicSearch(
                                         : SearchStop::Cancelled;
             break;
         }
-        committedLosses=objective->work().lossAttempts;committedRows=objective->work().rowAttempts;
-        committedRequests=random.evaluationAttempts();
-        if(config.subtreeDonorArchive||config.candidateLineage)
-            ga.variation().observeCommittedPopulation(population.selectionView(),population.generation().value_or(0));
+        committedLosses = objective->work().lossAttempts;
+        committedRows = objective->work().rowAttempts;
+        committedRequests = random.evaluationAttempts();
+        if constexpr (requires {
+                          ga.variation().observeCommittedPopulation(population.selectionView(),
+                                                                    std::uint64_t{});
+                      }) {
+            if (config.subtreeDonorArchive || config.candidateLineage)
+                ga.variation().observeCommittedPopulation(population.selectionView(),
+                                                          population.generation().value_or(0));
+        }
         const auto current = population.bestSeen();
         if (current && (!previous || current->text() != previous->text() ||
                         current->fitness() != previous->fitness())) {
@@ -745,8 +760,20 @@ inline SymbolicRegressionResult runSymbolicSearch(
             break;
         }
     }
-    result.best = population.bestSeen(); result.bestGeneration = population.bestGeneration();
-    if(result.best && config.candidateLineage){CandidateLineageEvent event;event.candidateId=result.best->candidateId();event.parentId=result.best->lineageParentId();event.donorId=result.best->lineageDonorId();event.generation=population.generation().value_or(0);event.stage="final_selected";event.expression=result.best->text();event.fitnessState="valid";event.trainingMse=result.best->fitness();config.candidateLineage->record(std::move(event));}
+    result.best = population.bestSeen();
+    result.bestGeneration = population.bestGeneration();
+    if (result.best && config.candidateLineage) {
+        CandidateLineageEvent event;
+        event.candidateId = result.best->candidateId();
+        event.parentId = result.best->lineageParentId();
+        event.donorId = result.best->lineageDonorId();
+        event.generation = population.generation().value_or(0);
+        event.stage = "final_selected";
+        event.expression = result.best->text();
+        event.fitnessState = "valid";
+        event.trainingMse = result.best->fitness();
+        config.candidateLineage->record(std::move(event));
+    }
     if (result.best)
         result.bestConfiguredComplexity =
             configuredExpressionComplexity(result.best->expression(), config.complexityCosts);
@@ -757,12 +784,15 @@ inline SymbolicRegressionResult runSymbolicSearch(
     result.preparationWork=preparation->statistics();
     result.rankAwareFallbackWork = preparation->rankAwareFallbackStatistics();
     result.rankSelectionWork = preparation->rankSelectionWork();
-    result.unpublishedLossAttempts=result.trainingWork.lossAttempts-committedLosses;
-    result.unpublishedRowAttempts=result.trainingWork.rowAttempts-committedRows;
-    result.unpublishedCandidateRequests=random.evaluationAttempts()-committedRequests;
-    if(config.diagnostics)config.diagnostics->publicationSeconds=population.publicationSeconds();
-    result.candidateEvaluations = random.evaluationAttempts(); result.variation = ga.variation().statistics();
-    result.subtreeDonorWork=ga.variation().subtreeDonorStatistics();
+    result.unpublishedLossAttempts = result.trainingWork.lossAttempts - committedLosses;
+    result.unpublishedRowAttempts = result.trainingWork.rowAttempts - committedRows;
+    result.unpublishedCandidateRequests = random.evaluationAttempts() - committedRequests;
+    if (config.diagnostics)
+        config.diagnostics->publicationSeconds = population.publicationSeconds();
+    result.candidateEvaluations = random.evaluationAttempts();
+    result.variation = ga.variation().statistics();
+    if constexpr (requires { ga.variation().subtreeDonorStatistics(); })
+        result.subtreeDonorWork = ga.variation().subtreeDonorStatistics();
     if (paretoWork)
         result.paretoWork = *paretoWork;
     if (result.best) {
@@ -842,10 +872,12 @@ symbolicRegression(std::shared_ptr<const RegressionProblem> problem,
         (config.fitting->rankAware || config.fitting->rankAwareFallback))
         throw std::invalid_argument(
             "rank-aware refinement currently requires serial candidate preparation");
-    if(random.execution().requested()>1)(void)objective->forkParallel(random.execution()); // validate factory before initialization
-    auto preparation = std::make_shared<ConstantRefinement>(objective, config.fitting,config.fitEveryGenerations);
-    ExpressionVariation variation(problem, config.grammar, preparation,
-                                  config.subtreeDonorArchive,config.candidateLineage);
+    if (random.execution().requested() > 1)
+        (void)objective->forkParallel(random.execution()); // validate factory before initialization
+    auto preparation =
+        std::make_shared<ConstantRefinement>(objective, config.fitting, config.fitEveryGenerations);
+    ExpressionVariation variation(problem, config.grammar, preparation, config.subtreeDonorArchive,
+                                  config.candidateLineage);
     InitialExpressionBatch initialBatch;
     const InitialExpressionBatch* batch = nullptr;
     if (config.maxEvaluations < config.population ||

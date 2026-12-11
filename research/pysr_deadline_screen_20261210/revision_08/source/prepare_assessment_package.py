@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[4]
 STUDY = ROOT / "research/pysr_deadline_screen_20261210"
 R07 = STUDY / "revision_07"
 R08 = STUDY / "revision_08"
+CAPTURE_ROOT = R07 / "outputs/raw"
 GATE = ROOT / "scripts/research_execution.py"
 PROGRAM = R07 / "outputs/package-r07"
 LIVE_LEDGER = Path.home() / ".local/state/genetik/research-process-ledgers/pysr-deadline-screen-20261210-r07"

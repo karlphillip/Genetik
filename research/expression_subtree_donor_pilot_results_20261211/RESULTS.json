@@ -1,0 +1,1432 @@
+{
+  "assessment_stages": {
+    "aggregator": "completed; original output preserved; corrected paired interpretation is in this results file",
+    "bounded_symbolic_assessor": "completed with zero equations inspected because its input rule required a completed candidate export; original output preserved",
+    "numeric_scorer": "completed; wrote 12 missing-export rows before symbolic work",
+    "supplemental_trace_assessment": "bounded read-only analysis of trace prefixes; 4,318 unique task-expression checks attempted, none proved or disproved; others unresolved or uninspected",
+    "verifier": "completed; 12 slots enumerated, 0 candidate exports"
+  },
+  "configuration": {
+    "arms": [
+      "baseline",
+      "subtree-donor"
+    ],
+    "fixed_supervisor_wall_allowance_seconds_per_invocation": 3,
+    "numeric_selection_slots": 12,
+    "search_run_order": "I.13.12 then I.12.11; each seed ascending; baseline then opt-in",
+    "search_startup_inclusive_outer_elapsed_cap_seconds": 120,
+    "search_worker_cpu_cap_seconds": 104,
+    "seeds": [
+      202612061,
+      202612062,
+      202612063
+    ],
+    "selection": "training-only runner best-seen; export freeze precedes held-out assessment",
+    "supervisor_cpu_allowance_seconds_per_search": 8,
+    "tasks": [
+      "feynman_I_13_12",
+      "feynman_I_12_11"
+    ]
+  },
+  "exact_assessment": {
+    "assessment_budget_exhausted": true,
+    "disproved_unique_task_expression_checks": 0,
+    "per_expression_deadline_unique_task_expression_checks": 3,
+    "proved_unique_task_expression_checks": 0,
+    "run_slots_with_a_proved_witness": 0,
+    "slots_with_unresolved_or_missing_pool": 12,
+    "source_divisor_uncertain_unique_task_expression_checks": 1063,
+    "symbolic_error_unique_task_expression_checks": 3252,
+    "uninspected_equations_are_unknown": true
+  },
+  "execution_package": {
+    "campaign_runner_sha256": "4f4ae0be93dea7efe9375895db2fd748a54c719a414dc04d547da1b29cfebb03",
+    "package_manifest_sha256": "1096408c8f4177ca73407daf4b805581322828a1a38887e4d0159493e34f45ee",
+    "program_digest": "20c70f282d65ee92449ef8cef34287436a80373346ed51cdc563883e4822bdf0",
+    "program_id": "subtree-donor-archive-pilot-20261211-r01",
+    "protocol_sha256": "20c70f282d65ee92449ef8cef34287436a80373346ed51cdc563883e4822bdf0",
+    "qualification_csv_sha256": "dfb7a7f33a9f995b5f77ec977a4dff7f50eb717befc67555439265487c95cadf"
+  },
+  "frozen_criteria": {
+    "exact_requirement": {
+      "required": "at least 2/3 proved opt-in exact discoveries on each law",
+      "status": "not met: 0 proved; trace pools are incomplete, with unresolved and uninspected equations"
+    },
+    "numerical_requirement": {
+      "required": "at least 2/3 opt-in numerical recoveries on each law",
+      "status": "not evaluable: all three opt-in exports per law are missing; no finite held-out scores"
+    },
+    "paired_benefit": {
+      "required": "at least two net recovery gains across six pairs and no per-law recovery decrease",
+      "status": "not evaluable: all six pairs lack both scores; unavailable pairs are not ties"
+    }
+  },
+  "implementation_pr": "https://github.com/karlphillip/Genetik/pull/119",
+  "invocations": [
+    {
+      "actual_cpu_seconds": 0.962432,
+      "actual_elapsed_seconds": 1.0206051152199507,
+      "charged_cpu_seconds": 3.8004379999999998,
+      "charged_elapsed_seconds": 3.879309028154239,
+      "cpu_limit_reached": false,
+      "phase_id": "aggregation",
+      "returncode": 0,
+      "run_id": "campaign-aggregator",
+      "status": "completed",
+      "supervisor_cpu_seconds_lower_bound": 0.161994,
+      "supervisor_wall_seconds": 0.14129608706571162,
+      "target_cpu_seconds": 0.800438,
+      "target_wall_seconds": 0.8793090281542391,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 0.239875,
+      "actual_elapsed_seconds": 0.30922928103245795,
+      "charged_cpu_seconds": 3.106332,
+      "charged_elapsed_seconds": 3.179620679002255,
+      "cpu_limit_reached": false,
+      "phase_id": "scoring",
+      "returncode": 0,
+      "run_id": "campaign-numeric-scorer",
+      "status": "completed",
+      "supervisor_cpu_seconds_lower_bound": 0.133543,
+      "supervisor_wall_seconds": 0.12960860203020275,
+      "target_cpu_seconds": 0.106332,
+      "target_wall_seconds": 0.1796206790022552,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 4.170696,
+      "actual_elapsed_seconds": 4.0496323050465435,
+      "charged_cpu_seconds": 6.832686000000001,
+      "charged_elapsed_seconds": 6.931090401951224,
+      "cpu_limit_reached": false,
+      "phase_id": "aggregation",
+      "returncode": 0,
+      "run_id": "campaign-symbolic-assessor",
+      "status": "completed",
+      "supervisor_cpu_seconds_lower_bound": 0.33801,
+      "supervisor_wall_seconds": 0.11854190309531987,
+      "target_cpu_seconds": 3.8326860000000003,
+      "target_wall_seconds": 3.9310904019512236,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 0.28442999999999996,
+      "actual_elapsed_seconds": 0.36760116810910404,
+      "charged_cpu_seconds": 3.152006,
+      "charged_elapsed_seconds": 3.2263963469304144,
+      "cpu_limit_reached": false,
+      "phase_id": "verification",
+      "returncode": 0,
+      "run_id": "campaign-verifier",
+      "status": "completed",
+      "supervisor_cpu_seconds_lower_bound": 0.132424,
+      "supervisor_wall_seconds": 0.1412048211786896,
+      "target_cpu_seconds": 0.152006,
+      "target_wall_seconds": 0.22639634693041444,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 109.401651,
+      "actual_elapsed_seconds": 104.8185739510227,
+      "charged_cpu_seconds": 112.04,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612061-baseline",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 5.361651,
+      "supervisor_wall_seconds": 0.1386609470937401,
+      "target_cpu_seconds": 104.04,
+      "target_wall_seconds": 104.67991300392896,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 109.728442,
+      "actual_elapsed_seconds": 104.64972604904324,
+      "charged_cpu_seconds": 112.04,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612061-subtree-donor",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 5.688442,
+      "supervisor_wall_seconds": 0.12772155785933137,
+      "target_cpu_seconds": 104.04,
+      "target_wall_seconds": 104.5220044911839,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 109.078856,
+      "actual_elapsed_seconds": 104.77537213312462,
+      "charged_cpu_seconds": 112.04,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612062-baseline",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 5.038856,
+      "supervisor_wall_seconds": 0.11726899328641593,
+      "target_cpu_seconds": 104.04,
+      "target_wall_seconds": 104.6581031398382,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 109.786418,
+      "actual_elapsed_seconds": 104.66438397811726,
+      "charged_cpu_seconds": 112.05,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612062-subtree-donor",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 5.7364180000000005,
+      "supervisor_wall_seconds": 0.11955798720009625,
+      "target_cpu_seconds": 104.05,
+      "target_wall_seconds": 104.54482599091716,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 109.87058499999999,
+      "actual_elapsed_seconds": 104.49615326989442,
+      "charged_cpu_seconds": 112.02,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612063-baseline",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 5.850585000000001,
+      "supervisor_wall_seconds": 0.1178945207502693,
+      "target_cpu_seconds": 104.02,
+      "target_wall_seconds": 104.37825874914415,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 109.050143,
+      "actual_elapsed_seconds": 104.79054605192505,
+      "charged_cpu_seconds": 112.04,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612063-subtree-donor",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 5.010143,
+      "supervisor_wall_seconds": 0.12454292783513665,
+      "target_cpu_seconds": 104.04,
+      "target_wall_seconds": 104.66600312408991,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 110.444506,
+      "actual_elapsed_seconds": 104.60520808305591,
+      "charged_cpu_seconds": 112.04,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612061-baseline",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 6.404506,
+      "supervisor_wall_seconds": 0.12155149411410093,
+      "target_cpu_seconds": 104.04,
+      "target_wall_seconds": 104.48365658894181,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 109.63466,
+      "actual_elapsed_seconds": 104.54467206983827,
+      "charged_cpu_seconds": 112.05,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612061-subtree-donor",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 5.5846599999999995,
+      "supervisor_wall_seconds": 0.11719115287996829,
+      "target_cpu_seconds": 104.05,
+      "target_wall_seconds": 104.4274809169583,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 109.793183,
+      "actual_elapsed_seconds": 104.73886904399842,
+      "charged_cpu_seconds": 112.03,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612062-baseline",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 5.763183,
+      "supervisor_wall_seconds": 0.12195771606639028,
+      "target_cpu_seconds": 104.03,
+      "target_wall_seconds": 104.61691132793203,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 110.215878,
+      "actual_elapsed_seconds": 104.6341418151278,
+      "charged_cpu_seconds": 112.04,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612062-subtree-donor",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 6.175878,
+      "supervisor_wall_seconds": 0.1263623482082039,
+      "target_cpu_seconds": 104.04,
+      "target_wall_seconds": 104.5077794669196,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 109.18710200000001,
+      "actual_elapsed_seconds": 104.58752075606026,
+      "charged_cpu_seconds": 112.04,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612063-baseline",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 5.147102,
+      "supervisor_wall_seconds": 0.1217851028777659,
+      "target_cpu_seconds": 104.04,
+      "target_wall_seconds": 104.46573565318249,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 109.393088,
+      "actual_elapsed_seconds": 104.55840852903202,
+      "charged_cpu_seconds": 112.03,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612063-subtree-donor",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 5.363087999999999,
+      "supervisor_wall_seconds": 0.12431362108327448,
+      "target_cpu_seconds": 104.03,
+      "target_wall_seconds": 104.43409490794875,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 2.6192970000000004,
+      "actual_elapsed_seconds": 2.5708773359656334,
+      "charged_cpu_seconds": 10.352559,
+      "charged_elapsed_seconds": 5.439746701857075,
+      "cpu_limit_reached": false,
+      "phase_id": "preflight",
+      "returncode": 0,
+      "run_id": "synthetic-qualification",
+      "status": "completed",
+      "supervisor_cpu_seconds_lower_bound": 0.266738,
+      "supervisor_wall_seconds": 0.1311306341085583,
+      "target_cpu_seconds": 2.3525590000000003,
+      "target_wall_seconds": 2.439746701857075,
+      "timed_out": false
+    }
+  ],
+  "label": "development pilot on previously inspected tasks",
+  "outcome": {
+    "candidate_exports_verified": 0,
+    "cpu_limit_stops": 12,
+    "headline": "12/12 target searches reached the worker CPU limit; 0/12 exports; held-out recovery unavailable",
+    "numerical_recoveries_proved": 0,
+    "numerical_scores_finite": 0,
+    "scheduled_target_searches": 12
+  },
+  "paired_outcomes": [
+    {
+      "baseline_heldout_nrmse": null,
+      "baseline_numerical_recovery": null,
+      "baseline_run_id": "feynman_I_13_12-202612061-baseline",
+      "delta_opt_in_minus_baseline": null,
+      "opt_in_heldout_nrmse": null,
+      "opt_in_numerical_recovery": null,
+      "opt_in_run_id": "feynman_I_13_12-202612061-subtree-donor",
+      "outcome": "unavailable_missing_exports",
+      "seed": 202612061,
+      "task": "feynman_I_13_12"
+    },
+    {
+      "baseline_heldout_nrmse": null,
+      "baseline_numerical_recovery": null,
+      "baseline_run_id": "feynman_I_13_12-202612062-baseline",
+      "delta_opt_in_minus_baseline": null,
+      "opt_in_heldout_nrmse": null,
+      "opt_in_numerical_recovery": null,
+      "opt_in_run_id": "feynman_I_13_12-202612062-subtree-donor",
+      "outcome": "unavailable_missing_exports",
+      "seed": 202612062,
+      "task": "feynman_I_13_12"
+    },
+    {
+      "baseline_heldout_nrmse": null,
+      "baseline_numerical_recovery": null,
+      "baseline_run_id": "feynman_I_13_12-202612063-baseline",
+      "delta_opt_in_minus_baseline": null,
+      "opt_in_heldout_nrmse": null,
+      "opt_in_numerical_recovery": null,
+      "opt_in_run_id": "feynman_I_13_12-202612063-subtree-donor",
+      "outcome": "unavailable_missing_exports",
+      "seed": 202612063,
+      "task": "feynman_I_13_12"
+    },
+    {
+      "baseline_heldout_nrmse": null,
+      "baseline_numerical_recovery": null,
+      "baseline_run_id": "feynman_I_12_11-202612061-baseline",
+      "delta_opt_in_minus_baseline": null,
+      "opt_in_heldout_nrmse": null,
+      "opt_in_numerical_recovery": null,
+      "opt_in_run_id": "feynman_I_12_11-202612061-subtree-donor",
+      "outcome": "unavailable_missing_exports",
+      "seed": 202612061,
+      "task": "feynman_I_12_11"
+    },
+    {
+      "baseline_heldout_nrmse": null,
+      "baseline_numerical_recovery": null,
+      "baseline_run_id": "feynman_I_12_11-202612062-baseline",
+      "delta_opt_in_minus_baseline": null,
+      "opt_in_heldout_nrmse": null,
+      "opt_in_numerical_recovery": null,
+      "opt_in_run_id": "feynman_I_12_11-202612062-subtree-donor",
+      "outcome": "unavailable_missing_exports",
+      "seed": 202612062,
+      "task": "feynman_I_12_11"
+    },
+    {
+      "baseline_heldout_nrmse": null,
+      "baseline_numerical_recovery": null,
+      "baseline_run_id": "feynman_I_12_11-202612063-baseline",
+      "delta_opt_in_minus_baseline": null,
+      "opt_in_heldout_nrmse": null,
+      "opt_in_numerical_recovery": null,
+      "opt_in_run_id": "feynman_I_12_11-202612063-subtree-donor",
+      "outcome": "unavailable_missing_exports",
+      "seed": 202612063,
+      "task": "feynman_I_12_11"
+    }
+  ],
+  "recommendation": "Do not change the default all-or-nothing policy. The frozen outcome requirements were not demonstrated: all target searches were CPU-limited before exporting winners, so paired held-out benefit is unavailable; exact law checks on the saved prefixes are unresolved. This campaign diagnoses a binding worker CPU limit and a trace-only assessment gap, not whether subtree donors improve recovery.",
+  "resources": {
+    "combined_conservative_charge_upper": {
+      "authorized_cpu_cap": 1791,
+      "authorized_elapsed_cap": 2010,
+      "cpu_seconds": 1658.839999,
+      "elapsed_seconds": 1791.628944
+    },
+    "gate_actual_sum": {
+      "charged_cpu_seconds": 1371.704021,
+      "charged_wall_seconds": 1462.656163158,
+      "cpu_seconds": 1323.861242,
+      "supervisor_cpu_seconds": 68.157221,
+      "supervisor_wall_seconds": 2.140590417,
+      "target_cpu_seconds": 1255.704021,
+      "target_wall_seconds": 1262.040930519,
+      "total_invocation_wall_seconds": 1264.181520936
+    },
+    "ledger": {
+      "cpu_seconds_charged": 1371.704021,
+      "invocations_reserved": 17,
+      "ledger_head": "5256be5f75b86448f274c00e447d5ac6519fa37c00c9332236b7f561305ac2e7",
+      "lifetime_caps": {
+        "cpu_seconds": 1791,
+        "elapsed_seconds": 2010,
+        "invocations": 17
+      },
+      "pending": null,
+      "wall_seconds_charged": 1462.6561631578952
+    },
+    "orchestration_allowance": {
+      "counted_once": true,
+      "cpu_seconds": 8,
+      "elapsed_seconds": 8
+    },
+    "setup_upper_bound": {
+      "additional_package_copy_generation_hashing_and_read_only_validation_allowance_cpu_seconds": 10.0,
+      "additional_package_copy_generation_hashing_and_read_only_validation_allowance_elapsed_seconds": 20.0,
+      "authorized_setup_envelope_cpu_seconds": 132,
+      "authorized_setup_envelope_elapsed_seconds": 170,
+      "classification": "conservative upper bound for package preparation and compiler preflight; not a gate receipt",
+      "compiler_attempts_cpu_upper_seconds": 119.12,
+      "compiler_attempts_elapsed_upper_seconds": 147.84,
+      "compiler_attempts_measured_cpu_seconds": 112.12,
+      "compiler_attempts_measured_elapsed_seconds": 140.84,
+      "one_unmeasured_compile_failure_cpu_upper_seconds": 7.0,
+      "one_unmeasured_compile_failure_elapsed_upper_seconds": 7.0,
+      "total_setup_cpu_upper_seconds": 129.12,
+      "total_setup_elapsed_upper_seconds": 167.84
+    },
+    "supplemental_assessment": {
+      "assessment": "supplemental offline read-only trace analysis; no target or ledger write",
+      "cpu_seconds": 150.015978208,
+      "elapsed_seconds": 153.13278079684824,
+      "new_expression_checks": 4318,
+      "within_unused_symbolic_stage_worker_caps": true
+    }
+  },
+  "schema": "subtree-donor-archive-pilot-results/2",
+  "slots": [
+    {
+      "archive": {
+        "capacity": 0,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": false,
+        "evictions_derived": null,
+        "full_at_cutoff": false,
+        "generation0_insertions_observed": 0,
+        "insertions_observed": 0,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "baseline",
+      "donor": {
+        "committed_candidate_ids": 0,
+        "invalid_scored_candidate_ids": 0,
+        "legal_donor_child_candidate_ids": 0,
+        "legal_donor_child_proposal_events": 0,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 0
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 1141328,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 4023,
+        "final_event_sequence": 4022,
+        "malformed_lines": 0,
+        "sha256": "d68ffefc7b3f84122afe71437aba8e0b68f578a59c63be6ff363ecd3bb151f33",
+        "stage_counts": {
+          "before_fit": 1372,
+          "committed": 1280,
+          "scored": 1371
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 110.444506,
+        "actual_elapsed_seconds": 104.60520808305591,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.04,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 6.404506,
+        "supervisor_wall_seconds": 0.12155149411410093,
+        "target_cpu_seconds": 104.04,
+        "target_wall_seconds": 104.48365658894181,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612061-baseline",
+      "score_status": "missing_export",
+      "seed": 202612061,
+      "selected_equation": null,
+      "task": "feynman_I_13_12",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 1670,
+        "observations": 2743,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 0,
+        "unique_equations": 1670,
+        "unresolved": 1670
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 1372,
+        "committed_population_events": 1280,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 1371
+      }
+    },
+    {
+      "archive": {
+        "capacity": 128,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": true,
+        "evictions_derived": 4154,
+        "full_at_cutoff": true,
+        "generation0_insertions_observed": 417,
+        "insertions_observed": 4282,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "subtree-donor",
+      "donor": {
+        "committed_candidate_ids": 80,
+        "invalid_scored_candidate_ids": 0,
+        "legal_donor_child_candidate_ids": 89,
+        "legal_donor_child_proposal_events": 89,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 80
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 2474683,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 7134,
+        "final_event_sequence": 7133,
+        "malformed_lines": 0,
+        "sha256": "ed4040bc11932c75ab90602f096ab25fbe05f976d262a015466ff461e790777e",
+        "stage_counts": {
+          "before_fit": 934,
+          "committed": 896,
+          "donor_archived": 4282,
+          "donor_child_proposed": 89,
+          "scored": 933
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 109.63466,
+        "actual_elapsed_seconds": 104.54467206983827,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.05,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 5.5846599999999995,
+        "supervisor_wall_seconds": 0.11719115287996829,
+        "target_cpu_seconds": 104.05,
+        "target_wall_seconds": 104.4274809169583,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612061-subtree-donor",
+      "score_status": "missing_export",
+      "seed": 202612061,
+      "selected_equation": null,
+      "task": "feynman_I_13_12",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 1119,
+        "observations": 1867,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 0,
+        "unique_equations": 1119,
+        "unresolved": 1119
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 934,
+        "committed_population_events": 896,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 933
+      }
+    },
+    {
+      "archive": {
+        "capacity": 0,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": false,
+        "evictions_derived": null,
+        "full_at_cutoff": false,
+        "generation0_insertions_observed": 0,
+        "insertions_observed": 0,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "baseline",
+      "donor": {
+        "committed_candidate_ids": 0,
+        "invalid_scored_candidate_ids": 0,
+        "legal_donor_child_candidate_ids": 0,
+        "legal_donor_child_proposal_events": 0,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 0
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 1000029,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 3653,
+        "final_event_sequence": 3652,
+        "malformed_lines": 0,
+        "sha256": "021f2d63f30cfc29839ecc30be6f9addb24892e67105cb0e2635b1217a85a37b",
+        "stage_counts": {
+          "before_fit": 1251,
+          "committed": 1152,
+          "scored": 1250
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 109.793183,
+        "actual_elapsed_seconds": 104.73886904399842,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.03,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 5.763183,
+        "supervisor_wall_seconds": 0.12195771606639028,
+        "target_cpu_seconds": 104.03,
+        "target_wall_seconds": 104.61691132793203,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612062-baseline",
+      "score_status": "missing_export",
+      "seed": 202612062,
+      "selected_equation": null,
+      "task": "feynman_I_13_12",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 1559,
+        "observations": 2501,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 0,
+        "unique_equations": 1559,
+        "unresolved": 1559
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 1251,
+        "committed_population_events": 1152,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 1250
+      }
+    },
+    {
+      "archive": {
+        "capacity": 128,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": true,
+        "evictions_derived": 4546,
+        "full_at_cutoff": true,
+        "generation0_insertions_observed": 481,
+        "insertions_observed": 4674,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "subtree-donor",
+      "donor": {
+        "committed_candidate_ids": 87,
+        "invalid_scored_candidate_ids": 0,
+        "legal_donor_child_candidate_ids": 103,
+        "legal_donor_child_proposal_events": 103,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 95
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 2716397,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 7970,
+        "final_event_sequence": 7969,
+        "malformed_lines": 0,
+        "sha256": "4731a07a4069b78f2178555ca4c5777eebda2703dbb098287a89dc8b15b5856f",
+        "stage_counts": {
+          "before_fit": 1085,
+          "committed": 1024,
+          "donor_archived": 4674,
+          "donor_child_proposed": 103,
+          "scored": 1084
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 110.215878,
+        "actual_elapsed_seconds": 104.6341418151278,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.04,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 6.175878,
+        "supervisor_wall_seconds": 0.1263623482082039,
+        "target_cpu_seconds": 104.04,
+        "target_wall_seconds": 104.5077794669196,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612062-subtree-donor",
+      "score_status": "missing_export",
+      "seed": 202612062,
+      "selected_equation": null,
+      "task": "feynman_I_13_12",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 344,
+        "observations": 2169,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 982,
+        "unique_equations": 1326,
+        "unresolved": 344
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 1085,
+        "committed_population_events": 1024,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 1084
+      }
+    },
+    {
+      "archive": {
+        "capacity": 0,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": false,
+        "evictions_derived": null,
+        "full_at_cutoff": false,
+        "generation0_insertions_observed": 0,
+        "insertions_observed": 0,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "baseline",
+      "donor": {
+        "committed_candidate_ids": 0,
+        "invalid_scored_candidate_ids": 0,
+        "legal_donor_child_candidate_ids": 0,
+        "legal_donor_child_proposal_events": 0,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 0
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 1130783,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 4091,
+        "final_event_sequence": 4090,
+        "malformed_lines": 0,
+        "sha256": "eb5d3c0802d66119d9ed3e116b7d6d77ca753d735652bbb3e406dd2b396d7a96",
+        "stage_counts": {
+          "before_fit": 1406,
+          "committed": 1280,
+          "scored": 1405
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 109.18710200000001,
+        "actual_elapsed_seconds": 104.58752075606026,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.04,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 5.147102,
+        "supervisor_wall_seconds": 0.1217851028777659,
+        "target_cpu_seconds": 104.04,
+        "target_wall_seconds": 104.46573565318249,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612063-baseline",
+      "score_status": "missing_export",
+      "seed": 202612063,
+      "selected_equation": null,
+      "task": "feynman_I_13_12",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 18,
+        "observations": 2811,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 1702,
+        "unique_equations": 1720,
+        "unresolved": 18
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 1406,
+        "committed_population_events": 1280,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 1405
+      }
+    },
+    {
+      "archive": {
+        "capacity": 128,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": true,
+        "evictions_derived": 5927,
+        "full_at_cutoff": true,
+        "generation0_insertions_observed": 430,
+        "insertions_observed": 6055,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "subtree-donor",
+      "donor": {
+        "committed_candidate_ids": 127,
+        "invalid_scored_candidate_ids": 0,
+        "legal_donor_child_candidate_ids": 132,
+        "legal_donor_child_proposal_events": 132,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 127
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 3572353,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 10416,
+        "final_event_sequence": 10415,
+        "malformed_lines": 0,
+        "sha256": "db72b223ef5c2fd1a586d60f9837afdc51038e4654e94514b52570be66bb52d3",
+        "stage_counts": {
+          "before_fit": 1411,
+          "committed": 1408,
+          "donor_archived": 6055,
+          "donor_child_proposed": 132,
+          "scored": 1410
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 109.393088,
+        "actual_elapsed_seconds": 104.55840852903202,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.03,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 5.363087999999999,
+        "supervisor_wall_seconds": 0.12431362108327448,
+        "target_cpu_seconds": 104.03,
+        "target_wall_seconds": 104.43409490794875,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612063-subtree-donor",
+      "score_status": "missing_export",
+      "seed": 202612063,
+      "selected_equation": null,
+      "task": "feynman_I_13_12",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 12,
+        "observations": 2821,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 1624,
+        "unique_equations": 1636,
+        "unresolved": 12
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 1411,
+        "committed_population_events": 1408,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 1410
+      }
+    },
+    {
+      "archive": {
+        "capacity": 0,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": false,
+        "evictions_derived": null,
+        "full_at_cutoff": false,
+        "generation0_insertions_observed": 0,
+        "insertions_observed": 0,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "baseline",
+      "donor": {
+        "committed_candidate_ids": 0,
+        "invalid_scored_candidate_ids": 0,
+        "legal_donor_child_candidate_ids": 0,
+        "legal_donor_child_proposal_events": 0,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 0
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 1461744,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 5445,
+        "final_event_sequence": 5444,
+        "malformed_lines": 0,
+        "sha256": "62bf156aff1a92177f7b78c65ffea23639ee96fc7eacd9bd1648b27ee9cdffd7",
+        "stage_counts": {
+          "before_fit": 1827,
+          "committed": 1792,
+          "scored": 1826
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 109.401651,
+        "actual_elapsed_seconds": 104.8185739510227,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.04,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 5.361651,
+        "supervisor_wall_seconds": 0.1386609470937401,
+        "target_cpu_seconds": 104.04,
+        "target_wall_seconds": 104.67991300392896,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612061-baseline",
+      "score_status": "missing_export",
+      "seed": 202612061,
+      "selected_equation": null,
+      "task": "feynman_I_12_11",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 0,
+        "observations": 3653,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 2083,
+        "unique_equations": 2083,
+        "unresolved": 0
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 1827,
+        "committed_population_events": 1792,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 1826
+      }
+    },
+    {
+      "archive": {
+        "capacity": 128,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": true,
+        "evictions_derived": 5575,
+        "full_at_cutoff": true,
+        "generation0_insertions_observed": 416,
+        "insertions_observed": 5703,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "subtree-donor",
+      "donor": {
+        "committed_candidate_ids": 144,
+        "invalid_scored_candidate_ids": 0,
+        "legal_donor_child_candidate_ids": 155,
+        "legal_donor_child_proposal_events": 155,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 151
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 3443815,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 10627,
+        "final_event_sequence": 10626,
+        "malformed_lines": 0,
+        "sha256": "e9413bb68540b31b11e6e31ae3c2991d1b43fe5384ad1b6189acf07c4cde4141",
+        "stage_counts": {
+          "before_fit": 1617,
+          "committed": 1536,
+          "donor_archived": 5703,
+          "donor_child_proposed": 155,
+          "scored": 1616
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 109.728442,
+        "actual_elapsed_seconds": 104.64972604904324,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.04,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 5.688442,
+        "supervisor_wall_seconds": 0.12772155785933137,
+        "target_cpu_seconds": 104.04,
+        "target_wall_seconds": 104.5220044911839,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612061-subtree-donor",
+      "score_status": "missing_export",
+      "seed": 202612061,
+      "selected_equation": null,
+      "task": "feynman_I_12_11",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 0,
+        "observations": 3233,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 1829,
+        "unique_equations": 1829,
+        "unresolved": 0
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 1617,
+        "committed_population_events": 1536,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 1616
+      }
+    },
+    {
+      "archive": {
+        "capacity": 0,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": false,
+        "evictions_derived": null,
+        "full_at_cutoff": false,
+        "generation0_insertions_observed": 0,
+        "insertions_observed": 0,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "baseline",
+      "donor": {
+        "committed_candidate_ids": 0,
+        "invalid_scored_candidate_ids": 0,
+        "legal_donor_child_candidate_ids": 0,
+        "legal_donor_child_proposal_events": 0,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 0
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 1304711,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 4689,
+        "final_event_sequence": 4688,
+        "malformed_lines": 0,
+        "sha256": "7cebc7c24d1d90c352fade210e5190d45ef630e3807104684c9e81f0dc543e51",
+        "stage_counts": {
+          "before_fit": 1577,
+          "committed": 1536,
+          "scored": 1576
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 109.078856,
+        "actual_elapsed_seconds": 104.77537213312462,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.04,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 5.038856,
+        "supervisor_wall_seconds": 0.11726899328641593,
+        "target_cpu_seconds": 104.04,
+        "target_wall_seconds": 104.6581031398382,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612062-baseline",
+      "score_status": "missing_export",
+      "seed": 202612062,
+      "selected_equation": null,
+      "task": "feynman_I_12_11",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 0,
+        "observations": 3153,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 1874,
+        "unique_equations": 1874,
+        "unresolved": 0
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 1577,
+        "committed_population_events": 1536,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 1576
+      }
+    },
+    {
+      "archive": {
+        "capacity": 128,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": true,
+        "evictions_derived": 5029,
+        "full_at_cutoff": true,
+        "generation0_insertions_observed": 480,
+        "insertions_observed": 5157,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "subtree-donor",
+      "donor": {
+        "committed_candidate_ids": 111,
+        "invalid_scored_candidate_ids": 1,
+        "legal_donor_child_candidate_ids": 128,
+        "legal_donor_child_proposal_events": 128,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 122
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 3131971,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 9308,
+        "final_event_sequence": 9307,
+        "malformed_lines": 0,
+        "sha256": "13596123db63d6a812a936593d44ea305165130aa917474c80f087d36bcbdb82",
+        "stage_counts": {
+          "before_fit": 1372,
+          "committed": 1280,
+          "donor_archived": 5157,
+          "donor_child_proposed": 128,
+          "scored": 1371
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 109.786418,
+        "actual_elapsed_seconds": 104.66438397811726,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.05,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 5.7364180000000005,
+        "supervisor_wall_seconds": 0.11955798720009625,
+        "target_cpu_seconds": 104.05,
+        "target_wall_seconds": 104.54482599091716,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612062-subtree-donor",
+      "score_status": "missing_export",
+      "seed": 202612062,
+      "selected_equation": null,
+      "task": "feynman_I_12_11",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 0,
+        "observations": 2743,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 1579,
+        "unique_equations": 1579,
+        "unresolved": 0
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 1372,
+        "committed_population_events": 1280,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 1371
+      }
+    },
+    {
+      "archive": {
+        "capacity": 0,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": false,
+        "evictions_derived": null,
+        "full_at_cutoff": false,
+        "generation0_insertions_observed": 0,
+        "insertions_observed": 0,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "baseline",
+      "donor": {
+        "committed_candidate_ids": 0,
+        "invalid_scored_candidate_ids": 0,
+        "legal_donor_child_candidate_ids": 0,
+        "legal_donor_child_proposal_events": 0,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 0
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 1246002,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 4715,
+        "final_event_sequence": 4714,
+        "malformed_lines": 0,
+        "sha256": "11148667650740f7b384aebf1179155086f5c52caa137f13987ff60195a92120",
+        "stage_counts": {
+          "before_fit": 1590,
+          "committed": 1536,
+          "scored": 1589
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 109.87058499999999,
+        "actual_elapsed_seconds": 104.49615326989442,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.02,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 5.850585000000001,
+        "supervisor_wall_seconds": 0.1178945207502693,
+        "target_cpu_seconds": 104.02,
+        "target_wall_seconds": 104.37825874914415,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612063-baseline",
+      "score_status": "missing_export",
+      "seed": 202612063,
+      "selected_equation": null,
+      "task": "feynman_I_12_11",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 0,
+        "observations": 3179,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 1919,
+        "unique_equations": 1919,
+        "unresolved": 0
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 1590,
+        "committed_population_events": 1536,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 1589
+      }
+    },
+    {
+      "archive": {
+        "capacity": 128,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": true,
+        "evictions_derived": 5532,
+        "full_at_cutoff": true,
+        "generation0_insertions_observed": 429,
+        "insertions_observed": 5660,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "subtree-donor",
+      "donor": {
+        "committed_candidate_ids": 150,
+        "invalid_scored_candidate_ids": 0,
+        "legal_donor_child_candidate_ids": 160,
+        "legal_donor_child_proposal_events": 160,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 150
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 3442423,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 10455,
+        "final_event_sequence": 10454,
+        "malformed_lines": 0,
+        "sha256": "0f1f9bfedc3d4d4eb85eda95eca753693c150504619edae44f56fd206c2cdc58",
+        "stage_counts": {
+          "before_fit": 1550,
+          "committed": 1536,
+          "donor_archived": 5660,
+          "donor_child_proposed": 160,
+          "scored": 1549
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 109.050143,
+        "actual_elapsed_seconds": 104.79054605192505,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.04,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 5.010143,
+        "supervisor_wall_seconds": 0.12454292783513665,
+        "target_cpu_seconds": 104.04,
+        "target_wall_seconds": 104.66600312408991,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612063-subtree-donor",
+      "score_status": "missing_export",
+      "seed": 202612063,
+      "selected_equation": null,
+      "task": "feynman_I_12_11",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 0,
+        "observations": 3099,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 1740,
+        "unique_equations": 1740,
+        "unresolved": 0
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 1550,
+        "committed_population_events": 1536,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 1549
+      }
+    }
+  ],
+  "source_revision": "fa0de4bb396bbf113dd1f160a91293baca554997"
+}

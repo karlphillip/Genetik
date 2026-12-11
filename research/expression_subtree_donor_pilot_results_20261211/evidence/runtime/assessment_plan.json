@@ -1,0 +1,109 @@
+{
+  "domain": "[1,5]^5",
+  "domain_sha256": "4867e6a097061f5c0fe63b2b11977c4102ffe7df581d1b432ed66a7936dd8626",
+  "nrmse": "sqrt(heldout MSE)/max(1, training-target RMS)",
+  "recovery_threshold": 1e-06,
+  "schema": "subtree-donor-assessment-package/1",
+  "seeds": [
+    202612061,
+    202612062,
+    202612063
+  ],
+  "selection": "training PredictionLoss best-seen, exports frozen before heldout reads",
+  "slots": [
+    {
+      "arm": "baseline",
+      "run_id": "feynman_I_13_12-202612061-baseline",
+      "seed": 202612061,
+      "task": "feynman_I_13_12"
+    },
+    {
+      "arm": "subtree-donor",
+      "run_id": "feynman_I_13_12-202612061-subtree-donor",
+      "seed": 202612061,
+      "task": "feynman_I_13_12"
+    },
+    {
+      "arm": "baseline",
+      "run_id": "feynman_I_13_12-202612062-baseline",
+      "seed": 202612062,
+      "task": "feynman_I_13_12"
+    },
+    {
+      "arm": "subtree-donor",
+      "run_id": "feynman_I_13_12-202612062-subtree-donor",
+      "seed": 202612062,
+      "task": "feynman_I_13_12"
+    },
+    {
+      "arm": "baseline",
+      "run_id": "feynman_I_13_12-202612063-baseline",
+      "seed": 202612063,
+      "task": "feynman_I_13_12"
+    },
+    {
+      "arm": "subtree-donor",
+      "run_id": "feynman_I_13_12-202612063-subtree-donor",
+      "seed": 202612063,
+      "task": "feynman_I_13_12"
+    },
+    {
+      "arm": "baseline",
+      "run_id": "feynman_I_12_11-202612061-baseline",
+      "seed": 202612061,
+      "task": "feynman_I_12_11"
+    },
+    {
+      "arm": "subtree-donor",
+      "run_id": "feynman_I_12_11-202612061-subtree-donor",
+      "seed": 202612061,
+      "task": "feynman_I_12_11"
+    },
+    {
+      "arm": "baseline",
+      "run_id": "feynman_I_12_11-202612062-baseline",
+      "seed": 202612062,
+      "task": "feynman_I_12_11"
+    },
+    {
+      "arm": "subtree-donor",
+      "run_id": "feynman_I_12_11-202612062-subtree-donor",
+      "seed": 202612062,
+      "task": "feynman_I_12_11"
+    },
+    {
+      "arm": "baseline",
+      "run_id": "feynman_I_12_11-202612063-baseline",
+      "seed": 202612063,
+      "task": "feynman_I_12_11"
+    },
+    {
+      "arm": "subtree-donor",
+      "run_id": "feynman_I_12_11-202612063-subtree-donor",
+      "seed": 202612063,
+      "task": "feynman_I_12_11"
+    }
+  ],
+  "source_revision": "fa0de4bb396bbf113dd1f160a91293baca554997",
+  "symbolic_divisor_rule": "source expression divisors must be nonzero over [1,5]^5",
+  "tasks": {
+    "feynman_I_12_11": {
+      "heldout": "inputs/feynman_I_12_11-heldout.csv",
+      "heldout_path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r01/inputs/feynman_I_12_11-heldout.csv",
+      "heldout_sha256": "46bf3cd4cca579214b99e937f0e7bbe8477d0475f32d932ab348f36b20328227",
+      "target": "x0*(x1 + x2*x3*sin(x4))",
+      "training": "inputs/feynman_I_12_11-training.csv",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r01/inputs/feynman_I_12_11-training.csv",
+      "training_sha256": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb"
+    },
+    "feynman_I_13_12": {
+      "heldout": "inputs/feynman_I_13_12-heldout.csv",
+      "heldout_path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r01/inputs/feynman_I_13_12-heldout.csv",
+      "heldout_sha256": "5fee8d10a77558cb07c1ba567369c7aa62e1af80ad755def8271ec0cb9b421f6",
+      "target": "x4*x0*x1*(1/x3 - 1/x2)",
+      "training": "inputs/feynman_I_13_12-training.csv",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r01/inputs/feynman_I_13_12-training.csv",
+      "training_sha256": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321"
+    }
+  }
+}

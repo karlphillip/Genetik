@@ -1,0 +1,17 @@
+{
+  "accounting_scope": "program_lifetime",
+  "cpu_seconds_charged": 21.360754,
+  "event_count": 5,
+  "frozen_protocol_sha256": "1d552db1d63c6f1fcd3082f8869eefd6dd57a78590822664a6f6ab11e257ed6f",
+  "invocations_reserved": 2,
+  "kind": "bounded_program_ledger",
+  "ledger_head": "cab89bddc5c1dd8076912c503bfab8bd97786cfe067a0655faaba93b3ff75567",
+  "max_lifetime_cpu_seconds": 26,
+  "max_lifetime_invocations": 2,
+  "max_lifetime_wall_seconds": 28,
+  "pending": null,
+  "program_id": "subtree-export-handoff-gate-20261211-r03",
+  "qualification_status": "preflight_pending",
+  "schema": 1,
+  "wall_seconds_charged": 26.58598352386616
+}

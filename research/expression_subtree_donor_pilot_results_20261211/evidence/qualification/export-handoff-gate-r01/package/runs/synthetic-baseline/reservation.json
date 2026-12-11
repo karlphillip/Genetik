@@ -1,0 +1,48 @@
+{
+  "command": [
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/analysis/gate_export_worker.py",
+    "synthetic-baseline",
+    "baseline",
+    "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/qualification/export-handoff-gate-r01/synthetic-training.csv",
+    "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/qualification/export-handoff-gate-r01/results/baseline"
+  ],
+  "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+  "input_slot_hashes": {},
+  "input_slot_paths": {},
+  "invocation_id": "000001-42061daa75c34a97bc68be37a8fd5b7a",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 10,
+    "max_file_bytes": 16777216,
+    "max_invocations": 2,
+    "max_output_bytes": 8388608,
+    "max_stdin_bytes": 0,
+    "max_total_cpu_seconds": 26,
+    "max_total_wall_seconds": 28,
+    "max_wall_seconds": 11
+  },
+  "max_supervisor_cpu_seconds": 3.0,
+  "output_slot_paths": {},
+  "phase_id": "preflight",
+  "protocol_sha256": "f21b92b897e5074ac9fd6759b2204c1cfac7f2d3cdfd2cbf22bc2a0418fbcf20",
+  "reserved_at_unix_ns": 1797024163327218452,
+  "run_id": "synthetic-baseline",
+  "runtime_files": [
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/analysis/gate_export_worker.py",
+      "sha256": "6c9a4c429b89a9a67cb111338cf1c3141c8e02d6254d2e6b77e8a88f6e210562"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/runtime/campaign_runner.tar",
+      "sha256": "f961c5b64ae69a8fbf86f73e65adc57cb01e834078e6c3f04c5eb41cfec6bf72"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/qualification/export-handoff-gate-r01/synthetic-training.csv",
+      "sha256": "589a1120e15f57e9ff3fc1d83b84fe32fda39f941ffc404c350cd567244419e0"
+    }
+  ],
+  "stage_id": null,
+  "stdin_artifact": null,
+  "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

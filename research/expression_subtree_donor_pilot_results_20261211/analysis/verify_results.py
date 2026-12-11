@@ -114,10 +114,70 @@ trace_results=load(E/'assessment/supplemental-trace-exact-results.json');
 if len(trace_results['slots'])!=12 or any(s['proved'] for s in trace_results['slots']): fail('unexpected exact witness or missing symbolic slot')
 checkpoint_rows=[json.loads(line) for line in (E/'assessment/supplemental-trace-exact-checkpoint.jsonl').read_text().splitlines()]
 if len(checkpoint_rows)!=trace_results['new_symbolic_checks']: fail('symbolic checkpoint count mismatch')
+historical_checkpoint=E/'assessment/supplemental-trace-exact-checkpoint.jsonl'
+if sha(historical_checkpoint)!='8d99169046bd23d264587c9cf389771648606e21db6a4970314406cb54e15c52': fail('historical symbolic checkpoint changed')
+reanalysis=load(E/'assessment/supplemental-reanalysis-r01/RESULTS.json')
+reanalysis_checkpoint=[json.loads(line) for line in (E/'assessment/supplemental-reanalysis-r01/checkpoint.jsonl').read_text().splitlines()]
+if len(reanalysis['pools'])!=12 or len(reanalysis_checkpoint)!=result['trace_assessment_aggregate']['unique_task_expression_checkpoint_rows']:
+ fail('supplemental trace reassessment coverage mismatch')
+for pool in reanalysis['pools']:
+ classified=sum(pool[k] for k in ('proved','disproved','checker_error','timeout','unresolved'))
+ if classified+pool['uninspected']!=pool['unique_equations']: fail(f"supplemental classifications do not sum: {pool['run_id']}")
+ if pool['inspected']+pool['uninspected']!=pool['unique_equations']: fail(f"supplemental inspection count mismatch: {pool['run_id']}")
+aggregate=result['trace_assessment_aggregate']
+if aggregate['per_pool_expression_observations_including_repeats']!=20054 or sum(aggregate[k] for k in ('per_pool_proved','per_pool_disproved','per_pool_checker_errors','per_pool_timeouts','per_pool_unresolved','per_pool_uninspected'))!=aggregate['per_pool_expression_observations_including_repeats']:
+ fail('supplemental pooled aggregate mismatch')
+if (aggregate['unique_task_expression_checkpoint_rows']!=18857 or
+    sum(aggregate[k] for k in ('unique_task_expression_proved','unique_task_expression_disproved','unique_task_expression_unresolved'))!=aggregate['unique_task_expression_checkpoint_rows']):
+ fail('supplemental unique-expression aggregate mismatch')
+# Independently check all disposable normal-gate synthetic qualification ledgers.
+gate_root=E/'qualification'
+for revision in ('r01','r02','r03'):
+ folder=gate_root/f'export-handoff-gate-{revision}'; package=folder/'package'
+ protocol=load(package/'program.json'); digest=(package/'PROGRAM.sha256').read_text().split()[0]
+ if sha(package/'program.json')!=digest: fail(f'{revision} frozen protocol digest mismatch')
+ local_artifacts={'worker-script':folder/'pinned/gate_export_worker.py',
+                  'runner-archive':E/'runtime/campaign_runner.tar',
+                  'synthetic-training':folder/'synthetic-training.csv',
+                  'historical-ledger-seed':folder/'historical-ledger.json'}
+ for artifact in protocol.get('artifacts',[]):
+  local=local_artifacts.get(artifact.get('id'))
+  if local is None or not local.is_file() or sha(local)!=artifact.get('sha256'):
+   fail(f'{revision} archived synthetic gate artifact mismatch: {artifact.get("id")}')
+ for runtime in protocol['command']['runtime_files']:
+  matching=[a for a in protocol['artifacts'] if a['sha256']==runtime['sha256']]
+  if not matching or not any(sha(local_artifacts[a['id']])==runtime['sha256'] for a in matching if a['id'] in local_artifacts):
+   fail(f'{revision} synthetic gate runtime pin cannot be resolved from archived bytes')
+ state=load(folder/'ledger-snapshot/process-budget.json'); event_path=folder/'ledger-snapshot/process-events.jsonl'
+ if not event_path.is_file(): fail(f'{revision} archived synthetic gate event chain missing')
+ prior='0'*64; events=[]
+ for line in event_path.read_text().splitlines():
+  event=json.loads(line); payload={k:v for k,v in event.items() if k!='event_sha256'}
+  observed=sha_bytes(json.dumps(payload,sort_keys=True,separators=(',',':')).encode())
+  if event.get('previous_hash')!=prior or event.get('event_sha256')!=observed: fail(f'{revision} synthetic gate chain invalid')
+  prior=observed;events.append(event)
+ if prior!=state.get('ledger_head') or len(events)!=state.get('event_count') or state.get('pending') is not None:
+  fail(f'{revision} synthetic gate ledger state mismatch')
+ if state.get('frozen_protocol_sha256')!=digest: fail(f'{revision} synthetic gate protocol binding mismatch')
+ if revision=='r03':
+  verified=load(folder/'VERIFY.json')
+  if verified.get('status')!='valid' or verified.get('invocations_reserved')!=2 or len(verified.get('receipts',[]))!=2:
+   fail('successful export-handoff bounded gate verification failed')
+  arms=[]
+  for arm in ('baseline','subtree-donor'):
+   receipt=load(folder/'results'/arm/'receipt.json'); candidate=load(folder/'results'/arm/'candidate.json')
+   if not receipt.get('candidate_durably_acknowledged_before_worker_cutoff') or not receipt.get('candidate_available'):
+    fail(f'{arm} candidate was not durably exported before cutoff')
+   if sha(folder/'results'/arm/'candidate.json')!=receipt.get('candidate_sha256') or candidate.get('training_sha256')!=sha(folder/'synthetic-training.csv'):
+    fail(f'{arm} synthetic export binding mismatch')
+   if candidate.get('candidate_id') not in {row.get('candidate_id') for row in [json.loads(x) for x in (folder/'results'/arm/'lineage.jsonl').read_text().splitlines()] if row.get('stage')=='committed'}:
+    fail(f'{arm} synthetic export was not selected from a committed candidate')
+   arms.append(arm)
+  if arms!=['baseline','subtree-donor']:fail('synthetic gate arms incomplete')
 if sum(r['whole_law_exact_discovery']=='proved' for r in result['slots']): fail('scorecard contains an unbacked exact success')
 # Regenerate in /tmp and compare byte-for-byte; never rewrite the committed scorecard.
 with tempfile.TemporaryDirectory(prefix='subtree-results-verify-') as td:
  candidate=pathlib.Path(td)/'RESULTS.json'
  subprocess.run([sys.executable,'-B',str(ROOT/'analysis/build_results.py'),str(candidate)],check=True,capture_output=True,text=True)
  if candidate.read_bytes()!=(ROOT/'RESULTS.json').read_bytes(): fail('generated RESULTS.json differs byte-for-byte')
-print(json.dumps({'status':'verified','source_revision':program['source_commit'],'runs':17,'target_slots':12,'exports':0,'cpu_limit_stops':sum(completion[r]['status']=='cpu_limit' for r in expected),'pending':state['pending'],'ledger_head':state['ledger_head'],'manifest_files':len(listed),'result_sha256':sha(ROOT/'RESULTS.json')},sort_keys=True))
+print(json.dumps({'status':'verified','source_revision':program['source_commit'],'runs':17,'target_slots':12,'exports':0,'cpu_limit_stops':sum(completion[r]['status']=='cpu_limit' for r in expected),'supplemental_trace_pool_checks':aggregate['per_pool_expression_observations_including_repeats'],'normal_gate_synthetic_exports':2,'pending':state['pending'],'ledger_head':state['ledger_head'],'manifest_files':len(listed),'result_sha256':sha(ROOT/'RESULTS.json')},sort_keys=True))

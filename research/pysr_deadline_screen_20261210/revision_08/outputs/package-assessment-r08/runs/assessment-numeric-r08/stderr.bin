@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_08/source/supplemental_assessment.py", line 464, in <module>
+    main()
+  File "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_08/source/supplemental_assessment.py", line 456, in main
+    score_selected(args)
+  File "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_08/source/supplemental_assessment.py", line 202, in score_selected
+    verified = load_verified_inventory()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_08/source/supplemental_assessment.py", line 139, in load_verified_inventory
+    if (sha(VERIFIED) != binding["verified_captures_sha256"]
+                         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'verified_captures_sha256'

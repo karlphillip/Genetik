@@ -1,6 +1,48 @@
-# r07: qualification passed; six target slots timed out; assessment incomplete
+# Current result: r07 captures assessed in r11 (2026-12-11)
 
-The revision_07 outcome below supersedes the earlier pre-execution status. Earlier sections preserve the prior attempts and charges as historical records.
+The six r07 target searches remain the only target runs. All six timed out, but each left complete, deadline-qualified Hall-of-Fame captures. The r11 assessment-only continuation scored the unchanged training-frozen selection from every slot, then assessed the verified capture inventory for exact laws. It did not rerun searches or change selection. The complete per-slot machine-readable result is [`revision_11/RESULTS.json`](revision_11/RESULTS.json); the score, exact-check, aggregate, and capture-inventory files are independently pinned in [`EVIDENCE.SHA256`](EVIDENCE.SHA256).
+
+| Task / seed | Search | Returned runner export | Eligible captured equations | Train MSE diagnostic | Held-out MSE diagnostic | Held-out NRMSE | Exact law in inspected pool | Inspected captures / observations / unique equations | Unresolved checks |
+|---|---|---:|---:|---:|---:|---:|---|---:|---:|
+| I.13.12 / 061 | timed out | no | yes | 8.1955e-30 | 1.0507e-29 | 3.3950e-16 | proved | 27 / 333 / 69 | 4 |
+| I.13.12 / 062 | timed out | no | yes | 8.0713e-30 | 9.5184e-30 | 3.2313e-16 | proved | 24 / 299 / 64 | 4 |
+| I.13.12 / 063 | timed out | no | yes | 8.5329e-30 | 1.1945e-29 | 3.6197e-16 | proved | 35 / 461 / 105 | 0 |
+| I.12.11 / 061 | timed out | no | yes | 6.9794e-29 | 9.0503e-29 | 3.2190e-16 | proved | 26 / 263 / 60 | 0 |
+| I.12.11 / 062 | timed out | no | yes | 7.3807e-29 | 9.9559e-29 | 3.3762e-16 | proved | 23 / 241 / 53 | 0 |
+| I.12.11 / 063 | timed out | no | yes | 6.8156e-29 | 9.2587e-29 | 3.2559e-16 | proved | 29 / 368 / 73 | 0 |
+
+The six held-out NRMSE values are far below the frozen `1e-6` numerical-recovery threshold. Scores are diagnostics for the equations frozen from training information; they do not turn the missing runner exports into completed returns. Availability is explicitly split: `returned_runner_export_available=false` for all six, and `eligible_captured_equations_available=true` for all six. Exact discovery is separately `proved` for all six because each inspected pool contains at least one valid exact witness.
+
+The frozen equations and earliest exact witnesses are in `revision_11/RESULTS.json`. The frozen laws are `x4*x0*x1*(1/x3 - 1/x2)` for I.13.12 and `x0*(x1 + x2*x3*sin(x4))` for I.12.11. The source-divisor rule was preserved over the declared domain `x0..x4 ∈ [1,5]`: each accepted witness has a proved nonzero source divisor, and no invalid-divisor candidate was accepted. The captured pool contained 424 unique equations across 164 complete captures and 1,965 candidate observations including repeats. Thirteen candidate checks were proved, 403 disproved, and 12 remained unresolved. Unresolved checks do not negate a separate valid witness in the same slot. The per-slot inspected denominators and unresolved counts remain visible above.
+
+| Slot | Smallest proved exact witness in its inspected pool |
+|---|---|
+| I.13.12 / 061 | `(x2 - x3) * (x1 * ((x4 / (x3 / x0)) / x2))` (complexity 13) |
+| I.13.12 / 062 | `((x1 / (x3 / x0)) / (x2 / x4)) * (x2 - x3)` (complexity 13) |
+| I.13.12 / 063 | `(x2 - x3) * ((x1 / x3) * ((x4 * x0) / x2))` (complexity 13) |
+| I.12.11 / 061 | `(((x3 * x2) * sin(x4)) + x1) * x0` (complexity 10) |
+| I.12.11 / 062 | `(x1 + ((x3 * x2) * sin(x4))) * x0` (complexity 10) |
+| I.12.11 / 063 | `x0 * (x1 + ((x3 * x2) * sin(x4)))` (complexity 10) |
+
+Scores were written durably before any exact-law checks. The selection freeze predates held-out reads and remained byte-identical. Normalization remains `max(1, sqrt(mean(training_target^2)))`. Exact comparison used a task/domain/expression-bound cache, durable per-comparison checkpoints, and a 0.25-second wall limit per symbolic check. The bounded exact stage inspected every unique expression in each verified capture pool; checks that exceeded the individual or stage budget remain unresolved.
+
+## HOF publication evidence and correction to the earlier explanation
+
+The earlier r05 diagnosis incorrectly stated that the pinned PySR path publishes a HOF only after search completion. That statement conflated the final model-return/export path with the separate HOF CSV that the capture adapter watched. The archived Julia Manifest pins SymbolicRegression 2.7.2 to tree `8e0d7abcac61502142da0e66ee500eef27df49be`. In that source, each completed worker cycle updates the HOF and calls `save_frontier_if_changed!`; that function writes the HOF CSV when its Pareto frontier changes. This permits complete HOF CSV updates during an active search.
+
+The six capture logs show multiple distinct, complete HOF contents acknowledged durably before their 120-second cutoffs. The first-to-last acknowledgements were 70.135–116.237 seconds (I.13.12/061), 70.189–114.105 (I.13.12/062), 70.833–111.704 (I.13.12/063), 71.690–116.022 (I.12.11/061), 73.528–111.473 (I.12.11/062), and 67.669–116.709 (I.12.11/063), measured from each adapter's monotonic start. These were 27, 24, 35, 26, 23, and 29 distinct complete captures, respectively. Their receipts ended by timeout, and none contains a returned `candidate_outputs` slot. The capture log timestamps the observer's durable acknowledgement, not the exact producer write/rename time; that precise instant remains unknown. The evidence establishes repeated in-search HOF publication and capture, while fit completion and returned campaign export remained absent.
+
+## Assessment charges and remaining prospective allowance
+
+The failed original bounded r07 scorer is preserved unchanged at `revision_07/outputs/package-r07/runs/campaign-scorer/receipt.json` (SHA-256 `99dc4f3e2545aa57ba9100c9a515c4e3238bb975c774e50cb6e5feb30b0bc36c`): 78 CPU-seconds and 30.027292 elapsed seconds charged, timed out before scores were written. Its original campaign aggregator was not run. Three explicitly packaged assessment repairs then failed before scoring and remain charged: r08, 3.280962 CPU / 3.353800 elapsed; r09, 3.283378 / 3.362023; r10, 3.291216 / 3.370277. r08 used the wrong inventory binding, r09 incorrectly required only six archived runner receipts, and r10 expected a `target` column instead of the frozen `y` column. Their receipts and package inputs are preserved in revisions 08–10 and in the evidence manifest. The r11 package fixed these issues.
+
+The supported r11 supplemental assessment package is bound to protocol/package digest `c9d7040c233119191f8f9926c149ba1014ccc0f28713c3cff46efad170b60085`; it allowed two invocations with a maximum combined charge of 74 CPU / 47.4 elapsed seconds. The existing 8 / 8 orchestration reserve remains separate for admission, validation, and evidence updates. Those control steps are not bounded invocation receipts, so their cost is not individually measured; the reserve is a cap, not an observed charge. `assessment-combined-r11` durably saved all six numerical scores before the bounded exact checks; it charged 13.002143 CPU / 13.387327 elapsed seconds. `assessment-aggregate-r11` completed and charged 3.136770 CPU / 3.212246 elapsed seconds. The combined actual worker CPU was 10.002143 seconds and aggregator worker CPU was 0.136770 seconds; actual supervisor CPU was 0.575315 and 0.138684 seconds, respectively (the supervisor counter is a lower bound). Each invocation includes a separate 3 CPU-second and 3 elapsed-second gate reservation in its charge. Total r11 charges are 16.138913 CPU / 16.599573 elapsed seconds. `verify-program` reports both receipts completed, no pending reservation, and a valid chain ending at `0439ef2d02accb130bf638ea8830cb077e81c6ecc87d18f50229fe62941bc7e1`.
+
+The prospective baseline before r11 was 836.175092 CPU / 856.642189 elapsed seconds, including the refused r06 admission and the r08–r10 failed assessments. After r11, prospective metered totals are 852.314005 CPU / 873.241761 elapsed seconds. Including the reserved 8 / 8 orchestration buffer, the totals are 860.314005 / 881.241761 against caps of 927 / 918. Remaining prospective headroom is 66.685995 CPU / 36.758239 elapsed seconds. Historical charges of 205.682812 CPU / 244.101102 elapsed remain separately preserved; the standalone probe remains CPU unknown and elapsed lower bound 31.2 seconds, so the historical lifetime total is not certified. No remaining headroom authorizes another search.
+
+## Dated history and preserved earlier stops
+
+The sections below preserve earlier states and their receipts as history. They are superseded by the r07/r11 results above where they describe current assessment availability. No historical receipt or ledger has been rewritten.
 
 ## Outcome
 
@@ -8,7 +50,7 @@ The campaign stopped before any target search. The required real-adapter synthet
 
 The frozen comparison remains two laws, three seeds each, with the archived #114 Genetik exports as comparator. The frozen runtime was PySR 2.7.2 / Julia 1.10.3 / SymbolicRegression.jl 2.7.2 under CPython 3.12.3, deterministic serial execution on one CPU. The four operators were +, −, ×, ÷ and unary sin. Target search settings, data hashes, training-only HOF selection (native loss, complexity, then lexical equation), and slot order are recorded in `PRETARGET_FREEZE.json` and the r05 frozen package. The actual six-row assessment input was preflighted successfully: exact order and comparator bindings passed, and held-out values were not read. The capture-contract tests passed (4 tests): complete pre-cutoff artifacts qualify; partial and late files do not; an earlier valid capture survives a later interrupted write. Those tests did not substitute for a successful live PySR adapter qualification.
 
-## Approved execution status
+## Historical status before r07 execution (2026-12-11)
 
 The successor budget approval was recorded, but the newly authorized qualification was not admitted through `run-program`. The existing `synthetic-pysr-capture-qual` receipt is archived attempt r01 among the five attempts below; its 9.002599 CPU / 7.425198 elapsed charge is already included in the prior 205.682812 / 244.101102 totals. It is not a new qualification.
 
@@ -18,11 +60,11 @@ The approved ceiling was 1,107 CPU-seconds / 1,141 elapsed seconds, inclusive of
 
 `APPROVED_EXECUTION_STATUS.json` records this stop separately from the five preserved bounded attempts. Their receipts, outputs, and charges remain unchanged.
 
-## Qualification failure
+## Historical qualification failure in attempts r01–r05 (2026-12-10)
 
 The bounded invocation `synthetic-pysr-capture-qual-r05` used the real PySR adapter on the synthetic training fixture. Its 17-second worker wall limit plus 3-second gate allowance charged 25 CPU-seconds and 20.104334 wall-seconds. It timed out (worker return code -15), with 14.748253 seconds charged CPU, 13.994462 seconds target CPU, and 0.753791 seconds supervisor CPU. It wrote a 3,041-byte Julia checkpoint and `capture-protocol.json`; it did not write a run record or complete HOF capture. The read-only qualification checker was exercised and failed because `capture/captures.jsonl` did not exist; its recorded result is `outputs/qualification/raw/synthetic-pysr-capture-qual-r05/qualification-check.json`. Thus no complete deadline-qualified artifact can be accepted. The failed receipt is preserved at `outputs/package-r05/runs/synthetic-pysr-capture-qual-r05/receipt.json`; the corresponding raw directory is preserved under `outputs/qualification/raw/`.
 
-## Five-attempt timeline and capture-path diagnosis
+## Historical five-attempt timeline and capture-path diagnosis (2026-12-10)
 
 The table is reconstructed from each bounded receipt, its pinned `capture_runner.py`, saved `capture-protocol.json`, the r04 `run-record.json`, and the r05 stderr/checker. Receipt reservation and completion are wall-clock timestamps; they do not timestamp the exact `exec` launch. The adapter's `supervisor_started_monotonic_ns` is an exact monotonic origin. Julia initialization, first HOF publication, and observer poll times were not logged. No attempt has a durable capture acknowledgement or `captures.jsonl`.
 
@@ -36,13 +78,13 @@ The table is reconstructed from each bounded receipt, its pinned `capture_runner
 
 The r02 stop is established as the 57-second worker-wall cap, but its cause before that cap is **unknown**. Its low CPU charge does not distinguish Julia initialization from delayed search start, HOF publication, or capture latency. The earlier freeze's phrase “during runtime startup” is not established by the saved receipt. r03 is a CPU-limit stop. r04 exits with a PySR parameter validation error; the exact effective values are unavailable because its run record omits them and only the old adapter hash, not its bytes, was archived. The frozen summary lists population_size=8, while the later pinned r05 source uses tournament_selection_n=3 and population_size=8; that does not establish what r04 passed. r05 is an elapsed-limit stop before the adapter could write its final run record. r01 is an environment/import failure. The checkpoint mtimes for r03 and r05 are ordinary filesystem timestamps, not monotonic lifecycle events, and do not establish Julia initialization or search start.
 
-The observer itself polls every 100 ms while `model.fit()` blocks. It can copy and validate a complete HOF while fitting is active **if** the producer publishes a stable, closed HOF CSV. The pinned PySR 2.7.2 path does not publish an evolving HOF during search: `PySRRegressor._run()` waits on the Julia `equation_search` call and obtains returned state after it completes; `SymbolicRegression.jl` writes `hall_of_fame.csv` from its final info dump at search completion. The observer can still copy that final file during the brief handoff before `fit()` returns, or if later fit finalization hangs. If the search is still active when the supervisor timeout ends the fit, no complete HOF has been published for this adapter to capture. The live monitor is not evidence that PySR publishes one during search. The existing four synthetic capture-contract tests qualify copying, hashing, cutoff rejection, and interrupted-write preservation for a producer that writes a file; they do not qualify live PySR HOF publication.
+The observer polls every 100 ms while `model.fit()` blocks. The earlier conclusion that the pinned PySR path publishes a HOF only at search completion was incorrect. The pinned SymbolicRegression 2.7.2 source updates the HOF after each completed worker cycle and calls `save_frontier_if_changed!`, which writes the CSV when the frontier changes. The r07 run receipts and capture logs now confirm multiple complete, durably acknowledged HOF versions during each active search (details above). Those logs timestamp durable observer acknowledgements, not the exact producer write/rename instant. A final returned campaign export still requires `fit()` to return; none of the six target `candidate_outputs` receipt slots exists. The four original synthetic capture-contract tests establish the capture writer's hashing, cutoff, and interrupted-write behavior, while the six target capture histories provide direct run-bound evidence that this PySR path produced changing HOF files during search.
 
-This is a producer/export limitation in the pinned PySR integration, not a reproducible defect in the durable capture primitive. I made no adapter change and added no fake-producer “repair” that would not address PySR's lack of mid-search HOF publication. The r04 parameter validation failure is explicit, but the effective parameter values and r04 adapter bytes are unavailable; the later r05 source does not establish what r04 passed. The current records cannot support whether most of r02/r05 time was startup, search, or HOF/capture latency.
+The five earlier attempts did not produce qualifying capture records, but the later r07 evidence shows that this was not because the pinned PySR version categorically withholds HOF publication until search completion. The r04 parameter validation failure is explicit, but its effective parameter values and adapter bytes remain unavailable; the later r05 source does not establish what r04 passed. The earlier records alone still cannot establish whether most r02/r05 time was startup, search, or HOF/capture latency.
 
 For a successor, the minimum additional instrumentation is one run-bound `CLOCK_MONOTONIC` event stream recording: supervisor exec and deadline; adapter imports complete; Julia backend initialized; fit entry/return; search start/stop; producer HOF publication after close/rename (path, inode, generation, size, SHA-256); observer first-seen, stability, writer-open check, validation, copy begin/end; durable acknowledgement after snapshot, index, and directory fsync; and supervisor signal/process-group exit. This separates startup, production, and copy/ack latency without using file mtimes. Events must carry run ID, training hash, and HOF hash/candidate count.
 
-## Successor budget decision
+## Historical successor budget decision before the amended campaign (2026-12-10)
 
 The frozen r05 allocation gave synthetic qualification 17 worker CPU-seconds and 17 worker-wall seconds, with an 8 CPU-second supervisor allowance and a 3 elapsed-second gate allowance. It therefore reserved 25 CPU / 20 elapsed seconds for the qualification invocation. The cap was intentionally short to preserve the six 120-second startup-inclusive search reservations and assessment reservations inside the 995 CPU / 1,020 elapsed ceiling while leaving about 8 seconds for unmetered orchestration margin. It did not test a 120-second qualification path. The earlier 17-second stop is charged and will not be replayed as a target run.
 
@@ -130,7 +172,7 @@ python3 -B scripts/scientific_pipeline_preflight.py \
 Once that receipt exists and its digest is pinned beside the spec, the r07 bounded package can be finalized and checked by the normal gate before admission. The approved PySR runtime, capture semantics, six slots, 120-second target deadlines, selection/scoring rules, and all stage reservations remain as frozen. Until the budget amendment covers the fresh preflight, admission, synthetic qualification, target searches, and assessments remain unstarted. Historical charges remain 205.682812 CPU / 244.101102 elapsed; the standalone import remains CPU unknown and elapsed lower bound 31.2 seconds; historical lifetime total remains uncertified.
 
 
-## Revision 07 execution (2026-12-11)
+## Historical r07 execution record before supplemental assessment (2026-12-11)
 
 The r06 spec and dependency bytes were not recoverable at their pinned hashes, so execution used the reviewed r07 successor package. The final r07 preflight protocol, spec, source dependencies, inputs, and receipt are pinned together in `revision_07/`. The admitted package digest is `3386ab6bb03e72e046d43bf7cc629ef5c93a7dcb8564da3353af012f7621cbe9`. Its fresh admission receipt is `revision_07/outputs/preflight/receipt-07-final2.json` (SHA-256 `54d5e51497bfa188e94e7f37e2523c0be97e0ac2d495e83f209eed1c2099f9ff`), bound to protocol `fc6998c477174834403d5bbb9db180028e464bd81b40647e2c6d2ed6b8f867e4` and spec `e97f2d0241156ac994d5d63d66dc6f7ee42b699eb19dacde8793286e82690f4a`.
 

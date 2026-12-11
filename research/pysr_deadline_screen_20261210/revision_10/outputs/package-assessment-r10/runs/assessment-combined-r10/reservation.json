@@ -1,0 +1,49 @@
+{
+  "command": [
+    "/usr/bin/python3.12",
+    "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_10/source/supplemental_assessment.py",
+    "assessment",
+    "--stage-seconds",
+    "30",
+    "--check-seconds",
+    "0.25"
+  ],
+  "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+  "input_slot_hashes": {},
+  "input_slot_paths": {},
+  "invocation_id": "000001-1b9fc9cb1ab74adc9ab36be2a48ee561",
+  "limits": {
+    "max_address_space_bytes": 6442450944,
+    "max_cpu_seconds": 64,
+    "max_file_bytes": 134217728,
+    "max_invocations": 2,
+    "max_output_bytes": 2097152,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 74,
+    "max_total_wall_seconds": 50.4,
+    "max_wall_seconds": 42
+  },
+  "max_supervisor_cpu_seconds": 3.0,
+  "output_slot_paths": {},
+  "phase_id": "scoring",
+  "protocol_sha256": "65a758833eab0e075905c91de7b69374443edd468b44f53698adf9815f27cf7c",
+  "reserved_at_unix_ns": 1796986463500185710,
+  "run_id": "assessment-combined-r10",
+  "runtime_files": [
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_10/source/supplemental_assessment.py",
+      "sha256": "d01b371b2b9115ab37d2ba6f3cfb7dc7f008d783f0919af45c4bfb27f6e418dc"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/source/assessment.py",
+      "sha256": "5f39c416fbdaaed497552972cf829210ade7e1cca724e9b8c980ee3b341751b3"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/source/capture_support.py",
+      "sha256": "4a081da849c4b2039e6fa0b120584b4d6ecd3b12b9ce7ca279a0418c3a1184d8"
+    }
+  ],
+  "stage_id": null,
+  "stdin_artifact": null,
+  "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,260 +1,364 @@
 {
-  "approved_execution": {
-    "assessment_stages": 0,
-    "headline": "0 target runs; 6 missing outcomes; recovery unavailable",
-    "new_qualification": "not invoked; normal admission refused before ledger initialization",
-    "normal_admission": "attempted through freeze-program and refused on the pinned admission-preflight-spec artifact identity",
-    "out_of_gate_import_probe": "interrupted before PySRRegressor import returned; not a qualified result",
-    "reason": "The revised authorization covered the remaining work prospectively. The normal admission gate refused because the pinned admission-preflight-spec expected SHA-256 1ebdcced289aba4f1504883ecc0df1b8d899a8439035cb3eb8f6676d258aac52 but the available frozen file is 0de03cfebc3e851fdc65be148fa237398270541362efa1847e4c07149e681df3. No qualification process or target search started.",
-    "target_runs": 0
-  },
-  "latest_authorized_attempt": {
-    "artifact": "EXECUTION_ATTEMPT_R06.json",
-    "assessment_stages": 0,
-    "bounded_receipts_created": 0,
-    "gate_refusal": "artifact identity is missing or hash-mismatched: admission-preflight-spec",
-    "ledger_initialized": false,
-    "prospective_cpu_seconds_including_orchestration": 0.588038216,
-    "prospective_elapsed_seconds_including_orchestration": 0.64338917,
-    "status": "stopped_before_qualification",
-    "target_searches": 0
-  },
-  "charge_reconciliation": {
-    "historical_metered_charges_cpu_seconds": 205.682812,
-    "historical_metered_charges_elapsed_seconds": 244.101102135133,
-    "historical_lifetime_total_certified": false,
-    "standalone_import_probe_cpu_seconds": null,
-    "standalone_import_probe_elapsed_lower_bound_seconds": 31.2,
-    "latest_admission_attempt_prospective_cpu_seconds": 0.588038216,
-    "latest_admission_attempt_prospective_elapsed_seconds": 0.64338917,
-    "latest_admission_attempt_gate_receipt_charge_cpu_seconds": 0,
-    "latest_admission_attempt_gate_receipt_charge_elapsed_seconds": 0,
-    "authorized_hard_caps_cpu_seconds": 901,
-    "authorized_hard_caps_elapsed_seconds": 896,
-    "six_search_slots_and_assessment_stages_started": 0
-  },
-  "capture_path_conclusion": "The observer can capture a complete HOF after PySR completes search and publishes its final file, including before fit returns if finalization remains active. PySR 2.7.2 does not publish a changing HOF during search; if search is still active when fit is terminated, no complete HOF is available through this path.",
-  "decision_rule": {
-    "exact_gate": "at least 2/3 exact successes on each law",
-    "performance_gate": "PySR selected-equation mean NRMSE lower than Genetik on each law",
-    "result": "not evaluable"
-  },
-  "execution_status_evidence": "APPROVED_EXECUTION_STATUS.json",
-  "headline": "0 target runs; 6 missing outcomes; recovery unavailable",
-  "outcomes": {
-    "engineering_decision": "not evaluable; qualification failed, so neither criterion is measured",
-    "exact_discovery": {
-      "disproved": 0,
-      "missing_evidence": 6,
-      "proved": 0,
-      "successes": 0,
-      "unresolved": 0
-    },
-    "scheduled_slots": 6,
-    "selected_equation_performance": {
-      "finite_heldout_scores": 0,
-      "missing_evidence": 6,
-      "recoveries_at_1e-6": 0,
-      "selected_equations": 0
-    },
-    "task_comparisons": {
-      "feynman_I_12_11": "unavailable: no finite selected PySR scores for all three seeds",
-      "feynman_I_13_12": "unavailable: no finite selected PySR scores for all three seeds"
-    }
-  },
-  "protocol_revision": "r05",
-  "protocol_sha256": "fd2763b790dd17469b93c05439429cb7630ee3a46aa6932143631fd62d691c8b",
-  "qualification": {
-    "capture_checker": {
-      "check_record": "outputs/qualification/raw/synthetic-pysr-capture-qual-r05/qualification-check.json",
-      "exception_type": "FileNotFoundError",
-      "message": "capture index not present: no complete HOF was captured",
-      "status": "no_qualifying_capture"
-    },
-    "charged_cpu_seconds": 25.0,
-    "charged_wall_seconds": 20.10433422308415,
-    "gate_wall_allowance_seconds": 3,
-    "observed_supervisor_cpu_seconds": 0.753791,
-    "observed_target_cpu_seconds": 13.994461999999999,
-    "observed_wall_seconds": 17.223577495198697,
-    "orphaned_process_group": true,
-    "qualification_passed": false,
-    "reason": "The bounded synthetic PySR invocation timed out before producing a complete Hall-of-Fame capture. Only a Julia checkpoint and capture-protocol.json were written; no run-record or complete HOF exists.",
-    "receipt_sha256": "a9d044db8a2fc1d3b03f98c2e1ce918fce19dc81bb84a9578dd7e3b3c1ca4406",
-    "run_id": "synthetic-pysr-capture-qual-r05",
-    "status": "timed_out",
-    "worker_wall_limit_seconds": 17
-  },
-  "qualification_diagnosis": "QUALIFICATION_DIAGNOSIS.json",
-  "qualification_path_tests": {
-    "actual_pySR_synthetic_qualification": "failed; complete HOF not produced",
-    "capture_contract": "4 passed: complete pre-cutoff accepted; partial and late excluded; earlier valid capture retained across interrupted later write",
-    "six_slot_assessment_preflight": "passed before target; exact six ordered task/seed rows checked, comparator exports verified, held-out values not read"
-  },
-  "qualification_receipts": [
-    {
-      "charged_cpu_seconds": 9.002599,
-      "charged_wall_seconds": 7.425198339158669,
-      "package": "package",
-      "receipt_sha256": "26d0294a2c15313e7fd0a6b1a65c92ffbf778996872ae1c8e89c10c526c5fb7c",
-      "run_id": "synthetic-pysr-capture-qual",
-      "status": "nonzero_exit"
-    },
-    {
-      "charged_cpu_seconds": 68.0,
-      "charged_wall_seconds": 60.047958452953026,
-      "package": "package-r02",
-      "receipt_sha256": "9d23d15c6019beba6ee2533b1adc58039beebfe806e8f39447adad86dd64e584",
-      "run_id": "synthetic-pysr-capture-qual",
-      "status": "timed_out"
-    },
-    {
-      "charged_cpu_seconds": 68.27377100000001,
-      "charged_wall_seconds": 120.0,
-      "package": "package-r03",
-      "receipt_sha256": "0b70e4daedef3e76ae1f35b1c67c6ec413d928209ac7fee6651eae0c19f75375",
-      "run_id": "synthetic-pysr-capture-qual-r03",
-      "status": "cpu_limit"
-    },
-    {
-      "charged_cpu_seconds": 17.050442,
-      "charged_wall_seconds": 14.111611119937152,
-      "package": "package-r04",
-      "receipt_sha256": "5d8604585414ad3e808134b3e2cf3e646d595ccadb4639e602ecea22ad2f3b49",
-      "run_id": "synthetic-pysr-capture-qual-r04",
-      "status": "nonzero_exit"
-    },
-    {
-      "charged_cpu_seconds": 25.0,
-      "charged_wall_seconds": 20.10433422308415,
-      "package": "package-r05",
-      "receipt_sha256": "a9d044db8a2fc1d3b03f98c2e1ce918fce19dc81bb84a9578dd7e3b3c1ca4406",
-      "run_id": "synthetic-pysr-capture-qual-r05",
-      "status": "timed_out"
-    }
-  ],
-  "resource_accounting": {
-    "bounded_synthetic_pySR_qualification_charged_cpu_seconds_all_attempts": 187.32681200000002,
-    "bounded_synthetic_pySR_qualification_charged_elapsed_seconds_all_attempts": 221.689102135133,
-    "ceiling_cpu_seconds": 995,
-    "ceiling_elapsed_seconds": 1020,
-    "cumulative_charged_cpu_seconds": 205.682812,
-    "cumulative_charged_elapsed_seconds": 244.101102135133,
-    "external_synthetic_pipeline_preflight_observed_cpu_seconds": 18.356,
-    "external_synthetic_pipeline_preflight_observed_elapsed_seconds": 22.412,
-    "future_authorized_slots_if_qualification_had_passed": {
-      "cpu_total": 781,
-      "cumulative_ceiling_if_all_remaining_r05_slots_used": {
-        "cpu_seconds": 986.682812,
-        "elapsed_seconds": 1012.101102135133
+  "accounting": {
+    "approved_prospective_caps_cpu_seconds": 927.0,
+    "approved_prospective_caps_elapsed_seconds": 918.0,
+    "assessment_history": [
+      {
+        "charged_cpu_seconds": 78.0,
+        "charged_elapsed_seconds": 30.027291792212054,
+        "receipt_path": "revision_07/outputs/package-r07/runs/campaign-scorer/receipt.json",
+        "receipt_sha256": "99dc4f3e2545aa57ba9100c9a515c4e3238bb975c774e50cb6e5feb30b0bc36c",
+        "revision": "r07",
+        "run_id": "campaign-scorer",
+        "status": "timed_out"
       },
-      "elapsed_total": 768,
-      "six_search_cpu_reservations": 672,
-      "six_search_elapsed_reservations": 720,
-      "three_assessment_cpu_reservations": 109,
-      "three_assessment_elapsed_reservations": 48
+      {
+        "charged_cpu_seconds": 3.280962,
+        "charged_elapsed_seconds": 3.3537995589431375,
+        "failure_reason": "used a verified-capture inventory document where the binding document was required",
+        "receipt_path": "revision_08/outputs/package-assessment-r08/runs/assessment-numeric-r08/receipt.json",
+        "receipt_sha256": "30507a839444b37656971e6d5e40b3f684d7e50f77f5db966e2d2cae276ebd0a",
+        "revision": "r08",
+        "run_id": "assessment-numeric-r08",
+        "status": "nonzero_exit"
+      },
+      {
+        "charged_cpu_seconds": 3.283378,
+        "charged_elapsed_seconds": 3.362023269990459,
+        "failure_reason": "required six runner receipts although the archived r07 package contains nine pipeline receipts",
+        "receipt_path": "revision_09/outputs/package-assessment-r09/runs/assessment-combined-r09/receipt.json",
+        "receipt_sha256": "697324b6d42c478bf989651cb83ffb57f421c72003d60fc74b3350c774dc2227",
+        "revision": "r09",
+        "run_id": "assessment-combined-r09",
+        "status": "nonzero_exit"
+      },
+      {
+        "charged_cpu_seconds": 3.291216,
+        "charged_elapsed_seconds": 3.37027721083723,
+        "failure_reason": "expected a target column instead of the frozen CSV y column",
+        "receipt_path": "revision_10/outputs/package-assessment-r10/runs/assessment-combined-r10/receipt.json",
+        "receipt_sha256": "445f2af5f6250365f82ab6f6c4071e9c309816f46d50d694eee2cfa7423b2e0d",
+        "revision": "r10",
+        "run_id": "assessment-combined-r10",
+        "status": "nonzero_exit"
+      }
+    ],
+    "historical_lifetime_total_certified": false,
+    "historical_metered_cpu_seconds_separate": 205.682812,
+    "historical_metered_elapsed_seconds_separate": 244.101102135133,
+    "orchestration_reserve_cpu_seconds": 8.0,
+    "orchestration_reserve_elapsed_seconds": 8.0,
+    "prior_prospective_metered_cpu_seconds_including_failed_r08_to_r10": 836.175092216,
+    "prior_prospective_metered_elapsed_seconds_including_failed_r08_to_r10": 856.642188538985,
+    "prospective_cpu_plus_reserve": 860.314005216,
+    "prospective_elapsed_plus_reserve": 881.2417612100967,
+    "prospective_metered_cpu_seconds_after_r11": 852.314005216,
+    "prospective_metered_elapsed_seconds_after_r11": 873.2417612100967,
+    "r11_cpu_seconds_charged": 16.138913,
+    "r11_elapsed_seconds_charged": 16.599572671111673,
+    "r11_invocations": [
+      {
+        "charged_cpu_seconds": 13.002143,
+        "charged_elapsed_seconds": 13.387327010044828,
+        "receipt_sha256": "8fcb42dd0ffd9099c707582d089744c1e12cf410d17479e1fa82d97c4856ffb1",
+        "run_id": "assessment-combined-r11",
+        "status": "completed"
+      },
+      {
+        "charged_cpu_seconds": 3.13677,
+        "charged_elapsed_seconds": 3.212245661066845,
+        "receipt_sha256": "83ec1caa89472d812c84644f9d449260e9d961ca03a73df41d6ba89495abd5f6",
+        "run_id": "assessment-aggregate-r11",
+        "status": "completed"
+      }
+    ],
+    "r11_program_budget": {
+      "invocations_reserved": 2,
+      "ledger_events_sha256": "168f64dbef52bfebe03d496e3d1f84093f89206455700ca89d80e72b91d6dffc",
+      "ledger_head": "0439ef2d02accb130bf638ea8830cb077e81c6ecc87d18f50229fe62941bc7e1",
+      "maximum_cpu_seconds": 74,
+      "maximum_elapsed_seconds": 47.4,
+      "maximum_invocations": 2,
+      "pending": null,
+      "program_id": "pysr-deadline-assessment-20261211-r11",
+      "protocol_file_sha256": "6be5230b4e634f16981f666b80782b6b874d30b44c9bfecf057df783e559120b",
+      "protocol_sha256": "c9d7040c233119191f8f9926c149ba1014ccc0f28713c3cff46efad170b60085",
+      "status": "valid"
     },
-    "note": "The qualification failure consumed its one invocation. No target slots were reserved or launched. Earlier failed qualification attempts and synthetic preflight costs are included in cumulative charges.",
-    "remaining_r05_slots": 9,
-    "unmetered_local_overhead": "Protocol generation, filesystem preparation, integrity checks, and local unit-test/checker invocations were not individually timed. Their aggregate cost is unavailable; the 986.682812 CPU / 1012.101102 elapsed maximum excludes this unmetered local overhead. No target execution followed."
+    "r11_reserved_max_cpu_seconds": 74,
+    "r11_reserved_max_elapsed_seconds": 47.4,
+    "remaining_cpu_after_reserve": 66.68599478399994,
+    "remaining_elapsed_after_reserve": 36.75823878990332,
+    "standalone_probe_cpu_seconds": null,
+    "standalone_probe_elapsed_lower_bound_seconds": 31.2
   },
-  "rows": [
+  "assessment_artifacts": {
+    "aggregate.json": "afa7a270ff2d1c2187844adbc3b8414bdf423cf76092803a22168142886fb417",
+    "exact-law-assessment.json": "ece6facfb2b17df3a21f8eee583b6d7dd42e54c0fe45f9b3d71270e8c7d18d3f",
+    "selected-equation-scores.json": "786c9112820b05093135a53722bcb3c4c8ab9c127352f77a0fe93c6350645c57",
+    "verified-captures.json": "c7fc4a1302cadd697434eb068150479435a937fa7d0933673e015ffae56d94ad"
+  },
+  "exact_assessment": {
+    "cache_key": "(task_id, frozen_domain_sha256, expression_sha256)",
+    "per_unique_candidate_wall_limit_seconds": 0.25,
+    "slot_level_exact_discovery": "6/6",
+    "slot_level_numerical_recovery_at_1e-6": "6/6",
+    "stage_wall_seconds": 28.0,
+    "total_repeated_observations_retained_in_coverage": 1965,
+    "total_unique_equations_inspected": 424
+  },
+  "normalization": "max(1, sqrt(mean(training_target^2)))",
+  "revision": "r11 assessment-only continuation of the r07 six-search campaign",
+  "schema": 1,
+  "searches_repeated": 0,
+  "selection": "unchanged r07 training-only frozen HOF selection; held-out rows read only afterward",
+  "slots": [
     {
-      "genetik_export_sha256": "e0214287859b0057be41cf6239cbe511616b630d7db53fa64467c300d7984ec0",
-      "genetik_heldout_nrmse": 0.4055183417384289,
-      "genetik_recovery_1e-6": false,
-      "pysr_capture": "missing",
-      "pysr_exact_discovery": "missing_evidence",
-      "pysr_heldout_nrmse": null,
-      "pysr_recovery_1e-6": null,
-      "pysr_selected_equation": null,
-      "pysr_status": "not_started_successor_qualification_not_admitted",
+      "domain_checked_witnesses": [
+        {
+          "complexity": 13,
+          "equation": "(x2 - x3) * (x1 * ((x4 / (x3 / x0)) / x2))",
+          "first_capture_sha256": "f9a7a1c9461ba1ca5eab5c63cdc9c7ff76f27afe8618c759982e270061475112"
+        }
+      ],
+      "eligible_captured_equations_available": true,
+      "exact_discovery": "proved",
+      "heldout_mse_diagnostic": 1.0507356595434993e-29,
+      "heldout_nrmse": 3.3949870592619827e-16,
+      "numerical_recovery_1e_6": true,
+      "pool_coverage": {
+        "candidate_observations_including_repeats": 333,
+        "captures": 27,
+        "disproved": 64,
+        "invalid_source_divisor": 0,
+        "proved": 1,
+        "unique_equations_inspected": 69,
+        "unresolved": 4
+      },
+      "returned_runner_export_available": false,
       "run_id": "feynman_I_13_12-202612061",
       "seed": 202612061,
-      "task": "feynman_I_13_12"
+      "smallest_verified_exact_witness": {
+        "complexity": 13,
+        "equation": "(x2 - x3) * (x1 * ((x4 / (x3 / x0)) / x2))",
+        "first_capture_sha256": "f9a7a1c9461ba1ca5eab5c63cdc9c7ff76f27afe8618c759982e270061475112"
+      },
+      "task": "feynman_I_13_12",
+      "termination_status": "timed_out",
+      "training_frozen_selected_equation": "(((x4 * (((x1 + -4.74456426270093e-16) / (x2 + -1.1627299833775457e-16)) + 8.449868245927948e-17)) / (x3 / x0)) * (((x2 + -1.1627299833775457e-16) - x3) + 7.748122121325775e-17)) - 7.748122121325775e-17",
+      "training_mse": 8.195455334225253e-30
     },
     {
-      "genetik_export_sha256": "8d9ccd44c0a44ab183322a33f9918051cbf6110884091c66eeb6e2e529a25898",
-      "genetik_heldout_nrmse": 0.5060827216190563,
-      "genetik_recovery_1e-6": false,
-      "pysr_capture": "missing",
-      "pysr_exact_discovery": "missing_evidence",
-      "pysr_heldout_nrmse": null,
-      "pysr_recovery_1e-6": null,
-      "pysr_selected_equation": null,
-      "pysr_status": "not_started_successor_qualification_not_admitted",
+      "domain_checked_witnesses": [
+        {
+          "complexity": 13,
+          "equation": "((x1 / (x3 / x0)) / (x2 / x4)) * (x2 - x3)",
+          "first_capture_sha256": "fa8e516f0f0e26128a7cc98f314aa5fdb237635b8025d96642585de409b99cdf"
+        }
+      ],
+      "eligible_captured_equations_available": true,
+      "exact_discovery": "proved",
+      "heldout_mse_diagnostic": 9.51839327359097e-30,
+      "heldout_nrmse": 3.2312697120583073e-16,
+      "numerical_recovery_1e_6": true,
+      "pool_coverage": {
+        "candidate_observations_including_repeats": 299,
+        "captures": 24,
+        "disproved": 59,
+        "invalid_source_divisor": 0,
+        "proved": 1,
+        "unique_equations_inspected": 64,
+        "unresolved": 4
+      },
+      "returned_runner_export_available": false,
       "run_id": "feynman_I_13_12-202612062",
       "seed": 202612062,
-      "task": "feynman_I_13_12"
+      "smallest_verified_exact_witness": {
+        "complexity": 13,
+        "equation": "((x1 / (x3 / x0)) / (x2 / x4)) * (x2 - x3)",
+        "first_capture_sha256": "fa8e516f0f0e26128a7cc98f314aa5fdb237635b8025d96642585de409b99cdf"
+      },
+      "task": "feynman_I_13_12",
+      "termination_status": "timed_out",
+      "training_frozen_selected_equation": "((x1 + (((x1 * (x2 - x3)) - 1.6034359165004877e-16) / (x2 / x4))) - x1) / (4.462716093590981e-17 + (x3 / x0))",
+      "training_mse": 8.071329486988615e-30
     },
     {
-      "genetik_export_sha256": "9d9da8560c8324830ee8dbcbe8fe73de2158771910ab7a0545f9c3a7faad143a",
-      "genetik_heldout_nrmse": 0.3576216529520511,
-      "genetik_recovery_1e-6": false,
-      "pysr_capture": "missing",
-      "pysr_exact_discovery": "missing_evidence",
-      "pysr_heldout_nrmse": null,
-      "pysr_recovery_1e-6": null,
-      "pysr_selected_equation": null,
-      "pysr_status": "not_started_successor_qualification_not_admitted",
+      "domain_checked_witnesses": [
+        {
+          "complexity": 13,
+          "equation": "(x2 - x3) * ((x1 / x3) * ((x4 * x0) / x2))",
+          "first_capture_sha256": "bb2d29aebb2720ca7246c397716d0a6e10f5746ab209593ccc3cd98df055e132"
+        },
+        {
+          "complexity": 13,
+          "equation": "x4 * ((((x0 * x1) / x3) * (x2 - x3)) / x2)",
+          "first_capture_sha256": "afff7bcc5a02623564745a2366a76aab7d0d1b3de30a67ddd34a44d999dc726f"
+        }
+      ],
+      "eligible_captured_equations_available": true,
+      "exact_discovery": "proved",
+      "heldout_mse_diagnostic": 1.1944552466498162e-29,
+      "heldout_nrmse": 3.619731262703769e-16,
+      "numerical_recovery_1e_6": true,
+      "pool_coverage": {
+        "candidate_observations_including_repeats": 461,
+        "captures": 35,
+        "disproved": 103,
+        "invalid_source_divisor": 0,
+        "proved": 2,
+        "unique_equations_inspected": 105,
+        "unresolved": 0
+      },
+      "returned_runner_export_available": false,
       "run_id": "feynman_I_13_12-202612063",
       "seed": 202612063,
-      "task": "feynman_I_13_12"
+      "smallest_verified_exact_witness": {
+        "complexity": 13,
+        "equation": "(x2 - x3) * ((x1 / x3) * ((x4 * x0) / x2))",
+        "first_capture_sha256": "bb2d29aebb2720ca7246c397716d0a6e10f5746ab209593ccc3cd98df055e132"
+      },
+      "task": "feynman_I_13_12",
+      "termination_status": "timed_out",
+      "training_frozen_selected_equation": "(((x1 + x0) - x0) / x3) * (((((x0 + -1.5654738669390327e-16) * (x4 + -1.5654738669390327e-16)) / x2) + 2.231041078865617e-16) * (-1.5116283270020388e-16 + (x2 - x3)))",
+      "training_mse": 8.532901583483679e-30
     },
     {
-      "genetik_export_sha256": "f9372945cd041b236c56b871d803733a96ce2a913a479d4b700561a3f02b01da",
-      "genetik_heldout_nrmse": 0.244513161608695,
-      "genetik_recovery_1e-6": false,
-      "pysr_capture": "missing",
-      "pysr_exact_discovery": "missing_evidence",
-      "pysr_heldout_nrmse": null,
-      "pysr_recovery_1e-6": null,
-      "pysr_selected_equation": null,
-      "pysr_status": "not_started_successor_qualification_not_admitted",
+      "domain_checked_witnesses": [
+        {
+          "complexity": 12,
+          "equation": "(x0 * x1) + ((sin(x4) * (x2 * x3)) * x0)",
+          "first_capture_sha256": "87e1a5a0edc3af39a22bb8f89b436fc69387f86efa04d4d81a4df36ce92e8ba1"
+        },
+        {
+          "complexity": 16,
+          "equation": "(x0 + ((x0 * ((x2 * x3) * sin(x4))) + (x1 * x0))) - x0",
+          "first_capture_sha256": "b8db0cb85624594605a2da82a7fbaa8fbbf1481dba6676c05900d68faf3c23e0"
+        },
+        {
+          "complexity": 16,
+          "equation": "(x0 * ((x3 * x2) * sin((x4 - x0) + x0))) + (x1 * x0)",
+          "first_capture_sha256": "9b8521d5942405ea25479b92e0a2297dfbd9ce33e0be57feb30c7d54c12f835e"
+        },
+        {
+          "complexity": 10,
+          "equation": "(((x3 * x2) * sin(x4)) + x1) * x0",
+          "first_capture_sha256": "f31633882c8a961a408fda20f785c30b2d08f0737b3f7543f1ba5d99d26e37a4"
+        }
+      ],
+      "eligible_captured_equations_available": true,
+      "exact_discovery": "proved",
+      "heldout_mse_diagnostic": 9.050274560848839e-29,
+      "heldout_nrmse": 3.2190277503138277e-16,
+      "numerical_recovery_1e_6": true,
+      "pool_coverage": {
+        "candidate_observations_including_repeats": 263,
+        "captures": 26,
+        "disproved": 56,
+        "invalid_source_divisor": 0,
+        "proved": 4,
+        "unique_equations_inspected": 60,
+        "unresolved": 0
+      },
+      "returned_runner_export_available": false,
       "run_id": "feynman_I_12_11-202612061",
       "seed": 202612061,
-      "task": "feynman_I_12_11"
+      "smallest_verified_exact_witness": {
+        "complexity": 10,
+        "equation": "(((x3 * x2) * sin(x4)) + x1) * x0",
+        "first_capture_sha256": "f31633882c8a961a408fda20f785c30b2d08f0737b3f7543f1ba5d99d26e37a4"
+      },
+      "task": "feynman_I_12_11",
+      "termination_status": "timed_out",
+      "training_frozen_selected_equation": "(x1 * x0) + (((x3 * x2) * (sin((x4 - x0) + x0) + sin((x2 / x1) * (-1.7940802240783985e-17 / x1)))) * x0)",
+      "training_mse": 6.979413495592039e-29
     },
     {
-      "genetik_export_sha256": "6019064293cc1785efa4fea2e506ad984e634b28b17578f98e1b9ac844235d72",
-      "genetik_heldout_nrmse": 0.2799151835333427,
-      "genetik_recovery_1e-6": false,
-      "pysr_capture": "missing",
-      "pysr_exact_discovery": "missing_evidence",
-      "pysr_heldout_nrmse": null,
-      "pysr_recovery_1e-6": null,
-      "pysr_selected_equation": null,
-      "pysr_status": "not_started_successor_qualification_not_admitted",
+      "domain_checked_witnesses": [
+        {
+          "complexity": 12,
+          "equation": "x0 * (((x1 / x3) + (x2 * sin(x4))) * x3)",
+          "first_capture_sha256": "a71dd69cac8aedd16f29c99d9faa532880737f330205279d478fd9d2cf7fd5ba"
+        },
+        {
+          "complexity": 10,
+          "equation": "(x1 + ((x3 * x2) * sin(x4))) * x0",
+          "first_capture_sha256": "3b2077aeeaed90d196c8934ecd5eab98d0153838497cc616ad2fc9ae1a5bf850"
+        }
+      ],
+      "eligible_captured_equations_available": true,
+      "exact_discovery": "proved",
+      "heldout_mse_diagnostic": 9.955872837034564e-29,
+      "heldout_nrmse": 3.3762415768495213e-16,
+      "numerical_recovery_1e_6": true,
+      "pool_coverage": {
+        "candidate_observations_including_repeats": 241,
+        "captures": 23,
+        "disproved": 51,
+        "invalid_source_divisor": 0,
+        "proved": 2,
+        "unique_equations_inspected": 53,
+        "unresolved": 0
+      },
+      "returned_runner_export_available": false,
       "run_id": "feynman_I_12_11-202612062",
       "seed": 202612062,
-      "task": "feynman_I_12_11"
+      "smallest_verified_exact_witness": {
+        "complexity": 10,
+        "equation": "(x1 + ((x3 * x2) * sin(x4))) * x0",
+        "first_capture_sha256": "3b2077aeeaed90d196c8934ecd5eab98d0153838497cc616ad2fc9ae1a5bf850"
+      },
+      "task": "feynman_I_12_11",
+      "termination_status": "timed_out",
+      "training_frozen_selected_equation": "x0 * (x3 * (((x2 * sin(x4)) + (x1 / x3)) + ((((x3 + x0) - sin(x1)) * x2) * (x2 * -1.9963146232375587e-18))))",
+      "training_mse": 7.380728009875198e-29
     },
     {
-      "genetik_export_sha256": "c878214908fda34d016663cd4c909fc89db3e86061544e6826b4afb05e8ed187",
-      "genetik_heldout_nrmse": 0.15625749548097756,
-      "genetik_recovery_1e-6": false,
-      "pysr_capture": "missing",
-      "pysr_exact_discovery": "missing_evidence",
-      "pysr_heldout_nrmse": null,
-      "pysr_recovery_1e-6": null,
-      "pysr_selected_equation": null,
-      "pysr_status": "not_started_successor_qualification_not_admitted",
+      "domain_checked_witnesses": [
+        {
+          "complexity": 10,
+          "equation": "x0 * (x1 + ((x3 * x2) * sin(x4)))",
+          "first_capture_sha256": "804a46523aed14e04eec19563c51022ee084498bbd89b4d581451f1f6f13629e"
+        },
+        {
+          "complexity": 18,
+          "equation": "x0 * (((sin(x4) * (x3 * x2)) + (x3 * 2.062332155462634e-16)) + (x1 - (x3 * 2.062332155462634e-16)))",
+          "first_capture_sha256": "0e815cfc864bdccab7496508f8bd7a045c65b84e31743e5b3e672480ae8c7154"
+        },
+        {
+          "complexity": 18,
+          "equation": "x0 * (((sin(x4) * (x2 * x3)) + (x3 * 2.0258759480222897e-16)) + (x1 - (x3 * 2.0258759480222897e-16)))",
+          "first_capture_sha256": "065271641834dbbf24787e73158b46c5779af827e6dace235e58906e5dfb47fe"
+        }
+      ],
+      "eligible_captured_equations_available": true,
+      "exact_discovery": "proved",
+      "heldout_mse_diagnostic": 9.258688514359623e-29,
+      "heldout_nrmse": 3.255881424979649e-16,
+      "numerical_recovery_1e_6": true,
+      "pool_coverage": {
+        "candidate_observations_including_repeats": 368,
+        "captures": 29,
+        "disproved": 70,
+        "invalid_source_divisor": 0,
+        "proved": 3,
+        "unique_equations_inspected": 73,
+        "unresolved": 0
+      },
+      "returned_runner_export_available": false,
       "run_id": "feynman_I_12_11-202612063",
       "seed": 202612063,
-      "task": "feynman_I_12_11"
+      "smallest_verified_exact_witness": {
+        "complexity": 10,
+        "equation": "x0 * (x1 + ((x3 * x2) * sin(x4)))",
+        "first_capture_sha256": "804a46523aed14e04eec19563c51022ee084498bbd89b4d581451f1f6f13629e"
+      },
+      "task": "feynman_I_12_11",
+      "termination_status": "timed_out",
+      "training_frozen_selected_equation": "x0 * ((x1 - (x3 * 1.992319602237734e-16)) + (((sin(x4) * (x3 * x2)) + (x3 * 1.992319602237734e-16)) - ((x3 * 1.992319602237734e-16) / x4)))",
+      "training_mse": 6.81558324924562e-29
     }
   ],
-  "schema": 1,
-  "source_commit": "691b7522b9c5a08461d90374aa0c83d3719f1276",
-  "status": "stopped_before_normal_admission",
-  "study": "Six-slot PySR deadline screen against archived Genetik #114 exports",
-  "successor_budget_decision": {
-    "approved_total_cpu_seconds": 1107,
-    "approved_total_elapsed_seconds": 1141,
-    "decision_required": "authorize a revised total ceiling with sufficient elapsed allowance and a defensible CPU allowance for the probe, or stop; do not launch target slots until the remaining reservation fits",
-    "required_additional_cpu_seconds": "unknown because the out-of-gate import probe process CPU was not measured",
-    "required_additional_elapsed_seconds": "at least 23 seconds above the approved ceiling (ceiling at least 1164 seconds); possibly more after exact wall measurement",
-    "status": "approved ceiling no longer covers the full remaining reservations after unmetered setup probe"
-  },
-  "successor_plan": "SUCCESSOR_PLAN.json"
+  "source_divisor_rule": "Every source divisor must be proven nonzero over the task's frozen domain; invalid divisors are rejected and uncertain proofs do not establish a witness.",
+  "symbolic_domain": "all five inputs in [1,5]"
 }

@@ -16,6 +16,7 @@ from supplemental_assessment import (  # noqa: E402
     availability_fields, bounded_symbolic_check, normalized_score,
     read_csv, symbolic_cache_key, validate_saved_runner_receipts,
 )
+from verify_assessment import build as build_saved_assessment  # noqa: E402
 
 
 class SupplementalAssessmentTests(unittest.TestCase):
@@ -81,6 +82,17 @@ class SupplementalAssessmentTests(unittest.TestCase):
         validate_saved_runner_receipts(records)
         with self.assertRaises(ValueError):
             validate_saved_runner_receipts(records[:-1])
+
+    def test_archived_assessment_has_six_separate_export_and_capture_outcomes(self):
+        result = build_saved_assessment()
+        self.assertEqual(len(result["slots"]), 6)
+        self.assertEqual(result["exact_assessment"]["slot_level_exact_discovery"], "6/6")
+        self.assertEqual(result["exact_assessment"]["slot_level_numerical_recovery_at_1e-6"], "6/6")
+        for row in result["slots"]:
+            self.assertEqual(row["termination_status"], "timed_out")
+            self.assertFalse(row["returned_runner_export_available"])
+            self.assertTrue(row["eligible_captured_equations_available"])
+            self.assertEqual(row["exact_discovery"], "proved")
 
 
 if __name__ == "__main__":

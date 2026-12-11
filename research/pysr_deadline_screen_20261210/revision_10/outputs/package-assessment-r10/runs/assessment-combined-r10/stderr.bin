@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_10/source/supplemental_assessment.py", line 487, in <module>
+    main()
+  File "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_10/source/supplemental_assessment.py", line 478, in main
+    score_selected(args)
+  File "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_10/source/supplemental_assessment.py", line 219, in score_selected
+    train_x, train_y = read_csv(TRAIN_ROOT / f"{task}-training.csv")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_10/source/supplemental_assessment.py", line 84, in read_csv
+    raise ValueError(f"unexpected frozen CSV schema: {path}")
+ValueError: unexpected frozen CSV schema: /home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/inputs/training/feynman_I_13_12-training.csv

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_09/source/supplemental_assessment.py", line 475, in <module>
+    main()
+  File "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_09/source/supplemental_assessment.py", line 466, in main
+    score_selected(args)
+  File "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_09/source/supplemental_assessment.py", line 202, in score_selected
+    verified = load_verified_inventory()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_09/source/supplemental_assessment.py", line 145, in load_verified_inventory
+    raise ValueError("assessment inputs must bind all six frozen slots")
+ValueError: assessment inputs must bind all six frozen slots

@@ -1,0 +1,17 @@
+{
+  "accounting_scope": "program_lifetime",
+  "cpu_seconds_charged": 16.138913,
+  "event_count": 5,
+  "frozen_protocol_sha256": "c9d7040c233119191f8f9926c149ba1014ccc0f28713c3cff46efad170b60085",
+  "invocations_reserved": 2,
+  "kind": "bounded_program_ledger",
+  "ledger_head": "0439ef2d02accb130bf638ea8830cb077e81c6ecc87d18f50229fe62941bc7e1",
+  "max_lifetime_cpu_seconds": 74,
+  "max_lifetime_invocations": 2,
+  "max_lifetime_wall_seconds": 47.4,
+  "pending": null,
+  "program_id": "pysr-deadline-assessment-20261211-r11",
+  "qualification_status": "preflight_pending",
+  "schema": 1,
+  "wall_seconds_charged": 16.599572671111673
+}

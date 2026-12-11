@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Read-only verification for the archived subtree-donor pilot results."""
-import collections, hashlib, json, pathlib, subprocess, sys, tempfile
+import collections, hashlib, json, pathlib, subprocess, sys, tempfile, tarfile
 def math_close(a,b): return abs(float(a)-float(b)) <= 1e-8 * max(1.0,abs(float(a)),abs(float(b)))
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 E=ROOT/'evidence'; REPO=ROOT.parents[1]
@@ -25,14 +25,18 @@ if program.get('source_commit')!='fa0de4bb396bbf113dd1f160a91293baca554997': fai
 program_digest=(E/'program/PROGRAM.sha256').read_text().split()[0]
 if sha(E/'program/program.json')!=program_digest: fail('PROGRAM.sha256 does not match frozen program bytes')
 if result['execution_package']['protocol_sha256']!=program_digest: fail('results protocol digest mismatch')
-if sha(E/'runtime/campaign_runner')!=result['execution_package']['campaign_runner_sha256']: fail('tested executable digest mismatch')
+try:
+ with tarfile.open(E/'runtime/campaign_runner.tar','r') as archive:
+  stream=archive.extractfile('campaign_runner'); runner_payload=stream.read() if stream else b''
+except Exception as exc: fail(f'cannot read pinned executable archive: {exc}')
+if sha_bytes(runner_payload)!=result['execution_package']['campaign_runner_sha256']: fail('tested executable digest mismatch')
 if sha(E/'program/PACKAGE.SHA256')!=result['execution_package']['package_manifest_sha256']: fail('package manifest digest mismatch')
 # Validate static artifact bytes against the original frozen protocol, resolving datasets from main.
 artifact_map={
  'stage-dispatch':E/'runtime/stage.py','search-stage':E/'runtime/search_stage.py','assessment-stage':E/'runtime/assessment_stage.py',
  'study-config':E/'runtime/study.json','assessment-plan':E/'runtime/assessment_plan.json',
  'campaign-runner-source':E/'runtime/campaign_runner.cpp','campaign-runner-build-info':E/'runtime/BUILD-INFO.json',
- 'campaign-runner-binary':E/'runtime/campaign_runner','genetik-source-snapshot':E/'runtime/genetik-fa0.tar',
+ 'campaign-runner-archive':E/'runtime/campaign_runner.tar','genetik-source-snapshot':E/'runtime/genetik-fa0.tar',
  'python-dependency-manifest':E/'runtime/DEPENDENCIES.SHA256','qualification-generator':E/'runtime/make_package.py',
  'qualification-data':E/'qualification/qualification.csv','historical-ledger-seed':E/'program/historical-evidence.json',
  'feynman_I_13_12-training':REPO/'research/pysr_deadline_screen_20261210/revision_07/inputs/training/feynman_I_13_12-training.csv',
@@ -40,6 +44,13 @@ artifact_map={
  'feynman_I_13_12-heldout':REPO/'research/pysr_deadline_screen_20261210/revision_07/inputs/heldout/feynman_I_13_12-heldout.csv',
  'feynman_I_12_11-heldout':REPO/'research/pysr_deadline_screen_20261210/revision_07/inputs/heldout/feynman_I_12_11-heldout.csv'}
 for artifact in program['artifacts']:
+ if artifact['id']=='campaign-runner-binary':
+  try:
+   with tarfile.open(E/'runtime/campaign_runner.tar','r') as archive:
+    stream=archive.extractfile('campaign_runner'); payload=stream.read() if stream else b''
+  except Exception as exc: fail(f'cannot read pinned executable archive: {exc}')
+  if sha_bytes(payload)!=artifact['sha256']: fail('pinned campaign runner bytes mismatch')
+  continue
  p=artifact_map.get(artifact['id'])
  if p is None or not p.is_file() or sha(p)!=artifact['sha256']:
   fail(f"pinned artifact mismatch: {artifact['id']}")

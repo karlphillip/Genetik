@@ -91,4 +91,4 @@ From a clean checkout, run:
 python3 -B research/expression_subtree_donor_pilot_results_20261211/analysis/verify_results.py
 ```
 
-This verifies the evidence manifest, frozen package digest, receipt/event-chain accounting, trace-derived counts, paired outcomes, assessment checkpoint, and generated scorecard. It uses no search, fit, held-out scoring, or ledger write.
+This verifies the evidence manifest, frozen package digest, receipt/event-chain accounting, trace-derived counts, paired outcomes, assessment checkpoint, and generated scorecard. The tested executable is stored as a tar archive member; the verifier hashes the exact executable bytes without placing an executable in the source tree. The repository hygiene test also passes. Verification uses no search, fit, held-out scoring, or ledger write.

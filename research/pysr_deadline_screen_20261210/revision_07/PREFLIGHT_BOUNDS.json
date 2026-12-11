@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "purpose": "one fresh synthetic pipeline preflight for the exact archived r07 protocol and spec",
-  "process_tree_cpu_seconds": 25,
-  "elapsed_seconds": 21,
+  "reserved_cpu_seconds": 25,
+  "reserved_elapsed_seconds": 21,
   "target_execution_authorized": false,
   "receipt_path": "outputs/preflight/receipt-07.json",
   "command": [

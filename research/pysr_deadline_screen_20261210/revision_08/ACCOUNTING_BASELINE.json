@@ -1,0 +1,115 @@
+{
+  "approved_prospective_caps_cpu_seconds": 927.0,
+  "approved_prospective_caps_elapsed_seconds": 918.0,
+  "as_of": "before r08 freeze and admission",
+  "historical_lifetime_total_certified": false,
+  "kind": "assessment_only_supplemental_package_accounting_baseline",
+  "original_failed_scorer_receipt": {
+    "charged_cpu_seconds": 78.0,
+    "charged_wall_seconds": 30.027291792212054,
+    "receipt_path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/campaign-scorer/receipt.json",
+    "receipt_sha256": "99dc4f3e2545aa57ba9100c9a515c4e3238bb975c774e50cb6e5feb30b0bc36c",
+    "run_id": "campaign-scorer",
+    "status": "timed_out"
+  },
+  "original_r07_cpu_seconds_charged": 820.0264980000001,
+  "original_r07_elapsed_seconds_charged": 840.1016993292142,
+  "original_r07_event_chain_sha256": "4b764353f9d7439080f1385e21990a4e880234ae4da3d8d1b6be615c57da2cea",
+  "original_r07_invocations_reserved": 9,
+  "original_r07_ledger_head": "c99dbc4e0de8381dcaba4715bc9186d1bb2f1730e893de310d59b64c0fa11fae",
+  "original_r07_ledger_state_sha256": "cd9f4efa503832a0eb2158a785ea9ef4057f0d8d6aadc780215ea0c1c39ed589",
+  "original_r07_protocol_sha256": "3386ab6bb03e72e046d43bf7cc629ef5c93a7dcb8564da3353af012f7621cbe9",
+  "original_r07_status_sha256": "e7299a01336cfb488aaacb5525bad8ebd5432ab0d69cda46df81251d652e067a",
+  "original_receipts": [
+    {
+      "charged_cpu_seconds": 66.611378,
+      "charged_wall_seconds": 85.38591299392283,
+      "receipt_path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/synthetic-pysr-capture-qual-prospective-20261211-r07/receipt.json",
+      "receipt_sha256": "ab62fcc3f9d604d5dbc7be164d2a45689cc3e204b0fcee25ced3b0b6fb517c2f",
+      "run_id": "synthetic-pysr-capture-qual-prospective-20261211-r07",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 112.0,
+      "charged_wall_seconds": 120.18374150199816,
+      "receipt_path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/feynman_I_13_12-202612061/receipt.json",
+      "receipt_sha256": "57704c87a8c7e3ce4ecb22ae87ad6664f1d87f0f22707b0e315bc1e09f109c87",
+      "run_id": "feynman_I_13_12-202612061",
+      "status": "timed_out"
+    },
+    {
+      "charged_cpu_seconds": 112.0,
+      "charged_wall_seconds": 120.1748021650128,
+      "receipt_path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/feynman_I_13_12-202612062/receipt.json",
+      "receipt_sha256": "1888ae86eff57c6cafb1ed024e498131fa154fd83fccd3b434abbdd2e3e4d160",
+      "run_id": "feynman_I_13_12-202612062",
+      "status": "timed_out"
+    },
+    {
+      "charged_cpu_seconds": 112.0,
+      "charged_wall_seconds": 120.20345007488504,
+      "receipt_path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/feynman_I_13_12-202612063/receipt.json",
+      "receipt_sha256": "f8c3d1cbdf71b47503b2123c662f3bb7892490ef3a1c1b291b0227d2a616075d",
+      "run_id": "feynman_I_13_12-202612063",
+      "status": "timed_out"
+    },
+    {
+      "charged_cpu_seconds": 112.0,
+      "charged_wall_seconds": 120.15580578404479,
+      "receipt_path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/feynman_I_12_11-202612061/receipt.json",
+      "receipt_sha256": "f7150a9be98284174ba81390e6857d4f95aa581797e6323feed376696f2b73b0",
+      "run_id": "feynman_I_12_11-202612061",
+      "status": "timed_out"
+    },
+    {
+      "charged_cpu_seconds": 112.0,
+      "charged_wall_seconds": 120.21214471710846,
+      "receipt_path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/feynman_I_12_11-202612062/receipt.json",
+      "receipt_sha256": "3979382ffbc9785149451a566951e3979cf394d3f767725a593e64f5add71229",
+      "run_id": "feynman_I_12_11-202612062",
+      "status": "timed_out"
+    },
+    {
+      "charged_cpu_seconds": 112.0,
+      "charged_wall_seconds": 120.20467449398711,
+      "receipt_path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/feynman_I_12_11-202612063/receipt.json",
+      "receipt_sha256": "f9c6020e7cd5fff680a094ebdff46407efc85d1f7df047fb239e3433258550c9",
+      "run_id": "feynman_I_12_11-202612063",
+      "status": "timed_out"
+    },
+    {
+      "charged_cpu_seconds": 3.41512,
+      "charged_wall_seconds": 3.5538758060429245,
+      "receipt_path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/campaign-verifier/receipt.json",
+      "receipt_sha256": "e18b92d1b3bfcb25340fb5cc3055370778093e8080843ebfdf796b7d2e7857cc",
+      "run_id": "campaign-verifier",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 78.0,
+      "charged_wall_seconds": 30.027291792212054,
+      "receipt_path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/campaign-scorer/receipt.json",
+      "receipt_sha256": "99dc4f3e2545aa57ba9100c9a515c4e3238bb975c774e50cb6e5feb30b0bc36c",
+      "run_id": "campaign-scorer",
+      "status": "timed_out"
+    }
+  ],
+  "prior_orchestration_reserve_cpu_seconds": 8.0,
+  "prior_orchestration_reserve_elapsed_seconds": 8.0,
+  "prior_prospective_metered_cpu_seconds_including_refused_r06_and_r07_preflights": 826.3195362160001,
+  "prior_prospective_metered_elapsed_seconds_including_refused_r06_and_r07_preflights": 846.5560884992142,
+  "r08_invocation_allocation": [
+    "assessment-numeric-r08",
+    "assessment-exact-r08",
+    "assessment-aggregate-r08"
+  ],
+  "r08_planned_max_charged_cpu_seconds_including_supervisor": 85,
+  "r08_planned_max_charged_elapsed_seconds_including_gate_allowances": 59.4,
+  "r08_remaining_headroom_cpu_seconds": 7.680463783999926,
+  "r08_remaining_headroom_elapsed_seconds": 4.043911500785818,
+  "remaining_before_r08_cpu_seconds": 92.68046378399993,
+  "remaining_before_r08_elapsed_seconds": 63.443911500785816,
+  "schema": 1,
+  "standalone_probe_cpu_seconds": null,
+  "standalone_probe_elapsed_lower_bound_seconds": 31.2
+}

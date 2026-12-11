@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "slots": [
+    {
+      "charged_cpu_seconds": 66.611378,
+      "charged_wall_seconds": 85.38591299392283,
+      "receipt_path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/synthetic-pysr-capture-qual-prospective-20261211-r07/receipt.json",
+      "receipt_sha256": "ab62fcc3f9d604d5dbc7be164d2a45689cc3e204b0fcee25ced3b0b6fb517c2f",
+      "run_id": "synthetic-pysr-capture-qual-prospective-20261211-r07",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 112.0,
+      "charged_wall_seconds": 120.18374150199816,
+      "receipt_path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/feynman_I_13_12-202612061/receipt.json",
+      "receipt_sha256": "57704c87a8c7e3ce4ecb22ae87ad6664f1d87f0f22707b0e315bc1e09f109c87",
+      "run_id": "feynman_I_13_12-202612061",
+      "status": "timed_out"
+    },
+    {
+      "charged_cpu_seconds": 112.0,
+      "charged_wall_seconds": 120.1748021650128,
+      "receipt_path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/feynman_I_13_12-202612062/receipt.json",
+      "receipt_sha256": "1888ae86eff57c6cafb1ed024e498131fa154fd83fccd3b434abbdd2e3e4d160",
+      "run_id": "feynman_I_13_12-202612062",
+      "status": "timed_out"
+    },
+    {
+      "charged_cpu_seconds": 112.0,
+      "charged_wall_seconds": 120.20345007488504,
+      "receipt_path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/feynman_I_13_12-202612063/receipt.json",
+      "receipt_sha256": "f8c3d1cbdf71b47503b2123c662f3bb7892490ef3a1c1b291b0227d2a616075d",
+      "run_id": "feynman_I_13_12-202612063",
+      "status": "timed_out"
+    },
+    {
+      "charged_cpu_seconds": 112.0,
+      "charged_wall_seconds": 120.15580578404479,
+      "receipt_path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/feynman_I_12_11-202612061/receipt.json",
+      "receipt_sha256": "f7150a9be98284174ba81390e6857d4f95aa581797e6323feed376696f2b73b0",
+      "run_id": "feynman_I_12_11-202612061",
+      "status": "timed_out"
+    },
+    {
+      "charged_cpu_seconds": 112.0,
+      "charged_wall_seconds": 120.21214471710846,
+      "receipt_path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/feynman_I_12_11-202612062/receipt.json",
+      "receipt_sha256": "3979382ffbc9785149451a566951e3979cf394d3f767725a593e64f5add71229",
+      "run_id": "feynman_I_12_11-202612062",
+      "status": "timed_out"
+    },
+    {
+      "charged_cpu_seconds": 112.0,
+      "charged_wall_seconds": 120.20467449398711,
+      "receipt_path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/feynman_I_12_11-202612063/receipt.json",
+      "receipt_sha256": "f9c6020e7cd5fff680a094ebdff46407efc85d1f7df047fb239e3433258550c9",
+      "run_id": "feynman_I_12_11-202612063",
+      "status": "timed_out"
+    },
+    {
+      "charged_cpu_seconds": 3.41512,
+      "charged_wall_seconds": 3.5538758060429245,
+      "receipt_path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/campaign-verifier/receipt.json",
+      "receipt_sha256": "e18b92d1b3bfcb25340fb5cc3055370778093e8080843ebfdf796b7d2e7857cc",
+      "run_id": "campaign-verifier",
+      "status": "completed"
+    },
+    {
+      "charged_cpu_seconds": 78.0,
+      "charged_wall_seconds": 30.027291792212054,
+      "receipt_path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/campaign-scorer/receipt.json",
+      "receipt_sha256": "99dc4f3e2545aa57ba9100c9a515c4e3238bb975c774e50cb6e5feb30b0bc36c",
+      "run_id": "campaign-scorer",
+      "status": "timed_out"
+    }
+  ]
+}

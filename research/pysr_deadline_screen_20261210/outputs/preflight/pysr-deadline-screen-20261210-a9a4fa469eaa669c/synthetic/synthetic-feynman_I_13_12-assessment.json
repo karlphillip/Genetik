@@ -1,0 +1,1 @@
+{"control_id":"feynman_I_13_12","role":"assessment","rows":[{"expected":-2.0,"inputs":[-1.0,0.25,1.5,2.5,3.5]},{"expected":0.0,"inputs":[0.0,0.25,1.5,2.5,3.5]},{"expected":2.0,"inputs":[1.0,0.25,1.5,2.5,3.5]}]}

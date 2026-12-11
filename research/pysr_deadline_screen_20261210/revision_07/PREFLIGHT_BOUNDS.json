@@ -1,0 +1,49 @@
+{
+  "accepted_receipt": "outputs/preflight/receipt-07-final2.json",
+  "accepted_receipt_sha256": "54d5e51497bfa188e94e7f37e2523c0be97e0ac2d495e83f209eed1c2099f9ff",
+  "accepted_spec": "plan/synthetic-pipeline-preflight.json",
+  "accepted_spec_sha256": "e97f2d0241156ac994d5d63d66dc6f7ee42b699eb19dacde8793286e82690f4a",
+  "attempts": [
+    {
+      "attempt": 1,
+      "cpu_seconds": 0.421,
+      "elapsed_seconds": 0.445,
+      "error": "relative receipt path made evidence root relative while ordered-output-fanin used an absolute path",
+      "receipt": null,
+      "status": "failed_path_resolution"
+    },
+    {
+      "attempt": 2,
+      "cpu_seconds": 1.833,
+      "elapsed_seconds": 1.877,
+      "protocol_binding_sha256": "1db6c749537a29444b7bd7bdbd629d7ca88f2321c70a915c914c5c255330fa36",
+      "receipt_sha256": "9d207927152996a576912ec591d81d45a7a58bfd4f47e77070f3a32c032b38d3",
+      "status": "passed_superseded_protocol"
+    },
+    {
+      "attempt": 3,
+      "cpu_seconds": 1.818,
+      "elapsed_seconds": 1.829,
+      "protocol_binding_sha256": "d914429753d30887613f2793f54af4f011c7a5dcffb8be4f1b1b9c1a561795fa",
+      "receipt_sha256": "8c8dc6f4bcd247b18ea73ceaefedb980c2932441b24ff84d4322509a4a2c912a",
+      "status": "passed_superseded_phase_plan"
+    },
+    {
+      "attempt": 4,
+      "cpu_seconds": 1.633,
+      "elapsed_seconds": 1.66,
+      "protocol_binding_sha256": "fc6998c477174834403d5bbb9db180028e464bd81b40647e2c6d2ed6b8f867e4",
+      "receipt_sha256": "54d5e51497bfa188e94e7f37e2523c0be97e0ac2d495e83f209eed1c2099f9ff",
+      "status": "passed_admission_receipt"
+    }
+  ],
+  "measurement": "Bash time (aggregate user+system CPU and elapsed for the command and waited descendants); each pipeline command also has its frozen per-stage process limits.",
+  "metered_totals_cpu_seconds": 5.705,
+  "metered_totals_elapsed_seconds": 5.811,
+  "protocol_binding_sha256": "fc6998c477174834403d5bbb9db180028e464bd81b40647e2c6d2ed6b8f867e4",
+  "purpose": "r07 external synthetic pipeline preflight, metered attempts; not a PySR search",
+  "reserved_cpu_seconds": 25,
+  "reserved_elapsed_seconds": 21,
+  "schema": 1,
+  "target_execution_authorized": true
+}

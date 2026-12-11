@@ -1,0 +1,7 @@
+
+[313229] signal (15): Terminated
+in expression starting at none:0
+_ZNK4llvm5Value11getMetadataEj at /home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/runtimes/julia-1.10.3/lib/julia/libLLVM-15jl.so (unknown line)
+_ZNK4llvm11Instruction13getAAMetadataEv at /home/karlphillip/workspaces/primeResearcher/Genetik/out/tmp/d7/runtimes/julia-1.10.3/lib/julia/libLLVM-15jl.so (unknown line)
+unknown function (ip: (nil))
+Allocations: 5577869 (Pool: 5571795; Big: 6074); GC: 8

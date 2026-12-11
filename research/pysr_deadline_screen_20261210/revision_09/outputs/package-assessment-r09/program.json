@@ -1,0 +1,1371 @@
+{
+  "accounting": {
+    "available_cpu_seconds": 89.39950178399988,
+    "available_elapsed_seconds": 60.09011194184268,
+    "baseline_artifact_id": "accounting-baseline",
+    "package_kind": "explicit_supplemental_assessment_only",
+    "planned_charged_cpu_seconds_including_supervisors": 74,
+    "planned_charged_elapsed_seconds_including_gate_reservations": 50.4,
+    "preserve_r07_and_r08_ledgers": true
+  },
+  "artifacts": [
+    {
+      "id": "accounting-baseline",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_09/ACCOUNTING_BASELINE.json",
+      "role": "historical-evidence",
+      "sha256": "ee912ff38db124d8437f86045f95246d91b15b1f85d75ae43cce3f8020d335a2"
+    },
+    {
+      "id": "r07-protocol",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/protocol.json",
+      "role": "study-protocol",
+      "sha256": "3386ab6bb03e72e046d43bf7cc629ef5c93a7dcb8564da3353af012f7621cbe9"
+    },
+    {
+      "id": "r07-program",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/program.json",
+      "role": "historical-evidence",
+      "sha256": "3386ab6bb03e72e046d43bf7cc629ef5c93a7dcb8564da3353af012f7621cbe9"
+    },
+    {
+      "id": "r07-program-marker",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/PROGRAM.sha256",
+      "role": "historical-evidence",
+      "sha256": "08ad830056386d87267f6b92968c2b3f8f3575d04fa34a4273cc5eb52258bdee"
+    },
+    {
+      "id": "selection-freeze",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_09/inputs/selection-freeze.json",
+      "role": "assessment",
+      "sha256": "f1718244a620f858b21cc1542510547acce9e372d8c2ade4007d12d4f3b4c229"
+    },
+    {
+      "id": "verified-capture-inventory",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_09/inputs/verified-captures.json",
+      "role": "assessment",
+      "sha256": "c7fc4a1302cadd697434eb068150479435a937fa7d0933673e015ffae56d94ad"
+    },
+    {
+      "id": "verified-capture-binding",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_09/inputs/verified-captures.binding.json",
+      "role": "historical-evidence",
+      "sha256": "59780b9326b0b79a24769db7cd884d2047f60f458b87dd790f665002fcc5e556"
+    },
+    {
+      "id": "r07-runner-receipts",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_09/inputs/runner-receipts.json",
+      "role": "historical-evidence",
+      "sha256": "29363cace10bc63823b63c08a275608d67e10f3fc864d358b06b36f94a2fc30c"
+    },
+    {
+      "id": "r07-runner-ledger-state",
+      "path": "/home/karlphillip/.local/state/genetik/research-process-ledgers/pysr-deadline-screen-20261210-r07/process-budget.json",
+      "role": "historical-evidence",
+      "sha256": "cd9f4efa503832a0eb2158a785ea9ef4057f0d8d6aadc780215ea0c1c39ed589"
+    },
+    {
+      "id": "r07-runner-event-chain",
+      "path": "/home/karlphillip/.local/state/genetik/research-process-ledgers/pysr-deadline-screen-20261210-r07/process-events.jsonl",
+      "role": "historical-evidence",
+      "sha256": "4b764353f9d7439080f1385e21990a4e880234ae4da3d8d1b6be615c57da2cea"
+    },
+    {
+      "id": "assessment-executable",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_09/source/supplemental_assessment.py",
+      "role": "pipeline-dependency",
+      "sha256": "1850e2fbe9bd2eab49e8d70c487bbf9da06cb24e60b37e6e3d6c036da4229e34"
+    },
+    {
+      "id": "assessment-implementation",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/source/assessment.py",
+      "role": "pipeline-dependency",
+      "sha256": "5f39c416fbdaaed497552972cf829210ade7e1cca724e9b8c980ee3b341751b3"
+    },
+    {
+      "id": "capture-parser",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/source/capture_support.py",
+      "role": "pipeline-dependency",
+      "sha256": "4a081da849c4b2039e6fa0b120584b4d6ecd3b12b9ce7ca279a0418c3a1184d8"
+    },
+    {
+      "id": "feynman_I_13_12-training",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/inputs/training/feynman_I_13_12-training.csv",
+      "role": "training",
+      "sha256": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321"
+    },
+    {
+      "id": "feynman_I_13_12-heldout",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/inputs/heldout/feynman_I_13_12-heldout.csv",
+      "role": "assessment",
+      "sha256": "5fee8d10a77558cb07c1ba567369c7aa62e1af80ad755def8271ec0cb9b421f6"
+    },
+    {
+      "id": "feynman_I_12_11-training",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/inputs/training/feynman_I_12_11-training.csv",
+      "role": "training",
+      "sha256": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb"
+    },
+    {
+      "id": "feynman_I_12_11-heldout",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/inputs/heldout/feynman_I_12_11-heldout.csv",
+      "role": "assessment",
+      "sha256": "46bf3cd4cca579214b99e937f0e7bbe8477d0475f32d932ab348f36b20328227"
+    },
+    {
+      "id": "receipt-synthetic-pysr-capture-qual-prospective-20261211-r07",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/synthetic-pysr-capture-qual-prospective-20261211-r07/receipt.json",
+      "role": "historical-evidence",
+      "sha256": "ab62fcc3f9d604d5dbc7be164d2a45689cc3e204b0fcee25ced3b0b6fb517c2f"
+    },
+    {
+      "id": "receipt-feynman_I_13_12-202612061",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/feynman_I_13_12-202612061/receipt.json",
+      "role": "historical-evidence",
+      "sha256": "57704c87a8c7e3ce4ecb22ae87ad6664f1d87f0f22707b0e315bc1e09f109c87"
+    },
+    {
+      "id": "receipt-feynman_I_13_12-202612062",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/feynman_I_13_12-202612062/receipt.json",
+      "role": "historical-evidence",
+      "sha256": "1888ae86eff57c6cafb1ed024e498131fa154fd83fccd3b434abbdd2e3e4d160"
+    },
+    {
+      "id": "receipt-feynman_I_13_12-202612063",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/feynman_I_13_12-202612063/receipt.json",
+      "role": "historical-evidence",
+      "sha256": "f8c3d1cbdf71b47503b2123c662f3bb7892490ef3a1c1b291b0227d2a616075d"
+    },
+    {
+      "id": "receipt-feynman_I_12_11-202612061",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/feynman_I_12_11-202612061/receipt.json",
+      "role": "historical-evidence",
+      "sha256": "f7150a9be98284174ba81390e6857d4f95aa581797e6323feed376696f2b73b0"
+    },
+    {
+      "id": "receipt-feynman_I_12_11-202612062",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/feynman_I_12_11-202612062/receipt.json",
+      "role": "historical-evidence",
+      "sha256": "3979382ffbc9785149451a566951e3979cf394d3f767725a593e64f5add71229"
+    },
+    {
+      "id": "receipt-feynman_I_12_11-202612063",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/feynman_I_12_11-202612063/receipt.json",
+      "role": "historical-evidence",
+      "sha256": "f9c6020e7cd5fff680a094ebdff46407efc85d1f7df047fb239e3433258550c9"
+    },
+    {
+      "id": "receipt-campaign-verifier",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/campaign-verifier/receipt.json",
+      "role": "historical-evidence",
+      "sha256": "e18b92d1b3bfcb25340fb5cc3055370778093e8080843ebfdf796b7d2e7857cc"
+    },
+    {
+      "id": "receipt-campaign-scorer",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/package-r07/runs/campaign-scorer/receipt.json",
+      "role": "historical-evidence",
+      "sha256": "99dc4f3e2545aa57ba9100c9a515c4e3238bb975c774e50cb6e5feb30b0bc36c"
+    },
+    {
+      "id": "capture-protocol-feynman_I_13_12-202612061",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture-protocol.json",
+      "role": "historical-evidence",
+      "sha256": "410e7846fe669b4bf7bd31be02972bf70b8b6c323253018c509befd26319bc8f"
+    },
+    {
+      "id": "capture-records-feynman_I_13_12-202612061",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/captures.jsonl",
+      "role": "historical-evidence",
+      "sha256": "117d6300f06aa75c9043f9217138afc52bfebf1c9feb974822e7870847b6d62f"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-2fc5d352efc8b354",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-2fc5d352efc8b3543bcf3a38a165bc1f7cada948bded9c3cca273f04e5912be8.csv",
+      "role": "historical-evidence",
+      "sha256": "2fc5d352efc8b3543bcf3a38a165bc1f7cada948bded9c3cca273f04e5912be8"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-4ae4026cbab451c8",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-4ae4026cbab451c8eb2581a8b417fac8ab8684b8580109bfc1320d5116c382e9.csv",
+      "role": "historical-evidence",
+      "sha256": "4ae4026cbab451c8eb2581a8b417fac8ab8684b8580109bfc1320d5116c382e9"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-c0820974a8a8ad17",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-c0820974a8a8ad17362889af371429aa25441f7170b2bf70e07496cf261ed7fe.csv",
+      "role": "historical-evidence",
+      "sha256": "c0820974a8a8ad17362889af371429aa25441f7170b2bf70e07496cf261ed7fe"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-eb28a75e90559e32",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-eb28a75e90559e32039e18544d0d0464a12290802f14fc989cd750fee18c9f89.csv",
+      "role": "historical-evidence",
+      "sha256": "eb28a75e90559e32039e18544d0d0464a12290802f14fc989cd750fee18c9f89"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-07452da5dbe4c678",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-07452da5dbe4c678934af462e6681b099226a9978f9326790b4a161a3fe8abc1.csv",
+      "role": "historical-evidence",
+      "sha256": "07452da5dbe4c678934af462e6681b099226a9978f9326790b4a161a3fe8abc1"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-72a47bbd7deaad43",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-72a47bbd7deaad434a08f85b403cf5a7cf65f61866bcd756883b1189ebf126a7.csv",
+      "role": "historical-evidence",
+      "sha256": "72a47bbd7deaad434a08f85b403cf5a7cf65f61866bcd756883b1189ebf126a7"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-7cab070f0b1fa124",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-7cab070f0b1fa124ba3dd76b95e361089c83207086a0c1950b18bdbb368155d8.csv",
+      "role": "historical-evidence",
+      "sha256": "7cab070f0b1fa124ba3dd76b95e361089c83207086a0c1950b18bdbb368155d8"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-fcf73aae0a721044",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-fcf73aae0a721044fa66ba478fbe8c3d796d06d37ea90b60da9e6175f1af7e29.csv",
+      "role": "historical-evidence",
+      "sha256": "fcf73aae0a721044fa66ba478fbe8c3d796d06d37ea90b60da9e6175f1af7e29"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-58442a6c38177a98",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-58442a6c38177a98b635f3c5b0d5bf977ea51f4ce4e12464326ee3666470be7b.csv",
+      "role": "historical-evidence",
+      "sha256": "58442a6c38177a98b635f3c5b0d5bf977ea51f4ce4e12464326ee3666470be7b"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-d2201a42cf058e12",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-d2201a42cf058e12443ea17b50e7600000e862d17afaf210ebd42fd3947d8f0d.csv",
+      "role": "historical-evidence",
+      "sha256": "d2201a42cf058e12443ea17b50e7600000e862d17afaf210ebd42fd3947d8f0d"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-20c74359e3420dd2",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-20c74359e3420dd27e1257e4ca8f06c2863906cbdb10fb0cc09622ebb2373dc2.csv",
+      "role": "historical-evidence",
+      "sha256": "20c74359e3420dd27e1257e4ca8f06c2863906cbdb10fb0cc09622ebb2373dc2"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-f9a7a1c9461ba1ca",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-f9a7a1c9461ba1ca5eab5c63cdc9c7ff76f27afe8618c759982e270061475112.csv",
+      "role": "historical-evidence",
+      "sha256": "f9a7a1c9461ba1ca5eab5c63cdc9c7ff76f27afe8618c759982e270061475112"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-9a3e1e988a7e9974",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-9a3e1e988a7e99748787ad8d05929f91e244e6c1c0cbc15cbb5cbe486207b557.csv",
+      "role": "historical-evidence",
+      "sha256": "9a3e1e988a7e99748787ad8d05929f91e244e6c1c0cbc15cbb5cbe486207b557"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-73f6c5f794c70c09",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-73f6c5f794c70c0961ef741cbf43136ca226ef42c9d9a623c9a0ddf98c820dbb.csv",
+      "role": "historical-evidence",
+      "sha256": "73f6c5f794c70c0961ef741cbf43136ca226ef42c9d9a623c9a0ddf98c820dbb"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-214d98f4206b67c1",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-214d98f4206b67c195433d0889b7f216702db0beafc31b57c771ec70e613c3bc.csv",
+      "role": "historical-evidence",
+      "sha256": "214d98f4206b67c195433d0889b7f216702db0beafc31b57c771ec70e613c3bc"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-76af1b16d90bb6a6",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-76af1b16d90bb6a600d860720bdc19c33aa2e90ee227d7d1c9b784a3e203a68d.csv",
+      "role": "historical-evidence",
+      "sha256": "76af1b16d90bb6a600d860720bdc19c33aa2e90ee227d7d1c9b784a3e203a68d"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-ec1afbd2a2b492cb",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-ec1afbd2a2b492cb41cba3574b580b0fb9806426a9cd133d93ad5049f994663b.csv",
+      "role": "historical-evidence",
+      "sha256": "ec1afbd2a2b492cb41cba3574b580b0fb9806426a9cd133d93ad5049f994663b"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-ef7fd28e9784dcee",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-ef7fd28e9784dceebcf84852f2450abf71942b0dc45f666718003739e17f334b.csv",
+      "role": "historical-evidence",
+      "sha256": "ef7fd28e9784dceebcf84852f2450abf71942b0dc45f666718003739e17f334b"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-7cb51fbec4b06aec",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-7cb51fbec4b06aec0a172b238071804bfb51e9b6b24689badb3ccdefd6826a41.csv",
+      "role": "historical-evidence",
+      "sha256": "7cb51fbec4b06aec0a172b238071804bfb51e9b6b24689badb3ccdefd6826a41"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-e3afb0e77b9b8a6b",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-e3afb0e77b9b8a6b5a16fbad91d5d7b163685dd52f7d4e27f1be63d4b83d9ece.csv",
+      "role": "historical-evidence",
+      "sha256": "e3afb0e77b9b8a6b5a16fbad91d5d7b163685dd52f7d4e27f1be63d4b83d9ece"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-d4c4563876077800",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-d4c4563876077800030b0179217e3ff14198cad985f57cabb1a960e4da2986cd.csv",
+      "role": "historical-evidence",
+      "sha256": "d4c4563876077800030b0179217e3ff14198cad985f57cabb1a960e4da2986cd"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-0dc7ed0ef91025a9",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-0dc7ed0ef91025a98a04026ad56f48077505ad540c0579863babc034f9f670a8.csv",
+      "role": "historical-evidence",
+      "sha256": "0dc7ed0ef91025a98a04026ad56f48077505ad540c0579863babc034f9f670a8"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-dd727740023b816f",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-dd727740023b816ff3987b3cd8ebfa4e708fab0765333b370be91de95b30c4fb.csv",
+      "role": "historical-evidence",
+      "sha256": "dd727740023b816ff3987b3cd8ebfa4e708fab0765333b370be91de95b30c4fb"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-1160703d3a28ee8a",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-1160703d3a28ee8abc2b6dd7f5921415ba8f4003b014fdce9f35911f0eb8a06b.csv",
+      "role": "historical-evidence",
+      "sha256": "1160703d3a28ee8abc2b6dd7f5921415ba8f4003b014fdce9f35911f0eb8a06b"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-8cb51efb9cbff515",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-8cb51efb9cbff515faae6a2dfb55c538d4d448f6851add15317f1b798e46157c.csv",
+      "role": "historical-evidence",
+      "sha256": "8cb51efb9cbff515faae6a2dfb55c538d4d448f6851add15317f1b798e46157c"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-1e01f2ebdaf8432d",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-1e01f2ebdaf8432dad2a95bb90c512926e83ae83cf767c3974faa12f986d002a.csv",
+      "role": "historical-evidence",
+      "sha256": "1e01f2ebdaf8432dad2a95bb90c512926e83ae83cf767c3974faa12f986d002a"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612061-269a422f72143c92",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612061/capture/hall-of-fame-269a422f72143c92f476d315fa150849dff3c12bfe9165065c0be2c6c0a5edcc.csv",
+      "role": "historical-evidence",
+      "sha256": "269a422f72143c92f476d315fa150849dff3c12bfe9165065c0be2c6c0a5edcc"
+    },
+    {
+      "id": "capture-protocol-feynman_I_13_12-202612062",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture-protocol.json",
+      "role": "historical-evidence",
+      "sha256": "5561ef0c04c70d38d5be94b43008e9f0054ac4420628dbe89326b77ac6e6475b"
+    },
+    {
+      "id": "capture-records-feynman_I_13_12-202612062",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/captures.jsonl",
+      "role": "historical-evidence",
+      "sha256": "a080b266f9bfbb7b0956406cf20141138c32508271031d34f7aaefe59c1dd122"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-43a2f7c8576310e4",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-43a2f7c8576310e4d22cea69396d192c9d3b671868b35efd862c1f3b1e66e412.csv",
+      "role": "historical-evidence",
+      "sha256": "43a2f7c8576310e4d22cea69396d192c9d3b671868b35efd862c1f3b1e66e412"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-dde16ee666fde397",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-dde16ee666fde3970a16afc52790c0bafcb8445bca1eded25155d007b6c99938.csv",
+      "role": "historical-evidence",
+      "sha256": "dde16ee666fde3970a16afc52790c0bafcb8445bca1eded25155d007b6c99938"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-c24a35dd73229043",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-c24a35dd732290438b2348fd61a51b06464497be420e0a8b4767f8d37054442b.csv",
+      "role": "historical-evidence",
+      "sha256": "c24a35dd732290438b2348fd61a51b06464497be420e0a8b4767f8d37054442b"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-a4e2e4deed859866",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-a4e2e4deed859866c1259e3ece787ba9b5bd64032f5f63629d84ffea787ee697.csv",
+      "role": "historical-evidence",
+      "sha256": "a4e2e4deed859866c1259e3ece787ba9b5bd64032f5f63629d84ffea787ee697"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-dded0c7e2d301825",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-dded0c7e2d301825be01448cdc7308373ee0c5cd9276f6d30902d571da112d34.csv",
+      "role": "historical-evidence",
+      "sha256": "dded0c7e2d301825be01448cdc7308373ee0c5cd9276f6d30902d571da112d34"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-dfc0d36edd9dcc6a",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-dfc0d36edd9dcc6a9916c513639961a564ccb34337edf42a7a367c9fb95d8f12.csv",
+      "role": "historical-evidence",
+      "sha256": "dfc0d36edd9dcc6a9916c513639961a564ccb34337edf42a7a367c9fb95d8f12"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-4f88f39031020725",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-4f88f3903102072541e891d34c1fd8e13d894cc36c9bee6892b23589a3b75a91.csv",
+      "role": "historical-evidence",
+      "sha256": "4f88f3903102072541e891d34c1fd8e13d894cc36c9bee6892b23589a3b75a91"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-bf4f567f8b3ca0d3",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-bf4f567f8b3ca0d340bdde0a827c8d083a1263df26fdb58ffee5fca8ec0aeee2.csv",
+      "role": "historical-evidence",
+      "sha256": "bf4f567f8b3ca0d340bdde0a827c8d083a1263df26fdb58ffee5fca8ec0aeee2"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-57c2053452c14788",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-57c2053452c1478833926b31e43004b0903f03009b4188600f83b69e0848d143.csv",
+      "role": "historical-evidence",
+      "sha256": "57c2053452c1478833926b31e43004b0903f03009b4188600f83b69e0848d143"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-fa8e516f0f0e2612",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-fa8e516f0f0e26128a7cc98f314aa5fdb237635b8025d96642585de409b99cdf.csv",
+      "role": "historical-evidence",
+      "sha256": "fa8e516f0f0e26128a7cc98f314aa5fdb237635b8025d96642585de409b99cdf"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-a032b3565cba74a0",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-a032b3565cba74a0a74ce14862cb13664de576f3c1a7aba1fa5a00fe0d872841.csv",
+      "role": "historical-evidence",
+      "sha256": "a032b3565cba74a0a74ce14862cb13664de576f3c1a7aba1fa5a00fe0d872841"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-9bc29a0011a0416a",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-9bc29a0011a0416a517f0b91a6f315e495f91c6dccb94e2c221067c227908f44.csv",
+      "role": "historical-evidence",
+      "sha256": "9bc29a0011a0416a517f0b91a6f315e495f91c6dccb94e2c221067c227908f44"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-c30d679aa24abe1e",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-c30d679aa24abe1e20b2ee1b1697beb30488557ca05bf5569ff4308c8b88b344.csv",
+      "role": "historical-evidence",
+      "sha256": "c30d679aa24abe1e20b2ee1b1697beb30488557ca05bf5569ff4308c8b88b344"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-efdbb48b22c2e3b5",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-efdbb48b22c2e3b53e383f76430f076806eeccc3e18fdf50a18580efebd2f5bc.csv",
+      "role": "historical-evidence",
+      "sha256": "efdbb48b22c2e3b53e383f76430f076806eeccc3e18fdf50a18580efebd2f5bc"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-12505887684a17f7",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-12505887684a17f7e4590f7a3c548a7d99247c80a8d5e94224d24dc52791d3dc.csv",
+      "role": "historical-evidence",
+      "sha256": "12505887684a17f7e4590f7a3c548a7d99247c80a8d5e94224d24dc52791d3dc"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-42fb3ce5c0a131e6",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-42fb3ce5c0a131e6c09b824789ad7b4c618b60a1728aedb7e40ac7ef5cee319e.csv",
+      "role": "historical-evidence",
+      "sha256": "42fb3ce5c0a131e6c09b824789ad7b4c618b60a1728aedb7e40ac7ef5cee319e"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-94dc1bfd6b4d17d1",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-94dc1bfd6b4d17d1b9d5b2566c8d083e6c767c04f1c8dbf8e41e934ca720a732.csv",
+      "role": "historical-evidence",
+      "sha256": "94dc1bfd6b4d17d1b9d5b2566c8d083e6c767c04f1c8dbf8e41e934ca720a732"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-1aa6d2ac677701c2",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-1aa6d2ac677701c2e486aa2fd135fe71f619b9d9728243be625723200a9020d3.csv",
+      "role": "historical-evidence",
+      "sha256": "1aa6d2ac677701c2e486aa2fd135fe71f619b9d9728243be625723200a9020d3"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-3439aaf087d2fd89",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-3439aaf087d2fd898eede4d74fe5b8c31204fd6335084194299d0dfc4647867c.csv",
+      "role": "historical-evidence",
+      "sha256": "3439aaf087d2fd898eede4d74fe5b8c31204fd6335084194299d0dfc4647867c"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-989e1f2e04da547e",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-989e1f2e04da547ea8a689d6a1089f551c2875dcfd963432d0ab9335957478a7.csv",
+      "role": "historical-evidence",
+      "sha256": "989e1f2e04da547ea8a689d6a1089f551c2875dcfd963432d0ab9335957478a7"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-b137d28375422c33",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-b137d28375422c330aa8bbd0a646533c3a70a3cca3a0bb8b7df8eb05809e5e9d.csv",
+      "role": "historical-evidence",
+      "sha256": "b137d28375422c330aa8bbd0a646533c3a70a3cca3a0bb8b7df8eb05809e5e9d"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-34a8bf24ea4ae320",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-34a8bf24ea4ae320353b3f0e0ee1ff3700c4949a55fe83b40a5a62dfccb0a1cb.csv",
+      "role": "historical-evidence",
+      "sha256": "34a8bf24ea4ae320353b3f0e0ee1ff3700c4949a55fe83b40a5a62dfccb0a1cb"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-a37dc827af1f672a",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-a37dc827af1f672ab9774e3cba41463225ba89a5b723d42c1090bdc437647a7b.csv",
+      "role": "historical-evidence",
+      "sha256": "a37dc827af1f672ab9774e3cba41463225ba89a5b723d42c1090bdc437647a7b"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612062-1408e061500334a5",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612062/capture/hall-of-fame-1408e061500334a5e48a687e2386c47fe86ffeff97f6002cc2ff3c83ddf23cd4.csv",
+      "role": "historical-evidence",
+      "sha256": "1408e061500334a5e48a687e2386c47fe86ffeff97f6002cc2ff3c83ddf23cd4"
+    },
+    {
+      "id": "capture-protocol-feynman_I_13_12-202612063",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture-protocol.json",
+      "role": "historical-evidence",
+      "sha256": "694a079fa37610ed69bf2574b4374a39d68713729390f4fdcc682337dfa38c42"
+    },
+    {
+      "id": "capture-records-feynman_I_13_12-202612063",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/captures.jsonl",
+      "role": "historical-evidence",
+      "sha256": "8467c6c99e0d7d82b9a09d609bfc6b4db577e1894bda25f85bf062aa67aeee9a"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-c3deb1e60c679c17",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-c3deb1e60c679c17c083dea11883f95a2f534158c8efd35dbdb1e99616a4a956.csv",
+      "role": "historical-evidence",
+      "sha256": "c3deb1e60c679c17c083dea11883f95a2f534158c8efd35dbdb1e99616a4a956"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-21a08e3722547761",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-21a08e37225477615499ef36572b96cd886ded115eab607bbbcd16ffd0bcd74a.csv",
+      "role": "historical-evidence",
+      "sha256": "21a08e37225477615499ef36572b96cd886ded115eab607bbbcd16ffd0bcd74a"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-9cc6c030a53e12d3",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-9cc6c030a53e12d399ac896e8ffcda965d4e49c9cf5a2d34d130497284501597.csv",
+      "role": "historical-evidence",
+      "sha256": "9cc6c030a53e12d399ac896e8ffcda965d4e49c9cf5a2d34d130497284501597"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-901f302c87ed2f16",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-901f302c87ed2f1615c70055e1dac179e859df4b9056533fdcae95f59a0d2095.csv",
+      "role": "historical-evidence",
+      "sha256": "901f302c87ed2f1615c70055e1dac179e859df4b9056533fdcae95f59a0d2095"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-fe52411544da78de",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-fe52411544da78defaf8a3f4e135b331180e7db1389079c17f5c484571c96cfb.csv",
+      "role": "historical-evidence",
+      "sha256": "fe52411544da78defaf8a3f4e135b331180e7db1389079c17f5c484571c96cfb"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-ab64ac308b891188",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-ab64ac308b891188b33d014bbb53d255c27b01b39d40d33d7f177b5a40d38e25.csv",
+      "role": "historical-evidence",
+      "sha256": "ab64ac308b891188b33d014bbb53d255c27b01b39d40d33d7f177b5a40d38e25"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-5bf92351be45c85e",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-5bf92351be45c85e8cc30adaf11443564d0e6ec349c2e42f45f11927707d75f4.csv",
+      "role": "historical-evidence",
+      "sha256": "5bf92351be45c85e8cc30adaf11443564d0e6ec349c2e42f45f11927707d75f4"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-49aa215cc68c7fae",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-49aa215cc68c7fae87d1dc7aef285dfb40ce6faf385bcedfa3cd6fec832698fe.csv",
+      "role": "historical-evidence",
+      "sha256": "49aa215cc68c7fae87d1dc7aef285dfb40ce6faf385bcedfa3cd6fec832698fe"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-1a1e3223432260a9",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-1a1e3223432260a940cbba87144015b24fd4c76b4b1c40b4f972e5238fda89e0.csv",
+      "role": "historical-evidence",
+      "sha256": "1a1e3223432260a940cbba87144015b24fd4c76b4b1c40b4f972e5238fda89e0"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-f60d19a306ac67f3",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-f60d19a306ac67f33b54dbb9fc0c3c2c51f22175d60780212e427d0bce6e2299.csv",
+      "role": "historical-evidence",
+      "sha256": "f60d19a306ac67f33b54dbb9fc0c3c2c51f22175d60780212e427d0bce6e2299"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-8361147f26afbd1f",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-8361147f26afbd1f7ac71a4162869600967abf6adf0507d62210283822d09fa1.csv",
+      "role": "historical-evidence",
+      "sha256": "8361147f26afbd1f7ac71a4162869600967abf6adf0507d62210283822d09fa1"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-8e8181847f17d7c8",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-8e8181847f17d7c8e318af7b437f260b9147d6f5981af8d533b5b2c84ea432de.csv",
+      "role": "historical-evidence",
+      "sha256": "8e8181847f17d7c8e318af7b437f260b9147d6f5981af8d533b5b2c84ea432de"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-517a666671195c02",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-517a666671195c02a13427087f41ca853174953e182840c4adbc7e6249336ab3.csv",
+      "role": "historical-evidence",
+      "sha256": "517a666671195c02a13427087f41ca853174953e182840c4adbc7e6249336ab3"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-2f743bb3b4ad3321",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-2f743bb3b4ad33215638cdbdecf462590053c21e57addac19c9214da50cd352a.csv",
+      "role": "historical-evidence",
+      "sha256": "2f743bb3b4ad33215638cdbdecf462590053c21e57addac19c9214da50cd352a"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-b08b0e87064ed81f",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-b08b0e87064ed81f7b0397cce9670df8611dc534a725c68840edd0cf5626a0cb.csv",
+      "role": "historical-evidence",
+      "sha256": "b08b0e87064ed81f7b0397cce9670df8611dc534a725c68840edd0cf5626a0cb"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-9455f0a17e40c6cc",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-9455f0a17e40c6cc584681fdf62fb9ae5e3f1621f88c41ac24242e71c5ff7468.csv",
+      "role": "historical-evidence",
+      "sha256": "9455f0a17e40c6cc584681fdf62fb9ae5e3f1621f88c41ac24242e71c5ff7468"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-712a6cccdb651d18",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-712a6cccdb651d1846431063d71ccfe0c7b03ae457247d99009d6d1252dd2b31.csv",
+      "role": "historical-evidence",
+      "sha256": "712a6cccdb651d1846431063d71ccfe0c7b03ae457247d99009d6d1252dd2b31"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-707a030bfa96f647",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-707a030bfa96f6477c6cdd1b07de30ff99b2a34697c641a87769e8722bf0a297.csv",
+      "role": "historical-evidence",
+      "sha256": "707a030bfa96f6477c6cdd1b07de30ff99b2a34697c641a87769e8722bf0a297"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-67b2055e0e46e1dd",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-67b2055e0e46e1dda2ad24b8ad327c8c140dcc716cbd583b59d4b68d5da66e5d.csv",
+      "role": "historical-evidence",
+      "sha256": "67b2055e0e46e1dda2ad24b8ad327c8c140dcc716cbd583b59d4b68d5da66e5d"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-bb2d29aebb2720ca",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-bb2d29aebb2720ca7246c397716d0a6e10f5746ab209593ccc3cd98df055e132.csv",
+      "role": "historical-evidence",
+      "sha256": "bb2d29aebb2720ca7246c397716d0a6e10f5746ab209593ccc3cd98df055e132"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-484f90bf76d5f4a8",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-484f90bf76d5f4a8076ff243e6563fdb08617d980ae9bc980308b3f4f41ce28c.csv",
+      "role": "historical-evidence",
+      "sha256": "484f90bf76d5f4a8076ff243e6563fdb08617d980ae9bc980308b3f4f41ce28c"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-bf9716406bc9d398",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-bf9716406bc9d398286df91463e09e08d7a8573001a28944d0b2055a67882322.csv",
+      "role": "historical-evidence",
+      "sha256": "bf9716406bc9d398286df91463e09e08d7a8573001a28944d0b2055a67882322"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-62680e57031a8885",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-62680e57031a8885b2de8f12ca573edf8153197f79de257eff6618529ca167e7.csv",
+      "role": "historical-evidence",
+      "sha256": "62680e57031a8885b2de8f12ca573edf8153197f79de257eff6618529ca167e7"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-9850124b8d4dcb77",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-9850124b8d4dcb7781d7ff85dd611ba694684490f459afe91c8242f99e22eee2.csv",
+      "role": "historical-evidence",
+      "sha256": "9850124b8d4dcb7781d7ff85dd611ba694684490f459afe91c8242f99e22eee2"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-0c20105111d24def",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-0c20105111d24def2b361e9897e037682d4530f92efeed3e923f20ce8d518c20.csv",
+      "role": "historical-evidence",
+      "sha256": "0c20105111d24def2b361e9897e037682d4530f92efeed3e923f20ce8d518c20"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-d80e5aaaf3c7d463",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-d80e5aaaf3c7d463bc700d4ba381b1cabcef08c29733b866d51156f2397a8fa2.csv",
+      "role": "historical-evidence",
+      "sha256": "d80e5aaaf3c7d463bc700d4ba381b1cabcef08c29733b866d51156f2397a8fa2"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-c67d411583166b29",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-c67d411583166b29518a774b52d92a0db7a8c900312c4ca4ed93ba7d59b30789.csv",
+      "role": "historical-evidence",
+      "sha256": "c67d411583166b29518a774b52d92a0db7a8c900312c4ca4ed93ba7d59b30789"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-cbd06122e06307b7",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-cbd06122e06307b736d0737c1afd4d001011e5c19975b41338e1bf79a1eb2db5.csv",
+      "role": "historical-evidence",
+      "sha256": "cbd06122e06307b736d0737c1afd4d001011e5c19975b41338e1bf79a1eb2db5"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-ddc2a5d955bc764d",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-ddc2a5d955bc764dc5393c0164f35f42c79c848c11bbb8b7b18fdccfc18bb1eb.csv",
+      "role": "historical-evidence",
+      "sha256": "ddc2a5d955bc764dc5393c0164f35f42c79c848c11bbb8b7b18fdccfc18bb1eb"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-7eedd48584573182",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-7eedd485845731821add091a2af49dc8c0ddc46e93a4239d3830a452085666a2.csv",
+      "role": "historical-evidence",
+      "sha256": "7eedd485845731821add091a2af49dc8c0ddc46e93a4239d3830a452085666a2"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-91b103e37dc0f42a",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-91b103e37dc0f42a08fbd028b6eadd766ca099ffee16a0d3b21d84861f15f32c.csv",
+      "role": "historical-evidence",
+      "sha256": "91b103e37dc0f42a08fbd028b6eadd766ca099ffee16a0d3b21d84861f15f32c"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-09e3260b32e80da4",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-09e3260b32e80da48287dc4ad4c7fdf2e63deb42312dabb3650c27089d219d50.csv",
+      "role": "historical-evidence",
+      "sha256": "09e3260b32e80da48287dc4ad4c7fdf2e63deb42312dabb3650c27089d219d50"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-7f108766802caeaa",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-7f108766802caeaa1dcddfc76afbe6fb72eaefda2738cbf889fd28d67fa4e47a.csv",
+      "role": "historical-evidence",
+      "sha256": "7f108766802caeaa1dcddfc76afbe6fb72eaefda2738cbf889fd28d67fa4e47a"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-912e05ce7b0439b0",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-912e05ce7b0439b05f20e9c27a343e7473f90222e338fcc94ae60ecf0090ebe3.csv",
+      "role": "historical-evidence",
+      "sha256": "912e05ce7b0439b05f20e9c27a343e7473f90222e338fcc94ae60ecf0090ebe3"
+    },
+    {
+      "id": "hof-feynman_I_13_12-202612063-afff7bcc5a026235",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_13_12-202612063/capture/hall-of-fame-afff7bcc5a02623564745a2366a76aab7d0d1b3de30a67ddd34a44d999dc726f.csv",
+      "role": "historical-evidence",
+      "sha256": "afff7bcc5a02623564745a2366a76aab7d0d1b3de30a67ddd34a44d999dc726f"
+    },
+    {
+      "id": "capture-protocol-feynman_I_12_11-202612061",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture-protocol.json",
+      "role": "historical-evidence",
+      "sha256": "75fd1791e1244715c5576d3ce07221026311a03b2a44af99c4ff3f6c68f87d52"
+    },
+    {
+      "id": "capture-records-feynman_I_12_11-202612061",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/captures.jsonl",
+      "role": "historical-evidence",
+      "sha256": "3f248d8a3c6f9a303de36b198757ee1eb1e549f6a351ab36fa4000760a0ace5e"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-6bde87836e814734",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-6bde87836e814734bbbc0a53f53265664c9a3d3d7c24e3b488a358b97b7dc609.csv",
+      "role": "historical-evidence",
+      "sha256": "6bde87836e814734bbbc0a53f53265664c9a3d3d7c24e3b488a358b97b7dc609"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-eb569af68d7d7d92",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-eb569af68d7d7d928bb85168638b0e5e74c392b8da87bafa79cb180b81d3e771.csv",
+      "role": "historical-evidence",
+      "sha256": "eb569af68d7d7d928bb85168638b0e5e74c392b8da87bafa79cb180b81d3e771"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-a94a231349d5f989",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-a94a231349d5f9890c13f521f89f782d833f546bbb98ae9609833f7153807480.csv",
+      "role": "historical-evidence",
+      "sha256": "a94a231349d5f9890c13f521f89f782d833f546bbb98ae9609833f7153807480"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-9646007cddbe1b12",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-9646007cddbe1b12041161753020c2e117e7197d5633348e064424e376d85884.csv",
+      "role": "historical-evidence",
+      "sha256": "9646007cddbe1b12041161753020c2e117e7197d5633348e064424e376d85884"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-87e1a5a0edc3af39",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-87e1a5a0edc3af39a22bb8f89b436fc69387f86efa04d4d81a4df36ce92e8ba1.csv",
+      "role": "historical-evidence",
+      "sha256": "87e1a5a0edc3af39a22bb8f89b436fc69387f86efa04d4d81a4df36ce92e8ba1"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-9ab24c8edda76f96",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-9ab24c8edda76f965c2d29ecbfc2ea33615a60f95359be46a656c1cffab93ed6.csv",
+      "role": "historical-evidence",
+      "sha256": "9ab24c8edda76f965c2d29ecbfc2ea33615a60f95359be46a656c1cffab93ed6"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-b8db0cb856245946",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-b8db0cb85624594605a2da82a7fbaa8fbbf1481dba6676c05900d68faf3c23e0.csv",
+      "role": "historical-evidence",
+      "sha256": "b8db0cb85624594605a2da82a7fbaa8fbbf1481dba6676c05900d68faf3c23e0"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-1137d65023467241",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-1137d65023467241d04888e2195978e2d84b24f2b0dc28c68bf909b4f8e1822e.csv",
+      "role": "historical-evidence",
+      "sha256": "1137d65023467241d04888e2195978e2d84b24f2b0dc28c68bf909b4f8e1822e"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-0376ebd979afa4f7",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-0376ebd979afa4f73267dca17a5f701d7310637318feae5737515049a9fa5da4.csv",
+      "role": "historical-evidence",
+      "sha256": "0376ebd979afa4f73267dca17a5f701d7310637318feae5737515049a9fa5da4"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-9b8521d5942405ea",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-9b8521d5942405ea25479b92e0a2297dfbd9ce33e0be57feb30c7d54c12f835e.csv",
+      "role": "historical-evidence",
+      "sha256": "9b8521d5942405ea25479b92e0a2297dfbd9ce33e0be57feb30c7d54c12f835e"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-c1aca6b444229cff",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-c1aca6b444229cffd99134108ffd20dc49fc2a6a8001d5fd9f44441154e938da.csv",
+      "role": "historical-evidence",
+      "sha256": "c1aca6b444229cffd99134108ffd20dc49fc2a6a8001d5fd9f44441154e938da"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-922436d73e4e4306",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-922436d73e4e430663b8c4f1577eca7668ea19a95d6f8dc3c4cd083754116e01.csv",
+      "role": "historical-evidence",
+      "sha256": "922436d73e4e430663b8c4f1577eca7668ea19a95d6f8dc3c4cd083754116e01"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-2a98ff770463248d",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-2a98ff770463248d55fb85dcbbf76f0f5e71cc9edd2b612b62513a8d0ebf323a.csv",
+      "role": "historical-evidence",
+      "sha256": "2a98ff770463248d55fb85dcbbf76f0f5e71cc9edd2b612b62513a8d0ebf323a"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-5f81cf2d6418b61b",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-5f81cf2d6418b61bbb06b3d8a82b1bdc57935afb9580c07f622a8928f14a7032.csv",
+      "role": "historical-evidence",
+      "sha256": "5f81cf2d6418b61bbb06b3d8a82b1bdc57935afb9580c07f622a8928f14a7032"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-4b820f4fb19fa7b5",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-4b820f4fb19fa7b57c7ee48d30b9ed45481d0a6808accaf0a1268a2d1c6a9e1b.csv",
+      "role": "historical-evidence",
+      "sha256": "4b820f4fb19fa7b57c7ee48d30b9ed45481d0a6808accaf0a1268a2d1c6a9e1b"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-a1205ed63f506489",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-a1205ed63f5064895a0a2f2ec36c7ac4a3179b25e0d310e1ed766a8088b0bb74.csv",
+      "role": "historical-evidence",
+      "sha256": "a1205ed63f5064895a0a2f2ec36c7ac4a3179b25e0d310e1ed766a8088b0bb74"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-a4306292f1f17906",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-a4306292f1f17906b5055368396d8385e0d5233ed5731803f7537ef5679aa24d.csv",
+      "role": "historical-evidence",
+      "sha256": "a4306292f1f17906b5055368396d8385e0d5233ed5731803f7537ef5679aa24d"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-3935b5b1a5c349ac",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-3935b5b1a5c349ac6c9aceaa918a8ab2de2e6c541de125f178b52ccf56be37ca.csv",
+      "role": "historical-evidence",
+      "sha256": "3935b5b1a5c349ac6c9aceaa918a8ab2de2e6c541de125f178b52ccf56be37ca"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-e242a604012e6bc3",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-e242a604012e6bc3f672e907b81001b79bbd618c9490be69e8d34257a393d649.csv",
+      "role": "historical-evidence",
+      "sha256": "e242a604012e6bc3f672e907b81001b79bbd618c9490be69e8d34257a393d649"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-447916d3136a3c4e",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-447916d3136a3c4ede99f1098164536e4b38ad6e45f8e2a67907bce306e6e2dc.csv",
+      "role": "historical-evidence",
+      "sha256": "447916d3136a3c4ede99f1098164536e4b38ad6e45f8e2a67907bce306e6e2dc"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-5f344f9b791ccc25",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-5f344f9b791ccc25c1d17f838026ff2a49394e0bebe79508f008c6cac61f5753.csv",
+      "role": "historical-evidence",
+      "sha256": "5f344f9b791ccc25c1d17f838026ff2a49394e0bebe79508f008c6cac61f5753"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-721048299f147874",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-721048299f1478749116f2e272f7f484759fc72a02e6f9045ab0b240eca22f02.csv",
+      "role": "historical-evidence",
+      "sha256": "721048299f1478749116f2e272f7f484759fc72a02e6f9045ab0b240eca22f02"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-87c86bebccc2b71f",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-87c86bebccc2b71f79cf10745652d5b666199daf7b5864f65e18bf296bf9d03f.csv",
+      "role": "historical-evidence",
+      "sha256": "87c86bebccc2b71f79cf10745652d5b666199daf7b5864f65e18bf296bf9d03f"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-f31633882c8a961a",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-f31633882c8a961a408fda20f785c30b2d08f0737b3f7543f1ba5d99d26e37a4.csv",
+      "role": "historical-evidence",
+      "sha256": "f31633882c8a961a408fda20f785c30b2d08f0737b3f7543f1ba5d99d26e37a4"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-9abfc5e0a99cea2a",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-9abfc5e0a99cea2a75172a63c30c3c00eed9f1c75e2d42e15b729355a6c9bef7.csv",
+      "role": "historical-evidence",
+      "sha256": "9abfc5e0a99cea2a75172a63c30c3c00eed9f1c75e2d42e15b729355a6c9bef7"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612061-0200e89942d3ed92",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612061/capture/hall-of-fame-0200e89942d3ed92e48987b060f67f4fecca1631207b35060d397bb4342888db.csv",
+      "role": "historical-evidence",
+      "sha256": "0200e89942d3ed92e48987b060f67f4fecca1631207b35060d397bb4342888db"
+    },
+    {
+      "id": "capture-protocol-feynman_I_12_11-202612062",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture-protocol.json",
+      "role": "historical-evidence",
+      "sha256": "3feaf69db5c40991e261d2ee860bfe3822219ffc200f77026737deef034b3431"
+    },
+    {
+      "id": "capture-records-feynman_I_12_11-202612062",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/captures.jsonl",
+      "role": "historical-evidence",
+      "sha256": "3d136b5b4d1ce2f8f6f72a859b20de1ab509e7f3f2dec73dbf4a9a95d6aea0b8"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-8b19d57fcc71ad86",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-8b19d57fcc71ad86067ae9b9756fd5930377252c500d2495a462bab9cba34754.csv",
+      "role": "historical-evidence",
+      "sha256": "8b19d57fcc71ad86067ae9b9756fd5930377252c500d2495a462bab9cba34754"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-a71dd69cac8aedd1",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-a71dd69cac8aedd16f29c99d9faa532880737f330205279d478fd9d2cf7fd5ba.csv",
+      "role": "historical-evidence",
+      "sha256": "a71dd69cac8aedd16f29c99d9faa532880737f330205279d478fd9d2cf7fd5ba"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-aea20792c1cca03b",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-aea20792c1cca03b140ee6f7ce7e0056d36fd1ba0e021f7fd5e754056b3546dc.csv",
+      "role": "historical-evidence",
+      "sha256": "aea20792c1cca03b140ee6f7ce7e0056d36fd1ba0e021f7fd5e754056b3546dc"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-873b537600a0aa48",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-873b537600a0aa484996a5505558eb86842ec2d4a21486589c69964fb47e3080.csv",
+      "role": "historical-evidence",
+      "sha256": "873b537600a0aa484996a5505558eb86842ec2d4a21486589c69964fb47e3080"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-dbb8d7bd79bbaeb5",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-dbb8d7bd79bbaeb51bc659a6854a249f180104b4334306a8901daca8cc124050.csv",
+      "role": "historical-evidence",
+      "sha256": "dbb8d7bd79bbaeb51bc659a6854a249f180104b4334306a8901daca8cc124050"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-3b2077aeeaed90d1",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-3b2077aeeaed90d196c8934ecd5eab98d0153838497cc616ad2fc9ae1a5bf850.csv",
+      "role": "historical-evidence",
+      "sha256": "3b2077aeeaed90d196c8934ecd5eab98d0153838497cc616ad2fc9ae1a5bf850"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-cd29652b9ed2761b",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-cd29652b9ed2761b56b6c822cf63b08e4533f59f30f59c3b5e7970fb50d10716.csv",
+      "role": "historical-evidence",
+      "sha256": "cd29652b9ed2761b56b6c822cf63b08e4533f59f30f59c3b5e7970fb50d10716"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-6096e81a5b78eb4b",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-6096e81a5b78eb4b2fab7dc25aae56d33b9d404653d7729bb2258f2a95b763d1.csv",
+      "role": "historical-evidence",
+      "sha256": "6096e81a5b78eb4b2fab7dc25aae56d33b9d404653d7729bb2258f2a95b763d1"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-4169dadd2ae7f834",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-4169dadd2ae7f834fefcd60d792fc43d6dbecb383521b0ec70ee74880f4ce147.csv",
+      "role": "historical-evidence",
+      "sha256": "4169dadd2ae7f834fefcd60d792fc43d6dbecb383521b0ec70ee74880f4ce147"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-8b59a390fcc7e3d8",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-8b59a390fcc7e3d8c777438dbe9e66d96a007a3a35b3871bb2e31d0d7ae27f90.csv",
+      "role": "historical-evidence",
+      "sha256": "8b59a390fcc7e3d8c777438dbe9e66d96a007a3a35b3871bb2e31d0d7ae27f90"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-e7bc4f82ca626f8c",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-e7bc4f82ca626f8c6fbcf5832772a4ae564bd55e9c7cbb1c76c2b53068a282be.csv",
+      "role": "historical-evidence",
+      "sha256": "e7bc4f82ca626f8c6fbcf5832772a4ae564bd55e9c7cbb1c76c2b53068a282be"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-71818d3dcd40068e",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-71818d3dcd40068e41ce066c5bf0170c281313d291559d4d07dd02f6e35decd0.csv",
+      "role": "historical-evidence",
+      "sha256": "71818d3dcd40068e41ce066c5bf0170c281313d291559d4d07dd02f6e35decd0"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-cb542bcc83497be3",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-cb542bcc83497be3b1d833263d0a03a47518b8710c66e580d74f4fd7c7041f57.csv",
+      "role": "historical-evidence",
+      "sha256": "cb542bcc83497be3b1d833263d0a03a47518b8710c66e580d74f4fd7c7041f57"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-fb01fe1942a406bb",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-fb01fe1942a406bbe1b130ed98404bf22efe9067c82e4c00b49211f96f53b53e.csv",
+      "role": "historical-evidence",
+      "sha256": "fb01fe1942a406bbe1b130ed98404bf22efe9067c82e4c00b49211f96f53b53e"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-1304ba0fbe4cf0b8",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-1304ba0fbe4cf0b800d5094e0634dcbb26fcade8d94c2a2293d8859694e7152a.csv",
+      "role": "historical-evidence",
+      "sha256": "1304ba0fbe4cf0b800d5094e0634dcbb26fcade8d94c2a2293d8859694e7152a"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-4b9f0cd77dd4ec86",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-4b9f0cd77dd4ec86b9af5de1f5a9c414c3b45912213773ede4de794ec4b8e2a0.csv",
+      "role": "historical-evidence",
+      "sha256": "4b9f0cd77dd4ec86b9af5de1f5a9c414c3b45912213773ede4de794ec4b8e2a0"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-0973a9c8d6536ed4",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-0973a9c8d6536ed497cf637cc22b4d1d5a1059b252c2045c6e11b278f8e82386.csv",
+      "role": "historical-evidence",
+      "sha256": "0973a9c8d6536ed497cf637cc22b4d1d5a1059b252c2045c6e11b278f8e82386"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-c06d669f57f8b549",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-c06d669f57f8b5499d2af221eaf1ebe2331d2bb609ea632e6f8f97819572221a.csv",
+      "role": "historical-evidence",
+      "sha256": "c06d669f57f8b5499d2af221eaf1ebe2331d2bb609ea632e6f8f97819572221a"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-890d8be71aa3792e",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-890d8be71aa3792e1986cfe86dbfc64bef6a40c729dd2af4f686b4227cb00f10.csv",
+      "role": "historical-evidence",
+      "sha256": "890d8be71aa3792e1986cfe86dbfc64bef6a40c729dd2af4f686b4227cb00f10"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-c97dfe1360becd9d",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-c97dfe1360becd9d651c506ebd15d7f768d32e593df957741f13f0e6e3850f51.csv",
+      "role": "historical-evidence",
+      "sha256": "c97dfe1360becd9d651c506ebd15d7f768d32e593df957741f13f0e6e3850f51"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-47f3312a224147ba",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-47f3312a224147ba9f3c3ec168e807589d05b55b2eac9e7e0a7e10b961d50de2.csv",
+      "role": "historical-evidence",
+      "sha256": "47f3312a224147ba9f3c3ec168e807589d05b55b2eac9e7e0a7e10b961d50de2"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-61570f1f697aece4",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-61570f1f697aece45390b962ebee1bbbcecad5dd91fed84eb8dfc06a817117de.csv",
+      "role": "historical-evidence",
+      "sha256": "61570f1f697aece45390b962ebee1bbbcecad5dd91fed84eb8dfc06a817117de"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612062-5a5aebca338a7df1",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612062/capture/hall-of-fame-5a5aebca338a7df1863d460f7794d232234fbf2645411e7c02b10406bfcbc0e8.csv",
+      "role": "historical-evidence",
+      "sha256": "5a5aebca338a7df1863d460f7794d232234fbf2645411e7c02b10406bfcbc0e8"
+    },
+    {
+      "id": "capture-protocol-feynman_I_12_11-202612063",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture-protocol.json",
+      "role": "historical-evidence",
+      "sha256": "81abbe0cde4967b7d8eaae0a144a94d5e3afcf66f812e8583e6a4d5feceb362e"
+    },
+    {
+      "id": "capture-records-feynman_I_12_11-202612063",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/captures.jsonl",
+      "role": "historical-evidence",
+      "sha256": "c31a65ef287e95ca366296d12ba21eac9ad4f5a5928e5f52018af77e0999aae9"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-dd106f6436e767af",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-dd106f6436e767aff20526943620ba47da473396f87e7393a2b144930a9625c9.csv",
+      "role": "historical-evidence",
+      "sha256": "dd106f6436e767aff20526943620ba47da473396f87e7393a2b144930a9625c9"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-51e675ce376058ef",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-51e675ce376058ef3cb0a9f337210e640f89fbeaced70d1ef4acf4f2c71f4c1a.csv",
+      "role": "historical-evidence",
+      "sha256": "51e675ce376058ef3cb0a9f337210e640f89fbeaced70d1ef4acf4f2c71f4c1a"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-eee3431c92382442",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-eee3431c9238244291fef6d997210f8b9fb4403742357052c893317850ba3867.csv",
+      "role": "historical-evidence",
+      "sha256": "eee3431c9238244291fef6d997210f8b9fb4403742357052c893317850ba3867"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-804a46523aed14e0",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-804a46523aed14e04eec19563c51022ee084498bbd89b4d581451f1f6f13629e.csv",
+      "role": "historical-evidence",
+      "sha256": "804a46523aed14e04eec19563c51022ee084498bbd89b4d581451f1f6f13629e"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-db47386d83a42771",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-db47386d83a42771f45ae99e6ecec6070085de913bad62383801c5ed221197b8.csv",
+      "role": "historical-evidence",
+      "sha256": "db47386d83a42771f45ae99e6ecec6070085de913bad62383801c5ed221197b8"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-826686e78964fb5f",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-826686e78964fb5f65048aa56421b9acc4dc011e7b59e778971759797d1c5890.csv",
+      "role": "historical-evidence",
+      "sha256": "826686e78964fb5f65048aa56421b9acc4dc011e7b59e778971759797d1c5890"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-3f231afc2a6a44a5",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-3f231afc2a6a44a53f90a921356594f833c874890a41c07bbaa0c09f72b81b30.csv",
+      "role": "historical-evidence",
+      "sha256": "3f231afc2a6a44a53f90a921356594f833c874890a41c07bbaa0c09f72b81b30"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-844b40b43a233743",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-844b40b43a2337438ebb611bb31a829d5e026f8ad164e4271812e04ed390054c.csv",
+      "role": "historical-evidence",
+      "sha256": "844b40b43a2337438ebb611bb31a829d5e026f8ad164e4271812e04ed390054c"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-2ea9d89cd897422a",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-2ea9d89cd897422ae079dbfced0f638d07f34d3cb62738ed3a03ac084f1ddcc0.csv",
+      "role": "historical-evidence",
+      "sha256": "2ea9d89cd897422ae079dbfced0f638d07f34d3cb62738ed3a03ac084f1ddcc0"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-3ce8c313a95b1481",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-3ce8c313a95b148191fbebcfad1fe5ea867fa5113d1275ed31fb1a7fa1b0fb07.csv",
+      "role": "historical-evidence",
+      "sha256": "3ce8c313a95b148191fbebcfad1fe5ea867fa5113d1275ed31fb1a7fa1b0fb07"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-5150f82288386986",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-5150f82288386986b3b19614246f7d1d79112555eb16ac2252daab59c88c7007.csv",
+      "role": "historical-evidence",
+      "sha256": "5150f82288386986b3b19614246f7d1d79112555eb16ac2252daab59c88c7007"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-ac794efa082f2be2",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-ac794efa082f2be25b3a943ba6011a21827a8915e02a015b539a888e8bfd9119.csv",
+      "role": "historical-evidence",
+      "sha256": "ac794efa082f2be25b3a943ba6011a21827a8915e02a015b539a888e8bfd9119"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-7e336c82528ce967",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-7e336c82528ce967ee30be8e5502f904cc0048f38aae32b90d16694ab7cd57e2.csv",
+      "role": "historical-evidence",
+      "sha256": "7e336c82528ce967ee30be8e5502f904cc0048f38aae32b90d16694ab7cd57e2"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-94d31f62cb9b9cef",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-94d31f62cb9b9cef448559227a103a4ddcc2a66283760f4732c0be547cd3e448.csv",
+      "role": "historical-evidence",
+      "sha256": "94d31f62cb9b9cef448559227a103a4ddcc2a66283760f4732c0be547cd3e448"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-0e815cfc864bdcca",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-0e815cfc864bdccab7496508f8bd7a045c65b84e31743e5b3e672480ae8c7154.csv",
+      "role": "historical-evidence",
+      "sha256": "0e815cfc864bdccab7496508f8bd7a045c65b84e31743e5b3e672480ae8c7154"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-5514b4b6720b90ff",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-5514b4b6720b90ff1eea8173537725886bd9145cc056764914086a2fbcbde0fd.csv",
+      "role": "historical-evidence",
+      "sha256": "5514b4b6720b90ff1eea8173537725886bd9145cc056764914086a2fbcbde0fd"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-d8dd3ba46ca982f2",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-d8dd3ba46ca982f23a0f9a6a5aeb3e572ee1dfaa6a972e0395e1a414a36108e3.csv",
+      "role": "historical-evidence",
+      "sha256": "d8dd3ba46ca982f23a0f9a6a5aeb3e572ee1dfaa6a972e0395e1a414a36108e3"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-3cd026479be43c5b",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-3cd026479be43c5b91587444d9bbb8184ce5acbfcabacd096fbe29e435e78384.csv",
+      "role": "historical-evidence",
+      "sha256": "3cd026479be43c5b91587444d9bbb8184ce5acbfcabacd096fbe29e435e78384"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-ff50347037273659",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-ff50347037273659d41a80898589e5d6c037d66327288f7e30df2ad7768400ec.csv",
+      "role": "historical-evidence",
+      "sha256": "ff50347037273659d41a80898589e5d6c037d66327288f7e30df2ad7768400ec"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-065271641834dbbf",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-065271641834dbbf24787e73158b46c5779af827e6dace235e58906e5dfb47fe.csv",
+      "role": "historical-evidence",
+      "sha256": "065271641834dbbf24787e73158b46c5779af827e6dace235e58906e5dfb47fe"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-91f40d932a0ee7bf",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-91f40d932a0ee7bf8e47107154ce80c8abbe5540a2a831646b154e095d634c22.csv",
+      "role": "historical-evidence",
+      "sha256": "91f40d932a0ee7bf8e47107154ce80c8abbe5540a2a831646b154e095d634c22"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-ea54ed31831a5b5d",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-ea54ed31831a5b5d3519b5b19a3469fade093ae5531c0fd8b62fea0702d004f1.csv",
+      "role": "historical-evidence",
+      "sha256": "ea54ed31831a5b5d3519b5b19a3469fade093ae5531c0fd8b62fea0702d004f1"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-5f790108fb217619",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-5f790108fb21761939cc8a67b9f3d659b61934cccab51f0eba1af73a95b12aad.csv",
+      "role": "historical-evidence",
+      "sha256": "5f790108fb21761939cc8a67b9f3d659b61934cccab51f0eba1af73a95b12aad"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-db8e1ea09bfd4f46",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-db8e1ea09bfd4f4660c3a54887a902a398992cff6d73b623f5f5c234d3e2e39e.csv",
+      "role": "historical-evidence",
+      "sha256": "db8e1ea09bfd4f4660c3a54887a902a398992cff6d73b623f5f5c234d3e2e39e"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-2b9bbcd96b107427",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-2b9bbcd96b10742794d2eb8a6d4a8086991c8b34630f9b5af3128821b451e4ec.csv",
+      "role": "historical-evidence",
+      "sha256": "2b9bbcd96b10742794d2eb8a6d4a8086991c8b34630f9b5af3128821b451e4ec"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-53699c65ed610179",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-53699c65ed610179f866814d17a72de3771ada9698b5866740f4856522a1fd96.csv",
+      "role": "historical-evidence",
+      "sha256": "53699c65ed610179f866814d17a72de3771ada9698b5866740f4856522a1fd96"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-f9f9d598592812dc",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-f9f9d598592812dc906108df913d2958f764331cc9e476f6f508df15e0c65387.csv",
+      "role": "historical-evidence",
+      "sha256": "f9f9d598592812dc906108df913d2958f764331cc9e476f6f508df15e0c65387"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-191a1ea89cc3d258",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-191a1ea89cc3d25842b02c82e2f344c96743648b07fe59abc30a9e2119dd3a37.csv",
+      "role": "historical-evidence",
+      "sha256": "191a1ea89cc3d25842b02c82e2f344c96743648b07fe59abc30a9e2119dd3a37"
+    },
+    {
+      "id": "hof-feynman_I_12_11-202612063-ed30377e59c1a5f8",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/raw/feynman_I_12_11-202612063/capture/hall-of-fame-ed30377e59c1a5f84a17d71ed2ef0271bba348c4a771a714aa6a240023bfdbf6.csv",
+      "role": "historical-evidence",
+      "sha256": "ed30377e59c1a5f84a17d71ed2ef0271bba348c4a771a714aa6a240023bfdbf6"
+    },
+    {
+      "id": "r08-assessment-program",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_08/outputs/package-assessment-r08/program.json",
+      "role": "historical-evidence",
+      "sha256": "4a5ee105ceb21a75334e75133fcf654f15be1c1c32c89af97276e6c872038cae"
+    },
+    {
+      "id": "r08-assessment-marker",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_08/outputs/package-assessment-r08/PROGRAM.sha256",
+      "role": "historical-evidence",
+      "sha256": "5e725af498485ba3e667ecd4e3bcc31634b3acd34eb93a9dbb31287ef4af318c"
+    },
+    {
+      "id": "r08-assessment-accounting-baseline",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_08/ACCOUNTING_BASELINE.json",
+      "role": "historical-evidence",
+      "sha256": "673676c699b5f05284173d3b2020c82f4b6287079f48db100f1c4ad9cee5dd2b"
+    },
+    {
+      "id": "r08-assessment-ledger-state",
+      "path": "/home/karlphillip/.local/state/genetik/research-process-ledgers/pysr-deadline-assessment-20261211-r08/process-budget.json",
+      "role": "historical-evidence",
+      "sha256": "8341de081acc24018d78ea63e70c86b3887ceace8a3f32fcfeb905b2a3d66c3d"
+    },
+    {
+      "id": "r08-assessment-event-chain",
+      "path": "/home/karlphillip/.local/state/genetik/research-process-ledgers/pysr-deadline-assessment-20261211-r08/process-events.jsonl",
+      "role": "historical-evidence",
+      "sha256": "3af00fa976d0a7d1a1eb1760bfd5e83f4001d76be53440dc419c45aa3249759c"
+    },
+    {
+      "id": "r08-failed-numeric-receipt",
+      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_08/outputs/package-assessment-r08/runs/assessment-numeric-r08/receipt.json",
+      "role": "historical-evidence",
+      "sha256": "30507a839444b37656971e6d5e40b3f684d7e50f77f5db966e2d2cae276ebd0a"
+    }
+  ],
+  "command": {
+    "args": [
+      "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_09/source/supplemental_assessment.py"
+    ],
+    "environment": {
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TZ": "UTC"
+    },
+    "executable": "/usr/bin/python3.12",
+    "runtime_files": [
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_09/source/supplemental_assessment.py",
+        "sha256": "1850e2fbe9bd2eab49e8d70c487bbf9da06cb24e60b37e6e3d6c036da4229e34"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/source/assessment.py",
+        "sha256": "5f39c416fbdaaed497552972cf829210ade7e1cca724e9b8c980ee3b341751b3"
+      },
+      {
+        "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/source/capture_support.py",
+        "sha256": "4a081da849c4b2039e6fa0b120584b4d6ecd3b12b9ce7ca279a0418c3a1184d8"
+      }
+    ],
+    "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+    "version": "CPython 3.12.3"
+  },
+  "kind": "bounded_program",
+  "limits": {
+    "max_address_space_bytes": 6442450944,
+    "max_cpu_seconds": 64,
+    "max_file_bytes": 134217728,
+    "max_invocations": 2,
+    "max_output_bytes": 2097152,
+    "max_stdin_bytes": 1048576,
+    "max_total_cpu_seconds": 74,
+    "max_total_wall_seconds": 50.4,
+    "max_wall_seconds": 42
+  },
+  "phase_plan": [
+    {
+      "phase_id": "preflight",
+      "run_ids": []
+    },
+    {
+      "phase_id": "campaign",
+      "run_ids": []
+    },
+    {
+      "phase_id": "verification",
+      "run_ids": []
+    },
+    {
+      "phase_id": "scoring",
+      "run_ids": [
+        "assessment-combined-r09"
+      ]
+    },
+    {
+      "phase_id": "aggregation",
+      "run_ids": [
+        "assessment-aggregate-r09"
+      ]
+    },
+    {
+      "phase_id": "recovery",
+      "run_ids": []
+    }
+  ],
+  "program_budget": {
+    "ledger_dir": "/home/karlphillip/.local/state/genetik/research-process-ledgers/pysr-deadline-assessment-20261211-r09",
+    "max_lifetime_cpu_seconds": 74,
+    "max_lifetime_invocations": 2,
+    "max_lifetime_wall_seconds": 50.4,
+    "program_id": "pysr-deadline-assessment-20261211-r09"
+  },
+  "protocol_id": "pysr-deadline-assessment-r09",
+  "runs": [
+    {
+      "args": [
+        "assessment",
+        "--stage-seconds",
+        "30",
+        "--check-seconds",
+        "0.25"
+      ],
+      "max_cpu_seconds": 64,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 42,
+      "phase_id": "scoring",
+      "run_id": "assessment-combined-r09",
+      "stdin_artifact": null
+    },
+    {
+      "args": [
+        "aggregate"
+      ],
+      "max_cpu_seconds": 4,
+      "max_supervisor_cpu_seconds": 3,
+      "max_wall_seconds": 2.4,
+      "phase_id": "aggregation",
+      "run_id": "assessment-aggregate-r09",
+      "stdin_artifact": null
+    }
+  ],
+  "schema": 1,
+  "source_commit": "85d5719f825e16824350fadc244a23a41684dc60"
+}

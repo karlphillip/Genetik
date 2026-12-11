@@ -1,0 +1,84 @@
+{
+  "authorized_cumulative_ceiling": {
+    "cpu_seconds": 1107,
+    "elapsed_seconds": 1141,
+    "includes_prior_metered_charges": true,
+    "orchestration_buffer": {
+      "cpu_seconds": 8,
+      "elapsed_seconds": 8
+    }
+  },
+  "budget_reconciliation": {
+    "additional_cpu_needed_over_approved_ceiling_seconds": "unknown; probe process CPU was not measured",
+    "additional_elapsed_needed_over_approved_ceiling_seconds_estimate": "at_least_23_seconds; ceiling at least 1164 seconds, possibly higher after exact wall is measured",
+    "buffer_cpu_seconds": 8,
+    "buffer_elapsed_seconds": 8,
+    "can_certify_remaining_reservations_under_approved_ceiling": false,
+    "exact_planned_cumulative_cpu_seconds": 1106.682812,
+    "exact_planned_cumulative_elapsed_seconds": 1140.101102135133,
+    "future_reserved_cpu_seconds": 893,
+    "future_reserved_elapsed_seconds": 888,
+    "observed_unmetered_probe_cpu_seconds": null,
+    "observed_unmetered_probe_elapsed_seconds_estimate": 31.2,
+    "prior_metered_cpu_seconds": 205.682812,
+    "prior_metered_elapsed_seconds": 244.101102135133
+  },
+  "decision_required": "Authorize an amended cumulative elapsed ceiling of at least 1164 seconds, potentially higher after exact wall measurement, and an additional CPU allowance based on a metered bound for the unmetered import probe, or stop the campaign. No new qualification or target run is admitted by this record.",
+  "execution": {
+    "assessment_stages_invoked": 0,
+    "new_bounded_qualification_invoked": false,
+    "normal_admission_invoked": false,
+    "preexisting_ledger_modified_by_this_turn": false,
+    "preexisting_receipts_modified": false,
+    "target_outcomes": {
+      "exact_discovery": "missing_evidence",
+      "missing": 6,
+      "numerical_recovery": "unavailable",
+      "scheduled": 6
+    },
+    "target_searches_invoked": 0
+  },
+  "historical_bounded_qualification": {
+    "aggregate_cpu_seconds": 187.326812,
+    "aggregate_elapsed_seconds": 221.689102135133,
+    "attempt_count": 5,
+    "r01_is_included": true,
+    "r01_receipt": "outputs/package/runs/synthetic-pysr-capture-qual/receipt.json",
+    "r01_receipt_sha256": "26d0294a2c15313e7fd0a6b1a65c92ffbf778996872ae1c8e89c10c526c5fb7c"
+  },
+  "historical_preflight": {
+    "heldout_values_read": false,
+    "receipt": "outputs/preflight/receipt-06.json",
+    "receipt_sha256": "a3e092263952842bb7385efde9a9ed9d5719399b71e8df0e42f840ea841d31ad",
+    "status": "passed_and_reused"
+  },
+  "ledger_hashes_at_final_inspection": {
+    "process_budget_json_sha256": "a4a05352b9d46abefd6808c70a59983eeb6fc104026bec3c908327ec6f0c297a",
+    "process_events_jsonl_sha256": "844aed9da1676d1e1100a568c15cc11c6652e5201cfc5ea894739216d270ee94"
+  },
+  "out_of_gate_import_probe": {
+    "command_summary": "Pinned PySR venv Python imported numpy, pandas, then attempted PySRRegressor; Julia/PythonCall and CondaPkg initialization appeared in the interrupt stack.",
+    "cpu_seconds": null,
+    "durable_capture_acknowledged": false,
+    "elapsed_is_exact": false,
+    "elapsed_seconds_estimate": 31.2,
+    "elapsed_seconds_estimate_lower_bound": true,
+    "fit_started": false,
+    "hof_observed": false,
+    "metered_by_bounded_gate": false,
+    "qualification_credit": false,
+    "search_started": false,
+    "status": "interrupted_before_import_return",
+    "target_data_opened": false,
+    "termination": "SIGINT from the operator",
+    "tool_wait_intervals_seconds": [
+      10.2,
+      10.0,
+      10.0,
+      1.0
+    ]
+  },
+  "reviewed_plan_head": "6f570700102f53a2535d2f376f91c1072c99593e",
+  "schema": 1,
+  "status": "stopped_before_normal_admission"
+}

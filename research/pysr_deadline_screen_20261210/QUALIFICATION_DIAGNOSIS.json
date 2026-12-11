@@ -1,0 +1,162 @@
+{
+  "all_five_attempts": [
+    {
+      "accounting": {
+        "charged_cpu_seconds": 9.002599,
+        "charged_wall_seconds": 7.425198339158669,
+        "supervisor_cpu_seconds": 0.337794,
+        "worker_cpu_seconds": 1.002599,
+        "worker_wall_seconds": 4.425198339158669
+      },
+      "adapter_observation": "no HOF observation or poll timestamp recorded",
+      "adapter_sha256": "a483369983de00e0a8b14e4813eea8ac260050187d358a5bd61adf6078b0cd5b",
+      "attempt": "r01",
+      "completion_utc": "2026-12-10T19:24:33.029392Z",
+      "deadline_monotonic_ns": 1315078538970014,
+      "durable_capture_ack": "none",
+      "first_complete_hof_publication": "none; no search ran",
+      "fit_or_search_start": "not reached; PySR import failed",
+      "julia_initialization": "unknown; import failed before fit",
+      "process_launch": "exact timestamp unavailable; receipt reservation precedes process execution",
+      "receipt": "outputs/package/runs/synthetic-pysr-capture-qual/receipt.json",
+      "receipt_sha256": "26d0294a2c15313e7fd0a6b1a65c92ffbf778996872ae1c8e89c10c526c5fb7c",
+      "reservation_utc": "2026-12-10T19:24:28.463917Z",
+      "run_id": "synthetic-pysr-capture-qual",
+      "stop": "nonzero exit 1 in 4.425 worker-wall seconds; ModuleNotFoundError: No module named pysr",
+      "supervisor_adapter_start_monotonic_ns": 1314958538970014
+    },
+    {
+      "accounting": {
+        "charged_cpu_seconds": 68.0,
+        "charged_wall_seconds": 60.047958452953026,
+        "supervisor_cpu_seconds": 3.553842,
+        "worker_cpu_seconds": 0.75,
+        "worker_wall_seconds": 57.047958452953026
+      },
+      "adapter_observation": "no HOF observation or poll timestamp recorded",
+      "adapter_sha256": "a483369983de00e0a8b14e4813eea8ac260050187d358a5bd61adf6078b0cd5b",
+      "attempt": "r02",
+      "completion_utc": "2026-12-10T19:30:56.729250Z",
+      "deadline_monotonic_ns": 1315409611547114,
+      "durable_capture_ack": "none; no capture index",
+      "first_complete_hof_publication": "none observed; the worker was terminated before fit returned and no complete HOF was written",
+      "fit_or_search_start": "unknown; no run-record",
+      "julia_initialization": "unknown",
+      "process_launch": "exact timestamp unavailable; receipt reservation precedes process execution",
+      "receipt": "outputs/package-r02/runs/synthetic-pysr-capture-qual/receipt.json",
+      "receipt_sha256": "9d23d15c6019beba6ee2533b1adc58039beebfe806e8f39447adad86dd64e584",
+      "reservation_utc": "2026-12-10T19:29:59.553005Z",
+      "run_id": "synthetic-pysr-capture-qual",
+      "stop": "worker wall allowance 57 s reached (receipt target wall 57.047958 s), SIGTERM, orphaned process group; charged wall includes 3 s gate allowance",
+      "supervisor_adapter_start_monotonic_ns": 1315289611547114
+    },
+    {
+      "accounting": {
+        "charged_cpu_seconds": 68.27377100000001,
+        "charged_wall_seconds": 120.0,
+        "checkpoint_mtime_utc": "2026-12-10T19:36:03.161939Z",
+        "supervisor_cpu_seconds": 6.617299,
+        "worker_cpu_seconds": 60.273771,
+        "worker_wall_seconds": 112.73820372996852
+      },
+      "adapter_observation": "no HOF observation or poll timestamp recorded",
+      "adapter_sha256": "a483369983de00e0a8b14e4813eea8ac260050187d358a5bd61adf6078b0cd5b",
+      "attempt": "r03",
+      "completion_utc": "2026-12-10T19:37:06.959967Z",
+      "deadline_monotonic_ns": 1315724171679103,
+      "durable_capture_ack": "none; no capture index",
+      "first_complete_hof_publication": "none observed; only a 3,044-byte checkpoint exists",
+      "fit_or_search_start": "unknown; no run-record",
+      "julia_initialization": "unknown",
+      "process_launch": "exact timestamp unavailable; receipt reservation precedes process execution",
+      "receipt": "outputs/package-r03/runs/synthetic-pysr-capture-qual-r03/receipt.json",
+      "receipt_sha256": "0b70e4daedef3e76ae1f35b1c67c6ec413d928209ac7fee6651eae0c19f75375",
+      "reservation_utc": "2026-12-10T19:35:14.083476Z",
+      "run_id": "synthetic-pysr-capture-qual-r03",
+      "stop": "qualification worker CPU allowance 60 s reached; CPU-limit status, SIGKILL, outer elapsed charge 120 s; no outer wall-limit flag",
+      "supervisor_adapter_start_monotonic_ns": 1315604171679103
+    },
+    {
+      "accounting": {
+        "charged_cpu_seconds": 17.050442,
+        "charged_wall_seconds": 14.111611119937152,
+        "supervisor_cpu_seconds": 0.5362819999999999,
+        "worker_cpu_seconds": 9.050442,
+        "worker_wall_seconds": 11.111611119937152
+      },
+      "adapter_observation": "run-record says capture_count=0; no poll timestamp recorded",
+      "adapter_sha256": "31183291d0c90fa23727bf39cd9347b681a5365ba185691727bfc49d3fec0b35",
+      "attempt": "r04",
+      "completion_utc": "2026-12-10T19:42:05.627353Z",
+      "deadline_monotonic_ns": 1316124457560026,
+      "durable_capture_ack": "none; no capture index",
+      "effective_parameter_values": "unavailable; r04 run-record omits fitted parameter values and the exact adapter source bytes are not retained (only its SHA-256 pin is in the receipt)",
+      "first_complete_hof_publication": "none; fit failed before search completion",
+      "fit_call_offset_seconds": 10.12707,
+      "fit_or_search_start": "fit() entered at +10.127070 s; it raised before search: ValueError: tournament_selection_n parameter must be smaller than population_size",
+      "fit_started_monotonic_ns": 1316014584631004,
+      "julia_initialization": "no timestamp; run-record shows fit entry, not backend initialization",
+      "process_launch": "exact timestamp unavailable; receipt reservation precedes process execution",
+      "receipt": "outputs/package-r04/runs/synthetic-pysr-capture-qual-r04/receipt.json",
+      "receipt_sha256": "5d8604585414ad3e808134b3e2cf3e646d595ccadb4639e602ecea22ad2f3b49",
+      "reservation_utc": "2026-12-10T19:41:54.367770Z",
+      "run_id": "synthetic-pysr-capture-qual-r04",
+      "stop": "nonzero exit 2; 20 CPU / 17 worker-wall allowance not reached",
+      "supervisor_adapter_start_monotonic_ns": 1316004457560026
+    },
+    {
+      "accounting": {
+        "charged_cpu_seconds": 25.0,
+        "charged_wall_seconds": 20.10433422308415,
+        "checkpoint_mtime_utc": "2026-12-10T19:45:50.845804Z",
+        "supervisor_cpu_seconds": 0.753791,
+        "worker_cpu_seconds": 13.994461999999999,
+        "worker_wall_seconds": 17.10433422308415
+      },
+      "adapter_observation": "no HOF observation or poll timestamp recorded",
+      "adapter_sha256": "1923f9c7294790610cbe411382d903c2ca232224dbde5979622c72508eeb2f2f",
+      "attempt": "r05",
+      "completion_utc": "2026-12-10T19:45:57.475442Z",
+      "deadline_monotonic_ns": 1316350303594423,
+      "durable_capture_ack": "none; qualification checker recorded missing capture index",
+      "first_complete_hof_publication": "none observed; only a 3,041-byte checkpoint exists",
+      "fit_or_search_start": "unknown; process was terminated before a run-record was written",
+      "julia_initialization": "unknown",
+      "process_launch": "exact timestamp unavailable; receipt reservation precedes process execution",
+      "receipt": "outputs/package-r05/runs/synthetic-pysr-capture-qual-r05/receipt.json",
+      "receipt_sha256": "a9d044db8a2fc1d3b03f98c2e1ce918fce19dc81bb84a9578dd7e3b3c1ca4406",
+      "reservation_utc": "2026-12-10T19:45:40.244946Z",
+      "run_id": "synthetic-pysr-capture-qual-r05",
+      "stop": "17 s worker wall allowance reached (receipt target wall 17.104334 s), SIGTERM while Julia was in LLVM; orphaned process group",
+      "supervisor_adapter_start_monotonic_ns": 1316230303594423
+    }
+  ],
+  "basis": "saved artifacts and pinned PySR 2.7.2/SymbolicRegression.jl 2.7.2 source only; no new fit/search",
+  "schema": 1,
+  "source_findings": {
+    "adapter_defect": "No defect was reproducibly demonstrated from the retained adapter bytes. The capture primitive can capture a producer live file; the pinned PySR integration publishes only at search completion. The r04 parameter exception is known, but its effective parameter values and exact adapter bytes are unavailable, so no safe source repair can be justified from this archive.",
+    "adapter_source_sha256_r05": "1923f9c7294790610cbe411382d903c2ca232224dbde5979622c72508eeb2f2f",
+    "can_capture_during_fit": "Yes, in the finalization window after PySR completes its search and publishes the HOF but before model.fit returns; also if a later fit finalization hangs after publication. It cannot capture an evolving mid-search HOF with this pinned PySR exporter.",
+    "durability": "A capture is acknowledged only after the content copy is fsynced, the index record is fsynced, and the directory is fsynced. None of the five attempts has such an acknowledgement.",
+    "julia_project_manifest_sha256": "d5a286d5926b088ed4d3935c59750ab6fbedd7b57486c33cfee16c9e2605140d",
+    "pinned_pysr_live_publication": "The adapter monitor thread polls while model.fit blocks, so it can durably capture a complete HOF if the configured HOF CSV is published, closed, and stable before the cutoff. PySR 2.7.2 does not publish intermediate HOF CSVs during its active search: the Julia side writes the HOF at final search dump, and Python obtains returned state after equation_search returns. The monitor may capture in the short finalization window while fit() is still active, or if fit later hangs after publication. If fit never returns because the search has not reached that final dump by timeout, no complete HOF is available through this path.",
+    "pysr_sr_py_sha256": "58843a891918977545a712b20f1bad35c665d62d9d75e38b60c5cc0737974b22",
+    "qualification_regression": "No fake-producer adapter regression was added: it would show the already-tested observer behavior, not repair the missing PySR publication hook or qualify the pinned PySR path.",
+    "r04_configuration_reconciliation": "The r04 run-record records the tournament_selection_n validation error. The frozen qualification summary says population_size=8 but does not bind the effective tournament_selection_n. The r04 adapter bytes are unavailable (receipt pin only); the later r05 source uses tournament_selection_n=3 and population_size=8. Therefore the exact r04 bad value and whether r04 contained a reproducible adapter config defect cannot be established from retained artifacts."
+  },
+  "timeline_limits": {
+    "adapter_observation": "polls are not logged, so first observation and capture latency are unknown",
+    "durable_ack": "none for all five; captures.jsonl absent",
+    "exact_process_launch": "unknown; receipts record reservation and completion, not exec timestamp",
+    "first_hof_publication": "no complete HOF publication is present in any attempt; intermediate internal-HOF timestamps are unavailable",
+    "julia_initialization": "unknown in all five saved runs",
+    "minimum_instrumentation": [
+      "one CLOCK_MONOTONIC event stream bound to run ID and supervisor start/deadline",
+      "supervisor exec start, adapter import complete, Julia backend initialized, fit entry/return, search-start/search-stop events",
+      "producer HOF publication event after close/rename with source path, inode, generation, size, and SHA-256",
+      "observer poll/first-seen/stability/writer-open/validation/copy-start/copy-end events",
+      "durable acknowledgement only after snapshot, index, and directory fsync, with monotonic timestamp and HOF hash/candidate count",
+      "supervisor timeout signal and process-group exit events"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/source/capture_runner.py", line 181, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/source/capture_runner.py", line 60, in main
+    from pysr import PySRRegressor
+ModuleNotFoundError: No module named 'pysr'

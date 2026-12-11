@@ -1,0 +1,196 @@
+{
+  "assessment_kind": "post-run numerical assessment of training-frozen equations",
+  "heldout_rows_used_only_after_selection_freeze": true,
+  "normalization": "max(1, sqrt(mean(training_target^2)))",
+  "schema": 1,
+  "selection_freeze_sha256": "f1718244a620f858b21cc1542510547acce9e372d8c2ade4007d12d4f3b4c229",
+  "slots": [
+    {
+      "captured_equation_evidence": {
+        "candidate_observations_including_repeats": 333,
+        "capture_count": 27,
+        "selected_equation_available": true,
+        "selection_capture_sha256": "269a422f72143c92f476d315fa150849dff3c12bfe9165065c0be2c6c0a5edcc",
+        "unique_equations_in_inventory": 69
+      },
+      "eligible_captured_equations_available": true,
+      "heldout_csv_sha256": "5fee8d10a77558cb07c1ba567369c7aa62e1af80ad755def8271ec0cb9b421f6",
+      "heldout_mse_diagnostic": 1.0507356595434993e-29,
+      "heldout_nrmse": 3.3949870592619827e-16,
+      "heldout_rmse_diagnostic": 3.2415052977644496e-15,
+      "independently_recomputed_training_mse": 8.195455334225253e-30,
+      "native_training_loss": 8.195455334225253e-30,
+      "numerical_recovery_1e_6": true,
+      "returned_runner_export_available": false,
+      "run_id": "feynman_I_13_12-202612061",
+      "runner_export_evidence": {
+        "available": false,
+        "reason": "no_candidate_outputs_slot_in_runner_receipt",
+        "receipt_sha256": "57704c87a8c7e3ce4ecb22ae87ad6664f1d87f0f22707b0e315bc1e09f109c87",
+        "termination_status": "timed_out"
+      },
+      "seed": 202612061,
+      "task": "feynman_I_13_12",
+      "termination_status": "timed_out",
+      "training_csv_sha256": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321",
+      "training_frozen_selected_equation": "(((x4 * (((x1 + -4.74456426270093e-16) / (x2 + -1.1627299833775457e-16)) + 8.449868245927948e-17)) / (x3 / x0)) * (((x2 + -1.1627299833775457e-16) - x3) + 7.748122121325775e-17)) - 7.748122121325775e-17",
+      "training_normalization_scale": 9.547916505075287
+    },
+    {
+      "captured_equation_evidence": {
+        "candidate_observations_including_repeats": 299,
+        "capture_count": 24,
+        "selected_equation_available": true,
+        "selection_capture_sha256": "1408e061500334a5e48a687e2386c47fe86ffeff97f6002cc2ff3c83ddf23cd4",
+        "unique_equations_in_inventory": 64
+      },
+      "eligible_captured_equations_available": true,
+      "heldout_csv_sha256": "5fee8d10a77558cb07c1ba567369c7aa62e1af80ad755def8271ec0cb9b421f6",
+      "heldout_mse_diagnostic": 9.51839327359097e-30,
+      "heldout_nrmse": 3.2312697120583073e-16,
+      "heldout_rmse_diagnostic": 3.0851893416111384e-15,
+      "independently_recomputed_training_mse": 8.071329486988615e-30,
+      "native_training_loss": 8.071329486988615e-30,
+      "numerical_recovery_1e_6": true,
+      "returned_runner_export_available": false,
+      "run_id": "feynman_I_13_12-202612062",
+      "runner_export_evidence": {
+        "available": false,
+        "reason": "no_candidate_outputs_slot_in_runner_receipt",
+        "receipt_sha256": "1888ae86eff57c6cafb1ed024e498131fa154fd83fccd3b434abbdd2e3e4d160",
+        "termination_status": "timed_out"
+      },
+      "seed": 202612062,
+      "task": "feynman_I_13_12",
+      "termination_status": "timed_out",
+      "training_csv_sha256": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321",
+      "training_frozen_selected_equation": "((x1 + (((x1 * (x2 - x3)) - 1.6034359165004877e-16) / (x2 / x4))) - x1) / (4.462716093590981e-17 + (x3 / x0))",
+      "training_normalization_scale": 9.547916505075287
+    },
+    {
+      "captured_equation_evidence": {
+        "candidate_observations_including_repeats": 461,
+        "capture_count": 35,
+        "selected_equation_available": true,
+        "selection_capture_sha256": "afff7bcc5a02623564745a2366a76aab7d0d1b3de30a67ddd34a44d999dc726f",
+        "unique_equations_in_inventory": 105
+      },
+      "eligible_captured_equations_available": true,
+      "heldout_csv_sha256": "5fee8d10a77558cb07c1ba567369c7aa62e1af80ad755def8271ec0cb9b421f6",
+      "heldout_mse_diagnostic": 1.1944552466498162e-29,
+      "heldout_nrmse": 3.619731262703769e-16,
+      "heldout_rmse_diagnostic": 3.4560891867106325e-15,
+      "independently_recomputed_training_mse": 8.532901583483679e-30,
+      "native_training_loss": 8.532901583483679e-30,
+      "numerical_recovery_1e_6": true,
+      "returned_runner_export_available": false,
+      "run_id": "feynman_I_13_12-202612063",
+      "runner_export_evidence": {
+        "available": false,
+        "reason": "no_candidate_outputs_slot_in_runner_receipt",
+        "receipt_sha256": "f8c3d1cbdf71b47503b2123c662f3bb7892490ef3a1c1b291b0227d2a616075d",
+        "termination_status": "timed_out"
+      },
+      "seed": 202612063,
+      "task": "feynman_I_13_12",
+      "termination_status": "timed_out",
+      "training_csv_sha256": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321",
+      "training_frozen_selected_equation": "(((x1 + x0) - x0) / x3) * (((((x0 + -1.5654738669390327e-16) * (x4 + -1.5654738669390327e-16)) / x2) + 2.231041078865617e-16) * (-1.5116283270020388e-16 + (x2 - x3)))",
+      "training_normalization_scale": 9.547916505075287
+    },
+    {
+      "captured_equation_evidence": {
+        "candidate_observations_including_repeats": 263,
+        "capture_count": 26,
+        "selected_equation_available": true,
+        "selection_capture_sha256": "0200e89942d3ed92e48987b060f67f4fecca1631207b35060d397bb4342888db",
+        "unique_equations_in_inventory": 60
+      },
+      "eligible_captured_equations_available": true,
+      "heldout_csv_sha256": "46bf3cd4cca579214b99e937f0e7bbe8477d0475f32d932ab348f36b20328227",
+      "heldout_mse_diagnostic": 9.050274560848839e-29,
+      "heldout_nrmse": 3.2190277503138277e-16,
+      "heldout_rmse_diagnostic": 9.513293100104107e-15,
+      "independently_recomputed_training_mse": 6.979413495592039e-29,
+      "native_training_loss": 6.981878685920855e-29,
+      "numerical_recovery_1e_6": true,
+      "returned_runner_export_available": false,
+      "run_id": "feynman_I_12_11-202612061",
+      "runner_export_evidence": {
+        "available": false,
+        "reason": "no_candidate_outputs_slot_in_runner_receipt",
+        "receipt_sha256": "f7150a9be98284174ba81390e6857d4f95aa581797e6323feed376696f2b73b0",
+        "termination_status": "timed_out"
+      },
+      "seed": 202612061,
+      "task": "feynman_I_12_11",
+      "termination_status": "timed_out",
+      "training_csv_sha256": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb",
+      "training_frozen_selected_equation": "(x1 * x0) + (((x3 * x2) * (sin((x4 - x0) + x0) + sin((x2 / x1) * (-1.7940802240783985e-17 / x1)))) * x0)",
+      "training_normalization_scale": 29.553311863113457
+    },
+    {
+      "captured_equation_evidence": {
+        "candidate_observations_including_repeats": 241,
+        "capture_count": 23,
+        "selected_equation_available": true,
+        "selection_capture_sha256": "5a5aebca338a7df1863d460f7794d232234fbf2645411e7c02b10406bfcbc0e8",
+        "unique_equations_in_inventory": 53
+      },
+      "eligible_captured_equations_available": true,
+      "heldout_csv_sha256": "46bf3cd4cca579214b99e937f0e7bbe8477d0475f32d932ab348f36b20328227",
+      "heldout_mse_diagnostic": 9.955872837034564e-29,
+      "heldout_nrmse": 3.3762415768495213e-16,
+      "heldout_rmse_diagnostic": 9.977912024584384e-15,
+      "independently_recomputed_training_mse": 7.380728009875198e-29,
+      "native_training_loss": 7.31971454923701e-29,
+      "numerical_recovery_1e_6": true,
+      "returned_runner_export_available": false,
+      "run_id": "feynman_I_12_11-202612062",
+      "runner_export_evidence": {
+        "available": false,
+        "reason": "no_candidate_outputs_slot_in_runner_receipt",
+        "receipt_sha256": "3979382ffbc9785149451a566951e3979cf394d3f767725a593e64f5add71229",
+        "termination_status": "timed_out"
+      },
+      "seed": 202612062,
+      "task": "feynman_I_12_11",
+      "termination_status": "timed_out",
+      "training_csv_sha256": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb",
+      "training_frozen_selected_equation": "x0 * (x3 * (((x2 * sin(x4)) + (x1 / x3)) + ((((x3 + x0) - sin(x1)) * x2) * (x2 * -1.9963146232375587e-18))))",
+      "training_normalization_scale": 29.553311863113457
+    },
+    {
+      "captured_equation_evidence": {
+        "candidate_observations_including_repeats": 368,
+        "capture_count": 29,
+        "selected_equation_available": true,
+        "selection_capture_sha256": "ed30377e59c1a5f84a17d71ed2ef0271bba348c4a771a714aa6a240023bfdbf6",
+        "unique_equations_in_inventory": 73
+      },
+      "eligible_captured_equations_available": true,
+      "heldout_csv_sha256": "46bf3cd4cca579214b99e937f0e7bbe8477d0475f32d932ab348f36b20328227",
+      "heldout_mse_diagnostic": 9.258688514359623e-29,
+      "heldout_nrmse": 3.255881424979649e-16,
+      "heldout_rmse_diagnostic": 9.622207914174181e-15,
+      "independently_recomputed_training_mse": 6.81558324924562e-29,
+      "native_training_loss": 6.812858058374312e-29,
+      "numerical_recovery_1e_6": true,
+      "returned_runner_export_available": false,
+      "run_id": "feynman_I_12_11-202612063",
+      "runner_export_evidence": {
+        "available": false,
+        "reason": "no_candidate_outputs_slot_in_runner_receipt",
+        "receipt_sha256": "f9c6020e7cd5fff680a094ebdff46407efc85d1f7df047fb239e3433258550c9",
+        "termination_status": "timed_out"
+      },
+      "seed": 202612063,
+      "task": "feynman_I_12_11",
+      "termination_status": "timed_out",
+      "training_csv_sha256": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb",
+      "training_frozen_selected_equation": "x0 * ((x1 - (x3 * 1.992319602237734e-16)) + (((sin(x4) * (x3 * x2)) + (x3 * 1.992319602237734e-16)) - ((x3 * 1.992319602237734e-16) / x4)))",
+      "training_normalization_scale": 29.553311863113457
+    }
+  ],
+  "verified_inventory_sha256": "c7fc4a1302cadd697434eb068150479435a937fa7d0933673e015ffae56d94ad"
+}

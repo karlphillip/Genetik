@@ -1,102 +1,100 @@
 {
-  "bounded_preflight_reservation": {
-    "cpu_seconds": 25,
-    "elapsed_seconds": 21
+  "admission_preflight_declaration": {
+    "preflight_id": "pysr-deadline-screen-20261210-r07-final",
+    "protocol_binding_sha256": "fc6998c477174834403d5bbb9db180028e464bd81b40647e2c6d2ed6b8f867e4",
+    "receipt_path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/preflight/receipt-07-final2.json",
+    "receipt_sha256": "54d5e51497bfa188e94e7f37e2523c0be97e0ac2d495e83f209eed1c2099f9ff",
+    "spec_path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/plan/synthetic-pipeline-preflight.json",
+    "spec_sha256": "e97f2d0241156ac994d5d63d66dc6f7ee42b699eb19dacde8793286e82690f4a"
   },
-  "command": [
-    "python3",
-    "-B",
-    "scripts/scientific_pipeline_preflight.py",
-    "--protocol",
-    "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/plan/protocol.json",
-    "--spec",
-    "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/plan/synthetic-pipeline-preflight.json",
-    "--receipt",
-    "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/preflight/receipt-07.json"
-  ],
-  "files": [
+  "bounded_preflight_attempts": [
     {
-      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/inputs/genetik-results.json",
-      "sha256": "ee824e54d0fb1dad1294a6ca30105382089a7d1702b286717f5b3df7cef590ab"
+      "attempt": 1,
+      "cpu_seconds": 0.421,
+      "elapsed_seconds": 0.445,
+      "error": "relative receipt path made evidence root relative while ordered-output-fanin used an absolute path",
+      "receipt": null,
+      "status": "failed_path_resolution"
     },
     {
-      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/inputs/genetik_exports/candidate_outputs.json",
-      "sha256": "c878214908fda34d016663cd4c909fc89db3e86061544e6826b4afb05e8ed187"
+      "attempt": 2,
+      "cpu_seconds": 1.833,
+      "elapsed_seconds": 1.877,
+      "protocol_binding_sha256": "1db6c749537a29444b7bd7bdbd629d7ca88f2321c70a915c914c5c255330fa36",
+      "receipt_sha256": "9d207927152996a576912ec591d81d45a7a58bfd4f47e77070f3a32c032b38d3",
+      "status": "passed_superseded_protocol"
     },
     {
-      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/inputs/genetik_exports/feynman_I_12_11-202612061.json",
-      "sha256": "f9372945cd041b236c56b871d803733a96ce2a913a479d4b700561a3f02b01da"
+      "attempt": 3,
+      "cpu_seconds": 1.818,
+      "elapsed_seconds": 1.829,
+      "protocol_binding_sha256": "d914429753d30887613f2793f54af4f011c7a5dcffb8be4f1b1b9c1a561795fa",
+      "receipt_sha256": "8c8dc6f4bcd247b18ea73ceaefedb980c2932441b24ff84d4322509a4a2c912a",
+      "status": "passed_superseded_phase_plan"
     },
     {
-      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/inputs/genetik_exports/feynman_I_12_11-202612062.json",
-      "sha256": "6019064293cc1785efa4fea2e506ad984e634b28b17578f98e1b9ac844235d72"
-    },
-    {
-      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/inputs/genetik_exports/feynman_I_12_11-202612063.json",
-      "sha256": "c878214908fda34d016663cd4c909fc89db3e86061544e6826b4afb05e8ed187"
-    },
-    {
-      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/inputs/genetik_exports/feynman_I_13_12-202612061.json",
-      "sha256": "e0214287859b0057be41cf6239cbe511616b630d7db53fa64467c300d7984ec0"
-    },
-    {
-      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/inputs/genetik_exports/feynman_I_13_12-202612062.json",
-      "sha256": "8d9ccd44c0a44ab183322a33f9918051cbf6110884091c66eeb6e2e529a25898"
-    },
-    {
-      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/inputs/genetik_exports/feynman_I_13_12-202612063.json",
-      "sha256": "9d9da8560c8324830ee8dbcbe8fe73de2158771910ab7a0545f9c3a7faad143a"
-    },
-    {
-      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/inputs/heldout/feynman_I_12_11-heldout.csv",
-      "sha256": "46bf3cd4cca579214b99e937f0e7bbe8477d0475f32d932ab348f36b20328227"
-    },
-    {
-      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/inputs/heldout/feynman_I_13_12-heldout.csv",
-      "sha256": "5fee8d10a77558cb07c1ba567369c7aa62e1af80ad755def8271ec0cb9b421f6"
-    },
-    {
-      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/inputs/qualification-training.csv",
-      "sha256": "1b34d6f852476bea9292013ef13a62319207840e786c41fb05c8c3d4798046f2"
-    },
-    {
-      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/inputs/training/feynman_I_12_11-training.csv",
-      "sha256": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb"
-    },
-    {
-      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/inputs/training/feynman_I_13_12-training.csv",
-      "sha256": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321"
-    },
-    {
-      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/plan/protocol.json",
-      "sha256": "e645132f91d8f77c722993545d8e6d07440519c246927293c4074f34a92187a6"
-    },
-    {
-      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/plan/synthetic-pipeline-preflight.json",
-      "sha256": "8814d5acaa128bcfaa8db293439a1745cc6651ab58f659dad85410801e5bab80"
-    },
-    {
-      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/source/assessment.py",
-      "sha256": "5f39c416fbdaaed497552972cf829210ade7e1cca724e9b8c980ee3b341751b3"
-    },
-    {
-      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/source/capture_runner.py",
-      "sha256": "1923f9c7294790610cbe411382d903c2ca232224dbde5979622c72508eeb2f2f"
-    },
-    {
-      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/source/capture_support.py",
-      "sha256": "4a081da849c4b2039e6fa0b120584b4d6ecd3b12b9ce7ca279a0418c3a1184d8"
-    },
-    {
-      "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/source/dispatch.py",
-      "sha256": "bca14f498502c8abd8f0f2c090958faca8ca5a82ac213ca0bf45e390a9452d28"
+      "attempt": 4,
+      "cpu_seconds": 1.633,
+      "elapsed_seconds": 1.66,
+      "protocol_binding_sha256": "fc6998c477174834403d5bbb9db180028e464bd81b40647e2c6d2ed6b8f867e4",
+      "receipt_sha256": "54d5e51497bfa188e94e7f37e2523c0be97e0ac2d495e83f209eed1c2099f9ff",
+      "status": "passed_admission_receipt"
     }
   ],
-  "protocol_binding_sha256": "1db6c749537a29444b7bd7bdbd629d7ca88f2321c70a915c914c5c255330fa36",
-  "receipt_path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/research/pysr_deadline_screen_20261210/revision_07/outputs/preflight/receipt-07.json",
-  "receipt_sha256": null,
+  "preflight_metered_cpu_seconds": 5.705,
+  "preflight_metered_elapsed_seconds": 5.811,
+  "preflight_reservation_cpu_seconds": 25,
+  "preflight_reservation_elapsed_seconds": 21,
+  "program_id": "pysr-deadline-screen-20261210-r07",
+  "program_protocol_sha256": "3386ab6bb03e72e046d43bf7cc629ef5c93a7dcb8564da3353af012f7621cbe9",
+  "protocol_binding_sha256": "fc6998c477174834403d5bbb9db180028e464bd81b40647e2c6d2ed6b8f867e4",
+  "qualification": {
+    "candidate_count": 7,
+    "capture_durable_before_deadline": true,
+    "capture_sha256": "f271007856af1ac14df02b24cf57d55dfe1c51f863755d7728823ef6f93e21d0",
+    "qualified": true,
+    "run_id": "synthetic-pysr-capture-qual-prospective-20261211-r07",
+    "status": "completed"
+  },
+  "receipt_path": "outputs/preflight/receipt-07-final2.json",
+  "receipt_preflight_id": "pysr-deadline-screen-20261210-r07-final",
+  "receipt_sha256": "54d5e51497bfa188e94e7f37e2523c0be97e0ac2d495e83f209eed1c2099f9ff",
   "revision": "r07",
+  "runtime_identity": {
+    "julia": "1.10.3",
+    "one_cpu": true,
+    "pysr": "2.7.2",
+    "python": "CPython 3.12.3",
+    "symbolicregression_jl": "2.7.2"
+  },
   "schema": 1,
-  "spec_sha256": "8814d5acaa128bcfaa8db293439a1745cc6651ab58f659dad85410801e5bab80",
-  "status": "prepared_fresh_preflight_receipt_pending"
+  "search_settings": {
+    "deadline_seconds": 120,
+    "gate_wall_allowance_seconds": 3,
+    "qualification_supervisor_cpu_seconds": 8,
+    "qualification_worker_cpu_seconds": 104,
+    "qualification_worker_wall_seconds": 117,
+    "selection": "latest complete deadline-qualified full Hall of Fame; minimum native Loss, then Complexity, then Equation lexical; training only",
+    "task_seeds": [
+      202612061,
+      202612062,
+      202612063
+    ]
+  },
+  "spec_path": "plan/synthetic-pipeline-preflight.json",
+  "spec_sha256": "e97f2d0241156ac994d5d63d66dc6f7ee42b699eb19dacde8793286e82690f4a",
+  "stage_reservations": {
+    "cpu_seconds": 893,
+    "elapsed_seconds": 888,
+    "invocations": 10
+  },
+  "status": "admitted_qualification_passed_targets_completed_scorer_timed_out",
+  "target_order": [
+    "feynman_I_13_12-202612061",
+    "feynman_I_13_12-202612062",
+    "feynman_I_13_12-202612063",
+    "feynman_I_12_11-202612061",
+    "feynman_I_12_11-202612062",
+    "feynman_I_12_11-202612063"
+  ]
 }

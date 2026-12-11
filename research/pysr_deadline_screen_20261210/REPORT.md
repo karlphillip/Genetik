@@ -1,4 +1,6 @@
-# 0 target runs; 6 missing outcomes; recovery unavailable
+# r07: qualification passed; six target slots timed out; assessment incomplete
+
+The revision_07 outcome below supersedes the earlier pre-execution status. Earlier sections preserve the prior attempts and charges as historical records.
 
 ## Outcome
 
@@ -126,3 +128,37 @@ python3 -B scripts/scientific_pipeline_preflight.py \
 ```
 
 Once that receipt exists and its digest is pinned beside the spec, the r07 bounded package can be finalized and checked by the normal gate before admission. The approved PySR runtime, capture semantics, six slots, 120-second target deadlines, selection/scoring rules, and all stage reservations remain as frozen. Until the budget amendment covers the fresh preflight, admission, synthetic qualification, target searches, and assessments remain unstarted. Historical charges remain 205.682812 CPU / 244.101102 elapsed; the standalone import remains CPU unknown and elapsed lower bound 31.2 seconds; historical lifetime total remains uncertified.
+
+
+## Revision 07 execution (2026-12-11)
+
+The r06 spec and dependency bytes were not recoverable at their pinned hashes, so execution used the reviewed r07 successor package. The final r07 preflight protocol, spec, source dependencies, inputs, and receipt are pinned together in `revision_07/`. The admitted package digest is `3386ab6bb03e72e046d43bf7cc629ef5c93a7dcb8564da3353af012f7621cbe9`. Its fresh admission receipt is `revision_07/outputs/preflight/receipt-07-final2.json` (SHA-256 `54d5e51497bfa188e94e7f37e2523c0be97e0ac2d495e83f209eed1c2099f9ff`), bound to protocol `fc6998c477174834403d5bbb9db180028e464bd81b40647e2c6d2ed6b8f867e4` and spec `e97f2d0241156ac994d5d63d66dc6f7ee42b699eb19dacde8793286e82690f4a`.
+
+The external synthetic pipeline preflight had four bounded attempts while correcting its evidence-root path and stale r05 phase-plan reference. The first attempt failed path validation (0.421 CPU / 0.445 elapsed seconds). Two intermediate passes were retained but superseded as they were bound to earlier protocol bytes. The final r07 preflight passed. Across all four attempts, metered use was 5.705 CPU / 5.811 elapsed seconds, below the frozen 25 / 21 reservation. No target data were passed to this preflight.
+
+### Qualification
+
+The normal gate admitted and froze r07. The single approved real-PySR synthetic qualification completed successfully: exit 0, 66.611 CPU-seconds charged and 85.386 elapsed-seconds charged by the gate. It durably captured a complete seven-candidate HOF (`f271007856af1ac14df02b24cf57d55dfe1c51f863755d7728823ef6f93e21d0`) before its 120-second monotonic cutoff. The capture record, run receipt, and qualification output are preserved under `revision_07/outputs/`.
+
+### Six target slots
+
+Each frozen search slot ran once in order and timed out at its 117-second worker wall limit plus the three-second gate allowance. Every run left multiple complete HOF snapshots durably recorded before its own cutoff. None returned from `fit()` with a campaign candidate export. The verifier froze the training-only selection from each slot's latest deadline-qualified HOF before any held-out values were read.
+
+| Slot | Termination | Export | Complete deadline HOFs | Training-selected equation MSE | Held-out / exact-law assessment |
+|---|---|---:|---:|---:|---|
+| I.13.12 / 061 | timed out | missing | 27 | 8.20e-30 | unavailable |
+| I.13.12 / 062 | timed out | missing | 24 | 8.07e-30 | unavailable |
+| I.13.12 / 063 | timed out | missing | 35 | 8.53e-30 | unavailable |
+| I.12.11 / 061 | timed out | missing | 26 | 6.98e-29 | unavailable |
+| I.12.11 / 062 | timed out | missing | 23 | 7.32e-29 | unavailable |
+| I.12.11 / 063 | timed out | missing | 29 | 6.81e-29 | unavailable |
+
+The selected equations and content hashes are recorded in `revision_07/RESULTS.json` and `outputs/assessment/selection-freeze.json`. These are diagnostic selections from deadline HOF snapshots; they are not returned campaign exports. The frozen bounded scorer timed out after 27.027 worker elapsed seconds (78 CPU / 30.027 elapsed charged including allowances) before writing `outputs/assessment/scores.json`. Consequently held-out NRMSE, numerical recovery, and domain-checked whole-law discovery were not assessed. The campaign aggregator was not invoked because its required scores file is absent. No score was inferred from the training equations or mutable PySR files.
+
+### Charges and final state
+
+The new bounded ledger verifies with nine of ten invocations reserved: one qualification, six searches, verifier, and the timed-out scorer. It has no pending reservation and ends at head `c99dbc4e0de8381dcaba4715bc9186d1bb2f1730e893de310d59b64c0fa11fae`. Gate charges are 820.026498 CPU-seconds and 840.101699 elapsed-seconds. The single remaining allowlisted invocation is the aggregator, which cannot run without scorer output.
+
+The prospective totals include the preserved r06 refusal (0.588038216 CPU / 0.643389170 elapsed), all r07 preflight attempts (5.705 / 5.811), bounded stage charges (820.026498 / 840.101699), and the 8 / 8 orchestration reservation. Metered work plus that reservation is 834.319536 CPU / 854.556088 elapsed, within the approved 927 / 918 caps. The remaining aggregator reservation is 13 CPU / 8 elapsed seconds. The earlier historical total of 205.682812 CPU / 244.101102 elapsed remains separate; the standalone import probe remains CPU-unknown with elapsed lower bound 31.2 seconds, so the historical lifetime total remains uncertified.
+
+The formal campaign is incomplete: six target slots ran and timed out, zero exports were returned, the verifier succeeded, the scorer timed out, and the aggregator was not run. The captures support later review of search progress, but the frozen selected-equation performance and exact-discovery outcomes are unavailable from this execution. No target slot was retried.

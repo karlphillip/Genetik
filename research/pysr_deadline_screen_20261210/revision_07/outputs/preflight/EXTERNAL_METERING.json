@@ -1,0 +1,60 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "cpu_seconds": 0.421,
+      "detail": "relative receipt destination created a relative evidence root; ordered-output-fanin used an absolute path",
+      "elapsed_seconds": 0.445,
+      "protocol": "initial r07 preflight protocol",
+      "receipt": null,
+      "status": "refused_path_validation"
+    },
+    {
+      "attempt": 2,
+      "cpu_seconds": 1.833,
+      "detail": "bound the prepared r05-profile protocol; retained but not used for admission",
+      "elapsed_seconds": 1.877,
+      "protocol_binding_sha256": "1db6c749537a29444b7bd7bdbd629d7ca88f2321c70a915c914c5c255330fa36",
+      "receipt": "outputs/preflight/receipt-07.json",
+      "receipt_sha256": "9d207927152996a576912ec591d81d45a7a58bfd4f47e77070f3a32c032b38d3",
+      "spec_sha256": "8814d5acaa128bcfaa8db293439a1745cc6651ab58f659dad85410801e5bab80",
+      "status": "passed_superseded"
+    },
+    {
+      "attempt": 3,
+      "cpu_seconds": 1.818,
+      "detail": "bound full-window r07 profile but preceded final phase-plan correction",
+      "elapsed_seconds": 1.829,
+      "protocol_binding_sha256": "d914429753d30887613f2793f54af4f011c7a5dcffb8be4f1b1b9c1a561795fa",
+      "receipt": "outputs/preflight/receipt-07-final.json",
+      "receipt_sha256": "8c8dc6f4bcd247b18ea73ceaefedb980c2932441b24ff84d4322509a4a2c912a",
+      "spec_sha256": "9a10f36d85822bf7c681a76117f8601bbcd15ec939adf30dadb23c17db0584d5",
+      "status": "passed_superseded"
+    },
+    {
+      "attempt": 4,
+      "cpu_seconds": 1.633,
+      "detail": "exact final r07 protocol/spec pair; accepted by normal gate",
+      "elapsed_seconds": 1.66,
+      "protocol_binding_sha256": "fc6998c477174834403d5bbb9db180028e464bd81b40647e2c6d2ed6b8f867e4",
+      "receipt": "outputs/preflight/receipt-07-final2.json",
+      "receipt_sha256": "54d5e51497bfa188e94e7f37e2523c0be97e0ac2d495e83f209eed1c2099f9ff",
+      "spec_sha256": "e97f2d0241156ac994d5d63d66dc6f7ee42b699eb19dacde8793286e82690f4a",
+      "status": "passed_admission_receipt"
+    }
+  ],
+  "measurement_method": "Bash time builtin around timeout and python command; aggregate user+system time and elapsed wall for the command and waited descendants.",
+  "measurement_scope": "external synthetic pipeline preflight attempts only; bounded PySR invocations are in the process ledger",
+  "notes": "The failed /usr/bin/time wrapper did not launch the command; it has no preflight process charge. First-attempt failure is retained in its unique evidence directory.",
+  "refused_r06_admission_charge": {
+    "cpu_seconds": 0.588038216,
+    "elapsed_seconds": 0.64338917
+  },
+  "remaining_prospective_caps_cpu_seconds": 92.68046378400004,
+  "remaining_prospective_caps_elapsed_seconds": 63.443911500785816,
+  "reservation_cpu_seconds": 25,
+  "reservation_elapsed_seconds": 21,
+  "schema": 1,
+  "total_cpu_seconds": 5.705,
+  "total_elapsed_seconds": 5.811
+}

@@ -201,12 +201,6 @@ def main(argv=None):
             path, role = paths[item["id"]]
             item.update(path=str(path.resolve()), sha256=sha(path), role=role)
     artifacts.extend([
-        artifact("r09-assessment-program", R09_PROGRAM / "program.json", "historical-evidence"),
-        artifact("r09-assessment-marker", R09_PROGRAM / "PROGRAM.sha256", "historical-evidence"),
-        artifact("r09-assessment-accounting-baseline", R09 / "ACCOUNTING_BASELINE.json", "historical-evidence"),
-        artifact("r09-assessment-ledger-state", R09_LEDGER / "process-budget.json", "historical-evidence"),
-        artifact("r09-assessment-event-chain", R09_LEDGER / "process-events.jsonl", "historical-evidence"),
-        artifact("r09-failed-combined-receipt", r09_receipt_path, "historical-evidence"),
         artifact("r10-assessment-program", R10_PROGRAM / "program.json", "historical-evidence"),
         artifact("r10-assessment-marker", R10_PROGRAM / "PROGRAM.sha256", "historical-evidence"),
         artifact("r10-assessment-accounting-baseline", R10 / "ACCOUNTING_BASELINE.json", "historical-evidence"),

@@ -12,6 +12,7 @@ STUDY = REVISION.parent
 OUTPUT = REVISION / "outputs/assessment-r08"
 SCORES = OUTPUT / "selected-equation-scores.json"
 EXACT = OUTPUT / "exact-law-assessment.json"
+CHECKPOINT = OUTPUT / "exact-law-checkpoint.jsonl"
 AGGREGATE = OUTPUT / "aggregate.json"
 INVENTORY = REVISION / "inputs/verified-captures.json"
 BASELINE = REVISION / "ACCOUNTING_BASELINE.json"
@@ -59,8 +60,55 @@ def load(path: Path):
     return json.loads(path.read_text())
 
 
+def validate_classification_partition(proved: int, disproved: int,
+                                      unresolved: int, inspected: int) -> None:
+    counts = (proved, disproved, unresolved, inspected)
+    if any(not isinstance(value, int) or value < 0 for value in counts):
+        raise ValueError("symbolic classification counts must be nonnegative integers")
+    if proved + disproved + unresolved != inspected:
+        raise ValueError("symbolic classifications do not sum to inspected equations")
+
+
+def validate_checkpoint(exact: dict, checkpoint_path: Path) -> None:
+    if exact["checkpoint_sha256"] != sha(checkpoint_path):
+        raise ValueError("symbolic comparison checkpoint digest differs")
+    checkpoint_rows = [json.loads(line) for line in checkpoint_path.read_text().splitlines() if line]
+    domains = {row["domain_sha256"] for row in checkpoint_rows}
+    if len(domains) != 1:
+        raise ValueError("symbolic checkpoint does not use one frozen domain")
+    domain_sha256 = next(iter(domains))
+    checkpoint_by_key = {}
+    for row in checkpoint_rows:
+        key = (row["task"], row["domain_sha256"], row["expression_sha256"])
+        if key in checkpoint_by_key:
+            raise ValueError("symbolic checkpoint contains a duplicate comparison key")
+        checkpoint_by_key[key] = row
+
+    referenced = set()
+    for slot in exact["slots"]:
+        for candidate in slot["candidates"]:
+            key = (slot["task"], domain_sha256, candidate["expression_sha256"])
+            checkpoint = checkpoint_by_key.get(key)
+            if checkpoint is None:
+                raise ValueError("exact result has no matching checkpoint comparison")
+            if candidate["exact_discovery_status"] != checkpoint["exact_discovery_status"]:
+                raise ValueError("exact result status differs from comparison checkpoint")
+            if candidate["cache_reused"]:
+                # A cached result must be a repeated comparison with the same task,
+                # domain and expression binding.
+                if sum(1 for row in exact["slots"] if row["task"] == slot["task"]
+                       for item in row["candidates"]
+                       if item["expression_sha256"] == candidate["expression_sha256"]) < 2:
+                    raise ValueError("cached symbolic result has no repeated expression")
+            else:
+                referenced.add(key)
+    if referenced != set(checkpoint_by_key):
+        raise ValueError("comparison checkpoint and noncached result inventory differ")
+
+
 def build() -> dict:
     scores, exact, aggregate = load(SCORES), load(EXACT), load(AGGREGATE)
+    validate_checkpoint(exact, CHECKPOINT)
     expected_ids = [f"{task}-{seed}" for task, seed in SLOTS]
     score_rows = scores["slots"]
     exact_rows = exact["slots"]
@@ -107,6 +155,9 @@ def build() -> dict:
         if summary["heldout_nrmse"] != score["heldout_nrmse"]:
             raise ValueError("aggregate score differs")
         pool = check["pool_coverage"]
+        validate_classification_partition(
+            check["proved_witness_count"], check["disproved_candidate_count"],
+            check["unresolved_candidate_count"], check["unique_equations_assessed"])
         rows.append({
             "run_id": score["run_id"], "task": task, "seed": seed,
             "termination_status": score["termination_status"],
@@ -154,6 +205,13 @@ def build() -> dict:
     cap_elapsed = baseline["approved_prospective_caps_elapsed_seconds"]
     reserve_cpu = baseline["orchestration_reserve_cpu_seconds"]
     reserve_elapsed = baseline["orchestration_reserve_elapsed_seconds"]
+    classification_counts = {
+        "proved": sum(row["proved_witness_count"] for row in exact_rows),
+        "disproved": sum(row["disproved_candidate_count"] for row in exact_rows),
+        "unresolved": sum(row["unresolved_candidate_count"] for row in exact_rows),
+        "inspected": sum(row["unique_equations_assessed"] for row in exact_rows),
+    }
+    validate_classification_partition(**classification_counts)
     return {
         "schema": 1,
         "revision": "r11 assessment-only continuation of the r07 six-search campaign",
@@ -167,6 +225,7 @@ def build() -> dict:
             "stage_wall_seconds": exact["stage_wall_seconds"],
             "cache_key": exact["cache_key"],
             "total_unique_equations_inspected": sum(row["unique_equations_assessed"] for row in exact_rows),
+            "classification_counts": classification_counts,
             "total_repeated_observations_retained_in_coverage": sum(row["pool_coverage"]["candidate_observations_including_repeats"] for row in exact_rows),
             "slot_level_exact_discovery": f"{aggregate['slot_level_exact_discovery_count']}/6",
             "slot_level_numerical_recovery_at_1e-6": f"{aggregate['slot_level_numerical_recovery_count']}/6",

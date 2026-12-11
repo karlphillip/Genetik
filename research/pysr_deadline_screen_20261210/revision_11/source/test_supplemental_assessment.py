@@ -16,7 +16,9 @@ from supplemental_assessment import (  # noqa: E402
     availability_fields, bounded_symbolic_check, normalized_score,
     read_csv, symbolic_cache_key, validate_saved_runner_receipts,
 )
-from verify_assessment import build as build_saved_assessment  # noqa: E402
+from verify_assessment import (  # noqa: E402
+    build as build_saved_assessment, validate_classification_partition,
+)
 
 
 class SupplementalAssessmentTests(unittest.TestCase):
@@ -88,6 +90,9 @@ class SupplementalAssessmentTests(unittest.TestCase):
         self.assertEqual(len(result["slots"]), 6)
         self.assertEqual(result["exact_assessment"]["slot_level_exact_discovery"], "6/6")
         self.assertEqual(result["exact_assessment"]["slot_level_numerical_recovery_at_1e-6"], "6/6")
+        self.assertEqual(result["exact_assessment"]["classification_counts"], {
+            "proved": 13, "disproved": 403, "unresolved": 8, "inspected": 424,
+        })
         self.assertEqual(result["pinned_runtime_source_evidence"]["symbolic_regression_git_tree_sha1"],
                          "8e0d7abcac61502142da0e66ee500eef27df49be")
         for row in result["slots"]:
@@ -95,6 +100,11 @@ class SupplementalAssessmentTests(unittest.TestCase):
             self.assertFalse(row["returned_runner_export_available"])
             self.assertTrue(row["eligible_captured_equations_available"])
             self.assertEqual(row["exact_discovery"], "proved")
+
+    def test_symbolic_classifications_must_partition_inspected_pool(self):
+        validate_classification_partition(13, 403, 8, 424)
+        with self.assertRaisesRegex(ValueError, "do not sum"):
+            validate_classification_partition(13, 403, 12, 424)
 
 
 if __name__ == "__main__":

@@ -100,6 +100,12 @@
   },
   "exact_assessment": {
     "cache_key": "(task_id, frozen_domain_sha256, expression_sha256)",
+    "classification_counts": {
+      "disproved": 403,
+      "inspected": 424,
+      "proved": 13,
+      "unresolved": 8
+    },
     "per_unique_candidate_wall_limit_seconds": 0.25,
     "slot_level_exact_discovery": "6/6",
     "slot_level_numerical_recovery_at_1e-6": "6/6",

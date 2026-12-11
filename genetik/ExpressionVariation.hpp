@@ -37,7 +37,8 @@ struct SubtreeDonorStatistics {
 inline std::pair<std::size_t, std::size_t> expressionSubtree(const Expression& expression,
                                                              std::size_t root) {
     const auto nodes = expression.nodes();
-    if (root >= nodes.size()) throw std::out_of_range("subtree root outside expression");
+    if (root >= nodes.size())
+        throw std::out_of_range("subtree root outside expression");
     std::vector<std::size_t> starts;
     for (std::size_t i = 0; i <= root; ++i) {
         const auto arity = expressionArity(nodes[i].kind());
@@ -268,8 +269,10 @@ public:
         genetik_detail::validateExpressionGrammar(problem_->dimensions(), problem_->limits(),
                                                   grammar_);
     }
-    void markElite(ExpressionCandidate& candidate) const {candidate.setPreparationOrigin(PreparationOrigin::Elite);}
-    void markOffspring(ExpressionCandidate& candidate,const ExpressionCandidate& parent) const {
+    void markElite(ExpressionCandidate& candidate) const {
+        candidate.setPreparationOrigin(PreparationOrigin::Elite);
+    }
+    void markOffspring(ExpressionCandidate& candidate, const ExpressionCandidate& parent) const {
         candidate.setPreparationOrigin(
             candidate.expression().sameRepresentation(parent.expression())
                 ? PreparationOrigin::UnchangedOffspring
@@ -365,7 +368,7 @@ public:
             state.crossoverProposals > std::numeric_limits<std::uint64_t>::max() / 2 ||
             state.crossoverChanges > state.crossoverProposals * 2)
             throw std::invalid_argument("invalid variation checkpoint state");
-        statistics_=state;
+        statistics_ = state;
     }
     ExpressionCandidate initialize(std::mt19937& rng) {
         count(statistics_.initializations);
@@ -494,8 +497,10 @@ public:
             bool accepted = false;
             for (std::size_t i = 0; i < grammar_.proposalLimit; ++i) {
                 count(statistics_.crossoverProposals);
-                const auto fr = index(father.expression().nodeCount(), rng), mr = index(mother.expression().nodeCount(), rng);
-                const auto fs = subtree(father.expression(), fr), ms = subtree(mother.expression(), mr);
+                const auto fr = index(father.expression().nodeCount(), rng),
+                           mr = index(mother.expression().nodeCount(), rng);
+                const auto fs = subtree(father.expression(), fr),
+                           ms = subtree(mother.expression(), mr);
                 auto la = replaceExpressionSubtree(father.expression(), fr, ms, problem_->limits());
                 auto rb = replaceExpressionSubtree(mother.expression(), mr, fs, problem_->limits());
                 if (!la || !rb || !genetik_detail::extendedGrammarAccepts(*la, grammar_) ||

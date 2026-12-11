@@ -777,11 +777,12 @@ inline SymbolicRegressionResult runSymbolicSearch(
     if (result.best)
         result.bestConfiguredComplexity =
             configuredExpressionComplexity(result.best->expression(), config.complexityCosts);
-    result.attemptedGenerations = ga.attempts(); result.publishedGenerations = ga.evolutions();
+    result.attemptedGenerations = ga.attempts();
+    result.publishedGenerations = ga.evolutions();
     result.trainingWork = objective->work();
-    result.supplementalWork=objective->supplementalWork();
-    result.optimizerWork=preparation->optimizerWork();
-    result.preparationWork=preparation->statistics();
+    result.supplementalWork = objective->supplementalWork();
+    result.optimizerWork = preparation->optimizerWork();
+    result.preparationWork = preparation->statistics();
     result.rankAwareFallbackWork = preparation->rankAwareFallbackStatistics();
     result.rankSelectionWork = preparation->rankSelectionWork();
     result.unpublishedLossAttempts = result.trainingWork.lossAttempts - committedLosses;

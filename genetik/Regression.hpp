@@ -471,10 +471,12 @@ public:
     }
     void beginParallelEvaluation(ExecutionContext& execution) override {
         if (preparation_) {
-            auto local=preparation_->forkParallel(execution);
-            if(!local || local.get()==preparation_.get() || local.use_count()!=1)
-                throw std::invalid_argument("parallel preparation factory must return an exclusively owned independent instance");
-            parentPreparation_=preparation_;preparation_=std::move(local);
+            auto local = preparation_->forkParallel(execution);
+            if (!local || local.get() == preparation_.get() || local.use_count() != 1)
+                throw std::invalid_argument("parallel preparation factory must return an "
+                                            "exclusively owned independent instance");
+            parentPreparation_ = preparation_;
+            preparation_ = std::move(local);
         }
     }
     void finishParallelEvaluation() override {
@@ -491,12 +493,18 @@ public:
     // Population supplies the authoritative prospective generation before evaluation.
     // Origin is diagnostic only; it never decides cadence or permits fitness reuse.
     void setPreparationGeneration(std::uint64_t generation) noexcept {
-        context_.generation=generation;
-        if(generation==0)context_.origin=PreparationOrigin::Initialization;
-        else if(context_.origin==PreparationOrigin::Initialization)context_.origin=PreparationOrigin::Unspecified;
+        context_.generation = generation;
+        if (generation == 0)
+            context_.origin = PreparationOrigin::Initialization;
+        else if (context_.origin == PreparationOrigin::Initialization)
+            context_.origin = PreparationOrigin::Unspecified;
     }
-    void setPreparationOrigin(PreparationOrigin origin) noexcept {context_.origin=origin;}
-    const Expression& expression() const noexcept { return expression_; }
+    void setPreparationOrigin(PreparationOrigin origin) noexcept {
+        context_.origin = origin;
+    }
+    const Expression& expression() const noexcept {
+        return expression_;
+    }
     const std::string& text() const noexcept {
         return text_;
     }

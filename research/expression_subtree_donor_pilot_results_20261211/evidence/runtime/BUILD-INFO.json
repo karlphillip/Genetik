@@ -1,0 +1,17 @@
+{
+  "binary": "../campaign_runner",
+  "binary_sha256": "4f4ae0be93dea7efe9375895db2fd748a54c719a414dc04d547da1b29cfebb03",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "entrypoint": "public SymbolicRegression API",
+  "flags": [
+    "-std=c++20",
+    "-O0",
+    "-DNDEBUG",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-pthread"
+  ],
+  "source_archive_sha256": "6029c8f35c20a92307230412693d5265c65958425b70f6fccdb222f71af985b1",
+  "source_revision": "fa0de4bb396bbf113dd1f160a91293baca554997",
+  "translation_unit": "campaign_runner.cpp"
+}

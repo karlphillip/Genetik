@@ -1,0 +1,1 @@
+{"arm":"subtree-donor","candidate_id":61,"expression":"x0","generation":null,"nodes":1,"run_id":"subtree-donor-normal-return","schema":"genetik-training-candidate/2","selection_rule":"runner's normal training-selected returned candidate","status":"runner_returned","training_mse":0.0,"training_sha256":"d475dac17155a12bcc85e7534d01a312ca067cf8100d5ced19b481185bc54fde"}

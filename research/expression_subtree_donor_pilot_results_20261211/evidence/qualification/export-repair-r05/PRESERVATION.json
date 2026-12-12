@@ -1,0 +1,8 @@
+{
+  "historical_r04_results_sha256": "7524af29cbaa69fe7848ca0ca8c45d9026a3196d88d37fc92fb28cfa28c56073",
+  "historical_r04_training_csv_sha256": "589a1120e15f57e9ff3fc1d83b84fe32fda39f941ffc404c350cd567244419e0",
+  "original_symbolic_checkpoint_sha256": "8d99169046bd23d264587c9cf389771648606e21db6a4970314406cb54e15c52",
+  "target_search_receipts_modified": false,
+  "target_captures_modified": false,
+  "original_qualification_receipts_modified": false
+}

@@ -1,0 +1,9 @@
+{
+  "ceiling_overrun": 0,
+  "declared_query_ceiling": 0,
+  "invocations": [],
+  "program_id": "subtree-donor-pilot-20261211-r01",
+  "query_invocations_counted": 0,
+  "schema": "bounded-program-historical-evidence/1",
+  "statement": "No prior bounded-program invocations under this program ID."
+}

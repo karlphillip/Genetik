@@ -1,0 +1,4 @@
+child_process_cpu_seconds=16.117581000
+parent_process_cpu_seconds=0.055047904
+elapsed_seconds=16.224043523
+exit_code=0

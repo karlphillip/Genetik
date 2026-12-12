@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/source/successor_stage.py", line 11, in <module>
+    elif r=="campaign-verifier": a.verify_exports()
+                                 ^^^^^^^^^^^^^^^^^^
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/source/successor_assessment_stage.py", line 157, in verify_exports
+    raise ValueError(f"candidate acknowledgement is not bound and eligible for {run_id}")
+ValueError: candidate acknowledgement is not bound and eligible for successor-20261212-feynman_I_13_12-202612061-baseline

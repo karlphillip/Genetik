@@ -1,0 +1,37 @@
+{
+  "authorization_date": "2026-12-12",
+  "existing_r05_qualification_reused": true,
+  "gate_search_reservation_each": {
+    "supervisor_cpu": 8,
+    "supervisor_wall": 3,
+    "worker_cpu": 109,
+    "worker_wall": 117
+  },
+  "reservation_totals": {
+    "gate_cpu": 1607,
+    "gate_elapsed": 1725,
+    "orchestration_cpu": 8,
+    "orchestration_elapsed": 8,
+    "remaining_setup_cpu": 64,
+    "remaining_setup_elapsed": 157
+  },
+  "selection_rule": "runner return only on verified normal completion and complete trace; otherwise best eligible durably acknowledged committed prefix; otherwise missing",
+  "slots": [
+    "successor-20261212-feynman_I_13_12-202612061-baseline",
+    "successor-20261212-feynman_I_13_12-202612061-subtree-donor",
+    "successor-20261212-feynman_I_13_12-202612062-baseline",
+    "successor-20261212-feynman_I_13_12-202612062-subtree-donor",
+    "successor-20261212-feynman_I_13_12-202612063-baseline",
+    "successor-20261212-feynman_I_13_12-202612063-subtree-donor",
+    "successor-20261212-feynman_I_12_11-202612061-baseline",
+    "successor-20261212-feynman_I_12_11-202612061-subtree-donor",
+    "successor-20261212-feynman_I_12_11-202612062-baseline",
+    "successor-20261212-feynman_I_12_11-202612062-subtree-donor",
+    "successor-20261212-feynman_I_12_11-202612063-baseline",
+    "successor-20261212-feynman_I_12_11-202612063-subtree-donor"
+  ],
+  "source_revision": "fa0de4bb396bbf113dd1f160a91293baca554997",
+  "successor_cap_cpu_seconds": 1679,
+  "successor_cap_elapsed_seconds": 1890,
+  "target_searches": 12
+}

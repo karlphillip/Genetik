@@ -15,7 +15,7 @@ Paths below are relative to the repository root. Program SHA-256 values are over
 | PR #114 baseline archive, `research/successor_campaign_results_20261209/evidence/successor-r01/` | `program.json` | `8b58a85640f382a8d81d926ff84d3ef94a551367b830bdf3d628ddc412bf2246` | `a877a41b9ec34dc8c2e8d7509f2283c1545a569f` |
 | PR #123 baseline arms, `research/expression_subtree_donor_successor_results_20261212/evidence/` | `package/frozen-program.json` | `5c90b8d1f64d25795f933db563aba959668f3171083bb96fc55f956468d7ebed` | `fa0de4bb396bbf113dd1f160a91293baca554997` |
 
-The following bounded Python audit reproduces archive hashes, run IDs and protocol hashes, population counts, generation continuity, output hashes, and the PR #123 lineage digest/committed-record totals. It streams gzip JSONL and prints summaries, not rows. It exits nonzero on any of the stated invariants.
+The following bounded Python audit reproduces archive hashes, run IDs and protocol hashes, population counts, generation continuity, output hashes, and the PR #123 lineage digest/committed-record totals. It streams gzip JSONL and prints summaries, not rows. It exits nonzero on each asserted invariant; snapshot commits can only be joined by run/generation because the frozen commit schema contains no snapshot hash or slot IDs.
 
 ```sh
 python3 -B - <<'PY'
@@ -53,10 +53,21 @@ for name, n in expect_a.items():
     assert len(snaps)==len(commits)==n and [x['generation'] for x in snaps]==list(range(n))
     assert [x['generation'] for x in commits]==list(range(n))
     assert all(x['run_id']==name for x in snaps+commits)
+    # Commit records contain run/generation and durable-time metadata, not snapshot digests.
+    assert all(c['run_id']==s['run_id'] and c['generation']==s['generation'] for s,c in zip(snaps,commits))
     assert all(len(x['candidates'])==128 for x in snaps)
     out=obj(r/'outputs/candidate_outputs.json')[0]
     assert out['run_id']==name and receipt['output_slots']['candidate_outputs']['sha256']==sha(r/'outputs/candidate_outputs.json')
     assert out['work']['published_generations']==n-1
+    assert out['trace_dropped']==0 and out['trace_records']==out['work']['candidate_evaluations']
+    assert out['trace_records'] > 0
+    assert receipt['returncode']==0 and receipt['status']=='completed' and not receipt['timed_out']
+    assert not receipt['cpu_limit_reached'] and not receipt['memory_limit_reached'] and not receipt['output_limit_reached']
+    assert receipt['limits']['max_cpu_seconds']==117 and receipt['limits']['max_wall_seconds']==180
+    assert receipt['limits']['max_total_cpu_seconds']==971 and receipt['limits']['max_total_wall_seconds']==1029
+    assert receipt['command'][:4]==['/usr/bin/taskset','-c','0','/usr/bin/python3.12']
+    assert any(x['path'].endswith('/search_adapter-qualified-r02') and x['sha256']=='66a84703a4e16c4d5a23398128844bcfff5e412acaeb18c06d9490bccd9b1a0f' for x in receipt['runtime_files'])
+    assert receipt['supervisor_cpu_seconds'] >= 0 and receipt['charged_cpu_seconds'] >= receipt['cpu_seconds']
     print('A',name,'populations',n,'slots',n*128,'trace_records',out['trace_records'],
           'published',out['work']['published_generations'],'cpu',receipt['cpu_seconds'],
           'charged_cpu',receipt['charged_cpu_seconds'],'wall',receipt['charged_wall_seconds'],
@@ -80,8 +91,18 @@ for task,n in expect_b.items():
                 committed+=1
                 by_generation.setdefault(row['generation'], []).append(row['candidate_id'])
     assert receipt['run_id']==s['run_id']==name and receipt['protocol_sha256']==checks[1][1]
-    assert s['trace_complete'] is False and s['termination_status']=='runner_cpu_handoff'
     assert count==s['trace_complete_lines'] and h.hexdigest()==s['trace_sha256']
+    assert s['trace_complete'] is False and s['termination_status']=='runner_cpu_handoff'
+    assert s['runner_cpu_cap_seconds']==104 and s['outer_worker_cpu_cap_seconds']==109
+    assert receipt['returncode']==0 and receipt['status']=='completed' and not receipt['timed_out']
+    assert not receipt['cpu_limit_reached'] and not receipt['memory_limit_reached'] and not receipt['output_limit_reached']
+    assert receipt['limits']['max_cpu_seconds']==160 and receipt['limits']['max_wall_seconds']==200
+    assert receipt['limits']['max_total_cpu_seconds']==1607 and receipt['limits']['max_total_wall_seconds']==1725
+    assert receipt['target_cpu_seconds'] <= receipt['limits']['max_cpu_seconds']
+    assert receipt['command'][:3]==['/usr/bin/python3.12','-B',receipt['command'][2]] and receipt['command'][2].endswith('/successor_stage.py')
+    assert any(x['path'].endswith('/campaign_runner') and x['sha256']=='4f4ae0be93dea7efe9375895db2fd748a54c719a414dc04d547da1b29cfebb03' for x in receipt['runtime_files'])
+    assert receipt['supervisor_cpu_seconds'] >= 0 and receipt['charged_cpu_seconds'] >= receipt['cpu_seconds']
+    assert s['process_returncode']==-15
     assert committed==n*128 and sorted(by_generation)==list(range(n))
     assert all(len(ids)==len(set(ids))==128 for ids in by_generation.values())
     total+=committed
@@ -105,9 +126,24 @@ PR #123 lineage has 8,704 rows whose `stage` is `committed`, with 128 committed 
 | #114 six baseline runs listed above | `a877a41…`; `program.json` SHA above | Frozen program artifact `execution-gate`, SHA `920a16394810f245fcdb768d8b30148b52d2a4d3f6b10191d165894edaba0908` | Individual `runs/<run-id>/receipt.json`, `outputs/candidate_outputs.json`, `capture/snapshots.jsonl`, and `capture/snapshot-commits.jsonl`; each receipt protocol hash matches frozen program | Receipt command uses `taskset -c 0`, Python 3.12 and `bounded_stage.py`; frozen artifact records search adapter SHA `66a84703…` and adapter source SHA `776cfccf…`. Receipt's executable hash is taskset, not the C++ adapter. The archived program/artifact inventory identifies inputs, but does not establish a compiler command line/flags for the actual adapter binary; no flags are inferred. | 297 committed populations / 38,016 slots total, generation zero included; all snapshots/commit rows contiguous and complete for these recorded runs. |
 | #123 six baseline arms listed above | `fa0de4b…`; `frozen-program.json` SHA above | Gate receipts bind protocol hash, run ID and gate invocation. Unlike #114, the frozen-program artifact list does not separately identify an execution-gate executable/revision; that provenance is unavailable in this archive and is not inferred from archive date or protocol commit. | Individual `gate-runs/<run-id>/receipt.json`, `captures/<run-id>/selection.json`, and `lineage.jsonl.gz`; receipt protocol hash matches frozen program; decompressed lineage digest matches selection digest. | Receipt command uses Python 3.12 `-B` and frozen `successor_stage.py`; frozen inventory pins `campaign_runner` SHA `4f4ae0be…`, Genetik source tar SHA `6029c8f3…`, and dependency sources. Receipt `executable_sha256` is Python, not the C++ campaign runner. Available archive does not establish compiler command line/flags or a standalone search-binary hash; none are inferred. | 68 committed populations / 8,704 committed slots total; saved lineage prefixes are incomplete for all six runs. |
 
-Run-level reconciliation below uses receipt target CPU / charged CPU, target wall / charged wall, and supervisor CPU seconds. “Trace” means #114's candidate-output trace record count or #123's decompressed captured lineage line count; these are different event schemas and are not compared as equal work. The archive, protocol and gate provenance for each row are the corresponding frozen records above. Every receipt returned 0 and did not hit its invocation timeout. For #123, that gate-receipt success coexists with the selection record's runner handoff and `process_returncode=-15`.
+Run-level reconciliation below uses receipt `target_cpu_seconds` / charged CPU, target wall / charged wall, and supervisor CPU seconds. The distinct receipt `cpu_seconds` child-process field is also reported by the audit; it is 85.62–96.30s for #114 and 112.42–113.30s for #123, and must not be conflated with `target_cpu_seconds` (79.37–90.29s and 108.26–108.64s respectively). “Trace” means #114's candidate-output trace record count or #123's decompressed captured lineage line count; these are different event schemas and are not compared as equal work. The archive, protocol and gate provenance for each row are the corresponding frozen records above. Every receipt returned 0 and did not hit its invocation timeout. For #123, that gate-receipt success coexists with the selection record's runner handoff and `process_returncode=-15`. The audit asserts #114 `trace_dropped == 0`, trace records equal candidate evaluations, snapshot generation continuity, and matching run/generation metadata between snapshots and commit records. The commit schema has no snapshot digest or candidate IDs, so it cannot prove byte-for-byte snapshot-to-commit content correspondence; that specific association remains a provenance limitation. It also asserts receipt completion, resource flags and declared ceilings. For #123 it asserts each prefix digest/line count, the incomplete/handoff state, runner versus outer caps, successful outer receipt, and that target CPU is within its invocation cap; it does not treat the outer process success as successful search completion.
 
-Each run row inherits its protocol, gate, archive hash and executable/build-provenance fields from its archive's row above; those frozen identities are common across that archive's six arms. The receipt and capture paths bind the individual run ID, counts, output/trace hashes, CPU and wall figures below. This makes the unavailable #123 gate revision and unavailable compiler flags explicit per run, rather than filling either from an unrelated source.
+The following matrix makes the per-run binding explicit. Shared values are repeated via the `shared archive row` reference above; individual receipts/captures provide the run-specific values. The #123 frozen inventory lists `campaign_runner` SHA-256 `4f4ae0be…` (source `campaign_runner.cpp` SHA `cbc3a57e…`), but receipt `runtime_files` and command do not establish that this binary was invoked: they identify Python and stage scripts. Thus a candidate runner binary is inventoried, while the actual search executable identity remains unproven. Neither archive supplies verified compiler flags for the invoked search binary.
+
+| Run ID | Protocol source / program SHA | Gate provenance | Archive binding | Executable/build evidence | CPU limit; target_cpu_seconds / charged CPU | Wall limit; target / charged wall | Trace / population |
+| --- | --- | --- | --- | --- | --- | --- |
+| #114 I.13.12 / 202612061 | a877a41… / 8b58a85… | shared #114 gate 920a163… | successor-r01; receipt/output/snapshot/commit paths | Python 3.12 + bounded_stage; adapter 66a84703… inventoried, not receipt executable; compiler flags unknown | 117s; 88.44 / 96.44 CPU-s | 180s; 110.240 / 113.240 wall-s | 7,684 candidate trace records, zero dropped; 60 populations |
+| #114 I.13.12 / 202612062 | same | same | same; run-specific files keyed by run ID | same | 117s; 87.76 / 95.76 CPU-s | 180s; 110.301 / 113.301 wall-s | 5,356; zero dropped; 41 |
+| #114 I.13.12 / 202612063 | same | same | same | same | 117s; 87.39 / 95.39 CPU-s | 180s; 110.250 / 113.250 wall-s | 5,701; zero dropped; 44 |
+| #114 I.12.11 / 202612061 | same | same | same | same | 117s; 82.94 / 90.94 CPU-s | 180s; 110.234 / 113.234 wall-s | 6,739; zero dropped; 52 |
+| #114 I.12.11 / 202612062 | same | same | same | same | 117s; 79.37 / 87.37 CPU-s | 180s; 110.309 / 113.309 wall-s | 6,151; zero dropped; 48 |
+| #114 I.12.11 / 202612063 | same | same | same | same | 117s; 90.29 / 98.29 CPU-s | 180s; 110.276 / 113.276 wall-s | 6,771; zero dropped; 52 |
+| #123 I.13.12 / 202612061 | fa0de4b… / 5c90b8d… | gate revision unavailable | subtree-donor archive; gate-runs/selection/lineage keyed by run ID | Python 3.12 + successor_stage; runner 4f4ae0be… inventoried only; invocation unproven; compiler flags unknown | 160s; runner 104s/outer 109s; 108.49 / 116.49 CPU-s | 200s; 104.567 / 107.567 wall-s | 4,005 prefix lines; incomplete handoff; 10 |
+| #123 I.13.12 / 202612062 | same | unavailable | same | same | 160s; runner 104s/outer 109s; 108.26 / 116.26 CPU-s | 200s; 104.547 / 107.547 wall-s | 3,645; incomplete handoff; 9 |
+| #123 I.13.12 / 202612063 | same | unavailable | same | same | 160s; runner 104s/outer 109s; 108.53 / 116.53 CPU-s | 200s; 104.494 / 107.494 wall-s | 4,227; incomplete handoff; 11 |
+| #123 I.12.11 / 202612061 | same | unavailable | same | same | 160s; runner 104s/outer 109s; 108.64 / 116.64 CPU-s | 200s; 104.548 / 107.548 wall-s | 5,445; incomplete handoff; 14 |
+| #123 I.12.11 / 202612062 | same | unavailable | same | same | 160s; runner 104s/outer 109s; 108.52 / 116.52 CPU-s | 200s; 104.454 / 107.454 wall-s | 4,697; incomplete handoff; 12 |
+| #123 I.12.11 / 202612063 | same | unavailable | same | same | 160s; runner 104s/outer 109s; 108.35 / 116.35 CPU-s | 200s; 104.512 / 107.512 wall-s | 4,719; incomplete handoff; 12 |
 
 | Archive run ID suffix | Populations | Trace records/lines | Target CPU / charged CPU | Target wall / charged wall | Supervisor CPU |
 | --- | ---: | ---: | ---: | ---: | ---: |

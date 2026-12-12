@@ -1,0 +1,248 @@
+{
+  "acknowledgement_definition": "Candidate bytes are written, file-fsynced, renamed, and parent-directory-fsynced before candidate_durable_monotonic_ns is sampled. A separate bound acknowledgement record is then fsynced; acknowledgement_complete_monotonic_ns is sampled after its directory fsync. Both timestamps use CLOCK_MONOTONIC and the recorded boot ID, and bind run ID and candidate SHA256.",
+  "incomplete_trace_definition": "If the runner does not return, export only the minimum-key candidate from complete newline-terminated committed events whose immutable candidate and acknowledgement completed by the monotonic cutoff; label it best_observed_committed_prefix, never final winner.",
+  "normal_winner_definition": "On normal return, export the runner-returned training winner; verify its ID, equation, node count and training MSE against the complete committed trace and minimum (MSE, node count, expression text) key. Exact duplicate ties retain the runner's returned identity.",
+  "preservation": {
+    "historical_r04_results_sha256": "7524af29cbaa69fe7848ca0ca8c45d9026a3196d88d37fc92fb28cfa28c56073",
+    "historical_r04_training_csv_sha256": "589a1120e15f57e9ff3fc1d83b84fe32fda39f941ffc404c350cd567244419e0",
+    "original_qualification_receipts_modified": false,
+    "original_symbolic_checkpoint_sha256": "8d99169046bd23d264587c9cf389771648606e21db6a4970314406cb54e15c52",
+    "target_captures_modified": false,
+    "target_search_receipts_modified": false
+  },
+  "qualification_regressions": {
+    "checks": [
+      "tie resolution",
+      "late durable write",
+      "prior eligible candidate preserved",
+      "truncated trace prefix",
+      "exact-score acceptance"
+    ],
+    "cutoff_monotonic_ns": 1414788884641282,
+    "late_ack_monotonic_ns": 1414788911772474,
+    "late_candidate_sha256": "6b359181ce4c0069db51dbc5390c2026d94d126d6c6bbf7b0a996a85fa66f760",
+    "late_write_started_monotonic_ns": 1414788634975339,
+    "measured_process_time": {
+      "elapsed_seconds": 0.383,
+      "system_cpu_seconds": 0.016,
+      "user_cpu_seconds": 0.086
+    },
+    "preserved_candidate_id": 11,
+    "preserved_eligible_candidate_sha256": "c898f0cb6781e2b7c0635520f6b6ea9858e78fcca297e29a2a86f164cf58afcd",
+    "status": "passed"
+  },
+  "r04_failed_attempt": {
+    "cause": "the preflight comparison rejected a later candidate ID tied on MSE, node count, and expression text; its gate verifier subsequently refused because the pinned source bytes had changed after freeze; receipt and outputs are preserved and not counted as successful qualification",
+    "charged_cpu_seconds": 4.199096,
+    "charged_elapsed_seconds": 4.653450918849558,
+    "program_id": "subtree-export-handoff-gate-20261211-r04",
+    "protocol_sha256": "f649ff7de7c2d0b2cbdac64b147d1ff7614d14b5fe799ac91230021fac1633e7",
+    "run_id": "synthetic-baseline",
+    "status": "nonzero_exit",
+    "verify_refusal": "research-execution: refused: runtime file is duplicate, missing or hash-mismatched",
+    "worker_stderr_sha256": "09bd909ac2723483baca2c827f2bfd2b499305a553ed0432563033d7b8b821d7"
+  },
+  "reservation": {
+    "combined_reserved_cpu_seconds": 37,
+    "combined_reserved_elapsed_seconds": 42,
+    "per_arm_charged_cpu_reservation_seconds": 12,
+    "per_arm_fixed_supervisor_wall_allowance_seconds": 3,
+    "per_arm_startup_inclusive_elapsed_reservation_seconds": 14,
+    "per_arm_supervisor_cpu_seconds": 3,
+    "per_arm_worker_cpu_seconds": 9,
+    "per_arm_worker_wall_seconds": 11,
+    "previous_remaining_cpu_seconds": 38.567194064,
+    "previous_remaining_elapsed_seconds": 100.939593554,
+    "r04_failed_invocation_reservation_cpu_seconds": 13,
+    "r04_failed_invocation_reservation_elapsed_seconds": 14,
+    "r05_two_invocation_reservation_cpu_seconds": 24,
+    "r05_two_invocation_reservation_elapsed_seconds": 28,
+    "remaining_after_reservations_cpu_seconds": 1.567194064,
+    "remaining_after_reservations_elapsed_seconds": 58.939593554
+  },
+  "schema": "export-repair-synthetic-qualification/1",
+  "source_files": {
+    "helper_sha256": "ff33f4dc31d167669755186326b7ffb8ddae4ac0a016829a56c3549051e4c006",
+    "runner_archive_sha256": "f961c5b64ae69a8fbf86f73e65adc57cb01e834078e6c3f04c5eb41cfec6bf72",
+    "worker_sha256": "6e10e1f6dbbe5c10a5213cc7c4e120dbb27ec9896505f27a1d1f108fdd91de25"
+  },
+  "successful_r05": {
+    "arms": [
+      {
+        "arm": "baseline",
+        "budget_exhaustion": {
+          "durable_prefix_export": {
+            "ack_path": "evidence/qualification/export-handoff-r05/package/runs/synthetic-baseline/qualification/budget-exhaustion/observed/candidate-7513798ce8e51bbb506ea0f1d9d42766def84574f2dda9520cfee9948e2f2d3c.ack.json",
+            "ack_sha256": "e522e5da914a965063b0cc8f356e565a74f04baeff699e17729417833a660a23",
+            "acknowledgement_complete_monotonic_ns": 1414478368309936,
+            "candidate_durable_monotonic_ns": 1414478367139088,
+            "candidate_id": 88,
+            "candidate_path": "evidence/qualification/export-handoff-r05/package/runs/synthetic-baseline/qualification/budget-exhaustion/observed/candidate-7513798ce8e51bbb506ea0f1d9d42766def84574f2dda9520cfee9948e2f2d3c.json",
+            "candidate_sha256": "7513798ce8e51bbb506ea0f1d9d42766def84574f2dda9520cfee9948e2f2d3c",
+            "clock": {
+              "boot_id": "a31b516b-6ccf-475f-8604-efc19a88e22d",
+              "clock": "CLOCK_MONOTONIC"
+            },
+            "cutoff_monotonic_ns": 1414479826538332,
+            "eligible_by_cutoff": true,
+            "expression": "((x1 / 0.34446675030050011) + (-0.016988772482368242))",
+            "nodes": 5,
+            "run_id": "baseline-budget-exhaustion",
+            "training_mse": 14.394
+          },
+          "fixture_above_early_loss_threshold": true,
+          "selected_status": "best_observed_committed_prefix",
+          "selected_training_mse": 14.394,
+          "status": "worker_cpu_handoff",
+          "trace_coverage": "captured committed prefix; all saved records parse, but runner did not return"
+        },
+        "gate_receipt": {
+          "charged_cpu_seconds": 11.843918,
+          "charged_elapsed_seconds": 13.612883066060022,
+          "gate_receipt_sha256": "f7e9d45db5420022b59df19a83677159b18a18a7c925ca1c952db13c0ac43155",
+          "run_id": "synthetic-baseline",
+          "status": "completed",
+          "supervisor_cpu_seconds_lower_bound": 0.537976,
+          "worker_cpu_seconds": 8.843918,
+          "worker_elapsed_seconds": 10.612883066060022
+        },
+        "normal_completion": {
+          "minimum_score_tie_count": 39,
+          "runner_return": {
+            "candidate_id": 61,
+            "expression": "x0",
+            "nodes": 1,
+            "training_mse": 0
+          },
+          "runner_status": "runner_completed",
+          "stop_reason": "training_loss_threshold",
+          "trace_complete": true,
+          "wrapper_export": {
+            "ack_path": "evidence/qualification/export-handoff-r05/package/runs/synthetic-baseline/qualification/normal-return/observed/runner-return-be70a011d56f157069ad4ea3a198eb81709a41940f9e30f4f30c322b993acb76.ack.json",
+            "ack_sha256": "6755c63e0bea3742a76bb2bac95e838dff347164bb25931ad1547aa24d788f19",
+            "acknowledgement_complete_monotonic_ns": 1414469218825256,
+            "candidate_durable_monotonic_ns": 1414469215550574,
+            "candidate_id": 61,
+            "candidate_path": "evidence/qualification/export-handoff-r05/package/runs/synthetic-baseline/qualification/normal-return/observed/runner-return-be70a011d56f157069ad4ea3a198eb81709a41940f9e30f4f30c322b993acb76.json",
+            "candidate_sha256": "be70a011d56f157069ad4ea3a198eb81709a41940f9e30f4f30c322b993acb76",
+            "clock": {
+              "boot_id": "a31b516b-6ccf-475f-8604-efc19a88e22d",
+              "clock": "CLOCK_MONOTONIC"
+            },
+            "cutoff_monotonic_ns": 1414478637027311,
+            "eligible_by_cutoff": true,
+            "expression": "x0",
+            "nodes": 1,
+            "run_id": "baseline-normal-return",
+            "training_mse": 0
+          },
+          "wrapper_matches_return_exactly": true
+        }
+      },
+      {
+        "arm": "subtree-donor",
+        "budget_exhaustion": {
+          "durable_prefix_export": {
+            "ack_path": "evidence/qualification/export-handoff-r05/package/runs/synthetic-donor/qualification/budget-exhaustion/observed/candidate-7641c684501312e740e3e1a3b9556b4d50481b5d6aebd62d18592b4f94a5fe08.ack.json",
+            "ack_sha256": "c6e9715011493cf6b06cc4293bd080567157728c0d2aaac7519cb74e9bfa1dd3",
+            "acknowledgement_complete_monotonic_ns": 1414500298301562,
+            "candidate_durable_monotonic_ns": 1414500297117849,
+            "candidate_id": 88,
+            "candidate_path": "evidence/qualification/export-handoff-r05/package/runs/synthetic-donor/qualification/budget-exhaustion/observed/candidate-7641c684501312e740e3e1a3b9556b4d50481b5d6aebd62d18592b4f94a5fe08.json",
+            "candidate_sha256": "7641c684501312e740e3e1a3b9556b4d50481b5d6aebd62d18592b4f94a5fe08",
+            "clock": {
+              "boot_id": "a31b516b-6ccf-475f-8604-efc19a88e22d",
+              "clock": "CLOCK_MONOTONIC"
+            },
+            "cutoff_monotonic_ns": 1414501843380203,
+            "eligible_by_cutoff": true,
+            "expression": "((x1 / 0.34446675030050011) + (-0.016988772482368242))",
+            "nodes": 5,
+            "run_id": "subtree-donor-budget-exhaustion",
+            "training_mse": 14.394
+          },
+          "fixture_above_early_loss_threshold": true,
+          "selected_status": "best_observed_committed_prefix",
+          "selected_training_mse": 14.394,
+          "status": "worker_cpu_handoff",
+          "trace_coverage": "captured committed prefix; all saved records parse, but runner did not return"
+        },
+        "gate_receipt": {
+          "charged_cpu_seconds": 11.97728,
+          "charged_elapsed_seconds": 13.626785987056792,
+          "gate_receipt_sha256": "83fd566f4cdadd55f415ee615a85a89ba2d24905c93dae28c7fd7fe86f4cc9c1",
+          "run_id": "synthetic-donor",
+          "status": "completed",
+          "supervisor_cpu_seconds_lower_bound": 0.574036,
+          "worker_cpu_seconds": 8.97728,
+          "worker_elapsed_seconds": 10.626785987056792
+        },
+        "normal_completion": {
+          "minimum_score_tie_count": 39,
+          "runner_return": {
+            "candidate_id": 61,
+            "expression": "x0",
+            "nodes": 1,
+            "training_mse": 0
+          },
+          "runner_status": "runner_completed",
+          "stop_reason": "training_loss_threshold",
+          "trace_complete": true,
+          "wrapper_export": {
+            "ack_path": "evidence/qualification/export-handoff-r05/package/runs/synthetic-donor/qualification/normal-return/observed/runner-return-98da758a3bc3b3d1f9bf82e6c126f5ccec192f0dcf1f776c5e38a2161aa61fa5.ack.json",
+            "ack_sha256": "59d10319c98544af74cf9d6fea104a92698af1da776299a89fb4485486302755",
+            "acknowledgement_complete_monotonic_ns": 1414491233137361,
+            "candidate_durable_monotonic_ns": 1414491232036531,
+            "candidate_id": 61,
+            "candidate_path": "evidence/qualification/export-handoff-r05/package/runs/synthetic-donor/qualification/normal-return/observed/runner-return-98da758a3bc3b3d1f9bf82e6c126f5ccec192f0dcf1f776c5e38a2161aa61fa5.json",
+            "candidate_sha256": "98da758a3bc3b3d1f9bf82e6c126f5ccec192f0dcf1f776c5e38a2161aa61fa5",
+            "clock": {
+              "boot_id": "a31b516b-6ccf-475f-8604-efc19a88e22d",
+              "clock": "CLOCK_MONOTONIC"
+            },
+            "cutoff_monotonic_ns": 1414500548886812,
+            "eligible_by_cutoff": true,
+            "expression": "x0",
+            "nodes": 1,
+            "run_id": "subtree-donor-normal-return",
+            "training_mse": 0
+          },
+          "wrapper_matches_return_exactly": true
+        }
+      }
+    ],
+    "cpu_seconds_charged": 23.821198000000003,
+    "elapsed_seconds_charged": 27.239669053116813,
+    "invocation_receipts_sha256": [
+      "f7e9d45db5420022b59df19a83677159b18a18a7c925ca1c952db13c0ac43155",
+      "83fd566f4cdadd55f415ee615a85a89ba2d24905c93dae28c7fd7fe86f4cc9c1"
+    ],
+    "invocations_reserved": 2,
+    "ledger_head": "2c8a5b7bec112b05b3f461751994793e4ca7cd6d528ee5cf4b1b48b31317a974",
+    "pending": null,
+    "program_id": "subtree-export-handoff-gate-20261211-r05",
+    "protocol_sha256": "67bb7790cf68d40d63737a3d30e9525a4fa369ac880e2b055c6aa2d6903508de",
+    "status": "valid",
+    "verify_program": {
+      "cpu_seconds_charged": 23.821198000000003,
+      "invocations_reserved": 2,
+      "protocol_sha256": "67bb7790cf68d40d63737a3d30e9525a4fa369ac880e2b055c6aa2d6903508de",
+      "receipts": [
+        {
+          "receipt_sha256": "f7e9d45db5420022b59df19a83677159b18a18a7c925ca1c952db13c0ac43155",
+          "run_id": "synthetic-baseline",
+          "status": "completed"
+        },
+        {
+          "receipt_sha256": "83fd566f4cdadd55f415ee615a85a89ba2d24905c93dae28c7fd7fe86f4cc9c1",
+          "run_id": "synthetic-donor",
+          "status": "completed"
+        }
+      ],
+      "status": "valid",
+      "wall_seconds_charged": 27.239669053116813
+    }
+  },
+  "target_outcomes_changed": false,
+  "target_runs": 0
+}

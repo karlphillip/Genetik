@@ -1,0 +1,17 @@
+{
+  "accounting_scope": "program_lifetime",
+  "cpu_seconds_charged": 1575.1063219999999,
+  "event_count": 35,
+  "frozen_protocol_sha256": "5c90b8d1f64d25795f933db563aba959668f3171083bb96fc55f956468d7ebed",
+  "invocations_reserved": 17,
+  "kind": "bounded_program_ledger",
+  "ledger_head": "4d63271f7455038e09897efde69747c32661f084b527285a1b5c479d7d6f9005",
+  "max_lifetime_cpu_seconds": 1679,
+  "max_lifetime_invocations": 17,
+  "max_lifetime_wall_seconds": 1890,
+  "pending": null,
+  "program_id": "subtree-donor-successor-20261212-r04",
+  "qualification_status": "preflight_pending",
+  "schema": 1,
+  "wall_seconds_charged": 1507.3350715227425
+}

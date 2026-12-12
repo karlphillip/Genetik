@@ -1,0 +1,102 @@
+{
+  "runs": {
+    "successor-20261212-feynman_I_12_11-202612061-baseline": {
+      "arm": "baseline",
+      "kind": "search",
+      "seed": 202612061,
+      "task": "feynman_I_12_11",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/inputs/feynman_I_12_11-training.csv",
+      "training_sha256": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb"
+    },
+    "successor-20261212-feynman_I_12_11-202612061-subtree-donor": {
+      "arm": "subtree-donor",
+      "kind": "search",
+      "seed": 202612061,
+      "task": "feynman_I_12_11",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/inputs/feynman_I_12_11-training.csv",
+      "training_sha256": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb"
+    },
+    "successor-20261212-feynman_I_12_11-202612062-baseline": {
+      "arm": "baseline",
+      "kind": "search",
+      "seed": 202612062,
+      "task": "feynman_I_12_11",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/inputs/feynman_I_12_11-training.csv",
+      "training_sha256": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb"
+    },
+    "successor-20261212-feynman_I_12_11-202612062-subtree-donor": {
+      "arm": "subtree-donor",
+      "kind": "search",
+      "seed": 202612062,
+      "task": "feynman_I_12_11",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/inputs/feynman_I_12_11-training.csv",
+      "training_sha256": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb"
+    },
+    "successor-20261212-feynman_I_12_11-202612063-baseline": {
+      "arm": "baseline",
+      "kind": "search",
+      "seed": 202612063,
+      "task": "feynman_I_12_11",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/inputs/feynman_I_12_11-training.csv",
+      "training_sha256": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb"
+    },
+    "successor-20261212-feynman_I_12_11-202612063-subtree-donor": {
+      "arm": "subtree-donor",
+      "kind": "search",
+      "seed": 202612063,
+      "task": "feynman_I_12_11",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/inputs/feynman_I_12_11-training.csv",
+      "training_sha256": "761f4651782df6be33a305d406eaa4c18b8a9d2d3fa61a8704388451d44819eb"
+    },
+    "successor-20261212-feynman_I_13_12-202612061-baseline": {
+      "arm": "baseline",
+      "kind": "search",
+      "seed": 202612061,
+      "task": "feynman_I_13_12",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/inputs/feynman_I_13_12-training.csv",
+      "training_sha256": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321"
+    },
+    "successor-20261212-feynman_I_13_12-202612061-subtree-donor": {
+      "arm": "subtree-donor",
+      "kind": "search",
+      "seed": 202612061,
+      "task": "feynman_I_13_12",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/inputs/feynman_I_13_12-training.csv",
+      "training_sha256": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321"
+    },
+    "successor-20261212-feynman_I_13_12-202612062-baseline": {
+      "arm": "baseline",
+      "kind": "search",
+      "seed": 202612062,
+      "task": "feynman_I_13_12",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/inputs/feynman_I_13_12-training.csv",
+      "training_sha256": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321"
+    },
+    "successor-20261212-feynman_I_13_12-202612062-subtree-donor": {
+      "arm": "subtree-donor",
+      "kind": "search",
+      "seed": 202612062,
+      "task": "feynman_I_13_12",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/inputs/feynman_I_13_12-training.csv",
+      "training_sha256": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321"
+    },
+    "successor-20261212-feynman_I_13_12-202612063-baseline": {
+      "arm": "baseline",
+      "kind": "search",
+      "seed": 202612063,
+      "task": "feynman_I_13_12",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/inputs/feynman_I_13_12-training.csv",
+      "training_sha256": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321"
+    },
+    "successor-20261212-feynman_I_13_12-202612063-subtree-donor": {
+      "arm": "subtree-donor",
+      "kind": "search",
+      "seed": 202612063,
+      "task": "feynman_I_13_12",
+      "training_path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/inputs/feynman_I_13_12-training.csv",
+      "training_sha256": "331ae70e57d60c7cceab85aa513cb5bdb3c0d977354ccf08e4394a1d122ed321"
+    }
+  },
+  "schema": "subtree-donor-successor-study/1",
+  "source_revision": "fa0de4bb396bbf113dd1f160a91293baca554997"
+}

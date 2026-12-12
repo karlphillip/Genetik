@@ -1,0 +1,86 @@
+{
+  "command": [
+    "/usr/bin/python3.12",
+    "-B",
+    "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/source/successor_stage.py",
+    "campaign-aggregator"
+  ],
+  "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+  "input_slot_hashes": {},
+  "input_slot_paths": {},
+  "invocation_id": "000017-a8c32aa0d50244da8141a06958a79b34",
+  "limits": {
+    "max_address_space_bytes": 536870912,
+    "max_cpu_seconds": 160,
+    "max_file_bytes": 1073741824,
+    "max_invocations": 17,
+    "max_output_bytes": 16777216,
+    "max_stdin_bytes": 65536,
+    "max_total_cpu_seconds": 1607,
+    "max_total_wall_seconds": 1725,
+    "max_wall_seconds": 200
+  },
+  "max_supervisor_cpu_seconds": 3.0,
+  "output_slot_paths": {},
+  "phase_id": "aggregation",
+  "protocol_sha256": "5c90b8d1f64d25795f933db563aba959668f3171083bb96fc55f956468d7ebed",
+  "reserved_at_unix_ns": 1797075219565924126,
+  "run_id": "campaign-aggregator",
+  "runtime_files": [
+    {
+      "path": "/usr/bin/python3.12",
+      "sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1"
+    },
+    {
+      "path": "/usr/bin/taskset",
+      "sha256": "ddd2f16366b29b9887de9185059ceb085fa3fd3952a685047255bca02d6b5c25"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/source/successor_stage.py",
+      "sha256": "b2602ca1a545eebdd75e45a891238c54400e2a590ea44c213e7098a9bebe90b4"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/source/successor_search_stage.py",
+      "sha256": "d222cd611c0580110527a9184e1f53e7be2de51160b4769148ee2270a98d3708"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/source/successor_assessment_stage.py",
+      "sha256": "0fcfc66db3e276668f5f3343f046c28166041b53912487a892c52f0435bd0063"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/source/successor_aggregate_stage.py",
+      "sha256": "26a10b065e430c55e0f7522508987d1ff0f80a0d1ec8c27826b0babe65e11f5c"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/source/audit_inputs.py",
+      "sha256": "fe7cc442101d5c5f4c48b0703e230dbe0e312ea8a6d10be9976cde9fec23a26f"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/source/export_handoff.py",
+      "sha256": "ff33f4dc31d167669755186326b7ffb8ddae4ac0a016829a56c3549051e4c006"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/source/bounded_export_qualification.py",
+      "sha256": "6e10e1f6dbbe5c10a5213cc7c4e120dbb27ec9896505f27a1d1f108fdd91de25"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/source/campaign_runner.cpp",
+      "sha256": "cbc3a57ea31657eb324e50f1590354000d8e9b773aba4a717451c8c6910adf86"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/source/genetik-fa0.tar",
+      "sha256": "6029c8f35c20a92307230412693d5265c65958425b70f6fccdb222f71af985b1"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/campaign_runner",
+      "sha256": "4f4ae0be93dea7efe9375895db2fd748a54c719a414dc04d547da1b29cfebb03"
+    },
+    {
+      "path": "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/python-deps/DEPENDENCIES.SHA256",
+      "sha256": "ad6bb5e0ccf7af9961901fd0c661658868394dd1896a1f497a901013a24240c2"
+    }
+  ],
+  "stage_id": null,
+  "stdin_artifact": null,
+  "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

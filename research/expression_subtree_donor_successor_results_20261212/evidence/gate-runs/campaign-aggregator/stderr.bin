@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/source/successor_stage.py", line 14, in <module>
+    elif r=="campaign-aggregator": a.aggregate()
+                                   ^^^^^^^^^^^^^
+  File "/home/karlphillip/workspaces/primeResearcher/Genetik/Genetik-data/research-runs/subtree-donor-archive-pilot-20261211/execution-r02-successor-20261212/source/successor_assessment_stage.py", line 563, in aggregate
+    "archive": None if candidate is None else {k:candidate[k] for k in ("archive_insertions","archive_duplicates","archive_evictions","archive_node_visits")},
+                                                 ~~~~~~~~~^^^
+KeyError: 'archive_insertions'

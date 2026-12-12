@@ -144,11 +144,20 @@ assert build['flags']==['-std=c++20','-O0','-DNDEBUG','-fno-fast-math','-ffp-con
 assert build['compiler']=='g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0'
 assert build['source_revision']==checks[1][2]
 assert build['translation_unit']=='campaign_runner.cpp'
+search_stage=root/'research/expression_subtree_donor_successor_results_20261212/source/successor_search_stage.py'
+assert 'subprocess.Popen' in search_stage.read_text()
+runner_files={
+    'campaign_runner':build['binary_sha256'],
+    'campaign_runner.cpp':sha(runtime/'campaign_runner.cpp'),
+    'genetik-fa0.tar':build['source_archive_sha256'],
+    'DEPENDENCIES.SHA256':sha(runtime/'DEPENDENCIES.SHA256'),
+    'successor_search_stage.py':sha(search_stage),
+}
 for p in sorted((b/'gate-runs').glob('*-baseline/receipt.json')):
     r=obj(p)
-    assert any(x['sha256']==build['binary_sha256'] for x in r['runtime_files'])
+    receipt_files={pathlib.Path(x['path']).name:x['sha256'] for x in r['runtime_files']}
+    assert all(receipt_files.get(name)==digest for name,digest in runner_files.items()), p
     assert r['executable_sha256']=='a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1'
-assert 'subprocess.Popen' in (root/'research/expression_subtree_donor_successor_results_20261212/source/successor_search_stage.py').read_text()
 historical=subprocess.run(['git','show','eed30b677f707a24e75127323fa462a1693bbbe7:research/missed_law_search_diagnosis_20261206/revision_02/binaries/search_adapter'],check=True,stdout=subprocess.PIPE).stdout
 assert hashlib.sha256(historical).hexdigest()=='66a84703a4e16c4d5a23398128844bcfff5e412acaeb18c06d9490bccd9b1a0f'
 for p in sorted((a/'runs').glob('feynman_I_*/receipt.json')):

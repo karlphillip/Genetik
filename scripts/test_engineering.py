@@ -96,7 +96,7 @@ class Evidence(Repository):
 
 
 FAKE = r'''#!/usr/bin/env python3
-import json, os, sys
+import json, os, re, shlex, subprocess, sys
 from pathlib import Path
 prompt = sys.stdin.read()
 out = Path(sys.argv[sys.argv.index("--output-last-message") + 1])
@@ -122,11 +122,40 @@ if mode == "workspace-write":
 else:
     assert mode == "read-only" and "private developer opinion" not in prompt
     decision = "pass"
-    if scenario == "review" and Path("file").read_text() == "first":
+    print("diagnostic", file=sys.stderr)
+    if scenario == "empty" or (scenario == "recover" and "prior reviewer" not in prompt):
+        decision = "blocked"
+    elif scenario not in ("blindpass", "blindrepair"):
+        command = re.search(r"^git --no-pager diff .*", prompt, re.M)[0]
+        if scenario == "unrelated":
+            command = "git status"
+        if scenario == "stale":
+            command = command.rsplit(" ", 1)[0] + " HEAD"
+        proc = subprocess.run(shlex.split(command), capture_output=True, text=True, check=True)
+        item = dict(type="command_execution", command="/bin/bash -lc " + shlex.quote(command),
+                    exit_code=0, status="completed", aggregated_output=proc.stdout)
+        if scenario == "failed":
+            item.update(exit_code=1, status="failed")
+        if scenario == "emptydiff":
+            item.update(aggregated_output="")
+        if scenario == "malformed":
+            print("broken")
+        if scenario == "started":
+            print(json.dumps(dict(type="item.started", item=dict(type="command_execution"))))
+        else:
+            print(json.dumps(dict(type="item.completed", item=item)))
+        if scenario == "substantive":
+            decision = "blocked"
+    if scenario == "blindrepair":
+        decision = "repair"
+    if scenario == "review" and Path("file").read_text().startswith("first"):
         decision = "repair"
     if scenario == "mutate":
         Path("file").write_text("sneaky")
     evidence = "counterexample returned 1" if decision == "repair" else "checked"
+if scenario != "incomplete":
+    print(json.dumps(dict(type="turn.completed", usage=dict(
+        input_tokens=103, cached_input_tokens=80, output_tokens=7))))
 out.write_text(json.dumps(dict(decision=decision, evidence=evidence, compatible=True)))
 '''
 
@@ -171,6 +200,125 @@ class Workflow(Repository):
         task = self.task("review", simple=True)
         self.assertEqual((task["state"], task["round"]), ("ready", 2))
         self.assertIn("counterexample", task["feedback"])
+
+    def test_no_commands_retries_once_on_same_tested_candidate(self):
+        task = self.task("recover", simple=True)
+        self.assertEqual(task["state"], "ready", task)
+        self.assertEqual(task["head"], task["tested"])
+        self.assertEqual(task["head"], task["reviewed"])
+        self.assertEqual(task["head"], task["inspection_retry"])
+        metrics = self.queue.metrics()["demo"]
+        self.assertEqual(metrics["actions"], dict(queued=1, develop=1, verify=1, review=2))
+        self.assertEqual(metrics["activity"]["review"], dict(
+            invocations=2, inspected=1, commands=1, missing_usage=0,
+            input_tokens=206, cached_input_tokens=160, output_tokens=14))
+        self.assertEqual(metrics["activity"]["develop"]["input_tokens"], 103)
+        self.assertTrue((Path(task["log"]) / "activity.json").is_file())
+        self.assertIn("diagnostic", (Path(task["log"]) / "codex.stderr").read_text())
+
+    def test_no_commands_never_grants_pass_or_repair(self):
+        for scenario in ("empty", "blindpass", "blindrepair"):
+            with self.subTest(scenario=scenario):
+                task = self.task(scenario, simple=True, name=scenario)
+                self.assertEqual(task["state"], "blocked")
+                self.assertIn("again issued no commands", task["detail"])
+                self.assertEqual(task["round"], 1)
+                self.assertNotIn("reviewed", task)
+                self.assertEqual(self.queue.metrics()[scenario]["actions"]["review"], 2)
+
+    def test_unverified_review_events_stop_without_automatic_retry(self):
+        for scenario in ("unrelated", "stale", "failed", "emptydiff", "incomplete", "malformed",
+                         "started", "substantive"):
+            with self.subTest(scenario=scenario):
+                task = self.task(scenario, simple=True, name=scenario)
+                self.assertEqual(task["state"], "blocked")
+                self.assertNotIn("reviewed", task)
+                self.assertEqual(self.queue.metrics()[scenario]["actions"]["review"], 1)
+
+    def test_cli_failure_is_not_an_empty_review(self):
+        self.spec["checks"] = [[sys.executable, "-c", "print(1)"]]
+        task = self.queue.add("broken", self.spec)
+        for _ in range(3):
+            self.queue.step(task)
+        self.assertEqual(task["state"], "review")
+        os.environ["SCENARIO"] = "crash"
+        task = self.queue.run("broken")
+        self.assertEqual(task["state"], "blocked")
+        self.assertIn("Codex exit 12", task["detail"])
+        self.assertEqual(task["activity"]["review"]["missing_usage"], 1)
+        self.assertEqual(task["activity"]["review"]["invocations"], 1)
+
+    def test_diff_evidence_requires_the_standalone_command(self):
+        command = eng.events.diff_command(dict(base="a" * 40, head="b" * 40))
+        for wrapper in (command, "/bin/bash -lc '" + command + "'", 'sh -c "' + command + '"'):
+            self.assertTrue(eng.events.matches(wrapper, command))
+        for other in (command + " | head", "/bin/sh -c '" + command + " > /dev/null'",
+                      "echo " + command, "git diff", command + " --stat", None):
+            self.assertFalse(eng.events.matches(other, command))
+
+    def test_round_grant_preserves_published_task_and_requalifies(self):
+        self.spec["rounds"] = 2
+        task = self.task(simple=True)
+        old = task["head"]
+        git(self.repo, "push", "origin", old + ":refs/heads/" + task["branch"])
+        with patch.object(hosted, "publish", return_value=125):
+            self.queue.approval(task, "publish", old)
+        with patch.object(hosted, "inspect", return_value=("qualified", "clear")):
+            task = self.queue.run("demo")
+        self.queue.control(task, "revise", "new evidence")
+        os.environ["SCENARIO"] = "repeat"
+        self.queue.step(task)
+        self.queue.step(task)
+        os.environ["SCENARIO"] = "review"
+        self.queue.step(task)
+        self.assertEqual(task["state"], "blocked", task)
+        head = task["head"]
+        with self.assertRaises(ValueError):
+            self.queue.control(task, "retry")
+        cli = [sys.executable, "-B", str(Path(eng.__file__).resolve()), "continue-repair",
+               "demo", "--head", head, "--rounds", "1", "address review finding"]
+        subprocess.run(cli, cwd=self.repo, check=True, capture_output=True)
+        self.assertNotEqual(subprocess.run(cli, cwd=self.repo, capture_output=True).returncode, 0)
+        continued = self.queue.load("demo")
+        self.assertEqual(continued["round"], 2)
+        self.assertEqual(continued["spec"]["rounds"], 3)
+        self.assertEqual(continued["seconds"], task["seconds"])
+        self.assertEqual(continued["spec"]["minutes"], task["spec"]["minutes"])
+        self.assertIn("counterexample", continued["feedback"])
+        final = self.queue.run("demo")
+        self.assertEqual(final["state"], "ready", final)
+        self.assertEqual(final["pr"], 125)
+        self.assertEqual(final["published"], old)
+        self.assertEqual(final["head"], final["tested"])
+        self.assertEqual(final["head"], final["reviewed"])
+        self.assertNotEqual(final["head"], head)
+        git(self.repo, "merge-base", "--is-ancestor", head, final["head"])
+        self.assertNotIn("qualified_base", final)
+        self.assertEqual(git(self.repo, "ls-remote", "--heads", "origin", final["branch"]).split()[0], old)
+
+    def test_round_grant_refuses_stale_or_unsafe_requests(self):
+        self.spec["rounds"] = 1
+        task = self.task()
+        self.assertEqual(task["state"], "blocked")
+        head = task["head"]
+        dirty = Path(task["path"]) / "extra"
+        dirty.write_text("keep")
+        with self.assertRaisesRegex(ValueError, "unexpected worktree edits"):
+            self.queue.continue_repair(task, head, 1, "fix")
+        self.assertEqual(dirty.read_text(), "keep")
+        dirty.unlink()
+        for sha, extra, reason in [(self.base, 1, "wrong head"), (head, 0, "none"),
+                                   (head, -1, "negative"), (head, 1, " ")]:
+            with self.assertRaises(ValueError):
+                self.queue.continue_repair(task, sha, extra, reason)
+        for override in [dict(seconds=5400), dict(action="publish"), dict(action="program"),
+                         dict(published=head), dict(pending_repair=None)]:
+            with self.assertRaises(ValueError):
+                self.queue.continue_repair(dict(task, **override), head, 1, "fix")
+        git(self.repo, "push", "origin", head + ":refs/heads/main")
+        with self.assertRaisesRegex(ValueError, "main advanced"):
+            self.queue.continue_repair(task, head, 1, "fix")
+        self.assertEqual(self.queue.load("demo"), task)
 
     def test_stop_conditions(self):
         for scenario, reason in [("noop", "no progress"), ("invalid", "invalid agent"),
@@ -302,6 +450,7 @@ class Workflow(Repository):
             eng.fcntl.flock(lock, eng.fcntl.LOCK_EX)
             outcome = subprocess.run(cli + ["run"], cwd=self.repo, capture_output=True)
             self.assertNotEqual(outcome.returncode, 0)
+            self.assertIn(b"another coordinator holds the queue lock", outcome.stderr)
             status = subprocess.check_output(cli + ["status", "hold"], cwd=self.repo)
             self.assertEqual(json.loads(status)["state"], "paused")
         self.assertIsNone(self.queue.run())

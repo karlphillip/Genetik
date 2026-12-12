@@ -1,0 +1,10 @@
+Historical cold-import timeout reproduction; each row is a fresh Python process.
+Interrupted imports and subsequent constant outcomes:
+Stop-after-interrupted-import
+Stop-after-interrupted-import
+Stop-after-interrupted-import
+Stop-after-interrupted-import
+Stop-after-interrupted-import
+AttributeError-after-interrupted-import
+RecursionError-after-interrupted-import
+PASS: at least one fresh process reproduced RecursionError for the archived constant.

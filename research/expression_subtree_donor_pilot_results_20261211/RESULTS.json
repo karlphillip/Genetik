@@ -1,0 +1,2900 @@
+{
+  "assessment_stages": {
+    "aggregator": "completed; original output preserved; corrected paired interpretation is in this results file",
+    "bounded_symbolic_assessor": "completed with zero equations inspected because its input rule required a completed candidate export; original output preserved",
+    "legacy_failed_supplemental_trace_assessment": "bounded read-only analysis of trace prefixes; 4,318 unique task-expression checks attempted, none proved or disproved; others unresolved or uninspected",
+    "numeric_scorer": "completed; wrote 12 missing-export rows before symbolic work",
+    "supplemental_trace_assessment": "corrected, separately metered assessment of all 12 saved pools: 20,054 observations including repeated cross-pool expressions; 0 proved, 20,039 disproved, 15 unresolved, 0 checker errors/timeouts/uninspected; see supplemental_trace_reassessment",
+    "verifier": "completed; 12 slots enumerated, 0 candidate exports"
+  },
+  "configuration": {
+    "arms": [
+      "baseline",
+      "subtree-donor"
+    ],
+    "fixed_supervisor_wall_allowance_seconds_per_invocation": 3,
+    "numeric_selection_slots": 12,
+    "search_run_order": "I.13.12 then I.12.11; each seed ascending; baseline then opt-in",
+    "search_startup_inclusive_outer_elapsed_cap_seconds": 120,
+    "search_worker_cpu_cap_seconds": 104,
+    "seeds": [
+      202612061,
+      202612062,
+      202612063
+    ],
+    "selection": "training-only runner best-seen; export freeze precedes held-out assessment",
+    "supervisor_cpu_allowance_seconds_per_search": 8,
+    "tasks": [
+      "feynman_I_13_12",
+      "feynman_I_12_11"
+    ]
+  },
+  "exact_assessment": {
+    "assessment_budget_exhausted": true,
+    "disproved_unique_task_expression_checks": 0,
+    "per_expression_deadline_unique_task_expression_checks": 3,
+    "proved_unique_task_expression_checks": 0,
+    "run_slots_with_a_proved_witness": 0,
+    "slots_with_unresolved_or_missing_pool": 12,
+    "source_divisor_uncertain_unique_task_expression_checks": 1063,
+    "symbolic_error_unique_task_expression_checks": 3252,
+    "uninspected_equations_are_unknown": true
+  },
+  "execution_package": {
+    "campaign_runner_sha256": "4f4ae0be93dea7efe9375895db2fd748a54c719a414dc04d547da1b29cfebb03",
+    "package_manifest_sha256": "1096408c8f4177ca73407daf4b805581322828a1a38887e4d0159493e34f45ee",
+    "program_digest": "20c70f282d65ee92449ef8cef34287436a80373346ed51cdc563883e4822bdf0",
+    "program_id": "subtree-donor-archive-pilot-20261211-r01",
+    "protocol_sha256": "20c70f282d65ee92449ef8cef34287436a80373346ed51cdc563883e4822bdf0",
+    "qualification_csv_sha256": "dfb7a7f33a9f995b5f77ec977a4dff7f50eb717befc67555439265487c95cadf"
+  },
+  "export_handoff_synthetic_qualification": {
+    "both_arms_exported_durably_before_worker_cutoff": true,
+    "failed_rehearsals_preserved": [
+      {
+        "arm": "baseline",
+        "candidate_available": true,
+        "candidate_sha256": "d974aae7ec0d9659a4cbc240c89520b9a0343fac0dd275fb17da894df4f9fb5a",
+        "durable_ack_before_outer_cutoff": true,
+        "durable_ack_elapsed_seconds": 9.492557646008208,
+        "elapsed_seconds": 11.01555681694299,
+        "exit_code": -15,
+        "handoff_reserve_seconds": 3.0,
+        "outer_wall_cap_seconds": 14.0,
+        "run_id": "synthetic-baseline",
+        "schema": "synthetic-export-handoff-receipt/1",
+        "scored_committed_candidate_count": 128,
+        "selected_training_mse": 14.394,
+        "status": "bounded_worker_stop",
+        "supervisor_cpu_seconds": 0.291534976,
+        "trace_bytes": 109966,
+        "trace_sha256": "f6090d683e46a169b59684c7e31a2e1c5404bcacb5033c196cca8fdf55d60400",
+        "worker_cpu_cap_seconds": 8.0,
+        "worker_cpu_seconds": 8.311217000000001
+      },
+      {
+        "arm": "baseline",
+        "candidate_available": true,
+        "candidate_sha256": "ae773c2a88a31f2c9a2ee59f6464f3b004525047ddc752ffea014410efddaa30",
+        "durable_ack_before_outer_cutoff": true,
+        "durable_ack_elapsed_seconds": 9.118009545840323,
+        "elapsed_seconds": 9.67553217196837,
+        "exit_code": -15,
+        "handoff_reserve_seconds": 3.0,
+        "outer_wall_cap_seconds": 14.0,
+        "run_id": "synthetic-baseline",
+        "schema": "synthetic-export-handoff-receipt/1",
+        "scored_committed_candidate_count": 128,
+        "selected_training_mse": 14.394,
+        "status": "worker_cpu_limit",
+        "supervisor_cpu_seconds": 0.363323872,
+        "supervisor_stop_at_worker_cpu_seconds": 7.5,
+        "trace_bytes": 106593,
+        "trace_sha256": "9aa0f6b05e211c9fd65b5b2edf1c595e49a4222b31239baccc6b2c55d48c3359",
+        "worker_cpu_cap_seconds": 8.0,
+        "worker_cpu_seconds": 7.507035
+      },
+      {
+        "arm": "baseline",
+        "candidate_available": false,
+        "candidate_sha256": null,
+        "durable_ack_before_outer_cutoff": false,
+        "durable_ack_elapsed_seconds": null,
+        "elapsed_seconds": 0.014186885906383395,
+        "exit_code": 1,
+        "handoff_reserve_seconds": 3.0,
+        "outer_wall_cap_seconds": 14.0,
+        "run_id": "synthetic-baseline",
+        "schema": "synthetic-export-handoff-receipt/1",
+        "scored_committed_candidate_count": 0,
+        "selected_training_mse": null,
+        "status": "worker_exit_1",
+        "supervisor_cpu_seconds": 0.0022497920000000005,
+        "supervisor_stop_at_worker_cpu_seconds": 7.5,
+        "trace_bytes": 0,
+        "trace_sha256": null,
+        "worker_cpu_cap_seconds": 8.0,
+        "worker_cpu_seconds": 0.005001999999999999
+      }
+    ],
+    "historical_r04_direct_qualification": {
+      "both_arms_exported_before_outer_cutoff": true,
+      "early_loss_threshold": 1e-24,
+      "fixture_rows": 512,
+      "handoff_and_cleanup_reservation_seconds_each": 3.0,
+      "outer_startup_inclusive_wall_cap_seconds_each": 14.0,
+      "purpose": "synthetic-only qualification; no target data or live ledger writes",
+      "receipts": [
+        {
+          "arm": "baseline",
+          "candidate_available": true,
+          "candidate_sha256": "79ad50da3c12f16ec5b25ed2262d91bbe620359d9aa5898e14f68012f39b476d",
+          "durable_ack_before_outer_cutoff": true,
+          "durable_ack_elapsed_seconds": 9.201891592005268,
+          "elapsed_seconds": 9.724971781019121,
+          "exit_code": -15,
+          "handoff_reserve_seconds": 3.0,
+          "outer_wall_cap_seconds": 14.0,
+          "run_id": "synthetic-baseline",
+          "schema": "synthetic-export-handoff-receipt/1",
+          "scored_committed_candidate_count": 128,
+          "selected_training_mse": 14.394,
+          "status": "worker_cpu_limit",
+          "supervisor_cpu_seconds": 0.34993766400000004,
+          "supervisor_stop_at_worker_cpu_seconds": 7.5,
+          "trace_bytes": 104838,
+          "trace_sha256": "a86ae647792563b70bcca067bf298619e090be0d290edef952a206ecfb46b981",
+          "worker_cpu_cap_seconds": 8.0,
+          "worker_cpu_seconds": 7.507579
+        },
+        {
+          "arm": "subtree-donor",
+          "candidate_available": true,
+          "candidate_sha256": "d07a62304ec4618a7130f50c56be628545fd9fb05f076639b52fe0a4e212d281",
+          "durable_ack_before_outer_cutoff": true,
+          "durable_ack_elapsed_seconds": 9.134136231150478,
+          "elapsed_seconds": 9.640931681031361,
+          "exit_code": -15,
+          "handoff_reserve_seconds": 3.0,
+          "outer_wall_cap_seconds": 14.0,
+          "run_id": "synthetic-subtree-donor",
+          "schema": "synthetic-export-handoff-receipt/1",
+          "scored_committed_candidate_count": 128,
+          "selected_training_mse": 14.394,
+          "status": "worker_cpu_limit",
+          "supervisor_cpu_seconds": 0.359477152,
+          "supervisor_stop_at_worker_cpu_seconds": 7.5,
+          "trace_bytes": 288901,
+          "trace_sha256": "a9cb7e2d9231c8079e1359263a4ec8e9d47bab53a5fa33d0fa985e4ec0328c3f",
+          "worker_cpu_cap_seconds": 8.0,
+          "worker_cpu_seconds": 7.512555000000002
+        }
+      ],
+      "runner_sha256": "4f4ae0be93dea7efe9375895db2fd748a54c719a414dc04d547da1b29cfebb03",
+      "schema": "synthetic-export-handoff-qualification/1",
+      "search_handoff_reserved_work_seconds_each": 2.0,
+      "selection_rule": "best among committed populations; MSE, then node count, then expression text",
+      "supervisor_cpu_reservation_seconds_each": 8.0,
+      "supervisor_stops_worker_at_cpu_seconds_each": 7.5,
+      "target": "sin(x0)+x1*x2-x3/(x4+6)",
+      "target_rows_are_above_early_loss_threshold": true,
+      "training_fixture_sha256": "589a1120e15f57e9ff3fc1d83b84fe32fda39f941ffc404c350cd567244419e0",
+      "worker_cpu_cap_seconds_each": 8.0,
+      "worker_termination_reservation_seconds_each": 1.0
+    },
+    "normal_bounded_cli_trials": [
+      {
+        "protocol_sha256": "f21b92b897e5074ac9fd6759b2204c1cfac7f2d3cdfd2cbf22bc2a0418fbcf20",
+        "receipts": [
+          {
+            "charged_cpu_seconds": 3.251871,
+            "charged_wall_seconds": 3.3304346699733287,
+            "combined_output_bytes": 1469,
+            "command": [
+              "/usr/bin/python3.12",
+              "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/analysis/gate_export_worker.py",
+              "synthetic-baseline",
+              "baseline",
+              "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/qualification/export-handoff-gate-r01/synthetic-training.csv",
+              "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/qualification/export-handoff-gate-r01/results/baseline"
+            ],
+            "completed_at_unix_ns": 1797024163792407547,
+            "cpu_limit_reached": false,
+            "cpu_seconds": 0.399137,
+            "estimated_combined_peak_rss_bytes": 52453376,
+            "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+            "harness_diagnostic": null,
+            "input_slot_hashes": {},
+            "input_slot_paths": {},
+            "invocation_id": "000001-42061daa75c34a97bc68be37a8fd5b7a",
+            "limits": {
+              "max_address_space_bytes": 536870912,
+              "max_cpu_seconds": 10,
+              "max_file_bytes": 16777216,
+              "max_invocations": 2,
+              "max_output_bytes": 8388608,
+              "max_stdin_bytes": 0,
+              "max_total_cpu_seconds": 26,
+              "max_total_wall_seconds": 28,
+              "max_wall_seconds": 11
+            },
+            "max_supervisor_cpu_seconds": 3.0,
+            "memory_limit_reached": false,
+            "orphaned_process_group": false,
+            "output_limit_reached": false,
+            "output_slot_paths": {},
+            "output_slots": {},
+            "peak_process_group_rss_bytes": 8519680,
+            "phase_id": "preflight",
+            "process_group_cpu_seconds": 0.01,
+            "process_group_rss_available": true,
+            "protocol_sha256": "f21b92b897e5074ac9fd6759b2204c1cfac7f2d3cdfd2cbf22bc2a0418fbcf20",
+            "reserved_at_unix_ns": 1797024163327218452,
+            "returncode": 1,
+            "run_id": "synthetic-baseline",
+            "runtime_files": [
+              {
+                "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/analysis/gate_export_worker.py",
+                "sha256": "6c9a4c429b89a9a67cb111338cf1c3141c8e02d6254d2e6b77e8a88f6e210562"
+              },
+              {
+                "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/runtime/campaign_runner.tar",
+                "sha256": "f961c5b64ae69a8fbf86f73e65adc57cb01e834078e6c3f04c5eb41cfec6bf72"
+              },
+              {
+                "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/qualification/export-handoff-gate-r01/synthetic-training.csv",
+                "sha256": "589a1120e15f57e9ff3fc1d83b84fe32fda39f941ffc404c350cd567244419e0"
+              }
+            ],
+            "stage_id": null,
+            "status": "nonzero_exit",
+            "stderr_bytes": 1469,
+            "stderr_sha256": "fd44663a068747e8ccd87902798f4796cd2cca77ed2d7eff533332fceae25880",
+            "stdin_artifact": null,
+            "stdin_bytes_sent": 0,
+            "stdin_bytes_total": 0,
+            "stdin_delivery_complete": true,
+            "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_bytes": 0,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "supervisor_cpu_is_lower_bound": true,
+            "supervisor_cpu_seconds": 0.147266,
+            "supervisor_peak_rss_bytes": 43933696,
+            "supervisor_wall_seconds": 0.12817670893855393,
+            "target_cpu_seconds": 0.251871,
+            "target_wall_seconds": 0.3304346699733287,
+            "timed_out": false,
+            "total_invocation_wall_seconds": 0.45861137891188264,
+            "waited_child_cpu_seconds": 0.251871,
+            "waited_child_peak_rss_bytes": 29880320,
+            "wall_seconds": 0.45861137891188264,
+            "worker_process_tree_cpu_seconds": 0.430036,
+            "worker_process_tree_peak_rss_bytes": 43933696
+          }
+        ],
+        "revision": "r01",
+        "verification": null
+      },
+      {
+        "protocol_sha256": "b1921b3ab5d80cb783123e640d468bb9e0cff3bc43f3a803f7a5c6a8e309d4fe",
+        "receipts": [
+          {
+            "charged_cpu_seconds": 10.112762,
+            "charged_wall_seconds": 12.41471613291651,
+            "combined_output_bytes": 2051,
+            "command": [
+              "/usr/bin/python3.12",
+              "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/analysis/gate_export_worker.py",
+              "synthetic-baseline",
+              "baseline",
+              "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/qualification/export-handoff-gate-r01/synthetic-training.csv",
+              "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/qualification/export-handoff-gate-r02/results/baseline"
+            ],
+            "completed_at_unix_ns": 1797024211468021730,
+            "cpu_limit_reached": false,
+            "cpu_seconds": 7.700478,
+            "estimated_combined_peak_rss_bytes": 71524352,
+            "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+            "harness_diagnostic": null,
+            "input_slot_hashes": {},
+            "input_slot_paths": {},
+            "invocation_id": "000001-e3d5e4d9f5ad441da5c2632b54abcefa",
+            "limits": {
+              "max_address_space_bytes": 536870912,
+              "max_cpu_seconds": 10,
+              "max_file_bytes": 16777216,
+              "max_invocations": 2,
+              "max_output_bytes": 8388608,
+              "max_stdin_bytes": 0,
+              "max_total_cpu_seconds": 26,
+              "max_total_wall_seconds": 28,
+              "max_wall_seconds": 11
+            },
+            "max_supervisor_cpu_seconds": 3.0,
+            "memory_limit_reached": false,
+            "orphaned_process_group": false,
+            "output_limit_reached": false,
+            "output_slot_paths": {},
+            "output_slots": {},
+            "peak_process_group_rss_bytes": 27459584,
+            "phase_id": "preflight",
+            "process_group_cpu_seconds": 7.0,
+            "process_group_rss_available": true,
+            "protocol_sha256": "b1921b3ab5d80cb783123e640d468bb9e0cff3bc43f3a803f7a5c6a8e309d4fe",
+            "reserved_at_unix_ns": 1797024201901402641,
+            "returncode": 1,
+            "run_id": "synthetic-baseline",
+            "runtime_files": [
+              {
+                "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/analysis/gate_export_worker.py",
+                "sha256": "6c9a4c429b89a9a67cb111338cf1c3141c8e02d6254d2e6b77e8a88f6e210562"
+              },
+              {
+                "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/runtime/campaign_runner.tar",
+                "sha256": "f961c5b64ae69a8fbf86f73e65adc57cb01e834078e6c3f04c5eb41cfec6bf72"
+              },
+              {
+                "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/qualification/export-handoff-gate-r02/synthetic-training.csv",
+                "sha256": "589a1120e15f57e9ff3fc1d83b84fe32fda39f941ffc404c350cd567244419e0"
+              }
+            ],
+            "stage_id": null,
+            "status": "nonzero_exit",
+            "stderr_bytes": 2051,
+            "stderr_sha256": "9d20045906daeb623965dd8da2919cb026984f5df246e86df2cf07d22c359a14",
+            "stdin_artifact": null,
+            "stdin_bytes_sent": 0,
+            "stdin_bytes_total": 0,
+            "stdin_delivery_complete": true,
+            "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_bytes": 0,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "supervisor_cpu_is_lower_bound": true,
+            "supervisor_cpu_seconds": 0.587716,
+            "supervisor_peak_rss_bytes": 44064768,
+            "supervisor_wall_seconds": 0.1420532800257206,
+            "target_cpu_seconds": 7.112762,
+            "target_wall_seconds": 9.41471613291651,
+            "timed_out": false,
+            "total_invocation_wall_seconds": 9.55676941294223,
+            "waited_child_cpu_seconds": 7.112762,
+            "waited_child_peak_rss_bytes": 30474240,
+            "wall_seconds": 9.55676941294223,
+            "worker_process_tree_cpu_seconds": 7.729953,
+            "worker_process_tree_peak_rss_bytes": 44064768
+          }
+        ],
+        "revision": "r02",
+        "verification": null
+      },
+      {
+        "protocol_sha256": "1d552db1d63c6f1fcd3082f8869eefd6dd57a78590822664a6f6ab11e257ed6f",
+        "receipts": [
+          {
+            "charged_cpu_seconds": 10.674634999999999,
+            "charged_wall_seconds": 13.314716917928308,
+            "combined_output_bytes": 229,
+            "command": [
+              "/usr/bin/python3.12",
+              "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/analysis/gate_export_worker.py",
+              "synthetic-baseline",
+              "baseline",
+              "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/qualification/export-handoff-gate-r01/synthetic-training.csv",
+              "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/qualification/export-handoff-gate-r03/results/baseline"
+            ],
+            "completed_at_unix_ns": 1797024278971778341,
+            "cpu_limit_reached": false,
+            "cpu_seconds": 8.348154,
+            "estimated_combined_peak_rss_bytes": 70316032,
+            "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+            "harness_diagnostic": null,
+            "input_slot_hashes": {},
+            "input_slot_paths": {},
+            "invocation_id": "000001-6edc09095a7043a3a005071270f9a505",
+            "limits": {
+              "max_address_space_bytes": 536870912,
+              "max_cpu_seconds": 10,
+              "max_file_bytes": 16777216,
+              "max_invocations": 2,
+              "max_output_bytes": 8388608,
+              "max_stdin_bytes": 0,
+              "max_total_cpu_seconds": 26,
+              "max_total_wall_seconds": 28,
+              "max_wall_seconds": 11
+            },
+            "max_supervisor_cpu_seconds": 3.0,
+            "memory_limit_reached": false,
+            "orphaned_process_group": false,
+            "output_limit_reached": false,
+            "output_slot_paths": {},
+            "output_slots": {},
+            "peak_process_group_rss_bytes": 26308608,
+            "phase_id": "preflight",
+            "process_group_cpu_seconds": 7.5,
+            "process_group_rss_available": true,
+            "protocol_sha256": "1d552db1d63c6f1fcd3082f8869eefd6dd57a78590822664a6f6ab11e257ed6f",
+            "reserved_at_unix_ns": 1797024268520528679,
+            "returncode": 0,
+            "run_id": "synthetic-baseline",
+            "runtime_files": [
+              {
+                "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/analysis/gate_export_worker.py",
+                "sha256": "65b1371e6612627aec7bb971bb82a557e2cf5600a960f230b3aeba01237f75eb"
+              },
+              {
+                "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/runtime/campaign_runner.tar",
+                "sha256": "f961c5b64ae69a8fbf86f73e65adc57cb01e834078e6c3f04c5eb41cfec6bf72"
+              },
+              {
+                "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/qualification/export-handoff-gate-r03/synthetic-training.csv",
+                "sha256": "589a1120e15f57e9ff3fc1d83b84fe32fda39f941ffc404c350cd567244419e0"
+              }
+            ],
+            "stage_id": null,
+            "status": "completed",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdin_artifact": null,
+            "stdin_bytes_sent": 0,
+            "stdin_bytes_total": 0,
+            "stdin_delivery_complete": true,
+            "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_bytes": 229,
+            "stdout_sha256": "888cd8dee974c045fd741c1a3933ce2febd37acf326a6651705ae41906d2f1ce",
+            "supervisor_cpu_is_lower_bound": true,
+            "supervisor_cpu_seconds": 0.673519,
+            "supervisor_peak_rss_bytes": 44007424,
+            "supervisor_wall_seconds": 0.1298752510920167,
+            "target_cpu_seconds": 7.674634999999999,
+            "target_wall_seconds": 10.314716917928308,
+            "timed_out": false,
+            "total_invocation_wall_seconds": 10.444592169020325,
+            "waited_child_cpu_seconds": 7.674634999999999,
+            "waited_child_peak_rss_bytes": 20410368,
+            "wall_seconds": 10.444592169020325,
+            "worker_process_tree_cpu_seconds": 8.379855,
+            "worker_process_tree_peak_rss_bytes": 44007424
+          },
+          {
+            "charged_cpu_seconds": 10.686119,
+            "charged_wall_seconds": 13.271266605937853,
+            "combined_output_bytes": 226,
+            "command": [
+              "/usr/bin/python3.12",
+              "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/analysis/gate_export_worker.py",
+              "synthetic-donor",
+              "subtree-donor",
+              "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/qualification/export-handoff-gate-r01/synthetic-training.csv",
+              "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/qualification/export-handoff-gate-r03/results/subtree-donor"
+            ],
+            "completed_at_unix_ns": 1797024289706420035,
+            "cpu_limit_reached": false,
+            "cpu_seconds": 8.313343,
+            "estimated_combined_peak_rss_bytes": 70541312,
+            "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+            "harness_diagnostic": null,
+            "input_slot_hashes": {},
+            "input_slot_paths": {},
+            "invocation_id": "000002-c9a535960b4c49ca84a2459be2e9569e",
+            "limits": {
+              "max_address_space_bytes": 536870912,
+              "max_cpu_seconds": 10,
+              "max_file_bytes": 16777216,
+              "max_invocations": 2,
+              "max_output_bytes": 8388608,
+              "max_stdin_bytes": 0,
+              "max_total_cpu_seconds": 26,
+              "max_total_wall_seconds": 28,
+              "max_wall_seconds": 11
+            },
+            "max_supervisor_cpu_seconds": 3.0,
+            "memory_limit_reached": false,
+            "orphaned_process_group": false,
+            "output_limit_reached": false,
+            "output_slot_paths": {},
+            "output_slots": {},
+            "peak_process_group_rss_bytes": 26574848,
+            "phase_id": "campaign",
+            "process_group_cpu_seconds": 7.5,
+            "process_group_rss_available": true,
+            "protocol_sha256": "1d552db1d63c6f1fcd3082f8869eefd6dd57a78590822664a6f6ab11e257ed6f",
+            "reserved_at_unix_ns": 1797024279314891689,
+            "returncode": 0,
+            "run_id": "synthetic-donor",
+            "runtime_files": [
+              {
+                "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/analysis/gate_export_worker.py",
+                "sha256": "65b1371e6612627aec7bb971bb82a557e2cf5600a960f230b3aeba01237f75eb"
+              },
+              {
+                "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/runtime/campaign_runner.tar",
+                "sha256": "f961c5b64ae69a8fbf86f73e65adc57cb01e834078e6c3f04c5eb41cfec6bf72"
+              },
+              {
+                "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/qualification/export-handoff-gate-r03/synthetic-training.csv",
+                "sha256": "589a1120e15f57e9ff3fc1d83b84fe32fda39f941ffc404c350cd567244419e0"
+              }
+            ],
+            "stage_id": null,
+            "status": "completed",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdin_artifact": null,
+            "stdin_bytes_sent": 0,
+            "stdin_bytes_total": 0,
+            "stdin_delivery_complete": true,
+            "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_bytes": 226,
+            "stdout_sha256": "20acd7b80f72b984310acaed05ee07d33aea72a2e698d1df68b18a59001ad94f",
+            "supervisor_cpu_is_lower_bound": true,
+            "supervisor_cpu_seconds": 0.627224,
+            "supervisor_peak_rss_bytes": 43966464,
+            "supervisor_wall_seconds": 0.11368584795854986,
+            "target_cpu_seconds": 7.686119,
+            "target_wall_seconds": 10.271266605937853,
+            "timed_out": false,
+            "total_invocation_wall_seconds": 10.384952453896403,
+            "waited_child_cpu_seconds": 7.686119,
+            "waited_child_peak_rss_bytes": 20414464,
+            "wall_seconds": 10.384952453896403,
+            "worker_process_tree_cpu_seconds": 8.333117,
+            "worker_process_tree_peak_rss_bytes": 43966464
+          }
+        ],
+        "revision": "r03",
+        "verification": {
+          "cpu_seconds_charged": 21.360754,
+          "invocations_reserved": 2,
+          "protocol_sha256": "1d552db1d63c6f1fcd3082f8869eefd6dd57a78590822664a6f6ab11e257ed6f",
+          "receipts": [
+            {
+              "receipt_sha256": "7302989c9c6b4f3908a8eaed00abe35e892f2d2f5438cc4405ae694f8124ab88",
+              "run_id": "synthetic-baseline",
+              "status": "completed"
+            },
+            {
+              "receipt_sha256": "0f107582e87000876ad299db6281f9fabc5880e7a8339ca070d04d07f18e4131",
+              "run_id": "synthetic-donor",
+              "status": "completed"
+            }
+          ],
+          "status": "valid",
+          "wall_seconds_charged": 26.58598352386616
+        }
+      }
+    ],
+    "reservation_per_invocation": {
+      "combined_cpu_reservation_seconds": 13,
+      "fixed_supervisor_wall_allowance_seconds": 3,
+      "inner_runner_cpu_stop_seconds": 7.35,
+      "startup_inclusive_elapsed_reservation_seconds": 14,
+      "supervisor_cpu_seconds": 3,
+      "worker_cpu_seconds": 10,
+      "worker_wall_handoff_reserve_seconds": 0.4,
+      "worker_wall_seconds": 11
+    },
+    "runner_binary_sha256": "4f4ae0be93dea7efe9375895db2fd748a54c719a414dc04d547da1b29cfebb03",
+    "successful_arm_exports": [
+      {
+        "arm": "baseline",
+        "candidate_available": true,
+        "candidate_durably_acknowledged_before_worker_cutoff": true,
+        "candidate_id": 88,
+        "candidate_sha256": "f3ac67b599d4ff41f3be9e47c7c424c9b23d5ff4c46f55c16e3b1c1eda717686",
+        "candidate_training_mse": 14.394,
+        "durable_ack_elapsed_seconds": 9.907817639876157,
+        "elapsed_seconds": 10.119108228944242,
+        "handoff_wall_reserve_seconds": 0.4,
+        "inner_runner_stop_cpu_seconds": 7.35,
+        "run_id": "synthetic-baseline",
+        "runner_cpu_seconds": 7.35864,
+        "runner_returncode": -15,
+        "runner_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "schema": "synthetic-gate-export-receipt/1",
+        "scored_committed_candidates_seen": 128,
+        "status": "worker_cpu_handoff",
+        "trace_bytes": 104838,
+        "trace_sha256": "a86ae647792563b70bcca067bf298619e090be0d290edef952a206ecfb46b981",
+        "training_sha256": "589a1120e15f57e9ff3fc1d83b84fe32fda39f941ffc404c350cd567244419e0",
+        "worker_cpu_cap_seconds": 10.0,
+        "worker_cpu_seconds": 7.5652916160000006,
+        "worker_wall_cap_seconds": 11.0
+      },
+      {
+        "arm": "subtree-donor",
+        "candidate_available": true,
+        "candidate_durably_acknowledged_before_worker_cutoff": true,
+        "candidate_id": 88,
+        "candidate_sha256": "fe6a3d6a2c7d14c0117a0ff21d72f5d42bdd2f8da8b4678b5281ac511638977f",
+        "candidate_training_mse": 14.394,
+        "durable_ack_elapsed_seconds": 9.821784825064242,
+        "elapsed_seconds": 10.075231121154502,
+        "handoff_wall_reserve_seconds": 0.4,
+        "inner_runner_stop_cpu_seconds": 7.35,
+        "run_id": "synthetic-donor",
+        "runner_cpu_seconds": 7.359854,
+        "runner_returncode": -15,
+        "runner_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "schema": "synthetic-gate-export-receipt/1",
+        "scored_committed_candidates_seen": 128,
+        "status": "worker_cpu_handoff",
+        "trace_bytes": 287547,
+        "trace_sha256": "4e26c856353ee9d85a98326cf4e997d17310756022b01e762c843b42a6661be6",
+        "training_sha256": "589a1120e15f57e9ff3fc1d83b84fe32fda39f941ffc404c350cd567244419e0",
+        "worker_cpu_cap_seconds": 10.0,
+        "worker_cpu_seconds": 7.575572848,
+        "worker_wall_cap_seconds": 11.0
+      }
+    ],
+    "successful_normal_bounded_trial": {
+      "protocol_sha256": "1d552db1d63c6f1fcd3082f8869eefd6dd57a78590822664a6f6ab11e257ed6f",
+      "receipts": [
+        {
+          "charged_cpu_seconds": 10.674634999999999,
+          "charged_wall_seconds": 13.314716917928308,
+          "combined_output_bytes": 229,
+          "command": [
+            "/usr/bin/python3.12",
+            "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/analysis/gate_export_worker.py",
+            "synthetic-baseline",
+            "baseline",
+            "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/qualification/export-handoff-gate-r01/synthetic-training.csv",
+            "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/qualification/export-handoff-gate-r03/results/baseline"
+          ],
+          "completed_at_unix_ns": 1797024278971778341,
+          "cpu_limit_reached": false,
+          "cpu_seconds": 8.348154,
+          "estimated_combined_peak_rss_bytes": 70316032,
+          "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+          "harness_diagnostic": null,
+          "input_slot_hashes": {},
+          "input_slot_paths": {},
+          "invocation_id": "000001-6edc09095a7043a3a005071270f9a505",
+          "limits": {
+            "max_address_space_bytes": 536870912,
+            "max_cpu_seconds": 10,
+            "max_file_bytes": 16777216,
+            "max_invocations": 2,
+            "max_output_bytes": 8388608,
+            "max_stdin_bytes": 0,
+            "max_total_cpu_seconds": 26,
+            "max_total_wall_seconds": 28,
+            "max_wall_seconds": 11
+          },
+          "max_supervisor_cpu_seconds": 3.0,
+          "memory_limit_reached": false,
+          "orphaned_process_group": false,
+          "output_limit_reached": false,
+          "output_slot_paths": {},
+          "output_slots": {},
+          "peak_process_group_rss_bytes": 26308608,
+          "phase_id": "preflight",
+          "process_group_cpu_seconds": 7.5,
+          "process_group_rss_available": true,
+          "protocol_sha256": "1d552db1d63c6f1fcd3082f8869eefd6dd57a78590822664a6f6ab11e257ed6f",
+          "reserved_at_unix_ns": 1797024268520528679,
+          "returncode": 0,
+          "run_id": "synthetic-baseline",
+          "runtime_files": [
+            {
+              "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/analysis/gate_export_worker.py",
+              "sha256": "65b1371e6612627aec7bb971bb82a557e2cf5600a960f230b3aeba01237f75eb"
+            },
+            {
+              "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/runtime/campaign_runner.tar",
+              "sha256": "f961c5b64ae69a8fbf86f73e65adc57cb01e834078e6c3f04c5eb41cfec6bf72"
+            },
+            {
+              "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/qualification/export-handoff-gate-r03/synthetic-training.csv",
+              "sha256": "589a1120e15f57e9ff3fc1d83b84fe32fda39f941ffc404c350cd567244419e0"
+            }
+          ],
+          "stage_id": null,
+          "status": "completed",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_artifact": null,
+          "stdin_bytes_sent": 0,
+          "stdin_bytes_total": 0,
+          "stdin_delivery_complete": true,
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 229,
+          "stdout_sha256": "888cd8dee974c045fd741c1a3933ce2febd37acf326a6651705ae41906d2f1ce",
+          "supervisor_cpu_is_lower_bound": true,
+          "supervisor_cpu_seconds": 0.673519,
+          "supervisor_peak_rss_bytes": 44007424,
+          "supervisor_wall_seconds": 0.1298752510920167,
+          "target_cpu_seconds": 7.674634999999999,
+          "target_wall_seconds": 10.314716917928308,
+          "timed_out": false,
+          "total_invocation_wall_seconds": 10.444592169020325,
+          "waited_child_cpu_seconds": 7.674634999999999,
+          "waited_child_peak_rss_bytes": 20410368,
+          "wall_seconds": 10.444592169020325,
+          "worker_process_tree_cpu_seconds": 8.379855,
+          "worker_process_tree_peak_rss_bytes": 44007424
+        },
+        {
+          "charged_cpu_seconds": 10.686119,
+          "charged_wall_seconds": 13.271266605937853,
+          "combined_output_bytes": 226,
+          "command": [
+            "/usr/bin/python3.12",
+            "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/analysis/gate_export_worker.py",
+            "synthetic-donor",
+            "subtree-donor",
+            "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/qualification/export-handoff-gate-r01/synthetic-training.csv",
+            "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/qualification/export-handoff-gate-r03/results/subtree-donor"
+          ],
+          "completed_at_unix_ns": 1797024289706420035,
+          "cpu_limit_reached": false,
+          "cpu_seconds": 8.313343,
+          "estimated_combined_peak_rss_bytes": 70541312,
+          "executable_sha256": "a7d56a8a764faf7bbf5c164055a48fd072be52287bdeb523a9e07b2042f4e7e1",
+          "harness_diagnostic": null,
+          "input_slot_hashes": {},
+          "input_slot_paths": {},
+          "invocation_id": "000002-c9a535960b4c49ca84a2459be2e9569e",
+          "limits": {
+            "max_address_space_bytes": 536870912,
+            "max_cpu_seconds": 10,
+            "max_file_bytes": 16777216,
+            "max_invocations": 2,
+            "max_output_bytes": 8388608,
+            "max_stdin_bytes": 0,
+            "max_total_cpu_seconds": 26,
+            "max_total_wall_seconds": 28,
+            "max_wall_seconds": 11
+          },
+          "max_supervisor_cpu_seconds": 3.0,
+          "memory_limit_reached": false,
+          "orphaned_process_group": false,
+          "output_limit_reached": false,
+          "output_slot_paths": {},
+          "output_slots": {},
+          "peak_process_group_rss_bytes": 26574848,
+          "phase_id": "campaign",
+          "process_group_cpu_seconds": 7.5,
+          "process_group_rss_available": true,
+          "protocol_sha256": "1d552db1d63c6f1fcd3082f8869eefd6dd57a78590822664a6f6ab11e257ed6f",
+          "reserved_at_unix_ns": 1797024279314891689,
+          "returncode": 0,
+          "run_id": "synthetic-donor",
+          "runtime_files": [
+            {
+              "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/analysis/gate_export_worker.py",
+              "sha256": "65b1371e6612627aec7bb971bb82a557e2cf5600a960f230b3aeba01237f75eb"
+            },
+            {
+              "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/runtime/campaign_runner.tar",
+              "sha256": "f961c5b64ae69a8fbf86f73e65adc57cb01e834078e6c3f04c5eb41cfec6bf72"
+            },
+            {
+              "path": "/home/karlphillip/workspaces/Genetik-pysr-deadline-confirmed-20261210/out/worktrees/subtree-donor-archive-pilot-results-20261211/research/expression_subtree_donor_pilot_results_20261211/evidence/qualification/export-handoff-gate-r03/synthetic-training.csv",
+              "sha256": "589a1120e15f57e9ff3fc1d83b84fe32fda39f941ffc404c350cd567244419e0"
+            }
+          ],
+          "stage_id": null,
+          "status": "completed",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_artifact": null,
+          "stdin_bytes_sent": 0,
+          "stdin_bytes_total": 0,
+          "stdin_delivery_complete": true,
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 226,
+          "stdout_sha256": "20acd7b80f72b984310acaed05ee07d33aea72a2e698d1df68b18a59001ad94f",
+          "supervisor_cpu_is_lower_bound": true,
+          "supervisor_cpu_seconds": 0.627224,
+          "supervisor_peak_rss_bytes": 43966464,
+          "supervisor_wall_seconds": 0.11368584795854986,
+          "target_cpu_seconds": 7.686119,
+          "target_wall_seconds": 10.271266605937853,
+          "timed_out": false,
+          "total_invocation_wall_seconds": 10.384952453896403,
+          "waited_child_cpu_seconds": 7.686119,
+          "waited_child_peak_rss_bytes": 20414464,
+          "wall_seconds": 10.384952453896403,
+          "worker_process_tree_cpu_seconds": 8.333117,
+          "worker_process_tree_peak_rss_bytes": 43966464
+        }
+      ],
+      "revision": "r03",
+      "verification": {
+        "cpu_seconds_charged": 21.360754,
+        "invocations_reserved": 2,
+        "protocol_sha256": "1d552db1d63c6f1fcd3082f8869eefd6dd57a78590822664a6f6ab11e257ed6f",
+        "receipts": [
+          {
+            "receipt_sha256": "7302989c9c6b4f3908a8eaed00abe35e892f2d2f5438cc4405ae694f8124ab88",
+            "run_id": "synthetic-baseline",
+            "status": "completed"
+          },
+          {
+            "receipt_sha256": "0f107582e87000876ad299db6281f9fabc5880e7a8339ca070d04d07f18e4131",
+            "run_id": "synthetic-donor",
+            "status": "completed"
+          }
+        ],
+        "status": "valid",
+        "wall_seconds_charged": 26.58598352386616
+      }
+    }
+  },
+  "export_repair_synthetic_qualification": {
+    "acknowledgement_definition": "Candidate bytes are written, file-fsynced, renamed, and parent-directory-fsynced before candidate_durable_monotonic_ns is sampled. A separate bound acknowledgement record is then fsynced; acknowledgement_complete_monotonic_ns is sampled after its directory fsync. Both timestamps use CLOCK_MONOTONIC and the recorded boot ID, and bind run ID and candidate SHA256.",
+    "incomplete_trace_definition": "If the runner does not return, export only the minimum-key candidate from complete newline-terminated committed events whose immutable candidate and acknowledgement completed by the monotonic cutoff; label it best_observed_committed_prefix, never final winner.",
+    "normal_winner_definition": "On normal return, export the runner-returned training winner; verify its ID, equation, node count and training MSE against the complete committed trace and minimum (MSE, node count, expression text) key. Exact duplicate ties retain the runner's returned identity.",
+    "preservation": {
+      "historical_r04_results_sha256": "7524af29cbaa69fe7848ca0ca8c45d9026a3196d88d37fc92fb28cfa28c56073",
+      "historical_r04_training_csv_sha256": "589a1120e15f57e9ff3fc1d83b84fe32fda39f941ffc404c350cd567244419e0",
+      "original_qualification_receipts_modified": false,
+      "original_symbolic_checkpoint_sha256": "8d99169046bd23d264587c9cf389771648606e21db6a4970314406cb54e15c52",
+      "target_captures_modified": false,
+      "target_search_receipts_modified": false
+    },
+    "qualification_regressions": {
+      "checks": [
+        "tie resolution",
+        "late durable write",
+        "prior eligible candidate preserved",
+        "truncated trace prefix",
+        "exact-score acceptance"
+      ],
+      "cutoff_monotonic_ns": 1414788884641282,
+      "late_ack_monotonic_ns": 1414788911772474,
+      "late_candidate_sha256": "6b359181ce4c0069db51dbc5390c2026d94d126d6c6bbf7b0a996a85fa66f760",
+      "late_write_started_monotonic_ns": 1414788634975339,
+      "measured_process_time": {
+        "elapsed_seconds": 0.383,
+        "system_cpu_seconds": 0.016,
+        "user_cpu_seconds": 0.086
+      },
+      "preserved_candidate_id": 11,
+      "preserved_eligible_candidate_sha256": "c898f0cb6781e2b7c0635520f6b6ea9858e78fcca297e29a2a86f164cf58afcd",
+      "status": "passed"
+    },
+    "r04_failed_attempt": {
+      "cause": "the preflight comparison rejected a later candidate ID tied on MSE, node count, and expression text; its gate verifier subsequently refused because the pinned source bytes had changed after freeze; receipt and outputs are preserved and not counted as successful qualification",
+      "charged_cpu_seconds": 4.199096,
+      "charged_elapsed_seconds": 4.653450918849558,
+      "program_id": "subtree-export-handoff-gate-20261211-r04",
+      "protocol_sha256": "f649ff7de7c2d0b2cbdac64b147d1ff7614d14b5fe799ac91230021fac1633e7",
+      "run_id": "synthetic-baseline",
+      "status": "nonzero_exit",
+      "verify_refusal": "research-execution: refused: runtime file is duplicate, missing or hash-mismatched",
+      "worker_stderr_sha256": "09bd909ac2723483baca2c827f2bfd2b499305a553ed0432563033d7b8b821d7"
+    },
+    "reservation": {
+      "combined_reserved_cpu_seconds": 37,
+      "combined_reserved_elapsed_seconds": 42,
+      "per_arm_charged_cpu_reservation_seconds": 12,
+      "per_arm_fixed_supervisor_wall_allowance_seconds": 3,
+      "per_arm_startup_inclusive_elapsed_reservation_seconds": 14,
+      "per_arm_supervisor_cpu_seconds": 3,
+      "per_arm_worker_cpu_seconds": 9,
+      "per_arm_worker_wall_seconds": 11,
+      "previous_remaining_cpu_seconds": 38.567194064,
+      "previous_remaining_elapsed_seconds": 100.939593554,
+      "r04_failed_invocation_reservation_cpu_seconds": 13,
+      "r04_failed_invocation_reservation_elapsed_seconds": 14,
+      "r05_two_invocation_reservation_cpu_seconds": 24,
+      "r05_two_invocation_reservation_elapsed_seconds": 28,
+      "remaining_after_reservations_cpu_seconds": 1.567194064,
+      "remaining_after_reservations_elapsed_seconds": 58.939593554
+    },
+    "schema": "export-repair-synthetic-qualification/1",
+    "source_files": {
+      "helper_sha256": "ff33f4dc31d167669755186326b7ffb8ddae4ac0a016829a56c3549051e4c006",
+      "runner_archive_sha256": "f961c5b64ae69a8fbf86f73e65adc57cb01e834078e6c3f04c5eb41cfec6bf72",
+      "worker_sha256": "6e10e1f6dbbe5c10a5213cc7c4e120dbb27ec9896505f27a1d1f108fdd91de25"
+    },
+    "successful_r05": {
+      "arms": [
+        {
+          "arm": "baseline",
+          "budget_exhaustion": {
+            "durable_prefix_export": {
+              "ack_path": "evidence/qualification/export-handoff-r05/package/runs/synthetic-baseline/qualification/budget-exhaustion/observed/candidate-7513798ce8e51bbb506ea0f1d9d42766def84574f2dda9520cfee9948e2f2d3c.ack.json",
+              "ack_sha256": "e522e5da914a965063b0cc8f356e565a74f04baeff699e17729417833a660a23",
+              "acknowledgement_complete_monotonic_ns": 1414478368309936,
+              "candidate_durable_monotonic_ns": 1414478367139088,
+              "candidate_id": 88,
+              "candidate_path": "evidence/qualification/export-handoff-r05/package/runs/synthetic-baseline/qualification/budget-exhaustion/observed/candidate-7513798ce8e51bbb506ea0f1d9d42766def84574f2dda9520cfee9948e2f2d3c.json",
+              "candidate_sha256": "7513798ce8e51bbb506ea0f1d9d42766def84574f2dda9520cfee9948e2f2d3c",
+              "clock": {
+                "boot_id": "a31b516b-6ccf-475f-8604-efc19a88e22d",
+                "clock": "CLOCK_MONOTONIC"
+              },
+              "cutoff_monotonic_ns": 1414479826538332,
+              "eligible_by_cutoff": true,
+              "expression": "((x1 / 0.34446675030050011) + (-0.016988772482368242))",
+              "nodes": 5,
+              "run_id": "baseline-budget-exhaustion",
+              "training_mse": 14.394
+            },
+            "fixture_above_early_loss_threshold": true,
+            "selected_status": "best_observed_committed_prefix",
+            "selected_training_mse": 14.394,
+            "status": "worker_cpu_handoff",
+            "trace_coverage": "captured committed prefix; all saved records parse, but runner did not return"
+          },
+          "gate_receipt": {
+            "charged_cpu_seconds": 11.843918,
+            "charged_elapsed_seconds": 13.612883066060022,
+            "gate_receipt_sha256": "f7e9d45db5420022b59df19a83677159b18a18a7c925ca1c952db13c0ac43155",
+            "run_id": "synthetic-baseline",
+            "status": "completed",
+            "supervisor_cpu_seconds_lower_bound": 0.537976,
+            "worker_cpu_seconds": 8.843918,
+            "worker_elapsed_seconds": 10.612883066060022
+          },
+          "normal_completion": {
+            "minimum_score_tie_count": 39,
+            "runner_return": {
+              "candidate_id": 61,
+              "expression": "x0",
+              "nodes": 1,
+              "training_mse": 0
+            },
+            "runner_status": "runner_completed",
+            "stop_reason": "training_loss_threshold",
+            "trace_complete": true,
+            "wrapper_export": {
+              "ack_path": "evidence/qualification/export-handoff-r05/package/runs/synthetic-baseline/qualification/normal-return/observed/runner-return-be70a011d56f157069ad4ea3a198eb81709a41940f9e30f4f30c322b993acb76.ack.json",
+              "ack_sha256": "6755c63e0bea3742a76bb2bac95e838dff347164bb25931ad1547aa24d788f19",
+              "acknowledgement_complete_monotonic_ns": 1414469218825256,
+              "candidate_durable_monotonic_ns": 1414469215550574,
+              "candidate_id": 61,
+              "candidate_path": "evidence/qualification/export-handoff-r05/package/runs/synthetic-baseline/qualification/normal-return/observed/runner-return-be70a011d56f157069ad4ea3a198eb81709a41940f9e30f4f30c322b993acb76.json",
+              "candidate_sha256": "be70a011d56f157069ad4ea3a198eb81709a41940f9e30f4f30c322b993acb76",
+              "clock": {
+                "boot_id": "a31b516b-6ccf-475f-8604-efc19a88e22d",
+                "clock": "CLOCK_MONOTONIC"
+              },
+              "cutoff_monotonic_ns": 1414478637027311,
+              "eligible_by_cutoff": true,
+              "expression": "x0",
+              "nodes": 1,
+              "run_id": "baseline-normal-return",
+              "training_mse": 0
+            },
+            "wrapper_matches_return_exactly": true
+          }
+        },
+        {
+          "arm": "subtree-donor",
+          "budget_exhaustion": {
+            "durable_prefix_export": {
+              "ack_path": "evidence/qualification/export-handoff-r05/package/runs/synthetic-donor/qualification/budget-exhaustion/observed/candidate-7641c684501312e740e3e1a3b9556b4d50481b5d6aebd62d18592b4f94a5fe08.ack.json",
+              "ack_sha256": "c6e9715011493cf6b06cc4293bd080567157728c0d2aaac7519cb74e9bfa1dd3",
+              "acknowledgement_complete_monotonic_ns": 1414500298301562,
+              "candidate_durable_monotonic_ns": 1414500297117849,
+              "candidate_id": 88,
+              "candidate_path": "evidence/qualification/export-handoff-r05/package/runs/synthetic-donor/qualification/budget-exhaustion/observed/candidate-7641c684501312e740e3e1a3b9556b4d50481b5d6aebd62d18592b4f94a5fe08.json",
+              "candidate_sha256": "7641c684501312e740e3e1a3b9556b4d50481b5d6aebd62d18592b4f94a5fe08",
+              "clock": {
+                "boot_id": "a31b516b-6ccf-475f-8604-efc19a88e22d",
+                "clock": "CLOCK_MONOTONIC"
+              },
+              "cutoff_monotonic_ns": 1414501843380203,
+              "eligible_by_cutoff": true,
+              "expression": "((x1 / 0.34446675030050011) + (-0.016988772482368242))",
+              "nodes": 5,
+              "run_id": "subtree-donor-budget-exhaustion",
+              "training_mse": 14.394
+            },
+            "fixture_above_early_loss_threshold": true,
+            "selected_status": "best_observed_committed_prefix",
+            "selected_training_mse": 14.394,
+            "status": "worker_cpu_handoff",
+            "trace_coverage": "captured committed prefix; all saved records parse, but runner did not return"
+          },
+          "gate_receipt": {
+            "charged_cpu_seconds": 11.97728,
+            "charged_elapsed_seconds": 13.626785987056792,
+            "gate_receipt_sha256": "83fd566f4cdadd55f415ee615a85a89ba2d24905c93dae28c7fd7fe86f4cc9c1",
+            "run_id": "synthetic-donor",
+            "status": "completed",
+            "supervisor_cpu_seconds_lower_bound": 0.574036,
+            "worker_cpu_seconds": 8.97728,
+            "worker_elapsed_seconds": 10.626785987056792
+          },
+          "normal_completion": {
+            "minimum_score_tie_count": 39,
+            "runner_return": {
+              "candidate_id": 61,
+              "expression": "x0",
+              "nodes": 1,
+              "training_mse": 0
+            },
+            "runner_status": "runner_completed",
+            "stop_reason": "training_loss_threshold",
+            "trace_complete": true,
+            "wrapper_export": {
+              "ack_path": "evidence/qualification/export-handoff-r05/package/runs/synthetic-donor/qualification/normal-return/observed/runner-return-98da758a3bc3b3d1f9bf82e6c126f5ccec192f0dcf1f776c5e38a2161aa61fa5.ack.json",
+              "ack_sha256": "59d10319c98544af74cf9d6fea104a92698af1da776299a89fb4485486302755",
+              "acknowledgement_complete_monotonic_ns": 1414491233137361,
+              "candidate_durable_monotonic_ns": 1414491232036531,
+              "candidate_id": 61,
+              "candidate_path": "evidence/qualification/export-handoff-r05/package/runs/synthetic-donor/qualification/normal-return/observed/runner-return-98da758a3bc3b3d1f9bf82e6c126f5ccec192f0dcf1f776c5e38a2161aa61fa5.json",
+              "candidate_sha256": "98da758a3bc3b3d1f9bf82e6c126f5ccec192f0dcf1f776c5e38a2161aa61fa5",
+              "clock": {
+                "boot_id": "a31b516b-6ccf-475f-8604-efc19a88e22d",
+                "clock": "CLOCK_MONOTONIC"
+              },
+              "cutoff_monotonic_ns": 1414500548886812,
+              "eligible_by_cutoff": true,
+              "expression": "x0",
+              "nodes": 1,
+              "run_id": "subtree-donor-normal-return",
+              "training_mse": 0
+            },
+            "wrapper_matches_return_exactly": true
+          }
+        }
+      ],
+      "cpu_seconds_charged": 23.821198000000003,
+      "elapsed_seconds_charged": 27.239669053116813,
+      "invocation_receipts_sha256": [
+        "f7e9d45db5420022b59df19a83677159b18a18a7c925ca1c952db13c0ac43155",
+        "83fd566f4cdadd55f415ee615a85a89ba2d24905c93dae28c7fd7fe86f4cc9c1"
+      ],
+      "invocations_reserved": 2,
+      "ledger_head": "2c8a5b7bec112b05b3f461751994793e4ca7cd6d528ee5cf4b1b48b31317a974",
+      "pending": null,
+      "program_id": "subtree-export-handoff-gate-20261211-r05",
+      "protocol_sha256": "67bb7790cf68d40d63737a3d30e9525a4fa369ac880e2b055c6aa2d6903508de",
+      "status": "valid",
+      "verify_program": {
+        "cpu_seconds_charged": 23.821198000000003,
+        "invocations_reserved": 2,
+        "protocol_sha256": "67bb7790cf68d40d63737a3d30e9525a4fa369ac880e2b055c6aa2d6903508de",
+        "receipts": [
+          {
+            "receipt_sha256": "f7e9d45db5420022b59df19a83677159b18a18a7c925ca1c952db13c0ac43155",
+            "run_id": "synthetic-baseline",
+            "status": "completed"
+          },
+          {
+            "receipt_sha256": "83fd566f4cdadd55f415ee615a85a89ba2d24905c93dae28c7fd7fe86f4cc9c1",
+            "run_id": "synthetic-donor",
+            "status": "completed"
+          }
+        ],
+        "status": "valid",
+        "wall_seconds_charged": 27.239669053116813
+      }
+    },
+    "target_outcomes_changed": false,
+    "target_runs": 0
+  },
+  "frozen_criteria": {
+    "exact_requirement": {
+      "required": "at least 2/3 proved opt-in exact discoveries on each law",
+      "status": "not met: 0 proved; trace pools are incomplete, with unresolved and uninspected equations"
+    },
+    "numerical_requirement": {
+      "required": "at least 2/3 opt-in numerical recoveries on each law",
+      "status": "not evaluable: all three opt-in exports per law are missing; no finite held-out scores"
+    },
+    "paired_benefit": {
+      "required": "at least two net recovery gains across six pairs and no per-law recovery decrease",
+      "status": "not evaluable: all six pairs lack both scores; unavailable pairs are not ties"
+    }
+  },
+  "implementation_pr": "https://github.com/karlphillip/Genetik/pull/119",
+  "invocations": [
+    {
+      "actual_cpu_seconds": 0.962432,
+      "actual_elapsed_seconds": 1.0206051152199507,
+      "charged_cpu_seconds": 3.8004379999999998,
+      "charged_elapsed_seconds": 3.879309028154239,
+      "cpu_limit_reached": false,
+      "phase_id": "aggregation",
+      "returncode": 0,
+      "run_id": "campaign-aggregator",
+      "status": "completed",
+      "supervisor_cpu_seconds_lower_bound": 0.161994,
+      "supervisor_wall_seconds": 0.14129608706571162,
+      "target_cpu_seconds": 0.800438,
+      "target_wall_seconds": 0.8793090281542391,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 0.239875,
+      "actual_elapsed_seconds": 0.30922928103245795,
+      "charged_cpu_seconds": 3.106332,
+      "charged_elapsed_seconds": 3.179620679002255,
+      "cpu_limit_reached": false,
+      "phase_id": "scoring",
+      "returncode": 0,
+      "run_id": "campaign-numeric-scorer",
+      "status": "completed",
+      "supervisor_cpu_seconds_lower_bound": 0.133543,
+      "supervisor_wall_seconds": 0.12960860203020275,
+      "target_cpu_seconds": 0.106332,
+      "target_wall_seconds": 0.1796206790022552,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 4.170696,
+      "actual_elapsed_seconds": 4.0496323050465435,
+      "charged_cpu_seconds": 6.832686000000001,
+      "charged_elapsed_seconds": 6.931090401951224,
+      "cpu_limit_reached": false,
+      "phase_id": "aggregation",
+      "returncode": 0,
+      "run_id": "campaign-symbolic-assessor",
+      "status": "completed",
+      "supervisor_cpu_seconds_lower_bound": 0.33801,
+      "supervisor_wall_seconds": 0.11854190309531987,
+      "target_cpu_seconds": 3.8326860000000003,
+      "target_wall_seconds": 3.9310904019512236,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 0.28442999999999996,
+      "actual_elapsed_seconds": 0.36760116810910404,
+      "charged_cpu_seconds": 3.152006,
+      "charged_elapsed_seconds": 3.2263963469304144,
+      "cpu_limit_reached": false,
+      "phase_id": "verification",
+      "returncode": 0,
+      "run_id": "campaign-verifier",
+      "status": "completed",
+      "supervisor_cpu_seconds_lower_bound": 0.132424,
+      "supervisor_wall_seconds": 0.1412048211786896,
+      "target_cpu_seconds": 0.152006,
+      "target_wall_seconds": 0.22639634693041444,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 109.401651,
+      "actual_elapsed_seconds": 104.8185739510227,
+      "charged_cpu_seconds": 112.04,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612061-baseline",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 5.361651,
+      "supervisor_wall_seconds": 0.1386609470937401,
+      "target_cpu_seconds": 104.04,
+      "target_wall_seconds": 104.67991300392896,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 109.728442,
+      "actual_elapsed_seconds": 104.64972604904324,
+      "charged_cpu_seconds": 112.04,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612061-subtree-donor",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 5.688442,
+      "supervisor_wall_seconds": 0.12772155785933137,
+      "target_cpu_seconds": 104.04,
+      "target_wall_seconds": 104.5220044911839,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 109.078856,
+      "actual_elapsed_seconds": 104.77537213312462,
+      "charged_cpu_seconds": 112.04,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612062-baseline",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 5.038856,
+      "supervisor_wall_seconds": 0.11726899328641593,
+      "target_cpu_seconds": 104.04,
+      "target_wall_seconds": 104.6581031398382,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 109.786418,
+      "actual_elapsed_seconds": 104.66438397811726,
+      "charged_cpu_seconds": 112.05,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612062-subtree-donor",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 5.7364180000000005,
+      "supervisor_wall_seconds": 0.11955798720009625,
+      "target_cpu_seconds": 104.05,
+      "target_wall_seconds": 104.54482599091716,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 109.87058499999999,
+      "actual_elapsed_seconds": 104.49615326989442,
+      "charged_cpu_seconds": 112.02,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612063-baseline",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 5.850585000000001,
+      "supervisor_wall_seconds": 0.1178945207502693,
+      "target_cpu_seconds": 104.02,
+      "target_wall_seconds": 104.37825874914415,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 109.050143,
+      "actual_elapsed_seconds": 104.79054605192505,
+      "charged_cpu_seconds": 112.04,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612063-subtree-donor",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 5.010143,
+      "supervisor_wall_seconds": 0.12454292783513665,
+      "target_cpu_seconds": 104.04,
+      "target_wall_seconds": 104.66600312408991,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 110.444506,
+      "actual_elapsed_seconds": 104.60520808305591,
+      "charged_cpu_seconds": 112.04,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612061-baseline",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 6.404506,
+      "supervisor_wall_seconds": 0.12155149411410093,
+      "target_cpu_seconds": 104.04,
+      "target_wall_seconds": 104.48365658894181,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 109.63466,
+      "actual_elapsed_seconds": 104.54467206983827,
+      "charged_cpu_seconds": 112.05,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612061-subtree-donor",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 5.5846599999999995,
+      "supervisor_wall_seconds": 0.11719115287996829,
+      "target_cpu_seconds": 104.05,
+      "target_wall_seconds": 104.4274809169583,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 109.793183,
+      "actual_elapsed_seconds": 104.73886904399842,
+      "charged_cpu_seconds": 112.03,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612062-baseline",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 5.763183,
+      "supervisor_wall_seconds": 0.12195771606639028,
+      "target_cpu_seconds": 104.03,
+      "target_wall_seconds": 104.61691132793203,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 110.215878,
+      "actual_elapsed_seconds": 104.6341418151278,
+      "charged_cpu_seconds": 112.04,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612062-subtree-donor",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 6.175878,
+      "supervisor_wall_seconds": 0.1263623482082039,
+      "target_cpu_seconds": 104.04,
+      "target_wall_seconds": 104.5077794669196,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 109.18710200000001,
+      "actual_elapsed_seconds": 104.58752075606026,
+      "charged_cpu_seconds": 112.04,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612063-baseline",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 5.147102,
+      "supervisor_wall_seconds": 0.1217851028777659,
+      "target_cpu_seconds": 104.04,
+      "target_wall_seconds": 104.46573565318249,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 109.393088,
+      "actual_elapsed_seconds": 104.55840852903202,
+      "charged_cpu_seconds": 112.03,
+      "charged_elapsed_seconds": 120.0,
+      "cpu_limit_reached": true,
+      "phase_id": "campaign",
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612063-subtree-donor",
+      "status": "cpu_limit",
+      "supervisor_cpu_seconds_lower_bound": 5.363087999999999,
+      "supervisor_wall_seconds": 0.12431362108327448,
+      "target_cpu_seconds": 104.03,
+      "target_wall_seconds": 104.43409490794875,
+      "timed_out": false
+    },
+    {
+      "actual_cpu_seconds": 2.6192970000000004,
+      "actual_elapsed_seconds": 2.5708773359656334,
+      "charged_cpu_seconds": 10.352559,
+      "charged_elapsed_seconds": 5.439746701857075,
+      "cpu_limit_reached": false,
+      "phase_id": "preflight",
+      "returncode": 0,
+      "run_id": "synthetic-qualification",
+      "status": "completed",
+      "supervisor_cpu_seconds_lower_bound": 0.266738,
+      "supervisor_wall_seconds": 0.1311306341085583,
+      "target_cpu_seconds": 2.3525590000000003,
+      "target_wall_seconds": 2.439746701857075,
+      "timed_out": false
+    }
+  ],
+  "label": "development pilot on previously inspected tasks",
+  "outcome": {
+    "candidate_exports_verified": 0,
+    "cpu_limit_stops": 12,
+    "headline": "12/12 target searches reached the worker CPU limit; 0/12 exports; held-out recovery unavailable",
+    "numerical_recoveries_proved": 0,
+    "numerical_scores_finite": 0,
+    "scheduled_target_searches": 12
+  },
+  "paired_outcomes": [
+    {
+      "baseline_heldout_nrmse": null,
+      "baseline_numerical_recovery": null,
+      "baseline_run_id": "feynman_I_13_12-202612061-baseline",
+      "delta_opt_in_minus_baseline": null,
+      "opt_in_heldout_nrmse": null,
+      "opt_in_numerical_recovery": null,
+      "opt_in_run_id": "feynman_I_13_12-202612061-subtree-donor",
+      "outcome": "unavailable_missing_exports",
+      "seed": 202612061,
+      "task": "feynman_I_13_12"
+    },
+    {
+      "baseline_heldout_nrmse": null,
+      "baseline_numerical_recovery": null,
+      "baseline_run_id": "feynman_I_13_12-202612062-baseline",
+      "delta_opt_in_minus_baseline": null,
+      "opt_in_heldout_nrmse": null,
+      "opt_in_numerical_recovery": null,
+      "opt_in_run_id": "feynman_I_13_12-202612062-subtree-donor",
+      "outcome": "unavailable_missing_exports",
+      "seed": 202612062,
+      "task": "feynman_I_13_12"
+    },
+    {
+      "baseline_heldout_nrmse": null,
+      "baseline_numerical_recovery": null,
+      "baseline_run_id": "feynman_I_13_12-202612063-baseline",
+      "delta_opt_in_minus_baseline": null,
+      "opt_in_heldout_nrmse": null,
+      "opt_in_numerical_recovery": null,
+      "opt_in_run_id": "feynman_I_13_12-202612063-subtree-donor",
+      "outcome": "unavailable_missing_exports",
+      "seed": 202612063,
+      "task": "feynman_I_13_12"
+    },
+    {
+      "baseline_heldout_nrmse": null,
+      "baseline_numerical_recovery": null,
+      "baseline_run_id": "feynman_I_12_11-202612061-baseline",
+      "delta_opt_in_minus_baseline": null,
+      "opt_in_heldout_nrmse": null,
+      "opt_in_numerical_recovery": null,
+      "opt_in_run_id": "feynman_I_12_11-202612061-subtree-donor",
+      "outcome": "unavailable_missing_exports",
+      "seed": 202612061,
+      "task": "feynman_I_12_11"
+    },
+    {
+      "baseline_heldout_nrmse": null,
+      "baseline_numerical_recovery": null,
+      "baseline_run_id": "feynman_I_12_11-202612062-baseline",
+      "delta_opt_in_minus_baseline": null,
+      "opt_in_heldout_nrmse": null,
+      "opt_in_numerical_recovery": null,
+      "opt_in_run_id": "feynman_I_12_11-202612062-subtree-donor",
+      "outcome": "unavailable_missing_exports",
+      "seed": 202612062,
+      "task": "feynman_I_12_11"
+    },
+    {
+      "baseline_heldout_nrmse": null,
+      "baseline_numerical_recovery": null,
+      "baseline_run_id": "feynman_I_12_11-202612063-baseline",
+      "delta_opt_in_minus_baseline": null,
+      "opt_in_heldout_nrmse": null,
+      "opt_in_numerical_recovery": null,
+      "opt_in_run_id": "feynman_I_12_11-202612063-subtree-donor",
+      "outcome": "unavailable_missing_exports",
+      "seed": 202612063,
+      "task": "feynman_I_12_11"
+    }
+  ],
+  "recommendation": "Keep the all-or-nothing default and do not infer a donor benefit from this campaign. The 12 target outcomes remain 0 exports, so held-out winner recovery is unavailable. The corrected supplemental screen classified 20,054 per-pool expression observations (including repeated expressions across pools): 20,039 disproved, 15 unresolved, 0 proved, 0 checker errors, 0 timeouts, and 0 uninspected. After task-bound expression caching, the checkpoint contains 18,857 unique task-expression rows: 18,842 disproved and 15 unresolved. No captured-prefix whole-law witness was proved. The corrected r05 bounded synthetic path durably exported both a normally returned accurate candidate and the best observed committed prefix in each arm. The prefix qualification does not make the earlier target captures exportable. The smallest justified successor is an export-repair-only pilot on the same six task/seed pairs, with the donor policy unchanged and a separately reviewed budget; it should establish exportable outcomes before any archive-benefit claim.",
+  "resources": {
+    "bounded_export_repair_qualification": {
+      "focused_regression_elapsed_seconds": 0.383,
+      "focused_regression_process_cpu_seconds": 0.102,
+      "gate_charged_cpu_seconds": 28.020294000000003,
+      "gate_charged_elapsed_seconds": 31.89311997196637,
+      "includes_historical_r04_failure": true,
+      "remaining_after_actual_charges_cpu_seconds": 10.444900064,
+      "remaining_after_actual_charges_elapsed_seconds": 68.663473582,
+      "remaining_after_reservations_cpu_seconds": 1.465194064,
+      "remaining_after_reservations_elapsed_seconds": 58.556593554,
+      "reserved_cpu_seconds": 37,
+      "reserved_elapsed_seconds": 42
+    },
+    "combined_conservative_charge_upper": {
+      "authorized_cpu_cap": 1791,
+      "authorized_elapsed_cap": 2010,
+      "cpu_seconds": 1780.555099936,
+      "elapsed_seconds": 1941.336526418
+    },
+    "followup_metered_assessment": {
+      "actual_cpu_seconds": 58.867419936,
+      "actual_elapsed_seconds": 75.100328119,
+      "bounded_gate_export_qualification_actual": {
+        "supervisor_cpu_seconds_lower_bound": 2.035725,
+        "supervisor_elapsed_seconds": 0.513791088,
+        "worker_cpu_seconds": 22.725387,
+        "worker_elapsed_seconds": 30.331134327
+      },
+      "bounded_gate_export_qualification_charged": {
+        "cpu_seconds": 34.725387,
+        "elapsed_seconds": 42.331134327
+      },
+      "cumulative_conservative_cpu_seconds": 1780.555099936,
+      "cumulative_conservative_elapsed_seconds": 1941.336526418,
+      "export_repair_gate_charges": {
+        "cpu_seconds": 28.020294,
+        "elapsed_seconds": 31.893119972,
+        "r04_failed_attempt_cpu_seconds": 4.199096,
+        "r04_failed_attempt_elapsed_seconds": 4.653450918849558,
+        "r05_successful_cpu_seconds": 23.821198000000003,
+        "r05_successful_elapsed_seconds": 27.239669053116813
+      },
+      "export_repair_regression_test_elapsed_seconds": 0.383,
+      "export_repair_regression_test_outside_gate_receipts": true,
+      "export_repair_regression_test_process_cpu_seconds": 0.102,
+      "failed_synthetic_rehearsals_preserved": 3,
+      "focused_regression_test_elapsed_seconds": 16.224043523,
+      "focused_regression_test_is_outside_gate_receipts": true,
+      "focused_regression_test_process_tree_cpu_seconds": 16.117581,
+      "no_target_search_or_live_ledger_write": true,
+      "remaining_cpu_seconds": 10.444900064,
+      "remaining_elapsed_seconds": 68.663473582,
+      "synthetic_handoff_elapsed_seconds": 40.071179337,
+      "synthetic_handoff_supervisor_cpu_seconds": 1.366523456,
+      "synthetic_handoff_worker_cpu_seconds": 30.843388,
+      "trace_reanalysis_cpu_cap_seconds": 80.0,
+      "trace_reanalysis_cpu_seconds": 26.65750848,
+      "trace_reanalysis_elapsed_seconds": 35.02914878213778,
+      "trace_reanalysis_wall_cap_seconds": 150.0
+    },
+    "gate_actual_sum": {
+      "charged_cpu_seconds": 1371.704021,
+      "charged_wall_seconds": 1462.656163158,
+      "cpu_seconds": 1323.861242,
+      "supervisor_cpu_seconds": 68.157221,
+      "supervisor_wall_seconds": 2.140590417,
+      "target_cpu_seconds": 1255.704021,
+      "target_wall_seconds": 1262.040930519,
+      "total_invocation_wall_seconds": 1264.181520936
+    },
+    "ledger": {
+      "cpu_seconds_charged": 1371.704021,
+      "invocations_reserved": 17,
+      "ledger_head": "5256be5f75b86448f274c00e447d5ac6519fa37c00c9332236b7f561305ac2e7",
+      "lifetime_caps": {
+        "cpu_seconds": 1791,
+        "elapsed_seconds": 2010,
+        "invocations": 17
+      },
+      "pending": null,
+      "wall_seconds_charged": 1462.6561631578952
+    },
+    "orchestration_allowance": {
+      "counted_once": true,
+      "cpu_seconds": 8,
+      "elapsed_seconds": 8
+    },
+    "setup_upper_bound": {
+      "additional_package_copy_generation_hashing_and_read_only_validation_allowance_cpu_seconds": 10.0,
+      "additional_package_copy_generation_hashing_and_read_only_validation_allowance_elapsed_seconds": 20.0,
+      "authorized_setup_envelope_cpu_seconds": 132,
+      "authorized_setup_envelope_elapsed_seconds": 170,
+      "classification": "conservative upper bound for package preparation and compiler preflight; not a gate receipt",
+      "compiler_attempts_cpu_upper_seconds": 119.12,
+      "compiler_attempts_elapsed_upper_seconds": 147.84,
+      "compiler_attempts_measured_cpu_seconds": 112.12,
+      "compiler_attempts_measured_elapsed_seconds": 140.84,
+      "one_unmeasured_compile_failure_cpu_upper_seconds": 7.0,
+      "one_unmeasured_compile_failure_elapsed_upper_seconds": 7.0,
+      "total_setup_cpu_upper_seconds": 129.12,
+      "total_setup_elapsed_upper_seconds": 167.84
+    },
+    "supplemental_assessment": {
+      "assessment": "supplemental offline read-only trace analysis; no target or ledger write",
+      "cpu_seconds": 150.015978208,
+      "elapsed_seconds": 153.13278079684824,
+      "new_expression_checks": 4318,
+      "within_unused_symbolic_stage_worker_caps": true
+    }
+  },
+  "schema": "subtree-donor-archive-pilot-results/2",
+  "slots": [
+    {
+      "archive": {
+        "capacity": 0,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": false,
+        "evictions_derived": null,
+        "full_at_cutoff": false,
+        "generation0_insertions_observed": 0,
+        "insertions_observed": 0,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "baseline",
+      "donor": {
+        "committed_candidate_ids": 0,
+        "invalid_scored_candidate_ids": 0,
+        "legal_donor_child_candidate_ids": 0,
+        "legal_donor_child_proposal_events": 0,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 0
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 1141328,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 4023,
+        "final_event_sequence": 4022,
+        "malformed_lines": 0,
+        "sha256": "d68ffefc7b3f84122afe71437aba8e0b68f578a59c63be6ff363ecd3bb151f33",
+        "stage_counts": {
+          "before_fit": 1372,
+          "committed": 1280,
+          "scored": 1371
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 110.444506,
+        "actual_elapsed_seconds": 104.60520808305591,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.04,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 6.404506,
+        "supervisor_wall_seconds": 0.12155149411410093,
+        "target_cpu_seconds": 104.04,
+        "target_wall_seconds": 104.48365658894181,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612061-baseline",
+      "score_status": "missing_export",
+      "seed": 202612061,
+      "selected_equation": null,
+      "task": "feynman_I_13_12",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 1670,
+        "observations": 2743,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 0,
+        "unique_equations": 1670,
+        "unresolved": 1670
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 1372,
+        "committed_population_events": 1280,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 1371
+      }
+    },
+    {
+      "archive": {
+        "capacity": 128,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": true,
+        "evictions_derived": 4154,
+        "full_at_cutoff": true,
+        "generation0_insertions_observed": 417,
+        "insertions_observed": 4282,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "subtree-donor",
+      "donor": {
+        "committed_candidate_ids": 80,
+        "invalid_scored_candidate_ids": 0,
+        "legal_donor_child_candidate_ids": 89,
+        "legal_donor_child_proposal_events": 89,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 80
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 2474683,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 7134,
+        "final_event_sequence": 7133,
+        "malformed_lines": 0,
+        "sha256": "ed4040bc11932c75ab90602f096ab25fbe05f976d262a015466ff461e790777e",
+        "stage_counts": {
+          "before_fit": 934,
+          "committed": 896,
+          "donor_archived": 4282,
+          "donor_child_proposed": 89,
+          "scored": 933
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 109.63466,
+        "actual_elapsed_seconds": 104.54467206983827,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.05,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 5.5846599999999995,
+        "supervisor_wall_seconds": 0.11719115287996829,
+        "target_cpu_seconds": 104.05,
+        "target_wall_seconds": 104.4274809169583,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612061-subtree-donor",
+      "score_status": "missing_export",
+      "seed": 202612061,
+      "selected_equation": null,
+      "task": "feynman_I_13_12",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 1119,
+        "observations": 1867,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 0,
+        "unique_equations": 1119,
+        "unresolved": 1119
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 934,
+        "committed_population_events": 896,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 933
+      }
+    },
+    {
+      "archive": {
+        "capacity": 0,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": false,
+        "evictions_derived": null,
+        "full_at_cutoff": false,
+        "generation0_insertions_observed": 0,
+        "insertions_observed": 0,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "baseline",
+      "donor": {
+        "committed_candidate_ids": 0,
+        "invalid_scored_candidate_ids": 0,
+        "legal_donor_child_candidate_ids": 0,
+        "legal_donor_child_proposal_events": 0,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 0
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 1000029,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 3653,
+        "final_event_sequence": 3652,
+        "malformed_lines": 0,
+        "sha256": "021f2d63f30cfc29839ecc30be6f9addb24892e67105cb0e2635b1217a85a37b",
+        "stage_counts": {
+          "before_fit": 1251,
+          "committed": 1152,
+          "scored": 1250
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 109.793183,
+        "actual_elapsed_seconds": 104.73886904399842,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.03,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 5.763183,
+        "supervisor_wall_seconds": 0.12195771606639028,
+        "target_cpu_seconds": 104.03,
+        "target_wall_seconds": 104.61691132793203,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612062-baseline",
+      "score_status": "missing_export",
+      "seed": 202612062,
+      "selected_equation": null,
+      "task": "feynman_I_13_12",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 1559,
+        "observations": 2501,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 0,
+        "unique_equations": 1559,
+        "unresolved": 1559
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 1251,
+        "committed_population_events": 1152,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 1250
+      }
+    },
+    {
+      "archive": {
+        "capacity": 128,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": true,
+        "evictions_derived": 4546,
+        "full_at_cutoff": true,
+        "generation0_insertions_observed": 481,
+        "insertions_observed": 4674,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "subtree-donor",
+      "donor": {
+        "committed_candidate_ids": 87,
+        "invalid_scored_candidate_ids": 0,
+        "legal_donor_child_candidate_ids": 103,
+        "legal_donor_child_proposal_events": 103,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 95
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 2716397,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 7970,
+        "final_event_sequence": 7969,
+        "malformed_lines": 0,
+        "sha256": "4731a07a4069b78f2178555ca4c5777eebda2703dbb098287a89dc8b15b5856f",
+        "stage_counts": {
+          "before_fit": 1085,
+          "committed": 1024,
+          "donor_archived": 4674,
+          "donor_child_proposed": 103,
+          "scored": 1084
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 110.215878,
+        "actual_elapsed_seconds": 104.6341418151278,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.04,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 6.175878,
+        "supervisor_wall_seconds": 0.1263623482082039,
+        "target_cpu_seconds": 104.04,
+        "target_wall_seconds": 104.5077794669196,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612062-subtree-donor",
+      "score_status": "missing_export",
+      "seed": 202612062,
+      "selected_equation": null,
+      "task": "feynman_I_13_12",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 344,
+        "observations": 2169,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 982,
+        "unique_equations": 1326,
+        "unresolved": 344
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 1085,
+        "committed_population_events": 1024,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 1084
+      }
+    },
+    {
+      "archive": {
+        "capacity": 0,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": false,
+        "evictions_derived": null,
+        "full_at_cutoff": false,
+        "generation0_insertions_observed": 0,
+        "insertions_observed": 0,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "baseline",
+      "donor": {
+        "committed_candidate_ids": 0,
+        "invalid_scored_candidate_ids": 0,
+        "legal_donor_child_candidate_ids": 0,
+        "legal_donor_child_proposal_events": 0,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 0
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 1130783,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 4091,
+        "final_event_sequence": 4090,
+        "malformed_lines": 0,
+        "sha256": "eb5d3c0802d66119d9ed3e116b7d6d77ca753d735652bbb3e406dd2b396d7a96",
+        "stage_counts": {
+          "before_fit": 1406,
+          "committed": 1280,
+          "scored": 1405
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 109.18710200000001,
+        "actual_elapsed_seconds": 104.58752075606026,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.04,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 5.147102,
+        "supervisor_wall_seconds": 0.1217851028777659,
+        "target_cpu_seconds": 104.04,
+        "target_wall_seconds": 104.46573565318249,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612063-baseline",
+      "score_status": "missing_export",
+      "seed": 202612063,
+      "selected_equation": null,
+      "task": "feynman_I_13_12",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 18,
+        "observations": 2811,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 1702,
+        "unique_equations": 1720,
+        "unresolved": 18
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 1406,
+        "committed_population_events": 1280,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 1405
+      }
+    },
+    {
+      "archive": {
+        "capacity": 128,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": true,
+        "evictions_derived": 5927,
+        "full_at_cutoff": true,
+        "generation0_insertions_observed": 430,
+        "insertions_observed": 6055,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "subtree-donor",
+      "donor": {
+        "committed_candidate_ids": 127,
+        "invalid_scored_candidate_ids": 0,
+        "legal_donor_child_candidate_ids": 132,
+        "legal_donor_child_proposal_events": 132,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 127
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 3572353,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 10416,
+        "final_event_sequence": 10415,
+        "malformed_lines": 0,
+        "sha256": "db72b223ef5c2fd1a586d60f9837afdc51038e4654e94514b52570be66bb52d3",
+        "stage_counts": {
+          "before_fit": 1411,
+          "committed": 1408,
+          "donor_archived": 6055,
+          "donor_child_proposed": 132,
+          "scored": 1410
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 109.393088,
+        "actual_elapsed_seconds": 104.55840852903202,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.03,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 5.363087999999999,
+        "supervisor_wall_seconds": 0.12431362108327448,
+        "target_cpu_seconds": 104.03,
+        "target_wall_seconds": 104.43409490794875,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_13_12-202612063-subtree-donor",
+      "score_status": "missing_export",
+      "seed": 202612063,
+      "selected_equation": null,
+      "task": "feynman_I_13_12",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 12,
+        "observations": 2821,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 1624,
+        "unique_equations": 1636,
+        "unresolved": 12
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 1411,
+        "committed_population_events": 1408,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 1410
+      }
+    },
+    {
+      "archive": {
+        "capacity": 0,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": false,
+        "evictions_derived": null,
+        "full_at_cutoff": false,
+        "generation0_insertions_observed": 0,
+        "insertions_observed": 0,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "baseline",
+      "donor": {
+        "committed_candidate_ids": 0,
+        "invalid_scored_candidate_ids": 0,
+        "legal_donor_child_candidate_ids": 0,
+        "legal_donor_child_proposal_events": 0,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 0
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 1461744,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 5445,
+        "final_event_sequence": 5444,
+        "malformed_lines": 0,
+        "sha256": "62bf156aff1a92177f7b78c65ffea23639ee96fc7eacd9bd1648b27ee9cdffd7",
+        "stage_counts": {
+          "before_fit": 1827,
+          "committed": 1792,
+          "scored": 1826
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 109.401651,
+        "actual_elapsed_seconds": 104.8185739510227,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.04,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 5.361651,
+        "supervisor_wall_seconds": 0.1386609470937401,
+        "target_cpu_seconds": 104.04,
+        "target_wall_seconds": 104.67991300392896,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612061-baseline",
+      "score_status": "missing_export",
+      "seed": 202612061,
+      "selected_equation": null,
+      "task": "feynman_I_12_11",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 0,
+        "observations": 3653,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 2083,
+        "unique_equations": 2083,
+        "unresolved": 0
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 1827,
+        "committed_population_events": 1792,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 1826
+      }
+    },
+    {
+      "archive": {
+        "capacity": 128,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": true,
+        "evictions_derived": 5575,
+        "full_at_cutoff": true,
+        "generation0_insertions_observed": 416,
+        "insertions_observed": 5703,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "subtree-donor",
+      "donor": {
+        "committed_candidate_ids": 144,
+        "invalid_scored_candidate_ids": 0,
+        "legal_donor_child_candidate_ids": 155,
+        "legal_donor_child_proposal_events": 155,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 151
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 3443815,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 10627,
+        "final_event_sequence": 10626,
+        "malformed_lines": 0,
+        "sha256": "e9413bb68540b31b11e6e31ae3c2991d1b43fe5384ad1b6189acf07c4cde4141",
+        "stage_counts": {
+          "before_fit": 1617,
+          "committed": 1536,
+          "donor_archived": 5703,
+          "donor_child_proposed": 155,
+          "scored": 1616
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 109.728442,
+        "actual_elapsed_seconds": 104.64972604904324,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.04,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 5.688442,
+        "supervisor_wall_seconds": 0.12772155785933137,
+        "target_cpu_seconds": 104.04,
+        "target_wall_seconds": 104.5220044911839,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612061-subtree-donor",
+      "score_status": "missing_export",
+      "seed": 202612061,
+      "selected_equation": null,
+      "task": "feynman_I_12_11",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 0,
+        "observations": 3233,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 1829,
+        "unique_equations": 1829,
+        "unresolved": 0
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 1617,
+        "committed_population_events": 1536,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 1616
+      }
+    },
+    {
+      "archive": {
+        "capacity": 0,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": false,
+        "evictions_derived": null,
+        "full_at_cutoff": false,
+        "generation0_insertions_observed": 0,
+        "insertions_observed": 0,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "baseline",
+      "donor": {
+        "committed_candidate_ids": 0,
+        "invalid_scored_candidate_ids": 0,
+        "legal_donor_child_candidate_ids": 0,
+        "legal_donor_child_proposal_events": 0,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 0
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 1304711,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 4689,
+        "final_event_sequence": 4688,
+        "malformed_lines": 0,
+        "sha256": "7cebc7c24d1d90c352fade210e5190d45ef630e3807104684c9e81f0dc543e51",
+        "stage_counts": {
+          "before_fit": 1577,
+          "committed": 1536,
+          "scored": 1576
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 109.078856,
+        "actual_elapsed_seconds": 104.77537213312462,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.04,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 5.038856,
+        "supervisor_wall_seconds": 0.11726899328641593,
+        "target_cpu_seconds": 104.04,
+        "target_wall_seconds": 104.6581031398382,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612062-baseline",
+      "score_status": "missing_export",
+      "seed": 202612062,
+      "selected_equation": null,
+      "task": "feynman_I_12_11",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 0,
+        "observations": 3153,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 1874,
+        "unique_equations": 1874,
+        "unresolved": 0
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 1577,
+        "committed_population_events": 1536,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 1576
+      }
+    },
+    {
+      "archive": {
+        "capacity": 128,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": true,
+        "evictions_derived": 5029,
+        "full_at_cutoff": true,
+        "generation0_insertions_observed": 480,
+        "insertions_observed": 5157,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "subtree-donor",
+      "donor": {
+        "committed_candidate_ids": 111,
+        "invalid_scored_candidate_ids": 1,
+        "legal_donor_child_candidate_ids": 128,
+        "legal_donor_child_proposal_events": 128,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 122
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 3131971,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 9308,
+        "final_event_sequence": 9307,
+        "malformed_lines": 0,
+        "sha256": "13596123db63d6a812a936593d44ea305165130aa917474c80f087d36bcbdb82",
+        "stage_counts": {
+          "before_fit": 1372,
+          "committed": 1280,
+          "donor_archived": 5157,
+          "donor_child_proposed": 128,
+          "scored": 1371
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 109.786418,
+        "actual_elapsed_seconds": 104.66438397811726,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.05,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 5.7364180000000005,
+        "supervisor_wall_seconds": 0.11955798720009625,
+        "target_cpu_seconds": 104.05,
+        "target_wall_seconds": 104.54482599091716,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612062-subtree-donor",
+      "score_status": "missing_export",
+      "seed": 202612062,
+      "selected_equation": null,
+      "task": "feynman_I_12_11",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 0,
+        "observations": 2743,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 1579,
+        "unique_equations": 1579,
+        "unresolved": 0
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 1372,
+        "committed_population_events": 1280,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 1371
+      }
+    },
+    {
+      "archive": {
+        "capacity": 0,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": false,
+        "evictions_derived": null,
+        "full_at_cutoff": false,
+        "generation0_insertions_observed": 0,
+        "insertions_observed": 0,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "baseline",
+      "donor": {
+        "committed_candidate_ids": 0,
+        "invalid_scored_candidate_ids": 0,
+        "legal_donor_child_candidate_ids": 0,
+        "legal_donor_child_proposal_events": 0,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 0
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 1246002,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 4715,
+        "final_event_sequence": 4714,
+        "malformed_lines": 0,
+        "sha256": "11148667650740f7b384aebf1179155086f5c52caa137f13987ff60195a92120",
+        "stage_counts": {
+          "before_fit": 1590,
+          "committed": 1536,
+          "scored": 1589
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 109.87058499999999,
+        "actual_elapsed_seconds": 104.49615326989442,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.02,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 5.850585000000001,
+        "supervisor_wall_seconds": 0.1178945207502693,
+        "target_cpu_seconds": 104.02,
+        "target_wall_seconds": 104.37825874914415,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612063-baseline",
+      "score_status": "missing_export",
+      "seed": 202612063,
+      "selected_equation": null,
+      "task": "feynman_I_12_11",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 0,
+        "observations": 3179,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 1919,
+        "unique_equations": 1919,
+        "unresolved": 0
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 1590,
+        "committed_population_events": 1536,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 1589
+      }
+    },
+    {
+      "archive": {
+        "capacity": 128,
+        "deduplicated_subtrees": "unknown: the process was terminated before final counters; duplicate events are not emitted",
+        "enabled": true,
+        "evictions_derived": 5532,
+        "full_at_cutoff": true,
+        "generation0_insertions_observed": 429,
+        "insertions_observed": 5660,
+        "maintenance_node_visits": "unknown: final runner counters were not exported"
+      },
+      "arm": "subtree-donor",
+      "donor": {
+        "committed_candidate_ids": 150,
+        "invalid_scored_candidate_ids": 0,
+        "legal_donor_child_candidate_ids": 160,
+        "legal_donor_child_proposal_events": 160,
+        "total_donor_attempts": "unknown: final runner counters were not exported; rejected proposals have no lineage event",
+        "valid_scored_candidate_ids": 150
+      },
+      "export_available": false,
+      "expression_nodes": null,
+      "heldout_nrmse": null,
+      "lineage": {
+        "bytes": 3442423,
+        "complete": false,
+        "dropped_records": "unknown: runner was terminated before its final trace counters were exported",
+        "events_durable": 10455,
+        "final_event_sequence": 10454,
+        "malformed_lines": 0,
+        "sha256": "0f1f9bfedc3d4d4eb85eda95eca753693c150504619edae44f56fd206c2cdc58",
+        "stage_counts": {
+          "before_fit": 1550,
+          "committed": 1536,
+          "donor_archived": 5660,
+          "donor_child_proposed": 160,
+          "scored": 1549
+        }
+      },
+      "numerical_recovery": null,
+      "resources": {
+        "actual_cpu_seconds": 109.050143,
+        "actual_elapsed_seconds": 104.79054605192505,
+        "cpu_limit_reached": true,
+        "gate_charged_cpu_seconds": 112.04,
+        "gate_charged_elapsed_seconds": 120.0,
+        "supervisor_cpu_seconds_lower_bound": 5.010143,
+        "supervisor_wall_seconds": 0.12454292783513665,
+        "target_cpu_seconds": 104.04,
+        "target_wall_seconds": 104.66600312408991,
+        "timed_out": false
+      },
+      "returncode": -9,
+      "run_id": "feynman_I_12_11-202612063-subtree-donor",
+      "score_status": "missing_export",
+      "seed": 202612063,
+      "selected_equation": null,
+      "task": "feynman_I_12_11",
+      "termination_status": "cpu_limit",
+      "trace_exact_assessment": {
+        "disproved": 0,
+        "inspected_unique_equations": 0,
+        "observations": 3099,
+        "pool_status": "partial_trace_only",
+        "proved": 0,
+        "trace_tail": "incomplete: process stopped at worker CPU cap; no final export",
+        "uninspected_unique_equations": 1740,
+        "unique_equations": 1740,
+        "unresolved": 0
+      },
+      "training_mse": null,
+      "whole_law_exact_discovery": "unresolved",
+      "work_observed": {
+        "before_fit_events": 1550,
+        "committed_population_events": 1536,
+        "loss_attempts": "unavailable after forced termination",
+        "row_attempts": "unavailable after forced termination",
+        "scored_events": 1549
+      }
+    }
+  ],
+  "source_revision": "fa0de4bb396bbf113dd1f160a91293baca554997",
+  "successor_proposal": {
+    "additional_cpu_seconds_needed_after_qualification": 1668.555099936,
+    "additional_elapsed_seconds_needed_after_qualification": 1821.336526418,
+    "assessment_invocations": [
+      "campaign-verifier",
+      "campaign-numeric-scorer",
+      "campaign-symbolic-assessor",
+      "campaign-aggregator"
+    ],
+    "current_approved_envelope_remaining_cpu_seconds": 10.444900064,
+    "current_approved_envelope_remaining_elapsed_seconds": 68.663473582,
+    "decision_rule": "Do not change the donor policy or production default from export success alone. Use frozen paired held-out recovery criteria; missing exports remain scheduled failures, and exact trace witnesses remain separate from selected-equation recovery.",
+    "reservation_arithmetic": {
+      "assessment_supervisor_cpu_seconds": 12,
+      "assessment_worker_cpu_seconds": 183,
+      "coordinator_allowance_cpu_seconds": 8,
+      "coordinator_allowance_elapsed_seconds": 8,
+      "fixed_supervisor_elapsed_seconds": 48,
+      "gate_stage_cpu_seconds": 1539,
+      "gate_stage_elapsed_seconds": 1712,
+      "package_setup_upper_bound_cpu_seconds": 132,
+      "package_setup_upper_bound_elapsed_seconds": 170,
+      "requested_maximum_cpu_seconds": 1679,
+      "requested_maximum_elapsed_seconds": 1890,
+      "search_supervisor_cpu_seconds": 96,
+      "search_worker_cpu_seconds": 1248,
+      "worker_elapsed_seconds": 1664
+    },
+    "scope": "Add the qualified live trace-to-export handoff to the ordinary search dispatcher, keep both search arms/configuration unchanged, and repeat the same six task/seed pairs once; freeze exports before verifier/scorer/trace assessment.",
+    "status": "requires a new owner-approved allocation; no current remaining cap can admit this target campaign",
+    "target_search_invocations": 12
+  },
+  "supplemental_trace_reassessment": {
+    "budget_exhausted": false,
+    "checkpoint_sha256": "6629e0d7137746563ddecea6ee2c111b93cb87ec30fddbc18a79d2877ca0ba9e",
+    "classification": "separately metered read-only assessment of saved pilot traces; no targets, fits, or ledger writes",
+    "counterexample_rule": "outward-rounded mpmath interval at exact rational inputs; candidate and target intervals disjoint",
+    "cpu_cap_seconds": 80.0,
+    "cpu_seconds": 26.65750848,
+    "dependency_archive_sha256": "928f2d70ca445e624b3e63bbf4916b5f555bc27f4266a32a528364439e7b8954",
+    "elapsed_seconds": 35.02914878213778,
+    "per_symbolic_check_cpu_cap_seconds": 0.5,
+    "pools": [
+      {
+        "arm": "baseline",
+        "checker_error": 0,
+        "disproved": 1670,
+        "earliest_witness": null,
+        "exact_discovery_from_captured_prefix": "no_witness_in_captured_prefix",
+        "inspected": 1670,
+        "malformed_lines": 0,
+        "observations": 2743,
+        "proved": 0,
+        "run_id": "feynman_I_13_12-202612061-baseline",
+        "seed": 202612061,
+        "source_divisor_status_counts": {
+          "uncertain": 386,
+          "valid": 1284
+        },
+        "status": "captured_trace_fully_inspected",
+        "task": "feynman_I_13_12",
+        "timeout": 0,
+        "trace_present": true,
+        "trace_sha256": "d68ffefc7b3f84122afe71437aba8e0b68f578a59c63be6ff363ecd3bb151f33",
+        "uninspected": 0,
+        "unique_equations": 1670,
+        "unresolved": 0,
+        "unresolved_reason_counts": {}
+      },
+      {
+        "arm": "baseline",
+        "checker_error": 0,
+        "disproved": 1559,
+        "earliest_witness": null,
+        "exact_discovery_from_captured_prefix": "no_witness_in_captured_prefix",
+        "inspected": 1559,
+        "malformed_lines": 0,
+        "observations": 2501,
+        "proved": 0,
+        "run_id": "feynman_I_13_12-202612062-baseline",
+        "seed": 202612062,
+        "source_divisor_status_counts": {
+          "uncertain": 391,
+          "valid": 1168
+        },
+        "status": "captured_trace_fully_inspected",
+        "task": "feynman_I_13_12",
+        "timeout": 0,
+        "trace_present": true,
+        "trace_sha256": "021f2d63f30cfc29839ecc30be6f9addb24892e67105cb0e2635b1217a85a37b",
+        "uninspected": 0,
+        "unique_equations": 1559,
+        "unresolved": 0,
+        "unresolved_reason_counts": {}
+      },
+      {
+        "arm": "baseline",
+        "checker_error": 0,
+        "disproved": 1719,
+        "earliest_witness": null,
+        "exact_discovery_from_captured_prefix": "unresolved",
+        "inspected": 1720,
+        "malformed_lines": 0,
+        "observations": 2811,
+        "proved": 0,
+        "run_id": "feynman_I_13_12-202612063-baseline",
+        "seed": 202612063,
+        "source_divisor_status_counts": {
+          "uncertain": 313,
+          "valid": 1407
+        },
+        "status": "captured_trace_fully_inspected",
+        "task": "feynman_I_13_12",
+        "timeout": 0,
+        "trace_present": true,
+        "trace_sha256": "eb5d3c0802d66119d9ed3e116b7d6d77ca753d735652bbb3e406dd2b396d7a96",
+        "uninspected": 0,
+        "unique_equations": 1720,
+        "unresolved": 1,
+        "unresolved_reason_counts": {
+          "source divisor not proved nonzero on [1,5]^5": 1
+        }
+      },
+      {
+        "arm": "subtree-donor",
+        "checker_error": 0,
+        "disproved": 1118,
+        "earliest_witness": null,
+        "exact_discovery_from_captured_prefix": "unresolved",
+        "inspected": 1119,
+        "malformed_lines": 0,
+        "observations": 1867,
+        "proved": 0,
+        "run_id": "feynman_I_13_12-202612061-subtree-donor",
+        "seed": 202612061,
+        "source_divisor_status_counts": {
+          "uncertain": 284,
+          "valid": 835
+        },
+        "status": "captured_trace_fully_inspected",
+        "task": "feynman_I_13_12",
+        "timeout": 0,
+        "trace_present": true,
+        "trace_sha256": "ed4040bc11932c75ab90602f096ab25fbe05f976d262a015466ff461e790777e",
+        "uninspected": 0,
+        "unique_equations": 1119,
+        "unresolved": 1,
+        "unresolved_reason_counts": {
+          "source divisor not proved nonzero on [1,5]^5": 1
+        }
+      },
+      {
+        "arm": "subtree-donor",
+        "checker_error": 0,
+        "disproved": 1325,
+        "earliest_witness": null,
+        "exact_discovery_from_captured_prefix": "unresolved",
+        "inspected": 1326,
+        "malformed_lines": 0,
+        "observations": 2169,
+        "proved": 0,
+        "run_id": "feynman_I_13_12-202612062-subtree-donor",
+        "seed": 202612062,
+        "source_divisor_status_counts": {
+          "uncertain": 325,
+          "valid": 1001
+        },
+        "status": "captured_trace_fully_inspected",
+        "task": "feynman_I_13_12",
+        "timeout": 0,
+        "trace_present": true,
+        "trace_sha256": "4731a07a4069b78f2178555ca4c5777eebda2703dbb098287a89dc8b15b5856f",
+        "uninspected": 0,
+        "unique_equations": 1326,
+        "unresolved": 1,
+        "unresolved_reason_counts": {
+          "source divisor not proved nonzero on [1,5]^5": 1
+        }
+      },
+      {
+        "arm": "subtree-donor",
+        "checker_error": 0,
+        "disproved": 1632,
+        "earliest_witness": null,
+        "exact_discovery_from_captured_prefix": "unresolved",
+        "inspected": 1636,
+        "malformed_lines": 0,
+        "observations": 2821,
+        "proved": 0,
+        "run_id": "feynman_I_13_12-202612063-subtree-donor",
+        "seed": 202612063,
+        "source_divisor_status_counts": {
+          "uncertain": 324,
+          "valid": 1312
+        },
+        "status": "captured_trace_fully_inspected",
+        "task": "feynman_I_13_12",
+        "timeout": 0,
+        "trace_present": true,
+        "trace_sha256": "db72b223ef5c2fd1a586d60f9837afdc51038e4654e94514b52570be66bb52d3",
+        "uninspected": 0,
+        "unique_equations": 1636,
+        "unresolved": 4,
+        "unresolved_reason_counts": {
+          "source divisor not proved nonzero on [1,5]^5": 4
+        }
+      },
+      {
+        "arm": "baseline",
+        "checker_error": 0,
+        "disproved": 2082,
+        "earliest_witness": null,
+        "exact_discovery_from_captured_prefix": "unresolved",
+        "inspected": 2083,
+        "malformed_lines": 0,
+        "observations": 3653,
+        "proved": 0,
+        "run_id": "feynman_I_12_11-202612061-baseline",
+        "seed": 202612061,
+        "source_divisor_status_counts": {
+          "uncertain": 287,
+          "valid": 1796
+        },
+        "status": "captured_trace_fully_inspected",
+        "task": "feynman_I_12_11",
+        "timeout": 0,
+        "trace_present": true,
+        "trace_sha256": "62bf156aff1a92177f7b78c65ffea23639ee96fc7eacd9bd1648b27ee9cdffd7",
+        "uninspected": 0,
+        "unique_equations": 2083,
+        "unresolved": 1,
+        "unresolved_reason_counts": {
+          "source divisor not proved nonzero on [1,5]^5": 1
+        }
+      },
+      {
+        "arm": "baseline",
+        "checker_error": 0,
+        "disproved": 1874,
+        "earliest_witness": null,
+        "exact_discovery_from_captured_prefix": "no_witness_in_captured_prefix",
+        "inspected": 1874,
+        "malformed_lines": 0,
+        "observations": 3153,
+        "proved": 0,
+        "run_id": "feynman_I_12_11-202612062-baseline",
+        "seed": 202612062,
+        "source_divisor_status_counts": {
+          "uncertain": 330,
+          "valid": 1544
+        },
+        "status": "captured_trace_fully_inspected",
+        "task": "feynman_I_12_11",
+        "timeout": 0,
+        "trace_present": true,
+        "trace_sha256": "7cebc7c24d1d90c352fade210e5190d45ef630e3807104684c9e81f0dc543e51",
+        "uninspected": 0,
+        "unique_equations": 1874,
+        "unresolved": 0,
+        "unresolved_reason_counts": {}
+      },
+      {
+        "arm": "baseline",
+        "checker_error": 0,
+        "disproved": 1918,
+        "earliest_witness": null,
+        "exact_discovery_from_captured_prefix": "unresolved",
+        "inspected": 1919,
+        "malformed_lines": 0,
+        "observations": 3179,
+        "proved": 0,
+        "run_id": "feynman_I_12_11-202612063-baseline",
+        "seed": 202612063,
+        "source_divisor_status_counts": {
+          "uncertain": 256,
+          "valid": 1663
+        },
+        "status": "captured_trace_fully_inspected",
+        "task": "feynman_I_12_11",
+        "timeout": 0,
+        "trace_present": true,
+        "trace_sha256": "11148667650740f7b384aebf1179155086f5c52caa137f13987ff60195a92120",
+        "uninspected": 0,
+        "unique_equations": 1919,
+        "unresolved": 1,
+        "unresolved_reason_counts": {
+          "source divisor not proved nonzero on [1,5]^5": 1
+        }
+      },
+      {
+        "arm": "subtree-donor",
+        "checker_error": 0,
+        "disproved": 1829,
+        "earliest_witness": null,
+        "exact_discovery_from_captured_prefix": "no_witness_in_captured_prefix",
+        "inspected": 1829,
+        "malformed_lines": 0,
+        "observations": 3233,
+        "proved": 0,
+        "run_id": "feynman_I_12_11-202612061-subtree-donor",
+        "seed": 202612061,
+        "source_divisor_status_counts": {
+          "uncertain": 410,
+          "valid": 1419
+        },
+        "status": "captured_trace_fully_inspected",
+        "task": "feynman_I_12_11",
+        "timeout": 0,
+        "trace_present": true,
+        "trace_sha256": "e9413bb68540b31b11e6e31ae3c2991d1b43fe5384ad1b6189acf07c4cde4141",
+        "uninspected": 0,
+        "unique_equations": 1829,
+        "unresolved": 0,
+        "unresolved_reason_counts": {}
+      },
+      {
+        "arm": "subtree-donor",
+        "checker_error": 0,
+        "disproved": 1578,
+        "earliest_witness": null,
+        "exact_discovery_from_captured_prefix": "unresolved",
+        "inspected": 1579,
+        "malformed_lines": 0,
+        "observations": 2743,
+        "proved": 0,
+        "run_id": "feynman_I_12_11-202612062-subtree-donor",
+        "seed": 202612062,
+        "source_divisor_status_counts": {
+          "uncertain": 202,
+          "valid": 1377
+        },
+        "status": "captured_trace_fully_inspected",
+        "task": "feynman_I_12_11",
+        "timeout": 0,
+        "trace_present": true,
+        "trace_sha256": "13596123db63d6a812a936593d44ea305165130aa917474c80f087d36bcbdb82",
+        "uninspected": 0,
+        "unique_equations": 1579,
+        "unresolved": 1,
+        "unresolved_reason_counts": {
+          "source divisor not proved nonzero on [1,5]^5": 1
+        }
+      },
+      {
+        "arm": "subtree-donor",
+        "checker_error": 0,
+        "disproved": 1735,
+        "earliest_witness": null,
+        "exact_discovery_from_captured_prefix": "unresolved",
+        "inspected": 1740,
+        "malformed_lines": 0,
+        "observations": 3099,
+        "proved": 0,
+        "run_id": "feynman_I_12_11-202612063-subtree-donor",
+        "seed": 202612063,
+        "source_divisor_status_counts": {
+          "uncertain": 339,
+          "valid": 1401
+        },
+        "status": "captured_trace_fully_inspected",
+        "task": "feynman_I_12_11",
+        "timeout": 0,
+        "trace_present": true,
+        "trace_sha256": "0f1f9bfedc3d4d4eb85eda95eca753693c150504619edae44f56fd206c2cdc58",
+        "uninspected": 0,
+        "unique_equations": 1740,
+        "unresolved": 5,
+        "unresolved_reason_counts": {
+          "source divisor not proved nonzero on [1,5]^5": 5
+        }
+      }
+    ],
+    "schema": "subtree-donor-trace-assessment-r02/1",
+    "source_divisor_positive_rule": "original source divisors must be interval-proved nonzero on [1,5]^5",
+    "sympy_import_completed_before_expression_timers": true,
+    "wall_cap_seconds": 150.0
+  },
+  "trace_assessment_aggregate": {
+    "classification_sum_asserted": true,
+    "per_pool_checker_errors": 0,
+    "per_pool_disproved": 20039,
+    "per_pool_expression_observations_including_repeats": 20054,
+    "per_pool_proved": 0,
+    "per_pool_timeouts": 0,
+    "per_pool_uninspected": 0,
+    "per_pool_unresolved": 15,
+    "unique_task_expression_checkpoint_rows": 18857,
+    "unique_task_expression_disproved": 18842,
+    "unique_task_expression_proved": 0,
+    "unique_task_expression_unresolved": 15
+  }
+}

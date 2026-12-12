@@ -170,8 +170,8 @@ Local assignment: {json.dumps(contract)}
 """
     if reviewer:
         if task.get("inspection_retry") == task["head"]:
-            prompt += ("A prior reviewer issued no commands. Read-only inspection is permitted. "
-                       "Attempt the command below and report any actual error.\n")
+            prompt += ("The prior review log had no command events. Read-only inspection is "
+                       "permitted. Attempt the command below and report any actual error.\n")
         prompt += f"""Run this exact standalone shell command, without chaining, pipes or redirection:
 {events.diff_command(task)}
 Independently inspect the resulting patch and relevant files. Use additional read-only
@@ -195,7 +195,7 @@ edited with a summary or blocked with a precise reason. Diagnostic data follows.
     code = execute(task["path"], args, log, remaining(task), prompt)
     activity = events.record(task, directory, reviewer)
     if code:
-        raise ValueError(f"Codex exit {code}; see {log}")
+        raise ValueError(f"Codex exit {code}; see {log} and {log.with_suffix('.stderr')}")
     result = json.loads(output.read_text())
     if (not isinstance(result, dict) or set(result) != set(schema["required"])
             or result["decision"] not in choices or type(result["compatible"]) is not bool
@@ -204,9 +204,10 @@ edited with a summary or blocked with a precise reason. Diagnostic data follows.
     if reviewer:
         if not activity["completed"] or activity["malformed"]:
             raise ValueError(f"incomplete or invalid reviewer event stream; see {log}")
-        if not activity["attempted"]:
+        if not activity["command_event"]:
             if task.get("inspection_retry") == task["head"]:
-                raise ValueError(f"reviewer again issued no commands; see {log}")
+                raise ValueError(f"no command events after review retry; see {log}; "
+                                 f"reviewer reported: {result['evidence'][:1000]}")
             return None
         if result["decision"] != "blocked" and not activity["inspected"]:
             raise ValueError(f"missing successful base-to-head diff; see {log}")
@@ -328,7 +329,7 @@ def advance(task, root, directory, state):
         if result is None:
             remaining(task)
             task["inspection_retry"] = task["head"]
-            return "review", "no inspection attempted; retry read-only review once"
+            return "review", "no command events recorded; retry read-only review once"
         if result["decision"] == "repair":
             return repair(task, result["evidence"])
         task.update(reviewed=task["head"], compatible=result["compatible"])
@@ -454,7 +455,7 @@ class Queue:
             elif state in {"blocked", "interrupted", "review_required", "ci_failure"}:
                 stats["interventions"] += 1
         for task in self.tasks():
-            if "activity" in task:
+            if "activity" in task and task["id"] in result:
                 result[task["id"]]["activity"] = task["activity"]
         return result
 

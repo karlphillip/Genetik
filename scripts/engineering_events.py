@@ -27,7 +27,7 @@ def matches(command, expected):
 
 
 def summarize(log, expected):
-    summary = dict(commands=0, attempted=False, inspected=False, completed=False,
+    summary = dict(commands=0, command_event=False, inspected=False, completed=False,
                    malformed=False, usage=None)
     with log.open("rb") as stream:
         for line in stream:
@@ -58,7 +58,7 @@ def summarize(log, expected):
                 summary["malformed"] = True
             if not isinstance(item, dict) or item.get("type") != "command_execution":
                 continue
-            summary["attempted"] = True
+            summary["command_event"] = True
             if kind != "item.completed":
                 continue
             summary["commands"] += 1

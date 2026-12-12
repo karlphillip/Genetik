@@ -109,11 +109,13 @@ worktrees, branches and evidence for the existing verified cleanup procedure.
 
 ## Recovering a review or repair
 
-A completed reviewer turn with a valid decision and **zero command attempts**
+A completed reviewer turn with a valid decision and **zero command events**
 gets one automatic read-only retry per candidate. This uses the same cumulative
 time allowance and no developer round. A second empty review, malformed log,
 CLI failure or missing proof of the requested diff stops progress. A blocked
-decision after attempting inspection stays blocked. Inspect the step's
+decision with a recorded command stays blocked. Some sandbox startup failures
+can prevent the CLI from emitting a command event even when inspection was
+requested. The absence of events alone cannot identify the cause. Inspect the step's
 `codex.jsonl`, `codex.stderr`, `decision.json` and `activity.json` as available.
 Never infer that a command was denied from a model message alone.
 

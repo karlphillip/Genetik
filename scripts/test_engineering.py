@@ -123,7 +123,7 @@ else:
     assert mode == "read-only" and "private developer opinion" not in prompt
     decision = "pass"
     print("diagnostic", file=sys.stderr)
-    if scenario == "empty" or (scenario == "recover" and "prior reviewer" not in prompt):
+    if scenario == "empty" or (scenario == "recover" and "no command events" not in prompt):
         decision = "blocked"
     elif scenario not in ("blindpass", "blindrepair"):
         command = re.search(r"^git --no-pager diff .*", prompt, re.M)[0]
@@ -153,6 +153,8 @@ else:
     if scenario == "mutate":
         Path("file").write_text("sneaky")
     evidence = "counterexample returned 1" if decision == "repair" else "checked"
+    if scenario == "empty":
+        evidence = "sandbox startup failed before command event"
 if scenario != "incomplete":
     print(json.dumps(dict(type="turn.completed", usage=dict(
         input_tokens=103, cached_input_tokens=80, output_tokens=7))))
@@ -221,10 +223,28 @@ class Workflow(Repository):
             with self.subTest(scenario=scenario):
                 task = self.task(scenario, simple=True, name=scenario)
                 self.assertEqual(task["state"], "blocked")
-                self.assertIn("again issued no commands", task["detail"])
+                self.assertIn("no command events after review retry", task["detail"])
+                if scenario == "empty":
+                    self.assertIn("sandbox startup failed", task["detail"])
                 self.assertEqual(task["round"], 1)
                 self.assertNotIn("reviewed", task)
                 self.assertEqual(self.queue.metrics()[scenario]["actions"]["review"], 2)
+
+    def test_silent_command_failure_keeps_decision_unverified(self):
+        log = self.root / "no-events.jsonl"
+        log.write_text('\n'.join(json.dumps(event) for event in [
+            {"type": "thread.started", "thread_id": "test"},
+            {"type": "turn.started"},
+            {"type": "item.completed", "item": {"type": "agent_message",
+                                               "text": "diff --git a/file b/file"}},
+            {"type": "turn.completed", "usage": {"input_tokens": 112, "cached_input_tokens": 8,
+                                                 "output_tokens": 22, "reasoning_output_tokens": 0}},
+        ]))
+        summary = eng.events.summarize(log, "git diff")
+        self.assertTrue(summary["completed"])
+        self.assertFalse(summary["command_event"])
+        self.assertFalse(summary["inspected"])
+        self.assertEqual(summary["usage"]["input_tokens"], 112)
 
     def test_unverified_review_events_stop_without_automatic_retry(self):
         for scenario in ("unrelated", "stale", "failed", "emptydiff", "incomplete", "malformed",

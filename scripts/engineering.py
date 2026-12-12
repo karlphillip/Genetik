@@ -194,6 +194,9 @@ edited with a summary or blocked with a precise reason. Diagnostic data follows.
     return result
 
 
+EMPTY_SUITE = re.compile(rb"^\s*(no tests were found|ran 0 tests\b|collected 0 items\b)", re.I)
+
+
 def verify(task, directory):
     code = execute(task["path"], ["git", "diff", "--check", task["base"], task["head"]],
                    directory / "diff.log", remaining(task))
@@ -219,8 +222,9 @@ def verify(task, directory):
         identity(task)
         if code:
             return f"{args} returned {code}: {tail(log)}"
-        if re.search(r"(?im)^\s*(no tests were found|ran 0 tests\b|collected 0 items\b)", tail(log)):
-            return f"{args} executed no tests"
+        with log.open("rb") as stream:
+            if any(EMPTY_SUITE.match(line) for line in stream):
+                return f"{args} executed no tests"
     return None
 
 

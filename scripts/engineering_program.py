@@ -1,5 +1,6 @@
 """One explicit batch of prequalified program slots. No discovery, freeze or retry."""
 
+import hashlib
 from pathlib import Path
 
 import research_execution as gate
@@ -43,7 +44,8 @@ def advance(task):
     if (receipt["run_id"] != slot or receipt["status"] != "completed"
             or receipt["protocol_sha256"] != digest
             or after["receipts"][:-1] != before["receipts"]
-            or not after["receipts"] or after["receipts"][-1]["run_id"] != slot):
+            or not after["receipts"] or after["receipts"][-1]["run_id"] != slot
+            or after["receipts"][-1]["receipt_sha256"] != hashlib.sha256(gate.canonical_json(receipt)).hexdigest()):
         raise ValueError("inconsistent receipt after dispatch; manual reconciliation required")
     task["remaining"] = requested[1:]
     task["verified"] = after

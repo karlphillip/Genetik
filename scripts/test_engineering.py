@@ -188,6 +188,13 @@ class Workflow(Repository):
         self.assertEqual(task["state"], "blocked")
         self.assertIn("no tests", task["detail"])
 
+    def test_empty_suite_before_long_diagnostics(self):
+        check = "print('Ran 0 tests in 0s'); print('x' * 8192)"
+        self.spec.update(checks=[[sys.executable, "-c", check]], rounds=1)
+        task = self.task()
+        self.assertEqual(task["state"], "blocked")
+        self.assertIn("no tests", task["detail"])
+
     def test_pause_resume_and_interruption(self):
         paused = self.queue.add("hold", self.spec, paused=True)
         self.assertIsNone(self.queue.run())
@@ -330,7 +337,9 @@ class Program(Repository):
         self.verified = dict(protocol_sha256=self.digest, status="valid", receipts=[])
         self.config = dict(pipeline_descriptor={"stages": {}}, runs=[
             dict(run_id="a", phase_id="campaign"), dict(run_id="b", phase_id="verification")])
+        self.canonical_json = program.gate.canonical_json
         self.gate = patch.object(program, "gate").start()
+        self.gate.canonical_json = self.canonical_json
         self.addCleanup(patch.stopall)
         self.gate.read_frozen_program.return_value = (dict(source_commit=self.base), self.config, self.digest)
         self.gate.verify_program.side_effect = lambda _: copy.deepcopy(self.verified)
@@ -341,7 +350,9 @@ class Program(Repository):
     def test_ledger_verified_after_each_slot(self):
         def run(directory, slot):
             receipt = dict(run_id=slot, status="completed", protocol_sha256=self.digest)
-            self.verified["receipts"].append(receipt)
+            self.verified["receipts"].append(dict(
+                run_id=slot, status="completed",
+                receipt_sha256=hashlib.sha256(self.canonical_json(receipt)).hexdigest()))
             return receipt
         self.gate.run_program.side_effect = run
         self.plan(["a", "b"])
@@ -358,6 +369,17 @@ class Program(Repository):
         self.assertEqual(task["state"], "blocked")
         with self.assertRaises(ValueError):
             self.queue.control(task, "retry")
+        self.gate.run_program.assert_called_once()
+
+    def test_wrong_receipt_for_same_slot_stops_dispatch(self):
+        def run(directory, slot):
+            self.verified["receipts"].append(dict(
+                run_id=slot, status="completed", receipt_sha256="0" * 64))
+            return dict(run_id=slot, status="completed", protocol_sha256=self.digest)
+        self.gate.run_program.side_effect = run
+        self.plan(["a", "b"])
+        task = self.queue.run()
+        self.assertEqual(task["state"], "blocked")
         self.gate.run_program.assert_called_once()
 
     def test_only_exact_approved_slots(self):

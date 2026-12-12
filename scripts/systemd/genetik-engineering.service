@@ -1,0 +1,12 @@
+[Unit]
+Description=Advance the trusted local Genetik engineering queue
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/workspaces/Genetik
+Environment=PATH=%h/.local/bin:%h/workspaces/.tools/bin:/usr/local/bin:/usr/bin:/bin
+Environment=GIT_TERMINAL_PROMPT=0 GH_PROMPT_DISABLED=1 PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 -B scripts/engineering.py run
+UMask=0077
+KillMode=control-group
+TimeoutStartSec=infinity

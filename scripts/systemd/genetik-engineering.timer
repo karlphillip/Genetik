@@ -1,0 +1,11 @@
+[Unit]
+Description=Poll the Genetik engineering queue after each completed invocation
+
+[Timer]
+OnStartupSec=1min
+OnUnitInactiveSec=2min
+AccuracySec=15s
+Unit=genetik-engineering.service
+
+[Install]
+WantedBy=timers.target

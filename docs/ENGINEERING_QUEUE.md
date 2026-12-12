@@ -75,8 +75,11 @@ output. Retain them locally and check disk usage.
    Include focused reproducers, required sanitizer, package or compatibility
    gates in the task as applicable. A green local run covers only those checks.
 4. A fresh read-only Codex invocation reviews the base-to-head diff without
-   receiving the developer's self-assessment. This provides a separate context,
-   not human approval or a guarantee of independence between model errors.
+   receiving the developer's self-assessment. The coordinator checks the CLI
+   event log for a successful standalone diff using the full base and head
+   hashes before accepting a pass or repair. This establishes that the command
+   produced a patch. Human approval and any task-specific audit still require
+   separate evidence.
    Findings and test failures return to development. Repeated failures,
    identical source trees, missing output, budget exhaustion and changed main
    stop progress. Every change needs fresh checks and review.
@@ -104,6 +107,46 @@ gates, uses a normal merge with a head guard and verifies the merged tree and
 ancestry on fetched main. Keep branch protection enabled. The queue retains
 worktrees, branches and evidence for the existing verified cleanup procedure.
 
+## Recovering a review or repair
+
+A completed reviewer turn with a valid decision and **zero command events**
+gets one automatic read-only retry per candidate. This uses the same cumulative
+time allowance and no developer round. A second empty review, malformed log,
+CLI failure or missing proof of the requested diff stops progress. A blocked
+decision with a recorded command stays blocked. Some sandbox startup failures
+can prevent the CLI from emitting a command event even when inspection was
+requested. The absence of events alone cannot identify the cause. Inspect the step's
+`codex.jsonl`, `codex.stderr`, `decision.json` and `activity.json` as available.
+Never infer that a command was denied from a model message alone.
+
+When upgrading, verify the CLI event format in a disposable task before
+enabling unattended work. Confirm the review log shows a completed
+`command_execution` with exit code zero, a patch in `aggregated_output`,
+the requested standalone command and a completed turn. The activity summary
+should have `inspected: true`. The two supported forms are the literal Git
+command and a shell wrapper such as `/bin/bash -lc '...'`. Older decisions
+are left untouched. For a required archive audit, also check its actual command
+and exit status in the review log.
+
+If a new local check or independent review requests a repair on the last
+developer round, `status` records `pending_repair` with that exact head.
+Inspect the finding and remaining time. After explicit approval for extra
+developer rounds on that commit, a trusted operator can run
+
+```sh
+python3 -B scripts/engineering.py continue-repair consumer-docs \
+  --head "$BLOCKED_SHA" --rounds 1 "Correct the missing reproduction step"
+```
+
+This records the grant in history and makes the same task runnable on the
+next wake. The command keeps elapsed charges, previous failures, branch,
+published PR and scope. It rejects a stale head, dirty checkout, changed
+main, moved published branch, missing pending finding or exhausted time.
+Round grants do not apply to historical blocks without this marker, repeated
+findings, ambiguous publication, or scientific programs. Ordinary `retry`
+cannot discard a pending repair. The next commit must pass fresh checks and
+review and receive its own publication approval.
+
 ## Bounds and restart behavior
 
 The example shows the default limits. Rounds count developer invocations.
@@ -113,6 +156,10 @@ deadline is enforced for Codex and checks. Git and GitHub calls have separate
 allowance. This is not a token or financial cap. Polls are per published
 revision. Metrics summarize action counts, elapsed seconds, repair transitions
 and intervention states. Review the event history for the cause of each stop.
+For new CLI invocations, `metrics` also reports command and inspection counts
+and developer/reviewer token totals from completed turns. Cached tokens are a
+subset of input. `missing_usage` counts logged invocations without usable token
+data. Interrupted processes may have no summary and totals may be incomplete.
 
 A repository-wide advisory lock excludes a second writer. Status and history
 remain readable. Pause between invocations with `pause ID`. A timer cannot

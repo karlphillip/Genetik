@@ -2,6 +2,7 @@
 """Persistent, single-worker development queue for trusted local Genetik tasks."""
 
 import argparse
+from contextlib import ExitStack
 import fcntl
 import json
 import os
@@ -16,6 +17,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 import branch_audit
 import check_evidence
+import engineering_events as events
 import engineering_hosted as hosted
 
 ACTIVE = {"queued", "develop", "verify", "review", "ci", "program"}
@@ -116,9 +118,12 @@ def commit_edits(task):
 
 def execute(cwd, argv, logfile, timeout, prompt=None):
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", GIT_TERMINAL_PROMPT="0", GH_PROMPT_DISABLED="1")
-    with logfile.open("xb") as log:
+    with ExitStack() as stack:
+        log = stack.enter_context(logfile.open("xb"))
+        stderr = (stack.enter_context(logfile.with_suffix(".stderr").open("xb"))
+                  if prompt is not None else subprocess.STDOUT)
         proc = subprocess.Popen(argv, cwd=cwd, env=env, stdin=subprocess.PIPE, stdout=log,
-                                stderr=subprocess.STDOUT, start_new_session=True)
+                                stderr=stderr, start_new_session=True)
         try:
             proc.communicate(prompt.encode() if prompt else b"", timeout=timeout)
         except BaseException:
@@ -164,7 +169,13 @@ Base {task['base']}, candidate {task['head']}.
 Local assignment: {json.dumps(contract)}
 """
     if reviewer:
-        prompt += """Independently review git diff BASE HEAD using the exact hashes above.
+        if task.get("inspection_retry") == task["head"]:
+            prompt += ("The prior review log had no command events. Read-only inspection is "
+                       "permitted. Attempt the command below and report any actual error.\n")
+        prompt += f"""Run this exact standalone shell command, without chaining, pipes or redirection:
+{events.diff_command(task)}
+Independently inspect the resulting patch and relevant files. Use additional read-only
+commands for verification. A pass or repair requires a successful diff event.
 Challenge the acceptance criteria, tests, scope, numerical semantics, replay,
 compatibility and performance claims. Give specific file locations and reproducible
 counterexamples for repair. Mark incompatible or uncertain changes compatible=false.
@@ -182,13 +193,24 @@ edited with a summary or blocked with a precise reason. Diagnostic data follows.
             "read-only" if reviewer else "workspace-write",
             "--output-schema", str(schema_path), "--output-last-message", str(output), "-"]
     code = execute(task["path"], args, log, remaining(task), prompt)
+    activity = events.record(task, directory, reviewer)
     if code:
-        raise ValueError(f"Codex exit {code}; see {log}")
+        raise ValueError(f"Codex exit {code}; see {log} and {log.with_suffix('.stderr')}")
     result = json.loads(output.read_text())
     if (not isinstance(result, dict) or set(result) != set(schema["required"])
             or result["decision"] not in choices or type(result["compatible"]) is not bool
             or not isinstance(result["evidence"], str) or not result["evidence"].strip()):
         raise ValueError("invalid agent decision")
+    if reviewer:
+        if not activity["completed"] or activity["malformed"]:
+            raise ValueError(f"incomplete or invalid reviewer event stream; see {log}")
+        if not activity["command_event"]:
+            if task.get("inspection_retry") == task["head"]:
+                raise ValueError(f"no command events after review retry; see {log}; "
+                                 f"reviewer reported: {result['evidence'][:1000]}")
+            return None
+        if result["decision"] != "blocked" and not activity["inspected"]:
+            raise ValueError(f"missing successful base-to-head diff; see {log}")
     if result["decision"] == "blocked":
         raise ValueError(result["evidence"])
     return result
@@ -230,8 +252,11 @@ def verify(task, directory):
 
 def repair(task, detail):
     task["feedback"] = detail
-    if detail in task["failures"] or task["round"] >= task["spec"]["rounds"]:
-        raise ValueError("repeated finding or round limit: " + detail)
+    if detail in task["failures"]:
+        raise ValueError("repeated finding: " + detail)
+    if task["round"] >= task["spec"]["rounds"]:
+        task["pending_repair"] = task["head"]
+        raise ValueError("round limit: " + detail)
     task["failures"].append(detail)
     return "develop", detail
 
@@ -301,6 +326,10 @@ def advance(task, root, directory, state):
             raise ValueError("tests are stale")
         result = agent(task, directory, True)
         identity(task)
+        if result is None:
+            remaining(task)
+            task["inspection_retry"] = task["head"]
+            return "review", "no command events recorded; retry read-only review once"
         if result["decision"] == "repair":
             return repair(task, result["evidence"])
         task.update(reviewed=task["head"], compatible=result["compatible"])
@@ -425,6 +454,9 @@ class Queue:
                 stats["repairs"] += 1
             elif state in {"blocked", "interrupted", "review_required", "ci_failure"}:
                 stats["interventions"] += 1
+        for task in self.tasks():
+            if "activity" in task and task["id"] in result:
+                result[task["id"]]["activity"] = task["activity"]
         return result
 
     def run(self, name=None):
@@ -464,6 +496,29 @@ class Queue:
             state, detail = "interrupted", f"inspect GitHub before retrying {action}: {error}"
         self.save(task, state, detail, time.time() - task["started"])
 
+    def continue_repair(self, task, head, rounds, reason):
+        """Authorize new developer rounds only for a recorded, unhandled finding."""
+        if (task["state"] != "blocked" or task.get("action") not in {"review", "verify"}
+                or not head or head != task.get("pending_repair") or head != task["head"]
+                or task["round"] != task["spec"]["rounds"]):
+            raise ValueError("requires exact blocked head with a pending round-limit repair")
+        if type(rounds) is not int or rounds <= 0 or not reason.strip():
+            raise ValueError("provide positive extra rounds and a reason")
+        if task["seconds"] >= task["spec"]["minutes"] * 60:
+            raise ValueError("no local engineering time left")
+        identity(task)
+        if fetch(self.root) != task["base"]:
+            raise ValueError("main advanced; requalify against a fresh base")
+        if task.get("published"):
+            ref = "refs/heads/" + task["branch"]
+            if git(self.root, "ls-remote", "--heads", "origin", ref) != task["published"] + "\t" + ref:
+                raise ValueError("published branch changed")
+        task["spec"]["rounds"] += rounds
+        task["failures"].append(task["feedback"])
+        task["feedback"] += "\nOperator context: " + reason
+        del task["pending_repair"]
+        self.save(task, "develop", f"operator granted {rounds} extra rounds for {head}: {reason}")
+
     def control(self, task, action, reason=None):
         state = task["state"]
         if action == "pause" and state in ACTIVE:
@@ -480,6 +535,8 @@ class Queue:
             task["feedback"] = reason
             self.save(task, "develop", reason)
         elif action == "retry" and state in {"blocked", "interrupted"}:
+            if task.get("pending_repair"):
+                raise ValueError("pending finding needs explicit continue-repair approval")
             if task["action"] not in {"verify", "review", "develop", "ci"}:
                 raise ValueError("unsafe replay; reconcile manually")
             identity(task)
@@ -492,15 +549,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     for action in ("add", "run", "status", "history", "pause", "resume", "revise", "retry",
-                   "publish", "recheck", "merge"):
+                   "publish", "recheck", "merge", "continue-repair"):
         sp = commands.add_parser(action)
         sp.add_argument("id", nargs="?" if action in ("status", "run") else None)
         if action == "add":
             sp.add_argument("spec", type=Path)
             sp.add_argument("--paused", action="store_true")
-        if action == "revise":
+        if action in {"revise", "continue-repair"}:
             sp.add_argument("reason")
-        if action in {"publish", "merge"}:
+        if action == "continue-repair":
+            sp.add_argument("--rounds", required=True, type=int)
+        if action in {"publish", "merge", "continue-repair"}:
             sp.add_argument("--head", required=True)
     commands.add_parser("metrics")
     program = commands.add_parser("program", help="authorize ordered slots of a qualified frozen protocol")
@@ -526,7 +585,10 @@ def main():
             print(json.dumps(queue.load(args.id) if args.id else queue.tasks(), indent=2))
             return 0
         with (queue.home / "lock").open("a") as lock:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                parser.error("another coordinator holds the queue lock; no action taken")
             queue.recover()
             if args.action == "add":
                 task = queue.add(args.id, json.loads(args.spec.read_text()), args.paused)
@@ -538,6 +600,8 @@ def main():
                 task = queue.load(args.id)
                 if args.action in {"publish", "merge"}:
                     queue.approval(task, args.action, args.head)
+                elif args.action == "continue-repair":
+                    queue.continue_repair(task, args.head, args.rounds, args.reason)
                 else:
                     queue.control(task, args.action, getattr(args, "reason", None))
             if task:

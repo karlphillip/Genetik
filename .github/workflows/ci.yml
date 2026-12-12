@@ -2,6 +2,11 @@ name: C++ contracts and installed package
 on:
   push:
   pull_request:
+# Keep source-head and prospective-merge qualification distinct.
+# Only supersede older checks of the same PR or development branch.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ (github.ref == 'refs/heads/main' || github.ref_type == 'tag') && github.run_id || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || (github.ref_type == 'branch' && github.ref != 'refs/heads/main') }}
 permissions:
   contents: read
 jobs:
@@ -13,6 +18,19 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Exercise development queue and committed evidence
+        timeout-minutes: 5
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BASE: ${{ github.event.before }}
+        run: |
+          python3 -B scripts/test_branch_lifecycle.py
+          python3 -B scripts/test_engineering.py
+          base="${PR_BASE:-$PUSH_BASE}"
+          if [[ -z "$base" || "$base" =~ ^0+$ ]] || ! git cat-file -e "$base^{commit}"; then
+            base="$(git merge-base origin/main HEAD)"
+          fi
+          python3 -B scripts/check_evidence.py --base "$base"
       - name: Install pinned LLVM quality tools
         run: |
           sudo apt-get update

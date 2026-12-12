@@ -1,5 +1,9 @@
 # Reviewing Genetik changes
 
+The optional [engineering queue](ENGINEERING_QUEUE.md) runs local checks and
+separate developer and reviewer sessions, records progress across interruptions,
+and monitors approved pull requests. The existing authorization rules apply.
+
 Choose checks according to what could make the claim false. A documentation
 correction, an operator change and a ledger migration need different evidence.
 

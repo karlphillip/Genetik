@@ -28,8 +28,7 @@ def run(repo: Path, *args: str) -> str:
 def commit(repo: Path, name: str, content: str) -> str:
     (repo / name).write_text(content, encoding="utf-8")
     run(repo, "add", name)
-    run(repo, "-c", "user.name=Branch Test", "-c", "user.email=branch-test@example.invalid",
-        "commit", "-m", f"change {name}")
+    run(repo, "commit", "-m", f"change {name}")
     return run(repo, "rev-parse", "HEAD")
 
 
@@ -40,6 +39,9 @@ class BranchLifecycleTests(unittest.TestCase):
         self.repo = self.root / "repo"
         self.repo.mkdir()
         run(self.repo, "init", "-b", "main")
+        # A non-fast-forward merge creates a commit too, even on a bare CI host.
+        run(self.repo, "config", "--local", "user.name", "Branch Test")
+        run(self.repo, "config", "--local", "user.email", "branch-test@example.invalid")
         self.base = commit(self.repo, "base.txt", "base\n")
         run(self.repo, "branch", "--set-upstream-to", "main", "main")
         run(self.repo, "update-ref", "refs/remotes/origin/main", self.base)
@@ -97,8 +99,7 @@ class BranchLifecycleTests(unittest.TestCase):
         run(self.repo, "checkout", "main")
         (self.repo / "feature.txt").write_text("feature\n", encoding="utf-8")
         run(self.repo, "add", "feature.txt")
-        run(self.repo, "-c", "user.name=Branch Test", "-c", "user.email=branch-test@example.invalid",
-            "commit", "-m", "squash feature")
+        run(self.repo, "commit", "-m", "squash feature")
         run(self.repo, "update-ref", "refs/remotes/origin/main", "HEAD")
         self.assertEqual(run(self.repo, "rev-parse", "HEAD^{tree}"), feature_tree)
         self.assertNotEqual(run(self.repo, "rev-parse", "HEAD"), feature_sha)

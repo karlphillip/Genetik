@@ -4351,10 +4351,47 @@ def _smoke_correction_remaining_fits(successor: dict, config: dict, state: dict,
     if (cpu_reservation > limits["max_total_cpu_seconds"]
             or wall_reservation > limits["max_total_wall_seconds"]):
         raise GateError("corrected remaining run reservations exceed the frozen protocol totals")
+    if allocation_amendment is not None:
+        _verify_stage_b_phase_run_reservations(successor, limits)
     if deadline_monotonic_ns is not None:
         remaining_wall = (deadline_monotonic_ns - time.monotonic_ns()) / 1_000_000_000.0
         if remaining_wall <= 0 or wall_reservation > remaining_wall:
             raise GateError("corrected run reservations cannot fit before the original monotonic deadline")
+
+
+def _verify_stage_b_phase_run_reservations(successor: dict, limits: dict) -> None:
+    """Reconcile the reviewed Stage B four-stage reservations to every gated run."""
+    envelope = successor.get("study", {}).get("resource_envelope", {})
+    phase_cpu = envelope.get("phase_reserved_cpu_seconds", [])
+    phase_wall = envelope.get("phase_reserved_wall_seconds", [])
+    if len(phase_cpu) != 4 or len(phase_wall) != 4:
+        raise GateError("Stage B phase reservation vectors must contain exactly four phases")
+    phase_methods = (
+        {"build", "smoke"},
+        {"neutral-full", "neutral-count", "neutral-off"},
+        {"throughput-o0", "throughput-o2", "profile-o2"},
+    )
+    phase_cpu_runs = [0.0, 0.0, 0.0, 0.0]
+    phase_wall_runs = [0.0, 0.0, 0.0, 0.0]
+    for run in successor.get("runs", []):
+        method = run.get("method")
+        phase_index = next((index for index, methods in enumerate(phase_methods)
+                            if method in methods), None)
+        if phase_index is None:
+            raise GateError(f"Stage B run method has no reserved phase: {method!r}")
+        phase_cpu_runs[phase_index] += (
+            float(run.get("max_cpu_seconds", limits["max_cpu_seconds"]))
+            + float(run.get("max_supervisor_cpu_seconds", BOUNDED_SUPERVISOR_CPU_ALLOWANCE_SECONDS)))
+        phase_wall_runs[phase_index] += (
+            float(run.get("max_wall_seconds", limits["max_wall_seconds"]))
+            + BOUNDED_SUPERVISOR_WALL_ALLOWANCE_SECONDS)
+    phase_cpu_runs[0] += float(envelope.get("pipeline_preflight_cpu_seconds", 0))
+    phase_wall_runs[0] += float(envelope.get("pipeline_preflight_wall_seconds", 0))
+    phase_cpu_runs[3] += float(envelope.get("analysis_and_reporting_cpu_seconds", 0))
+    phase_wall_runs[3] += float(envelope.get("analysis_and_reporting_wall_seconds", 0))
+    if (any(actual > float(reserved) for actual, reserved in zip(phase_cpu_runs, phase_cpu))
+            or any(actual > float(reserved) for actual, reserved in zip(phase_wall_runs, phase_wall))):
+        raise GateError("Stage B run, supervisor, preflight, or reporting reservations exceed a phase reservation")
 
 
 def recover_smoke_correction(predecessor_directory: Path, source: Path,

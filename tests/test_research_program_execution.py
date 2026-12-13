@@ -1913,12 +1913,15 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
         predecessor = self.protocol(invocation_cap=invocation_cap,
                                     total_cpu=total_cpu, total_wall=total_wall)
         if allocation:
+            predecessor["runs"][2]["method"] = "neutral-full"
             for index in range(3, 20):
                 predecessor["runs"].append({
                     "run_id": f"measure-{index:02d}", "phase_id": "campaign", "method": "profile",
                     "stdin_artifact": None, "seed": 7101, "args": ["measure"],
                     "max_cpu_seconds": 1, "max_wall_seconds": 1,
                 })
+                predecessor["runs"][-1]["method"] = (
+                    "neutral-full", "throughput-o0", "profile-o2")[(index - 3) % 3]
             predecessor["phase_plan"][1]["run_ids"] = [r["run_id"] for r in predecessor["runs"][2:]]
             predecessor["limits"]["max_invocations"] = 20
             predecessor["program_budget"].update(max_new_cpu_seconds=1800.0, max_new_wall_seconds=2400.0)
@@ -2064,6 +2067,38 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
             args.append("--dry-run")
             args.extend(("--ledger-snapshot", str(snapshot)))
         return self.command(*args)
+
+    def test_stage_b_phase_reservations_cover_run_and_pipeline_envelopes(self):
+        import research_execution as gate
+
+        runs = [{"method": "build", "max_cpu_seconds": 220, "max_wall_seconds": 260},
+                {"method": "smoke", "max_cpu_seconds": 60, "max_wall_seconds": 80}]
+        runs.extend({"method": f"neutral-{mode}", "max_cpu_seconds": 25, "max_wall_seconds": 40}
+                    for _ in range(3) for mode in ("full", "count", "off"))
+        runs.extend({"method": f"throughput-{arm}", "max_cpu_seconds": 50, "max_wall_seconds": 75}
+                    for _ in range(3) for arm in ("o0", "o2"))
+        runs.extend({"method": "profile-o2", "max_cpu_seconds": 80, "max_wall_seconds": 120}
+                    for _ in range(3))
+        protocol = {"runs": runs, "study": {"resource_envelope": {
+            "phase_reserved_cpu_seconds": [338, 252, 567, 300],
+            "phase_reserved_wall_seconds": [418, 387, 837, 420],
+            "pipeline_preflight_cpu_seconds": 52,
+            "pipeline_preflight_wall_seconds": 72,
+            "analysis_and_reporting_cpu_seconds": 300,
+            "analysis_and_reporting_wall_seconds": 420,
+        }}}
+        gate._verify_stage_b_phase_run_reservations(
+            protocol, {"max_cpu_seconds": 220, "max_wall_seconds": 260})
+
+        protocol["study"]["resource_envelope"]["phase_reserved_cpu_seconds"] = [337, 253, 567, 300]
+        with self.assertRaisesRegex(gate.GateError, "phase reservation"):
+            gate._verify_stage_b_phase_run_reservations(
+                protocol, {"max_cpu_seconds": 220, "max_wall_seconds": 260})
+        protocol["study"]["resource_envelope"]["phase_reserved_cpu_seconds"] = [338, 252, 567, 300]
+        protocol["study"]["resource_envelope"]["phase_reserved_wall_seconds"] = [417, 388, 837, 420]
+        with self.assertRaisesRegex(gate.GateError, "phase reservation"):
+            gate._verify_stage_b_phase_run_reservations(
+                protocol, {"max_cpu_seconds": 220, "max_wall_seconds": 260})
 
     def test_amended_stage_b_allocation_dry_run_and_append_only_activation(self):
         import research_execution

@@ -2366,7 +2366,8 @@ def _read_process_ledger_events(directory: Path) -> list[dict]:
     successor = json.loads(successor_path.read_text()) if successor_path.exists() else None
     if successor is not None:
         claimed = successor.pop("event_sha256", None)
-        if (successor.get("event") not in {"protocol_successor_authorized", "charged_preflight_admitted"}
+        if (successor.get("event") not in {"protocol_successor_authorized", "charged_preflight_admitted",
+                                             "post_smoke_correction_authorized"}
                 or claimed != sha256_bytes(compact_json(successor))):
             raise GateError("protocol-successor record checksum/type is invalid")
         successor["event_sha256"] = claimed
@@ -2403,6 +2404,25 @@ def _active_protocol_sha256(events: list[dict]) -> str:
         raise GateError("bounded-process ledger has no creation event")
     genesis = events[0].get("frozen_protocol_sha256")
     _require_sha256(genesis, "ledger creation protocol SHA256")
+    recoveries = [event for event in events if event.get("event") == "post_smoke_correction_authorized"]
+    if recoveries:
+        if len(recoveries) != 1 or any(event.get("event") in {
+                "protocol_successor_authorized", "charged_preflight_admitted",
+                "successor_campaign_admitted"} for event in events):
+            raise GateError("bounded-process ledger permits only one smoke-correction successor")
+        recovery = recoveries[0]
+        position = events.index(recovery)
+        if (recovery.get("event_index") != position
+                or recovery.get("previous_hash") != events[position - 1].get("event_sha256")
+                or recovery.get("predecessor_protocol_sha256") != genesis
+                or recovery.get("program_id") != events[0].get("program_id")
+                or recovery.get("correction_attempt") != 1):
+            raise GateError("smoke-correction successor is not the unique terminal append")
+        _require_sha256(recovery.get("successor_protocol_sha256"), "corrected protocol SHA256")
+        for later in events[position + 1:]:
+            if later.get("protocol_sha256") != recovery["successor_protocol_sha256"]:
+                raise GateError("post-correction ledger events are not exclusive to the active successor")
+        return recovery["successor_protocol_sha256"]
     successors = [event for event in events if event.get("event") == "protocol_successor_authorized"]
     charged = [event for event in events if event.get("event") == "charged_preflight_admitted"]
     if charged:
@@ -2498,6 +2518,24 @@ def _verify_process_ledger(directory: Path, state: dict, expected_protocol_sha25
     if events[0].get("event") != "created" or any(events[0].get(k) != v for k, v in creation_identity.items()):
         raise GateError("bounded-process ledger creation event mismatch")
     successor_events = [event for event in events if event.get("event") == "protocol_successor_authorized"]
+    smoke_corrections = [event for event in events
+                         if event.get("event") == "post_smoke_correction_authorized"]
+    if smoke_corrections:
+        if len(smoke_corrections) != 1:
+            raise GateError("smoke-correction activation is not one-shot")
+        correction = smoke_corrections[0]
+        for field in ("correction_spec_sha256", "authorization_sha256",
+                      "review_decision_sha256", "compatibility_sha256",
+                      "predecessor_ledger_head"):
+            _require_sha256(correction.get(field), f"smoke-correction {field}")
+        if (correction.get("correction_attempt") != 1
+                or correction.get("predecessor_protocol_sha256") != genesis_sha
+                or correction.get("program_id") != state.get("program_id")
+                or type(correction.get("deadline_monotonic_ns")) is not int
+                or correction["deadline_monotonic_ns"] <= 0
+                or not isinstance(correction.get("deadline_boot_id"), str)
+                or not correction["deadline_boot_id"]):
+            raise GateError("smoke-correction activation identity is invalid")
     if successor_events:
         successor = successor_events[0]
         auth = next((event for event in events[:3] if event.get("event") == "amendment_authorized"), None)
@@ -3682,6 +3720,11 @@ def _reconcile_active_protocol(directory: Path, config: dict, digest: str) -> No
     ledger = config["ledger_dir"]
     state_path = ledger / "process-budget.json"
     successor_path = ledger / "protocol-successor.json"
+    if successor_path.exists():
+        saved = json.loads(successor_path.read_bytes())
+        if saved.get("event") == "post_smoke_correction_authorized":
+            _reconcile_smoke_correction_active(directory, config, digest, saved)
+            return
     if "successor_campaign_admission" in config["protocol"]:
         policy = _successor_policy()
         if config["protocol"]["successor_campaign_admission"].get("proposal_sha256") != policy["proposal_sha256"]:
@@ -3938,6 +3981,446 @@ def successor_program_protocol(predecessor_directory: Path, source: Path,
     return successor_sha
 
 
+_SMOKE_SOFTWARE_ARTIFACT_ROLES = {
+    "admission-tool", "execution-gate", "pipeline-dependency", "source",
+    "executable", "profile-source", "build-manifest", "preflight-code",
+}
+_SMOKE_QUALIFICATION_ROLES = {
+    "admission_preflight_spec", "admission_preflight_receipt",
+    "preflight-spec", "preflight-receipt",
+}
+
+
+def _smoke_recovery_projection(protocol: dict, replacements: dict[str, str]) -> dict:
+    """Return the immutable scientific/resource portion of a corrected protocol."""
+    value = copy.deepcopy(protocol)
+    value.pop("source_commit", None)
+    for collection in ("artifacts", "frozen_artifacts"):
+        rows = value.get(collection)
+        if isinstance(rows, list):
+            projected = []
+            for row in rows:
+                role = row.get("role")
+                if role in _SMOKE_SOFTWARE_ARTIFACT_ROLES | _SMOKE_QUALIFICATION_ROLES:
+                    continue
+                else:
+                    projected.append(row)
+            value[collection] = projected
+    command = value.get("command")
+    if isinstance(command, dict):
+        for field in ("executable", "sha256", "version", "runtime_files"):
+            command.pop(field, None)
+    for key in ("pipeline_identity",):
+        if key in value:
+            value[key] = {name: "declared-correction" for name in value[key]}
+    study = value.get("study")
+    if isinstance(study, dict):
+        for field in ("source_commit", "profile_source_sha256", "translation_unit",
+                      "translation_dependencies_by_arm", "expected_binaries"):
+            study.pop(field, None)
+
+    def normalize_run(run: dict) -> dict:
+        run = copy.deepcopy(run)
+        run_id = run.get("run_id")
+        reverse = {new: old for old, new in replacements.items()}
+        run["run_id"] = reverse.get(run_id, run_id)
+        args = run.get("args")
+        if isinstance(args, list) and len(args) > 1 and args[0] in {"build", "run"}:
+            args[1] = "declared-source-revision"
+            if args[0] == "build":
+                args = list(args)
+                for index in range(2, len(args)):
+                    args[index] = "declared-executable-identity"
+                run["args"] = args
+        return run
+
+    for field in ("runs", "run_matrix"):
+        if isinstance(value.get(field), list):
+            value[field] = [normalize_run(run) for run in value[field]]
+    if isinstance(value.get("phase_plan"), list):
+        reverse = {new: old for old, new in replacements.items()}
+        for phase in value["phase_plan"]:
+            phase["run_ids"] = [reverse.get(run_id, run_id) for run_id in phase.get("run_ids", [])]
+    descriptor = value.get("pipeline_descriptor")
+    if isinstance(descriptor, dict):
+        for stage in descriptor.get("stages", {}).values():
+            stage.pop("executable_artifact", None)
+            stage.pop("runtime_artifacts", None)
+            stage["software_identity"] = "declared-correction"
+    return value
+
+
+def _json_leaf_hashes(value: object, prefix: str = "") -> dict[str, str]:
+    if isinstance(value, dict):
+        result = {}
+        for key in sorted(value):
+            escaped = str(key).replace("~", "~0").replace("/", "~1")
+            result.update(_json_leaf_hashes(value[key], f"{prefix}/{escaped}"))
+        return result
+    if isinstance(value, list):
+        result = {}
+        for index, item in enumerate(value):
+            result.update(_json_leaf_hashes(item, f"{prefix}/{index}"))
+        return result
+    return {prefix or "/": sha256_bytes(canonical_json(value))}
+
+
+def _smoke_protocol_changes(predecessor: dict, successor: dict) -> list[dict]:
+    before, after = _json_leaf_hashes(predecessor), _json_leaf_hashes(successor)
+    return [{"path": path, "before_sha256": before.get(path), "after_sha256": after.get(path)}
+            for path in sorted(set(before) | set(after)) if before.get(path) != after.get(path)]
+
+
+def _load_reviewed_smoke_correction(predecessor_dir: Path, predecessor: dict,
+                                    predecessor_sha: str, successor: dict,
+                                    successor_sha: str, correction_spec_path: Path,
+                                    authorization_path: Path,
+                                    review_path: Path) -> tuple[dict, dict, dict, str]:
+    spec = json.loads(correction_spec_path.read_bytes())
+    authorization = json.loads(authorization_path.read_bytes())
+    review = json.loads(review_path.read_bytes())
+    spec_sha, authorization_sha, review_sha = (
+        sha256_file(correction_spec_path), sha256_file(authorization_path), sha256_file(review_path))
+    required_spec = {"schema", "correction_id", "program_id", "predecessor_protocol_sha256",
+                     "successor_protocol_sha256", "predecessor_ledger_head",
+                     "premeasurement_phase_ids", "measurement_phase_ids",
+                     "replacement_run_ids", "failed_smoke_run_ids", "declared_changes",
+                     "preserved_science_sha256", "deadline_monotonic_ns", "deadline_boot_id"}
+    if not isinstance(spec, dict) or set(spec) != required_spec or spec.get("schema") != 1:
+        raise GateError("smoke-correction specification has missing or unexpected fields")
+    if (spec.get("program_id") != predecessor["program_budget"]["program_id"]
+            or spec.get("predecessor_protocol_sha256") != predecessor_sha
+            or spec.get("successor_protocol_sha256") != successor_sha):
+        raise GateError("smoke-correction specification is not bound to these frozen protocols")
+    if spec.get("premeasurement_phase_ids") != ["preflight"] or spec.get("measurement_phase_ids") != ["campaign"]:
+        raise GateError("smoke-correction is limited to the declared preflight-before-campaign phase boundary")
+    replacements = spec.get("replacement_run_ids")
+    if (not isinstance(replacements, dict) or not replacements
+            or len(set(replacements.values())) != len(replacements)
+            or any(not isinstance(old, str) or not isinstance(new, str) or old == new
+                   for old, new in replacements.items())):
+        raise GateError("smoke-correction run-ID replacement map is invalid")
+    predecessor_config = _validate_bounded_program(predecessor, allow_legacy_predecessor=True)
+    successor_config = _validate_bounded_program(successor)
+    if (predecessor_config["ledger_dir"] != successor_config["ledger_dir"]
+            or predecessor_config["program_id"] != successor_config["program_id"]
+            or predecessor["program_budget"] != successor["program_budget"]
+            or predecessor["limits"] != successor["limits"]
+            or predecessor.get("protocol_id") != successor.get("protocol_id")):
+        raise GateError("smoke-correction may not alter identity or any frozen resource ceiling")
+    if _smoke_recovery_projection(predecessor, replacements) != _smoke_recovery_projection(successor, replacements):
+        raise GateError("smoke-correction changes a protected scientific objective, input, seed, criterion, or resource")
+    changes = _smoke_protocol_changes(predecessor, successor)
+    if spec.get("declared_changes") != changes:
+        raise GateError("smoke-correction does not enumerate every exact protocol change")
+    compatibility = sha256_bytes(canonical_json({
+        "preserved_science": _smoke_recovery_projection(predecessor, replacements),
+        "declared_changes": changes,
+    }))
+    if spec.get("preserved_science_sha256") != sha256_bytes(
+            canonical_json(_smoke_recovery_projection(predecessor, replacements))):
+        raise GateError("smoke-correction preserved-science digest mismatch")
+
+    required_auth = {"schema", "authorization_id", "authorized", "program_id",
+                     "predecessor_protocol_sha256", "successor_protocol_sha256",
+                     "predecessor_ledger_head", "correction_spec_sha256",
+                     "max_correction_attempts", "deadline_monotonic_ns", "deadline_boot_id"}
+    if (not isinstance(authorization, dict) or set(authorization) != required_auth
+            or authorization.get("schema") != 1 or authorization.get("authorized") is not True
+            or authorization.get("max_correction_attempts") != 1
+            or authorization.get("program_id") != spec["program_id"]
+            or authorization.get("predecessor_protocol_sha256") != predecessor_sha
+            or authorization.get("successor_protocol_sha256") != successor_sha
+            or authorization.get("predecessor_ledger_head") != spec["predecessor_ledger_head"]
+            or authorization.get("deadline_monotonic_ns") != spec["deadline_monotonic_ns"]
+            or authorization.get("deadline_boot_id") != spec["deadline_boot_id"]
+            or authorization.get("correction_spec_sha256") != spec_sha):
+        raise GateError("explicit one-attempt operator authorization is missing or mismatched")
+    if (not isinstance(review, dict) or review.get("decision") != "ready"
+            or review.get("inspected") is not True
+            or review.get("candidate_protocol_sha256") != successor_sha
+            or review.get("correction_spec_sha256") != spec_sha
+            or not isinstance(review.get("commands"), list) or not review["commands"]
+            or not isinstance(review.get("review_log_path"), str)
+            or not isinstance(review.get("review_log_sha256"), str)):
+        raise GateError("independent review does not qualify the exact successor and correction specification")
+    _require_sha256(review["review_log_sha256"], "smoke-correction independent review log SHA256")
+    review_log = Path(review["review_log_path"])
+    if not review_log.is_file() or sha256_file(review_log) != review["review_log_sha256"]:
+        raise GateError("independent review event log is missing or hash-mismatched")
+    return spec, authorization, review, compatibility
+
+
+def _validate_smoke_correction_prefix(predecessor_directory: Path, predecessor: dict,
+                                      predecessor_sha: str, successor: dict, spec: dict,
+                                      state: dict, events: list[dict], *, enforce_deadline: bool = False) -> None:
+    if state.get("pending") is not None or state.get("active_coordinator_phase") is not None:
+        raise GateError("smoke-correction refuses pending invocations or active coordinator phases")
+    if state.get("terminal_status") is not None:
+        raise GateError("smoke-correction refuses a terminal resource/deadline state")
+    if state.get("overall_start_monotonic_ns") is not None:
+        raise GateError("smoke-correction refuses a started coordinator deadline")
+    deadline = spec.get("deadline_monotonic_ns")
+    boot_id = spec.get("deadline_boot_id")
+    if (type(deadline) is not int or deadline <= 0 or not isinstance(boot_id, str) or not boot_id):
+        raise GateError("smoke-correction requires the original prospective monotonic deadline")
+    if enforce_deadline and (boot_id != _kernel_boot_id() or time.monotonic_ns() >= deadline):
+        raise GateError("smoke-correction original deadline expired or cannot be verified")
+    run_by_id = {run["run_id"]: run for run in predecessor["runs"]}
+    reserved = [event for event in events if event.get("event") == "reserved"
+                and event.get("protocol_sha256") == predecessor_sha]
+    completed = [event for event in events if event.get("event") == "completed"
+                 and event.get("protocol_sha256") == predecessor_sha]
+    reserved_by_id = {event.get("run_id"): event for event in reserved}
+    completed_by_id = {event.get("run_id"): event for event in completed}
+    if len(reserved_by_id) != len(reserved) or set(reserved_by_id) != set(completed_by_id):
+        raise GateError("smoke-correction predecessor has duplicate, interrupted, or ambiguous reservations")
+    if not reserved:
+        raise GateError("smoke-correction requires an actually admitted failed premeasurement smoke")
+    failed_smokes = []
+    for run_id in reserved_by_id:
+        run = run_by_id.get(run_id)
+        if run is None or run.get("phase_id") != "preflight":
+            raise GateError("smoke-correction refuses any started measurement or out-of-phase invocation")
+        event = completed_by_id[run_id]
+        receipt_path = Path(event.get("receipt_path", ""))
+        if not receipt_path.is_file() or sha256_file(receipt_path) != event.get("receipt_sha256"):
+            raise GateError("smoke-correction predecessor receipt is missing or tampered")
+        receipt = json.loads(receipt_path.read_bytes())
+        if (receipt.get("run_id") != run_id or receipt.get("status") != event.get("status")
+                or receipt.get("protocol_sha256") != predecessor_sha):
+            raise GateError("smoke-correction predecessor receipt identity mismatch")
+        if event.get("status") != "completed":
+            if run.get("method") != "smoke":
+                raise GateError("smoke-correction cannot recover a failed build or non-smoke preflight")
+            failed_smokes.append(run_id)
+    if not failed_smokes or set(failed_smokes) != set(spec.get("failed_smoke_run_ids", failed_smokes)):
+        raise GateError("smoke-correction requires exact failed premeasurement smoke identities")
+    if set(spec["replacement_run_ids"]) != set(reserved_by_id):
+        raise GateError("every consumed premeasurement invocation needs a fresh successor run ID")
+    successor_runs = successor.get("runs", [])
+    successor_ids = {run.get("run_id") for run in successor_runs}
+    if any(run_id not in successor_ids for run_id in spec["replacement_run_ids"].values()):
+        raise GateError("replacement run IDs are absent from the corrected protocol")
+    successor_methods = {run.get("method") for run in successor_runs
+                         if run.get("phase_id") == "preflight"}
+    if not {"build", "smoke"}.issubset(successor_methods):
+        raise GateError("corrected software requires fresh bounded build and feasibility-smoke runs")
+    if (state.get("qualification_status") != "preflight_pending"
+            or any(event.get("event") in {"qualified", "program_started", "coordinator_phase_started"}
+                   for event in events)):
+        raise GateError("smoke-correction refuses previously qualified or deadline-started programs")
+    # Existing immutable result files without corresponding events are ambiguous evidence.
+    for run in predecessor["runs"]:
+        if run.get("phase_id") == "campaign":
+            result = predecessor_directory / "runs" / run["run_id"] / "receipt.json"
+            if result.exists():
+                raise GateError("smoke-correction found an unledgered measurement receipt")
+
+
+def _smoke_correction_remaining_fits(successor: dict, config: dict, state: dict,
+                                     deadline_monotonic_ns: int | None = None) -> None:
+    invocation_cap, cpu_cap, wall_cap = _process_budget_caps(state)
+    runs = config["runs"]
+    remaining_invocations = len(runs)
+    limits = config["limits"]
+    cpu_reservation = sum(float(run.get("max_cpu_seconds", limits["max_cpu_seconds"]))
+                          + float(run.get("max_supervisor_cpu_seconds", BOUNDED_SUPERVISOR_CPU_ALLOWANCE_SECONDS))
+                          for run in runs)
+    wall_reservation = sum(float(run.get("max_wall_seconds", limits["max_wall_seconds"]))
+                           + BOUNDED_SUPERVISOR_WALL_ALLOWANCE_SECONDS for run in runs)
+    if state["invocations_reserved"] + remaining_invocations > invocation_cap:
+        raise GateError("corrected full execution plan does not fit the remaining cumulative invocation ceiling")
+    if state["cpu_seconds_charged"] + cpu_reservation > cpu_cap:
+        raise GateError("corrected full execution plan does not fit remaining cumulative CPU allowance")
+    if state["wall_seconds_charged"] + wall_reservation > wall_cap:
+        raise GateError("corrected full execution plan does not fit remaining cumulative elapsed allowance")
+    if (cpu_reservation > limits["max_total_cpu_seconds"]
+            or wall_reservation > limits["max_total_wall_seconds"]):
+        raise GateError("corrected remaining run reservations exceed the frozen protocol totals")
+    if deadline_monotonic_ns is not None:
+        remaining_wall = (deadline_monotonic_ns - time.monotonic_ns()) / 1_000_000_000.0
+        if remaining_wall <= 0 or wall_reservation > remaining_wall:
+            raise GateError("corrected run reservations cannot fit before the original monotonic deadline")
+
+
+def recover_smoke_correction(predecessor_directory: Path, source: Path,
+                              destination: Path, correction_spec_path: Path,
+                              authorization_path: Path, review_path: Path) -> str:
+    """Append one reviewed software/configuration correction after a failed preflight smoke."""
+    predecessor, predecessor_sha = _read_frozen_program_unchecked(predecessor_directory)
+    predecessor_config = _validate_bounded_program(predecessor, allow_legacy_predecessor=True)
+    successor = json.loads(source.read_bytes())
+    successor_config = _validate_bounded_program(successor)
+    successor_sha = sha256_bytes(canonical_json(successor))
+    spec, authorization, review, compatibility = _load_reviewed_smoke_correction(
+        predecessor_directory, predecessor, predecessor_sha, successor, successor_sha,
+        correction_spec_path, authorization_path, review_path)
+    ledger = predecessor_config["ledger_dir"]
+    if successor_config["ledger_dir"] != ledger:
+        raise GateError("corrected protocol must retain the canonical predecessor ledger")
+    destination = destination.resolve()
+    with (ledger / "process-budget.lock").open("a+b") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        state = json.loads((ledger / "process-budget.json").read_bytes())
+        raw_events = [json.loads(line) for line in (ledger / "process-events.jsonl").read_bytes().splitlines()]
+        events = _read_process_ledger_events(ledger)
+        record_path = ledger / "protocol-successor.json"
+        if record_path.exists():
+            existing = json.loads(record_path.read_bytes())
+            if (existing.get("event") != "post_smoke_correction_authorized"
+                    or existing.get("successor_protocol_sha256") != successor_sha
+                    or Path(existing.get("successor_program_dir", "")).resolve() != destination
+                    or existing.get("correction_spec_sha256") != sha256_file(correction_spec_path)
+                    or existing.get("authorization_sha256") != sha256_file(authorization_path)
+                    or existing.get("review_decision_sha256") != sha256_file(review_path)):
+                raise GateError("the canonical ledger already has a different one-shot correction")
+            _check_smoke_correction_package(destination, successor_config, successor_sha,
+                                            existing, events)
+            active_events = _read_process_ledger_events(ledger)
+            if (state.get("frozen_protocol_sha256") == predecessor_sha
+                    and state.get("event_count") == existing.get("event_index")
+                    and state.get("ledger_head") == existing.get("previous_hash")):
+                state.update(frozen_protocol_sha256=successor_sha,
+                             event_count=len(active_events),
+                             ledger_head=active_events[-1]["event_sha256"])
+                _replace_process_budget(ledger, state)
+            elif not (state.get("frozen_protocol_sha256") == successor_sha
+                      and state.get("event_count") == len(active_events)
+                      and state.get("ledger_head") == active_events[-1]["event_sha256"]):
+                raise GateError("one-shot correction activation cache is inconsistent")
+            _verify_process_ledger(ledger, state, successor_sha,
+                                   successor_config.get("continuation_plan"))
+            return successor_sha
+        if _active_protocol_sha256(events) != predecessor_sha:
+            raise GateError("smoke-correction predecessor is not the active canonical protocol")
+        _verify_process_ledger(ledger, state, predecessor_sha,
+                               predecessor_config.get("continuation_plan"), events_override=events)
+        _validate_smoke_correction_prefix(predecessor_directory, predecessor, predecessor_sha,
+                                          successor, spec, state, events, enforce_deadline=True)
+        if (spec.get("predecessor_ledger_head") != state.get("ledger_head")
+                or spec.get("predecessor_ledger_head") != raw_events[-1].get("event_sha256")):
+            raise GateError("smoke-correction is stale: predecessor ledger head changed")
+        _smoke_correction_remaining_fits(successor, successor_config, state,
+                                         spec["deadline_monotonic_ns"])
+        event_body = {
+            "schema": 1, "event": "post_smoke_correction_authorized",
+            "program_id": predecessor_config["program_id"],
+            "predecessor_protocol_sha256": predecessor_sha,
+            "successor_protocol_sha256": successor_sha,
+            "predecessor_program_dir": str(predecessor_directory.resolve()),
+            "successor_program_dir": str(destination),
+            "event_index": len(raw_events), "correction_attempt": 1,
+            "predecessor_ledger_head": state["ledger_head"],
+            "correction_spec_path": str(correction_spec_path.resolve()),
+            "correction_spec_sha256": sha256_file(correction_spec_path),
+            "authorization_path": str(authorization_path.resolve()),
+            "authorization_sha256": sha256_file(authorization_path),
+            "review_decision_path": str(review_path.resolve()),
+            "review_decision_sha256": sha256_file(review_path),
+            "compatibility_sha256": compatibility,
+            "deadline_monotonic_ns": spec["deadline_monotonic_ns"],
+            "deadline_boot_id": spec["deadline_boot_id"],
+        }
+        event = {**event_body, "previous_hash": state["ledger_head"]}
+        event["event_sha256"] = sha256_bytes(compact_json(event))
+        _write_successor_package(destination, successor, successor_sha, event)
+        _atomic_write_successor_record(record_path, event)
+        state["frozen_protocol_sha256"] = successor_sha
+        state["event_count"] += 1
+        state["ledger_head"] = event["event_sha256"]
+        _replace_process_budget(ledger, state)
+        _verify_process_ledger(ledger, state, successor_sha,
+                               successor_config.get("continuation_plan"))
+    return successor_sha
+
+
+def _check_smoke_correction_package(directory: Path, config: dict, digest: str,
+                                    event: dict, events: list[dict]) -> None:
+    try:
+        successor, saved_sha = _read_frozen_program_unchecked(directory)
+        saved = json.loads((directory / "SUCCESSOR.json").read_bytes())
+        predecessor_dir = Path(event["predecessor_program_dir"]).resolve()
+        predecessor, predecessor_sha = _read_frozen_program_unchecked(predecessor_dir)
+        if saved != event or saved_sha != digest or event.get("successor_protocol_sha256") != digest:
+            raise GateError("smoke-correction package differs from the canonical activation record")
+        spec_path = Path(event["correction_spec_path"])
+        auth_path = Path(event["authorization_path"])
+        review_path = Path(event["review_decision_path"])
+        if (sha256_file(spec_path) != event["correction_spec_sha256"]
+                or sha256_file(auth_path) != event["authorization_sha256"]
+                or sha256_file(review_path) != event["review_decision_sha256"]):
+            raise GateError("smoke-correction authorization/review evidence changed")
+        spec, _, _, compatibility = _load_reviewed_smoke_correction(
+            predecessor_dir, predecessor, predecessor_sha, successor, digest,
+            spec_path, auth_path, review_path)
+        if (compatibility != event.get("compatibility_sha256")
+                or event.get("program_id") != config["program_id"]
+                or event.get("predecessor_protocol_sha256") != predecessor_sha
+                or event.get("deadline_monotonic_ns") != spec.get("deadline_monotonic_ns")
+                or event.get("deadline_boot_id") != spec.get("deadline_boot_id")):
+            raise GateError("smoke-correction compatibility or predecessor binding is invalid")
+    except (OSError, KeyError, TypeError, json.JSONDecodeError) as error:
+        raise GateError("smoke-correction package evidence is incomplete") from error
+
+    ledger = config["ledger_dir"]
+    state_path = ledger / "process-budget.json"
+    state = json.loads(state_path.read_bytes())
+    raw_events = [json.loads(line) for line in (ledger / "process-events.jsonl").read_bytes().splitlines()]
+    position = event.get("event_index")
+    if type(position) is not int or position < 1 or position > len(raw_events):
+        raise GateError("smoke-correction activation position is invalid")
+    prefix_state = dict(state)
+    prefix_state.update(frozen_protocol_sha256=predecessor_sha,
+                        event_count=position, ledger_head=event["previous_hash"])
+    prefix_events = raw_events[:position]
+    prefix_reserved = [item for item in prefix_events if item.get("event") == "reserved"]
+    prefix_completed = [item for item in prefix_events if item.get("event") == "completed"]
+    prefix_state["invocations_reserved"] = len(prefix_reserved)
+    prefix_state["cpu_seconds_charged"] = sum(float(item["charged_cpu_seconds"]) for item in prefix_completed)
+    prefix_state["wall_seconds_charged"] = sum(float(item["charged_wall_seconds"]) for item in prefix_completed)
+    prefix_state["pending"] = None
+    prefix_state["qualification_status"] = (
+        "qualified" if any(item.get("event") == "qualified" for item in prefix_events)
+        else "preflight_pending")
+    _verify_process_ledger(ledger, prefix_state, predecessor_sha,
+                           events_override=prefix_events)
+    _validate_smoke_correction_prefix(predecessor_dir, predecessor, predecessor_sha,
+                                      successor, spec, prefix_state, prefix_events)
+    successor_config = _validate_bounded_program(successor)
+    _smoke_correction_remaining_fits(successor, successor_config, prefix_state)
+    if event.get("predecessor_ledger_head") != event.get("previous_hash"):
+        raise GateError("smoke-correction does not bind the exact predecessor ledger head")
+
+
+def _reconcile_smoke_correction_active(directory: Path, config: dict, digest: str,
+                                       event: dict) -> None:
+    if Path(event.get("successor_program_dir", "")).resolve() != directory.resolve():
+        raise GateError("frozen predecessor is inactive after smoke-correction activation")
+    _check_smoke_correction_package(directory, config, digest, event,
+                                    _read_process_ledger_events(config["ledger_dir"]))
+    ledger = config["ledger_dir"]
+    lock_fd = os.open(ledger / "process-budget.lock", os.O_CREAT | os.O_RDWR, 0o600)
+    with os.fdopen(lock_fd, "r+b") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        state_path = ledger / "process-budget.json"
+        state = json.loads(state_path.read_bytes())
+        events = _read_process_ledger_events(ledger)
+        active = state.get("frozen_protocol_sha256") == digest
+        predecessor_stale = (
+            state.get("frozen_protocol_sha256") == event.get("predecessor_protocol_sha256")
+            and state.get("event_count") == event.get("event_index")
+            and state.get("ledger_head") == event.get("previous_hash")
+        )
+        if predecessor_stale:
+            state.update(frozen_protocol_sha256=digest, event_count=len(events),
+                         ledger_head=events[-1]["event_sha256"])
+            _replace_process_budget(ledger, state)
+        elif not active or state.get("event_count") != len(events) or state.get("ledger_head") != events[-1]["event_sha256"]:
+            raise GateError("smoke-correction activation cache is inconsistent; fail closed")
+        _verify_process_ledger(ledger, state, digest, config.get("continuation_plan"))
+
+
 def read_frozen_program(directory: Path, *, allow_legacy_predecessor: bool = False,
                         require_active: bool = True) -> tuple[dict, dict, str]:
     protocol, digest = _read_frozen_program_unchecked(directory)
@@ -3971,7 +4454,8 @@ def resolve_active_successor_program(directory: Path) -> Path:
         return predecessor_dir
 
     successors = [event for event in events
-                  if event.get("event") == "protocol_successor_authorized"]
+                  if event.get("event") in {"protocol_successor_authorized",
+                                             "post_smoke_correction_authorized"}]
     if len(successors) != 1:
         raise GateError("protocol anchor is inactive and has no unique authenticated successor")
     successor = successors[0]
@@ -3983,6 +4467,12 @@ def resolve_active_successor_program(directory: Path) -> Path:
 
     successor_dir = Path(successor.get("successor_program_dir", "")).resolve()
     successor_protocol, successor_config, successor_sha = read_frozen_program(successor_dir)
+    if successor.get("event") == "post_smoke_correction_authorized":
+        if (successor_sha != active_sha
+                or successor_config["ledger_dir"] != ledger
+                or successor_config["program_id"] != predecessor_config["program_id"]):
+            raise GateError("active smoke-correction successor identity is invalid")
+        return successor_dir
     if (successor_sha != active_sha
             or successor_config["ledger_dir"] != ledger
             or successor_config["program_id"] != predecessor_config["program_id"]
@@ -4047,6 +4537,12 @@ def _authorize_program_run(directory: Path, config: dict, protocol_sha: str, run
         state = json.loads((ledger_dir / "process-budget.json").read_text())
         events = _verify_process_ledger(ledger_dir, state, protocol_sha, config.get("continuation_plan"))
         protocol_events = [e for e in events if e.get("protocol_sha256") == protocol_sha]
+        smoke_recovery = next((event for event in events
+                               if event.get("event") == "post_smoke_correction_authorized"), None)
+        if smoke_recovery is not None and (
+                smoke_recovery.get("deadline_boot_id") != _kernel_boot_id()
+                or time.monotonic_ns() >= smoke_recovery.get("deadline_monotonic_ns", 0)):
+            raise GateError("original smoke-correction monotonic deadline expired; no run reserved")
         continuation = config.get("continuation_plan")
         if ("charged_preflight_continuation" in config["protocol"]
                 and "successor_campaign_admission" not in config["protocol"]):
@@ -4094,6 +4590,10 @@ def _authorize_program_run(directory: Path, config: dict, protocol_sha: str, run
                             + float(x.get("max_supervisor_cpu_seconds", BOUNDED_SUPERVISOR_CPU_ALLOWANCE_SECONDS))
                             for x in remaining)
         remaining_wall = sum(float(x.get("max_wall_seconds", limits["max_wall_seconds"])) + BOUNDED_SUPERVISOR_WALL_ALLOWANCE_SECONDS for x in remaining)
+        if smoke_recovery is not None:
+            deadline_remaining = (smoke_recovery["deadline_monotonic_ns"] - time.monotonic_ns()) / 1_000_000_000.0
+            if remaining_wall > deadline_remaining:
+                raise GateError("remaining corrected plan cannot fit before the original monotonic deadline")
         if (local_cpu + remaining_cpu > limits["max_total_cpu_seconds"]
                 or state["cpu_seconds_charged"] + remaining_cpu > state_cpu_cap):
             raise GateError("remaining bounded-program CPU plan does not fit aggregate/lifetime budget")
@@ -7004,6 +7504,15 @@ def main(argv: list[str] | None = None) -> int:
                                    help="retained rational-seeded refusal authorizing the preflight limits-only correction")
     successor_program.add_argument("--preflight-limits-source", type=Path,
                                    help="hash-pinned passing rehearsal supplying the preflight limits object")
+    smoke_correction = commands.add_parser(
+        "continue-smoke-correction",
+        help="append one reviewed correction after a failed premeasurement bounded smoke")
+    smoke_correction.add_argument("--predecessor-dir", type=Path, required=True)
+    smoke_correction.add_argument("--protocol", type=Path, required=True)
+    smoke_correction.add_argument("--destination", type=Path, required=True)
+    smoke_correction.add_argument("--correction-spec", type=Path, required=True)
+    smoke_correction.add_argument("--authorization", type=Path, required=True)
+    smoke_correction.add_argument("--review-decision", type=Path, required=True)
     for operation in ("plan-charged-program", "admit-charged-program"):
         charged = commands.add_parser(operation, help="validate or admit the missed-law charged continuation")
         charged.add_argument("--predecessor-dir", type=Path, required=True)
@@ -7040,6 +7549,11 @@ def main(argv: list[str] | None = None) -> int:
                                                 args.resource_reduction_refusal,
                                                 args.preflight_limits_refusal,
                                                 args.preflight_limits_source)
+            print(digest)
+        elif args.command == "continue-smoke-correction":
+            digest = recover_smoke_correction(
+                args.predecessor_dir, args.protocol, args.destination,
+                args.correction_spec, args.authorization, args.review_decision)
             print(digest)
         elif args.command in {"plan-charged-program", "admit-charged-program"}:
             print(charged_program_protocol(args.predecessor_dir, args.adapter,

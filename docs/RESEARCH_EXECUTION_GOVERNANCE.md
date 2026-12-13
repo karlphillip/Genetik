@@ -201,6 +201,30 @@ qualification, or terminal state. The old protocol becomes inactive; a partial
 activation is either completed from the immutable record or refused. Never
 re-freeze a new protocol against the same ID to bypass this transition.
 
+A separate `continue-smoke-correction` transition is available only when an
+admitted preflight feasibility smoke has failed before qualification or any
+measurement reservation. It is a one-attempt, operator-authorized correction
+of declared software/configuration artifacts. The correction package binds the
+predecessor and successor protocol digests, exact canonical ledger head,
+correction specification, operator authorization, independent review decision
+and review event-log digest. Its activation record is inserted into the
+append-only ledger chain without rewriting prior events, receipts or charges;
+the ledger cache is then advanced to the successor. The predecessor becomes
+inactive. An interrupted cache update can be reconciled only from that exact
+immutable activation record and package.
+
+This transition is narrower than a normal successor: it refuses pending,
+ambiguous or interrupted reservations; any campaign receipt, started
+measurement, qualification, started overall deadline or terminal ledger; a
+changed scientific objective, data identity, seed, criterion, phase/run plan
+or resource ceiling; missing declared software changes or fresh bounded
+build/smoke qualification; stale ledger heads; and any full successor plan
+that exceeds the original invocation, CPU, wall or monotonic-deadline
+allowances. Every consumed preflight run ID must be replaced with a fresh ID.
+It does not replenish budgets, authorize scientific work, or permit a second
+correction. Use disposable ledgers and synthetic fixtures to qualify this
+transition; never edit the canonical ledger by hand.
+
 Each external process runs under a dedicated Linux supervisor worker. This
 isolates descendant adoption from unrelated caller children. Target and
 supervisor CPU/wall/RSS measurements are recorded separately. Cumulative

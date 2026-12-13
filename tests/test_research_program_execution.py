@@ -1902,7 +1902,7 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
 
     def prepare(self, *, changed=None, invocation_cap=8, total_cpu=80.0,
                 total_wall=80.0, tamper_receipt=False, start_measurement=False,
-                stale_head=False, interrupted=False):
+                stale_head=False, interrupted=False, allocation=False):
         import research_execution as gate
 
         self.case_index += 1
@@ -1912,6 +1912,23 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
 
         predecessor = self.protocol(invocation_cap=invocation_cap,
                                     total_cpu=total_cpu, total_wall=total_wall)
+        if allocation:
+            for index in range(3, 20):
+                predecessor["runs"].append({
+                    "run_id": f"measure-{index:02d}", "phase_id": "campaign", "method": "profile",
+                    "stdin_artifact": None, "seed": 7101, "args": ["measure"],
+                    "max_cpu_seconds": 1, "max_wall_seconds": 1,
+                })
+            predecessor["phase_plan"][1]["run_ids"] = [r["run_id"] for r in predecessor["runs"][2:]]
+            predecessor["limits"]["max_invocations"] = 20
+            predecessor["program_budget"].update(max_new_cpu_seconds=1800.0, max_new_wall_seconds=2400.0)
+            predecessor["study"]["resource_envelope"] = {
+                "total_reserved_cpu_seconds": 1800.0, "total_reserved_wall_seconds": 2400.0,
+                "phase_reserved_cpu_seconds": [300, 300, 600, 300],
+                "phase_reserved_wall_seconds": [400, 400, 800, 400],
+                "pipeline_preflight_cpu_seconds": 52, "pipeline_preflight_wall_seconds": 72,
+                "analysis_and_reporting_cpu_seconds": 300, "analysis_and_reporting_wall_seconds": 400,
+            }
         source = self.root / "predecessor.json"
         source.write_text(json.dumps(predecessor, sort_keys=True))
         frozen = self.command("freeze-program", "--protocol", source,
@@ -1945,6 +1962,11 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
                 run["run_id"] = replacements[run["run_id"]]
         for phase in successor["phase_plan"]:
             phase["run_ids"] = [replacements.get(run_id, run_id) for run_id in phase["run_ids"]]
+        if allocation:
+            successor["program_budget"].update(
+                max_lifetime_invocations=22,
+                max_lifetime_cpu_seconds=state["cpu_seconds_charged"] + 1800.0,
+                max_lifetime_wall_seconds=state["wall_seconds_charged"] + 2400.0)
         if changed == "criteria":
             successor["acceptance_criteria"] = ["different threshold"]
         elif changed == "input":
@@ -1972,6 +1994,23 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
             "deadline_monotonic_ns": time.monotonic_ns() + 120_000_000_000,
             "deadline_boot_id": gate._kernel_boot_id(),
         }
+        if allocation:
+            spec.pop("deadline_monotonic_ns")
+            spec.pop("deadline_boot_id")
+            spec["deadline_seconds"] = 2400
+            spec["allocation_amendment"] = {
+                "schema": 1, "kind": "one_shot_failed_smoke_allocation",
+                "prior_invocation_ceiling": 20, "prior_invocations_reserved": 2,
+                "prior_cpu_ceiling_seconds": 1800.0,
+                "prior_cpu_charged_seconds": state["cpu_seconds_charged"],
+                "prior_wall_ceiling_seconds": 2400.0,
+                "prior_wall_charged_seconds": state["wall_seconds_charged"],
+                "additional_invocations": 20, "additional_cpu_seconds": 1800.0,
+                "additional_wall_seconds": 2400.0,
+                "new_invocation_ceiling": 22,
+                "new_cpu_ceiling_seconds": successor["program_budget"]["max_lifetime_cpu_seconds"],
+                "new_wall_ceiling_seconds": successor["program_budget"]["max_lifetime_wall_seconds"],
+            }
         spec_path = self.root / "correction-spec.json"
         spec_path.write_text(json.dumps(spec, sort_keys=True))
         authorization = {
@@ -1981,9 +2020,14 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
             "successor_protocol_sha256": successor_sha,
             "predecessor_ledger_head": spec["predecessor_ledger_head"],
             "correction_spec_sha256": sha(spec_path), "max_correction_attempts": 1,
-            "deadline_monotonic_ns": spec["deadline_monotonic_ns"],
-            "deadline_boot_id": spec["deadline_boot_id"],
         }
+        if allocation:
+            authorization["deadline_seconds"] = 2400
+            authorization["allocation_amendment_sha256"] = hashlib.sha256(
+                canonical_json(spec["allocation_amendment"])).hexdigest()
+        else:
+            authorization["deadline_monotonic_ns"] = spec["deadline_monotonic_ns"]
+            authorization["deadline_boot_id"] = spec["deadline_boot_id"]
         authorization_path = self.root / "authorization.json"
         authorization_path.write_text(json.dumps(authorization, sort_keys=True))
         review_log = self.root / "review.jsonl"
@@ -1999,13 +2043,116 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
         review_path.write_text(json.dumps(review, sort_keys=True))
         return predecessor, successor, source, successor_source, spec_path, authorization_path, review_path, state
 
-    def activate(self, prepared):
+    def activate(self, prepared, *, dry_run=False):
+        import shutil
+
         _, _, predecessor_source, successor_source, spec, authorization, review, _ = prepared
-        return self.command(
+        args = [
             "continue-smoke-correction", "--predecessor-dir", self.protocol_dir,
             "--protocol", successor_source, "--destination", self.successor_dir,
             "--correction-spec", spec, "--authorization", authorization,
-            "--review-decision", review)
+            "--review-decision", review]
+        if dry_run:
+            ledger = self.ledger_root / prepared[0]["program_budget"]["program_id"]
+            snapshot = self.root / "ledger-snapshot"
+            snapshot.mkdir(exist_ok=True)
+            for name in ("process-events.jsonl", "process-budget.json", "process-budget.lock",
+                         "protocol-successor.json"):
+                source = ledger / name
+                if source.exists():
+                    shutil.copy2(source, snapshot / name)
+            args.append("--dry-run")
+            args.extend(("--ledger-snapshot", str(snapshot)))
+        return self.command(*args)
+
+    def test_amended_stage_b_allocation_dry_run_and_append_only_activation(self):
+        import research_execution
+
+        prepared = self.prepare(allocation=True, invocation_cap=20,
+                                total_cpu=1800.0, total_wall=2400.0)
+        ledger = self.ledger_root / prepared[0]["program_budget"]["program_id"]
+        before_events = (ledger / "process-events.jsonl").read_bytes()
+        before_state = (ledger / "process-budget.json").read_bytes()
+        dry = self.activate(prepared, dry_run=True)
+        self.assertEqual(dry.returncode, 0, dry.stderr)
+        self.assertFalse(self.successor_dir.exists())
+        self.assertEqual((ledger / "process-events.jsonl").read_bytes(), before_events)
+        self.assertEqual((ledger / "process-budget.json").read_bytes(), before_state)
+
+        admitted = self.activate(prepared)
+        self.assertEqual(admitted.returncode, 0, admitted.stderr)
+        state = json.loads((ledger / "process-budget.json").read_bytes())
+        self.assertEqual(state["invocations_reserved"], 2)
+        self.assertEqual(state["max_lifetime_invocations"], 22)
+        self.assertEqual(state["max_lifetime_cpu_seconds"],
+                         json.loads(prepared[4].read_text())["allocation_amendment"]["new_cpu_ceiling_seconds"])
+        self.assertEqual(state["ledger_head"], json.loads(
+            (ledger / "protocol-successor.json").read_text())["event_sha256"])
+        verified = self.command("verify-program", "--protocol-dir", self.successor_dir)
+        self.assertEqual(verified.returncode, 0, verified.stderr)
+
+    def test_amended_allocation_requires_exact_authorization_and_rejects_resource_overrun(self):
+        import research_execution
+        import shutil
+
+        unauthorized = self.prepare(allocation=True, invocation_cap=20,
+                                    total_cpu=1800.0, total_wall=2400.0)
+        authorization = json.loads(unauthorized[5].read_text())
+        authorization["allocation_amendment_sha256"] = "0" * 64
+        unauthorized[5].write_text(json.dumps(authorization, sort_keys=True))
+        result = self.activate(unauthorized, dry_run=True)
+        self.assertEqual(result.returncode, 3)
+        self.assertIn("allocation amendment", result.stderr)
+        self.assertFalse(self.successor_dir.exists())
+
+        over_budget = self.prepare(allocation=True, invocation_cap=20,
+                                   total_cpu=1800.0, total_wall=2400.0)
+        successor = json.loads(over_budget[3].read_text())
+        successor["study"]["resource_envelope"]["phase_reserved_wall_seconds"] = [800, 800, 800, 800]
+        over_budget[3].write_text(json.dumps(successor, sort_keys=True))
+        spec = json.loads(over_budget[4].read_text())
+        spec["successor_protocol_sha256"] = hashlib.sha256(canonical_json(successor)).hexdigest()
+        spec["declared_changes"] = research_execution._smoke_protocol_changes(over_budget[0], successor)
+        spec["preserved_science_sha256"] = hashlib.sha256(canonical_json(
+            research_execution._smoke_recovery_projection(over_budget[0], spec["replacement_run_ids"]))).hexdigest()
+        over_budget[4].write_text(json.dumps(spec, sort_keys=True))
+        authorization = json.loads(over_budget[5].read_text())
+        authorization["successor_protocol_sha256"] = spec["successor_protocol_sha256"]
+        authorization["correction_spec_sha256"] = sha(over_budget[4])
+        authorization["allocation_amendment_sha256"] = hashlib.sha256(
+            canonical_json(spec["allocation_amendment"])).hexdigest()
+        over_budget[5].write_text(json.dumps(authorization, sort_keys=True))
+        review = json.loads(over_budget[6].read_text())
+        review["candidate_protocol_sha256"] = spec["successor_protocol_sha256"]
+        review["correction_spec_sha256"] = sha(over_budget[4])
+        over_budget[6].write_text(json.dumps(review, sort_keys=True))
+        review["review_log_path"] = str(self.root / "review.jsonl")
+        review_log = Path(review["review_log_path"])
+        review_log.write_text('{"event":"inspected","commands":3}\n')
+        review["review_log_sha256"] = sha(review_log)
+        over_budget[6].write_text(json.dumps(review, sort_keys=True))
+        result = self.activate(over_budget, dry_run=True)
+        self.assertEqual(result.returncode, 3)
+        self.assertIn("phase, pipeline, analysis, or reporting", result.stderr)
+        self.assertFalse(self.successor_dir.exists())
+
+        stale = self.prepare(allocation=True, invocation_cap=20,
+                             total_cpu=1800.0, total_wall=2400.0)
+        ledger = self.ledger_root / stale[0]["program_budget"]["program_id"]
+        snapshot = self.root / "stale-ledger-snapshot"
+        snapshot.mkdir()
+        for name in ("process-events.jsonl", "process-budget.json", "process-budget.lock"):
+            shutil.copy2(ledger / name, snapshot / name)
+        with (snapshot / "process-events.jsonl").open("ab") as stream:
+            stream.write(b"tamper\n")
+        args = ["continue-smoke-correction", "--predecessor-dir", self.protocol_dir,
+                "--protocol", stale[3], "--destination", self.successor_dir,
+                "--correction-spec", stale[4], "--authorization", stale[5],
+                "--review-decision", stale[6], "--dry-run", "--ledger-snapshot", snapshot]
+        result = self.command(*args)
+        self.assertEqual(result.returncode, 3)
+        self.assertIn("snapshot is missing, stale, or differs", result.stderr)
+        self.assertFalse(self.successor_dir.exists())
 
     def test_correctable_smoke_activation_preserves_history_and_runs_corrected_preflight(self):
         prepared = self.prepare()
@@ -2047,6 +2194,26 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 3)
                 self.assertIn("protected scientific", result.stderr)
                 self.assertFalse(self.successor_dir.exists())
+
+    def test_corrected_runner_path_is_normalized_only_through_its_declared_artifact(self):
+        import research_execution
+
+        predecessor, successor, *_ = self.prepare()
+        predecessor["artifacts"] = [{"id": "bounded-driver", "path": "/old/driver.py",
+                                     "sha256": "1" * 64, "role": "pipeline-dependency"}]
+        successor["artifacts"] = [{"id": "bounded-driver", "path": "/new/driver.py",
+                                   "sha256": "2" * 64, "role": "pipeline-dependency"}]
+        predecessor["command"]["args"] = ["/old/driver.py"]
+        successor["command"]["args"] = ["/new/driver.py"]
+        self.assertEqual(research_execution._smoke_recovery_projection(
+            predecessor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}),
+            research_execution._smoke_recovery_projection(
+                successor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}))
+        successor["command"]["args"] = ["/unrelated/command.py"]
+        self.assertNotEqual(research_execution._smoke_recovery_projection(
+            predecessor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}),
+            research_execution._smoke_recovery_projection(
+                successor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}))
 
     def test_uninspected_review_and_expired_original_deadline_are_refused(self):
         unreviewed = self.prepare()

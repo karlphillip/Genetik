@@ -225,6 +225,25 @@ It does not replenish budgets, authorize scientific work, or permit a second
 correction. Use disposable ledgers and synthetic fixtures to qualify this
 transition; never edit the canonical ledger by hand.
 
+An explicitly reviewed one-shot allocation amendment may accompany this
+transition only when a failed premeasurement smoke is the sole blocker and a
+separate operator authorization binds the amendment digest, exact predecessor
+protocol and ledger head, exact charged history, independent review, and a
+fresh monotonic deadline. The amendment is appended to the same ledger and
+never edits earlier charges or receipts. Its new lifetime caps equal the
+historical charged CPU/wall plus the newly authorized allowance, while its
+invocation cap equals prior reservations plus the admitted successor plan.
+The immutable predecessor caps remain recorded by the genesis event. All new
+per-invocation, supervisor, phase, orchestration, verification, reporting and
+deadline reservations must fit before activation. A read-only
+`--dry-run --ledger-snapshot DIR` first compares the disposable snapshot
+byte-for-byte with canonical ledger files, then validates the exact reviewed
+successor against the isolated copy under a shared lock. It requires the
+snapshot and writes neither the successor package nor ledger state. This is not a general
+budget-replenishment mechanism: it is one correction attempt, only before
+qualification or measurement, and duplicate or concurrent admission fails
+closed.
+
 Each external process runs under a dedicated Linux supervisor worker. This
 isolates descendant adoption from unrelated caller children. Target and
 supervisor CPU/wall/RSS measurements are recorded separately. Cumulative

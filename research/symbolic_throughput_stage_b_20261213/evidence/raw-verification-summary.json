@@ -1,0 +1,130 @@
+{
+  "candidate_classes": {
+    "exact_A_duplicate": {
+      "baseline_loss_cpu": 0.0,
+      "cpu": 0.039776576,
+      "evolution": 349,
+      "fit_arithmetic_cpu": 0.003980032,
+      "initialization": 142,
+      "jacobian_cpu": 0.027820768,
+      "ordinary_loss_cpu": 0.0,
+      "probe_loss_cpu": 0.007975776,
+      "unclassified_preparation_cpu": 0.0
+    },
+    "first_seen_B": {
+      "baseline_loss_cpu": 0.0,
+      "cpu": 0.123445952,
+      "evolution": 222,
+      "fit_arithmetic_cpu": 0.027880512,
+      "initialization": 214,
+      "jacobian_cpu": 0.083600992,
+      "ordinary_loss_cpu": 0.0,
+      "probe_loss_cpu": 0.011964448,
+      "unclassified_preparation_cpu": 0.0
+    },
+    "known_B_new_A": {
+      "baseline_loss_cpu": 0.0,
+      "cpu": 0.031893184,
+      "evolution": 197,
+      "fit_arithmetic_cpu": 0.0239128,
+      "initialization": 28,
+      "jacobian_cpu": 0.003992768,
+      "ordinary_loss_cpu": 0.0,
+      "probe_loss_cpu": 0.003987616,
+      "unclassified_preparation_cpu": 0.0
+    }
+  },
+  "compiler_pairs": {
+    "7101": {
+      "search_interval_cpu_speedup": 10.11259989068181,
+      "target_cpu_speedup": 1.8792827371531076
+    },
+    "7102": {
+      "search_interval_cpu_speedup": 10.99598654655279,
+      "target_cpu_speedup": 1.8820894853727064
+    },
+    "7103": {
+      "search_interval_cpu_speedup": 10.837843536567005,
+      "target_cpu_speedup": 2.019725007266281
+    }
+  },
+  "count_only_run_ids": [
+    "neutral-count-7101",
+    "neutral-count-7102",
+    "neutral-count-7103",
+    "throughput-o2-7101",
+    "throughput-o2-7102",
+    "throughput-o2-7103"
+  ],
+  "cpu_totals_seconds": {
+    "baseline_loss_reported_cpu": 0.0,
+    "candidate_cpu": 0.195115712,
+    "candidate_inclusive_cpu": 0.21104832,
+    "charged_cpu": 11.322258999999999,
+    "first_seen_identity_instrumentation_cpu": 0.011790783999999999,
+    "fit_arithmetic_cpu": 0.055773344,
+    "instrumentation_cpu": 0.03170528,
+    "jacobian_cpu": 0.11541452799999999,
+    "post_identity_instrumentation_cpu": 0.007966464,
+    "probe_loss_cpu": 0.02392784,
+    "publication_cpu": 0.00398352,
+    "search_interval_cpu": 0.26144873599999996,
+    "startup_unattributed_residual_cpu": 0.0027933119999999922,
+    "supervisor_cpu": 0.521455,
+    "target_cpu": 2.322259,
+    "variation_selection_cpu": 0.019873472,
+    "worker_tree_cpu_lower_bound": 2.933687
+  },
+  "invocations": 20,
+  "limitations": [
+    "The public capsule binds original raw file hashes but does not publish private-path-bearing raw receipts or canonical ledger payloads.",
+    "Full raw receipts and canonical ledger replay require the retained archive path.",
+    "Baseline loss CPU is not separately timed by the profiler and appears as zero in the emitted loss timer; it must not be interpreted as zero cost."
+  ],
+  "per_seed_structure_counts": {
+    "7101": {
+      "two_count_only_repetitions": [
+        135,
+        135
+      ],
+      "unique_B": 135
+    },
+    "7102": {
+      "two_count_only_repetitions": [
+        153,
+        153
+      ],
+      "unique_B": 153
+    },
+    "7103": {
+      "two_count_only_repetitions": [
+        148,
+        148
+      ],
+      "unique_B": 148
+    }
+  },
+  "raw_archive": {
+    "active_protocol_sha256": "80e85b25ce8acea922804a94e562639152e856e0c4ff2d48616a2772edc9301c",
+    "canonical_event_count": 46,
+    "canonical_ledger_head": "ae832e675d20f165e50d6358ad330ac1909b098fddf082f657d8ffc682a89f99",
+    "canonical_ledger_status": "pass_read_only",
+    "completed_new_invocations": 20,
+    "embedded_audit_status": "pass",
+    "embedded_receipts": {
+      "gate_returncode_field": "returncode",
+      "runs": 20,
+      "status_counts": {
+        "completed": 20
+      }
+    },
+    "lifetime_charged_cpu_seconds": 199.401908,
+    "lifetime_charged_wall_seconds": 202.761628174223,
+    "lifetime_invocations_reserved": 22,
+    "pending": null,
+    "raw_receipts_hash_checked": true,
+    "reserved_new_invocations": 20
+  },
+  "status": "public_capsule_and_raw_archive_pass",
+  "unique_B_run_local_sum": 436
+}

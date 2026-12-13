@@ -55,6 +55,17 @@ The fitting baseline loss category consumed 1,152 calls and 147,456 training row
 
 Initialization contributed 214 first-seen structures, 28 new-A variants of already seen structures and 142 exact-A duplicates among its 384 candidate observations. Evolution contributed 222 first-seen structures, 197 known-B/new-A candidates and 349 exact-A duplicates among 768 observations. B novelty counted within each generation was 576 across the three seeds, compared with 436 structures first seen across each complete run: 140 generation-local rediscoveries occurred after a structure had already appeared earlier in that run.
 
+The recorded `admission_A`, `admission_B` and `classes_ordered` vectors were independently streamed in deterministic admission order, in blocks of 128 per initialization/generation. Summing all three seeds gives:
+
+| Candidate class | Initialization (generation 0) | Generation 1 | Generation 2 | All 3 blocks |
+|---|---:|---:|---:|---:|
+| First-seen B structure | 214 | 129 | 93 | 436 |
+| Previously observed B, new exact A | 28 | 87 | 110 | 225 |
+| Previously observed exact A | 142 | 168 | 181 | 491 |
+| **Observations** | **384** | **384** | **384** | **1,152** |
+
+Per-seed first-seen counts were 7101: **73, 39, 23**; 7102: **73, 46, 34**; and 7103: **68, 44, 36**, with each triple ordered initialization, generation 1, generation 2. Those sum to 135, 153 and 148 structures respectively. Each run-local B set equals its committed B set at the fixed endpoint. The union of the three run-local sets contains **381 distinct B keys** and their three-way intersection contains **17 B keys**. These are exact parameter-independent structural keys across these recorded runs, not algebraic or numerical-equivalence classes. Shared keys do not establish premature convergence or loss of equation-recovery potential.
+
 The harness records identity and generation order, but it does not record a parent/operator source tag per candidate. Therefore it cannot reliably partition evolutionary duplicates among elite retention, mutation, crossover or repeated evaluation. The configuration retains two elites; this establishes that elite retention is enabled, not that every repeated identity came from an elite. Across generations, 336 evolutionary admission observations have an exact A identity found in the immediately preceding committed generation, and 528 share a B identity with that preceding generation. These are identity overlaps, **not operator-origin counts**. Initialization duplicates are directly evidenced as within-initialization repeats. Distinct starting expressions converged to identical fitted outputs in 45 recorded groups; this is convergence evidence, not algebraic equivalence.
 
 ## CPU reconciliation and instrumentation
@@ -103,11 +114,48 @@ Compiler: AArch64 GCC 13.3.0 (`aarch64-linux-gnu-g++-13`, SHA-256 `fc02363794280
 
 The mean target-process speedup is 1.927×; the sum-ratio is 1.927×. The internal search sum-ratio is 10.65×, but is not end-to-end throughput. The trajectory identity checks compared candidate outcome records, fitness bit patterns, committed exact/structural identity digests, generation outcomes/counters and RNG state. No first divergence was found in the fixed-work endpoints. Three short seeds do not prove universal cross-optimization identity.
 
+### Paired structural throughput
+
+The optimized and unoptimized throughput outputs report the same run-local unique evaluated and committed B structures for each seed. The rates below divide those counts by that arm's **target-process CPU** (the bounded target receipt measure) and by its **internal C++ pre-serialization process CPU**. The second denominator excludes output serialization and wrapper work. Each seed is one independent run; the count-only repetitions are not added as extra observations here.
+
+| Seed | Arm | Unique evaluated B | Unique committed B | Per target-process CPU-second (evaluated / committed) | Per internal search CPU-second (evaluated / committed) |
+|---:|---|---:|---:|---:|---:|
+| 7101 | O0 | 135 | 135 | 94.8 / 94.8 | 179.7 / 179.7 |
+| 7101 | O2 | 135 | 135 | 178.1 / 178.1 | 1,817.1 / 1,817.1 |
+| 7102 | O0 | 153 | 153 | 104.1 / 104.1 | 194.8 / 194.8 |
+| 7102 | O2 | 153 | 153 | 195.8 / 195.8 | 2,142.1 / 2,142.1 |
+| 7103 | O0 | 148 | 148 | 95.9 / 95.9 | 172.7 / 172.7 |
+| 7103 | O2 | 148 | 148 | 193.8 / 193.8 | 1,871.8 / 1,871.8 |
+
+This metric is specific to the three-generation synthetic workload. It counts B keys reached/evaluated or committed, not mathematical equivalence classes. Evaluated equals committed in these fixed-work runs; the equality is an observed endpoint property, not a general guarantee.
+
 ## Defective diagnostic and coordinator disposition
 
 The embedded checker assumed crossover changes could not exceed the number of crossover proposals and computed unchanged proposals as one possible changed child per proposal. The implementation increments changed children for up to two children; subtracting those counts from proposal count underflows unsigned arithmetic. It produced near-`UINT64_MAX` values for all three seeds. The corrected audit applies the source-defined two-child bound and reports derived unchanged *children* separately; it never uses the broken field. Proposal-level unchanged rates and mutation/crossover duplicate origins are excluded from this report.
 
 The outer coordinator's post-run verifier expected the build run ID and output/package shape from the predecessor protocol. The one-shot correction amendment legitimately changed the build run ID and emitted sparse zero-class maps and the gate's `returncode` field. The initial checker exited on these schema assumptions after the scientific invocations had completed. The independent read-only reviewer replayed the active protocol and canonical ledger, raw receipt/output hashes, and the complete adapted offline audit. Its decision was `ready` with `inspected=true`; it explicitly retained the unchanged-proposal defect as a medium limitation. There was no retry of a scientific run. The outer coordinator task record was not rewritten and remains blocked.
+
+## Review-requested CPU detail and timer granularity
+
+The following rows use the three detailed optimized runs only. `Candidate CPU` is the sum of candidate-exclusive timers after subtracting instrumentation; its percentage is relative to the sum of candidate-exclusive timers. `Internal share` uses `process_cpu_seconds_pre_serialization`; `target share` uses the corresponding gate target-process CPU. The latter are scope comparisons, not additive partitions. Average CPU per observation is the class CPU divided by its pre-fit observation count.
+
+| Seed | Class | Observations | Candidate-exclusive CPU (s) | Mean per observation (s) | Candidate CPU share | Internal search share | Target-process share |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 7101 | First-seen B | 135 | 0.027851008 | 0.000206304 | 53.83% | 33.31% | 3.58% |
+| 7101 | Known B/new A | 91 | 0.007977504 | 0.000087665 | 15.42% | 9.54% | 1.02% |
+| 7101 | Exact A duplicate | 158 | 0.015906400 | 0.000100673 | 30.75% | 19.02% | 2.04% |
+| 7102 | First-seen B | 153 | 0.051732160 | 0.000338119 | 72.23% | 61.90% | 6.61% |
+| 7102 | Known B/new A | 52 | 0.011942272 | 0.000229659 | 16.68% | 14.29% | 1.53% |
+| 7102 | Exact A duplicate | 179 | 0.007942592 | 0.000044372 | 11.09% | 9.50% | 1.02% |
+| 7103 | First-seen B | 148 | 0.043862784 | 0.000296370 | 61.12% | 46.53% | 5.76% |
+| 7103 | Known B/new A | 82 | 0.011973408 | 0.000146017 | 16.68% | 12.70% | 1.57% |
+| 7103 | Exact A duplicate | 154 | 0.015927584 | 0.000103426 | 22.19% | 16.90% | 2.09% |
+
+Pooled across the detailed runs, first-seen B used 0.123445952 s across 436 observations (0.000283133 s/observation); known B/new A used 0.031893184 s across 225 (0.000141747 s/observation); exact A duplicates used 0.039776576 s across 491 (0.000081011 s/observation). Unclassified-preparation timers emitted 0.0 s and no candidate observations. That emitted zero is not proof of zero preparation cost. Candidate-exclusive CPU pooled shares were 63.27%, 16.35% and 20.39% respectively.
+
+If all exact-duplicate candidate-exclusive CPU were eliminated at zero cache lookup, invalidation, accounting or instrumentation cost, the **candidate-exclusive workload-only** ceiling is `0.195115712 / (0.195115712 - 0.039776576) = 1.256×` (20.39% of that measured category). Per-seed candidate-only ceilings are 1.444×, 1.125× and 1.285×. These are Amdahl-style theoretical bounds on this timed candidate slice only; they are not predicted end-to-end speedups and do not establish that reuse is semantically safe or that the timed work can be removed.
+
+Several detailed CPU totals appear quantized in increments near 0.004 seconds (for example 0.00398–0.00399 s and their multiples). The profiler reports `clock_getres(CLOCK_PROCESS_CPUTIME_ID)` as 1 ns, which is the clock's nominal reported resolution, not demonstrated accuracy or granularity for these very short measurements. The output's `timer_resolution_scale_seconds` is the nominal resolution multiplied by the number of process-clock reads (about 24–26 microseconds over a run), also not a measured error bar. The observed roughly 4 ms steps are much coarser; existing records and source show repeated process-clock sampling and aggregate per-class timers, but do not identify the kernel/runtime mechanism causing the steps. Per-candidate averages and cross-class CPU allocations therefore have coarse, workload-specific resolution and must not be read as microsecond-accurate costs. No new measurement was made to investigate this behavior.
 
 ## Production build-configuration audit (origin/main)
 

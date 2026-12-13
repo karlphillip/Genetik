@@ -13,10 +13,15 @@ import importlib.util
 import json
 import math
 from pathlib import Path
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
 CAPSULE = ROOT / "evidence"
+# Root digest for the published provenance manifest at the reviewed PR #128
+# head. This pins the original receipt/output bindings while the capsule is
+# intentionally path-redacted and cannot publish raw private receipts.
+PINNED_PROVENANCE_SHA256 = "63a310a936c496e00f64553532b432d441bf9efd15248b7e6516d70dd249e762"
 SEEDS = (7101, 7102, 7103)
 CLASSES = ("first_seen_B", "known_B_new_A", "exact_A_duplicate")
 RUNS = (["build-stageb-correction-20261213", "smoke-stageb-correction-20261213"]
@@ -46,8 +51,11 @@ def close(a: float, b: float, tolerance: float = 1e-8) -> bool:
     return math.isclose(float(a), float(b), rel_tol=0, abs_tol=tolerance)
 
 
-def verify_capsule() -> dict:
-    provenance = read_json(CAPSULE / "provenance.json")
+def verify_capsule(capsule: Path = CAPSULE) -> dict:
+    provenance_path = capsule / "provenance.json"
+    require(sha(provenance_path) == PINNED_PROVENANCE_SHA256,
+            "provenance manifest digest differs from reviewed capsule root")
+    provenance = read_json(provenance_path)
     require(provenance["protocol_sha256"] == "80e85b25ce8acea922804a94e562639152e856e0c4ff2d48616a2772edc9301c", "protocol digest")
     require(len(provenance["runs"]) == 20, "capsule must bind all 20 invocations")
     require([item["run_id"] for item in provenance["runs"]] == RUNS, "invocation order/identity")
@@ -55,17 +63,57 @@ def verify_capsule() -> dict:
     receipts = {}
     for item in provenance["runs"]:
         rid = item["run_id"]
-        folder = CAPSULE / "runs" / rid
+        folder = capsule / "runs" / rid
         out_path, receipt_path = folder / item.get("published_stdout_file", "stdout.json.gz"), folder / "receipt-summary.json"
         require(sha(out_path) == item["published_stdout_sha256"], f"{rid}: output checksum")
         require(sha(receipt_path) == item["published_receipt_summary_sha256"], f"{rid}: receipt summary checksum")
         out = json.loads(gzip.open(out_path, "rt", encoding="utf-8").read())
         receipt = read_json(receipt_path)
         require(receipt["run_id"] == rid and receipt["protocol_sha256"] == provenance["protocol_sha256"], f"{rid}: receipt identity")
+        require(item["receipt_sha256"] == receipt["original_receipt_sha256"],
+                f"{rid}: provenance receipt digest differs from receipt summary")
+        require(item["stdout_sha256"] == receipt["original_stdout_sha256"] == receipt["stdout_sha256"],
+                f"{rid}: provenance does not bind original captured stdout")
+        require(item["stderr_sha256"] == receipt["original_stderr_sha256"] == receipt["stderr_sha256"],
+                f"{rid}: provenance does not bind original captured stderr")
         require(receipt["status"] == "completed" and receipt["returncode"] == 0, f"{rid}: completion status")
         require(receipt["original_stdout_sha256"] == receipt["stdout_sha256"], f"{rid}: original stdout binding")
         require(receipt["original_stderr_sha256"] == receipt["stderr_sha256"], f"{rid}: original stderr binding")
         outputs[rid], receipts[rid] = out, receipt
+
+    # Bind every published profile binary identity to the immutable build
+    # record and the gate receipt's runtime-file inventory. The receipt's
+    # executable_sha256 is the bounded Python target, not this C++ binary.
+    build = outputs["build-stageb-correction-20261213"].get("build", {})
+    binaries = build.get("binaries", {})
+    require(set(binaries) == {"O0", "O2"}, "build record lacks both optimization arms")
+    for arm in ("O0", "O2"):
+        binary = binaries[arm]
+        require(binary.get("sha256") and f"-{arm}" in binary.get("argv", []),
+                f"build record {arm}: executable hash/command")
+    for rid, out in outputs.items():
+        if rid.startswith("throughput-o0-"):
+            arm = "O0"
+        elif rid.startswith(("throughput-o2-", "profile-o2-", "neutral-", "smoke-")):
+            arm = "O2"
+        else:
+            continue
+        require(out.get("profile_executable_sha256") == binaries[arm]["sha256"],
+                f"{rid}: profile executable differs from frozen build record")
+        require(out.get("input_sha256") in receipts[rid]["runtime_file_sha256"],
+                f"{rid}: input digest absent from original runtime inventory")
+    require(build.get("source_commit") == provenance["source_commit"],
+            "build source revision differs from capsule source revision")
+    source_dir = capsule.parent / "source"
+    require(sha(source_dir / "profile.cpp") == build.get("source_sha256"),
+            "published profile source differs from build record source digest")
+    dependency_sets = build.get("translation_dependencies_by_arm", {})
+    require(dependency_sets.get("O0") == dependency_sets.get("O2"),
+            "compiler arms do not share identical translation dependencies")
+    config_dep = next((row for row in dependency_sets.get("O2", [])
+                       if row.get("path", "").endswith("/profile_config.hpp")), None)
+    require(config_dep is not None and sha(source_dir / "profile_config.hpp") == config_dep["sha256"],
+            "published profile configuration differs from build dependency digest")
 
     # The six optimized count-only records are two repeated three-seed blocks.
     # Counts and digests are per run; there is no cross-seed deduplication.
@@ -91,6 +139,10 @@ def verify_capsule() -> dict:
                       "probe_loss_cpu": 0.0, "jacobian_cpu": 0.0,
                       "fit_arithmetic_cpu": 0.0, "unclassified_preparation_cpu": 0.0}
                for name in CLASSES}
+    generation_classes = {name: {"initialization": 0, "generation_1": 0,
+                                 "generation_2": 0} for name in CLASSES}
+    structural_sets: dict[int, set[str]] = {}
+    per_seed_cpu = {}
     sums = {"candidate_cpu": 0.0, "candidate_inclusive_cpu": 0.0,
             "search_interval_cpu": 0.0, "target_cpu": 0.0,
             "worker_tree_cpu_lower_bound": 0.0, "supervisor_cpu": 0.0,
@@ -104,6 +156,18 @@ def verify_capsule() -> dict:
     for seed in SEEDS:
         out = outputs[f"profile-o2-{seed}"]
         rec = receipts[f"profile-o2-{seed}"]
+        require(len(out.get("classes_ordered", [])) == 384
+                and len(out.get("admission_B", [])) == 384,
+                f"profile {seed}: ordered admission trace length")
+        structural_sets[seed] = set(out["admission_B"])
+        blocks = (out["classes_ordered"][:128], out["classes_ordered"][128:256],
+                  out["classes_ordered"][256:384])
+        for cls in CLASSES:
+            for label, block in zip(("initialization", "generation_1", "generation_2"), blocks):
+                generation_classes[cls][label] += block.count(cls)
+        seed_total = sum(out["candidate_cpu"].values())
+        seed_internal = out["process_cpu_seconds_pre_serialization"]
+        seed_classes = {}
         for cls in CLASSES:
             row = classes[cls]
             row["initialization"] += out["classes"].get(f"initialization/{cls}", 0)
@@ -115,6 +179,17 @@ def verify_capsule() -> dict:
             row["jacobian_cpu"] += out["jacobian_cpu"].get(cls, 0.0)
             row["fit_arithmetic_cpu"] += out["fit_arithmetic_cpu"].get(cls, 0.0)
             row["unclassified_preparation_cpu"] += out["prep_residual_cpu"].get(cls, 0.0)
+            observations = sum(out["classes"].get(f"{g}/{cls}", 0)
+                               for g in ("initialization", "evolution"))
+            cpu = out["candidate_cpu"].get(cls, 0.0)
+            seed_classes[cls] = {
+                "observations": observations,
+                "candidate_exclusive_cpu_seconds": cpu,
+                "mean_cpu_seconds_per_observation": cpu / observations if observations else None,
+                "candidate_cpu_percent": 100.0 * cpu / seed_total,
+                "internal_search_cpu_percent": 100.0 * cpu / seed_internal,
+                "target_process_cpu_percent": 100.0 * cpu / rec["target_cpu_seconds"],
+            }
         sums["candidate_cpu"] += sum(out["candidate_cpu"].values())
         sums["candidate_inclusive_cpu"] += sum(out["candidate_inclusive_cpu"].values())
         sums["search_interval_cpu"] += out["process_cpu_seconds_pre_serialization"]
@@ -145,17 +220,32 @@ def verify_capsule() -> dict:
         residual = out["process_cpu_seconds_pre_serialization"] - accounted
         require(residual >= -0.0001, f"profile {seed}: exclusive accounting exceeds search interval")
         sums["startup_unattributed_residual_cpu"] += max(0.0, residual)
+        per_seed_cpu[str(seed)] = {
+            "candidate_cpu_seconds": seed_total,
+            "internal_search_cpu_seconds": seed_internal,
+            "target_process_cpu_seconds": rec["target_cpu_seconds"],
+            "classes": seed_classes,
+            "exact_duplicate_zero_overhead_candidate_only_ceiling":
+                seed_total / (seed_total - out["candidate_cpu"]["exact_A_duplicate"]),
+        }
         require(out["ordinary_loss_calls"] == 0 and out["fit_baseline_calls"] == 384, f"profile {seed}: loss-call stages")
         require(out["classes"].get("admitted") == 384 and out["populations"] == 3, f"profile {seed}: fixed work")
     require(sum(c["initialization"] + c["evolution"] for c in classes.values()) == 1152, "classification observations")
     require([classes[c]["initialization"] for c in CLASSES] == [214, 28, 142], "initialization class counts")
     require([classes[c]["evolution"] for c in CLASSES] == [222, 197, 349], "evolution class counts")
+    require([generation_classes[c]["generation_1"] for c in CLASSES] == [129, 87, 168], "generation 1 class counts")
+    require([generation_classes[c]["generation_2"] for c in CLASSES] == [93, 110, 181], "generation 2 class counts")
+    require([len(structural_sets[s]) for s in SEEDS] == [135, 153, 148], "per-seed B key sets")
+    structure_union = set.union(*(structural_sets[s] for s in SEEDS))
+    structure_intersection = set.intersection(*(structural_sets[s] for s in SEEDS))
+    require((len(structure_union), len(structure_intersection)) == (381, 17), "cross-seed B key union/intersection")
     require(close(sums["candidate_cpu"], 0.195115712), "candidate CPU total")
     require(close(sums["search_interval_cpu"], 0.261448736), "search interval CPU total")
     require(close(sums["target_cpu"], 2.322259), "profile target CPU total")
     require(close(sums["worker_tree_cpu_lower_bound"], 2.933687), "worker process-tree lower bound")
 
     compiler = {}
+    structural_throughput = {}
     for seed in SEEDS:
         o0, o2 = outputs[f"throughput-o0-{seed}"], outputs[f"throughput-o2-{seed}"]
         r0, r2 = receipts[f"throughput-o0-{seed}"], receipts[f"throughput-o2-{seed}"]
@@ -165,10 +255,31 @@ def verify_capsule() -> dict:
         require(o0["rng"] == o2["rng"], f"seed {seed}: RNG state")
         compiler[str(seed)] = {"target_cpu_speedup": r0["target_cpu_seconds"] / r2["target_cpu_seconds"],
                                "search_interval_cpu_speedup": o0["process_cpu_seconds_pre_serialization"] / o2["process_cpu_seconds_pre_serialization"]}
+        structural_throughput[str(seed)] = {}
+        for arm, out, receipt in (("O0", o0, r0), ("O2", o2, r2)):
+            require(out["unique_evaluated_B"] == out["unique_committed_B"],
+                    f"seed {seed} {arm}: evaluated/committed B differ")
+            structural_throughput[str(seed)][arm] = {
+                "unique_evaluated_B": out["unique_evaluated_B"],
+                "unique_committed_B": out["unique_committed_B"],
+                "target_process_cpu_seconds": receipt["target_cpu_seconds"],
+                "internal_search_cpu_seconds": out["process_cpu_seconds_pre_serialization"],
+                "evaluated_B_per_target_cpu_second": out["unique_evaluated_B"] / receipt["target_cpu_seconds"],
+                "committed_B_per_target_cpu_second": out["unique_committed_B"] / receipt["target_cpu_seconds"],
+                "evaluated_B_per_internal_cpu_second": out["unique_evaluated_B"] / out["process_cpu_seconds_pre_serialization"],
+                "committed_B_per_internal_cpu_second": out["unique_committed_B"] / out["process_cpu_seconds_pre_serialization"],
+            }
 
     result = {"status": "public_capsule_pass", "invocations": 20,
               "count_only_run_ids": count_runs, "unique_B_run_local_sum": total_unique,
               "per_seed_structure_counts": per_seed, "candidate_classes": classes,
+              "generation_class_counts": generation_classes,
+              "cross_seed_structure_keys": {"union_count": len(structure_union),
+                                             "three_way_intersection_count": len(structure_intersection)},
+              "per_seed_cpu_shares": per_seed_cpu,
+              "pooled_exact_duplicate_zero_overhead_candidate_only_ceiling":
+                  sums["candidate_cpu"] / (sums["candidate_cpu"] - classes["exact_A_duplicate"]["cpu"]),
+              "structural_throughput": structural_throughput,
               "cpu_totals_seconds": sums, "compiler_pairs": compiler,
               "limitations": ["The public capsule binds original raw file hashes but does not publish private-path-bearing raw receipts or canonical ledger payloads.",
                               "Full raw receipts and canonical ledger replay require the retained archive path.",
@@ -177,7 +288,7 @@ def verify_capsule() -> dict:
 
 
 def verify_raw(study_root: Path, source_dir: Path, repo_root: Path,
-               ledger_dir: Path | None) -> dict:
+               ledger_dir: Path | None, capsule: Path = CAPSULE) -> dict:
     """Replay original gate ledger and adapted checker using read-only calls."""
     program = study_root / "evidence/activated-program-20261213"
     prep = study_root / "execution-preparation-20261213"
@@ -286,9 +397,72 @@ def verify_raw(study_root: Path, source_dir: Path, repo_root: Path,
     require(len(completed) == len(reserved) == 20 and state["event_count"] == 46, "canonical event and invocation counts")
     require(state["ledger_head"] == "ae832e675d20f165e50d6358ad330ac1909b098fddf082f657d8ffc682a89f99", "canonical ledger head")
     require(state["pending"] is None, "canonical ledger pending invocation")
+    provenance = read_json(capsule / "provenance.json")
+    published = {entry["run_id"]: entry for entry in provenance["runs"]}
+    build_obj = json.loads(gzip.open(capsule / "runs" / "build-stageb-correction-20261213" /
+                                     "stdout.json.gz", "rt", encoding="utf-8").read())["build"]
+    for arm in ("O0", "O2"):
+        for dependency in build_obj["translation_dependencies_by_arm"][arm]:
+            path = dependency["path"].removeprefix("<STAGEB_SOURCE_ROOT>/")
+            proc = subprocess.run(["git", "-C", str(repo_root), "show",
+                                   f"{provenance['source_commit']}:{path}"],
+                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+            require(proc.returncode == 0, f"source commit lacks build input {path}")
+            require(hashlib.sha256(proc.stdout).hexdigest() == dependency["sha256"],
+                    f"{arm}: source dependency digest mismatch for {Path(path).name}")
+    translation_unit = build_obj["translation_unit"].removeprefix("<STAGEB_SOURCE_ROOT>/")
+    proc = subprocess.run(["git", "-C", str(repo_root), "show",
+                           f"{provenance['source_commit']}:{translation_unit}"],
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+    require(proc.returncode == 0 and hashlib.sha256(proc.stdout).hexdigest() == build_obj["source_sha256"],
+            "historical translation unit differs from recorded source digest")
     for event in completed:
         receipt = Path(event["receipt_path"])
         require(sha(receipt) == event["receipt_sha256"], f"{event['run_id']}: event receipt digest")
+        entry = published.get(event["run_id"])
+        require(entry is not None and sha(receipt) == entry["receipt_sha256"],
+                f"{event['run_id']}: raw receipt is not the published receipt")
+        raw_receipt = read_json(receipt)
+        raw_run = receipt.parent
+        for filename, key in (("stdout.bin", "stdout_sha256"), ("stderr.bin", "stderr_sha256")):
+            captured = raw_run / filename
+            require(sha(captured) == entry[key], f"{event['run_id']}: raw {filename} differs from published digest")
+            summary = read_json(capsule / "runs" / event["run_id"] / "receipt-summary.json")
+            original_key = "original_" + key
+            require(summary[original_key] == sha(captured),
+                    f"{event['run_id']}: receipt summary does not bind raw {filename}")
+        summary = read_json(capsule / "runs" / event["run_id"] / "receipt-summary.json")
+        require(raw_receipt.get("run_id") == event["run_id"]
+                and raw_receipt.get("protocol_sha256") == digest,
+                f"{event['run_id']}: raw receipt identity")
+        require(summary["original_receipt_sha256"] == sha(receipt),
+                f"{event['run_id']}: published summary does not bind raw receipt")
+        require(summary["executable_sha256"] == raw_receipt.get("executable_sha256"),
+                f"{event['run_id']}: target executable digest differs from raw receipt")
+        raw_runtime_hashes = [item["sha256"] for item in raw_receipt.get("runtime_files", [])]
+        require(summary["runtime_file_sha256"] == raw_runtime_hashes,
+                f"{event['run_id']}: runtime file inventory differs from raw receipt")
+        # Published output is parsed JSON recompressed losslessly after only
+        # the historical source-root path substitution in the build record.
+        raw_obj = json.loads((raw_run / "stdout.bin").read_text(encoding="utf-8"))
+        pub_obj = json.loads(gzip.open(capsule / "runs" / event["run_id"] / "stdout.json.gz",
+                                       "rt", encoding="utf-8").read())
+        if event["run_id"] == "build-stageb-correction-20261213":
+            raw_path = raw_obj["build"]["translation_unit"]
+            suffix = "/research/symbolic_throughput_stage_b_20261213/profile.cpp"
+            require(raw_path.endswith(suffix), "raw build translation unit path shape")
+            private_root = raw_path[:-len(suffix)]
+            def redact(value):
+                if isinstance(value, str):
+                    return value.replace(private_root, "<STAGEB_SOURCE_ROOT>")
+                if isinstance(value, list):
+                    return [redact(item) for item in value]
+                if isinstance(value, dict):
+                    return {key: redact(item) for key, item in value.items()}
+                return value
+            raw_obj = redact(raw_obj)
+        require(raw_obj == pub_obj,
+                f"{event['run_id']}: published JSON is not the path-sanitized captured output")
     return {"embedded_audit_status": reconciled["status"], "embedded_receipts": reconciled["receipts"],
             "canonical_ledger_status": "pass_read_only", "canonical_event_count": state["event_count"],
             "canonical_ledger_head": state["ledger_head"], "active_protocol_sha256": digest,
@@ -306,12 +480,15 @@ def main() -> None:
     parser.add_argument("--repo-root", type=Path, default=ROOT.parents[1], help="Genetik checkout containing scripts/research_execution.py")
     parser.add_argument("--ledger-dir", type=Path, help="canonical process ledger (defaults to protocol-bound location)")
     parser.add_argument("--output", type=Path, help="write path-free JSON result")
+    parser.add_argument("--capsule", type=Path, default=CAPSULE,
+                        help="disposable or published evidence capsule directory")
     args = parser.parse_args()
-    result = verify_capsule()
+    result = verify_capsule(args.capsule.resolve())
     if args.study_root:
         require(args.source_dir is not None, "--source-dir is required with --study-root")
         result["raw_archive"] = verify_raw(args.study_root.resolve(), args.source_dir,
-                                           args.repo_root.resolve(), args.ledger_dir)
+                                           args.repo_root.resolve(), args.ledger_dir,
+                                           args.capsule.resolve())
         result["status"] = "public_capsule_and_raw_archive_pass"
     encoded = json.dumps(result, sort_keys=True, indent=2) + "\n"
     if args.output:

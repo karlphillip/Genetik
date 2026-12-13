@@ -2240,10 +2240,20 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
                                    "sha256": "2" * 64, "role": "pipeline-dependency"}]
         predecessor["command"]["args"] = ["/old/driver.py"]
         successor["command"]["args"] = ["/new/driver.py"]
+        predecessor["admission_preflight"] = {"protocol_binding_sha256": "old-preflight"}
+        successor.pop("admission_preflight", None)
+        predecessor["study"]["common_flags"] = ["-std=c++20", "-I", "/old/source/genetik"]
+        successor["study"]["common_flags"] = ["-std=c++20", "-I", "/new/source/genetik"]
         self.assertEqual(research_execution._smoke_recovery_projection(
             predecessor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}),
             research_execution._smoke_recovery_projection(
                 successor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}))
+        successor["study"]["common_flags"][0] = "-ffast-math"
+        self.assertNotEqual(research_execution._smoke_recovery_projection(
+            predecessor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}),
+            research_execution._smoke_recovery_projection(
+                successor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}))
+        successor["study"]["common_flags"][0] = "-std=c++20"
         successor["command"]["args"] = ["/unrelated/command.py"]
         self.assertNotEqual(research_execution._smoke_recovery_projection(
             predecessor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}),

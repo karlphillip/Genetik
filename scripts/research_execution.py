@@ -4016,6 +4016,9 @@ def _smoke_recovery_projection(protocol: dict, replacements: dict[str, str]) -> 
     if isinstance(limits, dict):
         limits.pop("max_invocations", None)
     value.pop("source_commit", None)
+    # A corrected executable requires a fresh admission preflight; its receipt
+    # and binding are qualification evidence, not a change to the scientific plan.
+    value.pop("admission_preflight", None)
     for collection in ("artifacts", "frozen_artifacts"):
         rows = value.get(collection)
         if isinstance(rows, list):
@@ -4045,6 +4048,11 @@ def _smoke_recovery_projection(protocol: dict, replacements: dict[str, str]) -> 
         for field in ("source_commit", "profile_source_sha256", "translation_unit",
                       "translation_dependencies_by_arm", "expected_binaries"):
             study.pop(field, None)
+        flags = study.get("common_flags")
+        if isinstance(flags, list):
+            for index, flag in enumerate(flags[:-1]):
+                if flag == "-I":
+                    flags[index + 1] = "declared-corrected-source-root"
 
     def normalize_run(run: dict) -> dict:
         run = copy.deepcopy(run)

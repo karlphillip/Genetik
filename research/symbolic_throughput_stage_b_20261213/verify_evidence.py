@@ -51,6 +51,29 @@ def close(a: float, b: float, tolerance: float = 1e-8) -> bool:
     return math.isclose(float(a), float(b), rel_tol=0, abs_tol=tolerance)
 
 
+def verify_receipt_summary_binding(item: dict, receipt: dict, run_id: str) -> None:
+    require(item["receipt_sha256"] == receipt["original_receipt_sha256"],
+            f"{run_id}: provenance receipt digest differs from receipt summary")
+    require(item["stdout_sha256"] == receipt["original_stdout_sha256"] == receipt["stdout_sha256"],
+            f"{run_id}: provenance does not bind original captured stdout")
+    require(item["stderr_sha256"] == receipt["original_stderr_sha256"] == receipt["stderr_sha256"],
+            f"{run_id}: provenance does not bind original captured stderr")
+
+
+def verify_profile_binary_binding(run_id: str, output: dict, binaries: dict,
+                                  runtime_hashes: list[str]) -> None:
+    if run_id.startswith("throughput-o0-"):
+        arm = "O0"
+    elif run_id.startswith(("throughput-o2-", "profile-o2-", "neutral-", "smoke-")):
+        arm = "O2"
+    else:
+        return
+    require(output.get("profile_executable_sha256") == binaries[arm]["sha256"],
+            f"{run_id}: profile executable differs from frozen build record")
+    require(output.get("input_sha256") in runtime_hashes,
+            f"{run_id}: input digest absent from original runtime inventory")
+
+
 def verify_capsule(capsule: Path = CAPSULE) -> dict:
     provenance_path = capsule / "provenance.json"
     require(sha(provenance_path) == PINNED_PROVENANCE_SHA256,
@@ -70,12 +93,7 @@ def verify_capsule(capsule: Path = CAPSULE) -> dict:
         out = json.loads(gzip.open(out_path, "rt", encoding="utf-8").read())
         receipt = read_json(receipt_path)
         require(receipt["run_id"] == rid and receipt["protocol_sha256"] == provenance["protocol_sha256"], f"{rid}: receipt identity")
-        require(item["receipt_sha256"] == receipt["original_receipt_sha256"],
-                f"{rid}: provenance receipt digest differs from receipt summary")
-        require(item["stdout_sha256"] == receipt["original_stdout_sha256"] == receipt["stdout_sha256"],
-                f"{rid}: provenance does not bind original captured stdout")
-        require(item["stderr_sha256"] == receipt["original_stderr_sha256"] == receipt["stderr_sha256"],
-                f"{rid}: provenance does not bind original captured stderr")
+        verify_receipt_summary_binding(item, receipt, rid)
         require(receipt["status"] == "completed" and receipt["returncode"] == 0, f"{rid}: completion status")
         require(receipt["original_stdout_sha256"] == receipt["stdout_sha256"], f"{rid}: original stdout binding")
         require(receipt["original_stderr_sha256"] == receipt["stderr_sha256"], f"{rid}: original stderr binding")
@@ -92,16 +110,8 @@ def verify_capsule(capsule: Path = CAPSULE) -> dict:
         require(binary.get("sha256") and f"-{arm}" in binary.get("argv", []),
                 f"build record {arm}: executable hash/command")
     for rid, out in outputs.items():
-        if rid.startswith("throughput-o0-"):
-            arm = "O0"
-        elif rid.startswith(("throughput-o2-", "profile-o2-", "neutral-", "smoke-")):
-            arm = "O2"
-        else:
-            continue
-        require(out.get("profile_executable_sha256") == binaries[arm]["sha256"],
-                f"{rid}: profile executable differs from frozen build record")
-        require(out.get("input_sha256") in receipts[rid]["runtime_file_sha256"],
-                f"{rid}: input digest absent from original runtime inventory")
+        verify_profile_binary_binding(rid, out, binaries,
+                                      receipts[rid]["runtime_file_sha256"])
     require(build.get("source_commit") == provenance["source_commit"],
             "build source revision differs from capsule source revision")
     source_dir = capsule.parent / "source"

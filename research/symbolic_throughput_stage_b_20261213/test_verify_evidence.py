@@ -1,17 +1,13 @@
 #!/usr/bin/env python3
-"""Disposable negative tests for the published Stage B evidence verifier."""
+"""Read-only regression tests for the published Stage B evidence verifier."""
 from __future__ import annotations
 
+import copy
 import gzip
 import hashlib
 import importlib.util
 import json
-import os
 from pathlib import Path
-import shutil
-import subprocess
-import sys
-import tempfile
 import unittest
 
 HERE = Path(__file__).resolve().parent
@@ -24,61 +20,36 @@ SPEC.loader.exec_module(VERIFIER_MODULE)
 
 
 class CapsuleVerificationTests(unittest.TestCase):
-    def run_verifier(self, capsule: Path) -> subprocess.CompletedProcess[str]:
-        return subprocess.run([sys.executable, "-B", str(VERIFIER), "--capsule", str(capsule)],
-                              text=True, capture_output=True, check=False)
-
-    def copy_capsule(self, root: Path) -> Path:
-        target = root / "capsule"
-        shutil.copytree(CAPSULE, target)
-        shutil.copytree(HERE / "source", root / "source")
-        return target
-
-    def temporary_directory(self, prefix: str):
-        return tempfile.TemporaryDirectory(prefix=prefix,
-                                           dir=os.environ.get("GENETIK_TEST_TMPDIR"))
-
     def test_authentic_capsule_passes(self) -> None:
-        with self.temporary_directory("stageb-authentic-copy-") as temp:
-            capsule = self.copy_capsule(Path(temp))
-            result = self.run_verifier(capsule)
-            self.assertEqual(result.returncode, 0, result.stderr + result.stdout[-2000:])
+        self.assertEqual(VERIFIER_MODULE.verify_capsule(CAPSULE)["status"], "public_capsule_pass")
 
-    def test_modified_original_receipt_digest_fails(self) -> None:
-        with self.temporary_directory("stageb-receipt-tamper-") as temp:
-            capsule = self.copy_capsule(Path(temp))
-            path = capsule / "provenance.json"
-            provenance = json.loads(path.read_text())
-            provenance["runs"][0]["receipt_sha256"] = "0" * 64
-            path.write_text(json.dumps(provenance, indent=2, sort_keys=True) + "\n")
-            result = self.run_verifier(capsule)
-            self.assertNotEqual(result.returncode, 0)
-            self.assertIn("provenance manifest digest", result.stderr)
-            VERIFIER_MODULE.PINNED_PROVENANCE_SHA256 = hashlib.sha256(path.read_bytes()).hexdigest()
-            with self.assertRaisesRegex(SystemExit, "provenance receipt digest differs"):
-                VERIFIER_MODULE.verify_capsule(capsule)
+    def test_receipt_digest_corruption_is_rejected_by_summary_binding(self) -> None:
+        provenance = json.loads((CAPSULE / "provenance.json").read_text())
+        item = copy.deepcopy(provenance["runs"][0])
+        receipt = json.loads((CAPSULE / "runs" / item["run_id"] / "receipt-summary.json").read_text())
+        item["receipt_sha256"] = "0" * 64
+        with self.assertRaisesRegex(SystemExit, "provenance receipt digest differs from receipt summary"):
+            VERIFIER_MODULE.verify_receipt_summary_binding(item, receipt, item["run_id"])
 
-    def test_modified_profile_executable_and_rehashed_output_fail(self) -> None:
-        with self.temporary_directory("stageb-executable-tamper-") as temp:
-            capsule = self.copy_capsule(Path(temp))
-            rid = "throughput-o2-7101"
-            out_path = capsule / "runs" / rid / "stdout.json.gz"
-            with gzip.open(out_path, "rt", encoding="utf-8") as stream:
-                output = json.load(stream)
-            output["profile_executable_sha256"] = "0" * 64
-            with out_path.open("wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as packed:
-                packed.write((json.dumps(output, sort_keys=True, separators=(",", ":")) + "\n").encode())
-            provenance_path = capsule / "provenance.json"
-            provenance = json.loads(provenance_path.read_text())
-            item = next(row for row in provenance["runs"] if row["run_id"] == rid)
-            item["published_stdout_sha256"] = hashlib.sha256(out_path.read_bytes()).hexdigest()
-            provenance_path.write_text(json.dumps(provenance, indent=2, sort_keys=True) + "\n")
-            result = self.run_verifier(capsule)
-            self.assertNotEqual(result.returncode, 0)
-            self.assertIn("provenance manifest digest", result.stderr)
-            VERIFIER_MODULE.PINNED_PROVENANCE_SHA256 = hashlib.sha256(provenance_path.read_bytes()).hexdigest()
-            with self.assertRaisesRegex(SystemExit, "profile executable differs from frozen build record"):
-                VERIFIER_MODULE.verify_capsule(capsule)
+    def test_changed_profile_binary_is_rejected_after_output_rehash(self) -> None:
+        rid = "throughput-o2-7101"
+        with gzip.open(CAPSULE / "runs" / rid / "stdout.json.gz", "rt", encoding="utf-8") as stream:
+            output = json.load(stream)
+        output["profile_executable_sha256"] = "0" * 64
+        repacked = gzip.compress((json.dumps(output, sort_keys=True, separators=(",", ":")) + "\n").encode(),
+                                 mtime=0)
+        provenance = json.loads((CAPSULE / "provenance.json").read_text())
+        item = copy.deepcopy(next(row for row in provenance["runs"] if row["run_id"] == rid))
+        item["published_stdout_sha256"] = hashlib.sha256(repacked).hexdigest()
+        self.assertNotEqual(item["published_stdout_sha256"],
+                            next(row for row in provenance["runs"] if row["run_id"] == rid)["published_stdout_sha256"])
+        build_path = CAPSULE / "runs" / "build-stageb-correction-20261213" / "stdout.json.gz"
+        with gzip.open(build_path, "rt", encoding="utf-8") as stream:
+            binaries = json.load(stream)["build"]["binaries"]
+        receipt = json.loads((CAPSULE / "runs" / rid / "receipt-summary.json").read_text())
+        with self.assertRaisesRegex(SystemExit, "profile executable differs from frozen build record"):
+            VERIFIER_MODULE.verify_profile_binary_binding(rid, output, binaries,
+                                                          receipt["runtime_file_sha256"])
 
 
 if __name__ == "__main__":

@@ -201,6 +201,49 @@ qualification, or terminal state. The old protocol becomes inactive; a partial
 activation is either completed from the immutable record or refused. Never
 re-freeze a new protocol against the same ID to bypass this transition.
 
+A separate `continue-smoke-correction` transition is available only when an
+admitted preflight feasibility smoke has failed before qualification or any
+measurement reservation. It is a one-attempt, operator-authorized correction
+of declared software/configuration artifacts. The correction package binds the
+predecessor and successor protocol digests, exact canonical ledger head,
+correction specification, operator authorization, independent review decision
+and review event-log digest. Its activation record is inserted into the
+append-only ledger chain without rewriting prior events, receipts or charges;
+the ledger cache is then advanced to the successor. The predecessor becomes
+inactive. An interrupted cache update can be reconciled only from that exact
+immutable activation record and package.
+
+This transition is narrower than a normal successor: it refuses pending,
+ambiguous or interrupted reservations; any campaign receipt, started
+measurement, qualification, started overall deadline or terminal ledger; a
+changed scientific objective, data identity, seed, criterion, phase/run plan
+or resource ceiling; missing declared software changes or fresh bounded
+build/smoke qualification; stale ledger heads; and any full successor plan
+that exceeds the original invocation, CPU, wall or monotonic-deadline
+allowances. Every consumed preflight run ID must be replaced with a fresh ID.
+It does not replenish budgets, authorize scientific work, or permit a second
+correction. Use disposable ledgers and synthetic fixtures to qualify this
+transition; never edit the canonical ledger by hand.
+
+An explicitly reviewed one-shot allocation amendment may accompany this
+transition only when a failed premeasurement smoke is the sole blocker and a
+separate operator authorization binds the amendment digest, exact predecessor
+protocol and ledger head, exact charged history, independent review, and a
+fresh monotonic deadline. The amendment is appended to the same ledger and
+never edits earlier charges or receipts. Its new lifetime caps equal the
+historical charged CPU/wall plus the newly authorized allowance, while its
+invocation cap equals prior reservations plus the admitted successor plan.
+The immutable predecessor caps remain recorded by the genesis event. All new
+per-invocation, supervisor, phase, orchestration, verification, reporting and
+deadline reservations must fit before activation. A read-only
+`--dry-run --ledger-snapshot DIR` first compares the disposable snapshot
+byte-for-byte with canonical ledger files, then validates the exact reviewed
+successor against the isolated copy under a shared lock. It requires the
+snapshot and writes neither the successor package nor ledger state. This is not a general
+budget-replenishment mechanism: it is one correction attempt, only before
+qualification or measurement, and duplicate or concurrent admission fails
+closed.
+
 Each external process runs under a dedicated Linux supervisor worker. This
 isolates descendant adoption from unrelated caller children. Target and
 supervisor CPU/wall/RSS measurements are recorded separately. Cumulative

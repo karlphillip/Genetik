@@ -1,4 +1,5 @@
 """Engineering contract tests for the separate pinned-program execution path."""
+import copy
 import hashlib
 import json
 import os
@@ -17,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HARNESS = ROOT / "scripts" / "research_execution.py"
 sys.path.insert(0, str(ROOT / "scripts"))
 from research_execution import (GateError, continuation_next_action,
+                                canonical_json, sha256_bytes,
                                 _resolve_authenticated_run_output,
                                 _require_receipt_measurements,
                                 _validate_controller_file_phase,
@@ -1247,7 +1249,6 @@ class BoundedProgramExecutionTests(unittest.TestCase):
         self.assertTrue(incomplete)
         self.assertEqual(cpu_charge, 6.2)
         self.assertEqual(wall_charge, 9.0)
-
         measured_success = {**measured, "target_cpu_seconds": 5.2, "target_wall_seconds": 5.5,
                             "cpu_seconds": 8.6, "worker_process_tree_cpu_seconds": 8.7,
                             "wall_seconds": 9.0}
@@ -1256,6 +1257,7 @@ class BoundedProgramExecutionTests(unittest.TestCase):
         self.assertFalse(incomplete)
         self.assertEqual(cpu_charge, 8.7)
         self.assertEqual(wall_charge, 9.0)
+
 
     def test_lifetime_invocation_capacity_is_reserved_for_the_whole_remaining_plan(self):
         protocol = self.protocol(max_total_cpu=5.0, max_total_wall=5.0)
@@ -1826,6 +1828,545 @@ class BoundedProgramExecutionTests(unittest.TestCase):
                 research_execution.freeze_program_protocol(protocol_source, destination)
             initialize.assert_called_once()
         self.assertTrue((destination / "PROGRAM.sha256").is_file())
+
+
+class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.case_index = 0
+        self.python = Path(sys.executable).resolve()
+        self.script = self.root / "stub.py"
+        self.script.write_text("import sys\nsys.exit(9 if sys.argv[-1] == 'smoke' else 0)\n")
+        self.script.chmod(0o755)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def command(self, *args):
+        env = os.environ.copy()
+        env["GENETIK_RESEARCH_PROCESS_LEDGER_ROOT"] = str(self.ledger_root)
+        return subprocess.run([sys.executable, str(HARNESS), *map(str, args)],
+                              env=env, text=True, capture_output=True, timeout=15)
+
+    def protocol(self, *, invocation_cap=8, total_cpu=80.0, total_wall=80.0):
+        program_id = f"smoke-recovery-test-{self.case_index}"
+        runs = [
+            {"run_id": "build-old", "phase_id": "preflight", "method": "build",
+             "stdin_artifact": None, "args": ["build"], "max_cpu_seconds": 1, "max_wall_seconds": 1},
+            {"run_id": "smoke-old", "phase_id": "preflight", "method": "smoke",
+             "stdin_artifact": None, "args": ["smoke"], "max_cpu_seconds": 1, "max_wall_seconds": 1},
+            {"run_id": "measure-7101", "phase_id": "campaign", "method": "profile",
+             "stdin_artifact": None, "seed": 7101, "args": ["measure"], "max_cpu_seconds": 1, "max_wall_seconds": 1},
+        ]
+        return {
+            "schema": 1, "kind": "bounded_program", "protocol_id": "smoke-recovery-test",
+            "source_commit": "a" * 40, "scope": "synthetic recovery gate fixture",
+            "hypothesis": "the gate admits a single correction only after a failed smoke",
+            "grammar": "synthetic fixed workload",
+            "acceptance_criteria": ["preserve all scientific and resource settings"],
+            "study": {"inputs": [{"id": "training", "sha256": "1" * 64}],
+                      "seeds": [7101], "objective": "fixed-work profile"},
+            "program_budget": {
+                "program_id": program_id,
+                "ledger_dir": str(self.ledger_root / program_id),
+                "max_lifetime_invocations": invocation_cap,
+                "max_lifetime_cpu_seconds": total_cpu,
+                "max_lifetime_wall_seconds": total_wall,
+            },
+            "command": {
+                "executable": str(self.python), "sha256": sha(self.python),
+                "version": sys.version.split()[0],
+                "args": ["-c", "import sys; sys.exit(9 if sys.argv[-1] == 'smoke' else 0)"],
+                "environment": {"PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C",
+                                "PYTHONHASHSEED": "0"},
+                "runtime_files": [],
+            },
+            "artifacts": [],
+            "limits": {
+                "max_invocations": len(runs), "max_total_cpu_seconds": total_cpu,
+                "max_total_wall_seconds": total_wall, "max_cpu_seconds": 2,
+                "max_wall_seconds": 2, "max_address_space_bytes": 512 * 1024 * 1024,
+                "max_stdin_bytes": 0, "max_output_bytes": 4096,
+                "max_file_bytes": 1024 * 1024,
+            },
+            "runs": runs,
+            "phase_plan": [
+                {"phase_id": phase, "run_ids": ids}
+                for phase, ids in (("preflight", ["build-old", "smoke-old"]),
+                                   ("campaign", ["measure-7101"]),
+                                   ("verification", []), ("scoring", []),
+                                   ("aggregation", []), ("recovery", []))
+            ],
+        }
+
+    def prepare(self, *, changed=None, invocation_cap=8, total_cpu=80.0,
+                total_wall=80.0, tamper_receipt=False, start_measurement=False,
+                stale_head=False, interrupted=False, allocation=False):
+        import research_execution as gate
+
+        self.case_index += 1
+        self.ledger_root = self.root / f"process-ledgers-{self.case_index}"
+        self.protocol_dir = self.root / f"predecessor-{self.case_index}"
+        self.successor_dir = self.root / f"successor-{self.case_index}"
+
+        predecessor = self.protocol(invocation_cap=invocation_cap,
+                                    total_cpu=total_cpu, total_wall=total_wall)
+        if allocation:
+            predecessor["runs"][2]["method"] = "neutral-full"
+            for index in range(3, 20):
+                predecessor["runs"].append({
+                    "run_id": f"measure-{index:02d}", "phase_id": "campaign", "method": "profile",
+                    "stdin_artifact": None, "seed": 7101, "args": ["measure"],
+                    "max_cpu_seconds": 1, "max_wall_seconds": 1,
+                })
+                predecessor["runs"][-1]["method"] = (
+                    "neutral-full", "throughput-o0", "profile-o2")[(index - 3) % 3]
+            predecessor["phase_plan"][1]["run_ids"] = [r["run_id"] for r in predecessor["runs"][2:]]
+            predecessor["limits"]["max_invocations"] = 20
+            predecessor["program_budget"].update(max_new_cpu_seconds=1800.0, max_new_wall_seconds=2400.0)
+            predecessor["study"]["resource_envelope"] = {
+                "total_reserved_cpu_seconds": 1800.0, "total_reserved_wall_seconds": 2400.0,
+                "phase_reserved_cpu_seconds": [300, 300, 600, 300],
+                "phase_reserved_wall_seconds": [400, 400, 800, 400],
+                "pipeline_preflight_cpu_seconds": 52, "pipeline_preflight_wall_seconds": 72,
+                "analysis_and_reporting_cpu_seconds": 300, "analysis_and_reporting_wall_seconds": 400,
+            }
+        source = self.root / "predecessor.json"
+        source.write_text(json.dumps(predecessor, sort_keys=True))
+        frozen = self.command("freeze-program", "--protocol", source,
+                              "--destination", self.protocol_dir)
+        self.assertEqual(frozen.returncode, 0, frozen.stderr)
+        build = self.command("run-program", "--protocol-dir", self.protocol_dir,
+                             "--run-id", "build-old")
+        self.assertEqual(build.returncode, 0, build.stderr)
+        smoke = self.command("run-program", "--protocol-dir", self.protocol_dir,
+                             "--run-id", "smoke-old")
+        self.assertNotEqual(smoke.returncode, 0)
+        if start_measurement:
+            measurement = self.command("run-program", "--protocol-dir", self.protocol_dir,
+                                       "--run-id", "measure-7101")
+            self.assertEqual(measurement.returncode, 0, measurement.stderr)
+        receipt = self.protocol_dir / "runs" / "smoke-old" / "receipt.json"
+        if tamper_receipt:
+            receipt.chmod(0o644)
+            receipt.write_bytes(receipt.read_bytes() + b" ")
+
+        state_path = self.ledger_root / predecessor["program_budget"]["program_id"] / "process-budget.json"
+        state = json.loads(state_path.read_bytes())
+        successor = copy.deepcopy(predecessor)
+        successor["source_commit"] = "b" * 40
+        successor["command"]["executable"] = str(Path("/bin/true").resolve())
+        successor["command"]["sha256"] = sha(successor["command"]["executable"])
+        successor["command"]["version"] = "coreutils-true"
+        replacements = {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}
+        for run in successor["runs"]:
+            if run["run_id"] in replacements:
+                run["run_id"] = replacements[run["run_id"]]
+        for phase in successor["phase_plan"]:
+            phase["run_ids"] = [replacements.get(run_id, run_id) for run_id in phase["run_ids"]]
+        if allocation:
+            successor["program_budget"].update(
+                max_lifetime_invocations=22,
+                max_lifetime_cpu_seconds=state["cpu_seconds_charged"] + 1800.0,
+                max_lifetime_wall_seconds=state["wall_seconds_charged"] + 2400.0)
+        if changed == "criteria":
+            successor["acceptance_criteria"] = ["different threshold"]
+        elif changed == "input":
+            successor["study"]["inputs"][0]["sha256"] = "2" * 64
+        elif changed == "seed":
+            successor["study"]["seeds"] = [7102]
+            successor["runs"][-1]["seed"] = 7102
+        successor_source = self.root / "successor.json"
+        successor_source.write_text(json.dumps(successor, sort_keys=True))
+        predecessor_sha = (self.protocol_dir / "PROGRAM.sha256").read_text().split()[0]
+        successor_sha = hashlib.sha256(canonical_json(successor)).hexdigest()
+        spec = {
+            "schema": 1, "correction_id": "smoke-config-fix-r1",
+            "program_id": predecessor["program_budget"]["program_id"],
+            "predecessor_protocol_sha256": predecessor_sha,
+            "successor_protocol_sha256": successor_sha,
+            "predecessor_ledger_head": "0" * 64 if stale_head else state["ledger_head"],
+            "premeasurement_phase_ids": ["preflight"],
+            "measurement_phase_ids": ["campaign"],
+            "replacement_run_ids": replacements,
+            "failed_smoke_run_ids": ["smoke-old"],
+            "declared_changes": gate._smoke_protocol_changes(predecessor, successor),
+            "preserved_science_sha256": hashlib.sha256(canonical_json(
+                gate._smoke_recovery_projection(predecessor, replacements))).hexdigest(),
+            "deadline_monotonic_ns": time.monotonic_ns() + 120_000_000_000,
+            "deadline_boot_id": gate._kernel_boot_id(),
+        }
+        if allocation:
+            spec.pop("deadline_monotonic_ns")
+            spec.pop("deadline_boot_id")
+            spec["deadline_seconds"] = 2400
+            spec["allocation_amendment"] = {
+                "schema": 1, "kind": "one_shot_failed_smoke_allocation",
+                "prior_invocation_ceiling": 20, "prior_invocations_reserved": 2,
+                "prior_cpu_ceiling_seconds": 1800.0,
+                "prior_cpu_charged_seconds": state["cpu_seconds_charged"],
+                "prior_wall_ceiling_seconds": 2400.0,
+                "prior_wall_charged_seconds": state["wall_seconds_charged"],
+                "additional_invocations": 20, "additional_cpu_seconds": 1800.0,
+                "additional_wall_seconds": 2400.0,
+                "new_invocation_ceiling": 22,
+                "new_cpu_ceiling_seconds": successor["program_budget"]["max_lifetime_cpu_seconds"],
+                "new_wall_ceiling_seconds": successor["program_budget"]["max_lifetime_wall_seconds"],
+            }
+        spec_path = self.root / "correction-spec.json"
+        spec_path.write_text(json.dumps(spec, sort_keys=True))
+        authorization = {
+            "schema": 1, "authorization_id": "operator-approval-smoke-r1",
+            "authorized": True, "program_id": spec["program_id"],
+            "predecessor_protocol_sha256": predecessor_sha,
+            "successor_protocol_sha256": successor_sha,
+            "predecessor_ledger_head": spec["predecessor_ledger_head"],
+            "correction_spec_sha256": sha(spec_path), "max_correction_attempts": 1,
+        }
+        if allocation:
+            authorization["deadline_seconds"] = 2400
+            authorization["allocation_amendment_sha256"] = hashlib.sha256(
+                canonical_json(spec["allocation_amendment"])).hexdigest()
+        else:
+            authorization["deadline_monotonic_ns"] = spec["deadline_monotonic_ns"]
+            authorization["deadline_boot_id"] = spec["deadline_boot_id"]
+        authorization_path = self.root / "authorization.json"
+        authorization_path.write_text(json.dumps(authorization, sort_keys=True))
+        review_log = self.root / "review.jsonl"
+        review_log.write_text('{"event":"inspected","commands":3}\n')
+        review = {
+            "decision": "ready", "inspected": True,
+            "candidate_protocol_sha256": successor_sha,
+            "correction_spec_sha256": sha(spec_path),
+            "commands": [{"command": "python3 -B -m unittest", "exit_code": 0}],
+            "review_log_path": str(review_log), "review_log_sha256": sha(review_log),
+        }
+        review_path = self.root / "review-decision.json"
+        review_path.write_text(json.dumps(review, sort_keys=True))
+        return predecessor, successor, source, successor_source, spec_path, authorization_path, review_path, state
+
+    def activate(self, prepared, *, dry_run=False):
+        import shutil
+
+        _, _, predecessor_source, successor_source, spec, authorization, review, _ = prepared
+        args = [
+            "continue-smoke-correction", "--predecessor-dir", self.protocol_dir,
+            "--protocol", successor_source, "--destination", self.successor_dir,
+            "--correction-spec", spec, "--authorization", authorization,
+            "--review-decision", review]
+        if dry_run:
+            ledger = self.ledger_root / prepared[0]["program_budget"]["program_id"]
+            snapshot = self.root / "ledger-snapshot"
+            snapshot.mkdir(exist_ok=True)
+            for name in ("process-events.jsonl", "process-budget.json", "process-budget.lock",
+                         "protocol-successor.json"):
+                source = ledger / name
+                if source.exists():
+                    shutil.copy2(source, snapshot / name)
+            args.append("--dry-run")
+            args.extend(("--ledger-snapshot", str(snapshot)))
+        return self.command(*args)
+
+    def test_stage_b_phase_reservations_cover_run_and_pipeline_envelopes(self):
+        import research_execution as gate
+
+        runs = [{"method": "build", "max_cpu_seconds": 220, "max_wall_seconds": 260},
+                {"method": "smoke", "max_cpu_seconds": 60, "max_wall_seconds": 80}]
+        runs.extend({"method": f"neutral-{mode}", "max_cpu_seconds": 25, "max_wall_seconds": 40}
+                    for _ in range(3) for mode in ("full", "count", "off"))
+        runs.extend({"method": f"throughput-{arm}", "max_cpu_seconds": 50, "max_wall_seconds": 75}
+                    for _ in range(3) for arm in ("o0", "o2"))
+        runs.extend({"method": "profile-o2", "max_cpu_seconds": 80, "max_wall_seconds": 120}
+                    for _ in range(3))
+        protocol = {"runs": runs, "study": {"resource_envelope": {
+            "phase_reserved_cpu_seconds": [338, 252, 567, 300],
+            "phase_reserved_wall_seconds": [418, 387, 837, 420],
+            "pipeline_preflight_cpu_seconds": 52,
+            "pipeline_preflight_wall_seconds": 72,
+            "analysis_and_reporting_cpu_seconds": 300,
+            "analysis_and_reporting_wall_seconds": 420,
+        }}}
+        gate._verify_stage_b_phase_run_reservations(
+            protocol, {"max_cpu_seconds": 220, "max_wall_seconds": 260})
+
+        protocol["study"]["resource_envelope"]["phase_reserved_cpu_seconds"] = [337, 253, 567, 300]
+        with self.assertRaisesRegex(gate.GateError, "phase reservation"):
+            gate._verify_stage_b_phase_run_reservations(
+                protocol, {"max_cpu_seconds": 220, "max_wall_seconds": 260})
+        protocol["study"]["resource_envelope"]["phase_reserved_cpu_seconds"] = [338, 252, 567, 300]
+        protocol["study"]["resource_envelope"]["phase_reserved_wall_seconds"] = [417, 388, 837, 420]
+        with self.assertRaisesRegex(gate.GateError, "phase reservation"):
+            gate._verify_stage_b_phase_run_reservations(
+                protocol, {"max_cpu_seconds": 220, "max_wall_seconds": 260})
+
+    def test_amended_stage_b_allocation_dry_run_and_append_only_activation(self):
+        import research_execution
+
+        prepared = self.prepare(allocation=True, invocation_cap=20,
+                                total_cpu=1800.0, total_wall=2400.0)
+        ledger = self.ledger_root / prepared[0]["program_budget"]["program_id"]
+        before_events = (ledger / "process-events.jsonl").read_bytes()
+        before_state = (ledger / "process-budget.json").read_bytes()
+        dry = self.activate(prepared, dry_run=True)
+        self.assertEqual(dry.returncode, 0, dry.stderr)
+        self.assertFalse(self.successor_dir.exists())
+        self.assertEqual((ledger / "process-events.jsonl").read_bytes(), before_events)
+        self.assertEqual((ledger / "process-budget.json").read_bytes(), before_state)
+
+        admitted = self.activate(prepared)
+        self.assertEqual(admitted.returncode, 0, admitted.stderr)
+        state = json.loads((ledger / "process-budget.json").read_bytes())
+        self.assertEqual(state["invocations_reserved"], 2)
+        self.assertEqual(state["max_lifetime_invocations"], 22)
+        self.assertEqual(state["max_lifetime_cpu_seconds"],
+                         json.loads(prepared[4].read_text())["allocation_amendment"]["new_cpu_ceiling_seconds"])
+        self.assertEqual(state["ledger_head"], json.loads(
+            (ledger / "protocol-successor.json").read_text())["event_sha256"])
+        verified = self.command("verify-program", "--protocol-dir", self.successor_dir)
+        self.assertEqual(verified.returncode, 0, verified.stderr)
+
+    def test_amended_allocation_requires_exact_authorization_and_rejects_resource_overrun(self):
+        import research_execution
+        import shutil
+
+        unauthorized = self.prepare(allocation=True, invocation_cap=20,
+                                    total_cpu=1800.0, total_wall=2400.0)
+        authorization = json.loads(unauthorized[5].read_text())
+        authorization["allocation_amendment_sha256"] = "0" * 64
+        unauthorized[5].write_text(json.dumps(authorization, sort_keys=True))
+        result = self.activate(unauthorized, dry_run=True)
+        self.assertEqual(result.returncode, 3)
+        self.assertIn("allocation amendment", result.stderr)
+        self.assertFalse(self.successor_dir.exists())
+
+        over_budget = self.prepare(allocation=True, invocation_cap=20,
+                                   total_cpu=1800.0, total_wall=2400.0)
+        successor = json.loads(over_budget[3].read_text())
+        successor["study"]["resource_envelope"]["phase_reserved_wall_seconds"] = [800, 800, 800, 800]
+        over_budget[3].write_text(json.dumps(successor, sort_keys=True))
+        spec = json.loads(over_budget[4].read_text())
+        spec["successor_protocol_sha256"] = hashlib.sha256(canonical_json(successor)).hexdigest()
+        spec["declared_changes"] = research_execution._smoke_protocol_changes(over_budget[0], successor)
+        spec["preserved_science_sha256"] = hashlib.sha256(canonical_json(
+            research_execution._smoke_recovery_projection(over_budget[0], spec["replacement_run_ids"]))).hexdigest()
+        over_budget[4].write_text(json.dumps(spec, sort_keys=True))
+        authorization = json.loads(over_budget[5].read_text())
+        authorization["successor_protocol_sha256"] = spec["successor_protocol_sha256"]
+        authorization["correction_spec_sha256"] = sha(over_budget[4])
+        authorization["allocation_amendment_sha256"] = hashlib.sha256(
+            canonical_json(spec["allocation_amendment"])).hexdigest()
+        over_budget[5].write_text(json.dumps(authorization, sort_keys=True))
+        review = json.loads(over_budget[6].read_text())
+        review["candidate_protocol_sha256"] = spec["successor_protocol_sha256"]
+        review["correction_spec_sha256"] = sha(over_budget[4])
+        over_budget[6].write_text(json.dumps(review, sort_keys=True))
+        review["review_log_path"] = str(self.root / "review.jsonl")
+        review_log = Path(review["review_log_path"])
+        review_log.write_text('{"event":"inspected","commands":3}\n')
+        review["review_log_sha256"] = sha(review_log)
+        over_budget[6].write_text(json.dumps(review, sort_keys=True))
+        result = self.activate(over_budget, dry_run=True)
+        self.assertEqual(result.returncode, 3)
+        self.assertIn("phase, pipeline, analysis, or reporting", result.stderr)
+        self.assertFalse(self.successor_dir.exists())
+
+        stale = self.prepare(allocation=True, invocation_cap=20,
+                             total_cpu=1800.0, total_wall=2400.0)
+        ledger = self.ledger_root / stale[0]["program_budget"]["program_id"]
+        snapshot = self.root / "stale-ledger-snapshot"
+        snapshot.mkdir()
+        for name in ("process-events.jsonl", "process-budget.json", "process-budget.lock"):
+            shutil.copy2(ledger / name, snapshot / name)
+        with (snapshot / "process-events.jsonl").open("ab") as stream:
+            stream.write(b"tamper\n")
+        args = ["continue-smoke-correction", "--predecessor-dir", self.protocol_dir,
+                "--protocol", stale[3], "--destination", self.successor_dir,
+                "--correction-spec", stale[4], "--authorization", stale[5],
+                "--review-decision", stale[6], "--dry-run", "--ledger-snapshot", snapshot]
+        result = self.command(*args)
+        self.assertEqual(result.returncode, 3)
+        self.assertIn("snapshot is missing, stale, or differs", result.stderr)
+        self.assertFalse(self.successor_dir.exists())
+
+    def test_correctable_smoke_activation_preserves_history_and_runs_corrected_preflight(self):
+        prepared = self.prepare()
+        state_path = self.ledger_root / prepared[0]["program_budget"]["program_id"] / "process-budget.json"
+        before = json.loads(state_path.read_bytes())
+        old_receipts = {name: sha(self.protocol_dir / "runs" / name / "receipt.json")
+                        for name in ("build-old", "smoke-old")}
+        result = self.activate(prepared)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        after = json.loads(state_path.read_bytes())
+        self.assertEqual(after["invocations_reserved"], before["invocations_reserved"])
+        self.assertEqual(after["cpu_seconds_charged"], before["cpu_seconds_charged"])
+        self.assertEqual(after["wall_seconds_charged"], before["wall_seconds_charged"])
+        self.assertEqual(after["event_count"], before["event_count"] + 1)
+        self.assertEqual(json.loads((self.ledger_root / prepared[0]["program_budget"]["program_id"] / "protocol-successor.json").read_bytes())["event"],
+                         "post_smoke_correction_authorized")
+        self.assertEqual({name: sha(self.protocol_dir / "runs" / name / "receipt.json")
+                          for name in old_receipts}, old_receipts)
+        inactive = self.command("run-program", "--protocol-dir", self.protocol_dir,
+                                "--run-id", "measure-7101")
+        self.assertNotEqual(inactive.returncode, 0)
+        build = self.command("run-program", "--protocol-dir", self.successor_dir,
+                             "--run-id", "build-corrected")
+        self.assertEqual(build.returncode, 0, build.stderr)
+        smoke = self.command("run-program", "--protocol-dir", self.successor_dir,
+                             "--run-id", "smoke-corrected")
+        self.assertEqual(smoke.returncode, 0, smoke.stderr)
+        verified = self.command("verify-program", "--protocol-dir", self.successor_dir)
+        self.assertEqual(verified.returncode, 0, verified.stderr)
+        summary = json.loads(verified.stdout)
+        self.assertEqual(summary["invocations_reserved"], before["invocations_reserved"] + 2)
+        self.assertGreater(summary["cpu_seconds_charged"], before["cpu_seconds_charged"])
+
+    def test_corrected_scientific_criteria_inputs_and_seeds_are_protected(self):
+        for changed in ("criteria", "input", "seed"):
+            with self.subTest(changed=changed):
+                prepared = self.prepare(changed=changed)
+                result = self.activate(prepared)
+                self.assertEqual(result.returncode, 3)
+                self.assertIn("protected scientific", result.stderr)
+                self.assertFalse(self.successor_dir.exists())
+
+    def test_corrected_runner_path_is_normalized_only_through_its_declared_artifact(self):
+        import research_execution
+
+        predecessor, successor, *_ = self.prepare()
+        predecessor["artifacts"] = [{"id": "bounded-driver", "path": "/old/driver.py",
+                                     "sha256": "1" * 64, "role": "pipeline-dependency"}]
+        successor["artifacts"] = [{"id": "bounded-driver", "path": "/new/driver.py",
+                                   "sha256": "2" * 64, "role": "pipeline-dependency"}]
+        predecessor["command"]["args"] = ["/old/driver.py"]
+        successor["command"]["args"] = ["/new/driver.py"]
+        predecessor["admission_preflight"] = {"protocol_binding_sha256": "old-preflight"}
+        successor.pop("admission_preflight", None)
+        predecessor["study"]["common_flags"] = ["-std=c++20", "-I", "/old/source/genetik"]
+        successor["study"]["common_flags"] = ["-std=c++20", "-I", "/new/source/genetik"]
+        self.assertEqual(research_execution._smoke_recovery_projection(
+            predecessor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}),
+            research_execution._smoke_recovery_projection(
+                successor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}))
+        successor["study"]["common_flags"][0] = "-ffast-math"
+        self.assertNotEqual(research_execution._smoke_recovery_projection(
+            predecessor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}),
+            research_execution._smoke_recovery_projection(
+                successor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}))
+        successor["study"]["common_flags"][0] = "-std=c++20"
+        successor["command"]["args"] = ["/unrelated/command.py"]
+        self.assertNotEqual(research_execution._smoke_recovery_projection(
+            predecessor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}),
+            research_execution._smoke_recovery_projection(
+                successor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}))
+
+    def test_uninspected_review_and_expired_original_deadline_are_refused(self):
+        unreviewed = self.prepare()
+        review = json.loads(unreviewed[6].read_bytes())
+        review["inspected"] = False
+        unreviewed[6].write_text(json.dumps(review, sort_keys=True))
+        result = self.activate(unreviewed)
+        self.assertEqual(result.returncode, 3)
+        self.assertIn("independent review", result.stderr)
+        self.assertFalse(self.successor_dir.exists())
+
+        expired = self.prepare()
+        spec = json.loads(expired[4].read_bytes())
+        spec["deadline_monotonic_ns"] = time.monotonic_ns() - 1
+        expired[4].write_text(json.dumps(spec, sort_keys=True))
+        authorization = json.loads(expired[5].read_bytes())
+        authorization["deadline_monotonic_ns"] = spec["deadline_monotonic_ns"]
+        authorization["correction_spec_sha256"] = sha(expired[4])
+        expired[5].write_text(json.dumps(authorization, sort_keys=True))
+        review = json.loads(expired[6].read_bytes())
+        review["correction_spec_sha256"] = sha(expired[4])
+        expired[6].write_text(json.dumps(review, sort_keys=True))
+        result = self.activate(expired)
+        self.assertEqual(result.returncode, 3)
+        self.assertIn("deadline", result.stderr)
+        self.assertFalse(self.successor_dir.exists())
+
+    def test_resource_exhaustion_stale_head_and_tampered_receipt_refuse_without_activation(self):
+        cases = (({"invocation_cap": 3}, "invocation ceiling"),
+                 ({"stale_head": True}, "stale"),
+                 ({"tamper_receipt": True}, "missing or tampered"))
+        for kwargs, diagnostic in cases:
+            with self.subTest(diagnostic=diagnostic):
+                prepared = self.prepare(**kwargs)
+                result = self.activate(prepared)
+                self.assertEqual(result.returncode, 3)
+                self.assertIn(diagnostic, result.stderr)
+                self.assertFalse(self.successor_dir.exists())
+
+    def test_measurement_started_duplicate_authorization_and_replay_are_fail_closed(self):
+        started = self.prepare(start_measurement=True)
+        refused = self.activate(started)
+        self.assertEqual(refused.returncode, 3)
+        self.assertIn("out-of-phase", refused.stderr)
+        self.assertFalse(self.successor_dir.exists())
+
+        prepared = self.prepare()
+        first = self.activate(prepared)
+        self.assertEqual(first.returncode, 0, first.stderr)
+        auth = json.loads(prepared[5].read_bytes())
+        auth["authorization_id"] = "duplicate-operator-authorization"
+        duplicate_auth = self.root / "duplicate-authorization.json"
+        duplicate_auth.write_text(json.dumps(auth, sort_keys=True))
+        duplicate = self.command(
+            "continue-smoke-correction", "--predecessor-dir", self.protocol_dir,
+            "--protocol", prepared[3], "--destination", self.successor_dir,
+            "--correction-spec", prepared[4], "--authorization", duplicate_auth,
+            "--review-decision", prepared[6])
+        self.assertEqual(duplicate.returncode, 3)
+        self.assertIn("one-shot correction", duplicate.stderr)
+        verified = self.command("verify-program", "--protocol-dir", self.successor_dir)
+        self.assertEqual(verified.returncode, 0, verified.stderr)
+        program_id = prepared[0]["program_budget"]["program_id"]
+        events = (self.ledger_root / program_id / "process-events.jsonl").read_text().splitlines()
+        self.assertEqual(sum('post_smoke_correction_authorized' in line for line in events), 0)
+        self.assertEqual(json.loads((self.ledger_root / program_id / "protocol-successor.json").read_bytes())["event"],
+                         "post_smoke_correction_authorized")
+
+    def test_interrupted_activation_reconciles_exact_successor_without_duplicate_charges(self):
+        import research_execution as gate
+
+        prepared = self.prepare()
+        predecessor, successor, _, _, spec_path, authorization_path, review_path, _ = prepared
+        successor_sha = hashlib.sha256(canonical_json(successor)).hexdigest()
+        ledger = self.ledger_root / predecessor["program_budget"]["program_id"]
+        with mock.patch.object(gate, "PROCESS_LEDGER_ROOT", self.ledger_root):
+            with mock.patch.object(gate, "_replace_process_budget", side_effect=OSError("injected interruption")):
+                with self.assertRaises(OSError):
+                    gate.recover_smoke_correction(self.protocol_dir, prepared[3], self.successor_dir,
+                                                  spec_path, authorization_path, review_path)
+        stale_state = json.loads((ledger / "process-budget.json").read_bytes())
+        self.assertEqual(stale_state["frozen_protocol_sha256"],
+                         (self.protocol_dir / "PROGRAM.sha256").read_text().split()[0])
+        with mock.patch.object(gate, "PROCESS_LEDGER_ROOT", self.ledger_root):
+            gate.read_frozen_program(self.successor_dir)
+        repaired = json.loads((ledger / "process-budget.json").read_bytes())
+        self.assertEqual(repaired["frozen_protocol_sha256"], successor_sha)
+        count = repaired["event_count"]
+        retry = self.activate(prepared)
+        self.assertEqual(retry.returncode, 0, retry.stderr)
+        self.assertEqual(json.loads((ledger / "process-budget.json").read_bytes())["event_count"], count)
+
+    def test_concurrent_activation_has_one_append_only_authorization(self):
+        prepared = self.prepare()
+        args = ("continue-smoke-correction", "--predecessor-dir", str(self.protocol_dir),
+                "--protocol", str(prepared[3]), "--destination", str(self.successor_dir),
+                "--correction-spec", str(prepared[4]), "--authorization", str(prepared[5]),
+                "--review-decision", str(prepared[6]))
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results = list(pool.map(lambda _: self.command(*args), range(2)))
+        self.assertTrue(all(result.returncode == 0 for result in results),
+                        [result.stderr for result in results])
+        program_id = prepared[0]["program_budget"]["program_id"]
+        events = (self.ledger_root / program_id / "process-events.jsonl").read_text().splitlines()
+        self.assertEqual(sum('post_smoke_correction_authorized' in line for line in events), 0)
+        event = json.loads((self.ledger_root / program_id / "protocol-successor.json").read_bytes())
+        self.assertEqual(event["event"], "post_smoke_correction_authorized")
+
 
 
 class ContinuationLifecycleContractTests(unittest.TestCase):

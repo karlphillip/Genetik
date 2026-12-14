@@ -108,6 +108,23 @@ class PerformanceBuildCheckTests(unittest.TestCase):
                 self.assertTrue(any("unsupported floating-point model option" in error
                                     for error in self.run_fixture(commands)))
 
+    def test_rejects_clang_cl_fast_fp_model(self):
+        commands = [entry(source, "/O2 /fp:strict -ffp-model=fast", "clang-cl.exe")
+                    for source in SOURCES]
+        self.assertTrue(any("unsupported floating-point model option" in error
+                            for error in self.run_fixture(commands)))
+
+    def test_rejects_additional_relaxed_gnu_fp_controls(self):
+        for unsafe in ("-fno-honor-nans", "-fno-honor-infinities", "-fapprox-func",
+                       "-fno-rounding-math", "-fno-math-errno", "-fexcess-precision=fast",
+                       "-fdenormal-fp-math=positive-zero"):
+            with self.subTest(unsafe=unsafe):
+                commands = [entry(source, f"-O2 -fno-fast-math -ffp-contract=off {unsafe}")
+                            for source in SOURCES]
+                self.assertTrue(any("unsafe floating-point option" in error or
+                                    "unsupported denormal floating-point option" in error
+                                    for error in self.run_fixture(commands)))
+
     def test_rejects_msvc_optimization_disabled_by_later_override(self):
         commands = [entry(source, "/O2 /fp:strict /Od", "cl.exe") for source in SOURCES]
         self.assertTrue(any("effective optimization is /OD" in error

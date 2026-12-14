@@ -28,6 +28,12 @@ UNSAFE_GNU_FLAGS = {
     "-fno-signed-zeros",
     "-fno-trapping-math",
     "-freciprocal-math",
+    "-fno-honor-nans",
+    "-fno-honor-infinities",
+    "-fapprox-func",
+    "-fno-rounding-math",
+    "-fno-math-errno",
+    "-fexcess-precision=fast",
 }
 
 
@@ -71,6 +77,10 @@ def inspect_command(tokens: list[str], source: str) -> str | None:
     if response_files:
         return (f"{source}: unresolved compiler response file {response_files[0]!r}; "
                 "expand compiler response files before verification")
+    fp_models = [token for token in flags if token.startswith("-ffp-model=")]
+    if fp_models:
+        return (f"{source}: unsupported floating-point model option {fp_models[0]!r}; "
+                "use explicit strict floating-point options")
     if compiler in {"cl", "cl.exe", "clang-cl", "clang-cl.exe"}:
         upper = [token.upper() for token in flags]
         optimization_flags = [token for token in upper
@@ -97,13 +107,10 @@ def inspect_command(tokens: list[str], source: str) -> str | None:
         effective = optimization_flags[-1] if optimization_flags else "none"
         return f"{source}: effective optimization is {effective}; expected -O2 or -O3"
 
-    # Clang's composite model option can enable relaxed FP semantics and can
-    # reset several individual flags. Until we model its ordered expansion,
-    # fail closed for every value rather than trusting later partial overrides.
-    if any(token.startswith("-ffp-model=") for token in flags):
-        model = next(token for token in flags if token.startswith("-ffp-model="))
-        return (f"{source}: unsupported floating-point model option {model!r}; "
-                "use explicit strict floating-point options")
+    for token in flags:
+        if token.startswith(("-fdenormal-fp-math=", "-fdenormal-fp-math-f32=")):
+            if not token.endswith("=ieee"):
+                return f"{source}: unsupported denormal floating-point option {token!r}"
 
     if any(token in UNSAFE_GNU_FLAGS for token in flags):
         unsafe = next(token for token in flags if token in UNSAFE_GNU_FLAGS)

@@ -37,6 +37,12 @@ UNSAFE_GNU_FLAGS = {
     "-fexcess-precision=fast",
 }
 
+UNSAFE_CLANG_FLAGS = {
+    "-menable-unsafe-fp-math", "-menable-no-infs", "-menable-no-nans",
+    "-mno-infs", "-mno-nans", "-mno-signed-zeros", "-mno-trapping-math",
+    "-mno-rounding-math", "-mreassociate", "-mrecip",
+}
+
 
 def command_tokens(entry: dict) -> list[str]:
     if isinstance(entry.get("arguments"), list):
@@ -91,6 +97,18 @@ def inspect_command(tokens: list[str], source: str) -> str | None:
     unsafe = next((token for token in flags if token in UNSAFE_GNU_FLAGS), None)
     if unsafe:
         return f"{source}: unsafe floating-point option {unsafe} is present"
+    unsafe_clang_fp = next((token for token in flags if token in UNSAFE_CLANG_FLAGS), None)
+    if unsafe_clang_fp:
+        return f"{source}: unsafe Clang floating-point option {unsafe_clang_fp!r} is present"
+    clang_passthrough = ("-Xclang", "-mllvm", "-load", "-plugin", "-fpass-plugin")
+    unsupported_clang = next((token for token in flags
+                              if token in clang_passthrough
+                              or token.startswith(("-Xclang=", "-mllvm=", "-fpass-plugin=",
+                                                  "-load=", "-plugin="))
+                              or token.lower().startswith("/clang:")), None)
+    if unsupported_clang:
+        return (f"{source}: unsupported Clang pass-through option {unsupported_clang!r}; "
+                "verify frontend/backend flags separately")
     contracts = [token for token in flags if token.startswith("-ffp-contract=")]
     if contracts and contracts[-1] != "-ffp-contract=off":
         return f"{source}: effective command must retain -ffp-contract=off"
@@ -98,24 +116,7 @@ def inspect_command(tokens: list[str], source: str) -> str | None:
     if fast_math and fast_math[-1] != "-fno-fast-math":
         return f"{source}: effective command must retain -fno-fast-math"
     clang_family = compiler in {"clang-cl", "clang-cl.exe"} or compiler.startswith("clang++")
-    if clang_family:
-        clang_unsafe_fp = {
-            "-menable-unsafe-fp-math", "-menable-no-infs", "-menable-no-nans",
-            "-mno-infs", "-mno-nans", "-mno-signed-zeros", "-mno-trapping-math",
-            "-mno-rounding-math", "-mreassociate", "-mrecip",
-        }
-        unsafe_clang_fp = next((token for token in flags if token in clang_unsafe_fp), None)
-        if unsafe_clang_fp:
-            return f"{source}: unsafe Clang floating-point option {unsafe_clang_fp!r} is present"
-        unsupported = next((token for token in flags
-                            if token in {"-Xclang", "-mllvm", "-load", "-plugin", "-fpass-plugin"}
-                            or token.startswith(("-Xclang=", "-mllvm=", "-fpass-plugin=",
-                                                "-load=", "-plugin="))
-                            or token.lower().startswith("/clang:")), None)
-        if unsupported is not None:
-            return (f"{source}: unsupported Clang pass-through option {unsupported!r}; "
-                    "verify frontend/backend flags separately")
-    else:
+    if not clang_family:
         unsupported = next((token for token in flags
                             if token in {"-fplugin", "-specs", "-wrapper"}
                             or token.startswith(("-fplugin=", "-fplugin-arg-", "-specs=", "-B"))), None)

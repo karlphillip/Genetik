@@ -1,6 +1,5 @@
 import importlib.util
 import json
-import tempfile
 import unittest
 from pathlib import Path
 
@@ -15,23 +14,33 @@ SPEC.loader.exec_module(CHECKER)
 SOURCES = CHECKER.REQUIRED_SOURCES
 
 
-def entry(source, flags):
+class CompileDatabase:
+    def __init__(self, commands):
+        self.content = json.dumps(commands)
+
+    def read_text(self, encoding="utf-8"):
+        return self.content
+
+
+def entry(source, flags, compiler="/usr/bin/c++"):
     return {
         "directory": "/repo",
         "file": "/repo/" + source,
-        "command": "/usr/bin/c++ " + flags + " -c /repo/" + source,
+        "command": compiler + " " + flags + " -c /repo/" + source,
     }
 
 
 class PerformanceBuildCheckTests(unittest.TestCase):
     def run_fixture(self, commands):
-        with tempfile.TemporaryDirectory() as temporary:
-            path = Path(temporary) / "compile_commands.json"
-            path.write_text(json.dumps(commands), encoding="utf-8")
-            return CHECKER.verify_compile_commands(path, Path("/repo"), SOURCES)
+        return CHECKER.verify_compile_commands(CompileDatabase(commands), Path("/repo"), SOURCES)
 
     def test_accepts_optimized_strict_fp_commands(self):
         commands = [entry(source, "-O3 -DNDEBUG -fno-fast-math -ffp-contract=off")
+                    for source in SOURCES]
+        self.assertEqual(self.run_fixture(commands), [])
+
+    def test_accepts_versioned_gnu_compiler(self):
+        commands = [entry(source, "-O2 -fno-fast-math -ffp-contract=off", "/usr/bin/g++-13")
                     for source in SOURCES]
         self.assertEqual(self.run_fixture(commands), [])
 
@@ -58,6 +67,15 @@ class PerformanceBuildCheckTests(unittest.TestCase):
                     for source in SOURCES]
         self.assertTrue(any("must retain -ffp-contract=off" in error
                             for error in self.run_fixture(commands)))
+
+    def test_rejects_msvc_optimization_disabled_by_later_override(self):
+        commands = [entry(source, "/O2 /fp:strict /Od", "cl.exe") for source in SOURCES]
+        self.assertTrue(any("effective optimization is /OD" in error
+                            for error in self.run_fixture(commands)))
+
+    def test_accepts_msvc_strict_optimized_commands(self):
+        commands = [entry(source, "/O2 /fp:strict", "cl.exe") for source in SOURCES]
+        self.assertEqual(self.run_fixture(commands), [])
 
     def test_requires_each_performance_sensitive_source(self):
         commands = [entry(source, "-O3 -fno-fast-math -ffp-contract=off")

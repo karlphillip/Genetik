@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shlex
 import sys
 from pathlib import Path
@@ -53,17 +54,22 @@ def inspect_command(tokens: list[str], source: str) -> str | None:
     if not tokens:
         return f"{source}: empty compiler command"
 
+    compiler_pattern = re.compile(
+        r"^(?:c\+\+|g\+\+|clang\+\+)(?:-\d+(?:\.\d+)*)?(?:\.exe)?$", re.IGNORECASE)
     compiler_index = next((index for index, token in enumerate(tokens)
-                           if Path(token).name.lower() in {"c++", "g++", "g++.exe", "clang++", "clang++.exe", "cl", "cl.exe"}
-                           or Path(token).name.lower().endswith(("-g++", "-clang++"))), None)
+                           if Path(token).name.lower() in {"cl", "cl.exe", "clang-cl", "clang-cl.exe"}
+                           or compiler_pattern.fullmatch(Path(token).name)), None)
     if compiler_index is None:
         return f"{source}: unable to identify compiler in command {tokens[0]!r}"
     compiler = Path(tokens[compiler_index]).name.lower()
     flags = tokens[compiler_index + 1:]
-    if compiler in {"cl", "cl.exe"}:
+    if compiler in {"cl", "cl.exe", "clang-cl", "clang-cl.exe"}:
         upper = [token.upper() for token in flags]
-        if "/O2" not in upper and "/OX" not in upper:
-            return f"{source}: expected /O2 or /Ox in effective MSVC command"
+        optimization_flags = [token for token in upper
+                              if re.fullmatch(r"/O(?:D|[0-2X])", token)]
+        if not optimization_flags or optimization_flags[-1] not in {"/O2", "/OX"}:
+            effective = optimization_flags[-1] if optimization_flags else "none"
+            return f"{source}: effective optimization is {effective}; expected /O2 or /Ox"
         if "/FP:STRICT" not in upper:
             return f"{source}: expected /fp:strict in effective MSVC command"
         if any(token.startswith("/FP:FAST") for token in upper):

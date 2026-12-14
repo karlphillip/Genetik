@@ -125,7 +125,11 @@ class PerformanceBuildCheckTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which("cmake") and shutil.which("c++"),
                          "real GNU CMake compile database requires CMake and a C++ compiler")
     def test_real_cmake_compile_databases_for_default_and_release(self):
-        with tempfile.TemporaryDirectory(prefix="genetik-performance-db-") as temporary:
+        try:
+            temporary_context = tempfile.TemporaryDirectory(prefix="genetik-performance-db-")
+        except OSError as error:
+            self.skipTest(f"real compile-database test needs a writable temporary directory: {error}")
+        with temporary_context as temporary:
             root = ROOT
             for build_type, expected in (("", False), ("Release", True)):
                 build = Path(temporary) / (build_type or "default")

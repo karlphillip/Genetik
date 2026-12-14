@@ -175,6 +175,18 @@ class PerformanceBuildCheckTests(unittest.TestCase):
         self.assertTrue(any("effective floating-point mode is -FP:FAST" in error
                             for error in self.run_fixture(commands)))
 
+    def test_rejects_clang_cl_gnu_optimization_and_fp_overrides(self):
+        for flags in ("/O2 /fp:strict -Ofast",
+                      "/O2 /fp:strict -ffast-math",
+                      "/O2 /fp:strict -O3 /Od"):
+            with self.subTest(flags=flags):
+                commands = [entry(source, flags, "clang-cl.exe") for source in SOURCES]
+                self.assertTrue(self.run_fixture(commands))
+
+    def test_rejects_gnu_fp_flags_for_msvc(self):
+        commands = [entry(source, "/O2 /fp:strict -ffast-math", "cl.exe") for source in SOURCES]
+        self.assertTrue(self.run_fixture(commands))
+
     @unittest.skipUnless(shutil.which("cmake") and shutil.which("c++"),
                          "real GNU CMake compile database requires CMake and a C++ compiler")
     def test_real_cmake_compile_databases_for_default_and_release(self):

@@ -88,6 +88,15 @@ def inspect_command(tokens: list[str], source: str) -> str | None:
     if fp_models:
         return (f"{source}: unsupported floating-point model option {fp_models[0]!r}; "
                 "use explicit strict floating-point options")
+    unsafe = next((token for token in flags if token in UNSAFE_GNU_FLAGS), None)
+    if unsafe:
+        return f"{source}: unsafe floating-point option {unsafe} is present"
+    contracts = [token for token in flags if token.startswith("-ffp-contract=")]
+    if contracts and contracts[-1] != "-ffp-contract=off":
+        return f"{source}: effective command must retain -ffp-contract=off"
+    fast_math = [token for token in flags if token in {"-ffast-math", "-fno-fast-math"}]
+    if fast_math and fast_math[-1] != "-fno-fast-math":
+        return f"{source}: effective command must retain -fno-fast-math"
     clang_family = compiler in {"clang-cl", "clang-cl.exe"} or compiler.startswith("clang++")
     if clang_family:
         unsupported = next((token for token in flags
@@ -105,11 +114,20 @@ def inspect_command(tokens: list[str], source: str) -> str | None:
                     "verify the injected compiler configuration separately")
     if compiler in {"cl", "cl.exe", "clang-cl", "clang-cl.exe"}:
         upper = [token.upper() for token in flags]
-        optimization_flags = [token for token in upper
-                              if re.fullmatch(r"[-/]O(?:D|[0-2X])", token)]
-        if not optimization_flags or optimization_flags[-1] not in {"/O2", "-O2", "/OX", "-OX"}:
+        optimization_flags: list[str] = []
+        for token in upper:
+            if re.fullmatch(r"[-/]O(?:D|[0-3X]|G|S|Z|FAST)", token):
+                optimization_flags.append(token)
+            elif token.startswith("-O"):
+                return f"{source}: unsupported or ambiguous optimization option {token!r}"
+        optimized = {"/O2", "-O2", "/OX", "-OX"}
+        if compiler.startswith("clang-cl"):
+            optimized.add("-O3")
+        if not optimization_flags or optimization_flags[-1] not in optimized:
             effective = optimization_flags[-1] if optimization_flags else "none"
             return f"{source}: effective optimization is {effective}; expected /O2 or /Ox"
+        if compiler in {"cl", "cl.exe"} and any(token.lower().startswith("-ff") for token in flags):
+            return f"{source}: unsupported GNU floating-point option for MSVC: {next(t for t in flags if t.lower().startswith('-ff'))}"
         fp_flags = [token for token in upper if re.fullmatch(r"[-/]FP:(?:STRICT|PRECISE|FAST)", token)]
         if not fp_flags or fp_flags[-1] not in {"/FP:STRICT", "-FP:STRICT"}:
             effective = fp_flags[-1] if fp_flags else "none"
@@ -134,15 +152,9 @@ def inspect_command(tokens: list[str], source: str) -> str | None:
             if not token.endswith("=ieee"):
                 return f"{source}: unsupported denormal floating-point option {token!r}"
 
-    if any(token in UNSAFE_GNU_FLAGS for token in flags):
-        unsafe = next(token for token in flags if token in UNSAFE_GNU_FLAGS)
-        return f"{source}: unsafe floating-point option {unsafe} is present"
-
-    fast_math = [token for token in flags if token in {"-ffast-math", "-fno-fast-math"}]
     if not fast_math or fast_math[-1] != "-fno-fast-math":
         return f"{source}: effective command must retain -fno-fast-math"
 
-    contracts = [token for token in flags if token.startswith("-ffp-contract=")]
     if not contracts or contracts[-1] != "-ffp-contract=off":
         return f"{source}: effective command must retain -ffp-contract=off"
     return None

@@ -175,6 +175,13 @@ class PerformanceBuildCheckTests(unittest.TestCase):
         self.assertTrue(any("effective floating-point mode is -FP:FAST" in error
                             for error in self.run_fixture(commands)))
 
+    def test_rejects_msvc_fast_transcendentals(self):
+        for flag in ("/Qfast_transcendentals", "-Qfast_transcendentals"):
+            with self.subTest(flag=flag):
+                commands = [entry(source, f"/O2 /fp:strict {flag}", "cl.exe") for source in SOURCES]
+                self.assertTrue(any("unsupported relaxed transcendental option" in error
+                                    for error in self.run_fixture(commands)))
+
     def test_rejects_clang_cl_gnu_optimization_and_fp_overrides(self):
         for flags in ("/O2 /fp:strict -Ofast",
                       "/O2 /fp:strict -ffast-math",

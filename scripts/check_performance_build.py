@@ -116,6 +116,8 @@ def inspect_command(tokens: list[str], source: str) -> str | None:
                     "verify the injected compiler configuration separately")
     if compiler in {"cl", "cl.exe", "clang-cl", "clang-cl.exe"}:
         upper = [token.upper() for token in flags]
+        if any(token in {"/QFAST_TRANSCENDENTALS", "-QFAST_TRANSCENDENTALS"} for token in upper):
+            return f"{source}: unsupported relaxed transcendental option {next(t for t in flags if t.upper() in {'/QFAST_TRANSCENDENTALS', '-QFAST_TRANSCENDENTALS'})}"
         optimization_flags: list[str] = []
         for token in upper:
             if re.fullmatch(r"[-/]O(?:D|[0-3X]|G|S|Z|FAST)", token):

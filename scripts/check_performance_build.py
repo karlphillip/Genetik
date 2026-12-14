@@ -97,7 +97,8 @@ def inspect_command(tokens: list[str], source: str) -> str | None:
     unsafe = next((token for token in flags if token in UNSAFE_GNU_FLAGS), None)
     if unsafe:
         return f"{source}: unsafe floating-point option {unsafe} is present"
-    unsafe_clang_fp = next((token for token in flags if token in UNSAFE_CLANG_FLAGS), None)
+    unsafe_clang_fp = next((token for token in flags
+                            if token in UNSAFE_CLANG_FLAGS or token.startswith("-mrecip=")), None)
     if unsafe_clang_fp:
         return f"{source}: unsafe Clang floating-point option {unsafe_clang_fp!r} is present"
     clang_passthrough = ("-Xclang", "-mllvm", "-load", "-plugin", "-fpass-plugin")

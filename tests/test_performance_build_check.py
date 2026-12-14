@@ -141,6 +141,12 @@ class PerformanceBuildCheckTests(unittest.TestCase):
                 self.assertTrue(any("unsafe Clang floating-point option" in error
                                     for error in self.run_fixture(commands)))
 
+    def test_rejects_parameterized_clang_reciprocal_modes(self):
+        commands = [entry(source, "-O2 -fno-fast-math -ffp-contract=off -mrecip=all",
+                          "/usr/bin/c++") for source in SOURCES]
+        self.assertTrue(any("unsafe Clang floating-point option" in error
+                            for error in self.run_fixture(commands)))
+
     def test_rejects_clang_unsafe_options_through_ambiguous_cxx_alias(self):
         for unsafe in ("-menable-unsafe-fp-math", "-Xclang -menable-unsafe-fp-math",
                        "-mllvm -enable-unsafe-fp-math"):

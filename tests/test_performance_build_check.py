@@ -98,6 +98,16 @@ class PerformanceBuildCheckTests(unittest.TestCase):
         self.assertTrue(any("must retain -ffp-contract=off" in error
                             for error in self.run_fixture(commands)))
 
+    def test_rejects_clang_composite_fp_model_in_either_order(self):
+        for flags in (
+            "-O2 -ffp-model=fast -fno-fast-math -ffp-contract=off",
+            "-O2 -fno-fast-math -ffp-contract=off -ffp-model=fast",
+        ):
+            with self.subTest(flags=flags):
+                commands = [entry(source, flags) for source in SOURCES]
+                self.assertTrue(any("unsupported floating-point model option" in error
+                                    for error in self.run_fixture(commands)))
+
     def test_rejects_msvc_optimization_disabled_by_later_override(self):
         commands = [entry(source, "/O2 /fp:strict /Od", "cl.exe") for source in SOURCES]
         self.assertTrue(any("effective optimization is /OD" in error

@@ -97,6 +97,14 @@ def inspect_command(tokens: list[str], source: str) -> str | None:
         effective = optimization_flags[-1] if optimization_flags else "none"
         return f"{source}: effective optimization is {effective}; expected -O2 or -O3"
 
+    # Clang's composite model option can enable relaxed FP semantics and can
+    # reset several individual flags. Until we model its ordered expansion,
+    # fail closed for every value rather than trusting later partial overrides.
+    if any(token.startswith("-ffp-model=") for token in flags):
+        model = next(token for token in flags if token.startswith("-ffp-model="))
+        return (f"{source}: unsupported floating-point model option {model!r}; "
+                "use explicit strict floating-point options")
+
     if any(token in UNSAFE_GNU_FLAGS for token in flags):
         unsafe = next(token for token in flags if token in UNSAFE_GNU_FLAGS)
         return f"{source}: unsafe floating-point option {unsafe} is present"

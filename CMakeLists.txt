@@ -20,6 +20,7 @@ option(GENETIK_BUILD_TESTS "Build bounded correctness/integration checks" ${_gen
 option(GENETIK_BUILD_EXAMPLES "Build examples and optional campaign tools (campaigns do not run in CTest)" ${GENETIK_TOP_LEVEL})
 option(GENETIK_INSTALL "Generate development-package install rules" ${GENETIK_TOP_LEVEL})
 option(GENETIK_BUILD_PYTHON "Build the optional pybind11 Python extension" OFF)
+option(GENETIK_VERIFY_PERFORMANCE_BUILD "Add an explicit check for optimized strict-FP first-party symbolic builds" OFF)
 option(GENETIK_BUILD_EXACT_RATIONAL_TESTS "Build optional exact-rational constraint tests (requires Boost headers)" OFF)
 option(GENETIK_BUILD_ODD_SUMS_BENCHMARK "Build the separately runnable exact odd-sums discovery benchmark" OFF)
 option(GENETIK_BUILD_ROWLAND_GCD_BENCHMARK "Build the separately runnable Rowland GCD discovery comparison" OFF)
@@ -42,6 +43,19 @@ if(GENETIK_BUILD_EXACT_RATIONAL_TESTS)
 endif()
 option(GENETIK_WARNINGS_AS_ERRORS "Treat Genetik development warnings as errors" OFF)
 option(GENETIK_RECORDED_REFERENCE "Check the qualified Jetson/GCC13/libm2.39 captured bit reference" OFF)
+if(GENETIK_VERIFY_PERFORMANCE_BUILD)
+    if(NOT GENETIK_TOP_LEVEL)
+        message(FATAL_ERROR "GENETIK_VERIFY_PERFORMANCE_BUILD is only available when Genetik is the top-level project")
+    endif()
+    if(NOT GENETIK_BUILD_EXAMPLES)
+        message(FATAL_ERROR "GENETIK_VERIFY_PERFORMANCE_BUILD requires first-party examples/apps to be enabled")
+    endif()
+    if(NOT CMAKE_GENERATOR STREQUAL "Ninja" AND NOT CMAKE_GENERATOR STREQUAL "Unix Makefiles")
+        message(FATAL_ERROR "GENETIK_VERIFY_PERFORMANCE_BUILD requires a single-config Ninja or Makefiles generator with compile_commands.json support")
+    endif()
+    set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+    find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
+endif()
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 add_subdirectory(genetik)
@@ -221,6 +235,17 @@ if(GENETIK_BUILD_EXAMPLES)
     target_link_libraries(genetik_polynomial_regression PRIVATE genetik_lib)
     add_executable(genetik_expression_demo examples/expression_demo.cpp)
     target_link_libraries(genetik_expression_demo PRIVATE genetik_lib)
+endif()
+if(GENETIK_VERIFY_PERFORMANCE_BUILD)
+    add_custom_target(genetik_verify_performance_build
+        COMMAND ${Python3_EXECUTABLE} -B
+            ${PROJECT_SOURCE_DIR}/scripts/check_performance_build.py
+            --compile-commands ${CMAKE_BINARY_DIR}/compile_commands.json
+            --source-root ${PROJECT_SOURCE_DIR}
+        DEPENDS genetik_regression_search genetik_multivariate_demo
+                genetik_symbolic_quickstart genetik_symbolic_selection_comparison
+        VERBATIM
+        COMMENT "Checking effective optimization and strict-FP flags for symbolic performance targets")
 endif()
 if(GENETIK_BUILD_TESTS AND (NOT DEFINED BUILD_TESTING OR BUILD_TESTING))
     add_subdirectory(tests)

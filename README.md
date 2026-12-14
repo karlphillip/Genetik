@@ -198,6 +198,32 @@ Use `ctest -L numerical`, `ctest -L compatibility`, or another documented label
 from the build directory to run a focused category. Performance harnesses remain
 explicit targets under `benchmarks/` and do not run as ordinary CTest tests.
 
+### First-party performance builds
+
+Use a separate Release tree for first-party symbolic-regression executables and
+the symbolic-selection benchmark. The opt-in verification target inspects the
+generated compiler commands for first-party apps, examples and benchmarks and
+fails if they are unoptimized or do not retain strict floating-point options:
+
+```sh
+cmake -S . -B build/performance \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DGENETIK_VERIFY_PERFORMANCE_BUILD=ON \
+  -DGENETIK_WARNINGS_AS_ERRORS=ON
+cmake --build build/performance \
+  --target genetik_verify_performance_build -j2
+```
+
+On GNU/Clang, this checks for effective `-O2` or `-O3`,
+`-fno-fast-math`, and `-ffp-contract=off`, and rejects unsafe math options.
+With MSVC it requires `/O2` or `/Ox` and `/fp:strict`.
+It does not add optimization flags or change the selected build type. It is
+available for top-level Ninja and Unix Makefiles builds with first-party
+examples enabled, and works with the ordinary CMake commands supported since
+CMake 3.16. Keep Debug and sanitizer builds in their own trees. The check is
+not applied to a parent project or downstream consumers of the header-only
+target; those projects continue to choose their own optimization settings.
+
 Top-level tests/examples default ON; development integration checks additionally
 require Python 3.9+. For sanitizers, use a separate Debug build with
 `-DGENETIK_SANITIZERS=ON`. Development flags are private to Genetik's own targets.

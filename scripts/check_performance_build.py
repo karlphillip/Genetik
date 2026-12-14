@@ -99,6 +99,14 @@ def inspect_command(tokens: list[str], source: str) -> str | None:
         return f"{source}: effective command must retain -fno-fast-math"
     clang_family = compiler in {"clang-cl", "clang-cl.exe"} or compiler.startswith("clang++")
     if clang_family:
+        clang_unsafe_fp = {
+            "-menable-unsafe-fp-math", "-menable-no-infs", "-menable-no-nans",
+            "-mno-infs", "-mno-nans", "-mno-signed-zeros", "-mno-trapping-math",
+            "-mno-rounding-math", "-mreassociate", "-mrecip",
+        }
+        unsafe_clang_fp = next((token for token in flags if token in clang_unsafe_fp), None)
+        if unsafe_clang_fp:
+            return f"{source}: unsafe Clang floating-point option {unsafe_clang_fp!r} is present"
         unsupported = next((token for token in flags
                             if token in {"-Xclang", "-mllvm", "-load", "-plugin", "-fpass-plugin"}
                             or token.startswith(("-Xclang=", "-mllvm=", "-fpass-plugin=",

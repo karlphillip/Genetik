@@ -127,7 +127,18 @@ class PerformanceBuildCheckTests(unittest.TestCase):
             with self.subTest(passthrough=passthrough):
                 commands = [entry(source, f"-O2 -fno-fast-math -ffp-contract=off {passthrough}",
                                   "/usr/bin/clang++") for source in SOURCES]
-                self.assertTrue(any("unsupported Clang pass-through option" in error
+                self.assertTrue(any("Clang" in error and
+                                    ("unsupported Clang pass-through option" in error or
+                                     "unsafe Clang floating-point option" in error)
+                                    for error in self.run_fixture(commands)))
+
+    def test_rejects_clang_internal_unsafe_fp_options(self):
+        for unsafe in ("-menable-unsafe-fp-math", "-menable-no-infs", "-menable-no-nans",
+                       "-mno-infs", "-mno-nans", "-mno-signed-zeros", "-mreassociate", "-mrecip"):
+            with self.subTest(unsafe=unsafe):
+                commands = [entry(source, f"-O2 -fno-fast-math -ffp-contract=off {unsafe}",
+                                  "/usr/bin/clang++") for source in SOURCES]
+                self.assertTrue(any("unsafe Clang floating-point option" in error
                                     for error in self.run_fixture(commands)))
 
     def test_rejects_gnu_plugin_and_specs_injection(self):

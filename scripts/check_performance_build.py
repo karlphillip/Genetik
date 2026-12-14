@@ -96,10 +96,9 @@ def inspect_command(tokens: list[str], source: str) -> str | None:
             return (f"{source}: unsupported Clang pass-through option {unsupported!r}; "
                     "verify frontend/backend flags separately")
     else:
-        gcc_injection = ("-fplugin", "-fplugin-arg-", "-specs", "-wrapper")
         unsupported = next((token for token in flags
                             if token in {"-fplugin", "-specs", "-wrapper"}
-                            or token.startswith(("-fplugin=", "-fplugin-arg-", "-specs="))), None)
+                            or token.startswith(("-fplugin=", "-fplugin-arg-", "-specs=", "-B"))), None)
         if unsupported is not None:
             return (f"{source}: unsupported compiler injection option {unsupported!r}; "
                     "verify the injected compiler configuration separately")

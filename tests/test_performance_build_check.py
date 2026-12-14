@@ -131,7 +131,8 @@ class PerformanceBuildCheckTests(unittest.TestCase):
                                     for error in self.run_fixture(commands)))
 
     def test_rejects_gnu_plugin_and_specs_injection(self):
-        for injection in ("-fplugin=relax-fp.so", "-specs=relax-fp.specs", "-wrapper tool arg"):
+        for injection in ("-fplugin=relax-fp.so", "-specs=relax-fp.specs",
+                          "-wrapper tool arg", "-Bcustom-toolchain/"):
             with self.subTest(injection=injection):
                 commands = [entry(source, f"-O2 -fno-fast-math -ffp-contract=off {injection}")
                             for source in SOURCES]

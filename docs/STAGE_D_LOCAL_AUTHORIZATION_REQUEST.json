@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "request_id": "stage-d-jacobian-20261214-local-adoption-r1",
+  "status": "prepared-not-activated",
+  "program_id": "stage-d-jacobian-20261214",
+  "source_revisions": {
+    "production_main": "a032556b3456b8b7cba57b8d718f72651b77b98b",
+    "preserved_candidate": "5ffc1bb54c56ade15f8d2d1d8690c974c342b389",
+    "corrected_candidate": "ed1c0a3ad07c1d81ffcae235ad6ef9f885f093ce",
+    "fixture_qualification": "0ab30ef161fa6a469df082f00eee8186db31673a",
+    "recovery_infrastructure_candidate": "786e38e5277f7c141b39afe055ebb78e87c9ec3f"
+  },
+  "predecessor": {
+    "protocol_sha256": "21c43f835aa87ae7a680cfb2944a5f64b0fdda5177cc4335a731f8a63770946b",
+    "canonical_ledger_head": "b80058a8954947c7d53344c42202b1f7d508b39c7e4961dd337d6c85a6e1ac37",
+    "failed_receipt_sha256": "035c8d9de959366015e4f00835a4f2d18a64995db82e2feefe247a055b689639",
+    "receipt_status": "nonzero_exit",
+    "phase": "preflight",
+    "reserved_invocations": 1,
+    "charged_cpu_seconds": 3.076508,
+    "charged_wall_seconds": 3.148035726044327,
+    "measurement_arms_started": 0
+  },
+  "prospective_allowance": {
+    "additional_cpu_seconds": 2700,
+    "additional_elapsed_seconds": 3600,
+    "canonical_lifetime_cpu_ceiling_seconds": 2703.076508,
+    "canonical_lifetime_elapsed_ceiling_seconds": 3603.1480357260443,
+    "new_invocations": 10,
+    "lifetime_invocation_ceiling": 11,
+    "single_correction_activation": 1,
+    "deadline": "create at authorized activation on the then-current boot; never inherit the expired deadline"
+  },
+  "invocation_plan": [
+    {"role": "fresh-build-qualification", "count": 1, "cpu_seconds": 90, "elapsed_seconds": 120},
+    {"role": "fresh-feasibility-smoke", "count": 1, "cpu_seconds": 90, "elapsed_seconds": 120},
+    {"role": "unchanged-measurement-arms", "count": 8, "cpu_seconds": 2324, "elapsed_seconds": 2904},
+    {"role": "analysis-reporting-contingency", "count": 0, "cpu_seconds": 190, "elapsed_seconds": 450}
+  ],
+  "execution_invocation_reservations_including_supervisor": {
+    "new_cpu_seconds": 2510,
+    "new_elapsed_seconds": 3150,
+    "invocations": 10
+  },
+  "full_allocation_including_orchestration_analysis_reporting_and_contingency": {
+    "new_cpu_seconds": 2700,
+    "new_elapsed_seconds": 3600,
+    "cpu_unassigned_seconds": 0,
+    "elapsed_unassigned_seconds": 0
+  },
+  "historical_charges_preserved": {
+    "historical_cpu_charge_seconds": 3.076508,
+    "historical_wall_charge_seconds": 3.148035726044327
+  },
+  "scientific_invariants": [
+    "same Stage D objective and acceptance criteria",
+    "same eight original measurement arms, identities, workloads, seeds, order, and comparison design",
+    "only reviewed parser/expression-depth and LM row-representation software correction",
+    "fresh build and smoke identifiers; no reused consumed invocation IDs",
+    "preserve predecessor protocol, receipt, outputs, ledger events, and charges byte-for-byte"
+  ],
+  "activation_requirements": [
+    "independent review of the exact corrected successor and recovery amendment",
+    "cross-check original receipt and captured output hashes against the protected predecessor snapshot",
+    "read-only isolated dry run admits all ten invocations and the complete 2510/3150 reservations",
+    "migrate the existing three-event canonical ledger by verified byte copy; do not rewrite or reset it",
+    "create a new prospective monotonic deadline at activation",
+    "authority policy must explicitly install this delegation; this request is not authority"
+  ],
+  "scientific_execution_authorized_by_this_request": false
+}

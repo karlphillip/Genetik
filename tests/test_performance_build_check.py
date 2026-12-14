@@ -1,5 +1,8 @@
 import importlib.util
 import json
+import shutil
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -44,6 +47,33 @@ class PerformanceBuildCheckTests(unittest.TestCase):
                     for source in SOURCES]
         self.assertEqual(self.run_fixture(commands), [])
 
+    def test_accepts_target_prefixed_versioned_gnu_compilers_and_launcher(self):
+        commands = [entry(source, "-O2 -fno-fast-math -ffp-contract=off",
+                          "/usr/bin/ccache /usr/bin/x86_64-linux-gnu-g++-14")
+                    for source in SOURCES]
+        # AArch64 cross compilers are common on Jetson build hosts.
+        commands[0] = entry(SOURCES[0], "-O3 -fno-fast-math -ffp-contract=off",
+                            "/usr/bin/aarch64-linux-gnu-g++-13")
+        self.assertEqual(self.run_fixture(commands), [])
+
+    def test_bare_optimization_option_is_effective_o1(self):
+        commands = [entry(source, "-O3 -O -fno-fast-math -ffp-contract=off")
+                    for source in SOURCES]
+        self.assertTrue(any("effective optimization is -O1" in error
+                            for error in self.run_fixture(commands)))
+
+    def test_rejects_unresolved_response_file(self):
+        commands = [entry(source, "-O3 @later.rsp -fno-fast-math -ffp-contract=off")
+                    for source in SOURCES]
+        self.assertTrue(any("unresolved compiler response file" in error
+                            for error in self.run_fixture(commands)))
+
+    def test_rejects_ambiguous_optimization_option(self):
+        commands = [entry(source, "-O3 -O4 -fno-fast-math -ffp-contract=off")
+                    for source in SOURCES]
+        self.assertTrue(any("unsupported or ambiguous optimization option" in error
+                            for error in self.run_fixture(commands)))
+
     def test_rejects_missing_optimization(self):
         commands = [entry(source, "-fno-fast-math -ffp-contract=off")
                     for source in SOURCES]
@@ -76,6 +106,48 @@ class PerformanceBuildCheckTests(unittest.TestCase):
     def test_accepts_msvc_strict_optimized_commands(self):
         commands = [entry(source, "/O2 /fp:strict", "cl.exe") for source in SOURCES]
         self.assertEqual(self.run_fixture(commands), [])
+
+    def test_rejects_msvc_later_precise_fp_override(self):
+        commands = [entry(source, "/O2 /fp:strict /fp:precise", "cl.exe") for source in SOURCES]
+        self.assertTrue(any("effective floating-point mode is /FP:PRECISE" in error
+                            for error in self.run_fixture(commands)))
+
+    def test_rejects_msvc_hyphen_od_override(self):
+        commands = [entry(source, "/O2 /fp:strict -Od", "cl.exe") for source in SOURCES]
+        self.assertTrue(any("effective optimization is -OD" in error
+                            for error in self.run_fixture(commands)))
+
+    def test_rejects_msvc_hyphen_fast_fp_override(self):
+        commands = [entry(source, "/O2 /fp:strict -fp:fast", "cl.exe") for source in SOURCES]
+        self.assertTrue(any("effective floating-point mode is -FP:FAST" in error
+                            for error in self.run_fixture(commands)))
+
+    @unittest.skipUnless(shutil.which("cmake") and shutil.which("c++"),
+                         "real GNU CMake compile database requires CMake and a C++ compiler")
+    def test_real_cmake_compile_databases_for_default_and_release(self):
+        with tempfile.TemporaryDirectory(prefix="genetik-performance-db-") as temporary:
+            root = ROOT
+            for build_type, expected in (("", False), ("Release", True)):
+                build = Path(temporary) / (build_type or "default")
+                command = ["cmake", "-S", str(root), "-B", str(build),
+                           "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+                           "-DGENETIK_BUILD_TESTS=OFF", "-DGENETIK_BUILD_EXAMPLES=ON",
+                           "-DGENETIK_INSTALL=OFF"]
+                if build_type:
+                    command.append(f"-DCMAKE_BUILD_TYPE={build_type}")
+                subprocess.run(command, check=True, stdout=subprocess.PIPE,
+                               stderr=subprocess.STDOUT, text=True, timeout=30)
+                database = build / "compile_commands.json"
+                before = json.loads(database.read_text(encoding="utf-8"))
+                if build_type:
+                    subprocess.run(command + ["-DGENETIK_VERIFY_PERFORMANCE_BUILD=ON"],
+                                   check=True, stdout=subprocess.PIPE,
+                                   stderr=subprocess.STDOUT, text=True, timeout=30)
+                    after = json.loads(database.read_text(encoding="utf-8"))
+                    self.assertEqual(before, after,
+                                     "enabling the verification target must not alter compile commands")
+                errors = CHECKER.verify_compile_commands(database, root, SOURCES)
+                self.assertEqual(not errors, expected, msg=f"{build_type or 'default'}: {errors}")
 
     def test_requires_each_performance_sensitive_source(self):
         commands = [entry(source, "-O3 -fno-fast-math -ffp-contract=off")

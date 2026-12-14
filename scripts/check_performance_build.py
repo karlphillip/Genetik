@@ -54,8 +54,12 @@ def inspect_command(tokens: list[str], source: str) -> str | None:
     if not tokens:
         return f"{source}: empty compiler command"
 
+    # CMake may put launchers (ccache/sccache) before the compiler. Accept
+    # conventional GNU target triples as well as native/versioned names.
     compiler_pattern = re.compile(
-        r"^(?:c\+\+|g\+\+|clang\+\+)(?:-\d+(?:\.\d+)*)?(?:\.exe)?$", re.IGNORECASE)
+        r"^(?:(?:[a-z0-9_]+-)+)?(?:c\+\+|g\+\+|clang\+\+)(?:-\d+(?:\.\d+)*)?(?:\.exe)?$",
+        re.IGNORECASE,
+    )
     compiler_index = next((index for index, token in enumerate(tokens)
                            if Path(token).name.lower() in {"cl", "cl.exe", "clang-cl", "clang-cl.exe"}
                            or compiler_pattern.fullmatch(Path(token).name)), None)
@@ -63,22 +67,32 @@ def inspect_command(tokens: list[str], source: str) -> str | None:
         return f"{source}: unable to identify compiler in command {tokens[0]!r}"
     compiler = Path(tokens[compiler_index]).name.lower()
     flags = tokens[compiler_index + 1:]
+    response_files = [token for token in flags if token.startswith("@")]
+    if response_files:
+        return (f"{source}: unresolved compiler response file {response_files[0]!r}; "
+                "expand compiler response files before verification")
     if compiler in {"cl", "cl.exe", "clang-cl", "clang-cl.exe"}:
         upper = [token.upper() for token in flags]
         optimization_flags = [token for token in upper
-                              if re.fullmatch(r"/O(?:D|[0-2X])", token)]
-        if not optimization_flags or optimization_flags[-1] not in {"/O2", "/OX"}:
+                              if re.fullmatch(r"[-/]O(?:D|[0-2X])", token)]
+        if not optimization_flags or optimization_flags[-1] not in {"/O2", "-O2", "/OX", "-OX"}:
             effective = optimization_flags[-1] if optimization_flags else "none"
             return f"{source}: effective optimization is {effective}; expected /O2 or /Ox"
-        if "/FP:STRICT" not in upper:
-            return f"{source}: expected /fp:strict in effective MSVC command"
-        if any(token.startswith("/FP:FAST") for token in upper):
-            return f"{source}: unsafe /fp:fast option is present"
+        fp_flags = [token for token in upper if re.fullmatch(r"[-/]FP:(?:STRICT|PRECISE|FAST)", token)]
+        if not fp_flags or fp_flags[-1] not in {"/FP:STRICT", "-FP:STRICT"}:
+            effective = fp_flags[-1] if fp_flags else "none"
+            return f"{source}: effective floating-point mode is {effective}; expected /fp:strict"
         return None
 
-    optimization_flags = [token for token in flags if token in {
-        "-O0", "-O1", "-O2", "-O3", "-Og", "-Os", "-Oz", "-Ofast"
-    }]
+    optimization_flags: list[str] = []
+    for token in flags:
+        if token == "-O":
+            # GCC and Clang define bare -O as -O1.
+            optimization_flags.append("-O1")
+        elif re.fullmatch(r"-O(?:[0-3]|g|s|z|fast)", token):
+            optimization_flags.append("-O" + token[2:])
+        elif token.startswith("-O"):
+            return f"{source}: unsupported or ambiguous optimization option {token!r}"
     if not optimization_flags or optimization_flags[-1] not in {"-O2", "-O3"}:
         effective = optimization_flags[-1] if optimization_flags else "none"
         return f"{source}: effective optimization is {effective}; expected -O2 or -O3"

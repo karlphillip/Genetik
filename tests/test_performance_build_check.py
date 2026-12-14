@@ -210,6 +210,7 @@ class PerformanceBuildCheckTests(unittest.TestCase):
     def test_rejects_clang_cl_gnu_optimization_and_fp_overrides(self):
         for flags in ("/O2 /fp:strict -Ofast",
                       "/O2 /fp:strict -ffast-math",
+                      "/O2 /fp:strict -ffp-contract=fast",
                       "/O2 /fp:strict -O3 /Od"):
             with self.subTest(flags=flags):
                 commands = [entry(source, flags, "clang-cl.exe") for source in SOURCES]

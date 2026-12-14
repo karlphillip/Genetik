@@ -140,7 +140,8 @@ class PerformanceBuildCheckTests(unittest.TestCase):
                                     for error in self.run_fixture(commands)))
 
     def test_rejects_additional_relaxed_gnu_fp_controls(self):
-        for unsafe in ("-fno-honor-nans", "-fno-honor-infinities", "-fapprox-func",
+        for unsafe in ("-fno-honor-nans", "-fno-honor-infinities", "-fno-signaling-nans",
+                       "-fapprox-func",
                        "-fno-rounding-math", "-fno-math-errno", "-fexcess-precision=fast",
                        "-fdenormal-fp-math=positive-zero"):
             with self.subTest(unsafe=unsafe):

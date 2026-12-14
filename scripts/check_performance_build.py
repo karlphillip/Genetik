@@ -30,6 +30,7 @@ UNSAFE_GNU_FLAGS = {
     "-freciprocal-math",
     "-fno-honor-nans",
     "-fno-honor-infinities",
+    "-fno-signaling-nans",
     "-fapprox-func",
     "-fno-rounding-math",
     "-fno-math-errno",

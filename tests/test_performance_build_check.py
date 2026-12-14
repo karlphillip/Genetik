@@ -56,6 +56,12 @@ class PerformanceBuildCheckTests(unittest.TestCase):
                             "/usr/bin/aarch64-linux-gnu-g++-13")
         self.assertEqual(self.run_fixture(commands), [])
 
+    def test_rejects_unknown_compiler_launcher(self):
+        commands = [entry(source, "-O2 -fno-fast-math -ffp-contract=off",
+                          "/opt/custom-wrapper /usr/bin/g++") for source in SOURCES]
+        self.assertTrue(any("unsupported compiler launcher" in error
+                            for error in self.run_fixture(commands)))
+
     def test_bare_optimization_option_is_effective_o1(self):
         commands = [entry(source, "-O3 -O -fno-fast-math -ffp-contract=off")
                     for source in SOURCES]
@@ -113,6 +119,24 @@ class PerformanceBuildCheckTests(unittest.TestCase):
                     for source in SOURCES]
         self.assertTrue(any("unsupported floating-point model option" in error
                             for error in self.run_fixture(commands)))
+
+    def test_rejects_clang_frontend_and_backend_passthroughs(self):
+        for passthrough in ("-Xclang -menable-unsafe-fp-math",
+                            "-mllvm -enable-unsafe-fp-math",
+                            "-fpass-plugin=relax-fp.so"):
+            with self.subTest(passthrough=passthrough):
+                commands = [entry(source, f"-O2 -fno-fast-math -ffp-contract=off {passthrough}",
+                                  "/usr/bin/clang++") for source in SOURCES]
+                self.assertTrue(any("unsupported Clang pass-through option" in error
+                                    for error in self.run_fixture(commands)))
+
+    def test_rejects_gnu_plugin_and_specs_injection(self):
+        for injection in ("-fplugin=relax-fp.so", "-specs=relax-fp.specs", "-wrapper tool arg"):
+            with self.subTest(injection=injection):
+                commands = [entry(source, f"-O2 -fno-fast-math -ffp-contract=off {injection}")
+                            for source in SOURCES]
+                self.assertTrue(any("unsupported compiler injection option" in error
+                                    for error in self.run_fixture(commands)))
 
     def test_rejects_additional_relaxed_gnu_fp_controls(self):
         for unsafe in ("-fno-honor-nans", "-fno-honor-infinities", "-fapprox-func",

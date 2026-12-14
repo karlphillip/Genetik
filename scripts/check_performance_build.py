@@ -72,6 +72,12 @@ def inspect_command(tokens: list[str], source: str) -> str | None:
     if compiler_index is None:
         return f"{source}: unable to identify compiler in command {tokens[0]!r}"
     compiler = Path(tokens[compiler_index]).name.lower()
+    known_launchers = {"ccache", "sccache", "distcc", "icecc"}
+    unknown_launchers = [Path(token).name.lower() for token in tokens[:compiler_index]
+                         if Path(token).name.lower() not in known_launchers]
+    if unknown_launchers:
+        return (f"{source}: unsupported compiler launcher {unknown_launchers[0]!r}; "
+                "verify flags after replacing it with a recognized launcher")
     flags = tokens[compiler_index + 1:]
     response_files = [token for token in flags if token.startswith("@")]
     if response_files:
@@ -81,6 +87,22 @@ def inspect_command(tokens: list[str], source: str) -> str | None:
     if fp_models:
         return (f"{source}: unsupported floating-point model option {fp_models[0]!r}; "
                 "use explicit strict floating-point options")
+    clang_family = compiler in {"clang-cl", "clang-cl.exe"} or compiler.startswith("clang++")
+    if clang_family:
+        unsupported = next((token for token in flags
+                            if token in {"-Xclang", "-mllvm", "-load", "-plugin"}
+                            or token.startswith(("-Xclang=", "-mllvm=", "-fpass-plugin=", "/clang:"))), None)
+        if unsupported is not None:
+            return (f"{source}: unsupported Clang pass-through option {unsupported!r}; "
+                    "verify frontend/backend flags separately")
+    else:
+        gcc_injection = ("-fplugin", "-fplugin-arg-", "-specs", "-wrapper")
+        unsupported = next((token for token in flags
+                            if token in {"-fplugin", "-specs", "-wrapper"}
+                            or token.startswith(("-fplugin=", "-fplugin-arg-", "-specs="))), None)
+        if unsupported is not None:
+            return (f"{source}: unsupported compiler injection option {unsupported!r}; "
+                    "verify the injected compiler configuration separately")
     if compiler in {"cl", "cl.exe", "clang-cl", "clang-cl.exe"}:
         upper = [token.upper() for token in flags]
         optimization_flags = [token for token in upper

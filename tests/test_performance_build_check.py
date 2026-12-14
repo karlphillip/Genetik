@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -236,17 +237,24 @@ class PerformanceBuildCheckTests(unittest.TestCase):
                 command = ["cmake", "-S", str(root), "-B", str(build),
                            "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
                            "-DGENETIK_BUILD_TESTS=OFF", "-DGENETIK_BUILD_EXAMPLES=ON",
-                           "-DGENETIK_INSTALL=OFF"]
-                if build_type:
-                    command.append(f"-DCMAKE_BUILD_TYPE={build_type}")
+                           "-DGENETIK_INSTALL=OFF",
+                           f"-DCMAKE_BUILD_TYPE={build_type}"]
+                # This fixture tests the build-type policy itself. Keep the
+                # user's compiler selection and other environment intact, but
+                # prevent inherited CXXFLAGS from changing the generated
+                # commands (CMake imports CXXFLAGS during first configure).
+                environment = os.environ.copy()
+                environment["CXXFLAGS"] = ""
                 subprocess.run(command, check=True, stdout=subprocess.PIPE,
-                               stderr=subprocess.STDOUT, text=True, timeout=30)
+                               stderr=subprocess.STDOUT, text=True, timeout=30,
+                               env=environment)
                 database = build / "compile_commands.json"
                 before = json.loads(database.read_text(encoding="utf-8"))
                 if build_type:
                     subprocess.run(command + ["-DGENETIK_VERIFY_PERFORMANCE_BUILD=ON"],
                                    check=True, stdout=subprocess.PIPE,
-                                   stderr=subprocess.STDOUT, text=True, timeout=30)
+                                   stderr=subprocess.STDOUT, text=True, timeout=30,
+                                   env=environment)
                     after = json.loads(database.read_text(encoding="utf-8"))
                     self.assertEqual(before, after,
                                      "enabling the verification target must not alter compile commands")

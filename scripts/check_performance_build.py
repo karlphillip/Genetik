@@ -100,8 +100,10 @@ def inspect_command(tokens: list[str], source: str) -> str | None:
     clang_family = compiler in {"clang-cl", "clang-cl.exe"} or compiler.startswith("clang++")
     if clang_family:
         unsupported = next((token for token in flags
-                            if token in {"-Xclang", "-mllvm", "-load", "-plugin"}
-                            or token.startswith(("-Xclang=", "-mllvm=", "-fpass-plugin=", "/clang:"))), None)
+                            if token in {"-Xclang", "-mllvm", "-load", "-plugin", "-fpass-plugin"}
+                            or token.startswith(("-Xclang=", "-mllvm=", "-fpass-plugin=",
+                                                "-load=", "-plugin="))
+                            or token.lower().startswith("/clang:")), None)
         if unsupported is not None:
             return (f"{source}: unsupported Clang pass-through option {unsupported!r}; "
                     "verify frontend/backend flags separately")
@@ -126,8 +128,18 @@ def inspect_command(tokens: list[str], source: str) -> str | None:
         if not optimization_flags or optimization_flags[-1] not in optimized:
             effective = optimization_flags[-1] if optimization_flags else "none"
             return f"{source}: effective optimization is {effective}; expected /O2 or /Ox"
-        if compiler in {"cl", "cl.exe"} and any(token.lower().startswith("-ff") for token in flags):
-            return f"{source}: unsupported GNU floating-point option for MSVC: {next(t for t in flags if t.lower().startswith('-ff'))}"
+        if compiler in {"cl", "cl.exe"}:
+            unsupported_fp = next((token for token in flags
+                                   if token.upper().startswith(("/FP", "-FP"))
+                                   and not re.fullmatch(r"[-/]FP:(?:STRICT|PRECISE|FAST)", token.upper())), None)
+            if unsupported_fp:
+                return f"{source}: unsupported MSVC floating-point option {unsupported_fp!r}"
+            unsupported_gnu_fp = next((token for token in flags
+                                       if token.lower().startswith("-f")
+                                       and not token.lower().startswith("-fp:")), None)
+            if unsupported_gnu_fp:
+                return (f"{source}: unsupported GNU floating-point option for MSVC: "
+                        f"{unsupported_gnu_fp}")
         fp_flags = [token for token in upper if re.fullmatch(r"[-/]FP:(?:STRICT|PRECISE|FAST)", token)]
         if not fp_flags or fp_flags[-1] not in {"/FP:STRICT", "-FP:STRICT"}:
             effective = fp_flags[-1] if fp_flags else "none"

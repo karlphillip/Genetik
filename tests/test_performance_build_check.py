@@ -184,8 +184,10 @@ class PerformanceBuildCheckTests(unittest.TestCase):
                 self.assertTrue(self.run_fixture(commands))
 
     def test_rejects_gnu_fp_flags_for_msvc(self):
-        commands = [entry(source, "/O2 /fp:strict -ffast-math", "cl.exe") for source in SOURCES]
-        self.assertTrue(self.run_fixture(commands))
+        for flag in ("-ffast-math", "-fno-fast-math", "/fp"):
+            with self.subTest(flag=flag):
+                commands = [entry(source, f"/O2 /fp:strict {flag}", "cl.exe") for source in SOURCES]
+                self.assertTrue(self.run_fixture(commands))
 
     @unittest.skipUnless(shutil.which("cmake") and shutil.which("c++"),
                          "real GNU CMake compile database requires CMake and a C++ compiler")

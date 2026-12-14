@@ -1,6 +1,7 @@
 # Test name | explicit comma-separated categories
 genetik_odd_sums_verifier|numerical,unit
 genetik_strict_arithmetic|numerical
+genetik_performance_build_check_contracts|unit
 genetik_multivariate_contracts|unit
 genetik_fitting_contracts|numerical,unit
 genetik_symbolic_contracts|unit

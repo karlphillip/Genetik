@@ -1505,3 +1505,29 @@ improvement. Candidate records, pair fits and shared evaluation/solver work are
 bounded; work exhaustion preserves the incumbent. No search calls, RNG draws,
 fitting cadence, or defaults change. The supplied-term exact fixture and public
 search synthetic qualification are in `POST_SEARCH_LINEAR_COMBINATION.md`.
+
+## First-party symbolic performance build verification
+
+At source revision `334e6ef7a1082ee314d0e7691407ffcbaeb65d41`, generated GNU
+13.3 compile commands for `apps/regression_search.cpp`,
+`examples/quickstarts/symbolic.cpp`, and
+`benchmarks/symbolic_selection_comparison.cpp` were inspected and built. An
+unspecified CMake build type emitted no optimization option; the documented
+`-DCMAKE_BUILD_TYPE=Release` path emitted `-O3 -DNDEBUG`. Both retained
+`-fno-fast-math -ffp-contract=off`. Debug emitted `-g` without optimization;
+Debug+ASan/UBSan emitted `-g -fsanitize=address,undefined
+-fno-omit-frame-pointer` and the same strict-FP options. The Python wheel's
+`pyproject.toml` selects Release; this environment lacked pybind11, so its
+binding command was not independently built here. Installed downstream
+consumers continue to choose their own build type; Genetik exports strict-FP
+requirements without optimization settings.
+
+The opt-in top-level CMake option `GENETIK_VERIFY_PERFORMANCE_BUILD` adds the
+`genetik_verify_performance_build` target. It builds representative symbolic
+search and benchmark targets, then checks every C++ compile entry under the
+first-party `apps/`, `examples/`, and `benchmarks/` trees for optimization and
+strict-FP flags. It adds no compiler flags and does not apply
+to parent projects or installed consumers. Fixture tests cover missing and
+overridden optimization, unsafe math, contraction overrides, and missing
+performance sources. The Release documentation remains the optimized path;
+the new check detects accidental use of the default unoptimized configuration.

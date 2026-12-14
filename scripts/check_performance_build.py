@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Check effective compile commands for first-party symbolic performance builds."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shlex
+import sys
+from pathlib import Path
+
+
+REQUIRED_SOURCES = (
+    "apps/regression_search.cpp",
+    "examples/quickstarts/symbolic.cpp",
+    "benchmarks/symbolic_selection_comparison.cpp",
+)
+PERFORMANCE_SOURCE_DIRS = ("apps", "benchmarks", "examples")
+
+UNSAFE_GNU_FLAGS = {
+    "-ffast-math",
+    "-Ofast",
+    "-fassociative-math",
+    "-funsafe-math-optimizations",
+    "-ffinite-math-only",
+    "-fno-signed-zeros",
+    "-fno-trapping-math",
+    "-freciprocal-math",
+}
+
+
+def command_tokens(entry: dict) -> list[str]:
+    if isinstance(entry.get("arguments"), list):
+        return [str(token) for token in entry["arguments"]]
+    command = entry.get("command")
+    if not isinstance(command, str):
+        raise ValueError("compile command has neither an arguments array nor command string")
+    return shlex.split(command, posix=os.name != "nt")
+
+
+def source_relative(entry: dict, source_root: Path) -> str:
+    filename = Path(entry["file"])
+    if not filename.is_absolute():
+        filename = Path(entry.get("directory", source_root)) / filename
+    try:
+        return filename.resolve().relative_to(source_root.resolve()).as_posix()
+    except ValueError:
+        return filename.as_posix()
+
+
+def inspect_command(tokens: list[str], source: str) -> str | None:
+    if not tokens:
+        return f"{source}: empty compiler command"
+
+    compiler_index = next((index for index, token in enumerate(tokens)
+                           if Path(token).name.lower() in {"c++", "g++", "g++.exe", "clang++", "clang++.exe", "cl", "cl.exe"}
+                           or Path(token).name.lower().endswith(("-g++", "-clang++"))), None)
+    if compiler_index is None:
+        return f"{source}: unable to identify compiler in command {tokens[0]!r}"
+    compiler = Path(tokens[compiler_index]).name.lower()
+    flags = tokens[compiler_index + 1:]
+    if compiler in {"cl", "cl.exe"}:
+        upper = [token.upper() for token in flags]
+        if "/O2" not in upper and "/OX" not in upper:
+            return f"{source}: expected /O2 or /Ox in effective MSVC command"
+        if "/FP:STRICT" not in upper:
+            return f"{source}: expected /fp:strict in effective MSVC command"
+        if any(token.startswith("/FP:FAST") for token in upper):
+            return f"{source}: unsafe /fp:fast option is present"
+        return None
+
+    optimization_flags = [token for token in flags if token in {
+        "-O0", "-O1", "-O2", "-O3", "-Og", "-Os", "-Oz", "-Ofast"
+    }]
+    if not optimization_flags or optimization_flags[-1] not in {"-O2", "-O3"}:
+        effective = optimization_flags[-1] if optimization_flags else "none"
+        return f"{source}: effective optimization is {effective}; expected -O2 or -O3"
+
+    if any(token in UNSAFE_GNU_FLAGS for token in flags):
+        unsafe = next(token for token in flags if token in UNSAFE_GNU_FLAGS)
+        return f"{source}: unsafe floating-point option {unsafe} is present"
+
+    fast_math = [token for token in flags if token in {"-ffast-math", "-fno-fast-math"}]
+    if not fast_math or fast_math[-1] != "-fno-fast-math":
+        return f"{source}: effective command must retain -fno-fast-math"
+
+    contracts = [token for token in flags if token.startswith("-ffp-contract=")]
+    if not contracts or contracts[-1] != "-ffp-contract=off":
+        return f"{source}: effective command must retain -ffp-contract=off"
+    return None
+
+
+def verify_compile_commands(compile_commands: Path, source_root: Path,
+                            required_sources: tuple[str, ...] = REQUIRED_SOURCES) -> list[str]:
+    try:
+        entries = json.loads(compile_commands.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        return [f"cannot read compile database: {error}"]
+    if not isinstance(entries, list):
+        return ["compile database root must be a JSON array"]
+
+    errors: list[str] = []
+    normalized_entries = [(entry, source_relative(entry, source_root))
+                          for entry in entries if isinstance(entry, dict) and "file" in entry]
+    for required in required_sources:
+        matching = [entry for entry, relative in normalized_entries if relative == required]
+        if not matching:
+            errors.append(f"required first-party source is absent: {required}")
+    performance_entries = [(entry, relative) for entry, relative in normalized_entries
+                           if Path(relative).suffix == ".cpp"
+                           and Path(relative).parts
+                           and Path(relative).parts[0] in PERFORMANCE_SOURCE_DIRS]
+    for entry, relative in performance_entries:
+        try:
+            error = inspect_command(command_tokens(entry), relative)
+        except (KeyError, TypeError, ValueError) as failure:
+            error = f"{relative}: malformed compile command: {failure}"
+        if error:
+            errors.append(error)
+    if not performance_entries:
+        errors.append("compile database has no first-party app, example, or benchmark C++ sources")
+    return errors
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--compile-commands", type=Path, required=True)
+    parser.add_argument("--source-root", type=Path, required=True)
+    args = parser.parse_args(argv)
+    errors = verify_compile_commands(args.compile_commands, args.source_root)
+    if errors:
+        for error in errors:
+            print(f"ERROR: {error}", file=sys.stderr)
+        return 1
+    print("First-party app/example/benchmark commands have optimization and strict floating-point flags.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

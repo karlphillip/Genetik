@@ -1,5 +1,19 @@
 # Research execution gate
 
+## Routine engineering benchmarks
+
+This gate is for formal scientific campaigns and solver work. Standalone,
+unprivileged engineering benchmarks may use public Genetik APIs and synthetic
+data for performance optimization, allocation analysis, profiling, correctness
+comparisons, implementation feasibility, and regression testing. They do not
+require frozen protocols, persistent research ledgers, scientific admission, or
+recovery amendments. Run them as ordinary commands with explicit CPU and elapsed
+time bounds; record reproducible inputs, seeds, compiler/build settings, exact
+revisions, measurements, correctness checks, and failures. Preserve prior
+evidence unchanged. This allowance does not cover sealed assessment data,
+solver campaigns, scientific studies, or competitive benchmark claims; those
+remain under the formal process below.
+
 Use the repository's `genetik-research-execution` skill for every solver or
 scientific campaign. A campaign may not begin until a complete protocol and
 all immutable input identities have been frozen by

@@ -28,6 +28,14 @@ correction, an operator change and a ledger migration need different evidence.
 
 ## Evaluate a benchmark or improvement opportunity
 
+Routine engineering comparisons on synthetic data may use ordinary
+unprivileged CLI execution with explicit CPU and elapsed-time limits; record
+revisions, inputs, seeds, compiler/build settings, correctness checks,
+measurements, and failures. They need no research protocol or persistent ledger.
+Sealed assessment data, solver campaigns, scientific studies, and competitive
+claims remain subject to formal research governance; preserve historical
+evidence and accounting.
+
 - Start from an observation and a competing explanation. Trace the relevant
   stages before attributing a result to generation, fitting, selection or
   export. For example, count single-legal-child proposals before recommending

@@ -1,5 +1,21 @@
 # Research execution governance
 
+## Scope
+
+The formal controls below govern solver campaigns and scientific studies,
+including work on sealed assessment data and competitive benchmark claims.
+Routine engineering benchmarks may run as standalone, unprivileged commands
+against public Genetik APIs with synthetic data. This includes performance
+optimization, memory-allocation analysis, profiling, correctness comparisons,
+implementation-feasibility checks, and regression testing. Such runs require
+reproducible inputs and seeds, explicit CPU and elapsed-time bounds, recorded
+compiler/build configuration and revisions, honest before/after results, and
+mathematical correctness checks. They do not require frozen research protocols,
+persistent research ledgers, scientific admission, or recovery amendments.
+Failures and terminations must be reported. This scope clarification does not
+change or waive formal campaign requirements or modify historical evidence,
+protocols, or accounting.
+
 Solver and scientific work can use `scripts/research_execution.py`; see the
 mandatory `.agents/skills/genetik-research-execution/SKILL.md` before any run.
 This optional repository tool uses standard-library Python and is outside

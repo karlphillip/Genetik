@@ -31,7 +31,8 @@ DELEGATION_FIELDS = {
     "max_cpu_seconds", "max_elapsed_seconds", "max_invocations",
     "max_repair_attempts", "max_measurement_attempts", "max_parallel",
     "deadline_boot_id", "deadline_boottime_ns", "access_allowlist",
-    "scope_allowlist", "repair_path_allowlist",
+    "scope_allowlist", "repair_path_allowlist", "run_plan", "protocol_dir",
+    "gate_path", "gate_sha256",
 }
 HEX = set("0123456789abcdef")
 
@@ -90,6 +91,11 @@ def validate_policy(policy: Any, *, now_boot_id: str | None = None,
         programs.add(program_id)
         _digest(entry.get("protocol_sha256"), "protocol_sha256")
         _digest(entry.get("objective_sha256"), "objective_sha256")
+        _digest(entry.get("gate_sha256"), "gate_sha256")
+        for field in ("protocol_dir", "gate_path"):
+            value = entry.get(field)
+            if not isinstance(value, str) or not Path(value).is_absolute():
+                raise AuthorityError(f"{field} must be an absolute installed path")
         for field in ("max_cpu_seconds", "max_elapsed_seconds"):
             value = entry.get(field)
             if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
@@ -117,6 +123,36 @@ def validate_policy(policy: Any, *, now_boot_id: str | None = None,
                 raise AuthorityError(f"{field} must be a duplicate-free string list")
         if not entry["access_allowlist"] or not entry["scope_allowlist"]:
             raise AuthorityError("access and scientific scope allowlists cannot be empty")
+        run_plan = entry.get("run_plan")
+        if not isinstance(run_plan, list) or len(run_plan) != entry["max_invocations"]:
+            raise AuthorityError("run_plan must declare every consumed invocation slot")
+        run_ids: set[str] = set()
+        run_cpu = run_elapsed = 0.0
+        role_counts = {"repair": 0, "measurement": 0}
+        for slot in run_plan:
+            if not isinstance(slot, dict) or set(slot) != {
+                    "invocation_id", "role", "cpu_seconds", "elapsed_seconds"}:
+                raise AuthorityError("run_plan slot has unknown or missing fields")
+            run_id, role = slot.get("invocation_id"), slot.get("role")
+            if not isinstance(run_id, str) or not run_id or run_id in run_ids:
+                raise AuthorityError("run_plan invocation IDs must be unique nonempty strings")
+            if role not in {"qualification", "repair", "measurement", "analysis", "reporting"}:
+                raise AuthorityError("run_plan has an unsupported invocation role")
+            for field in ("cpu_seconds", "elapsed_seconds"):
+                value = slot.get(field)
+                if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
+                    raise AuthorityError(f"run_plan.{field} must be positive")
+            run_ids.add(run_id)
+            run_cpu += float(slot["cpu_seconds"])
+            run_elapsed += float(slot["elapsed_seconds"])
+            if role in role_counts:
+                role_counts[role] += 1
+        if run_cpu > entry["max_cpu_seconds"] or run_elapsed > entry["max_elapsed_seconds"]:
+            raise AuthorityError("run_plan reservations exceed the delegated envelope")
+        if role_counts["repair"] > entry["max_repair_attempts"]:
+            raise AuthorityError("run_plan exceeds the delegated repair count")
+        if role_counts["measurement"] > entry["max_measurement_attempts"]:
+            raise AuthorityError("run_plan exceeds the delegated measurement count")
         if now_boot_id is not None and entry["deadline_boot_id"] != now_boot_id:
             raise AuthorityError("delegation deadline belongs to a different kernel boot")
         if now_boottime_ns is not None and now_boottime_ns >= deadline:
@@ -140,8 +176,8 @@ def require_protected_file(path: Path, *, owner_uid: int = 0) -> None:
         raise AuthorityError(f"cannot inspect protected policy path: {exc}") from exc
     if not stat.S_ISREG(file_stat.st_mode) or file_stat.st_uid != owner_uid:
         raise AuthorityError("policy must be a regular file owned by the authority UID")
-    if file_stat.st_mode & 0o022:
-        raise AuthorityError("policy must not be group/world writable")
+    if file_stat.st_mode & 0o222:
+        raise AuthorityError("policy must not be writable by its owner, group, or world")
     ancestors = [path.parent, *path.parent.parents]
     for ancestor in ancestors:
         try:
@@ -192,6 +228,24 @@ def validate_request(request: Any, policy: dict[str, Any]) -> dict[str, Any]:
     return delegation
 
 
+def validate_invocation_request(request: Any, policy: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Authorize only a predeclared invocation ID; requests carry no budgets."""
+    fields = {"schema", "request_id", "delegation_id", "program_id",
+              "protocol_sha256", "objective_sha256", "scope", "access",
+              "invocation_id"}
+    if not isinstance(request, dict) or set(request) != fields:
+        raise AuthorityError("invocation request has unknown or missing fields")
+    delegation = validate_request({key: value for key, value in request.items()
+                                   if key != "invocation_id"}, policy)
+    invocation_id = request.get("invocation_id")
+    if not isinstance(invocation_id, str) or not invocation_id:
+        raise AuthorityError("invocation_id is required")
+    slot = _slot_for(delegation, invocation_id)
+    if slot is None:
+        raise AuthorityError("requested invocation is not in the protected plan")
+    return delegation, slot
+
+
 def require_peer_uid(connection: socket.socket, policy: dict[str, Any]) -> tuple[int, int, int]:
     """Authenticate the actual connected process using Linux SO_PEERCRED."""
     policy = validate_policy(policy)
@@ -214,6 +268,38 @@ def _event_hash(event: dict[str, Any]) -> str:
     return sha256_bytes(canonical_json(body))
 
 
+def _delegation_hash(delegation: dict[str, Any]) -> str:
+    return sha256_bytes(canonical_json(delegation))
+
+
+def _slot_for(delegation: dict[str, Any], invocation_id: str) -> dict[str, Any] | None:
+    return next((slot for slot in delegation["run_plan"]
+                 if slot["invocation_id"] == invocation_id), None)
+
+
+def _require_ledger_files(path: Path, lock_path: Path) -> None:
+    """Require service-owned private state before reading or appending it."""
+    expected_uid = os.geteuid()
+    for candidate, label in ((path.parent, "ledger directory"),):
+        try:
+            info = candidate.stat(follow_symlinks=False)
+        except OSError as exc:
+            raise AuthorityError(f"cannot inspect {label}: {exc}") from exc
+        if (not stat.S_ISDIR(info.st_mode) or info.st_uid != expected_uid
+                or info.st_mode & 0o077):
+            raise AuthorityError(f"{label} must be a private directory owned by the authority service")
+    for candidate, label in ((path, "ledger"), (lock_path, "ledger lock")):
+        if not candidate.exists():
+            continue
+        try:
+            info = candidate.stat(follow_symlinks=False)
+        except OSError as exc:
+            raise AuthorityError(f"cannot inspect {label}: {exc}") from exc
+        if (not stat.S_ISREG(info.st_mode) or info.st_uid != expected_uid
+                or info.st_mode & 0o077 or info.st_nlink != 1):
+            raise AuthorityError(f"{label} must be a private regular authority-owned file")
+
+
 @dataclass(frozen=True)
 class LedgerState:
     head: str
@@ -231,6 +317,7 @@ class LedgerState:
 def replay_ledger(path: Path, delegation: dict[str, Any]) -> LedgerState:
     """Replay a hash-chained append-only event file, failing on ambiguity."""
     delegation = _validate_delegation(delegation)
+    _require_ledger_files(path, path.with_suffix(path.suffix + ".lock"))
     if not path.exists():
         return LedgerState(ZERO_HASH, 0, 0.0, 0.0, 0, 0, False, None, (), frozenset())
     previous = ZERO_HASH
@@ -246,6 +333,8 @@ def replay_ledger(path: Path, delegation: dict[str, Any]) -> LedgerState:
             event = json.loads(line)
             if not isinstance(event, dict) or event.get("previous_hash") != previous:
                 raise AuthorityError(f"ledger chain breaks at event {number}")
+            if event.get("delegation_sha256") != _delegation_hash(delegation):
+                raise AuthorityError("ledger delegation identity differs from protected policy")
             if event.get("event_sha256") != _event_hash(event):
                 raise AuthorityError(f"ledger event {number} digest mismatch")
             kind = event.get("event")
@@ -256,8 +345,15 @@ def replay_ledger(path: Path, delegation: dict[str, Any]) -> LedgerState:
                     raise AuthorityError("duplicate or concurrent invocation reservation")
                 if event.get("delegation_id") != delegation["delegation_id"]:
                     raise AuthorityError("ledger event belongs to another delegation")
+                slot = _slot_for(delegation, invocation_id)
+                if slot is None:
+                    raise AuthorityError("ledger invocation is absent from the protected reviewed plan")
                 cpu_cap = event.get("reserved_cpu_seconds")
                 elapsed_cap = event.get("reserved_elapsed_seconds")
+                if (event.get("role") != slot["role"]
+                        or cpu_cap != slot["cpu_seconds"]
+                        or elapsed_cap != slot["elapsed_seconds"]):
+                    raise AuthorityError("ledger reservation differs from the reviewed invocation plan")
                 if (isinstance(cpu_cap, bool) or not isinstance(cpu_cap, (int, float)) or cpu_cap <= 0
                         or isinstance(elapsed_cap, bool) or not isinstance(elapsed_cap, (int, float))
                         or elapsed_cap <= 0):
@@ -310,9 +406,13 @@ def _append_event(path: Path, lock_path: Path, event_body: dict[str, Any]) -> st
 
 @contextmanager
 def _ledger_lock(path: Path, lock_path: Path):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    lock_path.parent.mkdir(parents=True, exist_ok=True)
-    with lock_path.open("a+b") as lock_file:
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    lock_path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    _require_ledger_files(path, lock_path)
+    flags = os.O_RDWR | os.O_CREAT | getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NOFOLLOW", 0)
+    descriptor = os.open(lock_path, flags, 0o600)
+    with os.fdopen(descriptor, "r+b") as lock_file:
+        _require_ledger_files(path, lock_path)
         fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
         yield
 
@@ -345,17 +445,18 @@ def _append_locked(path: Path, event_body: dict[str, Any]) -> str:
 
 
 def reserve_invocation(path: Path, lock_path: Path, delegation: dict[str, Any],
-                       *, invocation_id: str, role: str,
-                       cpu_seconds: float, elapsed_seconds: float,
+                       *, invocation_id: str,
                        boot_id: str, boottime_ns: int) -> str:
     """Durably charge an invocation before launch; failures never refund it."""
     delegation = _validate_delegation(delegation)
     if boot_id != delegation["deadline_boot_id"] or boottime_ns >= delegation["deadline_boottime_ns"]:
         raise AuthorityError("delegation deadline is stale or expired")
-    if role not in {"qualification", "repair", "measurement", "analysis", "reporting"}:
-        raise AuthorityError("unsupported invocation role")
-    if cpu_seconds <= 0 or elapsed_seconds <= 0:
-        raise AuthorityError("invocation reservations must be positive")
+    slot = _slot_for(delegation, invocation_id)
+    if slot is None:
+        raise AuthorityError("invocation ID is not in the protected reviewed plan")
+    role = slot["role"]
+    cpu_seconds = slot["cpu_seconds"]
+    elapsed_seconds = slot["elapsed_seconds"]
     with _ledger_lock(path, lock_path):
         state = replay_ledger(path, delegation)
         if state.pending is not None:
@@ -374,6 +475,7 @@ def reserve_invocation(path: Path, lock_path: Path, delegation: dict[str, Any],
             raise AuthorityError("delegated measurement capacity exhausted")
         event = {
             "event": "invocation_reserved", "delegation_id": delegation["delegation_id"],
+            "delegation_sha256": _delegation_hash(delegation),
             "invocation_id": invocation_id, "role": role,
             "reserved_cpu_seconds": cpu_seconds,
             "reserved_elapsed_seconds": elapsed_seconds,
@@ -393,12 +495,20 @@ def finish_invocation(path: Path, lock_path: Path, delegation: dict[str, Any],
     for value in (measured_cpu_seconds, measured_elapsed_seconds):
         if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0):
             raise AuthorityError("measured resource values must be nonnegative or unavailable")
+    slot = _slot_for(delegation, invocation_id)
+    if slot is None:
+        raise AuthorityError("invocation is absent from the protected plan")
+    if ((measured_cpu_seconds is not None and measured_cpu_seconds > slot["cpu_seconds"])
+            or (measured_elapsed_seconds is not None
+                and measured_elapsed_seconds > slot["elapsed_seconds"])):
+        raise AuthorityError("measured use exceeded its reservation; pending charge remains fail-closed")
     with _ledger_lock(path, lock_path):
         state = replay_ledger(path, delegation)
         if state.pending != invocation_id:
             raise AuthorityError("no matching pending invocation to finish")
         return _append_locked(path, {
             "event": "invocation_finished", "delegation_id": delegation["delegation_id"],
+            "delegation_sha256": _delegation_hash(delegation),
             "invocation_id": invocation_id, "outcome": outcome,
             "measured_cpu_seconds": measured_cpu_seconds,
             "measured_elapsed_seconds": measured_elapsed_seconds,
@@ -441,6 +551,7 @@ def activate_correction(path: Path, lock_path: Path, delegation: dict[str, Any],
             raise AuthorityError("correction ID is required")
         return _append_locked(path, {
             "event": "correction_activated", "delegation_id": delegation["delegation_id"],
+            "delegation_sha256": _delegation_hash(delegation),
             "correction_id": correction_id,
             "predecessor_protocol_sha256": predecessor_protocol_sha256,
             "successor_protocol_sha256": successor_protocol_sha256,

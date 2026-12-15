@@ -7,12 +7,15 @@ import socket
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import local_research_authority as authority
+import local_research_authority_service as authority_service
 
 
 BOOT = "fixture-boot-id"
@@ -37,6 +40,15 @@ def delegation(**updates):
         "access_allowlist": ["synthetic-only"],
         "scope_allowlist": ["jacobian-investigation"],
         "repair_path_allowlist": ["research/profile.cpp"],
+        "protocol_dir": "/var/lib/genetik-authority/programs/program-a",
+        "gate_path": "/usr/libexec/genetik-authority/research_execution.py",
+        "gate_sha256": "9" * 64,
+        "run_plan": [
+            {"invocation_id": "i-1", "role": "qualification", "cpu_seconds": 20, "elapsed_seconds": 30},
+            {"invocation_id": "i-2", "role": "repair", "cpu_seconds": 1, "elapsed_seconds": 1},
+            {"invocation_id": "m-1", "role": "measurement", "cpu_seconds": 5, "elapsed_seconds": 5},
+            {"invocation_id": "m-2", "role": "measurement", "cpu_seconds": 5, "elapsed_seconds": 5},
+        ],
     }
     value.update(updates)
     return value
@@ -59,11 +71,10 @@ class LocalAuthorityTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def reserve(self, invocation="i-1", role="qualification", cpu=20, wall=30):
+    def reserve(self, invocation="i-1"):
         return authority.reserve_invocation(
             self.ledger, self.lock, self.delegation,
-            invocation_id=invocation, role=role, cpu_seconds=cpu,
-            elapsed_seconds=wall, boot_id=BOOT, boottime_ns=100)
+            invocation_id=invocation, boot_id=BOOT, boottime_ns=100)
 
     def activate(self, correction_id, head, *, predecessor=PROTO, current=PROTO,
                  verified=None):
@@ -97,6 +108,9 @@ class LocalAuthorityTests(unittest.TestCase):
                    "objective_sha256": OBJECTIVE, "scope": "jacobian-investigation",
                    "access": "synthetic-only"}
         self.assertEqual(authority.validate_request(request, policy()), delegation())
+        invocation_request = dict(request, invocation_id="i-1")
+        self.assertEqual(authority.validate_invocation_request(
+            invocation_request, policy()), (delegation(), delegation()["run_plan"][0]))
         for field, value in (("cpu_seconds", 100000), ("max_invocations", 999),
                              ("approved", True)):
             altered = dict(request, **{field: value})
@@ -120,6 +134,43 @@ class LocalAuthorityTests(unittest.TestCase):
         finally:
             client.close()
             server.close()
+
+    def test_socket_request_runs_only_the_pinned_predeclared_invocation(self):
+        root = Path(self.tmp.name)
+        program_dir = root / "program"
+        program_dir.mkdir(mode=0o700)
+        package = {"schema": 1, "phase_plan": [{"phase_id": "p", "run_ids": ["i-1"]}]}
+        (program_dir / "program.json").write_bytes(authority.canonical_json(package))
+        fake_gate = root / "fake-gate.py"
+        fake_gate.write_text("import sys\nprint('bounded fixture ran')\n")
+        entry = delegation(
+            protocol_sha256=authority.sha256_bytes(authority.canonical_json(package)),
+            gate_path=str(fake_gate),
+            gate_sha256=authority.sha256_bytes(fake_gate.read_bytes()),
+            protocol_dir=str(program_dir),
+            deadline_boot_id=Path("/proc/sys/kernel/random/boot_id").read_text().strip(),
+            deadline_boottime_ns=time.clock_gettime_ns(time.CLOCK_BOOTTIME) + 60_000_000_000)
+        policy_value = policy(entry)
+        request = {"schema": 1, "request_id": "r1", "delegation_id": entry["delegation_id"],
+                   "program_id": entry["program_id"], "protocol_sha256": entry["protocol_sha256"],
+                   "objective_sha256": entry["objective_sha256"], "scope": "jacobian-investigation",
+                   "access": "synthetic-only", "invocation_id": "i-1"}
+        left, right = socket.socketpair(socket.AF_UNIX, socket.SOCK_STREAM)
+        try:
+            left.sendall(authority.canonical_json(request) + b"\n")
+            with (mock.patch.object(authority, "load_protected_policy", return_value=policy_value),
+                  mock.patch.object(authority, "require_protected_file", return_value=None),
+                  mock.patch.object(authority_service, "SYSTEMD_RUNNER", sys.executable)):
+                result = authority_service.serve_connection(right, state_root=root / "state",
+                                                           cpu_reader=lambda: 100)
+            self.assertEqual(result["outcome"], "completed")
+            self.assertIn("bounded fixture ran", result["output"])
+            state = authority.replay_ledger(root / "state/accounting/program-a/events.jsonl", entry)
+            self.assertEqual(state.invocations, 1)
+            self.assertIsNone(state.pending)
+        finally:
+            left.close()
+            right.close()
 
     def test_failed_attempt_stays_charged_after_completion(self):
         self.reserve()
@@ -153,27 +204,29 @@ class LocalAuthorityTests(unittest.TestCase):
                 return "refused"
 
         with ThreadPoolExecutor(max_workers=2) as pool:
-            results = list(pool.map(attempt, ("parallel-a", "parallel-b")))
+            results = list(pool.map(attempt, ("i-1", "i-2")))
         self.assertCountEqual(results, ["accepted", "refused"])
         state = authority.replay_ledger(self.ledger, self.delegation)
         self.assertEqual(state.invocations, 1)
         self.assertIsNotNone(state.pending)
 
     def test_cpu_elapsed_invocation_and_repair_ceilings_refuse_excess(self):
-        self.reserve(cpu=80, wall=90)
+        altered = delegation(max_cpu_seconds=30, max_elapsed_seconds=40)
+        with self.assertRaisesRegex(authority.AuthorityError, "run_plan reservations exceed"):
+            authority.validate_policy(policy(altered))
+        self.reserve()
         authority.finish_invocation(self.ledger, self.lock, self.delegation,
                                     invocation_id="i-1", outcome="failed",
-                                    measured_cpu_seconds=50, measured_elapsed_seconds=50)
-        with self.assertRaisesRegex(authority.AuthorityError, "CPU capacity exhausted"):
-            self.reserve("i-2", cpu=21, wall=1)
-        with self.assertRaisesRegex(authority.AuthorityError, "elapsed capacity exhausted"):
-            self.reserve("i-2", cpu=1, wall=31)
-        self.reserve("i-2", role="repair", cpu=1, wall=1)
+                                    measured_cpu_seconds=2, measured_elapsed_seconds=4)
+        with self.assertRaisesRegex(authority.AuthorityError, "not in the protected reviewed plan"):
+            authority.reserve_invocation(self.ledger, self.lock, self.delegation,
+                invocation_id="unplanned", boot_id=BOOT, boottime_ns=100)
+        self.reserve("i-2")
         authority.finish_invocation(self.ledger, self.lock, self.delegation,
                                     invocation_id="i-2", outcome="repair-failed",
                                     measured_cpu_seconds=None, measured_elapsed_seconds=None)
-        with self.assertRaisesRegex(authority.AuthorityError, "repair capacity exhausted"):
-            self.reserve("i-3", role="repair", cpu=1, wall=1)
+        with self.assertRaisesRegex(authority.AuthorityError, "not in the protected reviewed plan"):
+            self.reserve("unplanned-repair-2")
 
     def test_measurement_limit_and_correction_boundary(self):
         state = authority.replay_ledger(self.ledger, self.delegation)
@@ -181,7 +234,7 @@ class LocalAuthorityTests(unittest.TestCase):
         self.activate("corr-1", predecessor_head)
         with self.assertRaisesRegex(authority.AuthorityError, "duplicate"):
             self.activate("corr-1", predecessor_head)
-        self.reserve("m-1", role="measurement", cpu=5, wall=5)
+        self.reserve("m-1")
         authority.finish_invocation(self.ledger, self.lock, self.delegation,
                                     invocation_id="m-1", outcome="completed",
                                     measured_cpu_seconds=3, measured_elapsed_seconds=4)
@@ -208,12 +261,37 @@ class LocalAuthorityTests(unittest.TestCase):
         with self.assertRaisesRegex(authority.AuthorityError, "digest mismatch"):
             authority.replay_ledger(self.ledger, self.delegation)
 
+    def test_measured_overrun_keeps_reservation_pending(self):
+        self.reserve()
+        with self.assertRaisesRegex(authority.AuthorityError, "exceeded its reservation"):
+            authority.finish_invocation(
+                self.ledger, self.lock, self.delegation, invocation_id="i-1",
+                outcome="success", measured_cpu_seconds=21,
+                measured_elapsed_seconds=30)
+        state = authority.replay_ledger(self.ledger, self.delegation)
+        self.assertEqual(state.pending, "i-1")
+
     def test_root_policy_requires_unwritable_regular_file_and_directories(self):
         root = Path(self.tmp.name)
         policy_path = root / "policy.json"
         policy_path.write_bytes(b"{}")
-        with self.assertRaisesRegex(authority.AuthorityError, "group/world writable|authority-owned directory"):
+        with self.assertRaisesRegex(authority.AuthorityError, "not be writable|group/world writable|authority-owned directory"):
             authority.require_protected_file(policy_path, owner_uid=os.getuid())
+
+    def test_stage_d_request_reconciles_invocations_and_full_allocation(self):
+        path = Path(__file__).resolve().parents[1] / "docs/STAGE_D_LOCAL_AUTHORIZATION_REQUEST.json"
+        request = json.loads(path.read_text())
+        self.assertFalse(request["scientific_execution_authorized_by_this_request"])
+        self.assertEqual(sum(row["count"] for row in request["invocation_plan"]), 10)
+        invocation_cpu = sum(row["cpu_seconds"] for row in request["invocation_plan"])
+        invocation_wall = sum(row["elapsed_seconds"] for row in request["invocation_plan"])
+        other = request["non_invocation_reservations"]
+        self.assertEqual(invocation_cpu, request["execution_invocation_reservations_including_supervisor"]["new_cpu_seconds"])
+        self.assertEqual(invocation_wall, request["execution_invocation_reservations_including_supervisor"]["new_elapsed_seconds"])
+        self.assertEqual(invocation_cpu + other["cpu_seconds"],
+                         request["full_allocation_including_orchestration_analysis_reporting_and_contingency"]["new_cpu_seconds"])
+        self.assertEqual(invocation_wall + other["elapsed_seconds"],
+                         request["full_allocation_including_orchestration_analysis_reporting_and_contingency"]["new_elapsed_seconds"])
 
 
 if __name__ == "__main__":

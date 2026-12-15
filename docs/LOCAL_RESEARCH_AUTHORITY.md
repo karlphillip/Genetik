@@ -50,14 +50,28 @@ than a continuously running daemon:
    only predelegated repair capacity, and it appends a successor activation;
    it does not edit history or make an unfavorable result retryable.
 
-The service must not run repository-controlled Python as root. The privileged
-component is intentionally narrow: authenticate the local peer, validate the
+The service must not run repository-controlled Python as root. The intended
+privileged component is narrow: authenticate the local peer, validate the
 root-owned delegation, reserve and account resources, snapshot hash-pinned
-inputs, and start/stop the fixed worker unit. Candidate code runs only under
-the worker identity with no capabilities, no network, a read-only source
-snapshot, and a task-owned output directory. Review and qualification are
-required admission stages; they are not operator authorization and cannot
-change the policy.
+inputs, and start/stop the fixed worker unit. The worker must have no
+capabilities, no network, a read-only source snapshot, and a task-owned output
+directory. Review and qualification are required admission stages; they are
+not operator authorization and cannot change the policy.
+
+## Implementation status and qualification boundary
+
+The current branch contains an accounting prototype and a one-request service
+prototype, not an installed or usable operating-system authority. In
+particular, the service refuses to run as root and does not yet drop to a
+dedicated worker UID, snapshot protected protocol inputs, install systemd
+socket/service units, or supply an installer and rollback. Its socket and
+subprocess tests use disposable same-UID fixtures and monkeypatched protected
+file checks; they demonstrate request parsing and accounting behavior only.
+They do not prove cross-UID isolation, filesystem immutability, network denial,
+systemd cgroup enforcement, or resistance to PTY/self-authorization. Do not
+install this prototype, use it to authorize work, or activate the Stage D
+request. A complete trusted launcher and its kernel-enforced qualification
+remain blocking work.
 
 ## Resource and recovery rules
 
@@ -93,8 +107,9 @@ is currently installed. No privileged change was made during this task.
 This establishes that a protected system installation is feasible in principle,
 but does not qualify its kernel-enforced behavior. The proposed unit sandbox,
 peer credential checks, cross-UID file permissions, cgroup accounting, crash
-recovery, and rollback must be exercised after the administrator performs the
+recovery, and rollback must be exercised after an administrator performs the
 one-time installation. Disposable same-UID tests cannot prove those properties.
+The current code is not ready for that installation.
 
 ## Stage D prospective adoption request
 
@@ -127,17 +142,16 @@ create a new scientific receipt, or change the canonical ledger.
 
 ## One-time deployment and rollback
 
-After the infrastructure PR is reviewed and merged, the deployment package
-will provide an idempotent installer and a matching rollback. The operator
-will first inspect the exact installer, unit files, policy contents, source
-hashes, group membership, and Stage D request. One authenticated local
-administrative installation action will create the dedicated identities,
-install root-owned files, set the explicitly approved delegation, and enable
-the socket. It will not disable AppArmor, change global namespace policy,
-grant capabilities to general executables, or change existing engineering
-services. Rollback will stop the socket, preserve the accounting directory,
-remove only the exact installed units/files, and leave all research records
-untouched.
+An eventual deployment package must provide an idempotent installer and a
+matching rollback. The operator should be able to inspect the exact installer,
+unit files, policy contents, source hashes, group membership, and Stage D
+request before one local administrative installation action creates the
+dedicated identities and installs root-owned files. It must not disable
+AppArmor, change global namespace policy, grant capabilities to general
+executables, or change existing engineering services. Rollback must stop the
+socket, preserve authority accounting, remove only exact installed files, and
+leave research records untouched. No installer or rollback is included in
+this candidate, so there is not yet an installation command to run.
 
 Until that installation and cross-identity qualification are complete, use
 the existing gate only in its current manually qualified mode. Do not treat

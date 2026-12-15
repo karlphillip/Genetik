@@ -32,11 +32,15 @@
     "deadline": "create at authorized activation on the then-current boot; never inherit the expired deadline"
   },
   "invocation_plan": [
-    {"role": "fresh-build-qualification", "count": 1, "cpu_seconds": 90, "elapsed_seconds": 120},
-    {"role": "fresh-feasibility-smoke", "count": 1, "cpu_seconds": 90, "elapsed_seconds": 120},
-    {"role": "unchanged-measurement-arms", "count": 8, "cpu_seconds": 2324, "elapsed_seconds": 2904},
-    {"role": "analysis-reporting-contingency", "count": 0, "cpu_seconds": 190, "elapsed_seconds": 450}
+    {"role": "fresh-build-qualification", "count": 1, "cpu_seconds": 93, "elapsed_seconds": 123},
+    {"role": "fresh-feasibility-smoke", "count": 1, "cpu_seconds": 93, "elapsed_seconds": 123},
+    {"role": "unchanged-measurement-arms", "count": 8, "cpu_seconds": 2324, "elapsed_seconds": 2904}
   ],
+  "non_invocation_reservations": {
+    "role": "authority orchestration, analysis, reporting, and contingency",
+    "cpu_seconds": 190,
+    "elapsed_seconds": 450
+  },
   "execution_invocation_reservations_including_supervisor": {
     "new_cpu_seconds": 2510,
     "new_elapsed_seconds": 3150,

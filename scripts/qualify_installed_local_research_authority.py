@@ -10,11 +10,10 @@ activation. It performs no scientific search or measurement.
 from __future__ import annotations
 
 import hashlib
+import argparse
 import json
 import os
 import pwd
-import socket
-import stat
 import subprocess
 import sys
 import tempfile
@@ -27,6 +26,9 @@ SCRIPTS = Path(__file__).resolve().parent
 POLICY_PATH = Path("/etc/genetik-authority/policy.json")
 STATE_ROOT = Path("/var/lib/genetik-authority")
 SOCKET_PREFIX = "/run/genetik-authority-qualification-"
+SOCKET_UNIT = Path("/etc/systemd/system/genetik-research-authority.socket")
+SERVICE_UNIT = Path("/etc/systemd/system/genetik-research-authority.service")
+SYSTEM_UNIT_DIR = Path("/run/systemd/system")
 
 
 def sha(path: Path) -> str:
@@ -119,51 +121,142 @@ def _build_protocol(temp: Path, research_execution, worker, gate: Path) -> tuple
     return frozen, digest, protocol
 
 
-def _request_via_submitter(handler, policy_path: Path, state_root: Path,
-                           request: dict, submitter_uid: int) -> dict:
-    nonce = uuid.uuid4().hex[:12]
-    socket_path = Path(SOCKET_PREFIX + nonce + ".sock")
-    listener = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-    listener.bind(str(socket_path))
-    socket_path.chmod(0o666)
-    listener.listen(1)
+def _qualification_units(temp: Path, socket_path: Path, unit_name: str,
+                         policy_path: Path, state_root: Path) -> tuple[Path, Path]:
+    source_socket = SOCKET_UNIT.read_text()
+    source_service = SERVICE_UNIT.read_text()
+    socket_text = source_socket.replace(
+        "ListenStream=/run/genetik-research-authority.sock",
+        "ListenStream=" + str(socket_path))
+    service_text = source_service.replace(
+        "genetik-research-authority.socket", unit_name + ".socket")
+    old_exec = "ExecStart=/usr/bin/python3 -B /usr/lib/genetik-authority/scripts/local_research_authority_service.py"
+    new_exec = ("ExecStart=/usr/bin/python3 -B /usr/lib/genetik-authority/scripts/local_research_authority_service.py "
+                "--qualification-policy " + str(policy_path) +
+                " --qualification-state-root " + str(state_root))
+    if old_exec not in service_text or "ListenStream=" + str(socket_path) not in socket_text:
+        raise RuntimeError("installed authority units do not match the reviewed qualification template")
+    service_text = service_text.replace(old_exec, new_exec)
+    service_text = service_text.replace(
+        "ReadWritePaths=/var/lib/genetik-authority",
+        "ReadWritePaths=/var/lib/genetik-authority " + str(temp))
+    socket_unit_path = SYSTEM_UNIT_DIR / (unit_name + ".socket")
+    service_unit_path = SYSTEM_UNIT_DIR / (unit_name + ".service")
+    for path in (socket_unit_path, service_unit_path):
+        if path.exists() or path.is_symlink():
+            raise RuntimeError("disposable systemd qualification unit name already exists")
+    socket_unit_path.write_text(socket_text)
+    service_unit_path.write_text(service_text)
+    socket_unit_path.chmod(0o644)
+    service_unit_path.chmod(0o644)
+    subprocess.run(["/usr/bin/systemctl", "daemon-reload"], check=True,
+                   stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    subprocess.run(["/usr/bin/systemctl", "start", unit_name + ".socket"], check=True,
+                   stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    active = subprocess.run(["/usr/bin/systemctl", "is-active", "--quiet", unit_name + ".socket"],
+                            check=False, stdin=subprocess.DEVNULL)
+    if active.returncode != 0:
+        raise RuntimeError("systemd did not activate the disposable qualification socket unit")
+    return socket_unit_path, service_unit_path
+
+
+def _request_via_submitter(request: dict, request_path: Path, socket_path: Path,
+                           submitter_uid: int, submit_group_gid: int) -> dict:
+    request_path.write_text(json.dumps(request, sort_keys=True, separators=(",", ":")) + "\n")
+    request_path.chmod(0o444)
+    read_fd, write_fd = os.pipe()
     child = os.fork()
     if child == 0:
         try:
+            os.close(read_fd)
             account = pwd.getpwuid(submitter_uid)
-            os.setgroups([])
+            os.setgroups([submit_group_gid])
             os.setgid(account.pw_gid)
             os.setuid(submitter_uid)
-            client = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-            client.connect(str(socket_path))
-            client.sendall(json.dumps(request, sort_keys=True, separators=(",", ":")).encode() + b"\n")
-            data = bytearray()
-            while b"\n" not in data:
-                chunk = client.recv(65536)
-                if not chunk:
-                    break
-                data.extend(chunk)
-            os.write(1, bytes(data))
-            os._exit(0)
+            result = subprocess.run(["/usr/bin/python3", "-B",
+                                     "/usr/lib/genetik-authority/scripts/submit_local_research_invocation.py",
+                                     str(request_path), "--socket", str(socket_path)],
+                                    stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                    stderr=subprocess.PIPE, text=True, timeout=30, check=False)
+            os.write(write_fd, result.stdout.encode())
+            if result.stderr:
+                os.write(2, result.stderr.encode())
+            os.close(write_fd)
+            os._exit(result.returncode)
         except BaseException as error:
             os.write(2, f"submitter fixture failed: {error}\n".encode())
             os._exit(1)
+    os.close(write_fd)
+    response_text = bytearray()
+    while True:
+        chunk = os.read(read_fd, 65536)
+        if not chunk:
+            break
+        response_text.extend(chunk)
+    os.close(read_fd)
+    _, status = os.waitpid(child, 0)
+    if not os.WIFEXITED(status) or os.WEXITSTATUS(status) != 0:
+        raise RuntimeError(f"socket-activated submitter exited with wait status {status}")
+    response = json.loads(response_text)
+    if response.get("peer", {}).get("uid") != submitter_uid:
+        raise RuntimeError("systemd socket activation did not preserve the expected SO_PEERCRED identity")
+    return response
+
+
+def _prepare_unprivileged(output_dir: Path | None) -> int:
+    if output_dir is None:
+        temp_context = tempfile.TemporaryDirectory(prefix="genetik-authority-qualify-prep-")
+        temp = Path(temp_context.name)
+    else:
+        temp = output_dir.absolute()
+        if temp.exists():
+            raise RuntimeError("preparation output directory already exists; refusing to overwrite it")
+        temp.mkdir(mode=0o700, parents=True)
+        temp_context = None
+    temp.chmod(0o700)
+    ledger_root = temp / "process-ledgers"
+    os.environ["GENETIK_RESEARCH_PROCESS_LEDGER_ROOT"] = str(ledger_root)
+    sys.path.insert(0, str(SCRIPTS))
     try:
-        connection, _ = listener.accept()
-        with connection:
-            response = handler.serve_connection(connection, policy_path=policy_path,
-                                                state_root=state_root)
-            connection.sendall(json.dumps(response, sort_keys=True, separators=(",", ":")).encode() + b"\n")
-        _, status = os.waitpid(child, 0)
-        if status != 0:
-            raise RuntimeError(f"unprivileged request client exited with wait status {status}")
-        return response
+        import research_execution
+        import pwd
+        worker = pwd.getpwuid(os.getuid())
+        frozen, protocol_sha, protocol = _build_protocol(
+            temp, research_execution, worker, SCRIPTS / "research_execution.py")
+        ledger_dir = Path(protocol["program_budget"]["ledger_dir"])
+        ledger_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+        verification = research_execution.verify_program(frozen)
+        if verification.get("status") != "valid":
+            raise RuntimeError("prepared fixture does not pass frozen-program verification")
+        expected = {"cpu-enforcement", "wall-enforcement", "identity-check"}
+        observed = {row["run_id"] for row in protocol["runs"]}
+        if observed != expected or any(row.get("phase_id") != "preflight" for row in protocol["runs"]):
+            raise RuntimeError("prepared fixture dispatch differs from the disposable qualification plan")
+        marker = frozen / "PROGRAM.sha256"
+        output = {"status": "prepared", "qualification": "unprivileged-fixture-preparation",
+                  "protocol_sha256": protocol_sha, "run_ids": sorted(observed),
+                  "ledger_directory_created_once": ledger_dir.is_dir(),
+                  "ledger_files": sorted(path.name for path in ledger_dir.iterdir()),
+                  "verification": verification, "marker_sha256": sha(marker),
+                  "scientific_invocations": 0, "privileged_operations": 0}
+        print(json.dumps(output, sort_keys=True))
+        return 0
     finally:
-        listener.close()
-        socket_path.unlink(missing_ok=True)
+        if temp_context is not None:
+            temp_context.cleanup()
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--prepare-only", action="store_true",
+                        help="construct and verify the disposable fixture without privileged execution")
+    parser.add_argument("--output-dir", type=Path,
+                        help="new directory for retained unprivileged preparation evidence")
+    args = parser.parse_args(argv)
+    if args.prepare_only:
+        return _prepare_unprivileged(args.output_dir)
+    if args.output_dir is not None:
+        parser.error("--output-dir is supported only with --prepare-only")
     if os.geteuid() != 0:
         print("run as root after installation; this command creates disposable protected state and units",
               file=sys.stderr)
@@ -187,7 +280,7 @@ def main() -> int:
     if grp.getgrnam("genetik-worker").gr_gid != worker.pw_gid:
         raise RuntimeError("worker primary group does not match the installed worker account")
 
-    temp = Path(tempfile.mkdtemp(prefix="genetik-authority-qualify-", dir="/run"))
+    temp = Path(tempfile.mkdtemp(prefix="genetik-authority-qualification-", dir="/run"))
     temp.chmod(0o700)
     secret = Path("/root/genetik-authority-qualification-secret")
     secret.write_text("disposable qualification sentinel\n")
@@ -197,15 +290,13 @@ def main() -> int:
         os.environ["GENETIK_RESEARCH_PROCESS_LEDGER_ROOT"] = str(ledger_root)
         sys.path.insert(0, str(SCRIPTS))
         import research_execution
-        import local_research_authority_service as service
-
         gate = SCRIPTS / "research_execution.py"
         frozen, protocol_sha, protocol = _build_protocol(temp, research_execution, worker, gate)
         state_root = temp / "authority-state"
         state_root.mkdir(mode=0o700)
         budget = protocol["program_budget"]
         ledger_dir = Path(budget["ledger_dir"])
-        ledger_dir.mkdir(mode=0o700, parents=True)
+        ledger_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
         slots = [
             {"invocation_id": "qualification-interrupted", "role": "qualification",
              "cpu_seconds": 1.0, "elapsed_seconds": 2.0},
@@ -238,6 +329,13 @@ def main() -> int:
         policy_path = temp / "policy.json"
         policy_path.write_text(json.dumps(policy, sort_keys=True))
         policy_path.chmod(0o400)
+        socket_path = Path(SOCKET_PREFIX + uuid.uuid4().hex + ".sock")
+        unit_name = "genetik-research-authority-qual-" + uuid.uuid4().hex[:12]
+        socket_unit_path, service_unit_path = _qualification_units(
+            temp, socket_path, unit_name, policy_path, state_root)
+        submit_group_gid = grp.getgrnam("genetik-submit").gr_gid
+        if submit_group_gid not in os.getgrouplist(submitter.pw_name, submitter.pw_gid):
+            raise RuntimeError("configured submitter is not a member of the installed socket group")
 
         # A durable reservation with no matching unit simulates an authority
         # restart between reservation and launch. The production handler must
@@ -260,7 +358,9 @@ def main() -> int:
                        "scope": "authority-install-qualification",
                        "access": "disposable-synthetic-fixture",
                        "invocation_id": invocation_id}
-            response = _request_via_submitter(service, policy_path, state_root, request, submitter_uid)
+            request_path = temp / ("request-" + invocation_id + ".json")
+            response = _request_via_submitter(
+                request, request_path, socket_path, submitter_uid, submit_group_gid)
             reports.append(response)
 
         protected_program = next((state_root / "snapshots" / protocol_sha).glob("*/program"))
@@ -280,6 +380,8 @@ def main() -> int:
         if (identity.get("uid") != worker.pw_uid or identity.get("gid") != worker.pw_gid
                 or not identity.get("home_denied") or not identity.get("system_write_denied")):
             raise RuntimeError("worker identity or filesystem restrictions did not match the installed policy")
+        if any(report.get("peer", {}).get("uid") != submitter_uid for report in reports):
+            raise RuntimeError("socket-activated service reported an unexpected kernel peer UID")
 
         replayed = authority.replay_ledger(authority_ledger_dir / "events.jsonl",
                                            authority.validate_policy(policy)["delegations"][0])
@@ -291,6 +393,7 @@ def main() -> int:
         if verification.get("status") != "valid":
             raise RuntimeError("bounded research receipts did not verify after authority execution")
         print(json.dumps({"status": "passed", "qualification": "production-request-path",
+                          "socket_activation": "systemd-activated-disposable-socket-unit",
                           "worker_uid": worker.pw_uid, "worker_gid": worker.pw_gid,
                           "cpu_enforcement": reports[0]["outcome"],
                           "wall_enforcement": reports[1]["outcome"],
@@ -301,6 +404,16 @@ def main() -> int:
                          sort_keys=True))
         return 0
     finally:
+        if "unit_name" in locals():
+            subprocess.run(["/usr/bin/systemctl", "stop", unit_name + ".socket",
+                            unit_name + ".service"], check=False,
+                           stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        for unit_path in (locals().get("socket_unit_path"), locals().get("service_unit_path")):
+            if unit_path is not None:
+                unit_path.unlink(missing_ok=True)
+        if "unit_name" in locals():
+            subprocess.run(["/usr/bin/systemctl", "daemon-reload"], check=False,
+                           stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         secret.unlink(missing_ok=True)
         # Preserve evidence on failure for administrator diagnosis; remove only
         # a fully successful disposable tree.

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import argparse
 import socket
 import sys
 from pathlib import Path
@@ -49,15 +50,16 @@ def submit(request_path: Path, *, socket_path: Path = SOCKET_PATH) -> dict[str, 
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = sys.argv[1:] if argv is None else argv
-    if len(args) != 1:
-        print("usage: submit_local_research_invocation.py REQUEST.json", file=sys.stderr)
-        return 2
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("request", type=Path)
+    parser.add_argument("--socket", type=Path, default=SOCKET_PATH,
+                        help="authority socket (normally the installed fixed socket)")
+    args = parser.parse_args(sys.argv[1:] if argv is None else argv)
     try:
-        request = json.loads(Path(args[0]).read_bytes())
+        request = json.loads(args.request.read_bytes())
         if not isinstance(request, dict):
             raise ValueError("request must be a JSON object")
-        result = submit(Path(args[0]))
+        result = submit(args.request, socket_path=args.socket)
     except (OSError, ValueError, json.JSONDecodeError, socket.timeout) as error:
         print(f"local research request failed: {error}", file=sys.stderr)
         return 1

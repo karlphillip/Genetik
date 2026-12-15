@@ -380,6 +380,9 @@ class LocalAuthorityTests(unittest.TestCase):
         gate.write_text("print('gate')\n")
         canonical_ledger = root / "canonical"
         canonical_ledger.mkdir()
+        (canonical_ledger / "process-events.jsonl").write_text("{}\n")
+        (canonical_ledger / "process-budget.json").write_text("{}\n")
+        (canonical_ledger / "process-budget.lock").write_bytes(b"")
         program_dir = root / "program"
         program_dir.mkdir()
         package = {
@@ -398,16 +401,22 @@ class LocalAuthorityTests(unittest.TestCase):
         (program_dir / "program.json").write_bytes(raw)
         (program_dir / "PROGRAM.sha256").write_text(f"{digest}  program.json\n")
         with mock.patch.object(authority, "require_protected_file", return_value=None):
-            snapshot, binds, _, gate_write_paths = authority_service._snapshot_protocol(
+            snapshot = authority_service._snapshot_protocol(
                 program_dir, root / "state", digest, "a" * 64, ["src"])
         frozen_source = next((root / "state/snapshots" / digest / ("a" * 64) / "source-tree").rglob("profile.py"))
         self.assertEqual(frozen_source.read_text(), "print('frozen')\n")
         self.assertEqual(frozen_source.parent.stat().st_mode & 0o777, 0o555)
-        self.assertEqual(snapshot.stat().st_mode & 0o777, 0o555)
-        self.assertTrue(any(str(repository) in bind for bind in binds), binds)
-        self.assertNotIn(root / "state", gate_write_paths)
+        self.assertEqual(snapshot.snapshot_program_directory.stat().st_mode & 0o777, 0o555)
+        self.assertTrue(any(str(repository) in bind for bind in snapshot.bind_configuration),
+                        snapshot.bind_configuration)
+        self.assertEqual(snapshot.original_ledger_root, root)
+        self.assertEqual(snapshot.canonical_ledger_directory, canonical_ledger)
+        self.assertEqual(snapshot.protected_ledger_directory,
+                         root / "state/canonical-ledgers/snapshot-test")
+        self.assertTrue((snapshot.protected_ledger_directory / "process-events.jsonl").is_file())
+        self.assertNotIn(root / "state", snapshot.gate_writable_paths)
         self.assertTrue(all(path.is_relative_to(root / "state") or path == program_dir
-                            for path in gate_write_paths))
+                            for path in snapshot.gate_writable_paths))
 
     def test_fixed_gate_driver_is_valid_python_and_runs_verification_before_admission(self):
         source = authority_service._gate_driver()

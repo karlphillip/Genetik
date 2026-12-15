@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import signal
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -1902,7 +1903,8 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
 
     def prepare(self, *, changed=None, invocation_cap=8, total_cpu=80.0,
                 total_wall=80.0, tamper_receipt=False, start_measurement=False,
-                stale_head=False, interrupted=False, allocation=False):
+                stale_head=False, interrupted=False, allocation=False,
+                authority_artifact=False):
         import research_execution as gate
 
         self.case_index += 1
@@ -1912,6 +1914,10 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
 
         predecessor = self.protocol(invocation_cap=invocation_cap,
                                     total_cpu=total_cpu, total_wall=total_wall)
+        if authority_artifact:
+            gate_path = HARNESS.resolve()
+            predecessor["artifacts"] = [{"id": "execution-gate", "path": str(gate_path),
+                                          "sha256": sha(gate_path), "role": "execution-gate"}]
         if allocation:
             predecessor["runs"][2]["method"] = "neutral-full"
             for index in range(3, 20):
@@ -1990,10 +1996,11 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
             "premeasurement_phase_ids": ["preflight"],
             "measurement_phase_ids": ["campaign"],
             "replacement_run_ids": replacements,
+            "fresh_qualification_run_ids": list(replacements.values()),
             "failed_smoke_run_ids": ["smoke-old"],
             "declared_changes": gate._smoke_protocol_changes(predecessor, successor),
             "preserved_science_sha256": hashlib.sha256(canonical_json(
-                gate._smoke_recovery_projection(predecessor, replacements))).hexdigest(),
+                gate._smoke_recovery_projection(predecessor, replacements, set(replacements)))).hexdigest(),
             "deadline_monotonic_ns": time.monotonic_ns() + 120_000_000_000,
             "deadline_boot_id": gate._kernel_boot_id(),
         }
@@ -2149,7 +2156,8 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
         spec["successor_protocol_sha256"] = hashlib.sha256(canonical_json(successor)).hexdigest()
         spec["declared_changes"] = research_execution._smoke_protocol_changes(over_budget[0], successor)
         spec["preserved_science_sha256"] = hashlib.sha256(canonical_json(
-            research_execution._smoke_recovery_projection(over_budget[0], spec["replacement_run_ids"]))).hexdigest()
+            research_execution._smoke_recovery_projection(
+                over_budget[0], spec["replacement_run_ids"], set(spec["replacement_run_ids"])))).hexdigest()
         over_budget[4].write_text(json.dumps(spec, sort_keys=True))
         authorization = json.loads(over_budget[5].read_text())
         authorization["successor_protocol_sha256"] = spec["successor_protocol_sha256"]
@@ -2245,20 +2253,121 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
         predecessor["study"]["common_flags"] = ["-std=c++20", "-I", "/old/source/genetik"]
         successor["study"]["common_flags"] = ["-std=c++20", "-I", "/new/source/genetik"]
         self.assertEqual(research_execution._smoke_recovery_projection(
-            predecessor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}),
+            predecessor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"},
+            {"build-old", "smoke-old"}),
             research_execution._smoke_recovery_projection(
-                successor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}))
+                successor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"},
+                {"build-corrected", "smoke-corrected"}))
         successor["study"]["common_flags"][0] = "-ffast-math"
         self.assertNotEqual(research_execution._smoke_recovery_projection(
-            predecessor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}),
+            predecessor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"},
+            {"build-old", "smoke-old"}),
             research_execution._smoke_recovery_projection(
-                successor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}))
+                successor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"},
+                {"build-corrected", "smoke-corrected"}))
         successor["study"]["common_flags"][0] = "-std=c++20"
         successor["command"]["args"] = ["/unrelated/command.py"]
         self.assertNotEqual(research_execution._smoke_recovery_projection(
-            predecessor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}),
+            predecessor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"},
+            {"build-old", "smoke-old"}),
             research_execution._smoke_recovery_projection(
-                successor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}))
+                successor, {"build-old": "build-corrected", "smoke-old": "smoke-corrected"},
+                {"build-corrected", "smoke-corrected"}))
+
+    def test_smoke_projection_compares_eight_measurement_arms_after_qualification_replacement(self):
+        import research_execution
+
+        predecessor_runs = [{"run_id": "failed-preflight", "phase_id": "preflight",
+                             "method": "smoke", "args": ["old"]}]
+        successor_runs = [
+            {"run_id": "fresh-build", "phase_id": "preflight", "method": "build", "args": ["new"]},
+            {"run_id": "fresh-smoke", "phase_id": "preflight", "method": "smoke", "args": ["new"]},
+        ]
+        for index in range(8):
+            run = {"run_id": f"measurement-{index}", "phase_id": "measurement",
+                   "method": "profile", "seed": 7100 + index,
+                   "workload": {"rows": 100, "arm": index}}
+            predecessor_runs.append(copy.deepcopy(run))
+            successor_runs.append(copy.deepcopy(run))
+        predecessor = {"runs": predecessor_runs, "phase_plan": [
+            {"phase_id": "preflight", "run_ids": ["failed-preflight"]},
+            {"phase_id": "measurement", "run_ids": [f"measurement-{i}" for i in range(8)]}],
+            "study": {"acceptance_criteria": ["unchanged"], "seeds": list(range(8))}}
+        successor = {"runs": successor_runs, "phase_plan": [
+            {"phase_id": "preflight", "run_ids": ["fresh-build", "fresh-smoke"]},
+            {"phase_id": "measurement", "run_ids": [f"measurement-{i}" for i in range(8)]}],
+            "study": copy.deepcopy(predecessor["study"])}
+        replacements = {"failed-preflight": "fresh-build"}
+        old_projection = research_execution._smoke_recovery_projection(
+            predecessor, replacements, {"failed-preflight"})
+        corrected_projection = research_execution._smoke_recovery_projection(
+            successor, replacements, {"fresh-build", "fresh-smoke"})
+        self.assertEqual(old_projection, corrected_projection)
+        self.assertEqual(len(corrected_projection["runs"]), 8)
+        self.assertEqual(corrected_projection["phase_plan"][1]["run_ids"],
+                         [f"measurement-{i}" for i in range(8)])
+        successor["runs"][-1]["workload"]["rows"] = 101
+        self.assertNotEqual(old_projection, research_execution._smoke_recovery_projection(
+            successor, replacements, {"fresh-build", "fresh-smoke"}))
+
+    def test_stage_d_projection_allows_qualification_provenance_refresh_only(self):
+        import research_execution
+
+        measurement_specs = [
+            {"run_id": f"arm-{index}", "phase_id": "campaign", "seed": 7101 + index,
+             "build": "base" if index % 2 == 0 else "candidate", "repetitions": 12,
+             "max_cpu_seconds": 350, "max_wall_seconds": 420}
+            for index in range(8)
+        ]
+        predecessor_specs = [{"run_id": "preflight-candidate", "phase_id": "preflight",
+                              "seed": 7101, "build": "candidate", "repetitions": 1,
+                              "max_cpu_seconds": 90, "max_wall_seconds": 120}, *measurement_specs]
+        predecessor = {
+            "runs": [{"run_id": "preflight-candidate", "phase_id": "preflight",
+                      "args": ["old"]}, *copy.deepcopy(measurement_specs)],
+            "phase_plan": [{"phase_id": "preflight", "run_ids": ["preflight-candidate"]},
+                           {"phase_id": "campaign", "run_ids": [row["run_id"] for row in measurement_specs]}],
+            "study": {"run_specs": predecessor_specs, "source_sha256": "a" * 64,
+                      "wrapper_sha256": "b" * 64, "candidate_revision": "c" * 40,
+                      "source_tree_identity": {"base_genetik_tree": "d" * 40,
+                                               "candidate_genetik_tree": "e" * 40,
+                                               "candidate_revision": "c" * 40,
+                                               "shared_profile_source_sha256": "a" * 64},
+                      "builds": {"base": {"sha256": "1" * 64},
+                                 "candidate": {"sha256": "2" * 64}},
+                      "common_flags": ["-O3", "-fno-fast-math", "-ffp-contract=off"],
+                      "seeds": [7101, 7102, 7103], "acceptance_criteria": ["fixed-work"]},
+        }
+        successor_specs = copy.deepcopy(measurement_specs)
+        successor = {
+            "runs": [{"run_id": "fresh-build", "phase_id": "preflight", "method": "build"},
+                      {"run_id": "fresh-smoke", "phase_id": "preflight", "method": "smoke"},
+                      *copy.deepcopy(measurement_specs)],
+            "phase_plan": [{"phase_id": "preflight", "run_ids": ["fresh-build", "fresh-smoke"]},
+                           {"phase_id": "campaign", "run_ids": [row["run_id"] for row in measurement_specs]}],
+            "study": {"run_specs": successor_specs, "source_sha256": "f" * 64,
+                      "wrapper_sha256": "0" * 64, "candidate_revision": "1" * 40,
+                      "source_tree_identity": {"base_genetik_tree": "d" * 40,
+                                               "candidate_genetik_tree": "e" * 40,
+                                               "candidate_revision": "1" * 40,
+                                               "shared_profile_source_sha256": "f" * 64},
+                      "builds": {"base": {"sha256": "3" * 64},
+                                 "candidate": {"sha256": "4" * 64}},
+                      "common_flags": ["-O3", "-fno-fast-math", "-ffp-contract=off"],
+                      "seeds": [7101, 7102, 7103], "acceptance_criteria": ["fixed-work"]},
+        }
+        replacements = {"preflight-candidate": "fresh-build"}
+        before = research_execution._smoke_recovery_projection(
+            predecessor, replacements, {"preflight-candidate"})
+        after = research_execution._smoke_recovery_projection(
+            successor, replacements, {"fresh-build", "fresh-smoke"})
+        self.assertEqual(before, after)
+        self.assertEqual(len(after["study"]["run_specs"]), 8)
+        self.assertEqual([row["run_id"] for row in after["study"]["run_specs"]],
+                         [f"arm-{index}" for index in range(8)])
+        successor["study"]["run_specs"][0]["seed"] += 1
+        self.assertNotEqual(before, research_execution._smoke_recovery_projection(
+            successor, replacements, {"fresh-build", "fresh-smoke"}))
 
     def test_uninspected_review_and_expired_original_deadline_are_refused(self):
         unreviewed = self.prepare()
@@ -2350,6 +2459,139 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
         retry = self.activate(prepared)
         self.assertEqual(retry.returncode, 0, retry.stderr)
         self.assertEqual(json.loads((ledger / "process-budget.json").read_bytes())["event_count"], count)
+
+    def test_production_correction_handler_runs_real_gate_against_disposable_history(self):
+        import research_execution
+        import local_research_authority as authority
+        import local_research_authority_service as service
+
+        prepared = self.prepare(authority_artifact=True)
+        predecessor, successor, _, successor_source, spec_path, authorization_path, review_path, _ = prepared
+        successor["artifacts"] = copy.deepcopy(predecessor["artifacts"])
+        successor_source.write_text(json.dumps(successor, sort_keys=True))
+        spec = json.loads(spec_path.read_text())
+        successor_sha = hashlib.sha256(canonical_json(successor)).hexdigest()
+        spec["successor_protocol_sha256"] = successor_sha
+        spec["declared_changes"] = research_execution._smoke_protocol_changes(predecessor, successor)
+        spec["preserved_science_sha256"] = hashlib.sha256(canonical_json(
+            research_execution._smoke_recovery_projection(
+                predecessor, spec["replacement_run_ids"], set(spec["replacement_run_ids"])))).hexdigest()
+        spec_path.write_text(json.dumps(spec, sort_keys=True))
+        authorization = json.loads(authorization_path.read_text())
+        authorization.update(successor_protocol_sha256=successor_sha,
+                             correction_spec_sha256=sha(spec_path))
+        authorization_path.write_text(json.dumps(authorization, sort_keys=True))
+        review = json.loads(review_path.read_text())
+        review.update(candidate_protocol_sha256=successor_sha,
+                      correction_spec_sha256=sha(spec_path))
+        review_path.write_text(json.dumps(review, sort_keys=True))
+        review_log = Path(review["review_log_path"])
+
+        successor_bundle = self.root / "successor-bundle"
+        successor_bundle.mkdir()
+        (successor_bundle / "program.json").write_bytes(canonical_json(successor))
+        (successor_bundle / "PROGRAM.sha256").write_text(f"{successor_sha}  program.json\n")
+        ledger_dir = self.ledger_root / predecessor["program_budget"]["program_id"]
+        state_root = self.root / "authority-state"
+        state_root.mkdir(mode=0o700)
+        gate_path = HARNESS.resolve()
+        boot = research_execution._kernel_boot_id()
+        now_boot = time.clock_gettime_ns(time.CLOCK_BOOTTIME)
+        slots = [
+            {"invocation_id": "build-corrected", "role": "qualification",
+             "cpu_seconds": 4.0, "elapsed_seconds": 20.0},
+            {"invocation_id": "smoke-corrected", "role": "qualification",
+             "cpu_seconds": 4.0, "elapsed_seconds": 20.0},
+            {"invocation_id": "measure-7101", "role": "measurement",
+             "cpu_seconds": 4.0, "elapsed_seconds": 20.0},
+        ]
+        capture_rows = []
+        events = [json.loads(line) for line in (ledger_dir / "process-events.jsonl").read_text().splitlines()]
+        for event in events:
+            if event.get("event") != "completed":
+                continue
+            run_dir = self.protocol_dir / "runs" / event["run_id"]
+            receipt = json.loads((run_dir / "receipt.json").read_bytes())
+            for name in ("receipt.json", "stdout.bin", "stderr.bin"):
+                capture_rows.append({"run_id": event["run_id"], "kind": name,
+                                     "sha256": sha(run_dir / name)})
+            for slot, output in sorted(receipt.get("output_slots", {}).items()):
+                capture_rows.append({"run_id": event["run_id"], "kind": "output-slot",
+                                     "slot": slot, "sha256": output["sha256"]})
+        state_before = json.loads((ledger_dir / "process-budget.json").read_bytes())
+        predecessor_sha = (self.protocol_dir / "PROGRAM.sha256").read_text().split()[0]
+        pred_snapshot = service._snapshot_protocol(
+            self.protocol_dir, state_root, predecessor_sha, "f" * 64, [], None)
+        with mock.patch.object(research_execution, "PROCESS_LEDGER_ROOT", self.ledger_root):
+            verified_capture = service._verified_capture_digest(
+                self.protocol_dir, pred_snapshot.snapshot_program_directory,
+                pred_snapshot.protected_ledger_directory,
+                state_root / "successors" / predecessor["program_budget"]["program_id"] / successor_sha,
+                successor_sha)
+        recovery = {
+            "schema": 1, "correction_id": "disposable-correction-1",
+            "predecessor_protocol_dir": str(self.protocol_dir),
+            "predecessor_protocol_sha256": (self.protocol_dir / "PROGRAM.sha256").read_text().split()[0],
+            "predecessor_ledger_head": state_before["ledger_head"],
+            "failed_receipt_sha256": next(event["receipt_sha256"] for event in events
+                                           if event.get("event") == "completed"
+                                           and event.get("run_id") == "smoke-old"),
+            "predecessor_outputs_sha256": verified_capture[1],
+            "correction_spec_path": str(spec_path), "correction_spec_sha256": sha(spec_path),
+            "authorization_path": str(authorization_path), "authorization_sha256": sha(authorization_path),
+            "review_decision_path": str(review_path), "review_decision_sha256": sha(review_path),
+            "review_events_path": str(review_log), "review_events_sha256": sha(review_log),
+            "activation_cpu_seconds": 10.0, "activation_elapsed_seconds": 30.0,
+            "activation_attempts": 1,
+        }
+        delegation = {
+            "delegation_id": "disposable-recovery-integration",
+            "program_id": predecessor["program_budget"]["program_id"],
+            "protocol_sha256": successor_sha,
+            "objective_sha256": hashlib.sha256(b"disposable recovery integration").hexdigest(),
+            "max_cpu_seconds": 25.0, "max_elapsed_seconds": 90.0,
+            "max_invocations": len(slots), "max_repair_attempts": 1,
+            "max_measurement_attempts": 1, "max_parallel": 1,
+            "deadline_boot_id": boot, "deadline_boottime_ns": now_boot + 180_000_000_000,
+            "access_allowlist": ["synthetic-only"], "scope_allowlist": ["recovery-integration"],
+            "repair_path_allowlist": [], "source_path_allowlist": [], "run_plan": slots,
+            "protocol_dir": str(successor_bundle), "gate_path": str(gate_path),
+            "gate_sha256": sha(gate_path), "recovery": recovery,
+        }
+        test_policy = {"schema": 1, "authority_id": "test-only", "policy_revision": 1,
+                       "submitter_uids": [os.getuid()], "delegations": [delegation]}
+        authority.validate_policy(test_policy, now_boot_id=boot, now_boottime_ns=now_boot)
+        request = {"schema": 1, "operation": "activate-correction", "request_id": "request-1",
+                   "delegation_id": delegation["delegation_id"], "program_id": delegation["program_id"],
+                   "correction_id": recovery["correction_id"]}
+        def direct_real_gate(command, **kwargs):
+            env = os.environ.copy()
+            env["GENETIK_RESEARCH_PROCESS_LEDGER_ROOT"] = str(kwargs["process_ledger_root"])
+            started = time.monotonic()
+            result = subprocess.run(command, cwd=ROOT, env=env, stdin=subprocess.DEVNULL,
+                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                    timeout=30, check=False)
+            return {"reason": None, "returncode": result.returncode,
+                    "output": result.stdout + result.stderr, "cpu_seconds": 0.1,
+                    "elapsed_seconds": time.monotonic() - started}
+
+        with mock.patch.object(service, "_is_root_authority", return_value=True), \
+             mock.patch.object(authority, "require_protected_file", return_value=None), \
+             mock.patch.object(research_execution, "PROCESS_LEDGER_ROOT", self.ledger_root), \
+             mock.patch.object(service, "_execute_gate", side_effect=direct_real_gate):
+            result = service.activate_reviewed_correction(
+                request, test_policy, state_root=state_root, cpu_reader=lambda: 0)
+        self.assertEqual(result["status"], "correction_activated")
+        self.assertEqual(result["protocol_sha256"], successor_sha)
+        protected_ledger = state_root / "canonical-ledgers" / delegation["program_id"]
+        migrated = json.loads((protected_ledger / "process-budget.json").read_bytes())
+        self.assertEqual(migrated["invocations_reserved"], state_before["invocations_reserved"])
+        self.assertEqual(migrated["cpu_seconds_charged"], state_before["cpu_seconds_charged"])
+        self.assertEqual(migrated["wall_seconds_charged"], state_before["wall_seconds_charged"])
+        self.assertEqual(migrated["frozen_protocol_sha256"], successor_sha)
+        authority_events = [json.loads(line) for line in (
+            state_root / "accounting" / delegation["program_id"] / "events.jsonl").read_text().splitlines()]
+        self.assertTrue(any(event.get("event") == "correction_activated" for event in authority_events))
 
     def test_concurrent_activation_has_one_append_only_authorization(self):
         prepared = self.prepare()

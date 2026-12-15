@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import json
+import argparse
+import fcntl
 import os
 import grp
 import pwd
@@ -18,6 +20,7 @@ import time
 from pathlib import Path
 from pathlib import PurePosixPath
 from typing import Any, Callable
+from dataclasses import dataclass
 
 import local_research_authority as authority
 import research_execution
@@ -33,6 +36,16 @@ SYSTEMCTL = "/usr/bin/systemctl"
 WORKER_USER = "genetik-worker"
 MAX_CANONICAL_LEDGER_BYTES = 16 * 1024 * 1024
 TERMINATION_MARGIN_SECONDS = authority.TERMINATION_MARGIN_SECONDS
+
+
+@dataclass(frozen=True)
+class ProtocolSnapshot:
+    snapshot_program_directory: Path
+    bind_configuration: list[str]
+    original_ledger_root: Path
+    canonical_ledger_directory: Path
+    protected_ledger_directory: Path
+    gate_writable_paths: list[Path]
 
 
 def _is_root_authority() -> bool:
@@ -294,7 +307,7 @@ def _snapshot_protocol(program_dir: Path, state_root: Path,
                        protocol_sha256: str, delegation_sha256: str,
                        source_path_allowlist: list[str],
                        deadline: dict[str, Any] | None = None
-                       ) -> tuple[Path, list[str], Path, list[Path]]:
+                       ) -> ProtocolSnapshot:
     """Copy the frozen package and every declared file into protected state.
 
     The transient unit bind-mounts the verified copies over the original
@@ -460,8 +473,13 @@ def _snapshot_protocol(program_dir: Path, state_root: Path,
     # tree and the protected canonical process ledger mounted at its declared
     # path. It cannot write policy, authority accounting, or another program's
     # snapshots.
-    return (snapshot_program, bind_properties, source_ledger.parent,
-            [snapshot_program, protected_ledger, source])
+    return ProtocolSnapshot(
+        snapshot_program_directory=snapshot_program,
+        bind_configuration=bind_properties,
+        original_ledger_root=source_ledger.parent,
+        canonical_ledger_directory=source_ledger,
+        protected_ledger_directory=protected_ledger,
+        gate_writable_paths=[snapshot_program, protected_ledger, source])
 
 
 def _terminate_group(process: subprocess.Popen) -> None:
@@ -880,30 +898,38 @@ def activate_reviewed_correction(request: dict[str, Any], policy: dict[str, Any]
         # Snapshot both protocol generations and all their declared artifacts,
         # then verify receipt/capture bytes from the snapshots against an exact
         # byte-for-byte copy of the historical process ledger.
-        pred_snapshot, _pred_binds, protected_ledger, _pred_writes = _snapshot_protocol(
+        predecessor_snapshot = _snapshot_protocol(
             predecessor_dir, state_root, recovery["predecessor_protocol_sha256"],
             authority.sha256_bytes(authority.canonical_json(delegation)),
             delegation["source_path_allowlist"], delegation)
-        successor_snapshot, _successor_binds, successor_ledger, _successor_writes = _snapshot_protocol(
+        successor_snapshot = _snapshot_protocol(
             successor_source, state_root, delegation["protocol_sha256"],
             authority.sha256_bytes(authority.canonical_json(delegation)),
             delegation["source_path_allowlist"], delegation)
-        if protected_ledger != successor_ledger:
+        if (predecessor_snapshot.canonical_ledger_directory
+                != successor_snapshot.canonical_ledger_directory
+                or predecessor_snapshot.protected_ledger_directory
+                != successor_snapshot.protected_ledger_directory):
             raise authority.AuthorityError("predecessor and successor do not share the canonical ledger identity")
         destination.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         receipt_sha, outputs_sha, predecessor_head = _verified_capture_digest(
-            predecessor_dir, pred_snapshot, protected_ledger, destination,
+            predecessor_dir, predecessor_snapshot.snapshot_program_directory,
+            predecessor_snapshot.protected_ledger_directory, destination,
             delegation["protocol_sha256"])
         if (receipt_sha != recovery["failed_receipt_sha256"]
                 or outputs_sha != recovery["predecessor_outputs_sha256"]
                 or predecessor_head != recovery["predecessor_ledger_head"]):
             raise authority.AuthorityError("predecessor receipt, captured outputs, or ledger head differs from review")
-        writable_paths = {str(path) for path in (*_pred_writes, *_successor_writes,
-                                                  pred_snapshot, successor_snapshot,
-                                                  protected_ledger, destination.parent)}
+        writable_paths = {str(path) for path in (*predecessor_snapshot.gate_writable_paths,
+                                                  *successor_snapshot.gate_writable_paths,
+                                                  predecessor_snapshot.snapshot_program_directory,
+                                                  successor_snapshot.snapshot_program_directory,
+                                                  predecessor_snapshot.protected_ledger_directory,
+                                                  destination.parent)}
         bind_readonly: set[str] = {"/proc/sys/kernel/random/boot_id"}
         bind_writable: set[str] = set()
-        for binding in (*_pred_binds, *_successor_binds):
+        for binding in (*predecessor_snapshot.bind_configuration,
+                        *successor_snapshot.bind_configuration):
             if binding.startswith("--property=BindReadOnlyPaths="):
                 bind_readonly.update(binding.split("=", 1)[1].split())
             elif binding.startswith("--property=BindPaths="):
@@ -914,21 +940,23 @@ def activate_reviewed_correction(request: dict[str, Any], policy: dict[str, Any]
         if bind_writable:
             unit_properties.append("--property=BindPaths=" + " ".join(sorted(bind_writable)))
         command = [SYSTEMD_RUNNER, "-B", str(gate_path), "continue-premeasurement-correction",
-                   "--predecessor-dir", str(pred_snapshot), "--protocol",
-                   str(successor_snapshot / "program.json"), "--destination", str(destination),
+                   "--predecessor-dir", str(predecessor_snapshot.snapshot_program_directory), "--protocol",
+                   str(successor_snapshot.snapshot_program_directory / "program.json"), "--destination", str(destination),
                    "--correction-spec", recovery["correction_spec_path"], "--authorization",
                    recovery["authorization_path"], "--review-decision",
-                   recovery["review_decision_path"], "--ledger-snapshot", str(protected_ledger),
+                   recovery["review_decision_path"], "--ledger-snapshot",
+                   str(predecessor_snapshot.protected_ledger_directory),
                    "--evidence-source-dir", str(predecessor_dir), "--review-log",
                    recovery["review_events_path"]]
         state, _events = _authority_events(ledger, delegation)
         if (activation_already_started and destination.exists()
-                and (protected_ledger / "protocol-successor.json").is_file()):
+                and (predecessor_snapshot.protected_ledger_directory / "protocol-successor.json").is_file()):
             # The research gate commits the successor package and ledger under
             # one idempotent operation. If that commit is present, reconcile
             # the last unit charge and finish the authority side without rerun.
             activated = _verified_completed_correction(
-                destination, protected_ledger, delegation["protocol_sha256"])
+                destination, predecessor_snapshot.protected_ledger_directory,
+                delegation["protocol_sha256"])
             if state.activation_attempt_pending is not None:
                 state = _close_interrupted_activation_attempt(
                     ledger, lock, delegation, state, cpu_reader=cpu_reader)
@@ -944,7 +972,7 @@ def activate_reviewed_correction(request: dict[str, Any], policy: dict[str, Any]
             execution = _execute_gate(
                 command, cpu_cap=attempt_cpu_cap, elapsed_cap=attempt_elapsed_cap,
                 cpu_reader=cpu_reader, state_root=state_root, unit_properties=unit_properties,
-                process_ledger_root=state_root / "process-ledgers", unit=unit,
+                process_ledger_root=predecessor_snapshot.original_ledger_root, unit=unit,
                 deadline_boottime_ns=delegation["deadline_boottime_ns"],
                 deadline_boot_id=delegation["deadline_boot_id"],
                 invocation_start_wall=started, invocation_start_cpu_usec=started_cpu)
@@ -1188,7 +1216,7 @@ def execute_request(request: dict[str, Any], policy: dict[str, Any], *,
         boottime_ns=time.clock_gettime_ns(time.CLOCK_BOOTTIME))
     execution_program_dir = program_dir
     try:
-        snapshot_program, bind_args, process_ledger_root, gate_write_paths = _snapshot_protocol(
+        snapshot = _snapshot_protocol(
             execution_program_dir, state_root, delegation["protocol_sha256"],
             authority.sha256_bytes(authority.canonical_json(delegation)),
             delegation["source_path_allowlist"], delegation)
@@ -1203,7 +1231,7 @@ def execute_request(request: dict[str, Any], policy: dict[str, Any], *,
             outcome="input_snapshot_failed", measured_cpu_seconds=measured_cpu,
             measured_elapsed_seconds=measured_elapsed)
         raise
-    package = json.loads((snapshot_program / "program.json").read_bytes())
+    package = json.loads((snapshot.snapshot_program_directory / "program.json").read_bytes())
     gate_artifact = next(item for item in package["artifacts"]
                          if item["role"] == "execution-gate")
     if gate_artifact["sha256"] != delegation["gate_sha256"]:
@@ -1225,6 +1253,7 @@ def execute_request(request: dict[str, Any], policy: dict[str, Any], *,
     driver = _gate_driver()
     command = [SYSTEMD_RUNNER, "-B", "-c", driver, str(gate_path),
                str(execution_program_dir), invocation_id]
+    bind_args = list(snapshot.bind_configuration)
     read_only_bind = next((index for index, item in enumerate(bind_args)
                            if item.startswith("--property=BindReadOnlyPaths=")), None)
     boot_identity_bind = "/proc/sys/kernel/random/boot_id"
@@ -1237,8 +1266,8 @@ def execute_request(request: dict[str, Any], policy: dict[str, Any], *,
                                elapsed_cap=float(slot["elapsed_seconds"]),
                                cpu_reader=cpu_reader, state_root=state_root,
                                unit_properties=["--property=ReadWritePaths=" + " ".join(
-                                   str(path) for path in gate_write_paths), *bind_args],
-                               process_ledger_root=process_ledger_root,
+                                   str(path) for path in snapshot.gate_writable_paths), *bind_args],
+                               process_ledger_root=snapshot.original_ledger_root,
                                unit=_unit_id(delegation, invocation_id),
                                deadline_boottime_ns=delegation["deadline_boottime_ns"],
                                deadline_boot_id=delegation["deadline_boot_id"],
@@ -1293,8 +1322,31 @@ def serve_connection(connection: socket.socket, *, policy_path: Path = POLICY_PA
     return response
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     try:
+        parser = argparse.ArgumentParser(description=__doc__)
+        parser.add_argument("--qualification-policy", type=Path)
+        parser.add_argument("--qualification-state-root", type=Path)
+        args = parser.parse_args(argv)
+        if (args.qualification_policy is None) != (args.qualification_state_root is None):
+            raise authority.AuthorityError("qualification policy and state paths must be provided together")
+        policy_path, state_root = POLICY_PATH, STATE_ROOT
+        if args.qualification_policy is not None:
+            policy_path = args.qualification_policy
+            state_root = args.qualification_state_root
+            if os.geteuid() != 0:
+                raise authority.AuthorityError("disposable qualification service must run as root")
+            expected_parent = policy_path.parent.resolve(strict=True)
+            state_parent = state_root.parent.resolve(strict=True)
+            if (not str(expected_parent).startswith("/run/genetik-authority-qualification-")
+                    or expected_parent != state_parent
+                    or policy_path.resolve(strict=True) != policy_path
+                    or state_root.resolve(strict=True) != state_root
+                    or policy_path.stat().st_uid != 0
+                    or policy_path.stat().st_mode & 0o077
+                    or state_root.stat().st_uid != 0
+                    or state_root.stat().st_mode & 0o077):
+                raise authority.AuthorityError("disposable qualification paths are not isolated root-owned state")
         expected_pid = int(os.environ.get("LISTEN_PID", "0"))
         descriptor_count = int(os.environ.get("LISTEN_FDS", "0"))
         if expected_pid != os.getpid() or descriptor_count != 1:
@@ -1306,7 +1358,8 @@ def main() -> int:
         connection.settimeout(10)
         with connection:
             try:
-                response = serve_connection(connection)
+                response = serve_connection(connection, policy_path=policy_path,
+                                            state_root=state_root)
             except Exception as exc:
                 response = {"schema": 1, "status": "refused",
                             "reason": f"{type(exc).__name__}: {exc}"}

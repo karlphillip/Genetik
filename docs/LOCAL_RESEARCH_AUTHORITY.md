@@ -47,7 +47,7 @@ git -C "$repo" archive --format=tar "$reviewed_candidate" scripts docs |
   sudo tar --extract --file=- --directory="$stage" --no-same-owner --no-same-permissions
 sudo chown -R root:root "$stage"
 sudo chmod -R go-w "$stage"
-sudo sha256sum --check --strict "$stage/scripts/local_authority_install_manifest.sha256"
+sudo sh -c 'cd "$1" && sha256sum --check --strict scripts/local_authority_install_manifest.sha256' sh "$stage"
 sudo "$stage/scripts/install_local_research_authority.sh" "$USER"
 ```
 
@@ -74,7 +74,7 @@ git -C "$repo" archive --format=tar "$reviewed_candidate" scripts docs |
   sudo tar --extract --file=- --directory="$stage" --no-same-owner --no-same-permissions
 sudo chown -R root:root "$stage"
 sudo chmod -R go-w "$stage"
-sudo sha256sum --check --strict "$stage/scripts/local_authority_install_manifest.sha256"
+sudo sh -c 'cd "$1" && sha256sum --check --strict scripts/local_authority_install_manifest.sha256' sh "$stage"
 sudo "$stage/scripts/uninstall_local_research_authority.sh"
 ```
 

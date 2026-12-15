@@ -4088,7 +4088,8 @@ def successor_program_protocol(predecessor_directory: Path, source: Path,
 
 _SMOKE_SOFTWARE_ARTIFACT_ROLES = {
     "admission-tool", "execution-gate", "pipeline-dependency", "source",
-    "executable", "profile-source", "build-manifest", "preflight-code",
+    "executable", "profile-source", "build-manifest", "build-record",
+    "run-manifest", "preflight-code",
 }
 _SMOKE_QUALIFICATION_ROLES = {
     "admission_preflight_spec", "admission_preflight_receipt",
@@ -4097,11 +4098,11 @@ _SMOKE_QUALIFICATION_ROLES = {
 
 
 def _smoke_recovery_projection(protocol: dict, replacements: dict[str, str],
-                              fresh_qualification_run_ids: list[str] | None = None,
+                              excluded_run_ids: list[str] | set[str] | None = None,
                               allocation_amendment: dict | None = None) -> dict:
     """Return the immutable scientific/resource portion of a corrected protocol."""
     value = copy.deepcopy(protocol)
-    fresh_qualification_ids = set(fresh_qualification_run_ids or [])
+    excluded_ids = set(excluded_run_ids or [])
     budget = value.get("program_budget")
     if isinstance(budget, dict):
         for field in ("max_lifetime_invocations", "max_lifetime_cpu_seconds", "max_lifetime_wall_seconds"):
@@ -4132,12 +4133,22 @@ def _smoke_recovery_projection(protocol: dict, replacements: dict[str, str],
             value[collection] = projected
     command = value.get("command")
     if isinstance(command, dict):
-        runner_artifact = next((row for row in protocol.get("artifacts", [])
-                                if row.get("id") == "bounded-driver"), None)
         argv = command.get("args")
-        if (isinstance(runner_artifact, dict) and isinstance(argv, list) and len(argv) == 1
+        runner_artifact = next((row for row in protocol.get("artifacts", [])
+                                if row.get("id") in {"bounded-driver", "profile-wrapper"}
+                                and isinstance(argv, list) and argv
+                                and row.get("path") == argv[0]), None)
+        if (isinstance(runner_artifact, dict) and isinstance(argv, list) and argv
                 and argv[0] == runner_artifact.get("path")):
-            command["args"] = ["declared-corrected-bounded-driver"]
+            if runner_artifact.get("id") == "bounded-driver" and len(argv) == 1:
+                command["args"] = ["declared-corrected-bounded-driver"]
+            elif runner_artifact.get("id") == "profile-wrapper":
+                manifest = next((row for row in protocol.get("artifacts", [])
+                                 if row.get("id") == "run-manifest"), None)
+                if (isinstance(manifest, dict)
+                        and argv == [runner_artifact["path"], "--manifest", manifest["path"],
+                                     "--manifest-sha256", manifest["sha256"]]):
+                    command["args"] = ["declared-corrected-bounded-driver"]
         for field in ("executable", "sha256", "version", "runtime_files"):
             command.pop(field, None)
     for key in ("pipeline_identity",):
@@ -4145,9 +4156,25 @@ def _smoke_recovery_projection(protocol: dict, replacements: dict[str, str],
             value[key] = {name: "declared-correction" for name in value[key]}
     study = value.get("study")
     if isinstance(study, dict):
-        for field in ("source_commit", "profile_source_sha256", "translation_unit",
+        # A reviewed premeasurement correction may replace harness code and
+        # its build outputs, but must keep the actual experiment definition.
+        # Compare measurement run specifications after removing only the
+        # consumed predecessor qualification and fresh successor qualification
+        # slots. This keeps all eight Stage D measurement arms ordered and
+        # byte-for-byte comparable while allowing their build provenance to be
+        # refreshed independently.
+        for field in ("source_commit", "candidate_revision", "profile_source_sha256",
+                      "source_sha256", "wrapper_sha256", "translation_unit",
                       "translation_dependencies_by_arm", "expected_binaries"):
             study.pop(field, None)
+        source_identity = study.get("source_tree_identity")
+        if isinstance(source_identity, dict):
+            source_identity.pop("candidate_revision", None)
+            source_identity.pop("compiled_candidate_revision", None)
+            source_identity.pop("shared_profile_source_sha256", None)
+        builds = study.get("builds")
+        if isinstance(builds, dict):
+            study["builds"] = {key: "declared-correction" for key in sorted(builds)}
         flags = study.get("common_flags")
         if isinstance(flags, list):
             for index, flag in enumerate(flags[:-1]):
@@ -4169,16 +4196,21 @@ def _smoke_recovery_projection(protocol: dict, replacements: dict[str, str],
                 run["args"] = args
         return run
 
+    if isinstance(study, dict) and isinstance(study.get("run_specs"), list):
+        study["run_specs"] = [normalize_run(run) for run in study["run_specs"]
+                              if isinstance(run, dict)
+                              and run.get("run_id") not in excluded_ids]
+
     for field in ("runs", "run_matrix"):
         if isinstance(value.get(field), list):
             value[field] = [normalize_run(run) for run in value[field]
-                            if run.get("run_id") not in fresh_qualification_ids]
+                            if run.get("run_id") not in excluded_ids]
     if isinstance(value.get("phase_plan"), list):
         reverse = {new: old for old, new in replacements.items()}
         for phase in value["phase_plan"]:
             phase["run_ids"] = [reverse.get(run_id, run_id)
                                  for run_id in phase.get("run_ids", [])
-                                 if run_id not in fresh_qualification_ids]
+                                 if run_id not in excluded_ids]
     descriptor = value.get("pipeline_descriptor")
     if isinstance(descriptor, dict):
         for stage in descriptor.get("stages", {}).values():
@@ -4226,6 +4258,8 @@ def _load_reviewed_smoke_correction(predecessor_dir: Path, predecessor: dict,
                      "replacement_run_ids", "failed_smoke_run_ids", "declared_changes",
                      "preserved_science_sha256"}
     valid_spec_shapes = (required_spec | {"deadline_monotonic_ns", "deadline_boot_id"},
+                         required_spec | {"deadline_monotonic_ns", "deadline_boot_id",
+                                          "fresh_qualification_run_ids"},
                          required_spec | {"allocation_amendment", "deadline_seconds"},
                          required_spec | {"allocation_amendment", "deadline_seconds",
                                           "fresh_qualification_run_ids"})
@@ -4365,17 +4399,25 @@ def _load_reviewed_smoke_correction(predecessor_dir: Path, predecessor: dict,
         raise GateError("smoke-correction may not alter resource ceilings without explicit allocation authorization")
     fresh_qualification_ids = spec.get("fresh_qualification_run_ids", [])
     if (not isinstance(fresh_qualification_ids, list)
-            or len(fresh_qualification_ids) != len(set(fresh_qualification_ids))
-            or not all(isinstance(value, str) and value for value in fresh_qualification_ids)):
+            or not all(isinstance(value, str) and value for value in fresh_qualification_ids)
+            or len(fresh_qualification_ids) != len(set(fresh_qualification_ids))):
         raise GateError("fresh qualification run IDs must be a unique string array")
-    if _smoke_recovery_projection(predecessor, replacements, fresh_qualification_ids, amendment) != _smoke_recovery_projection(
-            successor, replacements, fresh_qualification_ids, amendment):
+    if not set(replacements.values()).issubset(fresh_qualification_ids):
+        raise GateError("every replacement for a consumed predecessor run must be declared as fresh qualification")
+    if (set(replacements) - {run.get("run_id") for run in predecessor.get("runs", [])}
+            or set(fresh_qualification_ids) - {run.get("run_id") for run in successor.get("runs", [])}):
+        raise GateError("correction replacement or fresh qualification IDs are absent from their protocol")
+    predecessor_projection = _smoke_recovery_projection(
+        predecessor, replacements, set(replacements), amendment)
+    successor_projection = _smoke_recovery_projection(
+        successor, replacements, set(fresh_qualification_ids), amendment)
+    if predecessor_projection != successor_projection:
         raise GateError("smoke-correction changes a protected scientific objective, input, seed, criterion, or resource")
     changes = _smoke_protocol_changes(predecessor, successor)
     if spec.get("declared_changes") != changes:
         raise GateError("smoke-correction does not enumerate every exact protocol change")
     preserved_projection = _smoke_recovery_projection(
-        predecessor, replacements, fresh_qualification_ids, amendment)
+        predecessor, replacements, set(replacements), amendment)
     compatibility = sha256_bytes(canonical_json({
         "preserved_science": preserved_projection,
         "declared_changes": changes,

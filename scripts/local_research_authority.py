@@ -43,7 +43,7 @@ RECOVERY_FIELDS = {
     "authorization_path", "authorization_sha256",
     "review_decision_path", "review_decision_sha256",
     "review_events_path", "review_events_sha256",
-    "activation_cpu_seconds", "activation_elapsed_seconds",
+    "activation_cpu_seconds", "activation_elapsed_seconds", "activation_attempts",
 }
 HEX = set("0123456789abcdef")
 # Keep enough of the absolute authorization deadline for systemd to terminate
@@ -123,6 +123,9 @@ def validate_policy(policy: Any, *, now_boot_id: str | None = None,
                 value = recovery.get(field)
                 if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
                     raise AuthorityError(f"recovery.{field} must be a positive reservation")
+            attempts = recovery.get("activation_attempts")
+            if isinstance(attempts, bool) or not isinstance(attempts, int) or not 1 <= attempts <= 3:
+                raise AuthorityError("recovery.activation_attempts must be between one and three")
             for field in ("predecessor_protocol_dir", "correction_spec_path",
                           "authorization_path", "review_decision_path", "review_events_path"):
                 value = recovery.get(field)
@@ -367,6 +370,14 @@ class LedgerState:
     activation_reserved_cpu_seconds: float
     activation_reserved_elapsed_seconds: float
     activation_started: bool
+    activation_attempt_count: int
+    activation_attempt_pending: str | None
+    activation_attempt_unit: str | None
+    activation_attempt_start_boottime_ns: int | None
+    activation_attempt_cpu_cap: float
+    activation_attempt_elapsed_cap: float
+    activation_used_cpu_seconds: float
+    activation_used_elapsed_seconds: float
 
 
 def replay_ledger(path: Path, delegation: dict[str, Any]) -> LedgerState:
@@ -375,7 +386,8 @@ def replay_ledger(path: Path, delegation: dict[str, Any]) -> LedgerState:
     _require_ledger_files(path, path.with_suffix(path.suffix + ".lock"))
     if not path.exists():
         return LedgerState(ZERO_HASH, 0, 0.0, 0.0, 0, 0, False, None,
-                           (), frozenset(), (), None, None, 0.0, 0.0, False)
+                           (), frozenset(), (), None, None, 0.0, 0.0, False,
+                           0, None, None, None, 0.0, 0.0, 0.0, 0.0)
     previous = ZERO_HASH
     invocations = repairs = measurements = 0
     cpu = elapsed = 0.0
@@ -388,6 +400,14 @@ def replay_ledger(path: Path, delegation: dict[str, Any]) -> LedgerState:
     activation_reservation_head: str | None = None
     activation_cpu = activation_elapsed = 0.0
     activation_started = False
+    activation_attempt_count = 0
+    activation_attempt_ids: set[str] = set()
+    activation_attempt_units: set[str] = set()
+    activation_attempt_pending: str | None = None
+    activation_attempt_unit: str | None = None
+    activation_attempt_start: int | None = None
+    activation_attempt_cpu_cap = activation_attempt_elapsed_cap = 0.0
+    activation_used_cpu = activation_used_elapsed = 0.0
     try:
         lines = path.read_bytes().splitlines()
         for number, line in enumerate(lines, 1):
@@ -466,11 +486,14 @@ def replay_ledger(path: Path, delegation: dict[str, Any]) -> LedgerState:
                     if (activation_pending != correction_id
                             or activation_reservation_head != reservation_head
                             or not activation_started
+                            or activation_attempt_pending is not None
                             or not recovery
                             or any(event.get(name) != recovery.get(bound)
                                    for name, bound in expected_fields.items())
                             or event.get("activation_cpu_seconds", 0) > activation_cpu
-                            or event.get("activation_elapsed_seconds", 0) > activation_elapsed):
+                            or event.get("activation_elapsed_seconds", 0) > activation_elapsed
+                            or event.get("activation_cpu_seconds") != activation_used_cpu
+                            or event.get("activation_elapsed_seconds") != activation_used_elapsed):
                         raise AuthorityError("correction completion does not match its durable reservation")
                     activation_pending = None
                     activation_started = False
@@ -497,6 +520,54 @@ def replay_ledger(path: Path, delegation: dict[str, Any]) -> LedgerState:
                         or event.get("reservation_head") != activation_reservation_head):
                     raise AuthorityError("correction start does not match its unique durable reservation")
                 activation_started = True
+            elif kind == "correction_activation_attempt_started":
+                recovery = delegation.get("recovery")
+                attempt_number = activation_attempt_count + 1
+                if (not activation_started or activation_pending != event.get("correction_id")
+                        or activation_attempt_pending is not None or not recovery
+                        or attempt_number > recovery.get("activation_attempts", 0)
+                        or event.get("attempt_number") != attempt_number
+                        or not isinstance(event.get("attempt_id"), str) or not event["attempt_id"]
+                        or not isinstance(event.get("unit"), str) or not event["unit"]
+                        or event["attempt_id"] in activation_attempt_ids
+                        or event["unit"] in activation_attempt_units
+                        or type(event.get("started_at_boottime_ns")) is not int
+                        or event["started_at_boottime_ns"] <= 0):
+                    raise AuthorityError("correction activation attempt is duplicate, out of order, or invalid")
+                cpu_cap, elapsed_cap = event.get("cpu_cap_seconds"), event.get("elapsed_cap_seconds")
+                if (isinstance(cpu_cap, bool) or not isinstance(cpu_cap, (int, float)) or cpu_cap <= 0
+                        or isinstance(elapsed_cap, bool) or not isinstance(elapsed_cap, (int, float))
+                        or elapsed_cap <= 0
+                        or activation_used_cpu + cpu_cap > activation_cpu
+                        or activation_used_elapsed + elapsed_cap > activation_elapsed):
+                    raise AuthorityError("correction activation attempt exceeds its remaining reservation")
+                activation_attempt_count = attempt_number
+                activation_attempt_ids.add(event["attempt_id"])
+                activation_attempt_units.add(event["unit"])
+                activation_attempt_pending = event["attempt_id"]
+                activation_attempt_unit = event["unit"]
+                activation_attempt_start = event["started_at_boottime_ns"]
+                activation_attempt_cpu_cap = float(cpu_cap)
+                activation_attempt_elapsed_cap = float(elapsed_cap)
+            elif kind == "correction_activation_attempt_finished":
+                if (activation_attempt_pending is None
+                        or event.get("correction_id") != activation_pending
+                        or event.get("attempt_id") != activation_attempt_pending
+                        or event.get("unit") != activation_attempt_unit):
+                    raise AuthorityError("correction activation attempt completion has no matching start")
+                cpu_used, elapsed_used = event.get("charged_cpu_seconds"), event.get("charged_elapsed_seconds")
+                if (isinstance(cpu_used, bool) or not isinstance(cpu_used, (int, float))
+                        or cpu_used < 0 or cpu_used > activation_attempt_cpu_cap
+                        or isinstance(elapsed_used, bool) or not isinstance(elapsed_used, (int, float))
+                        or elapsed_used < 0 or elapsed_used > activation_attempt_elapsed_cap
+                        or not isinstance(event.get("outcome"), str) or not event["outcome"]):
+                    raise AuthorityError("correction activation attempt charge exceeds its reservation")
+                activation_used_cpu += float(cpu_used)
+                activation_used_elapsed += float(elapsed_used)
+                activation_attempt_pending = None
+                activation_attempt_unit = None
+                activation_attempt_start = None
+                activation_attempt_cpu_cap = activation_attempt_elapsed_cap = 0.0
             else:
                 raise AuthorityError(f"unknown ledger event at event {number}")
             previous = event["event_sha256"]
@@ -515,7 +586,11 @@ def replay_ledger(path: Path, delegation: dict[str, Any]) -> LedgerState:
                        frozenset(seen_invocation_ids),
                        tuple(completed_outcomes.items()), activation_pending,
                        activation_reservation_head, activation_cpu, activation_elapsed,
-                       activation_started)
+                       activation_started, activation_attempt_count,
+                       activation_attempt_pending, activation_attempt_unit,
+                       activation_attempt_start, activation_attempt_cpu_cap,
+                       activation_attempt_elapsed_cap, activation_used_cpu,
+                       activation_used_elapsed)
 
 
 def _append_event(path: Path, lock_path: Path, event_body: dict[str, Any]) -> str:
@@ -672,6 +747,82 @@ def mark_correction_activation_started(path: Path, lock_path: Path,
         })
 
 
+def begin_correction_activation_attempt(path: Path, lock_path: Path,
+                                        delegation: dict[str, Any], *,
+                                        correction_id: str, attempt_id: str,
+                                        unit: str, cpu_cap_seconds: float,
+                                        elapsed_cap_seconds: float) -> str:
+    """Append one bounded gate attempt within the single activation envelope."""
+    delegation = _validate_delegation(delegation)
+    for label, value in (("attempt CPU", cpu_cap_seconds),
+                         ("attempt elapsed", elapsed_cap_seconds)):
+        if (isinstance(value, bool) or not isinstance(value, (int, float))
+                or not 0 < value < float("inf")):
+            raise AuthorityError(f"{label} cap must be finite and positive")
+    if not isinstance(attempt_id, str) or not attempt_id or not isinstance(unit, str) or not unit:
+        raise AuthorityError("activation attempt identity and transient unit are required")
+    with _ledger_lock(path, lock_path):
+        state = replay_ledger(path, delegation)
+        recovery = delegation.get("recovery")
+        if (not recovery or recovery.get("correction_id") != correction_id
+                or state.activation_pending != correction_id or not state.activation_started
+                or state.activation_attempt_pending is not None
+                or state.activation_attempt_count >= recovery["activation_attempts"]):
+            raise AuthorityError("correction activation has no available bounded attempt")
+        if (state.activation_used_cpu_seconds + cpu_cap_seconds > state.activation_reserved_cpu_seconds
+                or state.activation_used_elapsed_seconds + elapsed_cap_seconds
+                > state.activation_reserved_elapsed_seconds):
+            raise AuthorityError("activation attempt does not fit its remaining reserved envelope")
+        return _append_locked(path, {
+            "event": "correction_activation_attempt_started",
+            "delegation_id": delegation["delegation_id"],
+            "delegation_sha256": _delegation_hash(delegation),
+            "correction_id": correction_id,
+            "attempt_number": state.activation_attempt_count + 1,
+            "attempt_id": attempt_id,
+            "unit": unit,
+            "cpu_cap_seconds": cpu_cap_seconds,
+            "elapsed_cap_seconds": elapsed_cap_seconds,
+            "started_at_boottime_ns": time.clock_gettime_ns(time.CLOCK_BOOTTIME),
+        })
+
+
+def finish_correction_activation_attempt(path: Path, lock_path: Path,
+                                         delegation: dict[str, Any], *,
+                                         attempt_id: str, unit: str,
+                                         charged_cpu_seconds: float,
+                                         charged_elapsed_seconds: float,
+                                         outcome: str) -> str:
+    """Durably close an attempt; interrupted unknown use is charged at its cap."""
+    delegation = _validate_delegation(delegation)
+    for label, value in (("attempt CPU charge", charged_cpu_seconds),
+                         ("attempt elapsed charge", charged_elapsed_seconds)):
+        if (isinstance(value, bool) or not isinstance(value, (int, float))
+                or not 0 <= value < float("inf")):
+            raise AuthorityError(f"{label} must be finite and nonnegative")
+    if not isinstance(outcome, str) or not outcome:
+        raise AuthorityError("activation attempt outcome is required")
+    with _ledger_lock(path, lock_path):
+        state = replay_ledger(path, delegation)
+        if (state.activation_attempt_pending != attempt_id
+                or state.activation_attempt_unit != unit
+                or charged_cpu_seconds > state.activation_attempt_cpu_cap
+                or charged_elapsed_seconds > state.activation_attempt_elapsed_cap):
+            raise AuthorityError("activation attempt completion differs from its outstanding reservation")
+        return _append_locked(path, {
+            "event": "correction_activation_attempt_finished",
+            "delegation_id": delegation["delegation_id"],
+            "delegation_sha256": _delegation_hash(delegation),
+            "correction_id": delegation["recovery"]["correction_id"],
+            "attempt_id": attempt_id,
+            "unit": unit,
+            "charged_cpu_seconds": charged_cpu_seconds,
+            "charged_elapsed_seconds": charged_elapsed_seconds,
+            "outcome": outcome,
+            "finished_at_boottime_ns": time.clock_gettime_ns(time.CLOCK_BOOTTIME),
+        })
+
+
 def finish_invocation(path: Path, lock_path: Path, delegation: dict[str, Any],
                       *, invocation_id: str, outcome: str,
                       measured_cpu_seconds: float | None,
@@ -743,7 +894,7 @@ def activate_correction(path: Path, lock_path: Path, delegation: dict[str, Any],
         state = replay_ledger(path, delegation)
         if (state.pending or state.invocations or state.measurement_started
                 or state.activated_correction_ids or state.activation_pending != correction_id
-                or not state.activation_started):
+                or not state.activation_started or state.activation_attempt_pending is not None):
             raise AuthorityError("correction is duplicate or measurements have started")
         if current_protocol_sha256 != predecessor_protocol_sha256:
             raise AuthorityError("correction predecessor protocol digest is stale")
@@ -752,9 +903,9 @@ def activate_correction(path: Path, lock_path: Path, delegation: dict[str, Any],
         if state.head != expected_authority_head:
             raise AuthorityError("correction authority-ledger head is stale")
         recovery = delegation.get("recovery")
-        if (activation_cpu_seconds > state.activation_reserved_cpu_seconds
-                or activation_elapsed_seconds > state.activation_reserved_elapsed_seconds):
-            raise AuthorityError("correction activation exceeds its durable reservation")
+        if (activation_cpu_seconds != state.activation_used_cpu_seconds
+                or activation_elapsed_seconds != state.activation_used_elapsed_seconds):
+            raise AuthorityError("correction activation charge differs from completed attempt accounting")
         if (not recovery or recovery.get("correction_id") != correction_id
                 or recovery.get("predecessor_protocol_sha256") != predecessor_protocol_sha256
                 or recovery.get("predecessor_ledger_head") != predecessor_ledger_head

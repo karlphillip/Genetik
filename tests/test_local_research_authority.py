@@ -103,6 +103,7 @@ class LocalAuthorityTests(unittest.TestCase):
                              "review_events_sha256": REVIEW_EVENTS,
                              "activation_cpu_seconds": 10.0,
                              "activation_elapsed_seconds": 20.0,
+                             "activation_attempts": 2,
                          })
         self.delegation = recovered
         current_head = authority.replay_ledger(self.ledger, recovered).head
@@ -111,6 +112,16 @@ class LocalAuthorityTests(unittest.TestCase):
             expected_head=current_head)
         activation_head = authority.mark_correction_activation_started(
             self.ledger, self.lock, recovered, correction_id=correction_id)
+        unit = "genetik-research-correction-test-1.service"
+        authority.begin_correction_activation_attempt(
+            self.ledger, self.lock, recovered, correction_id=correction_id,
+            attempt_id=f"{correction_id}-1", unit=unit,
+            cpu_cap_seconds=5.0, elapsed_cap_seconds=10.0)
+        authority.finish_correction_activation_attempt(
+            self.ledger, self.lock, recovered, attempt_id=f"{correction_id}-1",
+            unit=unit, charged_cpu_seconds=1.0, charged_elapsed_seconds=2.0,
+            outcome="success")
+        activation_head = authority.replay_ledger(self.ledger, recovered).head
         return authority.activate_correction(
             self.ledger, self.lock, recovered, correction_id=correction_id,
             predecessor_protocol_sha256=predecessor,
@@ -259,6 +270,17 @@ class LocalAuthorityTests(unittest.TestCase):
         service = (root / "scripts/local_research_authority_service.py").read_text()
         self.assertIn('"--property=ProtectHome=tmpfs"', service)
         self.assertIn('"--property=BindReadOnlyPaths=" + boot_identity_bind', service)
+
+    def test_installer_rolls_back_only_current_install_and_preserves_authority_state(self):
+        root = Path(__file__).resolve().parents[1]
+        installer = (root / "scripts/install_local_research_authority.sh").read_text()
+        self.assertIn("trap rollback_install EXIT", installer)
+        self.assertIn("created_files=\"$target_path $created_files\"", installer)
+        self.assertIn("created_worker_now", installer)
+        self.assertIn("created_group_now", installer)
+        self.assertIn("added_submitter_now", installer)
+        self.assertIn("systemctl disable --now genetik-research-authority.socket", installer)
+        self.assertNotIn("rm -rf -- /var/lib/genetik-authority", installer)
 
     def test_request_cannot_supply_or_expand_resource_policy(self):
         request = {"schema": 1, "request_id": "r1", "delegation_id": "delegation-a",
@@ -631,6 +653,7 @@ class LocalAuthorityTests(unittest.TestCase):
             "review_events_sha256": REVIEW_EVENTS,
             "activation_cpu_seconds": 10.0,
             "activation_elapsed_seconds": 20.0,
+            "activation_attempts": 2,
         })
         head = authority.reserve_correction_activation(
             self.ledger, self.lock, recovered, correction_id="corr-1",
@@ -642,18 +665,134 @@ class LocalAuthorityTests(unittest.TestCase):
         self.assertEqual(interrupted.elapsed_reserved_seconds, 20.0)
         authority.mark_correction_activation_started(
             self.ledger, self.lock, recovered, correction_id="corr-1")
+        first_unit = "genetik-research-correction-corr-1-a1.service"
+        authority.begin_correction_activation_attempt(
+            self.ledger, self.lock, recovered, correction_id="corr-1",
+            attempt_id="corr-1-1", unit=first_unit,
+            cpu_cap_seconds=5.0, elapsed_cap_seconds=10.0)
         interrupted = authority.replay_ledger(self.ledger, recovered)
         self.assertTrue(interrupted.activation_started)
+        self.assertEqual(interrupted.activation_attempt_pending, "corr-1-1")
+        self.assertEqual(interrupted.activation_attempt_unit, first_unit)
         with self.assertRaisesRegex(authority.AuthorityError, "already started"):
             authority.mark_correction_activation_started(
                 self.ledger, self.lock, recovered, correction_id="corr-1")
         self.assertEqual(authority.reserve_correction_activation(
             self.ledger, self.lock, recovered, correction_id="corr-1",
             expected_head=interrupted.head), head)
+        authority.finish_correction_activation_attempt(
+            self.ledger, self.lock, recovered, attempt_id="corr-1-1", unit=first_unit,
+            charged_cpu_seconds=5.0, charged_elapsed_seconds=10.0,
+            outcome="interrupted-conservative-recovery")
+        state = authority.replay_ledger(self.ledger, recovered)
+        self.assertEqual(state.activation_used_cpu_seconds, 5.0)
+        self.assertEqual(state.activation_used_elapsed_seconds, 10.0)
+        second_unit = "genetik-research-correction-corr-1-a2.service"
+        authority.begin_correction_activation_attempt(
+            self.ledger, self.lock, recovered, correction_id="corr-1",
+            attempt_id="corr-1-2", unit=second_unit,
+            cpu_cap_seconds=5.0, elapsed_cap_seconds=10.0)
+        authority.finish_correction_activation_attempt(
+            self.ledger, self.lock, recovered, attempt_id="corr-1-2", unit=second_unit,
+            charged_cpu_seconds=1.0, charged_elapsed_seconds=2.0, outcome="success")
+        state = authority.replay_ledger(self.ledger, recovered)
+        self.assertEqual(state.activation_attempt_count, 2)
+        self.assertEqual(state.activation_used_cpu_seconds, 6.0)
+        self.assertEqual(state.activation_used_elapsed_seconds, 12.0)
+        with self.assertRaisesRegex(authority.AuthorityError, "no available bounded attempt"):
+            authority.begin_correction_activation_attempt(
+                self.ledger, self.lock, recovered, correction_id="corr-1",
+                attempt_id="corr-1-3", unit="genetik-research-correction-corr-1-a3.service",
+                cpu_cap_seconds=1.0, elapsed_cap_seconds=1.0)
         with self.assertRaisesRegex(authority.AuthorityError, "blocked until"):
             authority.reserve_invocation(self.ledger, self.lock, recovered,
                                          invocation_id="i-1", boot_id=BOOT,
                                          boottime_ns=100)
+
+    def test_interrupted_activation_reconciliation_charges_unknown_attempt_once(self):
+        recovered = dict(self.delegation, protocol_sha256=SUCCESSOR, recovery={
+            "schema": 1, "correction_id": "corr-retry",
+            "predecessor_protocol_dir": "/protected/predecessor",
+            "predecessor_protocol_sha256": PROTO,
+            "predecessor_ledger_head": authority.ZERO_HASH,
+            "failed_receipt_sha256": RECEIPT,
+            "predecessor_outputs_sha256": OUTPUTS,
+            "correction_spec_path": "/protected/spec.json",
+            "correction_spec_sha256": SPEC,
+            "authorization_path": "/protected/authorization.json",
+            "authorization_sha256": REVIEW_DECISION,
+            "review_decision_path": "/protected/review.json",
+            "review_decision_sha256": REVIEW_DECISION,
+            "review_events_path": "/protected/review.jsonl",
+            "review_events_sha256": REVIEW_EVENTS,
+            "activation_cpu_seconds": 10.0,
+            "activation_elapsed_seconds": 20.0,
+            "activation_attempts": 2,
+        })
+        authority.reserve_correction_activation(
+            self.ledger, self.lock, recovered, correction_id="corr-retry",
+            expected_head=authority.ZERO_HASH)
+        authority.mark_correction_activation_started(
+            self.ledger, self.lock, recovered, correction_id="corr-retry")
+        unit = "genetik-research-correction-attempt-recovery.service"
+        attempt = "corr-retry-1"
+        authority.begin_correction_activation_attempt(
+            self.ledger, self.lock, recovered, correction_id="corr-retry",
+            attempt_id=attempt, unit=unit, cpu_cap_seconds=5, elapsed_cap_seconds=10)
+        state = authority.replay_ledger(self.ledger, recovered)
+        with (mock.patch.object(authority_service, "_systemd_unit_load_and_active",
+                                return_value=("loaded", "inactive")),
+              mock.patch.object(authority_service, "_systemd_cpu_usec", return_value=2_000_000)):
+            state = authority_service._close_interrupted_activation_attempt(
+                self.ledger, self.lock, recovered, state, cpu_reader=lambda: 0)
+        self.assertEqual(state.activation_attempt_count, 1)
+        self.assertIsNone(state.activation_attempt_pending)
+        self.assertEqual(state.activation_used_cpu_seconds, 2)
+        second = "genetik-research-correction-attempt-recovery-2.service"
+        authority.begin_correction_activation_attempt(
+            self.ledger, self.lock, recovered, correction_id="corr-retry",
+            attempt_id="corr-retry-2", unit=second,
+            cpu_cap_seconds=8, elapsed_cap_seconds=15)
+        self.assertEqual(authority.replay_ledger(self.ledger, recovered).activation_attempt_count, 2)
+
+    def test_interrupted_activation_waits_for_live_unit_before_retry(self):
+        recovered = dict(self.delegation, protocol_sha256=SUCCESSOR, recovery={
+            "schema": 1, "correction_id": "corr-live",
+            "predecessor_protocol_dir": "/protected/predecessor",
+            "predecessor_protocol_sha256": PROTO,
+            "predecessor_ledger_head": authority.ZERO_HASH,
+            "failed_receipt_sha256": RECEIPT,
+            "predecessor_outputs_sha256": OUTPUTS,
+            "correction_spec_path": "/protected/spec.json",
+            "correction_spec_sha256": SPEC,
+            "authorization_path": "/protected/authorization.json",
+            "authorization_sha256": REVIEW_DECISION,
+            "review_decision_path": "/protected/review.json",
+            "review_decision_sha256": REVIEW_DECISION,
+            "review_events_path": "/protected/review.jsonl",
+            "review_events_sha256": REVIEW_EVENTS,
+            "activation_cpu_seconds": 10.0,
+            "activation_elapsed_seconds": 20.0,
+            "activation_attempts": 2,
+        })
+        authority.reserve_correction_activation(
+            self.ledger, self.lock, recovered, correction_id="corr-live",
+            expected_head=authority.ZERO_HASH)
+        authority.mark_correction_activation_started(
+            self.ledger, self.lock, recovered, correction_id="corr-live")
+        unit = "genetik-research-correction-still-live.service"
+        authority.begin_correction_activation_attempt(
+            self.ledger, self.lock, recovered, correction_id="corr-live",
+            attempt_id="corr-live-1", unit=unit,
+            cpu_cap_seconds=5, elapsed_cap_seconds=10)
+        state = authority.replay_ledger(self.ledger, recovered)
+        with mock.patch.object(authority_service, "_systemd_unit_load_and_active",
+                               return_value=("loaded", "active")):
+            with self.assertRaisesRegex(authority.AuthorityError, "remains active"):
+                authority_service._close_interrupted_activation_attempt(
+                    self.ledger, self.lock, recovered, state, cpu_reader=lambda: 0)
+        self.assertEqual(authority.replay_ledger(self.ledger, recovered).activation_attempt_pending,
+                         "corr-live-1")
 
     def test_tampered_ledger_fails_closed(self):
         self.reserve()

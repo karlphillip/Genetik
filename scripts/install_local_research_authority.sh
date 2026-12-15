@@ -1,6 +1,68 @@
 #!/bin/sh
 set -eu
 
+# Installation is a small transaction.  Roll back only paths and identity
+# changes made by this invocation; never remove existing authority state,
+# policy, or accounting while unwinding a failed install.
+created_files=""
+created_dirs=""
+created_group_now=0
+created_worker_now=0
+added_submitter_now=0
+created_markers_now=0
+created_policy_now=0
+socket_touched_now=0
+install_complete=0
+
+rollback_install() {
+    status=$?
+    trap - EXIT HUP INT TERM
+    if [ "$status" -ne 0 ] && [ "$install_complete" -ne 1 ]; then
+        if [ "$socket_touched_now" -eq 1 ]; then
+            systemctl disable --now genetik-research-authority.socket >/dev/null 2>&1 || true
+            systemctl daemon-reload >/dev/null 2>&1 || true
+        fi
+        for path in $created_files; do rm -f -- "$path"; done
+        if [ "$created_policy_now" -eq 1 ]; then rm -f -- /etc/genetik-authority/policy.json; fi
+        if [ "$created_markers_now" -eq 1 ]; then
+            rm -f -- /var/lib/genetik-authority/.installer-created-group \
+                /var/lib/genetik-authority/.installer-created-worker \
+                /var/lib/genetik-authority/.installer-added-submitter \
+                /var/lib/genetik-authority/.installer-submitter-login
+        fi
+        if [ "$added_submitter_now" -eq 1 ]; then
+            gpasswd --delete "$submitter" genetik-submit >/dev/null 2>&1 || true
+        fi
+        if [ "$created_worker_now" -eq 1 ]; then userdel genetik-worker >/dev/null 2>&1 || true; fi
+        if [ "$created_group_now" -eq 1 ]; then groupdel genetik-submit >/dev/null 2>&1 || true; fi
+        # Reverse order, and only remove directories that this invocation
+        # created and that remain empty.  /var/lib/genetik-authority is
+        # intentionally excluded so durable history survives rollback.
+        for path in $created_dirs; do rmdir -- "$path" >/dev/null 2>&1 || true; done
+    fi
+    exit "$status"
+}
+trap rollback_install EXIT
+trap 'exit 1' HUP INT TERM
+
+remember_dir() {
+    [ -d "$1" ] || created_dirs="$1 $created_dirs"
+}
+install_new_file() {
+    source_path=$1
+    target_path=$2
+    mode=$3
+    if [ -e "$target_path" ]; then
+        cmp -s "$source_path" "$target_path" || {
+            echo "refusing to overwrite differing installed file: $target_path" >&2
+            return 1
+        }
+        return 0
+    fi
+    install -o root -g root -m "$mode" "$source_path" "$target_path"
+    created_files="$target_path $created_files"
+}
+
 if [ "$(id -u)" -ne 0 ]; then
     echo "run this installer through one local sudo action" >&2
     exit 2
@@ -107,19 +169,24 @@ systemd-analyze verify "$repo/scripts/systemd/genetik-research-authority.socket"
 if ! getent group genetik-submit >/dev/null; then
     groupadd --system genetik-submit
     created_group=1
+    created_group_now=1
 fi
 if ! id genetik-worker >/dev/null 2>&1; then
     useradd --system --user-group --no-create-home --home-dir /nonexistent \
         --shell /usr/sbin/nologin genetik-worker
     created_worker=1
+    created_worker_now=1
 fi
 if ! id -nG "$submitter" | tr ' ' '\n' | grep -Fxq genetik-submit; then
     usermod --append --groups genetik-submit "$submitter"
     added_submitter=1
+    added_submitter_now=1
 fi
 
+remember_dir /var/lib/genetik-authority
 install -d -o root -g root -m 0700 /var/lib/genetik-authority
 if [ ! -e /var/lib/genetik-authority/.installer-created-group ]; then
+    created_markers_now=1
     printf '%s\n' "$created_group" > /var/lib/genetik-authority/.installer-created-group
     printf '%s\n' "$created_worker" > /var/lib/genetik-authority/.installer-created-worker
     printf '%s\n' "$added_submitter" > /var/lib/genetik-authority/.installer-added-submitter
@@ -130,6 +197,10 @@ if [ ! -e /var/lib/genetik-authority/.installer-created-group ]; then
         /var/lib/genetik-authority/.installer-submitter-login
 fi
 
+remember_dir /usr/lib/genetik-authority
+remember_dir /usr/lib/genetik-authority/scripts
+remember_dir /usr/lib/genetik-authority/research
+remember_dir /usr/share/doc/genetik-authority
 install -d -o root -g root -m 0755 /usr/lib/genetik-authority/scripts
 install -d -o root -g root -m 0755 /usr/lib/genetik-authority/research
 install -d -o root -g root -m 0755 /usr/share/doc/genetik-authority
@@ -138,18 +209,19 @@ for file in local_research_authority.py local_research_authority_service.py \
             missed_law_continuation.py research_pipeline.py \
             check_local_research_authority.py qualify_installed_local_research_authority.py \
             submit_local_research_invocation.py; do
-    install -o root -g root -m 0444 "$repo/scripts/$file" \
-        "/usr/lib/genetik-authority/scripts/$file"
+    install_new_file "$repo/scripts/$file" "/usr/lib/genetik-authority/scripts/$file" 0444
 done
-install -o root -g root -m 0444 "$repo/docs/LOCAL_RESEARCH_AUTHORITY.md" \
-    /usr/share/doc/genetik-authority/LOCAL_RESEARCH_AUTHORITY.md
-install -o root -g root -m 0444 "$repo/scripts/systemd/genetik-research-authority.socket" \
-    /etc/systemd/system/genetik-research-authority.socket
-install -o root -g root -m 0444 "$repo/scripts/systemd/genetik-research-authority.service" \
-    /etc/systemd/system/genetik-research-authority.service
+install_new_file "$repo/docs/LOCAL_RESEARCH_AUTHORITY.md" \
+    /usr/share/doc/genetik-authority/LOCAL_RESEARCH_AUTHORITY.md 0444
+install_new_file "$repo/scripts/systemd/genetik-research-authority.socket" \
+    /etc/systemd/system/genetik-research-authority.socket 0444
+install_new_file "$repo/scripts/systemd/genetik-research-authority.service" \
+    /etc/systemd/system/genetik-research-authority.service 0444
 
+remember_dir /etc/genetik-authority
 install -d -o root -g root -m 0750 /etc/genetik-authority
 if [ ! -e /etc/genetik-authority/policy.json ]; then
+    created_policy_now=1
     printf '{"schema":1,"authority_id":"jetson-local","policy_revision":1,"submitter_uids":[%s],"delegations":[]}\n' \
         "$submitter_uid" > /etc/genetik-authority/policy.json
     chown root:root /etc/genetik-authority/policy.json
@@ -169,7 +241,9 @@ authority.validate_policy(json.loads(path.read_bytes()))
 PY
 
 systemctl daemon-reload
+socket_touched_now=1
 systemctl enable --now genetik-research-authority.socket
 systemctl is-active --quiet genetik-research-authority.socket
 echo "installed; no resource delegation is active (policy delegations is empty)"
 echo "new group membership applies after the submitter starts a new login session"
+install_complete=1

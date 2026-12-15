@@ -483,6 +483,60 @@ def _systemd_cpu_usec(unit: str) -> int:
         raise authority.AuthorityError("systemd returned an invalid worker CPU counter") from exc
 
 
+def _systemd_unit_load_and_active(unit: str) -> tuple[str, str]:
+    result = subprocess.run(
+        [SYSTEMCTL, "show", "--property=LoadState,ActiveState", "--value", unit],
+        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        text=True, timeout=2, check=False)
+    if result.returncode != 0:
+        raise authority.AuthorityError("systemd cannot establish prior correction-unit state")
+    values = result.stdout.splitlines()
+    if len(values) < 2:
+        raise authority.AuthorityError("systemd returned incomplete prior correction-unit state")
+    load_state, active_state = values[0].strip(), values[1].strip()
+    if load_state not in {"loaded", "not-found"}:
+        raise authority.AuthorityError("systemd returned an ambiguous prior correction-unit load state")
+    return load_state, active_state
+
+
+def _close_interrupted_activation_attempt(ledger: Path, lock: Path,
+                                          delegation: dict[str, Any],
+                                          state: authority.LedgerState, *,
+                                          cpu_reader: Callable[[], int]) -> authority.LedgerState:
+    """Close a stopped attempt conservatively, then permit only reserved remainder."""
+    unit = state.activation_attempt_unit
+    attempt_id = state.activation_attempt_pending
+    start = state.activation_attempt_start_boottime_ns
+    if not unit or not attempt_id or start is None:
+        raise authority.AuthorityError("interrupted correction attempt has incomplete durable identity")
+    load_state, active_state = _systemd_unit_load_and_active(unit)
+    if active_state in {"active", "activating", "deactivating", "reloading"}:
+        raise authority.AuthorityError("prior correction gate remains active; refusing concurrent recovery")
+    if active_state not in {"inactive", "failed"} and load_state != "not-found":
+        raise authority.AuthorityError("prior correction gate has an ambiguous systemd state")
+    if load_state == "loaded":
+        try:
+            cpu_seconds = _systemd_cpu_usec(unit) / 1_000_000.0
+        except authority.AuthorityError:
+            # The fixed attempt cap is the conservative charge when systemd
+            # cannot retain its final counter for an inactive transient unit.
+            cpu_seconds = state.activation_attempt_cpu_cap
+    else:
+        # A not-found unit cannot be executing. Since it may have been
+        # collected after exit, charge its full sub-reservation rather than
+        # assuming that it was never launched.
+        cpu_seconds = state.activation_attempt_cpu_cap
+    elapsed_seconds = ((time.clock_gettime_ns(time.CLOCK_BOOTTIME) - start) / 1e9)
+    elapsed_seconds = min(state.activation_attempt_elapsed_cap, max(0.0, elapsed_seconds))
+    cpu_seconds = min(state.activation_attempt_cpu_cap, max(0.0, cpu_seconds))
+    authority.finish_correction_activation_attempt(
+        ledger, lock, delegation, attempt_id=attempt_id, unit=unit,
+        charged_cpu_seconds=cpu_seconds,
+        charged_elapsed_seconds=elapsed_seconds,
+        outcome="interrupted-conservative-recovery")
+    return authority.replay_ledger(ledger, delegation)
+
+
 def _stop_unit(unit: str) -> None:
     subprocess.run([SYSTEMCTL, "kill", "--kill-whom=all", "--signal=SIGTERM", unit],
                    stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
@@ -724,9 +778,26 @@ def activate_reviewed_correction(request: dict[str, Any], policy: dict[str, Any]
     recovery = delegation.get("recovery")
     if recovery is None or request["correction_id"] != recovery["correction_id"]:
         raise authority.AuthorityError("correction is not explicitly bound by the protected delegation")
+    ledger_dir = state_root / "accounting" / delegation["program_id"]
+    ledger = ledger_dir / "events.jsonl"
+    lock = ledger_dir / "events.lock"
+    ledger_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+    state, _events = _authority_events(ledger, delegation)
     deadline_remaining = _deadline_remaining(delegation)
-    if deadline_remaining < float(delegation["max_elapsed_seconds"]) + TERMINATION_MARGIN_SECONDS:
-        raise authority.AuthorityError("absolute deadline cannot accommodate the full delegated correction plan")
+    remaining_run_wall = sum(
+        float(slot["elapsed_seconds"]) for slot in delegation["run_plan"]
+        if slot["invocation_id"] not in state.invocation_ids)
+    remaining_activation_wall = float(recovery["activation_elapsed_seconds"])
+    if state.activation_pending == recovery["correction_id"]:
+        remaining_activation_wall -= state.activation_used_elapsed_seconds
+        if state.activation_attempt_pending is not None and state.activation_attempt_start_boottime_ns is not None:
+            elapsed_current = max(0.0, (time.clock_gettime_ns(time.CLOCK_BOOTTIME)
+                                        - state.activation_attempt_start_boottime_ns) / 1e9)
+            remaining_activation_wall -= min(state.activation_attempt_elapsed_cap, elapsed_current)
+    if deadline_remaining < (remaining_run_wall + max(0.0, remaining_activation_wall)
+                             + TERMINATION_MARGIN_SECONDS):
+        raise authority.AuthorityError(
+            "absolute delegation deadline cannot accommodate remaining correction and invocation reservations")
     for path_field, digest_field in (
             ("correction_spec_path", "correction_spec_sha256"),
             ("authorization_path", "authorization_sha256"),
@@ -747,10 +818,6 @@ def activate_reviewed_correction(request: dict[str, Any], policy: dict[str, Any]
     if authority.sha256_bytes(gate_path.read_bytes()) != delegation["gate_sha256"]:
         raise authority.AuthorityError("installed research gate differs from the protected recovery delegation")
 
-    ledger_dir = state_root / "accounting" / delegation["program_id"]
-    ledger = ledger_dir / "events.jsonl"
-    lock = ledger_dir / "events.lock"
-    ledger_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
     state, _events = _authority_events(ledger, delegation)
     if state.pending or state.invocations or state.measurement_started or state.activated_correction_ids:
         raise authority.AuthorityError("correction activation is stale, duplicate, or already consuming resources")
@@ -785,6 +852,30 @@ def activate_reviewed_correction(request: dict[str, Any], policy: dict[str, Any]
     started = activation_started
     started_cpu = activation_started_cpu
     destination = state_root / "successors" / delegation["program_id"] / delegation["protocol_sha256"]
+    state, _events = _authority_events(ledger, delegation)
+    successor_marker = program_ledger / "protocol-successor.json"
+    successor_already_committed = activation_already_started and destination.exists() and successor_marker.is_file()
+    attempt_id = None
+    unit = None
+    attempt_cpu_cap = attempt_elapsed_cap = 0.0
+    if not successor_already_committed:
+        if state.activation_attempt_pending is not None:
+            state = _close_interrupted_activation_attempt(
+                ledger, lock, delegation, state, cpu_reader=cpu_reader)
+        remaining_cpu = state.activation_reserved_cpu_seconds - state.activation_used_cpu_seconds
+        remaining_elapsed = state.activation_reserved_elapsed_seconds - state.activation_used_elapsed_seconds
+        attempts_left = recovery["activation_attempts"] - state.activation_attempt_count
+        if attempts_left <= 0 or remaining_cpu <= 0 or remaining_elapsed <= TERMINATION_MARGIN_SECONDS:
+            raise authority.AuthorityError(
+                "interrupted correction exhausted its bounded activation retry envelope")
+        attempt_cpu_cap = remaining_cpu / attempts_left
+        attempt_elapsed_cap = remaining_elapsed / attempts_left
+        attempt_id = f"{recovery['correction_id']}-{state.activation_attempt_count + 1}"
+        unit = _unit_id(delegation, "correction-" + attempt_id)
+        authority.begin_correction_activation_attempt(
+            ledger, lock, delegation, correction_id=recovery["correction_id"],
+            attempt_id=attempt_id, unit=unit, cpu_cap_seconds=attempt_cpu_cap,
+            elapsed_cap_seconds=attempt_elapsed_cap)
     try:
         # Snapshot both protocol generations and all their declared artifacts,
         # then verify receipt/capture bytes from the snapshots against an exact
@@ -830,32 +921,50 @@ def activate_reviewed_correction(request: dict[str, Any], policy: dict[str, Any]
                    recovery["review_decision_path"], "--ledger-snapshot", str(protected_ledger),
                    "--evidence-source-dir", str(predecessor_dir), "--review-log",
                    recovery["review_events_path"]]
-        unit = _unit_id(delegation, "correction-" + recovery["correction_id"])
-        if activation_already_started:
-            # A crash after the gate atomically committed the successor but
-            # before the authority appended its completion is recoverable by
-            # verifying that commit. Never rerun a possibly charged build.
+        state, _events = _authority_events(ledger, delegation)
+        if (activation_already_started and destination.exists()
+                and (protected_ledger / "protocol-successor.json").is_file()):
+            # The research gate commits the successor package and ledger under
+            # one idempotent operation. If that commit is present, reconcile
+            # the last unit charge and finish the authority side without rerun.
             activated = _verified_completed_correction(
                 destination, protected_ledger, delegation["protocol_sha256"])
-            activation_cpu = 0.0
-            activation_elapsed = min(float(recovery["activation_elapsed_seconds"]),
-                                     time.monotonic() - started)
+            if state.activation_attempt_pending is not None:
+                state = _close_interrupted_activation_attempt(
+                    ledger, lock, delegation, state, cpu_reader=cpu_reader)
+            activation_cpu = state.activation_used_cpu_seconds
+            activation_elapsed = state.activation_used_elapsed_seconds
             authority_activation_head = state.head
         else:
+            if attempt_id is None or unit is None:
+                raise authority.AuthorityError("correction activation has no reserved transient attempt")
+            # Include all snapshot preparation in this attempt's CPU/wall
+            # reservation; the gate receives only the remaining per-attempt
+            # budget after this handler's work.
             execution = _execute_gate(
-                command, cpu_cap=float(recovery["activation_cpu_seconds"]),
-                elapsed_cap=float(recovery["activation_elapsed_seconds"]),
+                command, cpu_cap=attempt_cpu_cap, elapsed_cap=attempt_elapsed_cap,
                 cpu_reader=cpu_reader, state_root=state_root, unit_properties=unit_properties,
                 process_ledger_root=state_root / "process-ledgers", unit=unit,
                 deadline_boottime_ns=delegation["deadline_boottime_ns"],
                 deadline_boot_id=delegation["deadline_boot_id"],
                 invocation_start_wall=started, invocation_start_cpu_usec=started_cpu)
             if execution["reason"] is not None or execution["returncode"] != 0:
+                authority.finish_correction_activation_attempt(
+                    ledger, lock, delegation, attempt_id=attempt_id, unit=unit,
+                    charged_cpu_seconds=execution["cpu_seconds"],
+                    charged_elapsed_seconds=execution["elapsed_seconds"],
+                    outcome=execution["reason"] or f"exit:{execution['returncode']}")
                 raise authority.AuthorityError(
                     f"bounded correction activation failed: {execution['reason'] or execution['returncode']}")
             activated = execution["output"].decode("utf-8", errors="replace").strip().splitlines()[-1]
-            activation_cpu = execution["cpu_seconds"]
-            activation_elapsed = execution["elapsed_seconds"]
+            authority.finish_correction_activation_attempt(
+                ledger, lock, delegation, attempt_id=attempt_id, unit=unit,
+                charged_cpu_seconds=execution["cpu_seconds"],
+                charged_elapsed_seconds=execution["elapsed_seconds"], outcome="success")
+            state, _events = _authority_events(ledger, delegation)
+            activation_cpu = state.activation_used_cpu_seconds
+            activation_elapsed = state.activation_used_elapsed_seconds
+            authority_activation_head = state.head
         if activated != delegation["protocol_sha256"]:
             raise authority.AuthorityError("research gate activated an unexpected successor protocol")
         authority.activate_correction(

@@ -4089,12 +4089,44 @@ def successor_program_protocol(predecessor_directory: Path, source: Path,
 _SMOKE_SOFTWARE_ARTIFACT_ROLES = {
     "admission-tool", "execution-gate", "pipeline-dependency", "source",
     "executable", "profile-source", "build-manifest", "build-record",
-    "run-manifest", "preflight-code",
+    "preflight-code",
 }
 _SMOKE_QUALIFICATION_ROLES = {
     "admission_preflight_spec", "admission_preflight_receipt",
     "preflight-spec", "preflight-receipt",
 }
+
+
+def _smoke_recovery_manifest_digest(artifact: dict) -> str | None:
+    """Normalize only build output identities in a validated Stage manifest.
+
+    Inputs and the manifest schema remain exact. Unknown or unreadable
+    manifests are not normalized and therefore fail closed when they differ.
+    """
+    path, expected = artifact.get("path"), artifact.get("sha256")
+    if not isinstance(path, str) or not isinstance(expected, str):
+        return None
+    try:
+        raw = Path(path).read_bytes()
+        if sha256_bytes(raw) != expected:
+            return None
+        value = json.loads(raw)
+    except (OSError, ValueError, TypeError):
+        return None
+    if (not isinstance(value, dict) or set(value) != {"schema", "builds", "inputs"}
+            or value.get("schema") != 1 or not isinstance(value.get("builds"), dict)
+            or not isinstance(value.get("inputs"), dict)):
+        return None
+    normalized = copy.deepcopy(value)
+    for name, build in normalized["builds"].items():
+        if (not isinstance(name, str) or not isinstance(build, dict)
+                or set(build) != {"path", "sha256"}
+                or not isinstance(build["path"], str)
+                or not isinstance(build["sha256"], str)):
+            return None
+        normalized["builds"][name] = {"path": "declared-build-output",
+                                      "sha256": "declared-build-output"}
+    return sha256_bytes(canonical_json(normalized))
 
 
 def _smoke_recovery_projection(protocol: dict, replacements: dict[str, str],
@@ -4126,10 +4158,20 @@ def _smoke_recovery_projection(protocol: dict, replacements: dict[str, str],
             projected = []
             for row in rows:
                 role = row.get("role")
-                if role in _SMOKE_SOFTWARE_ARTIFACT_ROLES | _SMOKE_QUALIFICATION_ROLES:
+                if role in _SMOKE_QUALIFICATION_ROLES:
                     continue
-                else:
-                    projected.append(row)
+                if role == "run-manifest":
+                    manifest_digest = _smoke_recovery_manifest_digest(row)
+                    if manifest_digest is not None:
+                        projected.append({"id": row.get("id"), "role": role,
+                                          "path": "declared-run-manifest",
+                                          "sha256": manifest_digest})
+                    else:
+                        projected.append(row)
+                    continue
+                if role in _SMOKE_SOFTWARE_ARTIFACT_ROLES:
+                    continue
+                projected.append(row)
             value[collection] = projected
     command = value.get("command")
     if isinstance(command, dict):
@@ -4149,8 +4191,62 @@ def _smoke_recovery_projection(protocol: dict, replacements: dict[str, str],
                         and argv == [runner_artifact["path"], "--manifest", manifest["path"],
                                      "--manifest-sha256", manifest["sha256"]]):
                     command["args"] = ["declared-corrected-bounded-driver"]
-        for field in ("executable", "sha256", "version", "runtime_files"):
-            command.pop(field, None)
+        # Keep executable identity protected unless the executable itself is
+        # explicitly declared as a software artifact in this protocol. In that
+        # case the exact artifact ID/role is retained and the byte identity is
+        # covered by the correction's enumerated artifact changes and review.
+        artifacts_by_path = {
+            row.get("path"): row
+            for row in protocol.get("artifacts", [])
+            if isinstance(row, dict) and isinstance(row.get("path"), str)
+        }
+        executable_artifact = artifacts_by_path.get(command.get("executable"))
+        if (isinstance(executable_artifact, dict)
+                and executable_artifact.get("role") in _SMOKE_SOFTWARE_ARTIFACT_ROLES
+                and isinstance(executable_artifact.get("id"), str)):
+            command["executable"] = {"artifact_id": executable_artifact["id"],
+                                     "role": executable_artifact["role"]}
+            if "sha256" in command:
+                command["sha256"] = "declared-correction"
+            if "version" in command:
+                command["version"] = "declared-correction"
+        # A runtime file may be refreshed only when the protocol declares it
+        # as a specific software artifact; unbound files (including libraries,
+        # inputs, and dependencies) remain byte-for-byte visible.
+        runtime_files = command.get("runtime_files")
+        if isinstance(runtime_files, list):
+            projected_runtime_files = []
+            for runtime_file in runtime_files:
+                if not isinstance(runtime_file, dict):
+                    projected_runtime_files.append(runtime_file)
+                    continue
+                declared = artifacts_by_path.get(runtime_file.get("path"))
+                if (isinstance(declared, dict)
+                        and declared.get("role") == "run-manifest"
+                        and isinstance(declared.get("id"), str)
+                        and runtime_file.get("sha256") == declared.get("sha256")):
+                    manifest_digest = _smoke_recovery_manifest_digest(declared)
+                    if manifest_digest is not None:
+                        projected_runtime_files.append({
+                            "artifact_id": declared["id"], "role": "run-manifest",
+                            "sha256": manifest_digest})
+                    else:
+                        projected_runtime_files.append(runtime_file)
+                elif (isinstance(declared, dict)
+                      and declared.get("role") in _SMOKE_SOFTWARE_ARTIFACT_ROLES
+                      and isinstance(declared.get("id"), str)
+                      and runtime_file.get("sha256") == declared.get("sha256")):
+                    # Changed/added software artifacts are separately included
+                    # in the exact declared protocol diff and reviewed against
+                    # the correction scope. Do not retain path/count ordering
+                    # as a duplicate comparison of this software inventory.
+                    continue
+                else:
+                    projected_runtime_files.append(runtime_file)
+            # Runtime file sets have no execution ordering semantics; sort
+            # their normalized records so a corrected wrapper's manifest
+            # dependency order does not change set identity.
+            command["runtime_files"] = sorted(projected_runtime_files, key=canonical_json)
     for key in ("pipeline_identity",):
         if key in value:
             value[key] = {name: "declared-correction" for name in value[key]}

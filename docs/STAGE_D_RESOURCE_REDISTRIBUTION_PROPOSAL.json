@@ -1,0 +1,104 @@
+{
+  "activation_conditions": [
+    "Independent review of this exact proposal and the successor protocol",
+    "A fresh operator authorization bound to the exact predecessor protocol, ledger head, successor and resource partition",
+    "No activation or execution under this proposal until separately authorized"
+  ],
+  "build_cost_evidence": {
+    "compiler": "aarch64-linux-gnu-g++-13 13.3.0",
+    "evidence_note": "The retained build-source-identity records support the values above. A previously quoted 178.222-second figure is not reproduced by those retained records and is not used as a measured value here.",
+    "flags": [
+      "-std=gnu++20",
+      "-O3",
+      "-DNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-pthread"
+    ],
+    "latest_four_artifact_child_cpu_seconds": 165.991266,
+    "latest_summed_compile_elapsed_seconds": 167.65323082078248,
+    "previous_four_artifact_child_cpu_seconds": [
+      164.143949,
+      166.455177,
+      172.364304
+    ],
+    "proposed_build_target_cpu_cap_seconds": 200,
+    "proposed_build_target_wall_cap_seconds": 225,
+    "supervisor_cpu_seconds_reserved_for_each_run": 3
+  },
+  "comparison_to_preserved_request": {
+    "explanation": "The proposed build run adds 110 CPU seconds and 105 elapsed seconds to invocation reservations; the same amounts are removed from non-invocation contingency/reporting reservations. The original request file remains byte-identical and infeasible for the observed build reservation.",
+    "proposal_invocation_cpu_seconds": 2620,
+    "proposal_invocation_wall_seconds": 3255,
+    "proposal_non_invocation_cpu_seconds": 80,
+    "proposal_non_invocation_wall_seconds": 345,
+    "request_invocation_cpu_seconds": 2510,
+    "request_invocation_wall_seconds": 3150,
+    "request_non_invocation_cpu_seconds": 190,
+    "request_non_invocation_wall_seconds": 450,
+    "totals_unchanged": true
+  },
+  "corrected_successor": {
+    "execution_gate_sha256": "6b14bd21e490a1ee11c1e026f8f6657fb22673a953732d8412c499f3ca94bd1a",
+    "fresh_qualification_run_ids": [
+      "build-corrected",
+      "smoke-corrected"
+    ],
+    "harness_candidate": "0ab30ef161fa6a469df082f00eee8186db31673a",
+    "preserved_measurement_run_ids": [
+      "throughput-base-s7101",
+      "throughput-candidate-s7101",
+      "throughput-candidate-s7102",
+      "throughput-base-s7102",
+      "throughput-base-s7103",
+      "throughput-candidate-s7103",
+      "alloc-base-s7101",
+      "alloc-candidate-s7101"
+    ],
+    "protocol_sha256": "1a0e2ecb0abc58792c11178654c660d75fa5dba986df183af293e5fc938fc569"
+  },
+  "dry_run_evidence": {
+    "classification": "disposable copies; test-only authorization and review fixtures; no activation",
+    "evidence_bundle": "Genetik-data/engineering-reviews/local-authority-20261215/stage-d-successor-review-r3/",
+    "historical_canonical_ledger_modified": false,
+    "independent_real_review_complete": false,
+    "result": "passed",
+    "successor_destination_created": false,
+    "successor_sha256": "1a0e2ecb0abc58792c11178654c660d75fa5dba986df183af293e5fc938fc569"
+  },
+  "not_activation_or_research_admission": true,
+  "not_operator_authorization": true,
+  "predecessor": {
+    "failed_receipt_sha256": "035c8d9de959366015e4f00835a4f2d18a64995db82e2feefe247a055b689639",
+    "historical_cpu_seconds_charged": 3.076508,
+    "historical_invocations_reserved": 1,
+    "historical_wall_seconds_charged": 3.148035726044327,
+    "ledger_head": "b80058a8954947c7d53344c42202b1f7d508b39c7e4961dd337d6c85a6e1ac37",
+    "protocol_sha256": "21c43f835aa87ae7a680cfb2944a5f64b0fdda5177cc4335a731f8a63770946b"
+  },
+  "preserved_inactive_request_sha256": "c51135c35e09194f7f6fd64785370ce50297087817efbcc33a9277eb6b4d17bd",
+  "proposal_id": "stage-d-jacobian-resource-redistribution-r1",
+  "resource_partition": {
+    "invocation_cpu_seconds_including_supervisor": 2620,
+    "invocation_supervisor_cpu_seconds": 30,
+    "invocation_supervisor_wall_seconds": 30,
+    "invocation_target_cpu_seconds": 2590,
+    "invocation_target_wall_seconds": 3225,
+    "invocation_wall_seconds_including_supervisor": 3255,
+    "lifetime_invocation_ceiling": 11,
+    "new_invocations": 10,
+    "non_invocation_cpu_seconds": 80,
+    "non_invocation_wall_seconds": 345,
+    "resulting_lifetime_cpu_ceiling_seconds": 2703.076508,
+    "resulting_lifetime_wall_ceiling_seconds": 3603.1480357260443,
+    "total_new_cpu_seconds": 2700,
+    "total_new_wall_seconds": 3600
+  },
+  "schema": 1,
+  "scope": "Replace the consumed premeasurement invocation with fresh build and smoke qualification; preserve the eight Stage D measurement arms exactly.",
+  "status": "inactive-proposal-only"
+}

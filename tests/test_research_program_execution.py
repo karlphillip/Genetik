@@ -1914,10 +1914,15 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
 
         predecessor = self.protocol(invocation_cap=invocation_cap,
                                     total_cpu=total_cpu, total_wall=total_wall)
+        executable = predecessor["command"]["executable"]
+        predecessor["artifacts"] = [{
+            "id": "target-executable", "path": executable,
+            "sha256": predecessor["command"]["sha256"], "role": "executable"}]
         if authority_artifact:
             gate_path = HARNESS.resolve()
-            predecessor["artifacts"] = [{"id": "execution-gate", "path": str(gate_path),
-                                          "sha256": sha(gate_path), "role": "execution-gate"}]
+            predecessor["artifacts"].append(
+                {"id": "execution-gate", "path": str(gate_path),
+                 "sha256": sha(gate_path), "role": "execution-gate"})
         if allocation:
             predecessor["runs"][2]["method"] = "neutral-full"
             for index in range(3, 20):
@@ -1965,6 +1970,10 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
         successor["command"]["executable"] = str(Path("/bin/true").resolve())
         successor["command"]["sha256"] = sha(successor["command"]["executable"])
         successor["command"]["version"] = "coreutils-true"
+        target_artifact = next(row for row in successor["artifacts"]
+                               if row["id"] == "target-executable")
+        target_artifact["path"] = successor["command"]["executable"]
+        target_artifact["sha256"] = successor["command"]["sha256"]
         replacements = {"build-old": "build-corrected", "smoke-old": "smoke-corrected"}
         for run in successor["runs"]:
             if run["run_id"] in replacements:
@@ -2242,10 +2251,16 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
         import research_execution
 
         predecessor, successor, *_ = self.prepare()
-        predecessor["artifacts"] = [{"id": "bounded-driver", "path": "/old/driver.py",
-                                     "sha256": "1" * 64, "role": "pipeline-dependency"}]
-        successor["artifacts"] = [{"id": "bounded-driver", "path": "/new/driver.py",
-                                   "sha256": "2" * 64, "role": "pipeline-dependency"}]
+        predecessor_target = copy.deepcopy(next(row for row in predecessor["artifacts"]
+                                                if row["id"] == "target-executable"))
+        successor_target = copy.deepcopy(next(row for row in successor["artifacts"]
+                                              if row["id"] == "target-executable"))
+        predecessor["artifacts"] = [
+            {"id": "bounded-driver", "path": "/old/driver.py",
+             "sha256": "1" * 64, "role": "pipeline-dependency"}, predecessor_target]
+        successor["artifacts"] = [
+            {"id": "bounded-driver", "path": "/new/driver.py",
+             "sha256": "2" * 64, "role": "pipeline-dependency"}, successor_target]
         predecessor["command"]["args"] = ["/old/driver.py"]
         successor["command"]["args"] = ["/new/driver.py"]
         predecessor["admission_preflight"] = {"protocol_binding_sha256": "old-preflight"}
@@ -2356,6 +2371,49 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
                       "common_flags": ["-O3", "-fno-fast-math", "-ffp-contract=off"],
                       "seeds": [7101, 7102, 7103], "acceptance_criteria": ["fixed-work"]},
         }
+        manifest_old = self.root / "manifest-old.json"
+        manifest_new = self.root / "manifest-new.json"
+        manifest_value = {"schema": 1,
+                          "builds": {"base": {"path": "/old/base", "sha256": "1" * 64}},
+                          "inputs": {"rows": {"sha256": "2" * 64}}}
+        manifest_old.write_bytes(canonical_json(manifest_value))
+        manifest_value["builds"]["base"] = {"path": "/new/base", "sha256": "3" * 64}
+        manifest_new.write_bytes(canonical_json(manifest_value))
+        manifest_old_sha, manifest_new_sha = sha(manifest_old), sha(manifest_new)
+        predecessor["artifacts"] = [
+            {"id": "profile-wrapper", "path": "/old/run_profile.py", "role": "profile-source",
+             "sha256": "a" * 64},
+            {"id": "profile-binary", "path": "/old/profile-candidate", "role": "executable",
+             "sha256": "b" * 64},
+            {"id": "run-manifest", "path": str(manifest_old), "role": "run-manifest",
+             "sha256": manifest_old_sha},
+        ]
+        successor["artifacts"] = [
+            {"id": "profile-wrapper", "path": "/new/run_profile.py", "role": "profile-source",
+             "sha256": "c" * 64},
+            {"id": "profile-binary", "path": "/new/profile-candidate", "role": "executable",
+             "sha256": "d" * 64},
+            {"id": "run-manifest", "path": str(manifest_new), "role": "run-manifest",
+             "sha256": manifest_new_sha},
+        ]
+        predecessor["command"] = {
+            "args": ["/old/run_profile.py", "--manifest", str(manifest_old),
+                     "--manifest-sha256", manifest_old_sha], "executable": "/usr/bin/python3.12",
+            "sha256": "e" * 64, "version": "CPython 3.12", "runtime_files": [
+                {"path": "/old/run_profile.py", "sha256": "a" * 64},
+                {"path": "/old/profile-candidate", "sha256": "b" * 64},
+                {"path": str(manifest_old), "sha256": manifest_old_sha},
+                {"path": "/usr/lib/libc.so.6", "sha256": "f" * 64},
+            ]}
+        successor["command"] = {
+            "args": ["/new/run_profile.py", "--manifest", str(manifest_new),
+                     "--manifest-sha256", manifest_new_sha], "executable": "/usr/bin/python3.12",
+            "sha256": "e" * 64, "version": "CPython 3.12", "runtime_files": [
+                {"path": "/new/run_profile.py", "sha256": "c" * 64},
+                {"path": "/new/profile-candidate", "sha256": "d" * 64},
+                {"path": str(manifest_new), "sha256": manifest_new_sha},
+                {"path": "/usr/lib/libc.so.6", "sha256": "f" * 64},
+            ]}
         replacements = {"preflight-candidate": "fresh-build"}
         before = research_execution._smoke_recovery_projection(
             predecessor, replacements, {"preflight-candidate"})
@@ -2366,6 +2424,23 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
         self.assertEqual([row["run_id"] for row in after["study"]["run_specs"]],
                          [f"arm-{index}" for index in range(8)])
         successor["study"]["run_specs"][0]["seed"] += 1
+        self.assertNotEqual(before, research_execution._smoke_recovery_projection(
+            successor, replacements, {"fresh-build", "fresh-smoke"}))
+        successor["study"]["run_specs"][0]["seed"] -= 1
+        successor["command"]["executable"] = "/usr/bin/python3.13"
+        self.assertNotEqual(before, research_execution._smoke_recovery_projection(
+            successor, replacements, {"fresh-build", "fresh-smoke"}))
+        successor["command"]["executable"] = "/usr/bin/python3.12"
+        successor["command"]["runtime_files"][2]["sha256"] = "0" * 64
+        self.assertNotEqual(before, research_execution._smoke_recovery_projection(
+            successor, replacements, {"fresh-build", "fresh-smoke"}))
+        successor["command"]["runtime_files"][2]["sha256"] = manifest_new_sha
+        altered_manifest = json.loads(manifest_new.read_bytes())
+        altered_manifest["inputs"]["rows"]["sha256"] = "9" * 64
+        manifest_new.write_bytes(canonical_json(altered_manifest))
+        successor["artifacts"][-1]["sha256"] = sha(manifest_new)
+        successor["command"]["args"][-1] = sha(manifest_new)
+        successor["command"]["runtime_files"][2]["sha256"] = sha(manifest_new)
         self.assertNotEqual(before, research_execution._smoke_recovery_projection(
             successor, replacements, {"fresh-build", "fresh-smoke"}))
 
@@ -2468,6 +2543,10 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
         prepared = self.prepare(authority_artifact=True)
         predecessor, successor, _, successor_source, spec_path, authorization_path, review_path, _ = prepared
         successor["artifacts"] = copy.deepcopy(predecessor["artifacts"])
+        target_artifact = next(row for row in successor["artifacts"]
+                               if row["id"] == "target-executable")
+        target_artifact["path"] = successor["command"]["executable"]
+        target_artifact["sha256"] = successor["command"]["sha256"]
         successor_source.write_text(json.dumps(successor, sort_keys=True))
         spec = json.loads(spec_path.read_text())
         successor_sha = hashlib.sha256(canonical_json(successor)).hexdigest()

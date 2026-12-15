@@ -210,13 +210,16 @@ class LocalAuthorityTests(unittest.TestCase):
         (program_dir / "program.json").write_bytes(raw)
         (program_dir / "PROGRAM.sha256").write_text(f"{digest}  program.json\n")
         with mock.patch.object(authority, "require_protected_file", return_value=None):
-            snapshot, binds, _ = authority_service._snapshot_protocol(
+            snapshot, binds, _, gate_write_paths = authority_service._snapshot_protocol(
                 program_dir, root / "state", digest, "a" * 64, ["src"])
         frozen_source = next((root / "state/snapshots" / digest / ("a" * 64) / "source-tree").rglob("profile.py"))
         self.assertEqual(frozen_source.read_text(), "print('frozen')\n")
         self.assertEqual(frozen_source.parent.stat().st_mode & 0o777, 0o555)
         self.assertEqual(snapshot.stat().st_mode & 0o777, 0o555)
         self.assertTrue(any(str(repository) in bind for bind in binds), binds)
+        self.assertNotIn(root / "state", gate_write_paths)
+        self.assertTrue(all(path.is_relative_to(root / "state") or path == program_dir
+                            for path in gate_write_paths))
 
     def test_fixed_gate_driver_is_valid_python_and_runs_verification_before_admission(self):
         source = authority_service._gate_driver()
@@ -272,6 +275,10 @@ class LocalAuthorityTests(unittest.TestCase):
             self.assertIn("bounded fixture prepared", result["output"])
             self.assertEqual(result["authority_service_cpu_seconds"], 0.01)
             execute.assert_called_once()
+            write_property = execute.call_args.kwargs["unit_properties"][0]
+            self.assertTrue(write_property.startswith("--property=ReadWritePaths="))
+            self.assertNotIn(str(root / "state"), write_property.split("=", 1)[1].split())
+            self.assertNotIn(str(root / "state/accounting"), write_property)
             snapshots = list((root / "state/snapshots").glob("*/*/program"))
             self.assertEqual(len(snapshots), 1)
             self.assertEqual(snapshots[0].stat().st_mode & 0o777, 0o555)

@@ -217,7 +217,7 @@ def _snapshot_source_tree(package: dict[str, Any], snapshot_root: Path,
 def _snapshot_protocol(program_dir: Path, state_root: Path,
                        protocol_sha256: str, delegation_sha256: str,
                        source_path_allowlist: list[str]
-                       ) -> tuple[Path, list[str], Path]:
+                       ) -> tuple[Path, list[str], Path, list[Path]]:
     """Copy the frozen package and every declared file into protected state.
 
     The transient unit bind-mounts the verified copies over the original
@@ -371,7 +371,12 @@ def _snapshot_protocol(program_dir: Path, state_root: Path,
     if readonly_binds:
         bind_properties.append("--property=BindReadOnlyPaths=" + " ".join(readonly_binds))
     bind_properties.append("--property=BindPaths=" + " ".join(rw_binds))
-    return snapshot_program, bind_properties, source_ledger.parent
+    # The privileged gate may write only this invocation's snapshotted run
+    # tree and the protected canonical process ledger mounted at its declared
+    # path. It cannot write policy, authority accounting, or another program's
+    # snapshots.
+    return (snapshot_program, bind_properties, source_ledger.parent,
+            [snapshot_program, protected_ledger, source])
 
 
 def _terminate_group(process: subprocess.Popen) -> None:
@@ -651,7 +656,7 @@ def execute_request(request: dict[str, Any], policy: dict[str, Any], *,
         boottime_ns=time.clock_gettime_ns(time.CLOCK_BOOTTIME))
     execution_program_dir = program_dir
     try:
-        snapshot_program, bind_args, process_ledger_root = _snapshot_protocol(
+        snapshot_program, bind_args, process_ledger_root, gate_write_paths = _snapshot_protocol(
             execution_program_dir, state_root, delegation["protocol_sha256"],
             authority.sha256_bytes(authority.canonical_json(delegation)),
             delegation["source_path_allowlist"])
@@ -689,7 +694,8 @@ def execute_request(request: dict[str, Any], policy: dict[str, Any], *,
     result = _execute_gate(command, cpu_cap=float(slot["cpu_seconds"]),
                            elapsed_cap=float(slot["elapsed_seconds"]),
                            cpu_reader=cpu_reader, state_root=state_root,
-                           unit_properties=["--property=ReadWritePaths=" + str(state_root), *bind_args],
+                           unit_properties=["--property=ReadWritePaths=" + " ".join(
+                               str(path) for path in gate_write_paths), *bind_args],
                            process_ledger_root=process_ledger_root,
                            unit=_unit_id(delegation, invocation_id),
                            invocation_start_wall=invocation_start_wall,

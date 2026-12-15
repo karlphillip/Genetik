@@ -81,6 +81,7 @@ class LocalAuthorityTests(unittest.TestCase):
         root = Path(self.tmp.name)
         unit_dir = root / "systemd"
         unit_dir.mkdir()
+        unit_dir.chmod(0o755)
         socket_template = root / "authority.socket"
         service_template = root / "authority.service"
         socket_template.write_text("[Socket]\nListenStream=/run/genetik-research-authority.sock\n")
@@ -104,6 +105,33 @@ class LocalAuthorityTests(unittest.TestCase):
         self.assertEqual(list(unit_dir.iterdir()), [])
         self.assertEqual([call.args[0][1] for call in run.call_args_list],
                          ["daemon-reload", "stop", "daemon-reload"])
+
+    def test_qualification_cleanup_preserves_replaced_unit_path(self):
+        root = Path(self.tmp.name)
+        unit_dir = root / "systemd"
+        unit_dir.mkdir()
+        unit_dir.chmod(0o755)
+        socket_template = root / "authority.socket"
+        service_template = root / "authority.service"
+        socket_template.write_text("[Socket]\nListenStream=/run/genetik-research-authority.sock\n")
+        service_template.write_text(
+            "[Service]\nExecStart=/usr/bin/python3 -B "
+            "/usr/lib/genetik-authority/scripts/local_research_authority_service.py\n"
+            "ReadWritePaths=/var/lib/genetik-authority\n")
+        with mock.patch.object(qualification, "SYSTEM_UNIT_DIR", unit_dir), \
+             mock.patch.object(qualification, "SOCKET_UNIT", socket_template), \
+             mock.patch.object(qualification, "SERVICE_UNIT", service_template), \
+             mock.patch.object(qualification.subprocess, "run", return_value=
+                               subprocess.CompletedProcess([], 0)):
+            socket_file, service_file = qualification._qualification_units(
+                root, root / "qual.sock", "genetik-test-owned", root / "policy.json",
+                root / "state")
+        socket_file.path.unlink()
+        socket_file.path.write_text("replacement owned by another operation\n")
+        self.assertFalse(qualification._remove_owned_unit_file(socket_file))
+        self.assertEqual(socket_file.path.read_text(), "replacement owned by another operation\n")
+        self.assertTrue(qualification._remove_owned_unit_file(service_file))
+        socket_file.path.unlink()
 
     def reserve(self, invocation="i-1"):
         return authority.reserve_invocation(

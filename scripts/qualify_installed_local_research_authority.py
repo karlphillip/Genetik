@@ -14,12 +14,14 @@ import argparse
 import json
 import os
 import pwd
+import stat
 import subprocess
 import sys
 import tempfile
 import time
 import uuid
 from pathlib import Path
+from dataclasses import dataclass
 
 
 SCRIPTS = Path(__file__).resolve().parent
@@ -29,6 +31,32 @@ SOCKET_PREFIX = "/run/genetik-authority-qualification-"
 SOCKET_UNIT = Path("/etc/systemd/system/genetik-research-authority.socket")
 SERVICE_UNIT = Path("/etc/systemd/system/genetik-research-authority.service")
 SYSTEM_UNIT_DIR = Path("/run/systemd/system")
+
+
+@dataclass(frozen=True)
+class _OwnedUnitFile:
+    path: Path
+    device: int
+    inode: int
+    sha256: str | None
+
+
+def _remove_owned_unit_file(unit: _OwnedUnitFile) -> bool:
+    """Remove a qualification unit only while its recorded identity remains."""
+    try:
+        current = unit.path.lstat()
+        if (not stat.S_ISREG(current.st_mode) or current.st_dev != unit.device
+                or current.st_ino != unit.inode):
+            return False
+        if unit.sha256 is not None and sha(unit.path) != unit.sha256:
+            return False
+        # The installed caller is root, and the system unit directory is
+        # required to be non-writable by group/other. Under that OS boundary,
+        # an unprivileged worker cannot replace the checked pathname here.
+        unit.path.unlink()
+        return True
+    except FileNotFoundError:
+        return False
 
 
 def sha(path: Path) -> str:
@@ -122,7 +150,7 @@ def _build_protocol(temp: Path, research_execution, worker, gate: Path) -> tuple
 
 
 def _qualification_units(temp: Path, socket_path: Path, unit_name: str,
-                         policy_path: Path, state_root: Path) -> tuple[Path, Path]:
+                         policy_path: Path, state_root: Path) -> tuple[_OwnedUnitFile, _OwnedUnitFile]:
     source_socket = SOCKET_UNIT.read_text()
     source_service = SERVICE_UNIT.read_text()
     socket_text = source_socket.replace(
@@ -142,18 +170,27 @@ def _qualification_units(temp: Path, socket_path: Path, unit_name: str,
         "ReadWritePaths=/var/lib/genetik-authority " + str(temp))
     socket_unit_path = SYSTEM_UNIT_DIR / (unit_name + ".socket")
     service_unit_path = SYSTEM_UNIT_DIR / (unit_name + ".service")
+    unit_dir_mode = SYSTEM_UNIT_DIR.stat().st_mode
+    if unit_dir_mode & (stat.S_IWGRP | stat.S_IWOTH):
+        raise RuntimeError("systemd unit directory is writable by group or other")
     for path in (socket_unit_path, service_unit_path):
         if path.exists() or path.is_symlink():
             raise RuntimeError("disposable systemd qualification unit name already exists")
-    created: list[tuple[Path, int]] = []
+    created: list[_OwnedUnitFile] = []
 
     def create_unit(path: Path, contents: str) -> None:
         # Exclusive creation prevents replacing a path that appeared after
         # the collision check. Track the inode before writing so even a
         # partial write failure can be rolled back safely.
         with path.open("x", encoding="utf-8") as handle:
-            created.append((path, os.fstat(handle.fileno()).st_ino))
+            opened = os.fstat(handle.fileno())
+            created.append(_OwnedUnitFile(path, opened.st_dev, opened.st_ino, None))
             handle.write(contents)
+            handle.flush()
+            os.fsync(handle.fileno())
+        unit = created[-1]
+        created[-1] = _OwnedUnitFile(unit.path, unit.device, unit.inode,
+                                    hashlib.sha256(contents.encode()).hexdigest())
 
     try:
         create_unit(socket_unit_path, socket_text)
@@ -176,17 +213,12 @@ def _qualification_units(temp: Path, socket_path: Path, unit_name: str,
         subprocess.run(["/usr/bin/systemctl", "stop", unit_name + ".socket",
                         unit_name + ".service"], check=False,
                        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        for path, created_inode in reversed(created):
-            try:
-                current = path.lstat()
-                if path.is_file() and not path.is_symlink() and current.st_ino == created_inode:
-                    path.unlink()
-            except OSError:
-                pass
+        for unit in reversed(created):
+            _remove_owned_unit_file(unit)
         subprocess.run(["/usr/bin/systemctl", "daemon-reload"], check=False,
                        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         raise
-    return socket_unit_path, service_unit_path
+    return created[0], created[1]
 
 
 def _request_via_submitter(request: dict, request_path: Path, socket_path: Path,
@@ -360,7 +392,7 @@ def main(argv: list[str] | None = None) -> int:
         policy_path.chmod(0o400)
         socket_path = Path(SOCKET_PREFIX + uuid.uuid4().hex + ".sock")
         unit_name = "genetik-research-authority-qual-" + uuid.uuid4().hex[:12]
-        socket_unit_path, service_unit_path = _qualification_units(
+        qualification_unit_files = _qualification_units(
             temp, socket_path, unit_name, policy_path, state_root)
         submit_group_gid = grp.getgrnam("genetik-submit").gr_gid
         if submit_group_gid not in os.getgrouplist(submitter.pw_name, submitter.pw_gid):
@@ -437,9 +469,8 @@ def main(argv: list[str] | None = None) -> int:
             subprocess.run(["/usr/bin/systemctl", "stop", unit_name + ".socket",
                             unit_name + ".service"], check=False,
                            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        for unit_path in (locals().get("socket_unit_path"), locals().get("service_unit_path")):
-            if unit_path is not None:
-                unit_path.unlink(missing_ok=True)
+        for unit_file in reversed(locals().get("qualification_unit_files", ())):
+            _remove_owned_unit_file(unit_file)
         if "unit_name" in locals():
             subprocess.run(["/usr/bin/systemctl", "daemon-reload"], check=False,
                            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)

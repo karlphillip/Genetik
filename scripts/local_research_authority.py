@@ -35,7 +35,20 @@ DELEGATION_FIELDS = {
     "run_plan", "protocol_dir",
     "gate_path", "gate_sha256",
 }
+RECOVERY_FIELDS = {
+    "schema", "correction_id", "predecessor_protocol_dir",
+    "predecessor_protocol_sha256", "predecessor_ledger_head",
+    "failed_receipt_sha256", "predecessor_outputs_sha256",
+    "correction_spec_path", "correction_spec_sha256",
+    "authorization_path", "authorization_sha256",
+    "review_decision_path", "review_decision_sha256",
+    "review_events_path", "review_events_sha256",
+    "activation_cpu_seconds", "activation_elapsed_seconds",
+}
 HEX = set("0123456789abcdef")
+# Keep enough of the absolute authorization deadline for systemd to terminate
+# the unit and for the authority to persist its terminal receipt.
+TERMINATION_MARGIN_SECONDS = 5.0
 
 
 class AuthorityError(RuntimeError):
@@ -80,7 +93,8 @@ def validate_policy(policy: Any, *, now_boot_id: str | None = None,
     ids: set[str] = set()
     programs: set[str] = set()
     for entry in delegations:
-        if not isinstance(entry, dict) or set(entry) != DELEGATION_FIELDS:
+        if (not isinstance(entry, dict)
+                or set(entry) not in (DELEGATION_FIELDS, DELEGATION_FIELDS | {"recovery"})):
             raise AuthorityError("delegation has unknown or missing fields")
         delegation_id = entry.get("delegation_id")
         program_id = entry.get("program_id")
@@ -93,6 +107,29 @@ def validate_policy(policy: Any, *, now_boot_id: str | None = None,
         _digest(entry.get("protocol_sha256"), "protocol_sha256")
         _digest(entry.get("objective_sha256"), "objective_sha256")
         _digest(entry.get("gate_sha256"), "gate_sha256")
+        recovery = entry.get("recovery")
+        if recovery is not None:
+            if not isinstance(recovery, dict) or set(recovery) != RECOVERY_FIELDS or recovery.get("schema") != 1:
+                raise AuthorityError("reviewed correction binding has unknown or missing fields")
+            if (not isinstance(recovery.get("correction_id"), str) or not recovery["correction_id"]
+                    or recovery.get("predecessor_protocol_sha256") == entry["protocol_sha256"]):
+                raise AuthorityError("reviewed correction must bind distinct predecessor and successor protocols")
+            for field in ("predecessor_protocol_sha256", "predecessor_ledger_head",
+                          "failed_receipt_sha256", "predecessor_outputs_sha256",
+                          "correction_spec_sha256", "authorization_sha256",
+                          "review_decision_sha256", "review_events_sha256"):
+                _digest(recovery.get(field), f"recovery.{field}")
+            for field in ("activation_cpu_seconds", "activation_elapsed_seconds"):
+                value = recovery.get(field)
+                if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
+                    raise AuthorityError(f"recovery.{field} must be a positive reservation")
+            for field in ("predecessor_protocol_dir", "correction_spec_path",
+                          "authorization_path", "review_decision_path", "review_events_path"):
+                value = recovery.get(field)
+                if not isinstance(value, str) or not Path(value).is_absolute():
+                    raise AuthorityError(f"recovery.{field} must be an absolute protected path")
+            if entry["max_repair_attempts"] < 1:
+                raise AuthorityError("a recovery-bound delegation must allow its reviewed correction")
         for field in ("protocol_dir", "gate_path"):
             value = entry.get(field)
             if not isinstance(value, str) or not Path(value).is_absolute():
@@ -157,6 +194,10 @@ def validate_policy(policy: Any, *, now_boot_id: str | None = None,
                 role_counts[role] += 1
         if run_cpu > entry["max_cpu_seconds"] or run_elapsed > entry["max_elapsed_seconds"]:
             raise AuthorityError("run_plan reservations exceed the delegated envelope")
+        if recovery is not None and (
+                run_cpu + recovery["activation_cpu_seconds"] > entry["max_cpu_seconds"]
+                or run_elapsed + recovery["activation_elapsed_seconds"] > entry["max_elapsed_seconds"]):
+            raise AuthorityError("run plan and correction activation exceed the delegated envelope")
         if role_counts["repair"] > entry["max_repair_attempts"]:
             raise AuthorityError("run_plan exceeds the delegated repair count")
         if role_counts["measurement"] > entry["max_measurement_attempts"]:
@@ -321,6 +362,11 @@ class LedgerState:
     activated_correction_ids: tuple[str, ...]
     invocation_ids: frozenset[str]
     completed_outcomes: tuple[tuple[str, str], ...]
+    activation_pending: str | None
+    activation_reservation_head: str | None
+    activation_reserved_cpu_seconds: float
+    activation_reserved_elapsed_seconds: float
+    activation_started: bool
 
 
 def replay_ledger(path: Path, delegation: dict[str, Any]) -> LedgerState:
@@ -329,7 +375,7 @@ def replay_ledger(path: Path, delegation: dict[str, Any]) -> LedgerState:
     _require_ledger_files(path, path.with_suffix(path.suffix + ".lock"))
     if not path.exists():
         return LedgerState(ZERO_HASH, 0, 0.0, 0.0, 0, 0, False, None,
-                           (), frozenset(), ())
+                           (), frozenset(), (), None, None, 0.0, 0.0, False)
     previous = ZERO_HASH
     invocations = repairs = measurements = 0
     cpu = elapsed = 0.0
@@ -338,6 +384,10 @@ def replay_ledger(path: Path, delegation: dict[str, Any]) -> LedgerState:
     activated: list[str] = []
     seen_invocation_ids: set[str] = set()
     completed_outcomes: dict[str, str] = {}
+    activation_pending: str | None = None
+    activation_reservation_head: str | None = None
+    activation_cpu = activation_elapsed = 0.0
+    activation_started = False
     try:
         lines = path.read_bytes().splitlines()
         for number, line in enumerate(lines, 1):
@@ -397,9 +447,56 @@ def replay_ledger(path: Path, delegation: dict[str, Any]) -> LedgerState:
             elif kind == "correction_activated":
                 correction_id = event.get("correction_id")
                 if (pending is not None or measurement_started or not isinstance(correction_id, str)
+                        or event.get("delegation_id") != delegation["delegation_id"]
                         or correction_id in activated or len(activated) >= 1):
                     raise AuthorityError("duplicate or scientifically ineligible correction activation")
+                reservation_head = event.get("activation_reservation_head")
+                if reservation_head is not None:
+                    recovery = delegation.get("recovery")
+                    expected_fields = {
+                        "predecessor_protocol_sha256": "predecessor_protocol_sha256",
+                        "predecessor_ledger_head": "predecessor_ledger_head",
+                        "failed_receipt_sha256": "failed_receipt_sha256",
+                        "predecessor_outputs_sha256": "predecessor_outputs_sha256",
+                        "correction_spec_sha256": "correction_spec_sha256",
+                        "authorization_sha256": "authorization_sha256",
+                        "review_decision_sha256": "review_decision_sha256",
+                        "review_events_sha256": "review_events_sha256",
+                    }
+                    if (activation_pending != correction_id
+                            or activation_reservation_head != reservation_head
+                            or not activation_started
+                            or not recovery
+                            or any(event.get(name) != recovery.get(bound)
+                                   for name, bound in expected_fields.items())
+                            or event.get("activation_cpu_seconds", 0) > activation_cpu
+                            or event.get("activation_elapsed_seconds", 0) > activation_elapsed):
+                        raise AuthorityError("correction completion does not match its durable reservation")
+                    activation_pending = None
+                    activation_started = False
                 activated.append(correction_id)
+            elif kind == "correction_activation_reserved":
+                recovery = delegation.get("recovery")
+                correction_id = event.get("correction_id")
+                if (pending is not None or measurement_started or activated
+                        or activation_pending is not None or not recovery
+                        or event.get("delegation_id") != delegation["delegation_id"]
+                        or correction_id != recovery.get("correction_id")
+                        or event.get("reserved_cpu_seconds") != recovery.get("activation_cpu_seconds")
+                        or event.get("reserved_elapsed_seconds") != recovery.get("activation_elapsed_seconds")):
+                    raise AuthorityError("invalid, duplicate, or scientifically ineligible correction reservation")
+                activation_pending = correction_id
+                activation_reservation_head = event["event_sha256"]
+                activation_cpu = float(event["reserved_cpu_seconds"])
+                activation_elapsed = float(event["reserved_elapsed_seconds"])
+                cpu += activation_cpu
+                elapsed += activation_elapsed
+            elif kind == "correction_activation_started":
+                if (activation_pending != event.get("correction_id") or activation_started
+                        or event.get("delegation_id") != delegation["delegation_id"]
+                        or event.get("reservation_head") != activation_reservation_head):
+                    raise AuthorityError("correction start does not match its unique durable reservation")
+                activation_started = True
             else:
                 raise AuthorityError(f"unknown ledger event at event {number}")
             previous = event["event_sha256"]
@@ -416,7 +513,9 @@ def replay_ledger(path: Path, delegation: dict[str, Any]) -> LedgerState:
     return LedgerState(previous, invocations, cpu, elapsed, repairs, measurements,
                        measurement_started, pending, tuple(activated),
                        frozenset(seen_invocation_ids),
-                       tuple(completed_outcomes.items()))
+                       tuple(completed_outcomes.items()), activation_pending,
+                       activation_reservation_head, activation_cpu, activation_elapsed,
+                       activation_started)
 
 
 def _append_event(path: Path, lock_path: Path, event_body: dict[str, Any]) -> str:
@@ -469,16 +568,23 @@ def reserve_invocation(path: Path, lock_path: Path, delegation: dict[str, Any],
                        boot_id: str, boottime_ns: int) -> str:
     """Durably charge an invocation before launch; failures never refund it."""
     delegation = _validate_delegation(delegation)
-    if boot_id != delegation["deadline_boot_id"] or boottime_ns >= delegation["deadline_boottime_ns"]:
-        raise AuthorityError("delegation deadline is stale or expired")
+    deadline_remaining = (delegation["deadline_boottime_ns"] - boottime_ns) / 1_000_000_000
     slot = _slot_for(delegation, invocation_id)
+    if boot_id != delegation["deadline_boot_id"]:
+        raise AuthorityError("delegation deadline is stale")
     if slot is None:
         raise AuthorityError("invocation ID is not in the protected reviewed plan")
+    if deadline_remaining < float(slot["elapsed_seconds"]) + TERMINATION_MARGIN_SECONDS:
+        raise AuthorityError("absolute delegation deadline cannot fit this reservation and termination margin")
     role = slot["role"]
     cpu_seconds = slot["cpu_seconds"]
     elapsed_seconds = slot["elapsed_seconds"]
     with _ledger_lock(path, lock_path):
         state = replay_ledger(path, delegation)
+        if delegation.get("recovery") and not state.activated_correction_ids:
+            raise AuthorityError("invocations are blocked until the reviewed correction is activated")
+        if state.activation_pending:
+            raise AuthorityError("an interrupted correction activation blocks invocation admission")
         if state.pending is not None:
             raise AuthorityError("an unfinished reservation blocks new work")
         if invocation_id in state.invocation_ids:
@@ -512,6 +618,58 @@ def reserve_invocation(path: Path, lock_path: Path, delegation: dict[str, Any],
             "reserved_at_boottime_ns": boottime_ns, "boot_id": boot_id,
         }
         return _append_locked(path, event)
+
+
+def reserve_correction_activation(path: Path, lock_path: Path,
+                                  delegation: dict[str, Any], *,
+                                  correction_id: str, expected_head: str) -> str:
+    """Durably consume the one protected activation allowance before recovery work."""
+    delegation = _validate_delegation(delegation)
+    recovery = delegation.get("recovery")
+    if not recovery or recovery.get("correction_id") != correction_id:
+        raise AuthorityError("correction is not in the protected recovery binding")
+    _digest(expected_head, "expected authority ledger head")
+    with _ledger_lock(path, lock_path):
+        state = replay_ledger(path, delegation)
+        if state.head != expected_head:
+            raise AuthorityError("correction activation authority-ledger head is stale")
+        if state.activation_pending == correction_id:
+            return state.activation_reservation_head or state.head
+        if state.pending or state.invocations or state.measurement_started or state.activated_correction_ids:
+            raise AuthorityError("correction activation is duplicate or measurements have started")
+        cpu = float(recovery["activation_cpu_seconds"])
+        elapsed = float(recovery["activation_elapsed_seconds"])
+        if (state.cpu_reserved_seconds + cpu > delegation["max_cpu_seconds"]
+                or state.elapsed_reserved_seconds + elapsed > delegation["max_elapsed_seconds"]):
+            raise AuthorityError("correction activation exceeds remaining delegated resources")
+        return _append_locked(path, {
+            "event": "correction_activation_reserved",
+            "delegation_id": delegation["delegation_id"],
+            "delegation_sha256": _delegation_hash(delegation),
+            "correction_id": correction_id,
+            "reserved_cpu_seconds": cpu,
+            "reserved_elapsed_seconds": elapsed,
+            "reserved_at_boottime_ns": time.clock_gettime_ns(time.CLOCK_BOOTTIME),
+        })
+
+
+def mark_correction_activation_started(path: Path, lock_path: Path,
+                                       delegation: dict[str, Any], *,
+                                       correction_id: str) -> str:
+    """Record entry into bounded recovery execution exactly once."""
+    delegation = _validate_delegation(delegation)
+    with _ledger_lock(path, lock_path):
+        state = replay_ledger(path, delegation)
+        if state.activation_pending != correction_id or state.activation_started:
+            raise AuthorityError("correction activation is absent, already started, or consumed")
+        return _append_locked(path, {
+            "event": "correction_activation_started",
+            "delegation_id": delegation["delegation_id"],
+            "delegation_sha256": _delegation_hash(delegation),
+            "correction_id": correction_id,
+            "reservation_head": state.activation_reservation_head,
+            "started_at_boottime_ns": time.clock_gettime_ns(time.CLOCK_BOOTTIME),
+        })
 
 
 def finish_invocation(path: Path, lock_path: Path, delegation: dict[str, Any],
@@ -553,7 +711,11 @@ def activate_correction(path: Path, lock_path: Path, delegation: dict[str, Any],
                         verified_ledger_head: str, failed_receipt_sha256: str,
                         predecessor_outputs_sha256: str,
                         correction_spec_sha256: str, review_events_sha256: str,
-                        review_decision_sha256: str) -> str:
+                        authorization_sha256: str, review_decision_sha256: str,
+                        expected_authority_head: str,
+                        successor_program_dir: str,
+                        activation_cpu_seconds: float,
+                        activation_elapsed_seconds: float) -> str:
     """Record one reviewed correction only before any measurement reservation.
 
     The trusted caller must independently verify each referenced artifact
@@ -567,16 +729,42 @@ def activate_correction(path: Path, lock_path: Path, delegation: dict[str, Any],
     _digest(failed_receipt_sha256, "failed receipt digest")
     _digest(predecessor_outputs_sha256, "predecessor outputs digest")
     _digest(correction_spec_sha256, "correction specification digest")
+    _digest(authorization_sha256, "operator authorization digest")
     _digest(review_events_sha256, "independent review events digest")
     _digest(review_decision_sha256, "independent review decision digest")
+    _digest(expected_authority_head, "expected authority ledger head")
+    for label, value in (("activation CPU", activation_cpu_seconds),
+                         ("activation elapsed", activation_elapsed_seconds)):
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value < float("inf"):
+            raise AuthorityError(f"{label} charge must be finite and nonnegative")
+    if not isinstance(successor_program_dir, str) or not Path(successor_program_dir).is_absolute():
+        raise AuthorityError("activated successor directory must be absolute")
     with _ledger_lock(path, lock_path):
         state = replay_ledger(path, delegation)
-        if state.pending or state.measurement_started or state.activated_correction_ids:
+        if (state.pending or state.invocations or state.measurement_started
+                or state.activated_correction_ids or state.activation_pending != correction_id
+                or not state.activation_started):
             raise AuthorityError("correction is duplicate or measurements have started")
         if current_protocol_sha256 != predecessor_protocol_sha256:
             raise AuthorityError("correction predecessor protocol digest is stale")
-        if state.head != predecessor_ledger_head or state.head != verified_ledger_head:
-            raise AuthorityError("correction predecessor authority-ledger head is stale")
+        if predecessor_ledger_head != verified_ledger_head:
+            raise AuthorityError("correction predecessor canonical ledger head was not independently verified")
+        if state.head != expected_authority_head:
+            raise AuthorityError("correction authority-ledger head is stale")
+        recovery = delegation.get("recovery")
+        if (activation_cpu_seconds > state.activation_reserved_cpu_seconds
+                or activation_elapsed_seconds > state.activation_reserved_elapsed_seconds):
+            raise AuthorityError("correction activation exceeds its durable reservation")
+        if (not recovery or recovery.get("correction_id") != correction_id
+                or recovery.get("predecessor_protocol_sha256") != predecessor_protocol_sha256
+                or recovery.get("predecessor_ledger_head") != predecessor_ledger_head
+                or recovery.get("failed_receipt_sha256") != failed_receipt_sha256
+                or recovery.get("predecessor_outputs_sha256") != predecessor_outputs_sha256
+                or recovery.get("correction_spec_sha256") != correction_spec_sha256
+                or recovery.get("authorization_sha256") != authorization_sha256
+                or recovery.get("review_decision_sha256") != review_decision_sha256
+                or recovery.get("review_events_sha256") != review_events_sha256):
+            raise AuthorityError("correction is stale or differs from the administrator-protected recovery binding")
         if not correction_id:
             raise AuthorityError("correction ID is required")
         return _append_locked(path, {
@@ -586,10 +774,17 @@ def activate_correction(path: Path, lock_path: Path, delegation: dict[str, Any],
             "predecessor_protocol_sha256": predecessor_protocol_sha256,
             "successor_protocol_sha256": successor_protocol_sha256,
             "predecessor_ledger_head": predecessor_ledger_head,
+            "authority_predecessor_head": state.head,
+            "activation_reservation_head": state.activation_reservation_head,
+            "current_protocol_sha256": current_protocol_sha256,
+            "successor_program_dir": successor_program_dir,
             "failed_receipt_sha256": failed_receipt_sha256,
             "predecessor_outputs_sha256": predecessor_outputs_sha256,
             "correction_spec_sha256": correction_spec_sha256,
+            "authorization_sha256": authorization_sha256,
             "review_events_sha256": review_events_sha256,
             "review_decision_sha256": review_decision_sha256,
+            "activation_cpu_seconds": activation_cpu_seconds,
+            "activation_elapsed_seconds": activation_elapsed_seconds,
             "activated_at_boottime_ns": time.clock_gettime_ns(time.CLOCK_BOOTTIME),
         })

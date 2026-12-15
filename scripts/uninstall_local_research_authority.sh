@@ -5,15 +5,17 @@ if [ "$(id -u)" -ne 0 ]; then
     exit 2
 fi
 repo=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
+if [ "$(stat -c %u "$repo")" -ne 0 ] || \
+   find "$repo" -type d -perm /0022 -print -quit | grep -q .; then
+    echo "rollback inputs must come from a root-owned, non-writable reviewed snapshot" >&2
+    exit 2
+fi
 manifest=$repo/scripts/local_authority_install_manifest.sha256
-test -f "$manifest" || { echo "install manifest is missing; refusing rollback" >&2; exit 2; }
+test -f "$manifest" && test ! -L "$manifest" || { echo "install manifest is missing or unsafe; refusing rollback" >&2; exit 2; }
 (cd "$repo" && sha256sum --check --strict "$manifest")
-test -z "$(git -C "$repo" status --porcelain --untracked-files=no)" || {
-    echo "refusing rollback from a modified tracked checkout" >&2; exit 2;
-}
 if [ -L /var/lib/genetik-authority ] || [ ! -d /var/lib/genetik-authority ] || \
    [ "$(stat -c %u /var/lib/genetik-authority)" -ne 0 ] || \
-   [ $(( $(stat -c %a /var/lib/genetik-authority) & 077 )) -ne 0 ]; then
+   find /var/lib/genetik-authority -prune -perm /0077 -print -quit | grep -q .; then
     echo "authority state path is not a protected root-owned directory" >&2
     exit 2
 fi

@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import os
 import ctypes
+import grp
+import pwd
 from pathlib import Path
 import resource
 import selectors
@@ -706,17 +708,36 @@ def run_bounded_process(
     # serializing a relative path would silently change that path's meaning.
     cwd = Path(cwd).resolve()
     limits = dict(limits)
+    authority_mode = os.environ.get("GENETIK_RESEARCH_AUTHORITY_MODE")
     worker_uid_text = os.environ.get("GENETIK_RESEARCH_WORKER_UID")
     worker_gid_text = os.environ.get("GENETIK_RESEARCH_WORKER_GID")
-    if worker_uid_text is not None or worker_gid_text is not None:
-        if os.geteuid() != 0 or worker_uid_text is None or worker_gid_text is None:
+    ledger_root = os.environ.get("GENETIK_RESEARCH_PROCESS_LEDGER_ROOT")
+    # The ledger-root environment variable is also used by ordinary same-UID
+    # research runs. The privileged identity protocol is signaled by its marker
+    # or UID/GID fields, and then all three bindings are mandatory.
+    has_binding = worker_uid_text is not None or worker_gid_text is not None
+    if authority_mode not in {None, "1"}:
+        raise RuntimeError("configured research authority mode is malformed")
+    if authority_mode == "1" or has_binding:
+        if (os.geteuid() != 0 or worker_uid_text is None or worker_gid_text is None
+                or ledger_root is None):
             raise RuntimeError("configured research worker identity is incomplete or caller-controlled")
+        if (not worker_uid_text.isdecimal() or not worker_gid_text.isdecimal()
+                or str(int(worker_uid_text)) != worker_uid_text
+                or str(int(worker_gid_text)) != worker_gid_text):
+            raise RuntimeError("configured research worker identity is malformed")
         try:
             worker_uid, worker_gid = int(worker_uid_text), int(worker_gid_text)
         except ValueError as error:
             raise RuntimeError("configured research worker identity is invalid") from error
-        if worker_uid <= 0 or worker_gid <= 0:
-            raise RuntimeError("configured research worker identity must be non-root")
+        expected = (pwd.getpwnam("genetik-worker").pw_uid,
+                    grp.getgrnam("genetik-worker").gr_gid)
+        if worker_uid <= 0 or worker_gid <= 0 or (worker_uid, worker_gid) != expected:
+            raise RuntimeError("configured research worker identity does not match the restricted account")
+        ledger_path = Path(ledger_root)
+        if (not ledger_path.is_absolute()
+                or str(ledger_path) != str(ledger_path.resolve(strict=False))):
+            raise RuntimeError("configured research process-ledger root is not canonical")
         limits["authority_worker_uid"] = worker_uid
         limits["authority_worker_gid"] = worker_gid
     with _INVOCATION_LOCK:

@@ -14,12 +14,20 @@ case "$submitter" in *[!A-Za-z0-9_.-]*|'') echo "invalid login" >&2; exit 2;; es
 submitter_uid=$(id -u "$submitter")
 [ "$submitter_uid" -gt 0 ] || { echo "root cannot be an authority submitter" >&2; exit 2; }
 repo=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
+if [ "$(stat -c %u "$repo")" -ne 0 ] || \
+   find "$repo" -type d -perm /0022 -print -quit | grep -q .; then
+    echo "installation inputs must come from a root-owned, non-writable reviewed snapshot" >&2
+    exit 2
+fi
 manifest=$repo/scripts/local_authority_install_manifest.sha256
-test -f "$manifest"
+test -f "$manifest" && test ! -L "$manifest"
 (cd "$repo" && sha256sum --check --strict "$manifest")
-test -z "$(git -C "$repo" status --porcelain --untracked-files=no)" || {
-    echo "refusing installation from a modified tracked checkout" >&2; exit 2;
-}
+while IFS=' ' read -r digest relative; do
+    case "$relative" in /*|*../*|../*|..|'') echo "unsafe install manifest path" >&2; exit 2;; esac
+    [ -f "$repo/$relative" ] && [ ! -L "$repo/$relative" ] || {
+        echo "install input is not a regular non-symlink file: $relative" >&2; exit 2;
+    }
+done < "$manifest"
 command -v systemd-analyze >/dev/null
 command -v systemctl >/dev/null
 marker=/var/lib/genetik-authority
@@ -27,13 +35,13 @@ if [ -L "$marker" ] || { [ -e "$marker" ] && [ ! -d "$marker" ]; }; then
     echo "authority state path is not a directory" >&2; exit 2
 fi
 if [ -d "$marker" ] && { [ "$(stat -c %u "$marker")" -ne 0 ] || \
-     [ $(( $(stat -c %a "$marker") & 077 )) -ne 0 ]; }; then
+     find "$marker" -prune -perm /0077 -print -quit | grep -q .; }; then
     echo "existing authority state must be root-owned and private" >&2; exit 2
 fi
 if [ -L /etc/genetik-authority ] || { [ -e /etc/genetik-authority ] && [ ! -d /etc/genetik-authority ]; } || \
    { [ -d /etc/genetik-authority ] && { \
      [ "$(stat -c %u /etc/genetik-authority)" -ne 0 ] || \
-     [ $(( $(stat -c %a /etc/genetik-authority) & 022 )) -ne 0 ]; }; }; then
+     find /etc/genetik-authority -prune -perm /0022 -print -quit | grep -q .; }; }; then
     echo "existing authority configuration is not safely protected" >&2; exit 2
 fi
 for directory in /usr/lib/genetik-authority /usr/lib/genetik-authority/scripts \
@@ -44,6 +52,10 @@ if [ -e "$marker/.installer-created-group" ]; then
     created_group=$(cat "$marker/.installer-created-group")
     created_worker=$(cat "$marker/.installer-created-worker")
     added_submitter=$(cat "$marker/.installer-added-submitter")
+    recorded_submitter=$(cat "$marker/.installer-submitter-login")
+    [ "$recorded_submitter" = "$submitter" ] || {
+        echo "this idempotent installation is bound to another submitter account" >&2; exit 2;
+    }
 else
     created_group=0
     created_worker=0
@@ -97,7 +109,7 @@ if ! getent group genetik-submit >/dev/null; then
     created_group=1
 fi
 if ! id genetik-worker >/dev/null 2>&1; then
-    useradd --system --no-create-home --home-dir /nonexistent \
+    useradd --system --user-group --no-create-home --home-dir /nonexistent \
         --shell /usr/sbin/nologin genetik-worker
     created_worker=1
 fi
@@ -126,14 +138,14 @@ for file in local_research_authority.py local_research_authority_service.py \
             missed_law_continuation.py research_pipeline.py \
             check_local_research_authority.py qualify_installed_local_research_authority.py \
             submit_local_research_invocation.py; do
-    install -o root -g root -m 0644 "$repo/scripts/$file" \
+    install -o root -g root -m 0444 "$repo/scripts/$file" \
         "/usr/lib/genetik-authority/scripts/$file"
 done
-install -o root -g root -m 0644 "$repo/docs/LOCAL_RESEARCH_AUTHORITY.md" \
+install -o root -g root -m 0444 "$repo/docs/LOCAL_RESEARCH_AUTHORITY.md" \
     /usr/share/doc/genetik-authority/LOCAL_RESEARCH_AUTHORITY.md
-install -o root -g root -m 0644 "$repo/scripts/systemd/genetik-research-authority.socket" \
+install -o root -g root -m 0444 "$repo/scripts/systemd/genetik-research-authority.socket" \
     /etc/systemd/system/genetik-research-authority.socket
-install -o root -g root -m 0644 "$repo/scripts/systemd/genetik-research-authority.service" \
+install -o root -g root -m 0444 "$repo/scripts/systemd/genetik-research-authority.service" \
     /etc/systemd/system/genetik-research-authority.service
 
 install -d -o root -g root -m 0750 /etc/genetik-authority

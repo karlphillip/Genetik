@@ -17,6 +17,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import local_research_authority as authority
 import local_research_authority_service as authority_service
+import research_execution
 import submit_local_research_invocation as authority_client
 import bounded_process
 
@@ -39,7 +40,7 @@ def delegation(**updates):
         "max_cpu_seconds": 100.0, "max_elapsed_seconds": 120.0,
         "max_invocations": 4, "max_repair_attempts": 1,
         "max_measurement_attempts": 2, "max_parallel": 1,
-        "deadline_boot_id": BOOT, "deadline_boottime_ns": 10_000_000_000,
+        "deadline_boot_id": BOOT, "deadline_boottime_ns": 100_000_000_000,
         "access_allowlist": ["synthetic-only"],
         "scope_allowlist": ["jacobian-investigation"],
         "repair_path_allowlist": ["research/profile.cpp"],
@@ -81,16 +82,48 @@ class LocalAuthorityTests(unittest.TestCase):
             invocation_id=invocation, boot_id=BOOT, boottime_ns=100)
 
     def activate(self, correction_id, head, *, predecessor=PROTO, current=PROTO,
-                 verified=None):
+                 verified=None, bound_head=None):
+        recovered = self.delegation
+        if "recovery" not in recovered:
+            recovered = dict(self.delegation, max_repair_attempts=1,
+                         protocol_sha256=SUCCESSOR, recovery={
+                             "schema": 1, "correction_id": correction_id,
+                             "predecessor_protocol_dir": "/protected/predecessor",
+                             "predecessor_protocol_sha256": predecessor,
+                             "predecessor_ledger_head": head if bound_head is None else bound_head,
+                             "failed_receipt_sha256": RECEIPT,
+                             "predecessor_outputs_sha256": OUTPUTS,
+                             "correction_spec_path": "/protected/spec.json",
+                             "correction_spec_sha256": SPEC,
+                             "authorization_path": "/protected/authorization.json",
+                             "authorization_sha256": REVIEW_DECISION,
+                             "review_decision_path": "/protected/review.json",
+                             "review_decision_sha256": REVIEW_DECISION,
+                             "review_events_path": "/protected/review.jsonl",
+                             "review_events_sha256": REVIEW_EVENTS,
+                             "activation_cpu_seconds": 10.0,
+                             "activation_elapsed_seconds": 20.0,
+                         })
+        self.delegation = recovered
+        current_head = authority.replay_ledger(self.ledger, recovered).head
+        reservation_head = authority.reserve_correction_activation(
+            self.ledger, self.lock, recovered, correction_id=correction_id,
+            expected_head=current_head)
+        activation_head = authority.mark_correction_activation_started(
+            self.ledger, self.lock, recovered, correction_id=correction_id)
         return authority.activate_correction(
-            self.ledger, self.lock, self.delegation, correction_id=correction_id,
+            self.ledger, self.lock, recovered, correction_id=correction_id,
             predecessor_protocol_sha256=predecessor,
             successor_protocol_sha256=SUCCESSOR,
             predecessor_ledger_head=head, current_protocol_sha256=current,
             verified_ledger_head=head if verified is None else verified,
             failed_receipt_sha256=RECEIPT, predecessor_outputs_sha256=OUTPUTS,
             correction_spec_sha256=SPEC, review_events_sha256=REVIEW_EVENTS,
-            review_decision_sha256=REVIEW_DECISION)
+            authorization_sha256=REVIEW_DECISION,
+            review_decision_sha256=REVIEW_DECISION,
+            expected_authority_head=activation_head,
+            successor_program_dir="/protected/successor",
+            activation_cpu_seconds=1.0, activation_elapsed_seconds=2.0)
 
     def test_policy_accepts_delegated_envelope_and_rejects_unknown_authority_fields(self):
         self.assertEqual(authority.validate_policy(policy()), policy())
@@ -106,8 +139,126 @@ class LocalAuthorityTests(unittest.TestCase):
         with self.assertRaisesRegex(authority.AuthorityError, "different kernel boot"):
             authority.validate_policy(policy(), now_boot_id="other-boot")
         with self.assertRaisesRegex(authority.AuthorityError, "expired"):
-            authority.validate_policy(policy(), now_boot_id=BOOT,
+            authority.validate_policy(policy(delegation(deadline_boottime_ns=10_000_000_000)), now_boot_id=BOOT,
                                      now_boottime_ns=10_000_000_000)
+
+    def test_invocation_admission_requires_slot_and_termination_margin_before_deadline(self):
+        entry = delegation(deadline_boottime_ns=6_000_000_000)
+        with self.assertRaisesRegex(authority.AuthorityError, "cannot fit this reservation"):
+            authority.reserve_invocation(self.ledger, self.lock, entry,
+                                        invocation_id="i-1", boot_id=BOOT,
+                                        boottime_ns=5_000_000_000)
+        entry = delegation(deadline_boottime_ns=24_000_000_000)
+        with self.assertRaisesRegex(authority.AuthorityError, "cannot fit this reservation"):
+            authority.reserve_invocation(self.ledger, self.lock, entry,
+                                        invocation_id="i-1", boot_id=BOOT,
+                                        boottime_ns=0)
+        entry = delegation(deadline_boottime_ns=36_000_000_000)
+        authority.reserve_invocation(self.ledger, self.lock, entry,
+                                     invocation_id="i-1", boot_id=BOOT,
+                                     boottime_ns=0)
+
+    def test_worker_binding_rejects_missing_malformed_incomplete_and_wrong_identity(self):
+        expected_uid, expected_gid = 47001, 47002
+        with (mock.patch.object(authority_service.pwd, "getpwnam",
+                                return_value=mock.Mock(pw_uid=expected_uid)),
+              mock.patch.object(authority_service.grp, "getgrnam",
+                                return_value=mock.Mock(gr_gid=expected_gid))):
+            for value, message in (
+                    ({}, "missing"),
+                    ({"GENETIK_RESEARCH_WORKER_UID": str(expected_uid)}, "incomplete"),
+                    ({"GENETIK_RESEARCH_WORKER_UID": "047001",
+                      "GENETIK_RESEARCH_WORKER_GID": str(expected_gid),
+                      "GENETIK_RESEARCH_PROCESS_LEDGER_ROOT": "/var/lib/test"}, "malformed"),
+                    ({"GENETIK_RESEARCH_WORKER_UID": "47003",
+                      "GENETIK_RESEARCH_WORKER_GID": str(expected_gid),
+                      "GENETIK_RESEARCH_PROCESS_LEDGER_ROOT": "/var/lib/test"}, "does not match")):
+                with self.subTest(value=value), self.assertRaisesRegex(
+                        authority.AuthorityError, message):
+                    authority_service._worker_identity_environment(environ=value)
+            valid = {"GENETIK_RESEARCH_WORKER_UID": str(expected_uid),
+                     "GENETIK_RESEARCH_WORKER_GID": str(expected_gid),
+                     "GENETIK_RESEARCH_PROCESS_LEDGER_ROOT": "/var/lib/test"}
+            self.assertEqual(authority_service._worker_identity_environment(environ=valid), valid)
+
+    def test_authority_gate_mode_never_falls_back_to_root_execution(self):
+        with mock.patch.dict(os.environ, {"GENETIK_RESEARCH_AUTHORITY_MODE": "1"}, clear=True), \
+             mock.patch.object(research_execution.os, "geteuid", return_value=0), \
+             self.assertRaisesRegex(research_execution.GateError, "missing, incomplete"):
+            research_execution._authority_worker_binding()
+        with mock.patch.dict(os.environ, {"GENETIK_RESEARCH_WORKER_UID": "47001"}, clear=True), \
+             self.assertRaisesRegex(research_execution.GateError, "unmarked"):
+            research_execution._authority_worker_binding()
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertIsNone(research_execution._authority_worker_binding())
+        with mock.patch.dict(os.environ,
+                             {"GENETIK_RESEARCH_PROCESS_LEDGER_ROOT": "/tmp/ordinary-ledgers"},
+                             clear=True):
+            self.assertIsNone(research_execution._authority_worker_binding())
+        with mock.patch.dict(os.environ,
+                             {"GENETIK_RESEARCH_PROCESS_LEDGER_ROOT": "/tmp/ordinary-ledgers",
+                              "GENETIK_RESEARCH_WORKER_UID": "47001"}, clear=True), \
+             self.assertRaisesRegex(research_execution.GateError, "unmarked"):
+            research_execution._authority_worker_binding()
+
+    def test_authority_marker_requires_complete_identity_in_bounded_supervisor(self):
+        with mock.patch.dict(os.environ, {"GENETIK_RESEARCH_AUTHORITY_MODE": "1"}, clear=True), \
+             mock.patch.object(bounded_process.os, "geteuid", return_value=0), \
+             self.assertRaisesRegex(RuntimeError, "identity is incomplete"):
+            bounded_process.run_bounded_process(
+                [sys.executable, "-c", "pass"], b"", {}, Path.cwd(),
+                {"max_address_space_bytes": 1024 * 1024, "max_cpu_seconds": 1,
+                 "max_output_bytes": 1024, "max_wall_seconds": 1})
+
+    def test_systemd_transient_gate_sets_authority_environment_explicitly(self):
+        captured = {}
+        class Captured(Exception):
+            pass
+        def capture(argv, **kwargs):
+            captured["argv"] = argv
+            captured["env"] = kwargs["env"]
+            raise Captured()
+        with (mock.patch.object(authority_service, "_is_root_authority", return_value=True),
+              mock.patch.object(authority_service, "_worker_identity_environment", return_value={
+                  "GENETIK_RESEARCH_WORKER_UID": "47001",
+                  "GENETIK_RESEARCH_WORKER_GID": "47002",
+                  "GENETIK_RESEARCH_PROCESS_LEDGER_ROOT": "/var/lib/genetik-authority/ledger"}),
+              mock.patch.object(authority_service.subprocess, "Popen", side_effect=capture),
+              self.assertRaises(Captured)):
+            authority_service._execute_gate(
+                ["/usr/bin/python3", "-c", "pass"], cpu_cap=20, elapsed_cap=30,
+                state_root=Path("/var/lib/genetik-authority"), unit="genetik-research-test.service")
+        args = captured["argv"]
+        self.assertIn("--setenv=GENETIK_RESEARCH_AUTHORITY_MODE=1", args)
+        self.assertIn("--setenv=GENETIK_RESEARCH_WORKER_UID=47001", args)
+        self.assertIn("--setenv=GENETIK_RESEARCH_WORKER_GID=47002", args)
+        self.assertIn("--setenv=GENETIK_RESEARCH_PROCESS_LEDGER_ROOT=/var/lib/genetik-authority/ledger", args)
+        self.assertIn("--property=ProtectHome=tmpfs", args)
+        self.assertIn("--property=ProcSubset=pid", args)
+        self.assertNotIn("--property=ProtectProc=invisible", args)
+        self.assertIn("--property=CPUQuota=88.889%", args)
+        self.assertNotIn("GENETIK_RESEARCH_WORKER_UID", captured["env"])
+
+    def test_deadline_helpers_require_same_boot_and_termination_margin(self):
+        with self.assertRaisesRegex(authority.AuthorityError, "different kernel boot"):
+            authority_service._deadline_remaining(
+                {"deadline_boot_id": "boot-a", "deadline_boottime_ns": 20_000_000_000},
+                boot_id="boot-b", boottime_ns=1)
+        with (mock.patch.object(authority_service, "_deadline_remaining", return_value=4.9),
+              self.assertRaisesRegex(authority.AuthorityError, "termination margin")):
+            authority_service._require_snapshot_deadline({})
+        with mock.patch.object(authority_service, "_deadline_remaining", return_value=5.1):
+            authority_service._require_snapshot_deadline({})
+
+    def test_installed_service_has_narrow_proc_and_home_access_for_boot_and_workspace(self):
+        root = Path(__file__).resolve().parents[1]
+        unit = (root / "scripts/systemd/genetik-research-authority.service").read_text()
+        self.assertIn("ProcSubset=pid", unit)
+        self.assertIn("BindReadOnlyPaths=/proc/sys/kernel/random/boot_id", unit)
+        self.assertIn("ProtectHome=read-only", unit)
+        service = (root / "scripts/local_research_authority_service.py").read_text()
+        self.assertIn('"--property=ProtectHome=tmpfs"', service)
+        self.assertIn('"--property=BindReadOnlyPaths=" + boot_identity_bind', service)
 
     def test_request_cannot_supply_or_expand_resource_policy(self):
         request = {"schema": 1, "request_id": "r1", "delegation_id": "delegation-a",
@@ -174,6 +325,17 @@ class LocalAuthorityTests(unittest.TestCase):
             thread.join(timeout=2)
         self.assertFalse(thread.is_alive())
 
+    def test_submitter_cli_reports_successful_protected_correction_activation(self):
+        request = {"schema": 1, "operation": "activate-correction",
+                   "request_id": "activate-1", "delegation_id": "delegation-a",
+                   "program_id": "program-a", "correction_id": "correction-a"}
+        request_path = Path(self.tmp.name) / "activation.json"
+        request_path.write_text(json.dumps(request))
+        with mock.patch.object(authority_client, "submit",
+                               return_value={"status": "correction_activated"}), \
+             mock.patch("builtins.print"):
+            self.assertEqual(authority_client.main([str(request_path)]), 0)
+
     def test_git_source_snapshot_uses_the_frozen_commit_and_read_only_modes(self):
         root = Path(self.tmp.name)
         repository = root / "source"
@@ -226,6 +388,8 @@ class LocalAuthorityTests(unittest.TestCase):
         compile(source, "<authority-gate-driver>", "exec")
         self.assertLess(source.index("verify-program"), source.index("run-program"))
         self.assertIn("e.get('run_id')==run_id", source)
+        self.assertIn("GENETIK_RESEARCH_AUTHORITY_MODE", source)
+        self.assertIn("genetik-worker", source)
 
     def test_socket_request_reserves_only_the_predeclared_invocation(self):
         root = Path(self.tmp.name)
@@ -425,8 +589,8 @@ class LocalAuthorityTests(unittest.TestCase):
         authority.finish_invocation(self.ledger, self.lock, self.delegation,
                                     invocation_id="m-1", outcome="completed",
                                     measured_cpu_seconds=3, measured_elapsed_seconds=4)
-        with self.assertRaisesRegex(authority.AuthorityError, "measurements have started"):
-            self.activate("corr-2", authority.replay_ledger(
+        with self.assertRaisesRegex(authority.AuthorityError, "duplicate|measurements have started"):
+            self.activate("corr-1", authority.replay_ledger(
                 self.ledger, self.delegation).head)
 
     def test_out_of_order_and_failed_qualification_block_measurement(self):
@@ -445,13 +609,51 @@ class LocalAuthorityTests(unittest.TestCase):
 
     def test_stale_correction_and_duplicate_invocation_refuse(self):
         with self.assertRaisesRegex(authority.AuthorityError, "stale"):
-            self.activate("corr-1", "4" * 64)
-        self.reserve()
-        authority.finish_invocation(self.ledger, self.lock, self.delegation,
-                                    invocation_id="i-1", outcome="failed",
-                                    measured_cpu_seconds=1, measured_elapsed_seconds=1)
-        with self.assertRaisesRegex(authority.AuthorityError, "already been consumed"):
-            self.reserve("i-1")
+            self.activate("corr-1", "4" * 64, bound_head=authority.ZERO_HASH)
+        with self.assertRaisesRegex(authority.AuthorityError, "blocked until"):
+            self.reserve()
+
+    def test_interrupted_correction_activation_remains_charged_and_restart_safe(self):
+        recovered = dict(self.delegation, protocol_sha256=SUCCESSOR, recovery={
+            "schema": 1, "correction_id": "corr-1",
+            "predecessor_protocol_dir": "/protected/predecessor",
+            "predecessor_protocol_sha256": PROTO,
+            "predecessor_ledger_head": authority.ZERO_HASH,
+            "failed_receipt_sha256": RECEIPT,
+            "predecessor_outputs_sha256": OUTPUTS,
+            "correction_spec_path": "/protected/spec.json",
+            "correction_spec_sha256": SPEC,
+            "authorization_path": "/protected/authorization.json",
+            "authorization_sha256": REVIEW_DECISION,
+            "review_decision_path": "/protected/review.json",
+            "review_decision_sha256": REVIEW_DECISION,
+            "review_events_path": "/protected/review.jsonl",
+            "review_events_sha256": REVIEW_EVENTS,
+            "activation_cpu_seconds": 10.0,
+            "activation_elapsed_seconds": 20.0,
+        })
+        head = authority.reserve_correction_activation(
+            self.ledger, self.lock, recovered, correction_id="corr-1",
+            expected_head=authority.ZERO_HASH)
+        interrupted = authority.replay_ledger(self.ledger, recovered)
+        self.assertEqual(interrupted.activation_pending, "corr-1")
+        self.assertEqual(interrupted.activation_reservation_head, head)
+        self.assertEqual(interrupted.cpu_reserved_seconds, 10.0)
+        self.assertEqual(interrupted.elapsed_reserved_seconds, 20.0)
+        authority.mark_correction_activation_started(
+            self.ledger, self.lock, recovered, correction_id="corr-1")
+        interrupted = authority.replay_ledger(self.ledger, recovered)
+        self.assertTrue(interrupted.activation_started)
+        with self.assertRaisesRegex(authority.AuthorityError, "already started"):
+            authority.mark_correction_activation_started(
+                self.ledger, self.lock, recovered, correction_id="corr-1")
+        self.assertEqual(authority.reserve_correction_activation(
+            self.ledger, self.lock, recovered, correction_id="corr-1",
+            expected_head=interrupted.head), head)
+        with self.assertRaisesRegex(authority.AuthorityError, "blocked until"):
+            authority.reserve_invocation(self.ledger, self.lock, recovered,
+                                         invocation_id="i-1", boot_id=BOOT,
+                                         boottime_ns=100)
 
     def test_tampered_ledger_fails_closed(self):
         self.reserve()

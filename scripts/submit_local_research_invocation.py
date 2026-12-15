@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Submit one predeclared invocation to the local research authority."""
+"""Submit one fixed invocation or protected correction activation request."""
 
 from __future__ import annotations
 
@@ -54,12 +54,18 @@ def main(argv: list[str] | None = None) -> int:
         print("usage: submit_local_research_invocation.py REQUEST.json", file=sys.stderr)
         return 2
     try:
+        request = json.loads(Path(args[0]).read_bytes())
+        if not isinstance(request, dict):
+            raise ValueError("request must be a JSON object")
         result = submit(Path(args[0]))
     except (OSError, ValueError, json.JSONDecodeError, socket.timeout) as error:
         print(f"local research request failed: {error}", file=sys.stderr)
         return 1
     print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
-    return 0 if result.get("outcome") == "completed" else 1
+    successful = (result.get("status") == "correction_activated"
+                  if request.get("operation") == "activate-correction"
+                  else result.get("outcome") == "completed")
+    return 0 if successful else 1
 
 
 if __name__ == "__main__":

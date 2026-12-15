@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import json
 import os
+import grp
+import pwd
 import selectors
 import shutil
 import signal
@@ -18,6 +20,7 @@ from pathlib import PurePosixPath
 from typing import Any, Callable
 
 import local_research_authority as authority
+import research_execution
 
 
 POLICY_PATH = Path("/etc/genetik-authority/policy.json")
@@ -29,6 +32,7 @@ SYSTEMD_RUN = "/usr/bin/systemd-run"
 SYSTEMCTL = "/usr/bin/systemctl"
 WORKER_USER = "genetik-worker"
 MAX_CANONICAL_LEDGER_BYTES = 16 * 1024 * 1024
+TERMINATION_MARGIN_SECONDS = authority.TERMINATION_MARGIN_SECONDS
 
 
 def _is_root_authority() -> bool:
@@ -82,6 +86,68 @@ def _read_cgroup_cpu_usec() -> int:
         raise authority.AuthorityError(f"cannot read systemd cgroup CPU accounting: {exc}") from exc
 
 
+def _worker_identity_environment(*, user: str = WORKER_USER,
+                                 ledger_root: Path | None = None,
+                                 environ: dict[str, str] | None = None) -> dict[str, str]:
+    """Return the complete, verified identity handoff for a transient service.
+
+    systemd-run's client environment is not an authorization channel for a
+    system service. These values must be explicitly installed as unit
+    Environment properties and revalidated by the research gate.
+    """
+    if environ is not None:
+        uid_text = environ.get("GENETIK_RESEARCH_WORKER_UID")
+        gid_text = environ.get("GENETIK_RESEARCH_WORKER_GID")
+        ledger_text = environ.get("GENETIK_RESEARCH_PROCESS_LEDGER_ROOT")
+        if uid_text is None and gid_text is None and ledger_text is None:
+            raise authority.AuthorityError("authority worker identity binding is missing")
+        if uid_text is None or gid_text is None or ledger_text is None:
+            raise authority.AuthorityError("authority worker identity binding is incomplete")
+        if (not uid_text.isdecimal() or not gid_text.isdecimal()
+                or str(int(uid_text)) != uid_text or str(int(gid_text)) != gid_text):
+            raise authority.AuthorityError("authority worker identity binding is malformed")
+        uid, gid = int(uid_text), int(gid_text)
+        expected = pwd.getpwnam(user)
+        expected_gid = grp.getgrnam(user).gr_gid
+        if uid <= 0 or gid <= 0 or uid != expected.pw_uid or gid != expected_gid:
+            raise authority.AuthorityError("authority worker identity binding does not match the restricted worker")
+        path = Path(ledger_text)
+        if not path.is_absolute() or path != path.resolve(strict=False):
+            raise authority.AuthorityError("authority process-ledger root must be a canonical absolute path")
+        return {"GENETIK_RESEARCH_WORKER_UID": uid_text,
+                "GENETIK_RESEARCH_WORKER_GID": gid_text,
+                "GENETIK_RESEARCH_PROCESS_LEDGER_ROOT": str(path)}
+
+    worker = pwd.getpwnam(user)
+    group = grp.getgrnam(user)
+    if worker.pw_uid <= 0 or group.gr_gid <= 0:
+        raise authority.AuthorityError("configured authority worker must have non-root UID and GID")
+    if ledger_root is None or not ledger_root.is_absolute():
+        raise authority.AuthorityError("authority process-ledger root must be an absolute path")
+    return {"GENETIK_RESEARCH_WORKER_UID": str(worker.pw_uid),
+            "GENETIK_RESEARCH_WORKER_GID": str(group.gr_gid),
+            "GENETIK_RESEARCH_PROCESS_LEDGER_ROOT": str(ledger_root)}
+
+
+def _deadline_remaining(delegation: dict[str, Any], *, boot_id: str | None = None,
+                        boottime_ns: int | None = None) -> float:
+    current_boot = boot_id or Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+    current_time = (time.clock_gettime_ns(time.CLOCK_BOOTTIME)
+                    if boottime_ns is None else boottime_ns)
+    if current_boot != delegation["deadline_boot_id"]:
+        raise authority.AuthorityError("absolute delegation deadline belongs to a different kernel boot")
+    remaining = (int(delegation["deadline_boottime_ns"]) - current_time) / 1_000_000_000
+    if remaining <= 0:
+        raise authority.AuthorityError("absolute delegation deadline has expired")
+    return remaining
+
+
+def _require_snapshot_deadline(delegation: dict[str, Any]) -> None:
+    if _deadline_remaining(delegation) <= TERMINATION_MARGIN_SECONDS:
+        raise authority.AuthorityError(
+            "absolute delegation deadline leaves no termination margin during input preparation")
+
+
 def _protocol_contains_run(program_dir: Path, run_id: str) -> bool:
     package = json.loads((program_dir / "program.json").read_text())
     phase_plan = package.get("phase_plan")
@@ -118,7 +184,8 @@ def _run_id_already_reserved(program_dir: Path, run_id: str) -> bool:
 
 
 def _snapshot_source_tree(package: dict[str, Any], snapshot_root: Path,
-                          path_allowlist: list[str]) -> list[str]:
+                          path_allowlist: list[str],
+                          deadline: dict[str, Any] | None = None) -> list[str]:
     """Materialize the exact Git tree named by source_commit, without hooks."""
     source_files = [item for item in package.get("artifacts", [])
                     if isinstance(item, dict) and item.get("role") == "source"]
@@ -137,6 +204,8 @@ def _snapshot_source_tree(package: dict[str, Any], snapshot_root: Path,
         raise authority.AuthorityError("source artifacts require a full frozen source_commit")
     roots: set[Path] = set()
     for item in source_files:
+        if deadline is not None:
+            _require_snapshot_deadline(deadline)
         path = Path(item["path"]).resolve(strict=True)
         result = subprocess.run(["/usr/bin/git", "-c", "core.hooksPath=/dev/null",
                                  "-C", str(path.parent), "rev-parse", "--show-toplevel"],
@@ -159,16 +228,23 @@ def _snapshot_source_tree(package: dict[str, Any], snapshot_root: Path,
     if tree_digest.returncode != 0 or len(tree_digest.stdout.strip()) not in {40, 64}:
         raise authority.AuthorityError("frozen source commit is absent from the source repository")
     archive_paths = [":(literal)" + entry for entry in path_allowlist]
+    archive_timeout = 30
+    if deadline is not None:
+        _require_snapshot_deadline(deadline)
+        archive_timeout = min(archive_timeout, max(1, int(
+            _deadline_remaining(deadline) - TERMINATION_MARGIN_SECONDS)))
     archive = subprocess.run(["/usr/bin/git", "-C", str(root), "-c", "core.hooksPath=/dev/null",
                               "archive", "--format=tar", commit, "--", *archive_paths],
                             stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                            stderr=subprocess.PIPE, timeout=30, check=False,
+                            stderr=subprocess.PIPE, timeout=archive_timeout, check=False,
                             env={"PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C"})
     if archive.returncode != 0:
         raise authority.AuthorityError("cannot archive the frozen source commit")
     try:
         with tarfile.open(fileobj=__import__("io").BytesIO(archive.stdout), mode="r:") as tar:
             for member in tar:
+                if deadline is not None:
+                    _require_snapshot_deadline(deadline)
                 path = PurePosixPath(member.name)
                 if path.is_absolute() or ".." in path.parts or member.issym() or member.islnk() or not (member.isfile() or member.isdir()):
                     raise authority.AuthorityError("frozen Git source tree contains an unsupported entry")
@@ -216,7 +292,8 @@ def _snapshot_source_tree(package: dict[str, Any], snapshot_root: Path,
 
 def _snapshot_protocol(program_dir: Path, state_root: Path,
                        protocol_sha256: str, delegation_sha256: str,
-                       source_path_allowlist: list[str]
+                       source_path_allowlist: list[str],
+                       deadline: dict[str, Any] | None = None
                        ) -> tuple[Path, list[str], Path, list[Path]]:
     """Copy the frozen package and every declared file into protected state.
 
@@ -244,6 +321,8 @@ def _snapshot_protocol(program_dir: Path, state_root: Path,
         raise authority.AuthorityError("frozen program JSON is invalid") from exc
     if authority.sha256_bytes(package_bytes) != protocol_sha256:
         raise authority.AuthorityError("frozen program differs from delegated protocol digest")
+    if deadline is not None:
+        _require_snapshot_deadline(deadline)
 
     snapshot_root = state_root / "snapshots" / protocol_sha256 / delegation_sha256
     snapshot_program = snapshot_root / "program"
@@ -267,6 +346,8 @@ def _snapshot_protocol(program_dir: Path, state_root: Path,
             if source_runs.is_symlink() or not source_runs.is_dir():
                 raise authority.AuthorityError("frozen run evidence path must be a real directory")
             for run in package.get("runs", []):
+                if deadline is not None:
+                    _require_snapshot_deadline(deadline)
                 run_id = run.get("run_id") if isinstance(run, dict) else None
                 if not isinstance(run_id, str) or not run_id or "/" in run_id or run_id in {".", ".."}:
                     raise authority.AuthorityError("frozen protocol has an unsafe run identifier")
@@ -276,6 +357,8 @@ def _snapshot_protocol(program_dir: Path, state_root: Path,
                 if source_run.is_symlink() or not source_run.is_dir():
                     raise authority.AuthorityError("frozen run evidence contains an unsupported entry")
                 for item in source_run.rglob("*"):
+                    if deadline is not None:
+                        _require_snapshot_deadline(deadline)
                     if item.is_symlink() or not (item.is_file() or item.is_dir()):
                         raise authority.AuthorityError("frozen run evidence contains a symlink or special file")
                 destination_run = snapshot_program / "runs" / run_id
@@ -301,9 +384,11 @@ def _snapshot_protocol(program_dir: Path, state_root: Path,
     # Mount the allowlisted repository subset first. Individual pinned files
     # below it are then restored at their original paths in the unit namespace.
     readonly_binds.extend(_snapshot_source_tree(
-        package, snapshot_root, source_path_allowlist))
+        package, snapshot_root, source_path_allowlist, deadline))
     ids: set[str] = set()
     for artifact in artifacts:
+        if deadline is not None:
+            _require_snapshot_deadline(deadline)
         if not isinstance(artifact, dict) or not {
                 "id", "path", "sha256", "role"}.issubset(artifact):
             raise authority.AuthorityError("frozen artifact record is incomplete")
@@ -413,10 +498,102 @@ def _unit_id(delegation: dict[str, Any], invocation_id: str) -> str:
     return "genetik-research-" + authority.sha256_bytes(seed)[:20] + ".service"
 
 
+def _authority_events(ledger: Path, delegation: dict[str, Any]) -> tuple[authority.LedgerState, list[dict[str, Any]]]:
+    state = authority.replay_ledger(ledger, delegation)
+    if not ledger.exists():
+        return state, []
+    try:
+        events = [json.loads(line) for line in ledger.read_bytes().splitlines()]
+    except (OSError, json.JSONDecodeError) as exc:
+        raise authority.AuthorityError("authority recovery ledger cannot be read") from exc
+    return state, events
+
+
+def _active_successor_directory(delegation: dict[str, Any], state_root: Path,
+                                ledger: Path) -> Path | None:
+    recovery = delegation.get("recovery")
+    if recovery is None:
+        return None
+    _state, events = _authority_events(ledger, delegation)
+    activated = [event for event in events if event.get("event") == "correction_activated"
+                 and event.get("correction_id") == recovery["correction_id"]]
+    if len(activated) != 1:
+        raise authority.AuthorityError("reviewed correction has not been activated by the protected authority")
+    event = activated[0]
+    destination = state_root / "successors" / delegation["program_id"] / delegation["protocol_sha256"]
+    if (event.get("successor_protocol_sha256") != delegation["protocol_sha256"]
+            or event.get("successor_program_dir") != str(destination)
+            or _protocol_digest(destination) != delegation["protocol_sha256"]):
+        raise authority.AuthorityError("protected correction successor package is missing or changed")
+    return destination
+
+
+def _verified_capture_digest(source_protocol_dir: Path, snapshot_protocol_dir: Path,
+                             ledger_dir: Path, successor_directory: Path,
+                             successor_sha256: str) -> tuple[str, str, str]:
+    """Return verified failed-receipt, capture-set, and canonical-ledger identities."""
+    predecessor_sha = authority.sha256_bytes((snapshot_protocol_dir / "program.json").read_bytes())
+    events = research_execution._read_process_ledger_events(ledger_dir)
+    state = json.loads((ledger_dir / "process-budget.json").read_bytes())
+    successor_record = ledger_dir / "protocol-successor.json"
+    if successor_record.exists():
+        activation = json.loads(successor_record.read_bytes())
+        successor, config, digest = research_execution.read_frozen_program(
+            successor_directory, require_active=False)
+        if digest != successor_sha256:
+            raise authority.AuthorityError("recovery ledger names a different successor protocol")
+        config["ledger_dir"] = ledger_dir
+        research_execution._check_smoke_correction_package(
+            successor_directory, config, digest, activation, events)
+        predecessor_events = events[:activation["event_index"]]
+        predecessor_head = activation["predecessor_ledger_head"]
+        if not predecessor_events or predecessor_events[-1]["event_sha256"] != predecessor_head:
+            raise authority.AuthorityError("interrupted correction lost its exact predecessor ledger prefix")
+    else:
+        verification = research_execution.verify_program(
+            snapshot_protocol_dir, ledger_snapshot=ledger_dir,
+            path_remap=(source_protocol_dir, snapshot_protocol_dir))
+        if verification.get("status") != "valid":
+            raise authority.AuthorityError("predecessor bounded-program receipts and captured outputs are not valid")
+        predecessor_events = events
+        predecessor_head = events[-1]["event_sha256"] if events else authority.ZERO_HASH
+    if (not events or events[-1]["event_sha256"] != state.get("ledger_head")):
+        raise authority.AuthorityError("predecessor canonical ledger head does not reconcile")
+    completed = [event for event in predecessor_events if event.get("event") == "completed"
+                 and event.get("protocol_sha256") == predecessor_sha]
+    failures = [event for event in completed if event.get("status") not in {"completed", "success"}]
+    if len(failures) != 1:
+        raise authority.AuthorityError("recovery requires exactly one verified failed premeasurement receipt")
+    capture_rows = []
+    for event in completed:
+        run_dir = snapshot_protocol_dir / "runs" / event["run_id"]
+        receipt = json.loads((run_dir / "receipt.json").read_bytes())
+        for name in ("receipt.json", "stdout.bin", "stderr.bin"):
+            path = run_dir / name
+            capture_rows.append({"run_id": event["run_id"], "kind": name,
+                                 "sha256": authority.sha256_bytes(path.read_bytes())})
+        for slot, output in sorted(receipt.get("output_slots", {}).items()):
+            capture_rows.append({"run_id": event["run_id"], "kind": "output-slot",
+                                 "slot": slot, "sha256": output["sha256"]})
+    return (failures[0]["receipt_sha256"],
+            authority.sha256_bytes(authority.canonical_json(capture_rows)),
+            predecessor_head)
+
+
 def _gate_driver() -> str:
     """Fixed root-owned wrapper: verify prior evidence, then run one new ID."""
     return (
-        "import json,pathlib,subprocess,sys; gate,directory,run_id=sys.argv[1:]; "
+        "import grp,json,os,pathlib,pwd,subprocess,sys; gate,directory,run_id=sys.argv[1:]; "
+        "uid=os.environ.get('GENETIK_RESEARCH_WORKER_UID'); "
+        "gid=os.environ.get('GENETIK_RESEARCH_WORKER_GID'); "
+        "ledger_root=os.environ.get('GENETIK_RESEARCH_PROCESS_LEDGER_ROOT'); "
+        "sys.exit(125) if os.environ.get('GENETIK_RESEARCH_AUTHORITY_MODE')!='1' or uid is None or gid is None or ledger_root is None else None; "
+        "expected_uid=pwd.getpwnam('genetik-worker').pw_uid; "
+        "expected_gid=grp.getgrnam('genetik-worker').gr_gid; "
+        "sys.exit(125) if not uid.isdecimal() or not gid.isdecimal() or str(int(uid))!=uid or str(int(gid))!=gid or (int(uid),int(gid))!=(expected_uid,expected_gid) or int(uid)==0 else None; "
+        "package=json.loads((pathlib.Path(directory)/'program.json').read_bytes()); "
+        "expected_root=str(pathlib.Path(package['program_budget']['ledger_dir']).parent); "
+        "sys.exit(125) if not pathlib.Path(ledger_root).is_absolute() or str(pathlib.Path(ledger_root))!=expected_root else None; "
         "base=[sys.executable,'-B',gate]; "
         "verify=subprocess.run(base+['verify-program','--protocol-dir',directory],"
         "stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True); "
@@ -424,7 +601,6 @@ def _gate_driver() -> str:
         "sys.exit(verify.returncode or 125) if verify.returncode else None; "
         "summary=json.loads(verify.stdout); "
         "sys.exit(125) if summary.get('status')!='valid' else None; "
-        "package=json.loads((pathlib.Path(directory)/'program.json').read_bytes()); "
         "ledger=pathlib.Path(package['program_budget']['ledger_dir'])/'process-events.jsonl'; "
         "events=[json.loads(line) for line in ledger.read_bytes().splitlines()] if ledger.exists() else []; "
         "sys.exit(125) if any(e.get('run_id')==run_id and e.get('event')=='reserved' for e in events) else None; "
@@ -508,6 +684,214 @@ def _recover_interrupted_reservation(ledger: Path, lock: Path,
     return state.pending
 
 
+def _verified_completed_correction(destination: Path, ledger_dir: Path,
+                                   expected_protocol_sha256: str) -> str:
+    """Recover a committed gate migration without rerunning its consumed allowance."""
+    record_path = ledger_dir / "protocol-successor.json"
+    if not record_path.is_file() or record_path.is_symlink():
+        raise authority.AuthorityError(
+            "interrupted correction has no committed successor; its reservation remains charged and replay is refused")
+    try:
+        event = json.loads(record_path.read_bytes())
+        successor, digest = research_execution._read_frozen_program_unchecked(destination)
+        config = research_execution._validate_bounded_program(successor)
+        config["ledger_dir"] = ledger_dir
+        events = research_execution._read_process_ledger_events(ledger_dir)
+        research_execution._check_smoke_correction_package(destination, config, digest, event, events)
+    except Exception as exc:
+        raise authority.AuthorityError(
+            "interrupted correction successor does not pass exact gate replay verification") from exc
+    if digest != expected_protocol_sha256:
+        raise authority.AuthorityError("interrupted correction committed an unexpected successor")
+    return digest
+
+
+def activate_reviewed_correction(request: dict[str, Any], policy: dict[str, Any], *,
+                                 state_root: Path = STATE_ROOT,
+                                 cpu_reader: Callable[[], int] = _read_cgroup_cpu_usec) -> dict[str, Any]:
+    """Activate only the correction bundle fixed by the protected delegation."""
+    fields = {"schema", "operation", "request_id", "delegation_id", "program_id", "correction_id"}
+    if not isinstance(request, dict) or set(request) != fields or request.get("schema") != 1 \
+            or request.get("operation") != "activate-correction":
+        raise authority.AuthorityError("correction activation request has unknown or missing fields")
+    if any(not isinstance(request.get(key), str) or not request[key]
+           for key in ("request_id", "delegation_id", "program_id", "correction_id")):
+        raise authority.AuthorityError("correction activation request identity is incomplete")
+    delegation = next((entry for entry in policy["delegations"]
+                       if entry["delegation_id"] == request["delegation_id"]), None)
+    if delegation is None or delegation["program_id"] != request["program_id"]:
+        raise authority.AuthorityError("correction request does not match an installed delegation")
+    recovery = delegation.get("recovery")
+    if recovery is None or request["correction_id"] != recovery["correction_id"]:
+        raise authority.AuthorityError("correction is not explicitly bound by the protected delegation")
+    deadline_remaining = _deadline_remaining(delegation)
+    if deadline_remaining < float(delegation["max_elapsed_seconds"]) + TERMINATION_MARGIN_SECONDS:
+        raise authority.AuthorityError("absolute deadline cannot accommodate the full delegated correction plan")
+    for path_field, digest_field in (
+            ("correction_spec_path", "correction_spec_sha256"),
+            ("authorization_path", "authorization_sha256"),
+            ("review_decision_path", "review_decision_sha256"),
+            ("review_events_path", "review_events_sha256")):
+        path = Path(recovery[path_field])
+        authority.require_protected_file(path)
+        if authority.sha256_bytes(path.read_bytes()) != recovery[digest_field]:
+            raise authority.AuthorityError(f"protected correction input changed: {path_field}")
+    review = json.loads(Path(recovery["review_decision_path"]).read_bytes())
+    if (review.get("decision") != "ready" or review.get("inspected") is not True
+            or review.get("candidate_protocol_sha256") != delegation["protocol_sha256"]
+            or review.get("correction_spec_sha256") != recovery["correction_spec_sha256"]
+            or review.get("review_log_sha256") != recovery["review_events_sha256"]):
+        raise authority.AuthorityError("independent review does not qualify the exact delegated successor")
+    gate_path = Path(delegation["gate_path"])
+    authority.require_protected_file(gate_path)
+    if authority.sha256_bytes(gate_path.read_bytes()) != delegation["gate_sha256"]:
+        raise authority.AuthorityError("installed research gate differs from the protected recovery delegation")
+
+    ledger_dir = state_root / "accounting" / delegation["program_id"]
+    ledger = ledger_dir / "events.jsonl"
+    lock = ledger_dir / "events.lock"
+    ledger_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+    state, _events = _authority_events(ledger, delegation)
+    if state.pending or state.invocations or state.measurement_started or state.activated_correction_ids:
+        raise authority.AuthorityError("correction activation is stale, duplicate, or already consuming resources")
+    resuming_activation = state.activation_pending == recovery["correction_id"]
+    activation_already_started = state.activation_started
+    if activation_already_started and not resuming_activation:
+        raise authority.AuthorityError("correction activation start has no matching durable reservation")
+    activation_started = time.monotonic()
+    activation_started_cpu = cpu_reader()
+    authority.reserve_correction_activation(
+        ledger, lock, delegation, correction_id=recovery["correction_id"],
+        expected_head=state.head)
+    if activation_already_started:
+        authority_activation_head = state.head
+    else:
+        authority_activation_head = authority.mark_correction_activation_started(
+            ledger, lock, delegation, correction_id=recovery["correction_id"])
+
+    predecessor_dir = Path(recovery["predecessor_protocol_dir"])
+    successor_source = Path(delegation["protocol_dir"])
+    if _protocol_digest(predecessor_dir) != recovery["predecessor_protocol_sha256"]:
+        raise authority.AuthorityError("protected correction predecessor protocol digest differs")
+    if _protocol_digest(successor_source) != delegation["protocol_sha256"]:
+        raise authority.AuthorityError("delegated successor protocol digest differs")
+    predecessor_package = json.loads((predecessor_dir / "program.json").read_bytes())
+    program_ledger = Path(predecessor_package["program_budget"]["ledger_dir"])
+    source_lock_path = program_ledger / "process-budget.lock"
+    if not source_lock_path.is_file() or source_lock_path.is_symlink():
+        raise authority.AuthorityError("predecessor canonical ledger lock is missing")
+    source_lock = source_lock_path.open("rb")
+    fcntl.flock(source_lock, fcntl.LOCK_SH)
+    started = activation_started
+    started_cpu = activation_started_cpu
+    destination = state_root / "successors" / delegation["program_id"] / delegation["protocol_sha256"]
+    try:
+        # Snapshot both protocol generations and all their declared artifacts,
+        # then verify receipt/capture bytes from the snapshots against an exact
+        # byte-for-byte copy of the historical process ledger.
+        pred_snapshot, _pred_binds, protected_ledger, _pred_writes = _snapshot_protocol(
+            predecessor_dir, state_root, recovery["predecessor_protocol_sha256"],
+            authority.sha256_bytes(authority.canonical_json(delegation)),
+            delegation["source_path_allowlist"], delegation)
+        successor_snapshot, _successor_binds, successor_ledger, _successor_writes = _snapshot_protocol(
+            successor_source, state_root, delegation["protocol_sha256"],
+            authority.sha256_bytes(authority.canonical_json(delegation)),
+            delegation["source_path_allowlist"], delegation)
+        if protected_ledger != successor_ledger:
+            raise authority.AuthorityError("predecessor and successor do not share the canonical ledger identity")
+        destination.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        receipt_sha, outputs_sha, predecessor_head = _verified_capture_digest(
+            predecessor_dir, pred_snapshot, protected_ledger, destination,
+            delegation["protocol_sha256"])
+        if (receipt_sha != recovery["failed_receipt_sha256"]
+                or outputs_sha != recovery["predecessor_outputs_sha256"]
+                or predecessor_head != recovery["predecessor_ledger_head"]):
+            raise authority.AuthorityError("predecessor receipt, captured outputs, or ledger head differs from review")
+        writable_paths = {str(path) for path in (*_pred_writes, *_successor_writes,
+                                                  pred_snapshot, successor_snapshot,
+                                                  protected_ledger, destination.parent)}
+        bind_readonly: set[str] = {"/proc/sys/kernel/random/boot_id"}
+        bind_writable: set[str] = set()
+        for binding in (*_pred_binds, *_successor_binds):
+            if binding.startswith("--property=BindReadOnlyPaths="):
+                bind_readonly.update(binding.split("=", 1)[1].split())
+            elif binding.startswith("--property=BindPaths="):
+                bind_writable.update(binding.split("=", 1)[1].split())
+        unit_properties = ["--property=ReadWritePaths=" + " ".join(sorted(writable_paths))]
+        if bind_readonly:
+            unit_properties.append("--property=BindReadOnlyPaths=" + " ".join(sorted(bind_readonly)))
+        if bind_writable:
+            unit_properties.append("--property=BindPaths=" + " ".join(sorted(bind_writable)))
+        command = [SYSTEMD_RUNNER, "-B", str(gate_path), "continue-premeasurement-correction",
+                   "--predecessor-dir", str(pred_snapshot), "--protocol",
+                   str(successor_snapshot / "program.json"), "--destination", str(destination),
+                   "--correction-spec", recovery["correction_spec_path"], "--authorization",
+                   recovery["authorization_path"], "--review-decision",
+                   recovery["review_decision_path"], "--ledger-snapshot", str(protected_ledger),
+                   "--evidence-source-dir", str(predecessor_dir), "--review-log",
+                   recovery["review_events_path"]]
+        unit = _unit_id(delegation, "correction-" + recovery["correction_id"])
+        if activation_already_started:
+            # A crash after the gate atomically committed the successor but
+            # before the authority appended its completion is recoverable by
+            # verifying that commit. Never rerun a possibly charged build.
+            activated = _verified_completed_correction(
+                destination, protected_ledger, delegation["protocol_sha256"])
+            activation_cpu = 0.0
+            activation_elapsed = min(float(recovery["activation_elapsed_seconds"]),
+                                     time.monotonic() - started)
+            authority_activation_head = state.head
+        else:
+            execution = _execute_gate(
+                command, cpu_cap=float(recovery["activation_cpu_seconds"]),
+                elapsed_cap=float(recovery["activation_elapsed_seconds"]),
+                cpu_reader=cpu_reader, state_root=state_root, unit_properties=unit_properties,
+                process_ledger_root=state_root / "process-ledgers", unit=unit,
+                deadline_boottime_ns=delegation["deadline_boottime_ns"],
+                deadline_boot_id=delegation["deadline_boot_id"],
+                invocation_start_wall=started, invocation_start_cpu_usec=started_cpu)
+            if execution["reason"] is not None or execution["returncode"] != 0:
+                raise authority.AuthorityError(
+                    f"bounded correction activation failed: {execution['reason'] or execution['returncode']}")
+            activated = execution["output"].decode("utf-8", errors="replace").strip().splitlines()[-1]
+            activation_cpu = execution["cpu_seconds"]
+            activation_elapsed = execution["elapsed_seconds"]
+        if activated != delegation["protocol_sha256"]:
+            raise authority.AuthorityError("research gate activated an unexpected successor protocol")
+        authority.activate_correction(
+            ledger, lock, delegation,
+            correction_id=recovery["correction_id"],
+            predecessor_protocol_sha256=recovery["predecessor_protocol_sha256"],
+            successor_protocol_sha256=delegation["protocol_sha256"],
+            predecessor_ledger_head=recovery["predecessor_ledger_head"],
+            current_protocol_sha256=recovery["predecessor_protocol_sha256"],
+            verified_ledger_head=predecessor_head,
+            failed_receipt_sha256=receipt_sha,
+            predecessor_outputs_sha256=outputs_sha,
+            correction_spec_sha256=recovery["correction_spec_sha256"],
+            review_events_sha256=recovery["review_events_sha256"],
+            authorization_sha256=recovery["authorization_sha256"],
+            review_decision_sha256=recovery["review_decision_sha256"],
+            expected_authority_head=authority_activation_head,
+            successor_program_dir=str(destination),
+            activation_cpu_seconds=activation_cpu,
+            activation_elapsed_seconds=activation_elapsed)
+        return {"schema": 1, "status": "correction_activated",
+                "program_id": delegation["program_id"],
+                "correction_id": recovery["correction_id"],
+                "protocol_sha256": activated,
+                "successor_program_dir": str(destination),
+                "predecessor_ledger_head": predecessor_head,
+                "historical_receipt_sha256": receipt_sha,
+                "historical_outputs_sha256": outputs_sha,
+                "activation_cpu_seconds": activation_cpu,
+                "activation_elapsed_seconds": activation_elapsed,
+                "remaining_invocations": len(delegation["run_plan"]),
+                "scientific_invocations_started": 0}
+    finally:
+        source_lock.close()
+
+
 def _execute_gate(command: list[str], *, cpu_cap: float, elapsed_cap: float,
                   cpu_reader: Callable[[], int] = _read_cgroup_cpu_usec,
                   state_root: Path = STATE_ROOT,
@@ -516,6 +900,8 @@ def _execute_gate(command: list[str], *, cpu_cap: float, elapsed_cap: float,
                   unit_properties: list[str] | None = None,
                   process_ledger_root: Path | None = None,
                   unit: str | None = None,
+                  deadline_boottime_ns: int | None = None,
+                  deadline_boot_id: str | None = None,
                   invocation_start_wall: float | None = None,
                   invocation_start_cpu_usec: int | None = None) -> dict[str, Any]:
     if not unit_runner:
@@ -529,27 +915,53 @@ def _execute_gate(command: list[str], *, cpu_cap: float, elapsed_cap: float,
     # The paired quota and runtime ceiling provide an independent conservative
     # upper bound if this authority process itself is interrupted. Live CPU
     # monitoring below terminates earlier at the exact reserved ceiling.
-    requested_quota = 95.0 * cpu_cap / elapsed_cap
-    if requested_quota < 1.0:
+    elapsed_before_worker = (max(0.0, time.monotonic() - invocation_start_wall)
+                             if invocation_start_wall is not None else 0.0)
+    safe_runtime = max(0.0, (elapsed_cap - elapsed_before_worker) * 0.90)
+    deadline_backstop = False
+    if deadline_boottime_ns is not None:
+        if not deadline_boot_id:
+            raise authority.AuthorityError("absolute deadline boot identity is required")
+        remaining_to_deadline = _deadline_remaining(
+            {"deadline_boot_id": deadline_boot_id,
+             "deadline_boottime_ns": deadline_boottime_ns})
+        deadline_runtime = remaining_to_deadline - TERMINATION_MARGIN_SECONDS
+        deadline_backstop = deadline_runtime < safe_runtime
+        safe_runtime = min(safe_runtime, deadline_runtime)
+    if safe_runtime <= 0:
+        raise authority.AuthorityError("absolute deadline leaves no safe transient-worker runtime")
+    # Keep CPU exhaustion ahead of the independent RuntimeMaxSec backstop. A
+    # 120% factor means the cgroup can consume the whole CPU reservation by
+    # 5/6 of safe_runtime at one fully busy CPU, leaving time for the watchdog
+    # to stop the unit and collect its final accounting.
+    requested_quota = 120.0 * cpu_cap / safe_runtime
+    if requested_quota < 1.0 or requested_quota > 1000.0:
         raise authority.AuthorityError(
-            "systemd CPUQuota minimum cannot safely enforce this CPU-to-elapsed reservation")
-    quota_percent = min(1000.0, requested_quota)
-    safe_runtime = elapsed_cap * 0.95
+            "systemd CPUQuota cannot enforce this CPU reservation within the available runtime")
+    quota_percent = requested_quota
+    worker_environment = _worker_identity_environment(
+        ledger_root=process_ledger_root or (state_root / "process-ledgers"))
     unit_command = [SYSTEMD_RUN, "--system", "--wait", "--pipe", "--unit=" + unit,
                     "--uid=root", "--property=RuntimeMaxSec=" + f"{safe_runtime:.3f}s",
                     "--property=CPUAccounting=yes", "--property=CPUQuota=" + f"{quota_percent:.3f}%",
                     "--property=KillMode=control-group", "--property=TimeoutStopSec=1s",
                     "--property=SendSIGKILL=yes", "--property=NoNewPrivileges=yes",
-                    "--property=ProtectSystem=strict", "--property=ProtectHome=yes",
+                    "--property=ProtectSystem=strict", "--property=ProtectHome=tmpfs",
                     "--property=PrivateNetwork=yes", "--property=PrivateTmp=yes",
                     "--property=PrivateDevices=yes", "--property=ProtectKernelTunables=yes",
                     "--property=ProtectKernelModules=yes", "--property=ProtectControlGroups=yes",
                     "--property=RestrictSUIDSGID=yes", "--property=LockPersonality=yes",
-                    "--property=ProtectProc=invisible", "--property=ProcSubset=pid",
+                    # The gate's /proc sampler must see the dropped-UID child;
+                    # ProcSubset=pid keeps non-process interfaces hidden. The
+                    # one boot identity file used by the gate is bound below.
+                    "--property=ProcSubset=pid",
                     "--property=RestrictNamespaces=yes",
                     "--property=CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_FOWNER CAP_KILL CAP_SETGID CAP_SETUID CAP_SYS_RESOURCE",
                     "--property=RestrictAddressFamilies=AF_UNIX", "--property=TasksMax=512",
                     "--property=WorkingDirectory=" + str(state_root / "snapshots"),
+                    *["--setenv=" + key + "=" + value
+                      for key, value in worker_environment.items()],
+                    "--setenv=GENETIK_RESEARCH_AUTHORITY_MODE=1",
                     *(unit_properties or []),
                     *command]
     started_wall = invocation_start_wall if invocation_start_wall is not None else time.monotonic()
@@ -559,11 +971,7 @@ def _execute_gate(command: list[str], *, cpu_cap: float, elapsed_cap: float,
     process = subprocess.Popen(unit_command, stdin=subprocess.DEVNULL,
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                env={"PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C",
-                                    "PYTHONHASHSEED": "0",
-                                    "GENETIK_RESEARCH_PROCESS_LEDGER_ROOT": str(
-                                        process_ledger_root or (state_root / "process-ledgers")),
-                                    "GENETIK_RESEARCH_WORKER_UID": str(__import__("pwd").getpwnam(WORKER_USER).pw_uid),
-                                    "GENETIK_RESEARCH_WORKER_GID": str(__import__("grp").getgrnam(WORKER_USER).gr_gid)},
+                                    "PYTHONHASHSEED": "0"},
                                close_fds=True, start_new_session=True)
     selector = selectors.DefaultSelector()
     assert process.stdout is not None
@@ -573,13 +981,23 @@ def _execute_gate(command: list[str], *, cpu_cap: float, elapsed_cap: float,
     try:
         while process.poll() is None or selector.get_map():
             elapsed = time.monotonic() - started_wall
+            if deadline_boottime_ns is not None:
+                try:
+                    remaining_deadline = _deadline_remaining(
+                        {"deadline_boot_id": deadline_boot_id,
+                         "deadline_boottime_ns": deadline_boottime_ns})
+                except authority.AuthorityError:
+                    remaining_deadline = 0.0
+                if reason is None and remaining_deadline <= TERMINATION_MARGIN_SECONDS:
+                    reason = "absolute_deadline"
+                    _stop_unit(unit)
             worker_cpu = _systemd_cpu_usec(unit) / 1_000_000
             service_cpu = max(0, cpu_reader() - started_service_cpu) / 1_000_000
             cpu = worker_cpu + service_cpu
-            if elapsed >= elapsed_cap:
+            if reason is None and elapsed >= elapsed_cap:
                 reason = "elapsed_limit"
                 _stop_unit(unit)
-            elif cpu >= cpu_cap:
+            elif reason is None and cpu >= cpu_cap:
                 reason = "cpu_limit"
                 _stop_unit(unit)
             for key, _ in selector.select(0.01):
@@ -605,6 +1023,10 @@ def _execute_gate(command: list[str], *, cpu_cap: float, elapsed_cap: float,
             _stop_unit(unit)
             process.wait()
     elapsed = time.monotonic() - started_wall
+    if reason is None and elapsed >= safe_runtime - 0.05:
+        # RuntimeMaxSec is the independent backstop. Reflect its termination
+        # in the receipt instead of misclassifying it as an ordinary failure.
+        reason = "absolute_deadline" if deadline_backstop else "elapsed_limit"
     worker_cpu = max(0.0, _systemd_cpu_usec(unit) / 1_000_000)
     service_cpu = max(0, cpu_reader() - started_service_cpu) / 1_000_000
     cpu = worker_cpu + service_cpu
@@ -624,14 +1046,19 @@ def execute_request(request: dict[str, Any], policy: dict[str, Any], *,
     if not _is_root_authority():
         raise authority.AuthorityError("installed local authority must run as root")
     delegation, slot = authority.validate_invocation_request(request, policy)
-    program_dir = Path(delegation["protocol_dir"])
-    if _protocol_digest(program_dir) != delegation["protocol_sha256"]:
-        raise authority.AuthorityError("frozen program digest differs from protected delegation")
     gate_path = Path(delegation["gate_path"])
     authority.require_protected_file(gate_path)
     if authority.sha256_bytes(gate_path.read_bytes()) != delegation["gate_sha256"]:
         raise authority.AuthorityError("installed research gate digest differs from policy")
     invocation_id = request["invocation_id"]
+    ledger_dir = state_root / "accounting" / delegation["program_id"]
+    ledger = ledger_dir / "events.jsonl"
+    lock = ledger_dir / "events.lock"
+    ledger_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+    active_successor = _active_successor_directory(delegation, state_root, ledger)
+    program_dir = active_successor or Path(delegation["protocol_dir"])
+    if _protocol_digest(program_dir) != delegation["protocol_sha256"]:
+        raise authority.AuthorityError("frozen program digest differs from protected delegation")
     if not _protocol_contains_run(program_dir, invocation_id):
         raise authority.AuthorityError("requested invocation is not in the frozen protocol plan")
     if _run_id_already_reserved(program_dir, invocation_id):
@@ -639,10 +1066,6 @@ def execute_request(request: dict[str, Any], policy: dict[str, Any], *,
     boot_id = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
     invocation_start_wall = time.monotonic()
     invocation_start_cpu_usec = cpu_reader()
-    ledger_dir = state_root / "accounting" / delegation["program_id"]
-    ledger = ledger_dir / "events.jsonl"
-    lock = ledger_dir / "events.lock"
-    ledger_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
     interrupted = _recover_interrupted_reservation(ledger, lock, delegation)
     if interrupted is not None:
         prior_slot = next(item for item in delegation["run_plan"]
@@ -659,7 +1082,7 @@ def execute_request(request: dict[str, Any], policy: dict[str, Any], *,
         snapshot_program, bind_args, process_ledger_root, gate_write_paths = _snapshot_protocol(
             execution_program_dir, state_root, delegation["protocol_sha256"],
             authority.sha256_bytes(authority.canonical_json(delegation)),
-            delegation["source_path_allowlist"])
+            delegation["source_path_allowlist"], delegation)
     except Exception:
         # A failed protected snapshot is still a consumed attempt. If even
         # writing its terminal event fails, the pending reservation blocks
@@ -678,8 +1101,10 @@ def execute_request(request: dict[str, Any], policy: dict[str, Any], *,
         raise authority.AuthorityError("installed gate identity differs from the frozen execution-gate artifact")
     preparation_elapsed = time.monotonic() - invocation_start_wall
     preparation_cpu = max(0, cpu_reader() - invocation_start_cpu_usec) / 1_000_000
+    deadline_remaining = _deadline_remaining(delegation)
     if (preparation_elapsed >= float(slot["elapsed_seconds"])
-            or preparation_cpu >= float(slot["cpu_seconds"])):
+            or preparation_cpu >= float(slot["cpu_seconds"])
+            or deadline_remaining <= TERMINATION_MARGIN_SECONDS):
         # The slot is already durably charged. Do not start a child after
         # snapshot preparation consumed its complete invocation allowance.
         authority.finish_invocation(
@@ -691,15 +1116,34 @@ def execute_request(request: dict[str, Any], policy: dict[str, Any], *,
     driver = _gate_driver()
     command = [SYSTEMD_RUNNER, "-B", "-c", driver, str(gate_path),
                str(execution_program_dir), invocation_id]
-    result = _execute_gate(command, cpu_cap=float(slot["cpu_seconds"]),
-                           elapsed_cap=float(slot["elapsed_seconds"]),
-                           cpu_reader=cpu_reader, state_root=state_root,
-                           unit_properties=["--property=ReadWritePaths=" + " ".join(
-                               str(path) for path in gate_write_paths), *bind_args],
-                           process_ledger_root=process_ledger_root,
-                           unit=_unit_id(delegation, invocation_id),
-                           invocation_start_wall=invocation_start_wall,
-                           invocation_start_cpu_usec=invocation_start_cpu_usec)
+    read_only_bind = next((index for index, item in enumerate(bind_args)
+                           if item.startswith("--property=BindReadOnlyPaths=")), None)
+    boot_identity_bind = "/proc/sys/kernel/random/boot_id"
+    if read_only_bind is None:
+        bind_args.append("--property=BindReadOnlyPaths=" + boot_identity_bind)
+    else:
+        bind_args[read_only_bind] += " " + boot_identity_bind
+    try:
+        result = _execute_gate(command, cpu_cap=float(slot["cpu_seconds"]),
+                               elapsed_cap=float(slot["elapsed_seconds"]),
+                               cpu_reader=cpu_reader, state_root=state_root,
+                               unit_properties=["--property=ReadWritePaths=" + " ".join(
+                                   str(path) for path in gate_write_paths), *bind_args],
+                               process_ledger_root=process_ledger_root,
+                               unit=_unit_id(delegation, invocation_id),
+                               deadline_boottime_ns=delegation["deadline_boottime_ns"],
+                               deadline_boot_id=delegation["deadline_boot_id"],
+                               invocation_start_wall=invocation_start_wall,
+                               invocation_start_cpu_usec=invocation_start_cpu_usec)
+    except Exception:
+        # Failure to start the fixed gate is still a consumed attempt. Close
+        # with the full reservation rather than refunding it or leaving a
+        # misleading uncharged pending entry.
+        authority.finish_invocation(
+            ledger, lock, delegation, invocation_id=invocation_id,
+            outcome="gate_start_failed", measured_cpu_seconds=None,
+            measured_elapsed_seconds=None)
+        raise
     if result["reason"] is not None:
         outcome = result["reason"]
     else:
@@ -730,8 +1174,12 @@ def serve_connection(connection: socket.socket, *, policy_path: Path = POLICY_PA
         request = json.loads(request_bytes)
     except json.JSONDecodeError as exc:
         raise authority.AuthorityError(f"invalid request JSON: {exc}") from exc
-    response = execute_request(request, policy, state_root=state_root,
-                               cpu_reader=cpu_reader)
+    if isinstance(request, dict) and request.get("operation") == "activate-correction":
+        response = activate_reviewed_correction(request, policy, state_root=state_root,
+                                                cpu_reader=cpu_reader)
+    else:
+        response = execute_request(request, policy, state_root=state_root,
+                                   cpu_reader=cpu_reader)
     response["peer"] = {"pid": peer[0], "uid": peer[1], "gid": peer[2]}
     return response
 

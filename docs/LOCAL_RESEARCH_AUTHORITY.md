@@ -21,24 +21,34 @@ The candidate contains socket and service units, an installer and rollback scrip
 
 No privileged installation was made. This Codex process is UID 1000; `sudo -n true` reports that a password is required. The existing systemd user scheduler is the same UID and is not an authority boundary. The installed system qualification therefore remains outstanding and must be run after an administrator reviews and installs the candidate. A hosted or mocked test cannot replace it.
 
-The Stage D-specific correction is not activated. The existing preparation request and all historical research records remain unchanged. Current source evidence does not yet admit its successor: the preserved predecessor still declares nine total invocations, including the already-consumed `preflight-candidate`, whereas the corrected request requires two fresh qualification runs plus eight untouched measurement arms and an eleven-invocation lifetime ceiling. The request must be carried by a reviewed successor protocol through the repository's existing append-only recovery gate before an authority policy can delegate it.
+The Stage D-specific correction is not activated. The existing preparation request and all historical research records remain unchanged. The authority source now exposes a protected correction activation operation: it verifies the root-protected correction, operator authorization and independent review bundle, snapshots both protocols and predecessor evidence, and delegates append-only migration to `research_execution.py`. It durably reserves the activation envelope before recovery work. If the gate committed a successor before the service stopped, restart verifies that exact commit and completes the authority record without rerunning it. An interruption before that commit leaves the activation reservation charged and refuses replay because prior process use cannot be independently recovered. This path still requires independent review and disposable admission evidence before a local administrator configures it.
 
 Remaining integration and qualification conditions are:
 
-- The exact Stage D predecessor is independently verifiable with `research_execution.py verify-program`. It reports one valid reserved invocation and the failed receipt SHA recorded below; the captured stdout and stderr hashes match that receipt. The protected canonical process ledger is the source of historical charge continuity; the separate authority ledger records new delegated reservations. This check does not create or admit the missing corrected successor.
-- The generic correction-record primitive is not exposed as a socket operation and is not an authorization path. The current service does not yet authenticate a corrected successor's recovery specification and review bundle, nor append the authority-side activation record. Automated premeasurement correction and Stage D adoption therefore remain blocked. No caller-supplied digest can activate a correction through the installed request protocol.
+- The exact Stage D predecessor is independently verifiable with `research_execution.py verify-program`. It reports one reserved invocation and the failed receipt SHA recorded below; captured output hashes match the receipt. The protected canonical process ledger remains authoritative for historical charge continuity; the separate authority ledger records new reservations and the reviewed correction activation.
+- Stage D remains inactive. The exact predecessor was replay-verified in this continuation, but a complete corrected successor and isolated dry run against copied canonical evidence are not yet qualified. Retained build records show the four-artifact build previously used about 164 CPU seconds, exceeding the prepared request's 90-second build-run CPU reservation; this must be resolved without changing the request or science before the request can be called feasible. The request is not itself an active policy and the authority refuses caller-supplied ceilings or correction digests.
 - The existing authority ledger is root-owned against ordinary requesters and workers, but the root service is the trusted writer. A compromise of that installed authority code or the Jetson administrator is outside the unprivileged requester/worker boundary; full-machine physical rollback is also outside it.
 - The privilege separation and cgroup termination script has not run on the kernel. Its disposable qualification command must pass before any real allocation is activated.
-- The prepared Stage D request has not been admitted through this authority. The service must not be given a Stage D policy entry until independent review verifies the actual predecessor chain, the corrected successor protocol, all ten fresh invocation identities, and the remaining resources.
+- The unchanged prepared request has not been admitted through this authority. The service must not be given a Stage D policy entry until independent review verifies the actual predecessor chain, corrected successor protocol, all ten fresh invocation identities, and remaining resources.
 
 Until those gates pass, do not install a research delegation, activate Stage D, or treat a unit-file verification as deployment qualification.
 
 ## Local installation and rollback
 
-The installation is one administrative command from a clean, independently reviewed checkout. It checks the package manifest and systemd unit syntax, refuses to overwrite different pre-existing files, creates only the dedicated `genetik-submit` group and `genetik-worker` account, creates a root-owned `0400` policy with **no** active delegations, and enables the socket. It does not change sudo policy, AppArmor, global namespace settings, existing engineering units, or compiler/search configuration.
+The installer refuses to execute from a requester-writable checkout. First verify the exact reviewed candidate, export its committed files as data, and extract them into a root-only staging directory. The root installer then rechecks the content manifest and systemd units before installing only hash-listed components with read-only modes. It refuses to overwrite different pre-existing files, creates only the dedicated `genetik-submit` group and `genetik-worker` account, creates a root-owned `0400` policy with **no** active delegations, and enables the socket. It does not change sudo policy, AppArmor, global namespace settings, existing engineering units, or compiler/search configuration.
 
 ```sh
-sudo scripts/install_local_research_authority.sh "$USER"
+set -euo pipefail
+repo=/home/karlphillip/workspaces/primeResearcher/Genetik
+reviewed_candidate=REPLACE_WITH_EXACT_REVIEWED_PR_130_CANDIDATE_SHA
+test "$(git -C "$repo" rev-parse "$reviewed_candidate^{commit}")" = "$reviewed_candidate"
+stage=$(sudo mktemp -d /run/genetik-authority-install.XXXXXX)
+git -C "$repo" archive --format=tar "$reviewed_candidate" scripts docs |
+  sudo tar --extract --file=- --directory="$stage" --no-same-owner --no-same-permissions
+sudo chown -R root:root "$stage"
+sudo chmod -R go-w "$stage"
+sudo sha256sum --check --strict "$stage/scripts/local_authority_install_manifest.sha256"
+sudo "$stage/scripts/install_local_research_authority.sh" "$USER"
 ```
 
 Start a new login session after installation so the submitter receives the socket group. Then run the non-authorizing health probe and the actual kernel qualification:
@@ -48,12 +58,24 @@ python3 -B scripts/check_local_research_authority.py
 sudo /usr/bin/python3 -B /usr/lib/genetik-authority/scripts/qualify_installed_local_research_authority.py
 ```
 
-The kernel qualification creates short-lived disposable systemd units. It checks the worker UID/GID, cgroup CPU accounting, elapsed-limit termination, and cleanup of a detached descendant. It runs no research protocol. It must report `status: passed`; otherwise do not add a resource delegation. The separate Python test suite remains required for authorization and ledger behavior. After a delegation is independently reviewed and installed by a local administrator, the coordinator submits only a predeclared invocation ID using `submit_local_research_invocation.py REQUEST.json`; the service obtains budgets, objective, executable, protocol and run identity from its protected policy.
+The installed qualification builds a disposable bounded-program package and sends a request through the production service handler over a Unix socket as the configured unprivileged submitter. It exercises durable reservation, input snapshotting, transient systemd gate launch, worker UID/GID drop, CPU and wall termination, descendant cleanup, restricted filesystem access, interruption recovery, receipts and both ledgers. It reads the installed empty policy and refuses to run if any production delegation is active. It runs no scientific protocol. It must report `status: passed`; otherwise do not install a resource delegation. The separate Python test suite remains required for deterministic authorization and ledger behavior. This qualification is privileged and has not been run as part of source review.
+
+After a delegation is independently reviewed and installed by a local administrator, the coordinator submits only a predeclared invocation ID using `submit_local_research_invocation.py REQUEST.json`; the service obtains budgets, objective, executable, protocol and run identity from its protected policy.
 
 Rollback stops and disables the socket, removes only the exact installed units and package files, removes only identities/group membership created by this installation when safe, and moves the protected policy into the preserved state directory. It keeps authority accounting and retired configuration for inspection:
 
 ```sh
-sudo scripts/uninstall_local_research_authority.sh
+set -euo pipefail
+repo=/home/karlphillip/workspaces/primeResearcher/Genetik
+reviewed_candidate=REPLACE_WITH_EXACT_REVIEWED_PR_130_CANDIDATE_SHA
+test "$(git -C "$repo" rev-parse "$reviewed_candidate^{commit}")" = "$reviewed_candidate"
+stage=$(sudo mktemp -d /run/genetik-authority-rollback.XXXXXX)
+git -C "$repo" archive --format=tar "$reviewed_candidate" scripts docs |
+  sudo tar --extract --file=- --directory="$stage" --no-same-owner --no-same-permissions
+sudo chown -R root:root "$stage"
+sudo chmod -R go-w "$stage"
+sudo sha256sum --check --strict "$stage/scripts/local_authority_install_manifest.sha256"
+sudo "$stage/scripts/uninstall_local_research_authority.sh"
 ```
 
 The installer and rollback commands are themselves local shell programs and must be reviewed from the exact published candidate before running as root. Installation does not request or store passwords, keys, or network credentials.
@@ -72,4 +94,4 @@ The prepared request separates the fresh allocation from the inclusive lifetime 
 | Elapsed | 3,600 s (60 min) | 3.148035726044327 s | 3,603.1480357260443 s |
 | Invocations | 10 new | 1 reserved | 11 lifetime |
 
-The ten requested invocations comprise fresh build qualification, fresh smoke qualification, and the eight unchanged measurement arms. The existing three-event canonical ledger, failed receipt, frozen protocol, and output evidence remain byte-for-byte preserved. The older expired 2,450/3,100-second ceiling is not added to the new allocation. No prospective deadline has been activated. The prepared request's arithmetic is internally consistent, but its corrected successor protocol and historical migration have not yet been admitted by this authority.
+The ten requested invocations comprise fresh build qualification, fresh smoke qualification, and the eight unchanged measurement arms. The existing three-event canonical ledger, failed receipt, frozen protocol, and output evidence remain byte-for-byte preserved. The older expired 2,450/3,100-second ceiling is not added to the new allocation. No prospective deadline has been activated. The prepared request's arithmetic is internally consistent. This continuation did not create an alternate authorization request, alter the canonical ledger, or activate recovery. Its full operational feasibility remains unqualified, and no scientific invocation has been launched.

@@ -26,6 +26,7 @@ ProtectControlGroups=yes
 ProtectHostname=yes
 ProtectProc=invisible
 ProcSubset=pid
+BindReadOnlyPaths=/proc/sys/kernel/random/boot_id
 RestrictNamespaces=yes
 RestrictSUIDSGID=yes
 LockPersonality=yes

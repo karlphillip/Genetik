@@ -4,6 +4,8 @@
 import json
 import io
 import os
+import pwd
+import shutil
 import socket
 import subprocess
 import sys
@@ -489,6 +491,63 @@ class LocalAuthorityTests(unittest.TestCase):
             qualification._require_expected_outcome("cpu-enforcement", refused, 1, os.getuid())
         with self.assertRaisesRegex(RuntimeError, "unexpected socket peer"):
             qualification._require_expected_outcome("identity-check", response, 0, os.getuid() + 1)
+
+    def test_real_gate_qualification_workloads_replay_order_and_reject_bad_evidence(self):
+        root = Path(self.tmp.name)
+        ledger_root = root / "process-ledgers"
+        ledger_root_patch = mock.patch.object(research_execution, "PROCESS_LEDGER_ROOT", ledger_root.resolve())
+        ledger_root_patch.start()
+        self.addCleanup(ledger_root_patch.stop)
+        with mock.patch.dict(os.environ, {"GENETIK_RESEARCH_PROCESS_LEDGER_ROOT": str(ledger_root)}):
+            frozen, protocol_sha, protocol = qualification._build_protocol(
+                root, research_execution, pwd.getpwuid(os.getuid()),
+                Path(research_execution.__file__).resolve())
+        expected = {"cpu-enforcement": "cpu_limit", "wall-enforcement": "timed_out",
+                    "identity-check": "completed"}
+        ledger = Path(protocol["program_budget"]["ledger_dir"])
+
+        # A valid genesis-only ledger must not pass as completed qualification.
+        empty_result = research_execution.verify_program(frozen)
+        empty_events = research_execution._read_process_ledger_events(ledger)
+        with self.assertRaisesRegex(RuntimeError, "execution order"):
+            qualification._require_complete_workload_replay(empty_result, empty_events, expected)
+
+        for run_id, expected_status in expected.items():
+            gate_env = os.environ.copy()
+            gate_env["GENETIK_RESEARCH_PROCESS_LEDGER_ROOT"] = str(ledger_root.resolve())
+            result = subprocess.run(
+                [sys.executable, "-B", str(Path(research_execution.__file__).resolve()),
+                 "run-program", "--protocol-dir", str(frozen), "--run-id", run_id],
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=30, check=False,
+                env=gate_env)
+            self.assertIn(result.returncode, (0, 2), result.stderr)
+            receipt = json.loads((frozen / "runs" / run_id / "receipt.json").read_text())
+            self.assertEqual(receipt["status"], expected_status, result.stderr)
+            self.assertEqual(result.returncode, 0 if expected_status == "completed" else 2,
+                             result.stderr)
+
+        result = research_execution.verify_program(frozen)
+        events = research_execution._read_process_ledger_events(ledger)
+        qualification._require_complete_workload_replay(result, events, expected)
+
+        protected_program = root / "protected" / "program"
+        protected_ledger = root / "protected" / "canonical-ledger"
+        shutil.copytree(frozen, protected_program)
+        shutil.copytree(ledger, protected_ledger)
+        replay = research_execution.verify_program(
+            frozen, ledger_snapshot=protected_ledger,
+            path_remap=(frozen, protected_program))
+        replay_events = research_execution._read_process_ledger_events(protected_ledger)
+        qualification._require_complete_workload_replay(replay, replay_events, expected)
+
+        capture = protected_program / "runs" / "identity-check" / "stdout.bin"
+        original_capture = capture.read_bytes()
+        capture.chmod(0o644)
+        capture.write_bytes(original_capture + b"tampered")
+        with self.assertRaisesRegex(research_execution.GateError, "captured stdout"):
+            research_execution.verify_program(
+                frozen, ledger_snapshot=protected_ledger,
+                path_remap=(frozen, protected_program))
 
     def test_git_source_snapshot_uses_the_frozen_commit_and_read_only_modes(self):
         root = Path(self.tmp.name)

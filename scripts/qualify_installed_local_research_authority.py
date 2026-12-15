@@ -308,9 +308,11 @@ def _decode_submitter_envelope(response_text: bytes, child_status: int,
 def _require_expected_outcome(invocation_id: str, response: dict, client_exit: int,
                               submitter_uid: int) -> None:
     expected = {"cpu-enforcement": ({"failed"}, 1),
-                # The gate may report its charged elapsed_limit directly, or
-                # return a structured failed result after enforcing that
-                # inner limit while the outer supervisor still has margin.
+                # The outer authority can report its own elapsed limit when
+                # its watchdog fires. Ordinarily the inner research runner
+                # returns timed_out first, which the outer layer reports as
+                # failed. The receipt is checked separately below and must
+                # retain the research runner's timed_out status.
                 "wall-enforcement": ({"failed", "elapsed_limit"}, 1),
                 "identity-check": ({"completed"}, 0)}
     if invocation_id not in expected:
@@ -325,6 +327,33 @@ def _require_expected_outcome(invocation_id: str, response: dict, client_exit: i
     if response["outcome"] not in expected_outcomes or client_exit != expected_exit:
         raise RuntimeError(f"unexpected qualification result for {invocation_id}: "
                            f"exit={client_exit}, outcome={response.get('outcome')!r}")
+
+
+def _require_ordered_workload_ledger(events: list[dict], expected_run_ids: tuple[str, ...]) -> None:
+    """Require genesis followed by one reservation/completion pair per workload."""
+    execution_events = [event for event in events
+                        if event.get("event") in {"created", "reserved", "completed"}]
+    expected: list[tuple[str, str | None]] = [("created", None)]
+    for run_id in expected_run_ids:
+        expected.extend((("reserved", run_id), ("completed", run_id)))
+    observed = [(event.get("event"), event.get("run_id")) for event in execution_events]
+    if observed != expected:
+        raise RuntimeError(f"protected process ledger execution order differs: {observed!r}")
+    if execution_events[0].get("run_id") is not None:
+        raise RuntimeError("protected process ledger creation event unexpectedly names a run")
+
+
+def _require_complete_workload_replay(verification: dict, events: list[dict],
+                                      expected_statuses: dict[str, str]) -> None:
+    """Reject empty, incomplete, duplicate, reordered, or altered workload evidence."""
+    expected_run_ids = tuple(expected_statuses)
+    _require_ordered_workload_ledger(events, expected_run_ids)
+    receipts = verification.get("receipts", [])
+    if (verification.get("status") != "valid"
+            or verification.get("invocations_reserved") != len(expected_run_ids)
+            or [item.get("run_id") for item in receipts] != list(expected_run_ids)
+            or {item.get("run_id"): item.get("status") for item in receipts} != expected_statuses):
+        raise RuntimeError("protected research program replay lacks the expected invocation receipts")
 
 
 def _prepare_unprivileged(output_dir: Path | None) -> int:
@@ -507,8 +536,8 @@ def main(argv: list[str] | None = None) -> int:
         if (cpu_rows.get("status") != "cpu_limit" or reports[0].get("outcome") != "failed"):
             raise RuntimeError("production request path did not enforce the CPU ceiling")
         if json.loads((protected_program / "runs" / "wall-enforcement" /
-                       "receipt.json").read_bytes()).get("status") != "elapsed_limit":
-            raise RuntimeError("research gate did not preserve the expected elapsed-limit receipt")
+                       "receipt.json").read_bytes()).get("status") != "timed_out":
+            raise RuntimeError("research gate did not preserve the expected timed_out receipt")
         child_pid = wall_rows.get("child_pid")
         if not isinstance(child_pid, int) or _process_alive(child_pid):
             raise RuntimeError("wall termination left a live detached descendant")
@@ -537,15 +566,16 @@ def main(argv: list[str] | None = None) -> int:
             frozen, ledger_snapshot=protected_ledger, path_remap=(frozen, protected_program))
         if verification.get("status") != "valid":
             raise RuntimeError("bounded research receipts did not verify after authority execution")
-        expected_run_ids = {"cpu-enforcement", "wall-enforcement", "identity-check"}
+        expected_run_order = ("cpu-enforcement", "wall-enforcement", "identity-check")
+        expected_run_ids = set(expected_run_order)
         actual_receipts = {path.parent.name for path in protected_program.glob("runs/*/receipt.json")}
         actual_ledger = research_execution._read_process_ledger_events(protected_ledger)
-        actual_ledger_ids = {event.get("run_id") for event in actual_ledger}
-        verified_receipts = {item.get("run_id") for item in verification.get("receipts", [])}
-        if (actual_receipts != expected_run_ids or actual_ledger_ids != expected_run_ids
-                or verified_receipts != expected_run_ids
-                or verification.get("invocations_reserved") != len(expected_run_ids)):
+        if actual_receipts != expected_run_ids:
             raise RuntimeError("protected execution evidence does not contain every actual invocation and receipt")
+        _require_complete_workload_replay(
+            verification, actual_ledger,
+            {"cpu-enforcement": "cpu_limit", "wall-enforcement": "timed_out",
+             "identity-check": "completed"})
         qualification_passed = True
         print(json.dumps({"status": "passed", "qualification": "production-request-path",
                           "socket_activation": "systemd-activated-disposable-socket-unit",

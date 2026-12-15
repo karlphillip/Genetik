@@ -51,12 +51,18 @@ def _remove_owned_unit_file(unit: _OwnedUnitFile) -> bool:
         if unit.sha256 is not None and sha(unit.path) != unit.sha256:
             return False
         # The installed caller is root, and the system unit directory is
-        # required to be non-writable by group/other. Under that OS boundary,
+        # required to be root-owned and non-writable by group/other. Under that OS boundary,
         # an unprivileged worker cannot replace the checked pathname here.
         unit.path.unlink()
         return True
     except FileNotFoundError:
         return False
+
+
+def _require_protected_unit_directory(path: Path) -> None:
+    info = path.stat()
+    if info.st_uid != 0 or info.st_mode & (stat.S_IWGRP | stat.S_IWOTH):
+        raise RuntimeError("systemd unit directory must be root-owned and not group/other writable")
 
 
 def sha(path: Path) -> str:
@@ -170,9 +176,7 @@ def _qualification_units(temp: Path, socket_path: Path, unit_name: str,
         "ReadWritePaths=/var/lib/genetik-authority " + str(temp))
     socket_unit_path = SYSTEM_UNIT_DIR / (unit_name + ".socket")
     service_unit_path = SYSTEM_UNIT_DIR / (unit_name + ".service")
-    unit_dir_mode = SYSTEM_UNIT_DIR.stat().st_mode
-    if unit_dir_mode & (stat.S_IWGRP | stat.S_IWOTH):
-        raise RuntimeError("systemd unit directory is writable by group or other")
+    _require_protected_unit_directory(SYSTEM_UNIT_DIR)
     for path in (socket_unit_path, service_unit_path):
         if path.exists() or path.is_symlink():
             raise RuntimeError("disposable systemd qualification unit name already exists")

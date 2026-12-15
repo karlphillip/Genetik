@@ -93,6 +93,7 @@ class LocalAuthorityTests(unittest.TestCase):
         state_root = root / "state"
         socket_path = root / "qual.sock"
         with mock.patch.object(qualification, "SYSTEM_UNIT_DIR", unit_dir), \
+             mock.patch.object(qualification, "_require_protected_unit_directory"), \
              mock.patch.object(qualification, "SOCKET_UNIT", socket_template), \
              mock.patch.object(qualification, "SERVICE_UNIT", service_template), \
              mock.patch.object(qualification.subprocess, "run") as run:
@@ -119,6 +120,7 @@ class LocalAuthorityTests(unittest.TestCase):
             "/usr/lib/genetik-authority/scripts/local_research_authority_service.py\n"
             "ReadWritePaths=/var/lib/genetik-authority\n")
         with mock.patch.object(qualification, "SYSTEM_UNIT_DIR", unit_dir), \
+             mock.patch.object(qualification, "_require_protected_unit_directory"), \
              mock.patch.object(qualification, "SOCKET_UNIT", socket_template), \
              mock.patch.object(qualification, "SERVICE_UNIT", service_template), \
              mock.patch.object(qualification.subprocess, "run", return_value=
@@ -132,6 +134,12 @@ class LocalAuthorityTests(unittest.TestCase):
         self.assertEqual(socket_file.path.read_text(), "replacement owned by another operation\n")
         self.assertTrue(qualification._remove_owned_unit_file(service_file))
         socket_file.path.unlink()
+
+    def test_qualification_rejects_non_root_owned_unit_directory(self):
+        unit_dir = Path(self.tmp.name)
+        unit_dir.chmod(0o755)
+        with self.assertRaisesRegex(RuntimeError, "must be root-owned"):
+            qualification._require_protected_unit_directory(unit_dir)
 
     def reserve(self, invocation="i-1"):
         return authority.reserve_invocation(

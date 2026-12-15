@@ -1,9 +1,9 @@
 #!/bin/sh
 set -eu
 
-# Installation is a small transaction.  Roll back only paths and identity
-# changes made by this invocation; never remove existing authority state,
-# policy, or accounting while unwinding a failed install.
+# Installation is a small transaction. Roll back only paths and identity
+# changes made by this invocation, and restore the socket's prior state. Never
+# remove existing authority state, policy, or accounting while unwinding.
 created_files=""
 created_dirs=""
 created_group_now=0
@@ -12,6 +12,9 @@ added_submitter_now=0
 created_markers_now=0
 created_policy_now=0
 socket_touched_now=0
+socket_was_active=0
+socket_was_enabled=0
+systemd_reload_needed_now=0
 install_complete=0
 
 rollback_install() {
@@ -19,8 +22,14 @@ rollback_install() {
     trap - EXIT HUP INT TERM
     if [ "$status" -ne 0 ] && [ "$install_complete" -ne 1 ]; then
         if [ "$socket_touched_now" -eq 1 ]; then
-            systemctl disable --now genetik-research-authority.socket >/dev/null 2>&1 || true
-            systemctl daemon-reload >/dev/null 2>&1 || true
+            if [ "$socket_was_active" -eq 0 ]; then
+                systemctl stop genetik-research-authority.socket >/dev/null 2>&1 || true
+            fi
+            if [ "$socket_was_enabled" -eq 0 ]; then
+                systemctl disable genetik-research-authority.socket >/dev/null 2>&1 || true
+            else
+                systemctl enable genetik-research-authority.socket >/dev/null 2>&1 || true
+            fi
         fi
         for path in $created_files; do rm -f -- "$path"; done
         if [ "$created_policy_now" -eq 1 ]; then rm -f -- /etc/genetik-authority/policy.json; fi
@@ -39,6 +48,9 @@ rollback_install() {
         # created and that remain empty.  /var/lib/genetik-authority is
         # intentionally excluded so durable history survives rollback.
         for path in $created_dirs; do rmdir -- "$path" >/dev/null 2>&1 || true; done
+        if [ "$systemd_reload_needed_now" -eq 1 ]; then
+            systemctl daemon-reload >/dev/null 2>&1 || true
+        fi
     fi
     exit "$status"
 }
@@ -240,7 +252,14 @@ authority.require_protected_file(path)
 authority.validate_policy(json.loads(path.read_bytes()))
 PY
 
+systemd_reload_needed_now=1
 systemctl daemon-reload
+if systemctl is-active --quiet genetik-research-authority.socket; then
+    socket_was_active=1
+fi
+if systemctl is-enabled --quiet genetik-research-authority.socket; then
+    socket_was_enabled=1
+fi
 socket_touched_now=1
 systemctl enable --now genetik-research-authority.socket
 systemctl is-active --quiet genetik-research-authority.socket

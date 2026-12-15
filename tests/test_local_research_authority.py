@@ -279,7 +279,11 @@ class LocalAuthorityTests(unittest.TestCase):
         self.assertIn("created_worker_now", installer)
         self.assertIn("created_group_now", installer)
         self.assertIn("added_submitter_now", installer)
-        self.assertIn("systemctl disable --now genetik-research-authority.socket", installer)
+        self.assertIn('if [ "$socket_was_active" -eq 0 ]', installer)
+        self.assertIn('if [ "$socket_was_enabled" -eq 0 ]', installer)
+        self.assertIn("systemctl is-active --quiet genetik-research-authority.socket", installer)
+        self.assertIn("systemctl is-enabled --quiet genetik-research-authority.socket", installer)
+        self.assertIn("systemd_reload_needed_now", installer)
         self.assertNotIn("rm -rf -- /var/lib/genetik-authority", installer)
 
     def test_request_cannot_supply_or_expand_resource_policy(self):

@@ -462,6 +462,24 @@ class LocalAuthorityTests(unittest.TestCase):
             thread.join(timeout=2)
         self.assertFalse(thread.is_alive())
 
+    def test_submitter_cli_structured_failure_exit_can_be_validated_without_socket_access(self):
+        request = {"schema": 1, "request_id": "sandbox-independent", "invocation_id": "cpu-enforcement"}
+        response = {"schema": 1, "outcome": "failed", "peer": {"uid": os.getuid()}}
+        stdin = io.TextIOWrapper(io.BytesIO(json.dumps(request).encode()))
+        received = {}
+
+        def submit(path, *, socket_path, request_bytes):
+            received.update(json.loads(request_bytes))
+            return response
+
+        with mock.patch.object(sys, "stdin", stdin), \
+             mock.patch.object(authority_client, "submit", side_effect=submit), \
+             mock.patch("builtins.print"):
+            exit_code = authority_client.main(["-", "--socket", "/disposable/socket"])
+        self.assertEqual(received, request)
+        self.assertEqual(exit_code, 1)
+        qualification._require_expected_outcome("cpu-enforcement", response, exit_code, os.getuid())
+
     def test_qualification_rejects_transport_refusal_and_wrong_expected_outcomes(self):
         response = {"schema": 1, "outcome": "completed", "peer": {"uid": os.getuid()}}
         with self.assertRaisesRegex(RuntimeError, "unexpected qualification result"):

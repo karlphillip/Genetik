@@ -646,6 +646,8 @@ class InstallationManifest(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         subprocess.run([sys.executable, "-B", "tests/test_local_authority_install_manifest.py"],
                        cwd=root, check=True, timeout=30)
+        subprocess.run([sys.executable, "-B", "tests/test_local_research_authority.py"],
+                       cwd=root, check=True, timeout=60)
 
 
 if __name__ == "__main__":

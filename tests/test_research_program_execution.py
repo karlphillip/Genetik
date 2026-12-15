@@ -2435,6 +2435,10 @@ class PostSmokeCorrectionRecoveryTests(unittest.TestCase):
         self.assertNotEqual(before, research_execution._smoke_recovery_projection(
             successor, replacements, {"fresh-build", "fresh-smoke"}))
         successor["command"]["runtime_files"][2]["sha256"] = manifest_new_sha
+        successor["command"]["runtime_files"][3]["sha256"] = "0" * 64
+        self.assertNotEqual(before, research_execution._smoke_recovery_projection(
+            successor, replacements, {"fresh-build", "fresh-smoke"}))
+        successor["command"]["runtime_files"][3]["sha256"] = "f" * 64
         altered_manifest = json.loads(manifest_new.read_bytes())
         altered_manifest["inputs"]["rows"]["sha256"] = "9" * 64
         manifest_new.write_bytes(canonical_json(altered_manifest))

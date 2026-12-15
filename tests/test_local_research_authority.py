@@ -17,6 +17,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import local_research_authority as authority
 import local_research_authority_service as authority_service
+import qualify_installed_local_research_authority as qualification
 import research_execution
 import submit_local_research_invocation as authority_client
 import bounded_process
@@ -75,6 +76,34 @@ class LocalAuthorityTests(unittest.TestCase):
 
     def tearDown(self):
         self.tmp.cleanup()
+
+    def test_partial_qualification_unit_setup_rolls_back_only_created_files(self):
+        root = Path(self.tmp.name)
+        unit_dir = root / "systemd"
+        unit_dir.mkdir()
+        socket_template = root / "authority.socket"
+        service_template = root / "authority.service"
+        socket_template.write_text("[Socket]\nListenStream=/run/genetik-research-authority.sock\n")
+        service_template.write_text(
+            "[Service]\nExecStart=/usr/bin/python3 -B "
+            "/usr/lib/genetik-authority/scripts/local_research_authority_service.py\n"
+            "ReadWritePaths=/var/lib/genetik-authority\n")
+        policy_path = root / "policy.json"
+        state_root = root / "state"
+        socket_path = root / "qual.sock"
+        with mock.patch.object(qualification, "SYSTEM_UNIT_DIR", unit_dir), \
+             mock.patch.object(qualification, "SOCKET_UNIT", socket_template), \
+             mock.patch.object(qualification, "SERVICE_UNIT", service_template), \
+             mock.patch.object(qualification.subprocess, "run") as run:
+            run.side_effect = [subprocess.CalledProcessError(1, "daemon-reload"),
+                               subprocess.CompletedProcess([], 0),
+                               subprocess.CompletedProcess([], 0)]
+            with self.assertRaises(subprocess.CalledProcessError):
+                qualification._qualification_units(
+                    root, socket_path, "genetik-test-qual", policy_path, state_root)
+        self.assertEqual(list(unit_dir.iterdir()), [])
+        self.assertEqual([call.args[0][1] for call in run.call_args_list],
+                         ["daemon-reload", "stop", "daemon-reload"])
 
     def reserve(self, invocation="i-1"):
         return authority.reserve_invocation(

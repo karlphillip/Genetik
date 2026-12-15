@@ -145,18 +145,47 @@ def _qualification_units(temp: Path, socket_path: Path, unit_name: str,
     for path in (socket_unit_path, service_unit_path):
         if path.exists() or path.is_symlink():
             raise RuntimeError("disposable systemd qualification unit name already exists")
-    socket_unit_path.write_text(socket_text)
-    service_unit_path.write_text(service_text)
-    socket_unit_path.chmod(0o644)
-    service_unit_path.chmod(0o644)
-    subprocess.run(["/usr/bin/systemctl", "daemon-reload"], check=True,
-                   stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    subprocess.run(["/usr/bin/systemctl", "start", unit_name + ".socket"], check=True,
-                   stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    active = subprocess.run(["/usr/bin/systemctl", "is-active", "--quiet", unit_name + ".socket"],
-                            check=False, stdin=subprocess.DEVNULL)
-    if active.returncode != 0:
-        raise RuntimeError("systemd did not activate the disposable qualification socket unit")
+    created: list[tuple[Path, int]] = []
+
+    def create_unit(path: Path, contents: str) -> None:
+        # Exclusive creation prevents replacing a path that appeared after
+        # the collision check. Track the inode before writing so even a
+        # partial write failure can be rolled back safely.
+        with path.open("x", encoding="utf-8") as handle:
+            created.append((path, os.fstat(handle.fileno()).st_ino))
+            handle.write(contents)
+
+    try:
+        create_unit(socket_unit_path, socket_text)
+        create_unit(service_unit_path, service_text)
+        socket_unit_path.chmod(0o644)
+        service_unit_path.chmod(0o644)
+        subprocess.run(["/usr/bin/systemctl", "daemon-reload"], check=True,
+                       stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        subprocess.run(["/usr/bin/systemctl", "start", unit_name + ".socket"], check=True,
+                       stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        active = subprocess.run(["/usr/bin/systemctl", "is-active", "--quiet", unit_name + ".socket"],
+                                check=False, stdin=subprocess.DEVNULL)
+        if active.returncode != 0:
+            raise RuntimeError("systemd did not activate the disposable qualification socket unit")
+    except BaseException:
+        # A failed daemon reload or socket start must not leave a partial
+        # disposable installation behind. Stop by the unique unit name, then
+        # unlink only files this invocation created and whose bytes still
+        # match what it wrote.
+        subprocess.run(["/usr/bin/systemctl", "stop", unit_name + ".socket",
+                        unit_name + ".service"], check=False,
+                       stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        for path, created_inode in reversed(created):
+            try:
+                current = path.lstat()
+                if path.is_file() and not path.is_symlink() and current.st_ino == created_inode:
+                    path.unlink()
+            except OSError:
+                pass
+        subprocess.run(["/usr/bin/systemctl", "daemon-reload"], check=False,
+                       stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        raise
     return socket_unit_path, service_unit_path
 
 

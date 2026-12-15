@@ -6,12 +6,15 @@ from __future__ import annotations
 import json
 import os
 import selectors
+import shutil
 import signal
 import socket
 import subprocess
 import sys
+import tarfile
 import time
 from pathlib import Path
+from pathlib import PurePosixPath
 from typing import Any, Callable
 
 import local_research_authority as authority
@@ -22,6 +25,14 @@ STATE_ROOT = Path("/var/lib/genetik-authority")
 MAX_REQUEST_BYTES = 64 * 1024
 MAX_RESPONSE_BYTES = 1024 * 1024
 SYSTEMD_RUNNER = "/usr/bin/python3"
+SYSTEMD_RUN = "/usr/bin/systemd-run"
+SYSTEMCTL = "/usr/bin/systemctl"
+WORKER_USER = "genetik-worker"
+MAX_CANONICAL_LEDGER_BYTES = 16 * 1024 * 1024
+
+
+def _is_root_authority() -> bool:
+    return os.geteuid() == 0
 
 
 def _read_frame(connection: socket.socket) -> bytes:
@@ -43,12 +54,19 @@ def _read_frame(connection: socket.socket) -> bytes:
 
 def _protocol_digest(program_dir: Path) -> str:
     package_path = program_dir / "program.json"
-    authority.require_protected_file(package_path)
+    marker_path = program_dir / "PROGRAM.sha256"
     try:
-        package = json.loads(package_path.read_bytes())
+        if (package_path.is_symlink() or marker_path.is_symlink()
+                or not package_path.is_file() or not marker_path.is_file()):
+            raise authority.AuthorityError("frozen program and marker must be regular non-symlink files")
+        raw = package_path.read_bytes()
+        json.loads(raw)
+        marker = marker_path.read_text(encoding="ascii").split()
     except (OSError, json.JSONDecodeError) as exc:
-        raise authority.AuthorityError(f"cannot read protected frozen program: {exc}") from exc
-    digest = authority.sha256_bytes(authority.canonical_json(package))
+        raise authority.AuthorityError(f"cannot read the delegated frozen program: {exc}") from exc
+    digest = authority.sha256_bytes(raw)
+    if marker != [digest, "program.json"]:
+        raise authority.AuthorityError("frozen program checksum marker does not match exact file bytes")
     return digest
 
 
@@ -77,6 +95,285 @@ def _protocol_contains_run(program_dir: Path, run_id: str) -> bool:
     return run_id in ordered
 
 
+def _run_id_already_reserved(program_dir: Path, run_id: str) -> bool:
+    package = json.loads((program_dir / "program.json").read_bytes())
+    budget = package.get("program_budget")
+    if not isinstance(budget, dict) or not isinstance(budget.get("ledger_dir"), str):
+        raise authority.AuthorityError("protocol lacks a canonical process ledger path")
+    ledger = Path(budget["ledger_dir"]) / "process-events.jsonl"
+    if not ledger.exists():
+        return False
+    if ledger.is_symlink() or not ledger.is_file():
+        raise authority.AuthorityError("canonical process ledger event stream is not a regular file")
+    if ledger.stat().st_size > MAX_CANONICAL_LEDGER_BYTES:
+        raise authority.AuthorityError("canonical process ledger exceeds the bounded admission read size")
+    try:
+        for line in ledger.read_bytes().splitlines():
+            event = json.loads(line)
+            if event.get("event") == "reserved" and event.get("run_id") == run_id:
+                return True
+    except (OSError, json.JSONDecodeError, AttributeError) as exc:
+        raise authority.AuthorityError("canonical process ledger cannot be inspected safely") from exc
+    return False
+
+
+def _snapshot_source_tree(package: dict[str, Any], snapshot_root: Path,
+                          path_allowlist: list[str]) -> list[str]:
+    """Materialize the exact Git tree named by source_commit, without hooks."""
+    source_files = [item for item in package.get("artifacts", [])
+                    if isinstance(item, dict) and item.get("role") == "source"]
+    if not source_files:
+        return []
+    if not path_allowlist:
+        raise authority.AuthorityError("source execution requires a root-owned repository path allowlist")
+    for entry in path_allowlist:
+        path = PurePosixPath(entry)
+        if (not entry or path.is_absolute() or any(part in {"", ".", ".."} for part in path.parts)
+                or any(char in entry for char in "*?[]")):
+            raise authority.AuthorityError("source tree policy has an unsafe path prefix")
+    commit = package.get("source_commit")
+    if (not isinstance(commit, str) or len(commit) != 40
+            or any(char not in "0123456789abcdef" for char in commit)):
+        raise authority.AuthorityError("source artifacts require a full frozen source_commit")
+    roots: set[Path] = set()
+    for item in source_files:
+        path = Path(item["path"]).resolve(strict=True)
+        result = subprocess.run(["/usr/bin/git", "-c", "core.hooksPath=/dev/null",
+                                 "-C", str(path.parent), "rev-parse", "--show-toplevel"],
+                                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                stderr=subprocess.PIPE, text=True, timeout=5, check=False,
+                                env={"PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C"})
+        if result.returncode != 0:
+            raise authority.AuthorityError("cannot identify the Git root for a pinned source artifact")
+        roots.add(Path(result.stdout.strip()).resolve(strict=True))
+    if len(roots) != 1:
+        raise authority.AuthorityError("one protocol must resolve its source artifacts to one Git tree")
+    root = next(iter(roots))
+    tree_dir = snapshot_root / "source-tree"
+    tree_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+    tree_digest = subprocess.run(["/usr/bin/git", "-C", str(root), "rev-parse",
+                                  commit + "^{tree}"], stdin=subprocess.DEVNULL,
+                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                 text=True, timeout=5, check=False,
+                                 env={"PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C"})
+    if tree_digest.returncode != 0 or len(tree_digest.stdout.strip()) not in {40, 64}:
+        raise authority.AuthorityError("frozen source commit is absent from the source repository")
+    archive_paths = [":(literal)" + entry for entry in path_allowlist]
+    archive = subprocess.run(["/usr/bin/git", "-C", str(root), "-c", "core.hooksPath=/dev/null",
+                              "archive", "--format=tar", commit, "--", *archive_paths],
+                            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, timeout=30, check=False,
+                            env={"PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C"})
+    if archive.returncode != 0:
+        raise authority.AuthorityError("cannot archive the frozen source commit")
+    try:
+        with tarfile.open(fileobj=__import__("io").BytesIO(archive.stdout), mode="r:") as tar:
+            for member in tar:
+                path = PurePosixPath(member.name)
+                if path.is_absolute() or ".." in path.parts or member.issym() or member.islnk() or not (member.isfile() or member.isdir()):
+                    raise authority.AuthorityError("frozen Git source tree contains an unsupported entry")
+                destination = tree_dir.joinpath(*path.parts)
+                if member.isdir():
+                    destination.mkdir(mode=0o700, parents=True, exist_ok=True)
+                else:
+                    destination.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+                    content = tar.extractfile(member)
+                    if content is None:
+                        raise authority.AuthorityError("frozen source tree entry has no bytes")
+                    destination.write_bytes(content.read())
+                    destination.chmod(0o555 if member.mode & 0o111 else 0o444)
+        # mkdir(mode=...) is filtered by the authority service's umask. Make
+        # every directory explicitly traversable by the worker after extraction.
+        directories = sorted((path for path in tree_dir.rglob("*") if path.is_dir()),
+                             key=lambda path: len(path.parts), reverse=True)
+        for directory in directories:
+            directory.chmod(0o555)
+        tree_dir.chmod(0o555)
+        for item in source_files:
+            original = Path(item["path"]).resolve(strict=True)
+            try:
+                relative = original.relative_to(root)
+            except ValueError:
+                raise authority.AuthorityError(
+                    f"source artifact {item['id']} is outside its pinned Git repository")
+            if not any(relative == Path(prefix) or Path(prefix) in relative.parents
+                       for prefix in path_allowlist):
+                raise authority.AuthorityError(
+                    f"source artifact {item['id']} is outside the root-owned source-path allowlist")
+            frozen = tree_dir / relative
+            if (not frozen.is_file()
+                    or authority.sha256_bytes(frozen.read_bytes()) != item["sha256"]):
+                raise authority.AuthorityError(f"source artifact {item['id']} differs from frozen source_commit")
+    except (OSError, tarfile.TarError, ValueError) as exc:
+        if isinstance(exc, authority.AuthorityError):
+            raise
+        raise authority.AuthorityError(f"cannot safely materialize the frozen source tree: {exc}") from exc
+    binding = str(tree_dir) + ":" + str(root)
+    if any(char.isspace() or char in ":\\" for value in (str(tree_dir), str(root)) for char in value):
+        raise authority.AuthorityError("source bind paths with whitespace, colon, or backslash are unsupported")
+    return [binding]
+
+
+def _snapshot_protocol(program_dir: Path, state_root: Path,
+                       protocol_sha256: str, delegation_sha256: str,
+                       source_path_allowlist: list[str]
+                       ) -> tuple[Path, list[str], Path]:
+    """Copy the frozen package and every declared file into protected state.
+
+    The transient unit bind-mounts the verified copies over the original
+    absolute artifact paths. The original workspace is never made visible as
+    an input source after this point.
+    """
+    supplied_source = Path(program_dir)
+    try:
+        source = supplied_source.resolve(strict=True)
+    except OSError as exc:
+        raise authority.AuthorityError("protocol input directory is unavailable") from exc
+    if (supplied_source.is_symlink() or supplied_source.absolute() != source
+            or not source.is_dir()):
+        raise authority.AuthorityError("protocol directory must be a real directory")
+    package_path = source / "program.json"
+    marker_path = source / "PROGRAM.sha256"
+    if (package_path.is_symlink() or marker_path.is_symlink()
+            or not package_path.is_file() or not marker_path.is_file()):
+        raise authority.AuthorityError("frozen program and marker must be regular non-symlink files")
+    package_bytes = package_path.read_bytes()
+    try:
+        package = json.loads(package_bytes)
+    except json.JSONDecodeError as exc:
+        raise authority.AuthorityError("frozen program JSON is invalid") from exc
+    if authority.sha256_bytes(package_bytes) != protocol_sha256:
+        raise authority.AuthorityError("frozen program differs from delegated protocol digest")
+
+    snapshot_root = state_root / "snapshots" / protocol_sha256 / delegation_sha256
+    snapshot_program = snapshot_root / "program"
+    if snapshot_root.exists():
+        existing = snapshot_program / "program.json"
+        if not existing.is_file() or existing.read_bytes() != package_bytes:
+            raise authority.AuthorityError("existing protected snapshot conflicts with this protocol")
+    else:
+        snapshot_root.mkdir(mode=0o700, parents=True)
+        snapshot_program.mkdir(mode=0o700)
+        marker_bytes = marker_path.read_bytes()
+        if marker_bytes.split() != [protocol_sha256.encode("ascii"), b"program.json"]:
+            raise authority.AuthorityError("frozen package marker differs from exact protocol bytes")
+        shutil.copyfile(package_path, snapshot_program / "program.json")
+        shutil.copyfile(marker_path, snapshot_program / "PROGRAM.sha256")
+        (snapshot_program / "program.json").chmod(0o444)
+        (snapshot_program / "PROGRAM.sha256").chmod(0o444)
+        (snapshot_program / "runs").mkdir(mode=0o711)
+        source_runs = source / "runs"
+        if source_runs.exists():
+            if source_runs.is_symlink() or not source_runs.is_dir():
+                raise authority.AuthorityError("frozen run evidence path must be a real directory")
+            for run in package.get("runs", []):
+                run_id = run.get("run_id") if isinstance(run, dict) else None
+                if not isinstance(run_id, str) or not run_id or "/" in run_id or run_id in {".", ".."}:
+                    raise authority.AuthorityError("frozen protocol has an unsafe run identifier")
+                source_run = source_runs / run_id
+                if not source_run.exists():
+                    continue
+                if source_run.is_symlink() or not source_run.is_dir():
+                    raise authority.AuthorityError("frozen run evidence contains an unsupported entry")
+                for item in source_run.rglob("*"):
+                    if item.is_symlink() or not (item.is_file() or item.is_dir()):
+                        raise authority.AuthorityError("frozen run evidence contains a symlink or special file")
+                destination_run = snapshot_program / "runs" / run_id
+                shutil.copytree(source_run, destination_run)
+                for item in destination_run.rglob("*"):
+                    item.chmod(0o444 if item.is_file() else 0o555)
+                destination_run.chmod(0o555)
+        (snapshot_program / "runs").chmod(0o711)
+
+    snapshot_program.chmod(0o555)
+
+    readonly_binds: list[str] = []
+    artifacts = package.get("artifacts")
+    if not isinstance(artifacts, list):
+        raise authority.AuthorityError("frozen protocol has no artifact manifest")
+    gate_artifacts = [item for item in artifacts
+                      if isinstance(item, dict) and item.get("role") == "execution-gate"]
+    if (len(gate_artifacts) != 1
+            or gate_artifacts[0].get("sha256") is None):
+        raise authority.AuthorityError("protocol must pin exactly one execution-gate artifact")
+    artifact_root = snapshot_root / "artifacts"
+    artifact_root.mkdir(mode=0o700, exist_ok=True)
+    # Mount the allowlisted repository subset first. Individual pinned files
+    # below it are then restored at their original paths in the unit namespace.
+    readonly_binds.extend(_snapshot_source_tree(
+        package, snapshot_root, source_path_allowlist))
+    ids: set[str] = set()
+    for artifact in artifacts:
+        if not isinstance(artifact, dict) or not {
+                "id", "path", "sha256", "role"}.issubset(artifact):
+            raise authority.AuthorityError("frozen artifact record is incomplete")
+        artifact_id, raw_path = artifact["id"], artifact["path"]
+        if not isinstance(artifact_id, str) or not artifact_id or artifact_id in ids:
+            raise authority.AuthorityError("frozen artifact IDs are invalid or duplicated")
+        ids.add(artifact_id)
+        target = Path(raw_path)
+        if (not target.is_absolute() or target.is_symlink()
+                or target.resolve(strict=False) != target.absolute()
+                or not target.is_file()):
+            raise authority.AuthorityError(f"frozen artifact {artifact_id} is not a regular absolute file")
+        actual = authority.sha256_bytes(target.read_bytes())
+        if actual != artifact["sha256"]:
+            raise authority.AuthorityError(f"frozen artifact {artifact_id} digest mismatch")
+        saved = artifact_root / (authority.sha256_bytes(artifact_id.encode()) + ".blob")
+        if not saved.exists():
+            shutil.copyfile(target, saved)
+            saved.chmod(0o444)
+        if authority.sha256_bytes(saved.read_bytes()) != actual:
+            raise authority.AuthorityError(f"protected artifact snapshot {artifact_id} changed")
+        if any(char.isspace() or char in ":\\" for value in (str(saved), str(target)) for char in value):
+            raise authority.AuthorityError("artifact paths with whitespace, colon, or backslash are unsupported")
+        readonly_binds.append(str(saved) + ":" + str(target))
+    if authority.sha256_bytes((snapshot_program / "program.json").read_bytes()) != authority.sha256_bytes(package_bytes):
+        raise authority.AuthorityError("protected protocol snapshot differs from its source bytes")
+    if snapshot_program.stat().st_mode & 0o111 != 0o111:
+        raise authority.AuthorityError("protected protocol snapshot is not traversable")
+    budget = package.get("program_budget")
+    if not isinstance(budget, dict) or not isinstance(budget.get("ledger_dir"), str):
+        raise authority.AuthorityError("frozen program has no canonical ledger directory")
+    source_ledger = Path(budget["ledger_dir"])
+    program_id = budget.get("program_id")
+    if (not source_ledger.is_absolute() or source_ledger.is_symlink()
+            or not isinstance(program_id, str) or not program_id
+            or "/" in program_id or program_id in {".", ".."}):
+        raise authority.AuthorityError("frozen canonical ledger identity is invalid")
+    if (not source_ledger.is_dir()
+            or source_ledger.resolve(strict=True) != source_ledger.absolute()):
+        raise authority.AuthorityError("canonical process ledger must be an existing real directory")
+    protected_ledger = state_root / "canonical-ledgers" / program_id
+    protected_ledger.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if not protected_ledger.exists():
+        protected_ledger.mkdir(mode=0o700, parents=False)
+        if source_ledger.exists():
+            for entry in source_ledger.iterdir():
+                if entry.is_symlink() or not entry.is_file():
+                    raise authority.AuthorityError("canonical ledger contains an unsupported file type")
+                shutil.copyfile(entry, protected_ledger / entry.name)
+    for entry in protected_ledger.iterdir():
+        if entry.is_symlink() or not entry.is_file():
+            raise authority.AuthorityError("protected canonical ledger contains an unsupported file type")
+        entry.chmod(0o600)
+    if source_ledger.exists():
+        if source_ledger.is_symlink() or not source_ledger.is_dir():
+            raise authority.AuthorityError("canonical ledger path must be a real directory")
+    if any(char.isspace() for char in str(protected_ledger) + str(source_ledger)):
+        raise authority.AuthorityError("canonical ledger paths containing whitespace are unsupported")
+    rw_binds = [str(snapshot_program) + ":" + str(source),
+                str(protected_ledger) + ":" + str(source_ledger)]
+    if any(char.isspace() or char in ":\\" for item in rw_binds
+           for value in item.split(":", 1) for char in value):
+        raise authority.AuthorityError("protocol or ledger bind paths with whitespace, colon, or backslash are unsupported")
+    bind_properties = []
+    if readonly_binds:
+        bind_properties.append("--property=BindReadOnlyPaths=" + " ".join(readonly_binds))
+    bind_properties.append("--property=BindPaths=" + " ".join(rw_binds))
+    return snapshot_program, bind_properties, source_ledger.parent
+
+
 def _terminate_group(process: subprocess.Popen) -> None:
     try:
         os.killpg(process.pid, signal.SIGKILL)
@@ -84,19 +381,184 @@ def _terminate_group(process: subprocess.Popen) -> None:
         pass
 
 
+def _systemd_cpu_usec(unit: str) -> int:
+    result = subprocess.run([SYSTEMCTL, "show", "--property=CPUUsageNSec", "--value", unit],
+                            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, text=True, timeout=2, check=False)
+    if result.returncode != 0:
+        raise authority.AuthorityError("systemd worker unit CPU accounting is unavailable")
+    try:
+        return int(result.stdout.strip()) // 1000
+    except ValueError as exc:
+        raise authority.AuthorityError("systemd returned an invalid worker CPU counter") from exc
+
+
+def _stop_unit(unit: str) -> None:
+    subprocess.run([SYSTEMCTL, "kill", "--kill-whom=all", "--signal=SIGTERM", unit],
+                   stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                   stderr=subprocess.DEVNULL, timeout=2, check=False)
+    time.sleep(0.25)
+    subprocess.run([SYSTEMCTL, "stop", unit], stdin=subprocess.DEVNULL,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                   timeout=3, check=False)
+
+
+def _unit_id(delegation: dict[str, Any], invocation_id: str) -> str:
+    seed = f"{delegation['delegation_id']}\n{invocation_id}".encode()
+    return "genetik-research-" + authority.sha256_bytes(seed)[:20] + ".service"
+
+
+def _gate_driver() -> str:
+    """Fixed root-owned wrapper: verify prior evidence, then run one new ID."""
+    return (
+        "import json,pathlib,subprocess,sys; gate,directory,run_id=sys.argv[1:]; "
+        "base=[sys.executable,'-B',gate]; "
+        "verify=subprocess.run(base+['verify-program','--protocol-dir',directory],"
+        "stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True); "
+        "print(verify.stdout,end=''); print(verify.stderr,file=sys.stderr,end=''); "
+        "sys.exit(verify.returncode or 125) if verify.returncode else None; "
+        "summary=json.loads(verify.stdout); "
+        "sys.exit(125) if summary.get('status')!='valid' else None; "
+        "package=json.loads((pathlib.Path(directory)/'program.json').read_bytes()); "
+        "ledger=pathlib.Path(package['program_budget']['ledger_dir'])/'process-events.jsonl'; "
+        "events=[json.loads(line) for line in ledger.read_bytes().splitlines()] if ledger.exists() else []; "
+        "sys.exit(125) if any(e.get('run_id')==run_id and e.get('event')=='reserved' for e in events) else None; "
+        "run=subprocess.run(base+['run-program','--protocol-dir',directory,'--run-id',run_id]); "
+        "sys.exit(run.returncode) if run.returncode else None; "
+        "check=subprocess.run(base+['verify-program','--protocol-dir',directory]); "
+        "sys.exit(check.returncode)"
+    )
+
+
+def _unit_processes(unit: str) -> tuple[str | None, list[int]]:
+    state = subprocess.run([SYSTEMCTL, "show", "--property=ActiveState", "--value", unit],
+                           stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                           stderr=subprocess.PIPE, text=True, timeout=2, check=False,
+                           env={"PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C"})
+    if state.returncode != 0:
+        # A transient unit is garbage-collected after it becomes inactive.
+        # Its cgroup directory disappears only after systemd has reaped every
+        # process in the unit. Treat an absent unit as stopped only when the
+        # corresponding system.slice cgroup is also absent.
+        if state.returncode != 4 or "could not be found" not in state.stderr:
+            raise authority.AuthorityError("cannot query the interrupted systemd worker unit")
+        cgroup = Path("/sys/fs/cgroup/system.slice") / unit
+        if cgroup.exists():
+            pids: list[int] = []
+            for candidate in [cgroup, *cgroup.rglob("*")]:
+                if candidate.is_dir():
+                    try:
+                        pids.extend(int(value) for value in
+                                    (candidate / "cgroup.procs").read_text().split())
+                    except (OSError, ValueError) as exc:
+                        raise authority.AuthorityError(
+                            "cannot enumerate a transient unit whose systemd record disappeared") from exc
+            return "unknown", sorted(set(pids))
+        return "absent", []
+    group = subprocess.run([SYSTEMCTL, "show", "--property=ControlGroup", "--value", unit],
+                           stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                           stderr=subprocess.PIPE, text=True, timeout=2, check=False,
+                           env={"PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C"})
+    if group.returncode != 0 or not group.stdout.strip().startswith("/"):
+        raise authority.AuthorityError("cannot verify the interrupted worker cgroup")
+    directory = Path("/sys/fs/cgroup") / group.stdout.strip().lstrip("/")
+    if not directory.exists():
+        return state.stdout.strip(), []
+    pids: list[int] = []
+    for candidate in [directory, *directory.rglob("*")]:
+        if not candidate.is_dir():
+            continue
+        procs = candidate / "cgroup.procs"
+        try:
+            pids.extend(int(value) for value in procs.read_text().split())
+        except (OSError, ValueError) as exc:
+            raise authority.AuthorityError("cannot enumerate interrupted worker descendants") from exc
+    return state.stdout.strip(), sorted(set(pids))
+
+
+def _recover_interrupted_reservation(ledger: Path, lock: Path,
+                                     delegation: dict[str, Any]) -> str | None:
+    state = authority.replay_ledger(ledger, delegation)
+    if state.pending is None:
+        return None
+    event = next((json.loads(line) for line in ledger.read_bytes().splitlines()
+                  if json.loads(line).get("event") == "invocation_reserved"
+                  and json.loads(line).get("invocation_id") == state.pending), None)
+    if event is None:
+        raise authority.AuthorityError("pending reservation has no durable admission record")
+    current_boot = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+    unit = _unit_id(delegation, state.pending)
+    if event.get("boot_id") == current_boot:
+        before, _ = _unit_processes(unit)
+        if before == "unknown":
+            raise authority.AuthorityError("interrupted worker cgroup exists without a readable systemd unit")
+        if before != "absent":
+            _stop_unit(unit)
+            after, pids = _unit_processes(unit)
+            if after not in {"inactive", "failed", "absent"} or pids:
+                raise authority.AuthorityError("interrupted worker descendants remain; reservation stays pending")
+    authority.finish_invocation(
+        ledger, lock, delegation, invocation_id=state.pending, outcome="interrupted",
+        measured_cpu_seconds=None, measured_elapsed_seconds=None)
+    return state.pending
+
+
 def _execute_gate(command: list[str], *, cpu_cap: float, elapsed_cap: float,
                   cpu_reader: Callable[[], int] = _read_cgroup_cpu_usec,
                   state_root: Path = STATE_ROOT,
-                  output_cap: int = MAX_RESPONSE_BYTES) -> dict[str, Any]:
-    started_wall = time.monotonic()
-    started_cpu = cpu_reader()
+                  output_cap: int = MAX_RESPONSE_BYTES,
+                  unit_runner: bool = True,
+                  unit_properties: list[str] | None = None,
+                  process_ledger_root: Path | None = None,
+                  unit: str | None = None,
+                  invocation_start_wall: float | None = None,
+                  invocation_start_cpu_usec: int | None = None) -> dict[str, Any]:
+    if not unit_runner:
+        raise authority.AuthorityError("direct subprocess execution is test-only and cannot authorize work")
+    if not _is_root_authority():
+        raise authority.AuthorityError("system research authority must run as root")
+    if not command or command[0] != SYSTEMD_RUNNER:
+        raise authority.AuthorityError("worker command must use the installed Python interpreter")
+    if unit is None or not unit.startswith("genetik-research-") or not unit.endswith(".service"):
+        raise authority.AuthorityError("worker unit must be bound to a delegated invocation")
+    # The paired quota and runtime ceiling provide an independent conservative
+    # upper bound if this authority process itself is interrupted. Live CPU
+    # monitoring below terminates earlier at the exact reserved ceiling.
+    requested_quota = 95.0 * cpu_cap / elapsed_cap
+    if requested_quota < 1.0:
+        raise authority.AuthorityError(
+            "systemd CPUQuota minimum cannot safely enforce this CPU-to-elapsed reservation")
+    quota_percent = min(1000.0, requested_quota)
+    safe_runtime = elapsed_cap * 0.95
+    unit_command = [SYSTEMD_RUN, "--system", "--wait", "--pipe", "--unit=" + unit,
+                    "--uid=root", "--property=RuntimeMaxSec=" + f"{safe_runtime:.3f}s",
+                    "--property=CPUAccounting=yes", "--property=CPUQuota=" + f"{quota_percent:.3f}%",
+                    "--property=KillMode=control-group", "--property=TimeoutStopSec=1s",
+                    "--property=SendSIGKILL=yes", "--property=NoNewPrivileges=yes",
+                    "--property=ProtectSystem=strict", "--property=ProtectHome=yes",
+                    "--property=PrivateNetwork=yes", "--property=PrivateTmp=yes",
+                    "--property=PrivateDevices=yes", "--property=ProtectKernelTunables=yes",
+                    "--property=ProtectKernelModules=yes", "--property=ProtectControlGroups=yes",
+                    "--property=RestrictSUIDSGID=yes", "--property=LockPersonality=yes",
+                    "--property=ProtectProc=invisible", "--property=ProcSubset=pid",
+                    "--property=RestrictNamespaces=yes",
+                    "--property=CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_FOWNER CAP_KILL CAP_SETGID CAP_SETUID CAP_SYS_RESOURCE",
+                    "--property=RestrictAddressFamilies=AF_UNIX", "--property=TasksMax=512",
+                    "--property=WorkingDirectory=" + str(state_root / "snapshots"),
+                    *(unit_properties or []),
+                    *command]
+    started_wall = invocation_start_wall if invocation_start_wall is not None else time.monotonic()
+    started_service_cpu = (invocation_start_cpu_usec if invocation_start_cpu_usec is not None
+                           else cpu_reader())
     output = bytearray()
-    process = subprocess.Popen(command, stdin=subprocess.DEVNULL,
+    process = subprocess.Popen(unit_command, stdin=subprocess.DEVNULL,
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                env={"PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C",
                                     "PYTHONHASHSEED": "0",
-                                    "GENETIK_RESEARCH_PROCESS_LEDGER_ROOT": str(state_root / "process-ledgers"),
-                                    "GENETIK_AUTHORITY_WORKER_USER": "genetik-worker"},
+                                    "GENETIK_RESEARCH_PROCESS_LEDGER_ROOT": str(
+                                        process_ledger_root or (state_root / "process-ledgers")),
+                                    "GENETIK_RESEARCH_WORKER_UID": str(__import__("pwd").getpwnam(WORKER_USER).pw_uid),
+                                    "GENETIK_RESEARCH_WORKER_GID": str(__import__("grp").getgrnam(WORKER_USER).gr_gid)},
                                close_fds=True, start_new_session=True)
     selector = selectors.DefaultSelector()
     assert process.stdout is not None
@@ -106,13 +568,15 @@ def _execute_gate(command: list[str], *, cpu_cap: float, elapsed_cap: float,
     try:
         while process.poll() is None or selector.get_map():
             elapsed = time.monotonic() - started_wall
-            cpu = (cpu_reader() - started_cpu) / 1_000_000
+            worker_cpu = _systemd_cpu_usec(unit) / 1_000_000
+            service_cpu = max(0, cpu_reader() - started_service_cpu) / 1_000_000
+            cpu = worker_cpu + service_cpu
             if elapsed >= elapsed_cap:
                 reason = "elapsed_limit"
-                _terminate_group(process)
+                _stop_unit(unit)
             elif cpu >= cpu_cap:
                 reason = "cpu_limit"
-                _terminate_group(process)
+                _stop_unit(unit)
             for key, _ in selector.select(0.01):
                 try:
                     chunk = os.read(key.fd, min(65536, output_cap + 1 - len(output)))
@@ -125,7 +589,7 @@ def _execute_gate(command: list[str], *, cpu_cap: float, elapsed_cap: float,
                     output.extend(chunk)
                     if len(output) > output_cap:
                         reason = "output_limit"
-                        _terminate_group(process)
+                        _stop_unit(unit)
             if reason is not None and process.poll() is not None:
                 # Continue draining until EOF after group termination.
                 pass
@@ -133,21 +597,27 @@ def _execute_gate(command: list[str], *, cpu_cap: float, elapsed_cap: float,
     finally:
         selector.close()
         if process.poll() is None:
-            _terminate_group(process)
+            _stop_unit(unit)
             process.wait()
     elapsed = time.monotonic() - started_wall
-    cpu = max(0.0, (cpu_reader() - started_cpu) / 1_000_000)
+    worker_cpu = max(0.0, _systemd_cpu_usec(unit) / 1_000_000)
+    service_cpu = max(0, cpu_reader() - started_service_cpu) / 1_000_000
+    cpu = worker_cpu + service_cpu
+    subprocess.run([SYSTEMCTL, "reset-failed", unit], stdin=subprocess.DEVNULL,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                   timeout=2, check=False)
     return {"returncode": returncode, "reason": reason,
             "elapsed_seconds": elapsed, "cpu_seconds": cpu,
+            "worker_cgroup_cpu_seconds": worker_cpu,
+            "authority_service_cpu_seconds": service_cpu,
             "output": bytes(output)}
 
 
 def execute_request(request: dict[str, Any], policy: dict[str, Any], *,
                     state_root: Path = STATE_ROOT,
                     cpu_reader: Callable[[], int] = _read_cgroup_cpu_usec) -> dict[str, Any]:
-    if os.geteuid() == 0:
-        raise authority.AuthorityError(
-            "root authority execution is disabled until the separate worker-UID launch is qualified")
+    if not _is_root_authority():
+        raise authority.AuthorityError("installed local authority must run as root")
     delegation, slot = authority.validate_invocation_request(request, policy)
     program_dir = Path(delegation["protocol_dir"])
     if _protocol_digest(program_dir) != delegation["protocol_sha256"]:
@@ -159,20 +629,71 @@ def execute_request(request: dict[str, Any], policy: dict[str, Any], *,
     invocation_id = request["invocation_id"]
     if not _protocol_contains_run(program_dir, invocation_id):
         raise authority.AuthorityError("requested invocation is not in the frozen protocol plan")
-
+    if _run_id_already_reserved(program_dir, invocation_id):
+        raise authority.AuthorityError("protocol run identifier has already been consumed")
     boot_id = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
-    boottime_ns = time.clock_gettime_ns(time.CLOCK_BOOTTIME)
+    invocation_start_wall = time.monotonic()
+    invocation_start_cpu_usec = cpu_reader()
     ledger_dir = state_root / "accounting" / delegation["program_id"]
     ledger = ledger_dir / "events.jsonl"
     lock = ledger_dir / "events.lock"
-    authority.reserve_invocation(ledger, lock, delegation,
-                                 invocation_id=invocation_id,
-                                 boot_id=boot_id, boottime_ns=boottime_ns)
-    command = [SYSTEMD_RUNNER, "-B", str(gate_path), "run-program",
-               "--protocol-dir", str(program_dir), "--run-id", invocation_id]
+    ledger_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+    interrupted = _recover_interrupted_reservation(ledger, lock, delegation)
+    if interrupted is not None:
+        prior_slot = next(item for item in delegation["run_plan"]
+                          if item["invocation_id"] == interrupted)
+        if prior_slot["role"] == "measurement":
+            raise authority.AuthorityError(
+                "an interrupted measurement is charged and terminates this scientific delegation")
+    authority.reserve_invocation(
+        ledger, lock, delegation, invocation_id=invocation_id,
+        boot_id=boot_id,
+        boottime_ns=time.clock_gettime_ns(time.CLOCK_BOOTTIME))
+    execution_program_dir = program_dir
+    try:
+        snapshot_program, bind_args, process_ledger_root = _snapshot_protocol(
+            execution_program_dir, state_root, delegation["protocol_sha256"],
+            authority.sha256_bytes(authority.canonical_json(delegation)),
+            delegation["source_path_allowlist"])
+    except Exception:
+        # A failed protected snapshot is still a consumed attempt. If even
+        # writing its terminal event fails, the pending reservation blocks
+        # every subsequent admission and restart recovery remains fail-closed.
+        measured_cpu = max(0, cpu_reader() - invocation_start_cpu_usec) / 1_000_000
+        measured_elapsed = time.monotonic() - invocation_start_wall
+        authority.finish_invocation(
+            ledger, lock, delegation, invocation_id=invocation_id,
+            outcome="input_snapshot_failed", measured_cpu_seconds=measured_cpu,
+            measured_elapsed_seconds=measured_elapsed)
+        raise
+    package = json.loads((snapshot_program / "program.json").read_bytes())
+    gate_artifact = next(item for item in package["artifacts"]
+                         if item["role"] == "execution-gate")
+    if gate_artifact["sha256"] != delegation["gate_sha256"]:
+        raise authority.AuthorityError("installed gate identity differs from the frozen execution-gate artifact")
+    preparation_elapsed = time.monotonic() - invocation_start_wall
+    preparation_cpu = max(0, cpu_reader() - invocation_start_cpu_usec) / 1_000_000
+    if (preparation_elapsed >= float(slot["elapsed_seconds"])
+            or preparation_cpu >= float(slot["cpu_seconds"])):
+        # The slot is already durably charged. Do not start a child after
+        # snapshot preparation consumed its complete invocation allowance.
+        authority.finish_invocation(
+            ledger, lock, delegation, invocation_id=invocation_id,
+            outcome="preparation_limit", measured_cpu_seconds=preparation_cpu,
+            measured_elapsed_seconds=preparation_elapsed)
+        raise authority.AuthorityError("protected input preparation exhausted the invocation allowance")
+
+    driver = _gate_driver()
+    command = [SYSTEMD_RUNNER, "-B", "-c", driver, str(gate_path),
+               str(execution_program_dir), invocation_id]
     result = _execute_gate(command, cpu_cap=float(slot["cpu_seconds"]),
                            elapsed_cap=float(slot["elapsed_seconds"]),
-                           cpu_reader=cpu_reader, state_root=state_root)
+                           cpu_reader=cpu_reader, state_root=state_root,
+                           unit_properties=["--property=ReadWritePaths=" + str(state_root), *bind_args],
+                           process_ledger_root=process_ledger_root,
+                           unit=_unit_id(delegation, invocation_id),
+                           invocation_start_wall=invocation_start_wall,
+                           invocation_start_cpu_usec=invocation_start_cpu_usec)
     if result["reason"] is not None:
         outcome = result["reason"]
     else:
@@ -185,6 +706,8 @@ def execute_request(request: dict[str, Any], policy: dict[str, Any], *,
             "program_id": delegation["program_id"], "invocation_id": invocation_id,
             "outcome": outcome, "returncode": result["returncode"],
             "cpu_seconds": result["cpu_seconds"],
+            "worker_cgroup_cpu_seconds": result["worker_cgroup_cpu_seconds"],
+            "authority_service_cpu_seconds": result["authority_service_cpu_seconds"],
             "elapsed_seconds": result["elapsed_seconds"],
             "output_sha256": authority.sha256_bytes(result["output"]),
             "output": result["output"].decode("utf-8", errors="replace")}
@@ -196,6 +719,7 @@ def serve_connection(connection: socket.socket, *, policy_path: Path = POLICY_PA
     policy = authority.load_protected_policy(policy_path)
     peer = authority.require_peer_uid(connection, policy)
     request_bytes = _read_frame(connection)
+    connection.settimeout(None)
     try:
         request = json.loads(request_bytes)
     except json.JSONDecodeError as exc:
@@ -208,7 +732,15 @@ def serve_connection(connection: socket.socket, *, policy_path: Path = POLICY_PA
 
 def main() -> int:
     try:
-        connection = socket.socket(fileno=os.dup(0))
+        expected_pid = int(os.environ.get("LISTEN_PID", "0"))
+        descriptor_count = int(os.environ.get("LISTEN_FDS", "0"))
+        if expected_pid != os.getpid() or descriptor_count != 1:
+            raise authority.AuthorityError("service must be started by its installed systemd socket")
+        listener = socket.socket(fileno=os.dup(3))
+        listener.settimeout(10)
+        connection, _peer_address = listener.accept()
+        listener.close()
+        connection.settimeout(10)
         with connection:
             try:
                 response = serve_connection(connection)

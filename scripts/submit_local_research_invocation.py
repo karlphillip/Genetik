@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Submit one predeclared invocation to the local research authority."""
+
+from __future__ import annotations
+
+import json
+import socket
+import sys
+from pathlib import Path
+from typing import Any
+
+
+SOCKET_PATH = Path("/run/genetik-research-authority.sock")
+MAX_REQUEST_BYTES = 64 * 1024
+MAX_RESPONSE_BYTES = 1024 * 1024
+
+
+def _canonical_json(value: Any) -> bytes:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"),
+                      ensure_ascii=False, allow_nan=False).encode("utf-8")
+
+
+def submit(request_path: Path, *, socket_path: Path = SOCKET_PATH) -> dict[str, Any]:
+    request_bytes = request_path.read_bytes()
+    if len(request_bytes) > MAX_REQUEST_BYTES:
+        raise ValueError("request exceeds the 64 KiB local protocol limit")
+    request = json.loads(request_bytes)
+    if not isinstance(request, dict):
+        raise ValueError("request must be a JSON object")
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
+        connection.settimeout(3600)
+        connection.connect(str(socket_path))
+        connection.sendall(_canonical_json(request) + b"\n")
+        response = bytearray()
+        while len(response) <= MAX_RESPONSE_BYTES:
+            chunk = connection.recv(min(65536, MAX_RESPONSE_BYTES + 1 - len(response)))
+            if not chunk:
+                break
+            response.extend(chunk)
+            if b"\n" in chunk:
+                break
+    if len(response) > MAX_RESPONSE_BYTES:
+        raise ValueError("authority response exceeded the 1 MiB protocol limit")
+    line = bytes(response).split(b"\n", 1)[0]
+    result = json.loads(line)
+    if not isinstance(result, dict):
+        raise ValueError("authority returned a non-object response")
+    return result
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = sys.argv[1:] if argv is None else argv
+    if len(args) != 1:
+        print("usage: submit_local_research_invocation.py REQUEST.json", file=sys.stderr)
+        return 2
+    try:
+        result = submit(Path(args[0]))
+    except (OSError, ValueError, json.JSONDecodeError, socket.timeout) as error:
+        print(f"local research request failed: {error}", file=sys.stderr)
+        return 1
+    print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
+    return 0 if result.get("outcome") == "completed" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

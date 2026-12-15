@@ -1,158 +1,75 @@
 # Local delegated research authority
 
-## Purpose
+## Architecture
 
-Genetik's repository checks and research ledger are useful admission controls,
-but they are not an operating-system trust boundary. A process running as the
-repository owner can edit user-owned units, task JSON, and the current
-`~/.local/state/genetik` ledger. The existing `genetik-engineering.service` is
-a systemd **user** unit with the same UID as the interactive Codex process; it
-has no `ProtectSystem`, namespace, or `NoNewPrivileges` restrictions. It is a
-scheduler, not an isolation boundary.
+The authority has four distinct roles:
 
-The durable boundary must be installed once by an administrator and then
-operate without network access. The administrator's installation is the
-resource delegation. No terminal prompt, PTY, environment value, caller JSON,
-repository file, or model response can expand that delegation.
+1. A local administrator installs a root-owned, read-only policy in `/etc/genetik-authority/`. The policy delegates fixed CPU, elapsed, invocation, repair, measurement, scope, access, source-path, protocol, and executable ceilings. It is not writable by the requester or research worker. An empty `delegations` list authorizes no execution.
+2. The requesting coordinator connects to a systemd-activated Unix socket. The socket group and Linux `SO_PEERCRED` restrict callers to the configured UID. Requests identify a previously delegated invocation; they cannot supply limits, commands, approval assertions, or new protocols.
+3. The root-owned authority and installed research gate verify the frozen program, exact file digest marker, declared artifact hashes, pinned Git source commit, and protected canonical ledger snapshot. They bind verified copies into a transient systemd service. The transient service has a dedicated cgroup, CPU accounting/quota, a monotonic runtime ceiling, `KillMode=control-group`, private networking, and a read-only system tree except protected authority state and the task output snapshot. Before each run the installed gate's read-only `verify-program` path validates prior receipts, captured streams, output slots, and the canonical process ledger; it checks that the requested run ID has not already been reserved.
+4. The trusted gate drops each admitted target command to the separate `genetik-worker` UID, clears supplementary groups, sets `NoNewPrivileges`, and applies the existing per-process limits. The worker cannot write the root-owned policy, authority ledger, or installed gate. Completed run evidence is sealed root-owned before later invocations.
 
-## Proposed local trust boundary
+The system socket activates one request handler at a time; there is no continuously running authority daemon. Unix sockets, protected files, and systemd's local manager require no network connection. The root-owned authority service is deliberately small but privileged because it must authenticate the kernel peer, reserve the root-owned ledger, snapshot protected inputs, and start the fixed transient unit. Its systemd unit has a bounded capability set, filesystem protections, private networking, and a coarse runtime backstop. It starts only the installed, hash-checked gate entry point. The research executable and target scripts run as the unprivileged worker.
 
-Use a systemd **system** socket unit and short-lived service activation rather
-than a continuously running daemon:
+The protocol directory may originate in the submitter's writable workspace: the root-owned delegation pins its exact bytes and the service copies them into protected state before execution. The protected source-path allowlist limits which tracked repository subtrees are copied from the frozen Git commit. All other inputs must be listed as hash-pinned regular-file artifacts. Unlisted repository paths and arbitrary files in the caller's checkout are not mounted into the transient unit. OS interpreter and shared-library files remain part of the locally installed operating-system trust base; the deployment does not claim a hermetic operating-system image.
 
-1. A root-owned, read-only policy in `/etc/genetik-authority/` contains the
-   overall CPU, elapsed, invocation, recovery, access, and scope ceilings.
-   Only the administrator can replace it. The allowed policy is immutable to
-   Codex and to every worker.
-2. The system socket accepts requests from a dedicated submitter group. The
-   activated service checks `SO_PEERCRED`; it does not trust a UID in request
-   JSON. The service implementation, verifier, units, and policy are installed
-   root-owned. A Unix socket is local and remains available offline.
-3. A dedicated authority identity owns persistent append-only accounting in
-   `/var/lib/genetik-authority/`. A distinct worker identity executes frozen
-   protocol commands in a systemd-controlled unit. The worker cannot write the
-   policy or accounting. A task request can select an already delegated scope,
-   but cannot supply new ceilings.
-4. Admission locks the program, replays the hash chain, checks the exact
-   protocol and canonical predecessor state, verifies there is no pending
-   reservation, reserves resources, and fsyncs before launch. The charged
-   reservation is never returned after failure or interruption. A worker
-   restart cannot reuse an invocation identifier.
-5. The authority supervises the whole worker cgroup. systemd enforces an
-   independent elapsed deadline and kills the control group; the authority
-   monitors cgroup CPU accounting against the cumulative CPU reservation. The
-   existing research gate remains the protocol-level verifier. Both records
-   must reconcile before another invocation is admitted.
-6. Premeasurement recovery is a separate state transition within the
-   delegation. It requires the exact predecessor protocol digest, authority
-   ledger head, canonical research-ledger head, receipt/output hashes, no
-   outstanding reservation and no measurement observation. It can consume
-   only predelegated repair capacity, and it appends a successor activation;
-   it does not edit history or make an unfavorable result retryable.
+Every reservation is fsynced before input snapshotting and consumes its full reserved allowance after success, failure, or interruption. The service measures its own cgroup CPU from reservation time and adds the transient worker cgroup CPU, so setup, output draining, and worker descendants share the per-invocation budget. A stable invocation-to-unit name lets restart recovery stop and inspect the prior cgroup before it closes an interrupted reservation. A measurement interruption is terminal for that delegation. A stale, active, or unaccounted cgroup blocks further admission. A new request cannot reuse a reserved invocation ID.
 
-The service must not run repository-controlled Python as root. The intended
-privileged component is narrow: authenticate the local peer, validate the
-root-owned delegation, reserve and account resources, snapshot hash-pinned
-inputs, and start/stop the fixed worker unit. The worker must have no
-capabilities, no network, a read-only source snapshot, and a task-owned output
-directory. Review and qualification are required admission stages; they are
-not operator authorization and cannot change the policy.
+## Current qualification status
 
-## Implementation status and qualification boundary
+The candidate contains socket and service units, an installer and rollback script, a read-only health check, a request client, a privileged disposable cgroup qualification command, root-owned input snapshots, a transient cgroup launcher, and the gate's explicit worker UID drop. The Python authority tests exercise policy, reservation, restart, duplicate, concurrency, and artifact-snapshot logic. They are unprivileged tests and do **not** prove cross-UID behavior, systemd cgroup accounting, descendant cleanup, mount substitution resistance, installed policy protection, or installer rollback on this Jetson.
 
-The current branch contains an accounting prototype and a one-request service
-prototype, not an installed or usable operating-system authority. In
-particular, the service refuses to run as root and does not yet drop to a
-dedicated worker UID, snapshot protected protocol inputs, install systemd
-socket/service units, or supply an installer and rollback. Its socket and
-subprocess tests use disposable same-UID fixtures and monkeypatched protected
-file checks; they demonstrate request parsing and accounting behavior only.
-They do not prove cross-UID isolation, filesystem immutability, network denial,
-systemd cgroup enforcement, or resistance to PTY/self-authorization. Do not
-install this prototype, use it to authorize work, or activate the Stage D
-request. A complete trusted launcher and its kernel-enforced qualification
-remain blocking work.
+No privileged installation was made. This Codex process is UID 1000; `sudo -n true` reports that a password is required. The existing systemd user scheduler is the same UID and is not an authority boundary. The installed system qualification therefore remains outstanding and must be run after an administrator reviews and installs the candidate. A hosted or mocked test cannot replace it.
 
-## Resource and recovery rules
+The Stage D-specific correction is not activated. The existing preparation request and all historical research records remain unchanged. Current source evidence does not yet admit its successor: the preserved predecessor still declares nine total invocations, including the already-consumed `preflight-candidate`, whereas the corrected request requires two fresh qualification runs plus eight untouched measurement arms and an eleven-invocation lifetime ceiling. The request must be carried by a reviewed successor protocol through the repository's existing append-only recovery gate before an authority policy can delegate it.
 
-The delegated envelope is independent of each experiment's protocol. A
-protocol may subdivide the remaining envelope into phases and invocations, but
-the authority verifies their sum and reserves supervisor, setup, review,
-analysis, reporting, and contingency costs before activation. Unused capacity
-can be reassigned to another already-delegated phase only when its reviewed
-protocol permits that use. The authority never increases the outer ceiling.
+Remaining integration and qualification conditions are:
 
-Every reservation consumes its full reserved allowance, including a failed,
-interrupted, or incomplete invocation. Results and measured CPU/wall are
-recorded separately. An interrupted or ambiguous reservation blocks
-scientific continuation until replay proves its terminal state; it is never
-silently treated as unused capacity.
+- The exact Stage D predecessor is independently verifiable with `research_execution.py verify-program`. It reports one valid reserved invocation and the failed receipt SHA recorded below; the captured stdout and stderr hashes match that receipt. The protected canonical process ledger is the source of historical charge continuity; the separate authority ledger records new delegated reservations. This check does not create or admit the missing corrected successor.
+- The generic correction-record primitive is not exposed as a socket operation and is not an authorization path. The current service does not yet authenticate a corrected successor's recovery specification and review bundle, nor append the authority-side activation record. Automated premeasurement correction and Stage D adoption therefore remain blocked. No caller-supplied digest can activate a correction through the installed request protocol.
+- The existing authority ledger is root-owned against ordinary requesters and workers, but the root service is the trusted writer. A compromise of that installed authority code or the Jetson administrator is outside the unprivileged requester/worker boundary; full-machine physical rollback is also outside it.
+- The privilege separation and cgroup termination script has not run on the kernel. Its disposable qualification command must pass before any real allocation is activated.
+- The prepared Stage D request has not been admitted through this authority. The service must not be given a Stage D policy entry until independent review verifies the actual predecessor chain, the corrected successor protocol, all ten fresh invocation identities, and the remaining resources.
 
-The portable accounting module added with this proposal is deliberately not
-an installed authority by itself. Running it from a checkout, or storing its
-policy beside repository files, provides no security. The root-owned system
-installation and separate worker identity are required for enforcement.
+Until those gates pass, do not install a research delegation, activate Stage D, or treat a unit-file verification as deployment qualification.
 
-## Current machine assessment
+## Local installation and rollback
 
-On the inspected Jetson workspace, the interactive process runs as UID 1000.
-It belongs to the sudo group, but `sudo -n true` fails; no password was
-available to this session. The active Codex process is in the GNOME Terminal
-user cgroup. The installed engineering timer invokes the same UID through a
-systemd user unit and therefore does not isolate it. systemd 255 and unified
-cgroup v2 controllers (`cpu`, `memory`, `pids`, among others) are available.
-No system-level Genetik authority unit or dedicated authority/worker identity
-is currently installed. No privileged change was made during this task.
+The installation is one administrative command from a clean, independently reviewed checkout. It checks the package manifest and systemd unit syntax, refuses to overwrite different pre-existing files, creates only the dedicated `genetik-submit` group and `genetik-worker` account, creates a root-owned `0400` policy with **no** active delegations, and enables the socket. It does not change sudo policy, AppArmor, global namespace settings, existing engineering units, or compiler/search configuration.
 
-This establishes that a protected system installation is feasible in principle,
-but does not qualify its kernel-enforced behavior. The proposed unit sandbox,
-peer credential checks, cross-UID file permissions, cgroup accounting, crash
-recovery, and rollback must be exercised after an administrator performs the
-one-time installation. Disposable same-UID tests cannot prove those properties.
-The current code is not ready for that installation.
+```sh
+sudo scripts/install_local_research_authority.sh "$USER"
+```
 
-## Stage D prospective adoption request
+Start a new login session after installation so the submitter receives the socket group. Then run the non-authorizing health probe and the actual kernel qualification:
 
-This is a prepared request, not an activated policy or a live-ledger change.
-It binds to the preserved failed preflight and the one already charged
-reservation:
+```sh
+python3 -B scripts/check_local_research_authority.py
+sudo /usr/bin/python3 -B /usr/lib/genetik-authority/scripts/qualify_installed_local_research_authority.py
+```
 
-| Field | Verified value |
-| --- | --- |
-| Program | `stage-d-jacobian-20261214` |
-| Predecessor protocol SHA-256 | `21c43f835aa87ae7a680cfb2944a5f64b0fdda5177cc4335a731f8a63770946b` |
-| Canonical ledger head | `b80058a8954947c7d53344c42202b1f7d508b39c7e4961dd337d6c85a6e1ac37` |
-| Failed receipt SHA-256 | `035c8d9de959366015e4f00835a4f2d18a64995db82e2feefe247a055b689639` |
-| Existing reservation | 1 invocation; 3.076508 charged CPU seconds; 3.148035726044327 charged wall seconds |
-| New prospective allocation | 2,700 CPU seconds; 3,600 elapsed seconds |
-| Prospective lifetime CPU/wall ceilings | 2,703.076508 CPU seconds; 3,603.1480357260443 elapsed seconds, including the original charged reservation |
-| New invocation slots | 10: fresh build, fresh smoke, and eight unchanged measurement arms |
-| Lifetime invocation ceiling | 11, including the preserved reservation |
-| Correction activations | 1 |
+The kernel qualification creates short-lived disposable systemd units. It checks the worker UID/GID, cgroup CPU accounting, elapsed-limit termination, and cleanup of a detached descendant. It runs no research protocol. It must report `status: passed`; otherwise do not add a resource delegation. The separate Python test suite remains required for authorization and ledger behavior. After a delegation is independently reviewed and installed by a local administrator, the coordinator submits only a predeclared invocation ID using `submit_local_research_invocation.py REQUEST.json`; the service obtains budgets, objective, executable, protocol and run identity from its protected policy.
 
-The expired 2,450 CPU-second / 3,100-second wall authorization is not carried
-forward. The new lifetime ceilings equal only the new allocation plus the
-exact historical charges; the unused portion of the expired envelope is not
-recovered. The expected existing science matrix, objective, inputs, seeds, order, and
-acceptance criteria remain unchanged. The amendment may include only the
-reviewed software/configuration correction. This request must be copied into
-the protected policy only after the local authority implementation and exact
-successor protocol receive independent review. This task does not activate it,
-create a new scientific receipt, or change the canonical ledger.
+Rollback stops and disables the socket, removes only the exact installed units and package files, removes only identities/group membership created by this installation when safe, and moves the protected policy into the preserved state directory. It keeps authority accounting and retired configuration for inspection:
 
-## One-time deployment and rollback
+```sh
+sudo scripts/uninstall_local_research_authority.sh
+```
 
-An eventual deployment package must provide an idempotent installer and a
-matching rollback. The operator should be able to inspect the exact installer,
-unit files, policy contents, source hashes, group membership, and Stage D
-request before one local administrative installation action creates the
-dedicated identities and installs root-owned files. It must not disable
-AppArmor, change global namespace policy, grant capabilities to general
-executables, or change existing engineering services. Rollback must stop the
-socket, preserve authority accounting, remove only exact installed files, and
-leave research records untouched. No installer or rollback is included in
-this candidate, so there is not yet an installation command to run.
+The installer and rollback commands are themselves local shell programs and must be reviewed from the exact published candidate before running as root. Installation does not request or store passwords, keys, or network credentials.
 
-Until that installation and cross-identity qualification are complete, use
-the existing gate only in its current manually qualified mode. Do not treat
-this proposal or the prepared Stage D request as permission to execute Stage D.
+## Stage D prospective continuation
+
+The existing prepared request remains unchanged at `docs/STAGE_D_LOCAL_AUTHORIZATION_REQUEST.json`, SHA-256 `c51135c35e09194f7f6fd64785370ce50297087817efbcc33a9277eb6b4d17bd`. It is a request record, not an installed policy entry, amendment activation, or permission to execute science.
+
+The verified predecessor is protocol SHA-256 `21c43f835aa87ae7a680cfb2944a5f64b0fdda5177cc4335a731f8a63770946b`, canonical ledger head `b80058a8954947c7d53344c42202b1f7d508b39c7e4961dd337d6c85a6e1ac37`, and failed receipt SHA-256 `035c8d9de959366015e4f00835a4f2d18a64995db82e2feefe247a055b689639`. The receipt reserves one invocation and records 3.076508 CPU seconds and 3.148035726044327 elapsed seconds. The target itself used 0.07650799999999999 CPU seconds and 0.14803572604432702 seconds wall; supervisor charges account for the difference.
+
+The prepared request separates the fresh allocation from the inclusive lifetime totals:
+
+| Resource | New authorized allocation requested | Historical charge | Inclusive lifetime ceiling requested |
+| --- | ---: | ---: | ---: |
+| CPU | 2,700 s (45 min) | 3.076508 s | 2,703.076508 s |
+| Elapsed | 3,600 s (60 min) | 3.148035726044327 s | 3,603.1480357260443 s |
+| Invocations | 10 new | 1 reserved | 11 lifetime |
+
+The ten requested invocations comprise fresh build qualification, fresh smoke qualification, and the eight unchanged measurement arms. The existing three-event canonical ledger, failed receipt, frozen protocol, and output evidence remain byte-for-byte preserved. The older expired 2,450/3,100-second ceiling is not added to the new allocation. No prospective deadline has been activated. The prepared request's arithmetic is internally consistent, but its corrected successor protocol and historical migration have not yet been admitted by this authority.

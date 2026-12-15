@@ -31,7 +31,8 @@ DELEGATION_FIELDS = {
     "max_cpu_seconds", "max_elapsed_seconds", "max_invocations",
     "max_repair_attempts", "max_measurement_attempts", "max_parallel",
     "deadline_boot_id", "deadline_boottime_ns", "access_allowlist",
-    "scope_allowlist", "repair_path_allowlist", "run_plan", "protocol_dir",
+    "scope_allowlist", "repair_path_allowlist", "source_path_allowlist",
+    "run_plan", "protocol_dir",
     "gate_path", "gate_sha256",
 }
 HEX = set("0123456789abcdef")
@@ -74,8 +75,8 @@ def validate_policy(policy: Any, *, now_boot_id: str | None = None,
             or len(submitters) != len(set(submitters))):
         raise AuthorityError("submitter_uids must be a nonempty duplicate-free UID allowlist")
     delegations = policy.get("delegations")
-    if not isinstance(delegations, list) or not delegations:
-        raise AuthorityError("policy must contain at least one delegation")
+    if not isinstance(delegations, list):
+        raise AuthorityError("policy delegations must be a list")
     ids: set[str] = set()
     programs: set[str] = set()
     for entry in delegations:
@@ -116,13 +117,18 @@ def validate_policy(policy: Any, *, now_boot_id: str | None = None,
         deadline = entry.get("deadline_boottime_ns")
         if isinstance(deadline, bool) or not isinstance(deadline, int) or deadline <= 0:
             raise AuthorityError("delegation must bind to a monotonic boot-time deadline")
-        for field in ("access_allowlist", "scope_allowlist", "repair_path_allowlist"):
+        for field in ("access_allowlist", "scope_allowlist", "repair_path_allowlist",
+                      "source_path_allowlist"):
             values = entry.get(field)
             if (not isinstance(values, list) or any(not isinstance(item, str) or not item for item in values)
                     or len(values) != len(set(values))):
                 raise AuthorityError(f"{field} must be a duplicate-free string list")
         if not entry["access_allowlist"] or not entry["scope_allowlist"]:
             raise AuthorityError("access and scientific scope allowlists cannot be empty")
+        for item in entry["source_path_allowlist"]:
+            path = Path(item)
+            if path.is_absolute() or any(part in {"", ".", ".."} for part in path.parts):
+                raise AuthorityError("source path allowlist entries must be safe repository-relative paths")
         run_plan = entry.get("run_plan")
         if not isinstance(run_plan, list) or len(run_plan) != entry["max_invocations"]:
             raise AuthorityError("run_plan must declare every consumed invocation slot")
@@ -142,6 +148,8 @@ def validate_policy(policy: Any, *, now_boot_id: str | None = None,
                 value = slot.get(field)
                 if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
                     raise AuthorityError(f"run_plan.{field} must be positive")
+                if value < 1.0:
+                    raise AuthorityError(f"run_plan.{field} must be at least one second for enforceable supervision")
             run_ids.add(run_id)
             run_cpu += float(slot["cpu_seconds"])
             run_elapsed += float(slot["elapsed_seconds"])
@@ -312,6 +320,7 @@ class LedgerState:
     pending: str | None
     activated_correction_ids: tuple[str, ...]
     invocation_ids: frozenset[str]
+    completed_outcomes: tuple[tuple[str, str], ...]
 
 
 def replay_ledger(path: Path, delegation: dict[str, Any]) -> LedgerState:
@@ -319,7 +328,8 @@ def replay_ledger(path: Path, delegation: dict[str, Any]) -> LedgerState:
     delegation = _validate_delegation(delegation)
     _require_ledger_files(path, path.with_suffix(path.suffix + ".lock"))
     if not path.exists():
-        return LedgerState(ZERO_HASH, 0, 0.0, 0.0, 0, 0, False, None, (), frozenset())
+        return LedgerState(ZERO_HASH, 0, 0.0, 0.0, 0, 0, False, None,
+                           (), frozenset(), ())
     previous = ZERO_HASH
     invocations = repairs = measurements = 0
     cpu = elapsed = 0.0
@@ -327,6 +337,7 @@ def replay_ledger(path: Path, delegation: dict[str, Any]) -> LedgerState:
     pending: str | None = None
     activated: list[str] = []
     seen_invocation_ids: set[str] = set()
+    completed_outcomes: dict[str, str] = {}
     try:
         lines = path.read_bytes().splitlines()
         for number, line in enumerate(lines, 1):
@@ -348,6 +359,10 @@ def replay_ledger(path: Path, delegation: dict[str, Any]) -> LedgerState:
                 slot = _slot_for(delegation, invocation_id)
                 if slot is None:
                     raise AuthorityError("ledger invocation is absent from the protected reviewed plan")
+                next_slot = next((candidate for candidate in delegation["run_plan"]
+                                  if candidate["invocation_id"] not in seen_invocation_ids), None)
+                if next_slot is None or next_slot["invocation_id"] != invocation_id:
+                    raise AuthorityError("ledger invocation order differs from the protected plan")
                 cpu_cap = event.get("reserved_cpu_seconds")
                 elapsed_cap = event.get("reserved_elapsed_seconds")
                 if (event.get("role") != slot["role"]
@@ -374,6 +389,10 @@ def replay_ledger(path: Path, delegation: dict[str, Any]) -> LedgerState:
             elif kind == "invocation_finished":
                 if pending is None or event.get("invocation_id") != pending:
                     raise AuthorityError("completion has no matching pending invocation")
+                outcome = event.get("outcome")
+                if not isinstance(outcome, str) or not outcome:
+                    raise AuthorityError("completion outcome is missing")
+                completed_outcomes[pending] = outcome
                 pending = None
             elif kind == "correction_activated":
                 correction_id = event.get("correction_id")
@@ -396,7 +415,8 @@ def replay_ledger(path: Path, delegation: dict[str, Any]) -> LedgerState:
         raise AuthorityError("ledger exceeds its immutable delegated envelope")
     return LedgerState(previous, invocations, cpu, elapsed, repairs, measurements,
                        measurement_started, pending, tuple(activated),
-                       frozenset(seen_invocation_ids))
+                       frozenset(seen_invocation_ids),
+                       tuple(completed_outcomes.items()))
 
 
 def _append_event(path: Path, lock_path: Path, event_body: dict[str, Any]) -> str:
@@ -463,6 +483,16 @@ def reserve_invocation(path: Path, lock_path: Path, delegation: dict[str, Any],
             raise AuthorityError("an unfinished reservation blocks new work")
         if invocation_id in state.invocation_ids:
             raise AuthorityError("invocation identifier has already been consumed")
+        next_slot = next((candidate for candidate in delegation["run_plan"]
+                          if candidate["invocation_id"] not in state.invocation_ids), None)
+        if next_slot is None or next_slot["invocation_id"] != invocation_id:
+            raise AuthorityError("invocation is out of order for the protected run plan")
+        if role == "measurement":
+            outcomes = dict(state.completed_outcomes)
+            prior_slots = delegation["run_plan"][:delegation["run_plan"].index(slot)]
+            if any(outcomes.get(previous["invocation_id"]) != "completed"
+                   for previous in prior_slots):
+                raise AuthorityError("measurement is blocked until every prior planned invocation completes successfully")
         if state.invocations + 1 > delegation["max_invocations"]:
             raise AuthorityError("delegated invocation capacity exhausted")
         if state.cpu_reserved_seconds + cpu_seconds > delegation["max_cpu_seconds"]:

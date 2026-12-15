@@ -39,6 +39,28 @@ def _set_child_limits(limits: dict[str, Any]) -> None:
     file_size = int(limits.get("max_file_bytes", limits["max_output_bytes"]))
     resource.setrlimit(resource.RLIMIT_FSIZE, (file_size, file_size))
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    # A root-owned research gate can supervise an admitted command without
+    # giving that command the gate's authority over its receipts and ledgers.
+    # These values are added only by the installed authority launcher; ordinary
+    # unprivileged research runs keep their historical same-UID behavior.
+    worker_uid = limits.get("authority_worker_uid")
+    worker_gid = limits.get("authority_worker_gid")
+    if worker_uid is not None or worker_gid is not None:
+        if (os.geteuid() != 0 or isinstance(worker_uid, bool)
+                or not isinstance(worker_uid, int) or worker_uid <= 0
+                or isinstance(worker_gid, bool) or not isinstance(worker_gid, int)
+                or worker_gid <= 0):
+            raise RuntimeError("authority worker identity requires a root supervisor and valid non-root IDs")
+        if worker_uid == 0 or worker_gid == 0:
+            raise RuntimeError("authority worker identity cannot be root")
+        os.setgroups([])
+        os.setgid(worker_gid)
+        os.setuid(worker_uid)
+        # Refuse a worker that could regain privilege through an executable.
+        libc = ctypes.CDLL(None, use_errno=True)
+        if libc.prctl(38, 1, 0, 0, 0) != 0:  # PR_SET_NO_NEW_PRIVS
+            error = ctypes.get_errno()
+            raise OSError(error, os.strerror(error))
 
 
 def _process_stat(proc_root: Path, pid: int) -> list[str] | None:
@@ -683,6 +705,20 @@ def run_bounded_process(
     # changes to its own temporary directory before it launches the child, so
     # serializing a relative path would silently change that path's meaning.
     cwd = Path(cwd).resolve()
+    limits = dict(limits)
+    worker_uid_text = os.environ.get("GENETIK_RESEARCH_WORKER_UID")
+    worker_gid_text = os.environ.get("GENETIK_RESEARCH_WORKER_GID")
+    if worker_uid_text is not None or worker_gid_text is not None:
+        if os.geteuid() != 0 or worker_uid_text is None or worker_gid_text is None:
+            raise RuntimeError("configured research worker identity is incomplete or caller-controlled")
+        try:
+            worker_uid, worker_gid = int(worker_uid_text), int(worker_gid_text)
+        except ValueError as error:
+            raise RuntimeError("configured research worker identity is invalid") from error
+        if worker_uid <= 0 or worker_gid <= 0:
+            raise RuntimeError("configured research worker identity must be non-root")
+        limits["authority_worker_uid"] = worker_uid
+        limits["authority_worker_gid"] = worker_gid
     with _INVOCATION_LOCK:
         with tempfile.TemporaryDirectory(prefix="genetik-bounded-worker-") as directory:
             temp_dir = Path(directory)

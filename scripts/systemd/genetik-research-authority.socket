@@ -1,0 +1,16 @@
+[Unit]
+Description=Genetik local research authority request socket
+Documentation=file:/usr/share/doc/genetik-authority/LOCAL_RESEARCH_AUTHORITY.md
+
+[Socket]
+ListenStream=/run/genetik-research-authority.sock
+SocketUser=root
+SocketGroup=genetik-submit
+SocketMode=0660
+RemoveOnStop=yes
+Accept=no
+TriggerLimitIntervalSec=60
+TriggerLimitBurst=10
+
+[Install]
+WantedBy=sockets.target

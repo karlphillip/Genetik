@@ -1,0 +1,163 @@
+#!/bin/sh
+set -eu
+
+if [ "$(id -u)" -ne 0 ]; then
+    echo "run this installer through one local sudo action" >&2
+    exit 2
+fi
+if [ "$#" -ne 1 ]; then
+    echo "usage: sudo $0 SUBMITTER_LOGIN" >&2
+    exit 2
+fi
+submitter=$1
+case "$submitter" in *[!A-Za-z0-9_.-]*|'') echo "invalid login" >&2; exit 2;; esac
+submitter_uid=$(id -u "$submitter")
+[ "$submitter_uid" -gt 0 ] || { echo "root cannot be an authority submitter" >&2; exit 2; }
+repo=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
+manifest=$repo/scripts/local_authority_install_manifest.sha256
+test -f "$manifest"
+(cd "$repo" && sha256sum --check --strict "$manifest")
+test -z "$(git -C "$repo" status --porcelain --untracked-files=no)" || {
+    echo "refusing installation from a modified tracked checkout" >&2; exit 2;
+}
+command -v systemd-analyze >/dev/null
+command -v systemctl >/dev/null
+marker=/var/lib/genetik-authority
+if [ -L "$marker" ] || { [ -e "$marker" ] && [ ! -d "$marker" ]; }; then
+    echo "authority state path is not a directory" >&2; exit 2
+fi
+if [ -d "$marker" ] && { [ "$(stat -c %u "$marker")" -ne 0 ] || \
+     [ $(( $(stat -c %a "$marker") & 077 )) -ne 0 ]; }; then
+    echo "existing authority state must be root-owned and private" >&2; exit 2
+fi
+if [ -L /etc/genetik-authority ] || { [ -e /etc/genetik-authority ] && [ ! -d /etc/genetik-authority ]; } || \
+   { [ -d /etc/genetik-authority ] && { \
+     [ "$(stat -c %u /etc/genetik-authority)" -ne 0 ] || \
+     [ $(( $(stat -c %a /etc/genetik-authority) & 022 )) -ne 0 ]; }; }; then
+    echo "existing authority configuration is not safely protected" >&2; exit 2
+fi
+for directory in /usr/lib/genetik-authority /usr/lib/genetik-authority/scripts \
+                 /usr/lib/genetik-authority/research /usr/share/doc/genetik-authority; do
+    [ ! -L "$directory" ] || { echo "refusing symlinked install directory: $directory" >&2; exit 2; }
+done
+if [ -e "$marker/.installer-created-group" ]; then
+    created_group=$(cat "$marker/.installer-created-group")
+    created_worker=$(cat "$marker/.installer-created-worker")
+    added_submitter=$(cat "$marker/.installer-added-submitter")
+else
+    created_group=0
+    created_worker=0
+    added_submitter=0
+    if getent group genetik-submit >/dev/null; then
+        echo "genetik-submit already exists without this installation's marker" >&2; exit 2
+    fi
+    if id genetik-worker >/dev/null 2>&1; then
+        echo "genetik-worker already exists without this installation's marker" >&2; exit 2
+    fi
+    if [ -e /usr/lib/genetik-authority ] || \
+       [ -e /etc/systemd/system/genetik-research-authority.socket ] || \
+       [ -e /etc/systemd/system/genetik-research-authority.service ]; then
+        echo "an unrecognized Genetik authority installation already exists" >&2; exit 2
+    fi
+fi
+
+for file in local_research_authority.py local_research_authority_service.py \
+            bounded_process.py research_execution.py scientific_pipeline_preflight.py \
+            missed_law_continuation.py research_pipeline.py \
+            check_local_research_authority.py qualify_installed_local_research_authority.py \
+            submit_local_research_invocation.py; do
+    target=/usr/lib/genetik-authority/scripts/$file
+    [ ! -L "$target" ] || { echo "refusing symlinked installed component: $target" >&2; exit 2; }
+    if [ -e "$target" ] && ! cmp -s "$repo/scripts/$file" "$target"; then
+        echo "installed component differs; refusing overwrite: $target" >&2; exit 2
+    fi
+done
+for pair in \
+    "$repo/scripts/systemd/genetik-research-authority.socket:/etc/systemd/system/genetik-research-authority.socket" \
+    "$repo/scripts/systemd/genetik-research-authority.service:/etc/systemd/system/genetik-research-authority.service"; do
+    source=${pair%%:*}; target=${pair#*:}
+    [ ! -L "$target" ] || { echo "refusing symlinked unit target: $target" >&2; exit 2; }
+    if [ -e "$target" ] && ! cmp -s "$source" "$target"; then
+        echo "unit differs from this reviewed release; refusing overwrite: $target" >&2; exit 2
+    fi
+done
+if [ -e /usr/share/doc/genetik-authority/LOCAL_RESEARCH_AUTHORITY.md ] && \
+   ! cmp -s "$repo/docs/LOCAL_RESEARCH_AUTHORITY.md" \
+     /usr/share/doc/genetik-authority/LOCAL_RESEARCH_AUTHORITY.md; then
+    echo "installed documentation differs from this reviewed release" >&2; exit 2
+fi
+[ ! -L /usr/share/doc/genetik-authority/LOCAL_RESEARCH_AUTHORITY.md ] || {
+    echo "refusing symlinked installed documentation" >&2; exit 2;
+}
+systemd-analyze verify "$repo/scripts/systemd/genetik-research-authority.socket" \
+    "$repo/scripts/systemd/genetik-research-authority.service"
+
+if ! getent group genetik-submit >/dev/null; then
+    groupadd --system genetik-submit
+    created_group=1
+fi
+if ! id genetik-worker >/dev/null 2>&1; then
+    useradd --system --no-create-home --home-dir /nonexistent \
+        --shell /usr/sbin/nologin genetik-worker
+    created_worker=1
+fi
+if ! id -nG "$submitter" | tr ' ' '\n' | grep -Fxq genetik-submit; then
+    usermod --append --groups genetik-submit "$submitter"
+    added_submitter=1
+fi
+
+install -d -o root -g root -m 0700 /var/lib/genetik-authority
+if [ ! -e /var/lib/genetik-authority/.installer-created-group ]; then
+    printf '%s\n' "$created_group" > /var/lib/genetik-authority/.installer-created-group
+    printf '%s\n' "$created_worker" > /var/lib/genetik-authority/.installer-created-worker
+    printf '%s\n' "$added_submitter" > /var/lib/genetik-authority/.installer-added-submitter
+    printf '%s\n' "$submitter" > /var/lib/genetik-authority/.installer-submitter-login
+    chmod 0600 /var/lib/genetik-authority/.installer-created-group \
+        /var/lib/genetik-authority/.installer-created-worker \
+        /var/lib/genetik-authority/.installer-added-submitter \
+        /var/lib/genetik-authority/.installer-submitter-login
+fi
+
+install -d -o root -g root -m 0755 /usr/lib/genetik-authority/scripts
+install -d -o root -g root -m 0755 /usr/lib/genetik-authority/research
+install -d -o root -g root -m 0755 /usr/share/doc/genetik-authority
+for file in local_research_authority.py local_research_authority_service.py \
+            bounded_process.py research_execution.py scientific_pipeline_preflight.py \
+            missed_law_continuation.py research_pipeline.py \
+            check_local_research_authority.py qualify_installed_local_research_authority.py \
+            submit_local_research_invocation.py; do
+    install -o root -g root -m 0644 "$repo/scripts/$file" \
+        "/usr/lib/genetik-authority/scripts/$file"
+done
+install -o root -g root -m 0644 "$repo/docs/LOCAL_RESEARCH_AUTHORITY.md" \
+    /usr/share/doc/genetik-authority/LOCAL_RESEARCH_AUTHORITY.md
+install -o root -g root -m 0644 "$repo/scripts/systemd/genetik-research-authority.socket" \
+    /etc/systemd/system/genetik-research-authority.socket
+install -o root -g root -m 0644 "$repo/scripts/systemd/genetik-research-authority.service" \
+    /etc/systemd/system/genetik-research-authority.service
+
+install -d -o root -g root -m 0750 /etc/genetik-authority
+if [ ! -e /etc/genetik-authority/policy.json ]; then
+    printf '{"schema":1,"authority_id":"jetson-local","policy_revision":1,"submitter_uids":[%s],"delegations":[]}\n' \
+        "$submitter_uid" > /etc/genetik-authority/policy.json
+    chown root:root /etc/genetik-authority/policy.json
+    # The running service must not be able to replace its own authority.
+    # Administrators update this file with an atomic root-owned replacement.
+    chmod 0400 /etc/genetik-authority/policy.json
+fi
+python3 -B - <<'PY'
+import json
+from pathlib import Path
+import sys
+sys.path.insert(0, "/usr/lib/genetik-authority/scripts")
+import local_research_authority as authority
+path = Path("/etc/genetik-authority/policy.json")
+authority.require_protected_file(path)
+authority.validate_policy(json.loads(path.read_bytes()))
+PY
+
+systemctl daemon-reload
+systemctl enable --now genetik-research-authority.socket
+systemctl is-active --quiet genetik-research-authority.socket
+echo "installed; no resource delegation is active (policy delegations is empty)"
+echo "new group membership applies after the submitter starts a new login session"

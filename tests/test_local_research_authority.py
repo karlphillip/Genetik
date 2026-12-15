@@ -4,6 +4,7 @@
 import json
 import os
 import socket
+import subprocess
 import sys
 import tempfile
 import threading
@@ -16,6 +17,8 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import local_research_authority as authority
 import local_research_authority_service as authority_service
+import submit_local_research_invocation as authority_client
+import bounded_process
 
 
 BOOT = "fixture-boot-id"
@@ -40,6 +43,7 @@ def delegation(**updates):
         "access_allowlist": ["synthetic-only"],
         "scope_allowlist": ["jacobian-investigation"],
         "repair_path_allowlist": ["research/profile.cpp"],
+        "source_path_allowlist": ["genetik"],
         "protocol_dir": "/var/lib/genetik-authority/programs/program-a",
         "gate_path": "/usr/libexec/genetik-authority/research_execution.py",
         "gate_sha256": "9" * 64,
@@ -90,6 +94,9 @@ class LocalAuthorityTests(unittest.TestCase):
 
     def test_policy_accepts_delegated_envelope_and_rejects_unknown_authority_fields(self):
         self.assertEqual(authority.validate_policy(policy()), policy())
+        empty = policy()
+        empty["delegations"] = []
+        self.assertEqual(authority.validate_policy(empty), empty)
         invalid = policy()
         invalid["max_cpu_seconds"] = 1_000_000
         with self.assertRaisesRegex(authority.AuthorityError, "unknown or missing"):
@@ -135,14 +142,106 @@ class LocalAuthorityTests(unittest.TestCase):
             client.close()
             server.close()
 
-    def test_socket_request_runs_only_the_pinned_predeclared_invocation(self):
+    def test_submitter_client_sends_only_the_declared_request_object(self):
+        root = Path(self.tmp.name)
+        socket_path = root / "authority.sock"
+        request_path = root / "request.json"
+        request = {"schema": 1, "request_id": "r1", "delegation_id": "delegation-a",
+                   "program_id": "program-a", "protocol_sha256": PROTO,
+                   "objective_sha256": OBJECTIVE, "scope": "jacobian-investigation",
+                   "access": "synthetic-only", "invocation_id": "i-1"}
+        request_path.write_bytes(json.dumps(request).encode())
+        listener = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        listener.bind(str(socket_path))
+        listener.listen(1)
+
+        def respond():
+            connection, _ = listener.accept()
+            with connection:
+                received = bytearray()
+                while b"\n" not in received:
+                    received.extend(connection.recv(4096))
+                self.assertEqual(json.loads(received), request)
+                connection.sendall(b'{"outcome":"completed"}\n')
+
+        thread = threading.Thread(target=respond)
+        thread.start()
+        try:
+            result = authority_client.submit(request_path, socket_path=socket_path)
+            self.assertEqual(result, {"outcome": "completed"})
+        finally:
+            listener.close()
+            thread.join(timeout=2)
+        self.assertFalse(thread.is_alive())
+
+    def test_git_source_snapshot_uses_the_frozen_commit_and_read_only_modes(self):
+        root = Path(self.tmp.name)
+        repository = root / "source"
+        repository.mkdir()
+        subprocess.run(["git", "init", "-q", str(repository)], check=True)
+        subprocess.run(["git", "-C", str(repository), "config", "user.name", "fixture"], check=True)
+        subprocess.run(["git", "-C", str(repository), "config", "user.email", "fixture@example.invalid"], check=True)
+        source_file = repository / "src" / "profile.py"
+        source_file.parent.mkdir()
+        source_file.write_text("print('frozen')\n")
+        subprocess.run(["git", "-C", str(repository), "add", "src/profile.py"], check=True)
+        subprocess.run(["git", "-C", str(repository), "commit", "-qm", "fixture"], check=True)
+        commit = subprocess.run(["git", "-C", str(repository), "rev-parse", "HEAD"],
+                                check=True, capture_output=True, text=True).stdout.strip()
+        gate = root / "gate.py"
+        gate.write_text("print('gate')\n")
+        canonical_ledger = root / "canonical"
+        canonical_ledger.mkdir()
+        program_dir = root / "program"
+        program_dir.mkdir()
+        package = {
+            "schema": 1, "source_commit": commit,
+            "artifacts": [
+                {"id": "source", "path": str(source_file), "role": "source",
+                 "sha256": authority.sha256_bytes(source_file.read_bytes())},
+                {"id": "gate", "path": str(gate), "role": "execution-gate",
+                 "sha256": authority.sha256_bytes(gate.read_bytes())}],
+            "program_budget": {"ledger_dir": str(canonical_ledger), "program_id": "snapshot-test"},
+            "phase_plan": [{"phase_id": "test", "run_ids": ["run-1"]}],
+            "runs": [],
+        }
+        raw = authority.canonical_json(package)
+        digest = authority.sha256_bytes(raw)
+        (program_dir / "program.json").write_bytes(raw)
+        (program_dir / "PROGRAM.sha256").write_text(f"{digest}  program.json\n")
+        with mock.patch.object(authority, "require_protected_file", return_value=None):
+            snapshot, binds, _ = authority_service._snapshot_protocol(
+                program_dir, root / "state", digest, "a" * 64, ["src"])
+        frozen_source = next((root / "state/snapshots" / digest / ("a" * 64) / "source-tree").rglob("profile.py"))
+        self.assertEqual(frozen_source.read_text(), "print('frozen')\n")
+        self.assertEqual(frozen_source.parent.stat().st_mode & 0o777, 0o555)
+        self.assertEqual(snapshot.stat().st_mode & 0o777, 0o555)
+        self.assertTrue(any(str(repository) in bind for bind in binds), binds)
+
+    def test_fixed_gate_driver_is_valid_python_and_runs_verification_before_admission(self):
+        source = authority_service._gate_driver()
+        compile(source, "<authority-gate-driver>", "exec")
+        self.assertLess(source.index("verify-program"), source.index("run-program"))
+        self.assertIn("e.get('run_id')==run_id", source)
+
+    def test_socket_request_reserves_only_the_predeclared_invocation(self):
         root = Path(self.tmp.name)
         program_dir = root / "program"
         program_dir.mkdir(mode=0o700)
-        package = {"schema": 1, "phase_plan": [{"phase_id": "p", "run_ids": ["i-1"]}]}
-        (program_dir / "program.json").write_bytes(authority.canonical_json(package))
         fake_gate = root / "fake-gate.py"
         fake_gate.write_text("import sys\nprint('bounded fixture ran')\n")
+        canonical_ledger = root / "canonical-ledger"
+        canonical_ledger.mkdir()
+        package = {"schema": 1, "artifacts": [
+                       {"id": "gate", "path": str(fake_gate), "role": "execution-gate",
+                        "sha256": authority.sha256_bytes(fake_gate.read_bytes())}],
+                   "program_budget": {"ledger_dir": str(canonical_ledger),
+                                      "program_id": "program-a"},
+                   "phase_plan": [{"phase_id": "p", "run_ids": ["i-1"]}]}
+        package_bytes = authority.canonical_json(package)
+        (program_dir / "program.json").write_bytes(package_bytes)
+        (program_dir / "PROGRAM.sha256").write_text(
+            f"{authority.sha256_bytes(package_bytes)}  program.json\n")
         entry = delegation(
             protocol_sha256=authority.sha256_bytes(authority.canonical_json(package)),
             gate_path=str(fake_gate),
@@ -158,19 +257,60 @@ class LocalAuthorityTests(unittest.TestCase):
         left, right = socket.socketpair(socket.AF_UNIX, socket.SOCK_STREAM)
         try:
             left.sendall(authority.canonical_json(request) + b"\n")
+            mock_result = {"returncode": 0, "reason": None,
+                           "elapsed_seconds": 0.1, "cpu_seconds": 0.05,
+                           "worker_cgroup_cpu_seconds": 0.04,
+                           "authority_service_cpu_seconds": 0.01,
+                           "output": b"bounded fixture prepared\n"}
             with (mock.patch.object(authority, "load_protected_policy", return_value=policy_value),
                   mock.patch.object(authority, "require_protected_file", return_value=None),
-                  mock.patch.object(authority_service, "SYSTEMD_RUNNER", sys.executable)):
+                  mock.patch.object(authority_service, "_is_root_authority", return_value=True),
+                  mock.patch.object(authority_service, "_execute_gate", return_value=mock_result) as execute):
                 result = authority_service.serve_connection(right, state_root=root / "state",
                                                            cpu_reader=lambda: 100)
             self.assertEqual(result["outcome"], "completed")
-            self.assertIn("bounded fixture ran", result["output"])
+            self.assertIn("bounded fixture prepared", result["output"])
+            self.assertEqual(result["authority_service_cpu_seconds"], 0.01)
+            execute.assert_called_once()
+            snapshots = list((root / "state/snapshots").glob("*/*/program"))
+            self.assertEqual(len(snapshots), 1)
+            self.assertEqual(snapshots[0].stat().st_mode & 0o777, 0o555)
+            self.assertEqual((snapshots[0] / "runs").stat().st_mode & 0o777, 0o711)
             state = authority.replay_ledger(root / "state/accounting/program-a/events.jsonl", entry)
             self.assertEqual(state.invocations, 1)
             self.assertIsNone(state.pending)
         finally:
             left.close()
             right.close()
+
+    def test_worker_identity_cannot_be_requested_by_an_unprivileged_gate(self):
+        limits = {"max_address_space_bytes": 1024 * 1024,
+                  "max_cpu_seconds": 1, "max_output_bytes": 1024,
+                  "max_wall_seconds": 1}
+        with mock.patch.dict(os.environ, {"GENETIK_RESEARCH_WORKER_UID": "1234",
+                                          "GENETIK_RESEARCH_WORKER_GID": "1234"}), \
+             self.assertRaisesRegex(RuntimeError, "caller-controlled"):
+            bounded_process.run_bounded_process(
+                [sys.executable, "-c", "pass"], b"", {}, Path.cwd(), limits)
+
+    def test_privileged_worker_drop_sequence_is_explicit_but_not_kernel_qualification(self):
+        limits = {"max_address_space_bytes": 1024 * 1024,
+                  "max_cpu_seconds": 1, "max_output_bytes": 1024,
+                  "max_wall_seconds": 1, "authority_worker_uid": 1234,
+                  "authority_worker_gid": 1234}
+        fake_libc = mock.Mock()
+        fake_libc.prctl.return_value = 0
+        with (mock.patch.object(bounded_process.os, "geteuid", return_value=0),
+              mock.patch.object(bounded_process.os, "setgroups") as setgroups,
+              mock.patch.object(bounded_process.os, "setgid") as setgid,
+              mock.patch.object(bounded_process.os, "setuid") as setuid,
+              mock.patch.object(bounded_process.resource, "setrlimit"),
+              mock.patch.object(bounded_process.ctypes, "CDLL", return_value=fake_libc)):
+            bounded_process._set_child_limits(limits)
+        setgroups.assert_called_once_with([])
+        setgid.assert_called_once_with(1234)
+        setuid.assert_called_once_with(1234)
+        fake_libc.prctl.assert_called_once_with(38, 1, 0, 0, 0)
 
     def test_failed_attempt_stays_charged_after_completion(self):
         self.reserve()
@@ -191,6 +331,38 @@ class LocalAuthorityTests(unittest.TestCase):
         self.assertEqual(reopened.pending, "i-1")
         with self.assertRaisesRegex(authority.AuthorityError, "unfinished reservation"):
             self.reserve("i-2")
+
+    def test_service_recovers_only_a_proven_absent_transient_unit(self):
+        boot = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+        entry = delegation(
+            deadline_boot_id=boot,
+            deadline_boottime_ns=time.clock_gettime_ns(time.CLOCK_BOOTTIME) + 60_000_000_000)
+        authority.reserve_invocation(self.ledger, self.lock, entry,
+                                     invocation_id="i-1", boot_id=boot,
+                                     boottime_ns=time.clock_gettime_ns(time.CLOCK_BOOTTIME))
+        with mock.patch.object(authority_service, "_unit_processes",
+                               return_value=("absent", [])):
+            recovered = authority_service._recover_interrupted_reservation(
+                self.ledger, self.lock, entry)
+        self.assertEqual(recovered, "i-1")
+        state = authority.replay_ledger(self.ledger, entry)
+        self.assertIsNone(state.pending)
+        self.assertEqual(state.invocations, 1)
+
+    def test_service_refuses_interrupted_unit_without_provable_descendant_cleanup(self):
+        boot = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+        entry = delegation(
+            deadline_boot_id=boot,
+            deadline_boottime_ns=time.clock_gettime_ns(time.CLOCK_BOOTTIME) + 60_000_000_000)
+        authority.reserve_invocation(self.ledger, self.lock, entry,
+                                     invocation_id="i-1", boot_id=boot,
+                                     boottime_ns=time.clock_gettime_ns(time.CLOCK_BOOTTIME))
+        with mock.patch.object(authority_service, "_unit_processes",
+                               return_value=("unknown", [43210])):
+            with self.assertRaisesRegex(authority.AuthorityError, "without a readable systemd unit"):
+                authority_service._recover_interrupted_reservation(
+                    self.ledger, self.lock, entry)
+        self.assertEqual(authority.replay_ledger(self.ledger, entry).pending, "i-1")
 
     def test_concurrent_admission_serializes_to_one_durable_reservation(self):
         barrier = threading.Barrier(2)
@@ -234,6 +406,14 @@ class LocalAuthorityTests(unittest.TestCase):
         self.activate("corr-1", predecessor_head)
         with self.assertRaisesRegex(authority.AuthorityError, "duplicate"):
             self.activate("corr-1", predecessor_head)
+        self.reserve("i-1")
+        authority.finish_invocation(self.ledger, self.lock, self.delegation,
+                                    invocation_id="i-1", outcome="completed",
+                                    measured_cpu_seconds=1, measured_elapsed_seconds=1)
+        self.reserve("i-2")
+        authority.finish_invocation(self.ledger, self.lock, self.delegation,
+                                    invocation_id="i-2", outcome="completed",
+                                    measured_cpu_seconds=1, measured_elapsed_seconds=1)
         self.reserve("m-1")
         authority.finish_invocation(self.ledger, self.lock, self.delegation,
                                     invocation_id="m-1", outcome="completed",
@@ -241,6 +421,20 @@ class LocalAuthorityTests(unittest.TestCase):
         with self.assertRaisesRegex(authority.AuthorityError, "measurements have started"):
             self.activate("corr-2", authority.replay_ledger(
                 self.ledger, self.delegation).head)
+
+    def test_out_of_order_and_failed_qualification_block_measurement(self):
+        with self.assertRaisesRegex(authority.AuthorityError, "out of order"):
+            self.reserve("m-1")
+        self.reserve("i-1")
+        authority.finish_invocation(self.ledger, self.lock, self.delegation,
+                                    invocation_id="i-1", outcome="failed",
+                                    measured_cpu_seconds=1, measured_elapsed_seconds=1)
+        self.reserve("i-2")
+        authority.finish_invocation(self.ledger, self.lock, self.delegation,
+                                    invocation_id="i-2", outcome="completed",
+                                    measured_cpu_seconds=1, measured_elapsed_seconds=1)
+        with self.assertRaisesRegex(authority.AuthorityError, "every prior planned invocation"):
+            self.reserve("m-1")
 
     def test_stale_correction_and_duplicate_invocation_refuse(self):
         with self.assertRaisesRegex(authority.AuthorityError, "stale"):

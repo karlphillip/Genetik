@@ -20,6 +20,7 @@ from pathlib import Path
 import resource
 import re
 import signal
+import stat
 import subprocess
 import sys
 import selectors
@@ -5165,8 +5166,25 @@ def run_program(directory: Path, run_id: str) -> dict:
         invocation_id = f"{state['invocations_reserved'] + 1:06d}-{uuid.uuid4().hex}"
         (directory / "runs").mkdir(exist_ok=True)
         run_dir.mkdir(exist_ok=False)
+        authority_worker_uid = os.environ.get("GENETIK_RESEARCH_WORKER_UID")
+        authority_worker_gid = os.environ.get("GENETIK_RESEARCH_WORKER_GID")
+        if authority_worker_uid is not None or authority_worker_gid is not None:
+            if os.geteuid() != 0 or authority_worker_uid is None or authority_worker_gid is None:
+                raise GateError("authority worker identity is incomplete or gate is not privileged")
+            try:
+                worker_uid, worker_gid = int(authority_worker_uid), int(authority_worker_gid)
+            except ValueError as error:
+                raise GateError("authority worker identity is invalid") from error
+            if worker_uid <= 0 or worker_gid <= 0:
+                raise GateError("authority worker identity must be non-root")
+            (directory / "runs").chmod(0o711)
+            os.chown(run_dir, worker_uid, worker_gid)
+            run_dir.chmod(0o700)
         if pipeline_mode:
             (run_dir / "outputs").mkdir()
+            if authority_worker_uid is not None:
+                os.chown(run_dir / "outputs", worker_uid, worker_gid)
+                (run_dir / "outputs").chmod(0o700)
         reservation = {"invocation_id": invocation_id, "run_id": run_id,
                        "phase_id": run["phase_id"],
                        "stage_id": run.get("stage_id"),
@@ -5261,6 +5279,7 @@ def run_program(directory: Path, run_id: str) -> dict:
                    "charged_cpu_seconds": charged_cpu, "charged_wall_seconds": charged_wall,
                    "completed_at_unix_ns": time.time_ns()}
         write_exclusive(run_dir / "receipt.json", canonical_json(receipt))
+        _freeze_authority_run_evidence(run_dir)
         state["ledger_head"] = _process_ledger_event(
             ledger_dir / "process-events.jsonl",
             {"event": "completed", "invocation_id": invocation_id,
@@ -5349,6 +5368,32 @@ def run_program(directory: Path, run_id: str) -> dict:
                                           f"continuation stopped after run {run_id}: {terminal_status}")
         _replace_process_budget(ledger_dir, state)
         return receipt
+
+
+def _freeze_authority_run_evidence(run_dir: Path) -> None:
+    """Make a completed privileged-gate run immutable to the worker UID."""
+    worker_uid = os.environ.get("GENETIK_RESEARCH_WORKER_UID")
+    worker_gid = os.environ.get("GENETIK_RESEARCH_WORKER_GID")
+    if worker_uid is None and worker_gid is None:
+        return
+    if os.geteuid() != 0 or worker_uid is None or worker_gid is None:
+        raise GateError("authority run evidence cannot be sealed by an unprivileged or misconfigured gate")
+    try:
+        uid, gid = int(worker_uid), int(worker_gid)
+    except ValueError as error:
+        raise GateError("authority worker identity is invalid while sealing run evidence") from error
+    if uid <= 0 or gid <= 0:
+        raise GateError("authority worker identity must be non-root while sealing run evidence")
+    paths = sorted(run_dir.rglob("*"), key=lambda path: len(path.parts), reverse=True)
+    for path in paths:
+        info = path.lstat()
+        if not (stat.S_ISREG(info.st_mode) or stat.S_ISDIR(info.st_mode)):
+            raise GateError("worker run evidence contains a symlink or special file")
+        os.chown(path, 0, 0, follow_symlinks=False)
+        os.chmod(path, 0o444 if stat.S_ISREG(info.st_mode) else 0o555,
+                 follow_symlinks=False)
+    os.chown(run_dir, 0, 0, follow_symlinks=False)
+    os.chmod(run_dir, 0o555, follow_symlinks=False)
 
 
 def verify_program(directory: Path) -> dict:

@@ -1,0 +1,44 @@
+[Unit]
+Description=Genetik local research authority request handler
+Documentation=file:/usr/share/doc/genetik-authority/LOCAL_RESEARCH_AUTHORITY.md
+Requires=genetik-research-authority.socket
+After=genetik-research-authority.socket
+
+[Service]
+Type=exec
+User=root
+Group=root
+ExecStart=/usr/bin/python3 -B /usr/lib/genetik-authority/scripts/local_research_authority_service.py
+Environment=PYTHONHASHSEED=0
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_FOWNER CAP_KILL CAP_SETGID CAP_SETUID CAP_SYS_RESOURCE
+ProtectSystem=strict
+ProtectHome=read-only
+ReadOnlyPaths=/etc/genetik-authority
+ReadWritePaths=/var/lib/genetik-authority
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX
+TasksMax=32
+MemoryMax=512M
+CPUAccounting=yes
+MemoryAccounting=yes
+CPUQuota=100%
+RuntimeMaxSec=1800s
+TimeoutStartSec=10s
+TimeoutStopSec=5s
+KillMode=control-group
+SendSIGKILL=yes
+
+[Install]

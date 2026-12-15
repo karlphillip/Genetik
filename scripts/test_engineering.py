@@ -641,5 +641,12 @@ class Hosted(unittest.TestCase):
         self.assertEqual(self.inspect(), "attention")
 
 
+class InstallationManifest(unittest.TestCase):
+    def test_complete_authority_install_manifest_and_tamper_regressions(self):
+        root = Path(__file__).resolve().parents[1]
+        subprocess.run([sys.executable, "-B", "tests/test_local_authority_install_manifest.py"],
+                       cwd=root, check=True, timeout=30)
+
+
 if __name__ == "__main__":
     unittest.main()

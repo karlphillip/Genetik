@@ -2,6 +2,7 @@
 """Deterministic tests for local delegated resource accounting."""
 
 import json
+import io
 import os
 import socket
 import subprocess
@@ -426,6 +427,50 @@ class LocalAuthorityTests(unittest.TestCase):
                                return_value={"status": "correction_activated"}), \
              mock.patch("builtins.print"):
             self.assertEqual(authority_client.main([str(request_path)]), 0)
+
+    def test_submitter_stdin_expected_failure_exit_is_classified_from_structured_reply(self):
+        root = Path(self.tmp.name)
+        socket_path = root / "stdin.sock"
+        request = {"schema": 1, "request_id": "expected-failure", "invocation_id": "cpu-enforcement"}
+        response = {"schema": 1, "outcome": "failed", "peer": {"uid": os.getuid()}}
+        listener = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        listener.bind(str(socket_path))
+        listener.listen(1)
+
+        def respond():
+            connection, _ = listener.accept()
+            with connection:
+                while True:
+                    frame = connection.recv(4096)
+                    if b"\n" in frame:
+                        break
+                connection.sendall(json.dumps(response).encode() + b"\n")
+
+        thread = threading.Thread(target=respond)
+        thread.start()
+        stdin = io.TextIOWrapper(io.BytesIO(json.dumps(request).encode()))
+        try:
+            with mock.patch.object(sys, "stdin", stdin), mock.patch("builtins.print"):
+                exit_code = authority_client.main(["-", "--socket", str(socket_path)])
+            self.assertEqual(exit_code, 1)  # ordinary CLI semantics for non-completed work
+            envelope = {"returncode": exit_code, "stdout": json.dumps(response), "stderr": ""}
+            decoded, client_exit = qualification._decode_submitter_envelope(
+                json.dumps(envelope).encode(), 0, os.getuid())
+            qualification._require_expected_outcome("cpu-enforcement", decoded, client_exit, os.getuid())
+        finally:
+            listener.close()
+            thread.join(timeout=2)
+        self.assertFalse(thread.is_alive())
+
+    def test_qualification_rejects_transport_refusal_and_wrong_expected_outcomes(self):
+        response = {"schema": 1, "outcome": "completed", "peer": {"uid": os.getuid()}}
+        with self.assertRaisesRegex(RuntimeError, "unexpected qualification result"):
+            qualification._require_expected_outcome("cpu-enforcement", response, 0, os.getuid())
+        refused = {"schema": 1, "status": "refused", "peer": {"uid": os.getuid()}}
+        with self.assertRaisesRegex(RuntimeError, "refused the request"):
+            qualification._require_expected_outcome("cpu-enforcement", refused, 1, os.getuid())
+        with self.assertRaisesRegex(RuntimeError, "unexpected socket peer"):
+            qualification._require_expected_outcome("identity-check", response, 0, os.getuid() + 1)
 
     def test_git_source_snapshot_uses_the_frozen_commit_and_read_only_modes(self):
         root = Path(self.tmp.name)

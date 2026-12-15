@@ -48,6 +48,7 @@ git -C "$repo" archive --format=tar "$reviewed_candidate" scripts docs |
 sudo chown -R root:root "$stage"
 sudo chmod -R go-w "$stage"
 sudo sh -c 'cd "$1" && sha256sum --check --strict scripts/local_authority_install_manifest.sha256' sh "$stage"
+sudo python3 -B "$stage/scripts/check_local_authority_install_manifest.py" "$stage"
 sudo "$stage/scripts/install_local_research_authority.sh" "$USER"
 ```
 
@@ -58,7 +59,7 @@ python3 -B scripts/check_local_research_authority.py
 sudo /usr/bin/python3 -B /usr/lib/genetik-authority/scripts/qualify_installed_local_research_authority.py
 ```
 
-The installed qualification builds a disposable bounded-program package and sends a request through the production service handler over a Unix socket as the configured unprivileged submitter. It exercises durable reservation, input snapshotting, transient systemd gate launch, worker UID/GID drop, CPU and wall termination, descendant cleanup, restricted filesystem access, interruption recovery, receipts and both ledgers. It reads the installed empty policy and refuses to run if any production delegation is active. It runs no scientific protocol. It must report `status: passed`; otherwise do not install a resource delegation. The separate Python test suite remains required for deterministic authorization and ledger behavior. This qualification is privileged and has not been run as part of source review.
+The installed qualification builds a disposable bounded-program package and sends each request over stdin from the configured unprivileged submitter, through the installed systemd-activated socket and production service handler. Request files are not placed under root-only temporary directories. The fixture directory permits traversal only; protected policy and accounting remain private, while the declared executable and input are individually read-only and worker-readable. It exercises durable reservation, input snapshotting, transient systemd gate launch, worker UID/GID drop, CPU and wall termination, descendant cleanup, restricted filesystem access, interruption recovery, captured output, receipts and replay against the protected program and canonical ledger. Expected workload failures retain the client exit code of `1` and are accepted only when the structured response, peer credentials, outcome, receipt and ledger agree; transport errors, authorization refusals, malformed output and wrong peer identity fail qualification. Disposable sentinels and systemd units are exclusively created and removed only if their recorded file identity still matches. Failure evidence is retained. It reads the installed empty policy and refuses to run if any production delegation is active. It runs no scientific protocol. It must report `status: passed`; otherwise do not install a resource delegation. The separate Python test suite remains required for deterministic authorization and ledger behavior. This qualification is privileged and has not been run as part of source review.
 
 After a delegation is independently reviewed and installed by a local administrator, the coordinator submits only a predeclared invocation ID using `submit_local_research_invocation.py REQUEST.json`; the service obtains budgets, objective, executable, protocol and run identity from its protected policy.
 
@@ -75,6 +76,7 @@ git -C "$repo" archive --format=tar "$reviewed_candidate" scripts docs |
 sudo chown -R root:root "$stage"
 sudo chmod -R go-w "$stage"
 sudo sh -c 'cd "$1" && sha256sum --check --strict scripts/local_authority_install_manifest.sha256' sh "$stage"
+sudo python3 -B "$stage/scripts/check_local_authority_install_manifest.py" "$stage"
 sudo "$stage/scripts/uninstall_local_research_authority.sh"
 ```
 

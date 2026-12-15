@@ -21,8 +21,13 @@ def _canonical_json(value: Any) -> bytes:
                       ensure_ascii=False, allow_nan=False).encode("utf-8")
 
 
-def submit(request_path: Path, *, socket_path: Path = SOCKET_PATH) -> dict[str, Any]:
-    request_bytes = request_path.read_bytes()
+def submit(request_path: Path, *, socket_path: Path = SOCKET_PATH,
+           request_bytes: bytes | None = None) -> dict[str, Any]:
+    # ``-`` lets callers deliver a non-sensitive request over stdin when
+    # cross-identity temporary-directory traversal is intentionally denied.
+    if request_bytes is None:
+        request_bytes = (sys.stdin.buffer.read(MAX_REQUEST_BYTES + 1)
+                         if str(request_path) == "-" else request_path.read_bytes())
     if len(request_bytes) > MAX_REQUEST_BYTES:
         raise ValueError("request exceeds the 64 KiB local protocol limit")
     request = json.loads(request_bytes)
@@ -51,15 +56,17 @@ def submit(request_path: Path, *, socket_path: Path = SOCKET_PATH) -> dict[str, 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("request", type=Path)
+    parser.add_argument("request", type=Path, help="JSON request file, or - to read the request from stdin")
     parser.add_argument("--socket", type=Path, default=SOCKET_PATH,
                         help="authority socket (normally the installed fixed socket)")
     args = parser.parse_args(sys.argv[1:] if argv is None else argv)
     try:
-        request = json.loads(args.request.read_bytes())
+        request_bytes = (sys.stdin.buffer.read(MAX_REQUEST_BYTES + 1)
+                         if str(args.request) == "-" else args.request.read_bytes())
+        request = json.loads(request_bytes)
         if not isinstance(request, dict):
             raise ValueError("request must be a JSON object")
-        result = submit(args.request, socket_path=args.socket)
+        result = submit(args.request, socket_path=args.socket, request_bytes=request_bytes)
     except (OSError, ValueError, json.JSONDecodeError, socket.timeout) as error:
         print(f"local research request failed: {error}", file=sys.stderr)
         return 1

@@ -88,21 +88,31 @@ if mode == "wall":
     time.sleep(30)
 if mode == "identity":
     denied=False
-    try: open("/root/genetik-authority-qualification-secret","rb").read()
+    try: open(sys.argv[2],"rb").read()
     except OSError: denied=True
+    input_read=False
+    try: input_read=open(sys.argv[3],"rb").read()==b"disposable declared qualification input\n"
+    except OSError: pass
+    executable_read=os.access(sys.argv[0],os.R_OK)
     write_denied=False
     try: open("/etc/genetik-authority/qualification-write-probe","w").write("bad")
     except OSError: write_denied=True
     print(json.dumps({"uid":os.getuid(),"gid":os.getgid(),"home_denied":denied,
+                      "executable_read":executable_read,"declared_input_read":input_read,
                       "system_write_denied":write_denied}),flush=True)
 '''
 
 
-def _build_protocol(temp: Path, research_execution, worker, gate: Path) -> tuple[Path, str, dict]:
+def _build_protocol(temp: Path, research_execution, worker, gate: Path,
+                    secret_path: Path | None = None) -> tuple[Path, str, dict]:
     program_id = "authority-qual-" + uuid.uuid4().hex[:12]
     script = temp / "qualification_target.py"
     script.write_text(_target_source())
     script.chmod(0o555)
+    declared_input = temp / "declared-qualification-input.txt"
+    declared_input.write_bytes(b"disposable declared qualification input\n")
+    declared_input.chmod(0o444)
+    temp.chmod(0o711)  # traverse only; protected entries remain individually unreadable
     python = Path(sys.executable).resolve()
     runs = [
         {"run_id": "cpu-enforcement", "phase_id": "preflight", "stdin_artifact": None,
@@ -112,7 +122,8 @@ def _build_protocol(temp: Path, research_execution, worker, gate: Path) -> tuple
          "args": ["wall"], "max_cpu_seconds": 4, "max_wall_seconds": 2,
          "max_supervisor_cpu_seconds": 3},
         {"run_id": "identity-check", "phase_id": "preflight", "stdin_artifact": None,
-         "args": ["identity"], "max_cpu_seconds": 4, "max_wall_seconds": 8,
+         "args": ["identity", str(secret_path or Path("/root/.genetik-authority-qualification-" + uuid.uuid4().hex)),
+                  str(declared_input)], "max_cpu_seconds": 4, "max_wall_seconds": 8,
          "max_supervisor_cpu_seconds": 3},
     ]
     total_cpu = sum(row["max_cpu_seconds"] + row["max_supervisor_cpu_seconds"] for row in runs)
@@ -130,11 +141,14 @@ def _build_protocol(temp: Path, research_execution, worker, gate: Path) -> tuple
                     "version": sys.version.split()[0], "args": [str(script)],
                     "environment": {"PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C",
                                     "PYTHONHASHSEED": "0"}, "runtime_files": [
-                        {"path": str(script), "sha256": sha(script)}]},
+                        {"path": str(script), "sha256": sha(script)},
+                        {"path": str(declared_input), "sha256": sha(declared_input)}]},
         "artifacts": [
             {"id": "authority-execution-gate", "path": str(gate), "sha256": sha(gate),
              "role": "execution-gate"},
             {"id": "qualification-target", "path": str(script), "sha256": sha(script),
+             "role": "runtime"},
+            {"id": "qualification-input", "path": str(declared_input), "sha256": sha(declared_input),
              "role": "runtime"},
         ],
         "limits": {"max_invocations": len(runs), "max_total_cpu_seconds": total_cpu + 1,
@@ -225,10 +239,9 @@ def _qualification_units(temp: Path, socket_path: Path, unit_name: str,
     return created[0], created[1]
 
 
-def _request_via_submitter(request: dict, request_path: Path, socket_path: Path,
-                           submitter_uid: int, submit_group_gid: int) -> dict:
-    request_path.write_text(json.dumps(request, sort_keys=True, separators=(",", ":")) + "\n")
-    request_path.chmod(0o444)
+def _request_via_submitter(request: dict, socket_path: Path,
+                           submitter_uid: int, submit_group_gid: int) -> tuple[dict, int]:
+    request_bytes = json.dumps(request, sort_keys=True, separators=(",", ":")).encode() + b"\n"
     read_fd, write_fd = os.pipe()
     child = os.fork()
     if child == 0:
@@ -240,14 +253,18 @@ def _request_via_submitter(request: dict, request_path: Path, socket_path: Path,
             os.setuid(submitter_uid)
             result = subprocess.run(["/usr/bin/python3", "-B",
                                      "/usr/lib/genetik-authority/scripts/submit_local_research_invocation.py",
-                                     str(request_path), "--socket", str(socket_path)],
-                                    stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                                    stderr=subprocess.PIPE, text=True, timeout=30, check=False)
-            os.write(write_fd, result.stdout.encode())
-            if result.stderr:
-                os.write(2, result.stderr.encode())
+                                     "-", "--socket", str(socket_path)],
+                                    stdout=subprocess.PIPE,
+                                    stderr=subprocess.PIPE, input=request_bytes,
+                                    timeout=30, check=False)
+            envelope = {"returncode": result.returncode,
+                        "stdout": result.stdout.decode("utf-8", errors="replace"),
+                        "stderr": result.stderr.decode("utf-8", errors="replace")}
+            os.write(write_fd, json.dumps(envelope, sort_keys=True).encode())
             os.close(write_fd)
-            os._exit(result.returncode)
+            # A nonzero client status is part of the structured response and
+            # is evaluated by the qualification parent, not a transport error.
+            os._exit(0)
         except BaseException as error:
             os.write(2, f"submitter fixture failed: {error}\n".encode())
             os._exit(1)
@@ -260,12 +277,54 @@ def _request_via_submitter(request: dict, request_path: Path, socket_path: Path,
         response_text.extend(chunk)
     os.close(read_fd)
     _, status = os.waitpid(child, 0)
-    if not os.WIFEXITED(status) or os.WEXITSTATUS(status) != 0:
-        raise RuntimeError(f"socket-activated submitter exited with wait status {status}")
-    response = json.loads(response_text)
+    return _decode_submitter_envelope(bytes(response_text), status, submitter_uid)
+
+
+def _decode_submitter_envelope(response_text: bytes, child_status: int,
+                               submitter_uid: int) -> tuple[dict, int]:
+    if not os.WIFEXITED(child_status) or os.WEXITSTATUS(child_status) != 0:
+        raise RuntimeError(f"socket-activated submitter transport failed with wait status {child_status}")
+    try:
+        envelope = json.loads(response_text)
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise RuntimeError("submitter transport returned malformed process output") from error
+    if set(envelope) != {"returncode", "stdout", "stderr"}:
+        raise RuntimeError("submission client did not return a valid process envelope")
+    if not isinstance(envelope["returncode"], int) or not isinstance(envelope["stdout"], str):
+        raise RuntimeError("submission client returned malformed exit status or output")
+    try:
+        response = json.loads(envelope["stdout"])
+    except json.JSONDecodeError as error:
+        raise RuntimeError("submission client returned no structured authority response") from error
+    if not isinstance(response, dict) or response.get("schema") != 1:
+        raise RuntimeError("submission client returned a malformed authority response")
     if response.get("peer", {}).get("uid") != submitter_uid:
         raise RuntimeError("systemd socket activation did not preserve the expected SO_PEERCRED identity")
-    return response
+    if response.get("status") == "refused":
+        raise RuntimeError(f"authority refused qualification request: {response.get('reason', 'unknown reason')}")
+    return response, envelope["returncode"]
+
+
+def _require_expected_outcome(invocation_id: str, response: dict, client_exit: int,
+                              submitter_uid: int) -> None:
+    expected = {"cpu-enforcement": ({"failed"}, 1),
+                # The gate may report its charged elapsed_limit directly, or
+                # return a structured failed result after enforcing that
+                # inner limit while the outer supervisor still has margin.
+                "wall-enforcement": ({"failed", "elapsed_limit"}, 1),
+                "identity-check": ({"completed"}, 0)}
+    if invocation_id not in expected:
+        raise RuntimeError("qualification received an unknown execution outcome")
+    if not isinstance(response, dict) or response.get("schema") != 1:
+        raise RuntimeError("submission client returned a malformed structured response")
+    if response.get("status") == "refused" or "outcome" not in response:
+        raise RuntimeError("authority refused the request or returned no execution outcome")
+    if response.get("peer", {}).get("uid") != submitter_uid:
+        raise RuntimeError("authority response has an unexpected socket peer identity")
+    expected_outcomes, expected_exit = expected[invocation_id]
+    if response["outcome"] not in expected_outcomes or client_exit != expected_exit:
+        raise RuntimeError(f"unexpected qualification result for {invocation_id}: "
+                           f"exit={client_exit}, outcome={response.get('outcome')!r}")
 
 
 def _prepare_unprivileged(output_dir: Path | None) -> int:
@@ -347,37 +406,42 @@ def main(argv: list[str] | None = None) -> int:
 
     temp = Path(tempfile.mkdtemp(prefix="genetik-authority-qualification-", dir="/run"))
     temp.chmod(0o700)
-    secret = Path("/root/genetik-authority-qualification-secret")
-    secret.write_text("disposable qualification sentinel\n")
-    secret.chmod(0o600)
+    secret = Path("/root/.genetik-authority-qualification-" + uuid.uuid4().hex)
+    secret_fd = os.open(secret, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_CLOEXEC, 0o600)
+    try:
+        os.write(secret_fd, b"disposable qualification sentinel\n")
+        os.fsync(secret_fd)
+        secret_stat = os.fstat(secret_fd)
+        secret_digest = hashlib.sha256(secret.read_bytes()).hexdigest()
+    finally:
+        os.close(secret_fd)
+    qualification_passed = False
     try:
         ledger_root = temp / "process-ledgers"
         os.environ["GENETIK_RESEARCH_PROCESS_LEDGER_ROOT"] = str(ledger_root)
         sys.path.insert(0, str(SCRIPTS))
         import research_execution
         gate = SCRIPTS / "research_execution.py"
-        frozen, protocol_sha, protocol = _build_protocol(temp, research_execution, worker, gate)
+        frozen, protocol_sha, protocol = _build_protocol(temp, research_execution, worker, gate, secret)
         state_root = temp / "authority-state"
         state_root.mkdir(mode=0o700)
         budget = protocol["program_budget"]
         ledger_dir = Path(budget["ledger_dir"])
         ledger_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
-        slots = [
-            {"invocation_id": "qualification-interrupted", "role": "qualification",
-             "cpu_seconds": 1.0, "elapsed_seconds": 2.0},
-            {"invocation_id": "cpu-enforcement", "role": "qualification",
-             "cpu_seconds": 1.25, "elapsed_seconds": 12.0},
-            {"invocation_id": "wall-enforcement", "role": "qualification",
-             "cpu_seconds": 4.0, "elapsed_seconds": 2.0},
-            {"invocation_id": "identity-check", "role": "qualification",
-             "cpu_seconds": 4.0, "elapsed_seconds": 8.0},
-        ]
+        slots = [{"invocation_id": "qualification-interrupted", "role": "qualification",
+                  "cpu_seconds": 1.0, "elapsed_seconds": 2.0}]
+        slots.extend({"invocation_id": run["run_id"], "role": "qualification",
+                      "cpu_seconds": run["max_cpu_seconds"] + run["max_supervisor_cpu_seconds"],
+                      "elapsed_seconds": run["max_wall_seconds"] + 3.0}
+                     for run in protocol["runs"])
+        reserved_cpu = sum(slot["cpu_seconds"] for slot in slots) + 1.0
+        reserved_elapsed = sum(slot["elapsed_seconds"] for slot in slots) + 3.0
         deadline_boot_id = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
         delegation = {
             "delegation_id": "disposable-" + uuid.uuid4().hex,
             "program_id": budget["program_id"], "protocol_sha256": protocol_sha,
             "objective_sha256": hashlib.sha256(b"non-scientific-authority-qualification").hexdigest(),
-            "max_cpu_seconds": 12.0, "max_elapsed_seconds": 30.0,
+            "max_cpu_seconds": reserved_cpu, "max_elapsed_seconds": reserved_elapsed,
             "max_invocations": 4, "max_repair_attempts": 0,
             "max_measurement_attempts": 0, "max_parallel": 1,
             "deadline_boot_id": deadline_boot_id,
@@ -423,12 +487,17 @@ def main(argv: list[str] | None = None) -> int:
                        "scope": "authority-install-qualification",
                        "access": "disposable-synthetic-fixture",
                        "invocation_id": invocation_id}
-            request_path = temp / ("request-" + invocation_id + ".json")
-            response = _request_via_submitter(
-                request, request_path, socket_path, submitter_uid, submit_group_gid)
+            response, client_exit = _request_via_submitter(
+                request, socket_path, submitter_uid, submit_group_gid)
+            _require_expected_outcome(invocation_id, response, client_exit, submitter_uid)
             reports.append(response)
 
-        protected_program = next((state_root / "snapshots" / protocol_sha).glob("*/program"))
+        delegation_sha = authority.sha256_bytes(authority.canonical_json(delegation))
+        protected_program = (state_root / "snapshots" / protocol_sha /
+                             delegation_sha / "program")
+        protected_ledger = state_root / "canonical-ledgers" / budget["program_id"]
+        if not protected_program.is_dir() or not protected_ledger.is_dir():
+            raise RuntimeError("actual execution snapshot or protected canonical ledger is unavailable")
         def stdout(run_id: str) -> bytes:
             return (protected_program / "runs" / run_id / "stdout.bin").read_bytes()
         cpu_rows = json.loads((protected_program / "runs" / "cpu-enforcement" /
@@ -437,16 +506,26 @@ def main(argv: list[str] | None = None) -> int:
         identity = json.loads(stdout("identity-check").decode().splitlines()[-1])
         if (cpu_rows.get("status") != "cpu_limit" or reports[0].get("outcome") != "failed"):
             raise RuntimeError("production request path did not enforce the CPU ceiling")
-        if reports[1].get("outcome") != "elapsed_limit":
-            raise RuntimeError("production request path did not enforce the wall ceiling")
+        if json.loads((protected_program / "runs" / "wall-enforcement" /
+                       "receipt.json").read_bytes()).get("status") != "elapsed_limit":
+            raise RuntimeError("research gate did not preserve the expected elapsed-limit receipt")
         child_pid = wall_rows.get("child_pid")
         if not isinstance(child_pid, int) or _process_alive(child_pid):
             raise RuntimeError("wall termination left a live detached descendant")
         if (identity.get("uid") != worker.pw_uid or identity.get("gid") != worker.pw_gid
-                or not identity.get("home_denied") or not identity.get("system_write_denied")):
+                or not identity.get("home_denied") or not identity.get("system_write_denied")
+                or not identity.get("executable_read") or not identity.get("declared_input_read")):
             raise RuntimeError("worker identity or filesystem restrictions did not match the installed policy")
         if any(report.get("peer", {}).get("uid") != submitter_uid for report in reports):
             raise RuntimeError("socket-activated service reported an unexpected kernel peer UID")
+        for report in reports:
+            worker_cpu = report.get("worker_cgroup_cpu_seconds")
+            service_cpu = report.get("authority_service_cpu_seconds")
+            total_cpu = report.get("cpu_seconds")
+            if (not all(isinstance(value, (int, float)) and value >= 0
+                        for value in (worker_cpu, service_cpu, total_cpu))
+                    or total_cpu + 1e-6 < worker_cpu + service_cpu):
+                raise RuntimeError("post-termination cgroup CPU accounting is missing or inconsistent")
 
         replayed = authority.replay_ledger(authority_ledger_dir / "events.jsonl",
                                            authority.validate_policy(policy)["delegations"][0])
@@ -454,9 +533,20 @@ def main(argv: list[str] | None = None) -> int:
                 or not {"qualification-interrupted", "cpu-enforcement", "wall-enforcement",
                         "identity-check"}.issubset(replayed.invocation_ids)):
             raise RuntimeError("persistent authority accounting or interruption recovery did not reconcile")
-        verification = research_execution.verify_program(frozen)
+        verification = research_execution.verify_program(
+            frozen, ledger_snapshot=protected_ledger, path_remap=(frozen, protected_program))
         if verification.get("status") != "valid":
             raise RuntimeError("bounded research receipts did not verify after authority execution")
+        expected_run_ids = {"cpu-enforcement", "wall-enforcement", "identity-check"}
+        actual_receipts = {path.parent.name for path in protected_program.glob("runs/*/receipt.json")}
+        actual_ledger = research_execution._read_process_ledger_events(protected_ledger)
+        actual_ledger_ids = {event.get("run_id") for event in actual_ledger}
+        verified_receipts = {item.get("run_id") for item in verification.get("receipts", [])}
+        if (actual_receipts != expected_run_ids or actual_ledger_ids != expected_run_ids
+                or verified_receipts != expected_run_ids
+                or verification.get("invocations_reserved") != len(expected_run_ids)):
+            raise RuntimeError("protected execution evidence does not contain every actual invocation and receipt")
+        qualification_passed = True
         print(json.dumps({"status": "passed", "qualification": "production-request-path",
                           "socket_activation": "systemd-activated-disposable-socket-unit",
                           "worker_uid": worker.pw_uid, "worker_gid": worker.pw_gid,
@@ -478,11 +568,16 @@ def main(argv: list[str] | None = None) -> int:
         if "unit_name" in locals():
             subprocess.run(["/usr/bin/systemctl", "daemon-reload"], check=False,
                            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        secret.unlink(missing_ok=True)
+        try:
+            current_secret = secret.lstat()
+            if (current_secret.st_dev == secret_stat.st_dev and current_secret.st_ino == secret_stat.st_ino
+                    and stat.S_ISREG(current_secret.st_mode) and sha(secret) == secret_digest):
+                secret.unlink()
+        except FileNotFoundError:
+            pass
         # Preserve evidence on failure for administrator diagnosis; remove only
         # a fully successful disposable tree.
-        if "reports" in locals() and len(reports) == 3 and all(
-                item.get("outcome") in {"failed", "elapsed_limit", "completed"} for item in reports):
+        if qualification_passed:
             import shutil
             shutil.rmtree(temp, ignore_errors=True)
 

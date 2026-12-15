@@ -5,6 +5,17 @@ description: Freeze, budget, execute, and preserve Genetik solver and scientific
 
 # Genetik research execution
 
+Routine engineering benchmarks of public Genetik APIs on synthetic data are
+outside this skill. They may run as ordinary unprivileged commands for
+optimization, allocation analysis, profiling, correctness comparisons,
+implementation feasibility, or regression testing. Use explicit CPU and
+elapsed-time bounds and record inputs, seeds, compiler/build settings, revisions,
+results, and failures. They do not require frozen protocols, persistent
+research ledgers, scientific admission, or recovery amendments. This exception
+does not apply to sealed assessment data, solver campaigns, scientific studies,
+or competitive benchmark claims, which remain governed by this skill. Preserve
+historical evidence and accounting unchanged.
+
 This skill is mandatory for scientific campaigns, solver calls, solver probes,
 debugging, retries, and feasibility checks. It complements the
 `genetik-development` and `genetik-branch-lifecycle` skills; it does not grant

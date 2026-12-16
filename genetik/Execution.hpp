@@ -92,6 +92,7 @@ public:
             if(context_.requested()!=1)throw std::logic_error("serial scope requires concurrency one");
             if(context_.busy_.test_and_set())throw std::logic_error("executor already running");
             context_.stop_.store(false,std::memory_order_release);
+            context_.batchStop_.store(false,std::memory_order_release);
             context_.started_.clear();context_.failures_.clear();context_.peak_=1;
         }
         SerialScope(const SerialScope&)=delete;
@@ -106,11 +107,12 @@ public:
         struct Release {std::atomic_flag& flag;~Release(){flag.clear();}} release{busy_};
         started_.assign(count,0);failures_.assign(count,{});peak_=0;
         stop_.store(false,std::memory_order_release);
+        batchStop_.store(false,std::memory_order_release);
         if(count==0)return;
         if(config_.threads==1) {
-            for(std::size_t i=0;i<count && !stopRequested();++i){
+            for(std::size_t i=0;i<count && !stopped();++i){
                 started_[i]=1;peak_=1;
-                try{function(i);}catch(...){failures_[i]=std::current_exception();requestStop();}
+                try{function(i);}catch(...){failures_[i]=std::current_exception();requestBatch();}
             }
         } else {
             if(std::fegetround()!=FE_TONEAREST || std::fegetenv(&environment_)!=0)
@@ -118,7 +120,7 @@ public:
             ensureWorkers(effective(count)); // no callbacks until startup fully succeeds
             {
                 std::lock_guard lock(mutex_);
-                function_=std::move(function);next_=0;count_=count;active_=0;running_=!stopRequested();
+                function_=std::move(function);next_=0;count_=count;active_=0;running_=!stopped();
             }
             ready_.notify_all();
             {
@@ -138,6 +140,13 @@ protected:
     // Platform/thread-launch seam; called only by a fully constructed coordinator.
     virtual std::thread launchWorker(std::function<void()> body){return std::thread(std::move(body));}
 private:
+    bool stopped() const noexcept {
+        return stopRequested() || batchStop_.load(std::memory_order_acquire);
+    }
+    void requestBatch() noexcept {
+        batchStop_.store(true,std::memory_order_release);
+        ready_.notify_all();
+    }
     void ensureWorkers(unsigned count) {
         if(shutdown_)throw std::logic_error("executor unavailable after startup failure");
         try {
@@ -160,24 +169,27 @@ private:
             std::size_t slot;
             {
                 std::unique_lock lock(mutex_);
-                ready_.wait(lock,[&]{return shutdown_ || (running_ && !stopRequested() && next_<count_);});
+                ready_.wait(lock,[&]{return shutdown_ || (running_ && !stopped() && next_<count_);});
                 if(shutdown_)return;
                 slot=next_++;started_[slot]=1;++active_;peak_=std::max(peak_,active_);
             }
             try {
                 if(std::fesetenv(&environment_)!=0)throw std::runtime_error("cannot restore worker FP environment");
                 function_(slot);
-            }catch(...){failures_[slot]=std::current_exception();requestStop();}
+            }catch(...){failures_[slot]=std::current_exception();requestBatch();}
             {
                 std::lock_guard lock(mutex_);
                 --active_;
-                if((next_==count_ || stopRequested()) && active_==0){running_=false;done_.notify_one();ready_.notify_all();}
+                if((next_==count_ || stopped()) && active_==0){running_=false;done_.notify_one();ready_.notify_all();}
             }
         }
     }
     const ExecutionConfig config_;
     std::atomic_flag busy_=ATOMIC_FLAG_INIT;
     std::atomic<bool> stop_{false};
+    // A worker failure terminates only this run() batch. It is not an external
+    // cancellation request and must not leak into post-batch work.
+    std::atomic<bool> batchStop_{false};
     std::mutex mutex_;
     std::condition_variable ready_,done_;
     std::vector<std::thread> workers_;

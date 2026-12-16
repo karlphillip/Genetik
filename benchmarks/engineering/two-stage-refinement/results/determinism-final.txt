@@ -1,0 +1,1 @@
+Repeated workload=1 seed=61001 config=B twice and workload=0 seed=61001 config=B twice. All non-timing RUN/WORK/FIT/ARCH fields, expressions, fitting outcomes, work accounting and RNG digests matched exactly. The exact-linear search used zero final-fit loss attempts; only test-set rows were evaluated after the search.

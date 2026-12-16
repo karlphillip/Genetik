@@ -10,6 +10,8 @@
 #include <functional>
 #include <bit>
 #include <cstdint>
+#include <chrono>
+#include <ctime>
 
 // Optional snapshot of a committed search state. The callback receives the
 // already-scored best-so-far member and committed population; it must not alter
@@ -33,6 +35,10 @@ struct InitialExpressionBatch {
 };
 using InitialExpressionProvider =
     std::function<InitialExpressionBatch(const RegressionProblem&, std::size_t, std::uint64_t)>;
+struct SymbolicFinalRefinementConfig {
+    std::uint64_t maxLossAttempts = 0;
+    std::optional<ConstantFitConfig> fitting;
+};
 
 struct SymbolicRegressionConfig {
     std::size_t population = 128;
@@ -44,7 +50,7 @@ struct SymbolicRegressionConfig {
     std::optional<ConstantFitConfig> fitting; // disabled retains discrete mode
     std::uint64_t maxTrainingLossAttempts = std::numeric_limits<std::uint64_t>::max();
     double trainingLossThreshold = 0;
-    std::uint64_t fitEveryGenerations=1; // positive; generation zero always eligible
+    std::uint64_t fitEveryGenerations = 1;              // positive; generation zero always eligible
     std::shared_ptr<RefinementDiagnostics> diagnostics; // optional, fresh bounded observer
     enum class SelectionStrategy { PredictionLoss, ComplexityPenalty, Pareto };
     SelectionStrategy selectionStrategy = SelectionStrategy::PredictionLoss;
@@ -61,6 +67,9 @@ struct SymbolicRegressionConfig {
     std::size_t initialExpressionSlots = 0;
     std::uint64_t maximumInitializerWorkUnits = 0;
     std::function<bool(const SymbolicRegressionSnapshot&)> generationSnapshot;
+    // Opt-in post-search fitting reserve. Search and final fitting share
+    // maxTrainingLossAttempts; the default empty value preserves prior behavior.
+    std::optional<SymbolicFinalRefinementConfig> finalRefinement;
 };
 enum class SearchStop {
     ExactTrainingFit,
@@ -73,12 +82,18 @@ enum class SearchStop {
 };
 inline const char* searchStopName(SearchStop stop) {
     switch (stop) {
-    case SearchStop::Cancelled: return "cancelled";
-    case SearchStop::TrainingLossThreshold: return "training_loss_threshold";
-    case SearchStop::ExactTrainingFit: return "exact_training_fit";
-    case SearchStop::GenerationLimit: return "generation_limit";
-    case SearchStop::EvaluationBudget: return "evaluation_budget";
-    case SearchStop::NoViableCandidates: return "no_viable_candidates";
+    case SearchStop::Cancelled:
+        return "cancelled";
+    case SearchStop::TrainingLossThreshold:
+        return "training_loss_threshold";
+    case SearchStop::ExactTrainingFit:
+        return "exact_training_fit";
+    case SearchStop::GenerationLimit:
+        return "generation_limit";
+    case SearchStop::EvaluationBudget:
+        return "evaluation_budget";
+    case SearchStop::NoViableCandidates:
+        return "no_viable_candidates";
     case SearchStop::SelectionResourceLimit:
         return "selection_resource_limit";
     }
@@ -108,11 +123,15 @@ struct SymbolicRegressionResult {
     TrainingWork initialWork;
     std::vector<std::string> preparedInitialExpressions;
     std::vector<Fitness> preparedInitialFitness;
-    std::uint64_t unpublishedLossAttempts=0,unpublishedRowAttempts=0,unpublishedCandidateRequests=0;
+    std::uint64_t unpublishedLossAttempts = 0, unpublishedRowAttempts = 0,
+                  unpublishedCandidateRequests = 0;
     std::optional<double> rawInitialBestMSE;
     std::optional<double> rawInitialBestObjective;
     std::vector<std::string> rawInitialExpressions; // exact pre-refinement audit, in slot order
-    struct Improvement { std::uint64_t lossAttempts, generation; double mse; };
+    struct Improvement {
+        std::uint64_t lossAttempts, generation;
+        double mse;
+    };
     std::vector<Improvement> improvements; // committed best only, at publication boundaries
     struct ObjectiveImprovement {
         std::uint64_t lossAttempts, generation;
@@ -125,6 +144,25 @@ struct SymbolicRegressionResult {
     ParetoSelectionWork paretoWork;
     std::vector<SymbolicParetoPoint> paretoFrontier;
     RankAwareFallbackStatistics rankAwareFallbackWork;
+    struct FinalRefinementAttempt {
+        std::size_t structure = 0;
+        std::uint64_t lossAttempts = 0, sweeps = 0, proposals = 0;
+        double startingLoss = std::numeric_limits<double>::infinity();
+        double finalLoss = std::numeric_limits<double>::infinity();
+        ConstantFitStop stop = ConstantFitStop::EvaluationLimit;
+        bool improved = false;
+        std::string startingExpression;
+    };
+    struct FinalRefinementWork {
+        std::uint64_t lossAttempts = 0, structures = 0, fittingStarts = 0, improvedStarts = 0;
+        double cpuSeconds = 0, elapsedSeconds = 0;
+        std::optional<std::size_t> selectedStructure, selectedStart;
+        std::optional<double> incumbentFitness;
+        std::optional<double> finalFitness;
+        std::string incumbentExpression;
+        std::size_t incumbentNodeCount = 0;
+        std::vector<FinalRefinementAttempt> attempts;
+    } finalRefinementWork;
 };
 
 // A frozen, already-scored scalar MSE model. Construct these from the incumbent
@@ -569,37 +607,43 @@ inline SymbolicRegressionResult runSymbolicSearch(
         result.initializerStatus = initialBatch->status;
         result.initializerDetail = initialBatch->detail;
     }
-    if (config.maxEvaluations < config.population || config.maxTrainingLossAttempts < config.population) {
-        result.stoppingReason = SearchStop::EvaluationBudget; return result;
+    if (config.maxEvaluations < config.population ||
+        config.maxTrainingLossAttempts < config.population) {
+        result.stoppingReason = SearchStop::EvaluationBudget;
+        return result;
     }
     std::vector<ExpressionCandidate> initial;
     initial.reserve(config.population);
     {
-    genetik_detail::ScopedTiming timer(config.diagnostics ? &config.diagnostics->generationSeconds:nullptr);
-    for (std::size_t i = 0; i < config.population; ++i) {
-        if (initialBatch && i < config.initialExpressionSlots &&
-            i < initialBatch->expressions.size()) {
-            if constexpr (requires { variation.initializeFrom(initialBatch->expressions[i]); })
-                initial.push_back(variation.initializeFrom(initialBatch->expressions[i]));
-            else
-                throw std::invalid_argument(
-                    "initial expressions require an expression variation policy");
-        } else
-            initial.push_back(variation.initialize(random.engine()));
-        result.rawInitialExpressions.push_back(initial.back().text());
-    }
+        genetik_detail::ScopedTiming timer(
+            config.diagnostics ? &config.diagnostics->generationSeconds : nullptr);
+        for (std::size_t i = 0; i < config.population; ++i) {
+            if (initialBatch && i < config.initialExpressionSlots &&
+                i < initialBatch->expressions.size()) {
+                if constexpr (requires { variation.initializeFrom(initialBatch->expressions[i]); })
+                    initial.push_back(variation.initializeFrom(initialBatch->expressions[i]));
+                else
+                    throw std::invalid_argument(
+                        "initial expressions require an expression variation policy");
+            } else
+                initial.push_back(variation.initialize(random.engine()));
+            result.rawInitialExpressions.push_back(initial.back().text());
+        }
     }
     using P = Population<ExpressionCandidate, Ordering>;
     // Recognize only the explicit allowance stop, through the engine's nested context.
     const auto budgetFailure = [](std::exception_ptr error) {
         while (error) {
-            try { std::rethrow_exception(error); }
-            catch (const TrainingLossBudgetExceeded&) { return true; }
-            catch (const std::exception& e) {
+            try {
+                std::rethrow_exception(error);
+            } catch (const TrainingLossBudgetExceeded&) {
+                return true;
+            } catch (const std::exception& e) {
                 const auto* nested = dynamic_cast<const std::nested_exception*>(&e);
                 error = nested ? nested->nested_ptr() : std::exception_ptr{};
+            } catch (...) {
+                return false;
             }
-            catch (...) { return false; }
         }
         return false;
     };
@@ -620,12 +664,12 @@ inline SymbolicRegressionResult runSymbolicSearch(
     };
     std::unique_ptr<P> storage;
     try {
-        genetik_detail::ScopedTiming timer(config.diagnostics ? &config.diagnostics->generationSeconds:nullptr);
+        genetik_detail::ScopedTiming timer(
+            config.diagnostics ? &config.diagnostics->generationSeconds : nullptr);
         storage = std::make_unique<P>(initial, random, ObjectiveDirection::Minimize,
                                       static_cast<bool>(config.diagnostics), ordering);
-    }
-    catch (...) {
-        const auto failure=std::current_exception();
+    } catch (...) {
+        const auto failure = std::current_exception();
         if (!budgetFailure(failure) && !selectionLimitFailure(failure) &&
             !isEvaluationCancelled(failure))
             throw;
@@ -633,40 +677,42 @@ inline SymbolicRegressionResult runSymbolicSearch(
                                 : selectionLimitFailure(failure)
                                     ? SearchStop::SelectionResourceLimit
                                     : SearchStop::Cancelled;
-        result.candidateEvaluations = random.evaluationAttempts(); result.trainingWork = objective->work();
-        result.initialWork=result.trainingWork;
+        result.candidateEvaluations = random.evaluationAttempts();
+        result.trainingWork = objective->work();
+        result.initialWork = result.trainingWork;
         result.variation = variation.statistics();
         result.rawInitialBestObjective = preparation->rawInitialBest;
         if (problem->objective().loss == RegressionLoss::MeanSquaredError)
             result.rawInitialBestMSE = preparation->rawInitialBest;
-        result.preparationWork=preparation->statistics();
+        result.preparationWork = preparation->statistics();
         result.rankAwareFallbackWork = preparation->rankAwareFallbackStatistics();
         result.rankSelectionWork = preparation->rankSelectionWork();
-        result.unpublishedLossAttempts=result.trainingWork.lossAttempts;
-        result.unpublishedRowAttempts=result.trainingWork.rowAttempts;
-        result.unpublishedCandidateRequests=result.candidateEvaluations;
+        result.unpublishedLossAttempts = result.trainingWork.lossAttempts;
+        result.unpublishedRowAttempts = result.trainingWork.rowAttempts;
+        result.unpublishedCandidateRequests = result.candidateEvaluations;
         if (paretoWork)
             result.paretoWork = *paretoWork;
         return result; // no initial generation committed
     }
     auto& population = *storage;
     preparation->initializing = false;
-    result.initialWork=objective->work();
-    if(population.generation()) {
-        const auto prepared=population.creatures(); // retain detached snapshot through iteration in C++20
-        for(const auto& candidate:*prepared) {
+    result.initialWork = objective->work();
+    if (population.generation()) {
+        const auto prepared =
+            population.creatures(); // retain detached snapshot through iteration in C++20
+        for (const auto& candidate : *prepared) {
             result.preparedInitialExpressions.push_back(candidate.text());
             result.preparedInitialFitness.push_back(candidate.evaluation());
         }
     }
-    auto committedLosses=population.generation() ? objective->work().lossAttempts:0;
-    auto committedRows=population.generation() ? objective->work().rowAttempts:0;
-    auto committedRequests=population.generation() ? random.evaluationAttempts():0;
+    auto committedLosses = population.generation() ? objective->work().lossAttempts : 0;
+    auto committedRows = population.generation() ? objective->work().rowAttempts : 0;
+    auto committedRequests = population.generation() ? random.evaluationAttempts() : 0;
     result.rawInitialBestObjective = preparation->rawInitialBest;
     if (problem->objective().loss == RegressionLoss::MeanSquaredError)
         result.rawInitialBestMSE = preparation->rawInitialBest;
-    GeneticAlgorithm<P, ExpressionCandidate, Variation> ga(config.crossoverRate, config.mutationRate,
-                                                                    random, std::move(variation), config.elites);
+    GeneticAlgorithm<P, ExpressionCandidate, Variation> ga(
+        config.crossoverRate, config.mutationRate, random, std::move(variation), config.elites);
     if (population.bestSeen()) {
         result.initialBestObjective = population.bestSeen()->fitness();
         result.objectiveImprovements.push_back(
@@ -693,22 +739,34 @@ inline SymbolicRegressionResult runSymbolicSearch(
         result.stoppingReason = SearchStop::Cancelled;
     for (; !stopAfterInitial;) {
         const auto best = population.bestSeen();
-        if (!best) { result.stoppingReason = SearchStop::NoViableCandidates; break; }
-        if (best->fitness() <= config.trainingLossThreshold) {
-            result.stoppingReason = config.trainingLossThreshold == 0 ? SearchStop::ExactTrainingFit : SearchStop::TrainingLossThreshold;
+        if (!best) {
+            result.stoppingReason = SearchStop::NoViableCandidates;
             break;
         }
-        if (ga.attempts() >= config.maxGenerationAttempts) { result.stoppingReason = SearchStop::GenerationLimit; break; }
-        if (config.maxEvaluations - random.evaluationAttempts() < config.population || objective->remaining() < config.population) {
-            result.stoppingReason = SearchStop::EvaluationBudget; break;
+        if (best->fitness() <= config.trainingLossThreshold) {
+            result.stoppingReason = config.trainingLossThreshold == 0
+                                        ? SearchStop::ExactTrainingFit
+                                        : SearchStop::TrainingLossThreshold;
+            break;
+        }
+        if (ga.attempts() >= config.maxGenerationAttempts) {
+            result.stoppingReason = SearchStop::GenerationLimit;
+            break;
+        }
+        if (config.maxEvaluations - random.evaluationAttempts() < config.population ||
+            objective->remaining() < config.population) {
+            result.stoppingReason = SearchStop::EvaluationBudget;
+            break;
         }
         try {
-            genetik_detail::ScopedTiming timer(config.diagnostics ? &config.diagnostics->generationSeconds:nullptr);
+            genetik_detail::ScopedTiming timer(
+                config.diagnostics ? &config.diagnostics->generationSeconds : nullptr);
             if (ga.evolve(population) == GenerationOutcome::NoViableCandidates) {
-                result.stoppingReason = SearchStop::NoViableCandidates; break;
+                result.stoppingReason = SearchStop::NoViableCandidates;
+                break;
             }
         } catch (...) {
-            const auto failure=std::current_exception();
+            const auto failure = std::current_exception();
             if (!budgetFailure(failure) && !selectionLimitFailure(failure) &&
                 !isEvaluationCancelled(failure))
                 throw;
@@ -718,8 +776,9 @@ inline SymbolicRegressionResult runSymbolicSearch(
                                         : SearchStop::Cancelled;
             break;
         }
-        committedLosses=objective->work().lossAttempts;committedRows=objective->work().rowAttempts;
-        committedRequests=random.evaluationAttempts();
+        committedLosses = objective->work().lossAttempts;
+        committedRows = objective->work().rowAttempts;
+        committedRequests = random.evaluationAttempts();
         const auto current = population.bestSeen();
         if (current && (!previous || current->text() != previous->text() ||
                         current->fitness() != previous->fitness())) {
@@ -735,22 +794,26 @@ inline SymbolicRegressionResult runSymbolicSearch(
             break;
         }
     }
-    result.best = population.bestSeen(); result.bestGeneration = population.bestGeneration();
+    result.best = population.bestSeen();
+    result.bestGeneration = population.bestGeneration();
     if (result.best)
         result.bestConfiguredComplexity =
             configuredExpressionComplexity(result.best->expression(), config.complexityCosts);
-    result.attemptedGenerations = ga.attempts(); result.publishedGenerations = ga.evolutions();
+    result.attemptedGenerations = ga.attempts();
+    result.publishedGenerations = ga.evolutions();
     result.trainingWork = objective->work();
-    result.supplementalWork=objective->supplementalWork();
-    result.optimizerWork=preparation->optimizerWork();
-    result.preparationWork=preparation->statistics();
+    result.supplementalWork = objective->supplementalWork();
+    result.optimizerWork = preparation->optimizerWork();
+    result.preparationWork = preparation->statistics();
     result.rankAwareFallbackWork = preparation->rankAwareFallbackStatistics();
     result.rankSelectionWork = preparation->rankSelectionWork();
-    result.unpublishedLossAttempts=result.trainingWork.lossAttempts-committedLosses;
-    result.unpublishedRowAttempts=result.trainingWork.rowAttempts-committedRows;
-    result.unpublishedCandidateRequests=random.evaluationAttempts()-committedRequests;
-    if(config.diagnostics)config.diagnostics->publicationSeconds=population.publicationSeconds();
-    result.candidateEvaluations = random.evaluationAttempts(); result.variation = ga.variation().statistics();
+    result.unpublishedLossAttempts = result.trainingWork.lossAttempts - committedLosses;
+    result.unpublishedRowAttempts = result.trainingWork.rowAttempts - committedRows;
+    result.unpublishedCandidateRequests = random.evaluationAttempts() - committedRequests;
+    if (config.diagnostics)
+        config.diagnostics->publicationSeconds = population.publicationSeconds();
+    result.candidateEvaluations = random.evaluationAttempts();
+    result.variation = ga.variation().statistics();
     if (paretoWork)
         result.paretoWork = *paretoWork;
     if (result.best) {
@@ -789,6 +852,66 @@ runSymbolicSearch(std::shared_ptr<const RegressionProblem> problem,
                              std::move(preparation), std::move(variation), RegressionOrdering{},
                              nullptr);
 }
+
+struct FinalRefinementArchiveEntry {
+    Expression expression;
+    double loss;
+    std::string structure;
+    std::uint64_t generation;
+};
+inline std::string expressionStructureKey(const Expression& expression) {
+    std::string key;
+    for (const auto& node : expression.nodes()) {
+        key += std::to_string(static_cast<unsigned>(node.kind()));
+        key.push_back(':');
+        if (node.kind() == ExpressionKind::Variable)
+            key += "x" + std::to_string(node.variableIndex());
+        else if (node.kind() == ExpressionKind::Constant)
+            key.push_back('c');
+        if (expressionPowerMetadata(node.kind()))
+            key += "p" + std::to_string(node.exponent());
+        key.push_back(';');
+    }
+    return key;
+}
+inline std::string expressionExactKey(const Expression& expression) {
+    std::string key;
+    for (const auto& node : expression.nodes()) {
+        key += std::to_string(static_cast<unsigned>(node.kind()));
+        key.push_back(':');
+        if (node.kind() == ExpressionKind::Variable)
+            key += "x" + std::to_string(node.variableIndex());
+        else if (node.kind() == ExpressionKind::Constant)
+            key += "c" + std::to_string(std::bit_cast<std::uint64_t>(node.constantValue()));
+        if (expressionPowerMetadata(node.kind()))
+            key += "p" + std::to_string(node.exponent());
+        key.push_back(';');
+    }
+    return key;
+}
+inline bool finalRefinementArchiveLess(const FinalRefinementArchiveEntry& left,
+                                       const FinalRefinementArchiveEntry& right) {
+    if (left.loss != right.loss)
+        return left.loss < right.loss;
+    if (left.structure != right.structure)
+        return left.structure < right.structure;
+    return expressionExactKey(left.expression) < expressionExactKey(right.expression);
+}
+
+class ScoredExpressionCandidate final : public ExpressionCandidate {
+public:
+    ScoredExpressionCandidate(const Expression& expression,
+                              std::shared_ptr<const RegressionProblem> problem, Fitness score)
+        : ExpressionCandidate(expression, std::move(problem)), score_(score) {}
+
+protected:
+    Fitness prepareEvaluation() override {
+        return score_;
+    }
+
+private:
+    Fitness score_;
+};
 } // namespace genetik_detail
 
 // Ordinary configuration retains the original construction and random draw order.
@@ -797,7 +920,8 @@ symbolicRegression(std::shared_ptr<const RegressionProblem> problem,
                    const SymbolicRegressionConfig& config, RandomContext& random,
                    std::shared_ptr<TrainingObjective> objective = {},
                    InitialExpressionProvider initialProvider = {}) {
-    if (random.evaluationAttempts() != 0) throw std::invalid_argument("symbolic search requires a fresh run context");
+    if (random.evaluationAttempts() != 0)
+        throw std::invalid_argument("symbolic search requires a fresh run context");
     if (config.fitEveryGenerations == 0 || config.population == 0 ||
         config.population > std::numeric_limits<unsigned int>::max() ||
         config.elites >= config.population || !std::isfinite(config.crossoverRate) ||
@@ -820,18 +944,158 @@ symbolicRegression(std::shared_ptr<const RegressionProblem> problem,
         (!config.initialExpressionSlots && initialProvider))
         throw std::invalid_argument(
             "initializer requires reserved slots and a positive work allowance");
-    if (!objective) objective = std::make_shared<TrainingObjective>(problem, config.maxTrainingLossAttempts,config.diagnostics);
-    if (objective->problem() != problem || objective->maximum() != config.maxTrainingLossAttempts || objective->diagnostics()!=config.diagnostics ||
-        objective->work() != TrainingWork{})
-        throw std::invalid_argument("symbolic search requires a fresh objective with matching problem and loss allowance");
-    if(random.execution().requested()>1 && (!objective->parallelEvaluationSafe() || config.diagnostics))
-        throw std::invalid_argument("parallel search requires independent objective factories and no detailed refinement diagnostics");
+    if (config.finalRefinement &&
+        (config.selectionStrategy != SymbolicRegressionConfig::SelectionStrategy::PredictionLoss ||
+         config.finalRefinement->maxLossAttempts == 0 ||
+         config.finalRefinement->maxLossAttempts > config.maxTrainingLossAttempts ||
+         config.maxTrainingLossAttempts - config.finalRefinement->maxLossAttempts <
+             config.population ||
+         (config.finalRefinement->fitting &&
+          (config.finalRefinement->fitting->method != ConstantFitMethod::Coordinate ||
+           config.finalRefinement->fitting->rankAware ||
+           config.finalRefinement->fitting->rankAwareFallback))))
+        throw std::invalid_argument(
+            "final constant refinement requires a positive reserve, room for initialization, "
+            "prediction-loss selection, and coordinate fitting");
+    if (!objective)
+        objective = std::make_shared<TrainingObjective>(problem, config.maxTrainingLossAttempts,
+                                                        config.diagnostics);
+    if (objective->problem() != problem || objective->maximum() != config.maxTrainingLossAttempts ||
+        objective->diagnostics() != config.diagnostics || objective->work() != TrainingWork{})
+        throw std::invalid_argument(
+            "symbolic search requires a fresh objective with matching problem and loss allowance");
+    if (random.execution().requested() > 1 &&
+        (!objective->parallelEvaluationSafe() || config.diagnostics))
+        throw std::invalid_argument("parallel search requires independent objective factories and "
+                                    "no detailed refinement diagnostics");
     if (random.execution().requested() > 1 && config.fitting &&
         (config.fitting->rankAware || config.fitting->rankAwareFallback))
         throw std::invalid_argument(
             "rank-aware refinement currently requires serial candidate preparation");
-    if(random.execution().requested()>1)(void)objective->forkParallel(random.execution()); // validate factory before initialization
-    auto preparation = std::make_shared<ConstantRefinement>(objective, config.fitting,config.fitEveryGenerations);
+    if (random.execution().requested() > 1)
+        (void)objective->forkParallel(random.execution()); // validate factory before initialization
+    if (config.finalRefinement) {
+        ConstantFitConfig finalFitting =
+            config.finalRefinement->fitting.value_or(config.fitting.value_or(ConstantFitConfig{}));
+        if (!config.finalRefinement->fitting) {
+            const auto maximumConstant = problem->limits().maxAbsConstant;
+            finalFitting.lower = std::max(finalFitting.lower, -maximumConstant);
+            finalFitting.upper = std::min(finalFitting.upper, maximumConstant);
+            finalFitting.initialStep = .5;
+            finalFitting.minimumStep = 1e-10;
+            finalFitting.maxSweeps = 128;
+            finalFitting.maxProposals = 8192;
+            finalFitting.method = ConstantFitMethod::Coordinate;
+            finalFitting.rankAware = false;
+            finalFitting.rankAwareFallback = false;
+        }
+        validateConstantFitConfig(finalFitting, *problem);
+        const auto totalMaximum = config.maxTrainingLossAttempts;
+        const auto reserve = config.finalRefinement->maxLossAttempts;
+        const auto searchMaximum = totalMaximum - reserve;
+        std::map<std::string, genetik_detail::FinalRefinementArchiveEntry> archive;
+        const auto userSnapshot = config.generationSnapshot;
+        auto searchConfig = config;
+        searchConfig.finalRefinement.reset();
+        searchConfig.generationSnapshot = [&](const SymbolicRegressionSnapshot& snapshot) {
+            for (const auto& candidate : snapshot.committedCandidates) {
+                if (candidate.fitnessState() != FitnessState::Valid ||
+                    !std::isfinite(candidate.fitness()))
+                    continue;
+                auto structure = genetik_detail::expressionStructureKey(candidate.expression());
+                genetik_detail::FinalRefinementArchiveEntry entry{
+                    candidate.expression(), candidate.fitness(), structure, snapshot.generation};
+                auto found = archive.find(structure);
+                if (found != archive.end()) {
+                    if (genetik_detail::finalRefinementArchiveLess(entry, found->second))
+                        found->second = std::move(entry);
+                } else if (archive.size() < 3) {
+                    archive.emplace(structure, std::move(entry));
+                } else {
+                    auto worst = std::max_element(
+                        archive.begin(), archive.end(), [](const auto& a, const auto& b) {
+                            return genetik_detail::finalRefinementArchiveLess(a.second, b.second);
+                        });
+                    if (genetik_detail::finalRefinementArchiveLess(entry, worst->second)) {
+                        archive.erase(worst);
+                        archive.emplace(structure, std::move(entry));
+                    }
+                }
+            }
+            return userSnapshot ? userSnapshot(snapshot) : false;
+        };
+        objective->setPhaseMaximum(searchMaximum);
+        SymbolicRegressionResult result;
+        try {
+            result = symbolicRegression(problem, searchConfig, random, objective, initialProvider);
+        } catch (...) {
+            objective->setPhaseMaximum(totalMaximum);
+            throw;
+        }
+        objective->setPhaseMaximum(totalMaximum);
+        std::vector<genetik_detail::FinalRefinementArchiveEntry> candidates;
+        candidates.reserve(archive.size());
+        for (auto& [key, entry] : archive) {
+            (void)key;
+            candidates.push_back(std::move(entry));
+        }
+        std::sort(candidates.begin(), candidates.end(), genetik_detail::finalRefinementArchiveLess);
+        result.finalRefinementWork.structures = candidates.size();
+        if (result.best) {
+            result.finalRefinementWork.incumbentFitness = result.best->fitness();
+            result.finalRefinementWork.incumbentExpression = result.best->text();
+            result.finalRefinementWork.incumbentNodeCount = result.best->expression().nodeCount();
+        }
+        const auto refinementStart = objective->work().lossAttempts;
+        const auto refinementCpuStart = std::clock();
+        const auto refinementWallStart = std::chrono::steady_clock::now();
+        // Prediction losses are nonnegative, so a zero-loss incumbent is already
+        // globally minimal under the selection objective and cannot be improved.
+        if (result.best && result.best->fitness() != 0.0) {
+            for (std::size_t rank = 0; rank < candidates.size(); ++rank) {
+                const auto slotBudget = reserve / 3 + (rank < reserve % 3 ? 1 : 0);
+                if (slotBudget == 0 || objective->remaining() == 0)
+                    continue;
+                auto fitting = finalFitting;
+                fitting.maxLossAttempts = std::min(slotBudget, objective->remaining());
+                if (fitting.maxLossAttempts == 0)
+                    continue;
+                const auto fit = fitConstants(candidates[rank].expression, *objective, fitting);
+                ++result.finalRefinementWork.fittingStarts;
+                if (fit.improved)
+                    ++result.finalRefinementWork.improvedStarts;
+                result.finalRefinementWork.attempts.push_back(
+                    {rank, fit.lossAttempts, fit.sweeps, fit.proposals, fit.startingLoss.score(),
+                     fit.loss.score(), fit.stop, fit.improved,
+                     candidates[rank].expression.toString()});
+                mergeLMWork(result.optimizerWork, fit.optimizerWork);
+                if (result.best && fit.loss.state() == FitnessState::Valid &&
+                    fit.loss.score() < result.best->fitness()) {
+                    genetik_detail::ScoredExpressionCandidate scored(fit.expression, problem,
+                                                                     fit.loss);
+                    scored.calculateFitness();
+                    ExpressionCandidate scoredBase = scored;
+                    result.best = std::move(scoredBase);
+                    result.bestGeneration = candidates[rank].generation;
+                    result.finalRefinementWork.selectedStructure = rank;
+                    result.finalRefinementWork.selectedStart = 0;
+                }
+            }
+        }
+        result.finalRefinementWork.lossAttempts = objective->work().lossAttempts - refinementStart;
+        result.finalRefinementWork.cpuSeconds =
+            static_cast<double>(std::clock() - refinementCpuStart) / CLOCKS_PER_SEC;
+        result.finalRefinementWork.elapsedSeconds =
+            std::chrono::duration<double>(std::chrono::steady_clock::now() - refinementWallStart)
+                .count();
+        if (result.best)
+            result.finalRefinementWork.finalFitness = result.best->fitness();
+        result.trainingWork = objective->work();
+        result.supplementalWork = objective->supplementalWork();
+        return result;
+    }
+    auto preparation =
+        std::make_shared<ConstantRefinement>(objective, config.fitting, config.fitEveryGenerations);
     ExpressionVariation variation(problem, config.grammar, preparation);
     InitialExpressionBatch initialBatch;
     const InitialExpressionBatch* batch = nullptr;

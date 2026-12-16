@@ -105,9 +105,16 @@ public:
 private:
 public:
     std::uint64_t remaining() const {std::lock_guard lock(mutex_);return maximum_-used_;}
+    void setMaximum(std::uint64_t maximum) {
+        std::lock_guard lock(mutex_);
+        if (maximum < used_)
+            throw std::invalid_argument("training loss limit is below consumed work");
+        maximum_ = maximum;
+    }
+
 private:
     mutable std::mutex mutex_;
-    const std::uint64_t maximum_;
+    std::uint64_t maximum_;
     std::uint64_t used_;
 };
 struct ConstantFitConfig;
@@ -124,9 +131,10 @@ inline ConstantFitResult fitRankAwareSelectedConstants(const Expression&, Traini
 class TrainingObjective {
 public:
     explicit TrainingObjective(std::shared_ptr<const RegressionProblem> problem,
-                              std::uint64_t maximum = std::numeric_limits<std::uint64_t>::max(),
-                              std::shared_ptr<RefinementDiagnostics> diagnostics = {})
-        : problem_(std::move(problem)), maximum_(maximum), diagnostics_(std::move(diagnostics)) {
+                               std::uint64_t maximum = std::numeric_limits<std::uint64_t>::max(),
+                               std::shared_ptr<RefinementDiagnostics> diagnostics = {})
+        : problem_(std::move(problem)), maximum_(maximum), phaseMaximum_(maximum),
+          diagnostics_(std::move(diagnostics)) {
         if (!problem_) throw std::invalid_argument("training objective requires a problem");
     }
     TrainingObjective(const TrainingObjective&) = delete;
@@ -146,11 +154,12 @@ public:
             local->diagnostics_)
             throw std::invalid_argument("invalid parallel objective factory result");
         if (!admission_) {
-            if (rankSelectionEvaluations_ > maximum_ - work_.lossAttempts)
+            if (rankSelectionEvaluations_ > phaseMaximum_ - work_.lossAttempts)
                 throw std::logic_error("training objective work exceeds its shared allowance");
             admission_ = std::make_shared<TrainingLossAdmission>(
-                maximum_, work_.lossAttempts + rankSelectionEvaluations_);
+                phaseMaximum_, work_.lossAttempts + rankSelectionEvaluations_);
         }
+        local->phaseMaximum_ = phaseMaximum_;
         local->admission_=admission_;local->execution_=&execution;
         return local;
     }
@@ -208,12 +217,20 @@ public:
     }
     const std::shared_ptr<const RegressionProblem>& problem() const noexcept { return problem_; }
     std::uint64_t maximum() const noexcept { return maximum_; }
+    void setPhaseMaximum(std::uint64_t maximum) {
+        if (maximum > maximum_ || maximum < work_.lossAttempts ||
+            rankSelectionEvaluations_ > maximum - work_.lossAttempts)
+            throw std::invalid_argument("invalid training objective phase limit");
+        phaseMaximum_ = maximum;
+        if (admission_)
+            admission_->setMaximum(maximum);
+    }
     std::uint64_t remaining() const {
         if (admission_)
             return admission_->remaining();
-        if (work_.lossAttempts >= maximum_)
+        if (work_.lossAttempts >= phaseMaximum_)
             return 0;
-        const auto left = maximum_ - work_.lossAttempts;
+        const auto left = phaseMaximum_ - work_.lossAttempts;
         return rankSelectionEvaluations_ >= left ? 0 : left - rankSelectionEvaluations_;
     }
     const std::shared_ptr<RefinementDiagnostics>& diagnostics() const noexcept {return diagnostics_;}
@@ -264,7 +281,7 @@ private:
     void chargeRankSelectionEvaluation() {
         if (admission_)
             admission_->start(execution_);
-        else if (rankSelectionEvaluations_ >= maximum_ - work_.lossAttempts)
+        else if (rankSelectionEvaluations_ >= phaseMaximum_ - work_.lossAttempts)
             throw TrainingLossBudgetExceeded();
         countTrainingWork(rankSelectionEvaluations_);
     }
@@ -278,6 +295,7 @@ private:
     RegressionSupplementalWork supplemental_;
     std::shared_ptr<const RegressionProblem> problem_;
     std::uint64_t maximum_;
+    std::uint64_t phaseMaximum_;
     std::shared_ptr<RefinementDiagnostics> diagnostics_;
 };
 enum class ConstantFitMethod { Coordinate, LevenbergMarquardt };

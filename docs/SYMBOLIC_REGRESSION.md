@@ -119,6 +119,45 @@ unpublished-work counters distinguish ordinary calls, fitting and policy skips.
 Optional bounded `RefinementDiagnostics` observes work without changing it. See
 [FITTING_CADENCE.md](FITTING_CADENCE.md) for API and [the measured comparison](FITTING_CADENCE_RESULTS.md).
 
+## Optional final constant refinement
+
+For fitting-limited searches, `config.finalRefinement` can reserve part of the
+existing `maxTrainingLossAttempts` allowance for a final pass. It is disabled by
+default. The search uses the remaining allowance, archives at most three distinct
+committed expression structures by training loss, and fits each retained
+structure from its observed constants. Structures are ordered by training loss,
+then by a deterministic structural key; constants do not define structure
+identity. The reserve is split evenly across three slots, so a smaller archive
+may leave attempts unused. A refined expression replaces `result.best` only when
+its training loss is strictly lower than the evolutionary incumbent. If evolution
+already reaches exactly zero prediction loss, final fitting is skipped because
+that nonnegative selection objective cannot be improved.
+
+```cpp
+SymbolicRegressionConfig config;
+config.maxTrainingLossAttempts = 12'000; // combined search and final-fit ceiling
+config.fitting = ConstantFitConfig{};
+SymbolicFinalRefinementConfig finalFit;
+finalFit.maxLossAttempts = 1'200;
+// Optional: if omitted, the search fitting bounds are inherited and the local
+// coordinate fitter is raised to 128 sweeps / 8,192 proposals.
+config.finalRefinement = finalFit;
+
+RandomContext run(42);
+const auto result = symbolicRegression(problem, config, run);
+// trainingWork includes both phases. finalRefinementWork records the reserved
+// attempts, structures/starts, per-fit stops and the pre-refinement incumbent.
+```
+
+An explicit `finalFit.fitting` overrides the inherited settings. The current
+feature supports prediction-loss selection and coordinate fitting; it does not
+change the grammar, use alternate starting points, consume random draws, or
+access independent test data. Search candidate/generation counters remain search
+counters, while `trainingWork` accounts for every search and final fitting loss
+attempt. Pareto and complexity-penalty selection are rejected when this option is
+enabled. See [the two-stage refinement benchmark](../benchmarks/engineering/two-stage-refinement/RESULTS.md)
+for the fixed-budget comparison, confirmation seeds, and reproducible commands.
+
 Checked loss uses invocation-local operand storage across rows, without reusing
 mathematical results. First growth stays after the first attempted row and actual
 loss have been charged. No public usage, fitness, budget, cadence or publication

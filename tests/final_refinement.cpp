@@ -44,6 +44,31 @@ protected:
 private:
     std::shared_ptr<CancellationState> state_;
 };
+class FinalPhaseFailureObjective final : public TrainingObjective {
+public:
+    FinalPhaseFailureObjective(std::shared_ptr<const RegressionProblem> problem,
+                               std::uint64_t maximum, std::uint64_t evolutionaryMaximum,
+                               bool cancellation)
+        : TrainingObjective(std::move(problem), maximum),
+          evolutionaryMaximum_(evolutionaryMaximum), cancellation_(cancellation) {}
+
+protected:
+    RegressionMetrics compute(const Expression& expression) override {
+        if (work().lossAttempts > evolutionaryMaximum_) {
+            if (cancellation_) {
+                if (executionContext())
+                    const_cast<ExecutionContext*>(executionContext())->requestStop();
+                throw EvaluationCancelled();
+            }
+            throw std::runtime_error("final refinement operational failure");
+        }
+        return TrainingObjective::compute(expression);
+    }
+
+private:
+    std::uint64_t evolutionaryMaximum_;
+    bool cancellation_;
+};
 
 int main() {
     try {
@@ -151,16 +176,55 @@ int main() {
                   exact.finalRefinementWork.fittingStarts == 0,
               "an exact zero-loss incumbent skips redundant final fitting");
 
+        // Exhaust the evolutionary sub-budget inside an unpublished parallel
+        // generation. Internal worker shutdown must not masquerade as caller
+        // cancellation or suppress the reserved final fitting work.
+        auto exhaustedConfig = config;
+        exhaustedConfig.maxTrainingLossAttempts = 276;
+        exhaustedConfig.finalRefinement->maxLossAttempts = 96;
+        std::optional<SymbolicRegressionResult> serialBudgetResult;
+        for (const unsigned threads : {1U, 2U, 4U}) {
+            ExecutionContext execution({threads});
+            RandomContext random(7721, execution);
+            const auto result = symbolicRegression(problem, exhaustedConfig, random);
+            check(result.stoppingReason == SearchStop::EvaluationBudget && result.best &&
+                      result.candidateEvaluations == 72 &&
+                      result.finalRefinementWork.lossAttempts == 65 &&
+                      result.finalRefinementWork.fittingStarts > 0 &&
+                      result.finalRefinementWork.incumbentFitness &&
+                      *result.finalRefinementWork.incumbentFitness > 0.0 &&
+                      result.best->fitness() < *result.finalRefinementWork.incumbentFitness,
+                  "budget exhaustion preserves final refinement in serial and parallel searches");
+            check(result.trainingWork.lossAttempts <= 276 &&
+                      result.finalRefinementWork.lossAttempts <= 96 &&
+                      problem->measure(result.best->expression()).loss.score() == result.best->fitness(),
+                  "budget-exhausted refinement preserves accounting and expression/fitness pairing");
+            if (threads == 1)
+                serialBudgetResult = result;
+            else
+                check(serialBudgetResult && result.candidateEvaluations ==
+                                                   serialBudgetResult->candidateEvaluations &&
+                          result.best->text() == serialBudgetResult->best->text() &&
+                          result.best->fitness() == serialBudgetResult->best->fitness() &&
+                          result.finalRefinementWork.lossAttempts ==
+                              serialBudgetResult->finalRefinementWork.lossAttempts &&
+                          result.trainingWork.lossAttempts == serialBudgetResult->trainingWork.lossAttempts,
+                      "parallel budget exhaustion matches the serial committed incumbent and refinement");
+        }
+
         // A callback cancellation is a whole-search request, not permission to
         // spend the reserved allowance after evolution has stopped.
         auto cancelledConfig = config;
         cancelledConfig.generationSnapshot = [](const SymbolicRegressionSnapshot&) { return true; };
-        RandomContext cancelledRandom(7721);
-        const auto cancelled = symbolicRegression(problem, cancelledConfig, cancelledRandom);
-        check(cancelled.stoppingReason == SearchStop::Cancelled && cancelled.best &&
-                  cancelled.finalRefinementWork.lossAttempts == 0 &&
-                  cancelled.finalRefinementWork.fittingStarts == 0,
-              "cancelled evolution skips final refinement");
+        for (const unsigned threads : {1U, 2U, 4U}) {
+            ExecutionContext cancelledExecution({threads});
+            RandomContext cancelledRandom(7721, cancelledExecution);
+            const auto cancelled = symbolicRegression(problem, cancelledConfig, cancelledRandom);
+            check(cancelled.stoppingReason == SearchStop::Cancelled && cancelled.best &&
+                      cancelled.finalRefinementWork.lossAttempts == 0 &&
+                      cancelled.finalRefinementWork.fittingStarts == 0,
+                  "external cancellation before final refinement is respected at each supported thread count");
+        }
         auto midCancelConfig = config;
         midCancelConfig.maxGenerationAttempts = 1;
         midCancelConfig.initialExpressionSlots = 1;
@@ -185,6 +249,34 @@ int main() {
                   midCancelled.finalRefinementWork.cancelledStarts == 1 &&
                   midCancelled.finalRefinementWork.lossAttempts > 0,
               "execution cancellation interrupts a final fit and preserves counted work");
+
+        auto nestedConfig = exhaustedConfig;
+        auto nestedObjective = std::make_shared<FinalPhaseFailureObjective>(
+            problem, nestedConfig.maxTrainingLossAttempts,
+            nestedConfig.maxTrainingLossAttempts - nestedConfig.finalRefinement->maxLossAttempts,
+            true);
+        RandomContext nestedRandom(7721);
+        const auto nestedCancelled = symbolicRegression(problem, nestedConfig, nestedRandom,
+                                                        nestedObjective);
+        check(nestedCancelled.stoppingReason == SearchStop::Cancelled && nestedCancelled.best &&
+                  nestedCancelled.finalRefinementWork.cancelledStarts == 1 &&
+                  nestedCancelled.finalRefinementWork.lossAttempts > 0 &&
+                  nestedCancelled.trainingWork.lossAttempts <= nestedConfig.maxTrainingLossAttempts,
+              "nested final-fit cancellation is classified and counted without losing the incumbent");
+        auto operationalObjective = std::make_shared<FinalPhaseFailureObjective>(
+            problem, nestedConfig.maxTrainingLossAttempts,
+            nestedConfig.maxTrainingLossAttempts - nestedConfig.finalRefinement->maxLossAttempts,
+            false);
+        RandomContext operationalRandom(7721);
+        bool operationalEscaped = false;
+        try {
+            (void)symbolicRegression(problem, nestedConfig, operationalRandom,
+                                     operationalObjective);
+        } catch (const std::runtime_error& error) {
+            operationalEscaped = std::string(error.what()).find("training loss attempt") !=
+                                 std::string::npos;
+        }
+        check(operationalEscaped, "operational final-fit failures continue to propagate");
 
         // Explicit per-fit cap wins alongside (and is further bounded by) the
         // deterministic per-structure slot and combined reserve.

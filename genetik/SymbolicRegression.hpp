@@ -1107,7 +1107,10 @@ symbolicRegression(std::shared_ptr<const RegressionProblem> problem,
                     ++result.finalRefinementWork.fittingStarts;
                     try {
                         fit.emplace(fitConstants(candidates[rank].expression, *objective, fitting));
-                    } catch (const EvaluationCancelled&) {
+                    } catch (...) {
+                        const auto failure = std::current_exception();
+                        if (!isEvaluationCancelled(failure))
+                            std::rethrow_exception(failure);
                         ++result.finalRefinementWork.cancelledStarts;
                         result.stoppingReason = SearchStop::Cancelled;
                         break;

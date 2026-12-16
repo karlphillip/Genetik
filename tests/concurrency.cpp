@@ -126,6 +126,13 @@ static void executorContracts(){
     e=failure([&]{executor.run(9,[&](auto){++starts;both.count_down();both.wait();executor.requestStop();});});
     check(isEvaluationStop(e) && starts==2,"cancellation queued/active");
     executor.run(3,[](auto){});check(!executor.stopRequested(),"clean reuse after cancellation");
+    e=failure([&]{executor.run(5,[&](auto i){if(i==1)throw EvaluationBudgetExceeded("batch budget");});});
+    check(isEvaluationBudget(e) && !executor.stopRequested(),"internal budget stop does not become external cancellation");
+    executor.run(3,[](auto){});check(!executor.stopRequested(),"batch budget termination permits clean reuse");
+    std::barrier budgetAndCancel(2);
+    e=failure([&]{executor.run(2,[&](auto i){budgetAndCancel.arrive_and_wait();if(i==0)throw EvaluationBudgetExceeded("budget with external cancellation");executor.requestStop();});});
+    check(isEvaluationBudget(e) && executor.stopRequested(),"concurrent external cancellation remains observable beside internal budget stop");
+    executor.run(1,[](auto){});
     // Both simultaneous failures must be kept; operational beats lower-slot budget.
     std::barrier pair(2);
     e=failure([&]{executor.run(2,[&](auto i){pair.arrive_and_wait();if(i==0)throw EvaluationBudgetExceeded("budget");throw std::runtime_error("operation");});});

@@ -27,7 +27,9 @@ done
 ```
 
 Each invocation emits `RUN`, `WORK`, `STAGE`, `FIT` and `ARCH` TSV records.
-Save stdout to preserve all per-run values. `results/runs-final.tsv` contains
-the refreshed 240-run record set; `results/per-seed-final.csv` is its compact
-analysis view. The verbose generation traces are retained locally and are not
-needed for headline timings.
+Save stdout to preserve all per-run values. `results/runs-final.tsv` and
+`results/per-seed-final.csv` preserve the original reviewed 240-run record set.
+The post-review replay with explicit 400-call per-structure fitting limits is
+in `results/runs-corrected-budget-400.tsv` and
+`results/per-seed-corrected-budget-400.csv`. The verbose generation traces are
+retained locally and are not needed for headline timings.

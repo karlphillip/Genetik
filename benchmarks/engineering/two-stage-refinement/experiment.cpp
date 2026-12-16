@@ -136,6 +136,7 @@ int main(int argc, char** argv) {
         final.fitting->minimumStep = 1e-10;
         final.fitting->maxSweeps = 128;
         final.fitting->maxProposals = 8192;
+        final.fitting->maxLossAttempts = 400;
         c.maxTrainingLossAttempts = 12000;
         c.finalRefinement = final;
     }

@@ -77,6 +77,41 @@ Focused tests passed: fitting, rank-aware fitting, symbolic contracts, final-ref
 
 Recommendation: the extended existing-coefficient strategy merits an opt-in PR for equation searches dominated by poor constants on already discovered structures. The gain is large and repeatable on compound/transcendental tasks with approximately neutral hard-task CPU cost, and multi-start adds cost without observed gains. Keep the option off by default. Confirmation polynomial median test error is materially worse (+54.5%) despite equal recovery count, so do not claim broad generalization or improve all symbolic searches automatically; add future polynomial-focused diagnostic work before widening adoption.
 
+## Post-review budget validation
+
+The original benchmark populated `final.fitting` without overriding its
+default `maxLossAttempts=256`; the then-current implementation replaced that
+value with each 400-attempt structure slot. The corrected implementation
+preserves automatic slot allocation when no final fitting configuration is
+supplied and respects a supplied per-fit cap. The harness now explicitly sets
+400 per structure, preserving the benchmark's intended allowance, and the
+complete 240-run replay was repeated with the same
+workloads, seeds, compiler flags, order alternation and recovery criterion.
+No seed or workload was retuned. All combined B runs stayed within 12,000
+loss attempts; each B fit stayed within 400. The archived and corrected runs
+had identical substantive baseline outcomes and identical B/C final outcomes,
+expressions, work counters and RNG digests. Corrected B/C evolutionary
+trajectories matched on every recorded pre-refinement field. Thus the original
+polynomial confirmation regression remains: median test MSE is 0.10354 for B
+versus 0.06702 for A (54.5% higher), with 2/10 numerical recoveries under the
+1e-4 train-and-test criterion for each.
+
+Fresh paired A/B timing ratios from this replay (ratio greater than one means
+B was faster; IQR is the per-seed Q3−Q1) were:
+
+| Workload | Original CPU ratio (IQR) | Original elapsed ratio (IQR) | Confirmation CPU ratio (IQR) | Confirmation elapsed ratio (IQR) |
+|---|---:|---:|---:|---:|
+| Linear | 0.950 (0.036) | 0.933 (0.049) | 0.975 (0.019) | 0.977 (0.045) |
+| Polynomial | 1.008 (0.043) | 1.018 (0.062) | 1.010 (0.022) | 1.011 (0.022) |
+| Compound | 1.013 (0.039) | 1.013 (0.046) | 1.007 (0.022) | 1.015 (0.024) |
+| Transcendental | 1.020 (0.042) | 1.024 (0.041) | 1.012 (0.065) | 1.011 (0.062) |
+
+There were 180 B structure fits, with a maximum of exactly 400 attempts in a
+single fit. Per-seed and raw records are preserved in
+`results/per-seed-corrected-budget-400.csv` and
+`results/runs-corrected-budget-400.tsv`; the earlier reviewed results remain
+unchanged in their original files.
+
 ## Reproduction
 
 ```sh

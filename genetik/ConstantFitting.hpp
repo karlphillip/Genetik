@@ -198,8 +198,12 @@ public:
         if(kind!=TrainingLossKind::Ordinary && kind!=TrainingLossKind::FittingBaseline && kind!=TrainingLossKind::FittingProbe)
             throw std::invalid_argument("unknown training loss kind");
         if(admission_)admission_->start(execution_);
-        else if (remaining() == 0)
-            throw TrainingLossBudgetExceeded();
+        else {
+            if (execution_ && execution_->stopRequested())
+                throw EvaluationCancelled();
+            if (remaining() == 0)
+                throw TrainingLossBudgetExceeded();
+        }
         countTrainingWork(work_.lossAttempts);
         if(kind==TrainingLossKind::Ordinary)countTrainingWork(work_.ordinaryLossAttempts);
         else {
@@ -217,6 +221,13 @@ public:
     }
     const std::shared_ptr<const RegressionProblem>& problem() const noexcept { return problem_; }
     std::uint64_t maximum() const noexcept { return maximum_; }
+    // Install the run's cancellation source during post-search fitting.
+    // Worker objectives receive their context from forkParallel as before.
+    const ExecutionContext* setExecutionContext(const ExecutionContext* execution) noexcept {
+        const auto previous = execution_;
+        execution_ = execution;
+        return previous;
+    }
     void setPhaseMaximum(std::uint64_t maximum) {
         if (maximum > maximum_ || maximum < work_.lossAttempts ||
             rankSelectionEvaluations_ > maximum - work_.lossAttempts)
@@ -289,7 +300,7 @@ private:
         return rankSelectionEvaluations_;
     }
     std::shared_ptr<TrainingLossAdmission> admission_;
-    const ExecutionContext* execution_=nullptr; // worker-local borrow, never installed in committed candidates
+    const ExecutionContext* execution_ = nullptr; // borrowed from the active run context
     TrainingWork work_;
     std::uint64_t rankSelectionEvaluations_ = 0;
     RegressionSupplementalWork supplemental_;

@@ -5,6 +5,7 @@ The public API accepts ordinary ordered multi-input/single-output rows. See [MUL
 ```cpp
 #include <SymbolicRegression.hpp>
 #include <iostream>
+#include <vector>
 
 const auto problem = RegressionProblem::create({
     {{-1.0}, 1.0}, {{0.0}, 1.0}, {{1.0}, 3.0}
@@ -133,10 +134,32 @@ its training loss is strictly lower than the evolutionary incumbent. If evolutio
 already reaches exactly zero prediction loss, final fitting is skipped because
 that nonnegative selection objective cannot be improved.
 
+Each fit is capped by all three limits: its deterministic structure slot, the
+remaining shared reserve, and `finalFit.fitting->maxLossAttempts` when an
+explicit final fitting configuration is supplied. With no explicit final
+fitting configuration, the slot supplies the local fit limit. The benchmark
+sets the local limit to 400 attempts to make its intended per-structure budget
+explicit. A cancellation reported by evolution skips refinement; execution
+cancellation is also checked between final fits and while their training loss
+is evaluated; `cancelledStarts` reports a fit interrupted by that request.
+Archived structures whose existing constants fall outside final
+fit bounds are skipped and counted in `skippedIncompatibleStructures`; values
+are never clamped.
+
 ```cpp
+#include <SymbolicRegression.hpp>
+#include <iostream>
+#include <vector>
+
+std::vector<RegressionRow> rows{
+    {{-1.0}, -0.4}, {{-0.5}, -0.05}, {{0.0}, 0.3},
+    {{0.5}, 0.65}, {{1.0}, 1.0}}; // y = 0.7x + 0.3
+auto problem = RegressionProblem::create(rows, {31, 6, 2});
 SymbolicRegressionConfig config;
 config.maxTrainingLossAttempts = 12'000; // combined search and final-fit ceiling
 config.fitting = ConstantFitConfig{};
+config.fitting->lower = -2;             // within this problem's |constant| <= 2 limit
+config.fitting->upper = 2;
 SymbolicFinalRefinementConfig finalFit;
 finalFit.maxLossAttempts = 1'200;
 // Optional: if omitted, the search fitting bounds are inherited and the local
@@ -145,10 +168,16 @@ config.finalRefinement = finalFit;
 
 RandomContext run(42);
 const auto result = symbolicRegression(problem, config, run);
+if (result.best)
+    std::cout << result.best->text() << '\n';
 // trainingWork includes both phases. finalRefinementWork records the reserved
 // attempts, structures/starts, per-fit stops and the pre-refinement incumbent.
 ```
 
+`bestGeneration` remains the evolutionary source generation of the returned
+structure. `improvements` and generation counters describe evolutionary
+publication history; final-fit changes and work appear only in
+`finalRefinementWork`, so refinement does not create an evolutionary generation.
 An explicit `finalFit.fitting` overrides the inherited settings. The current
 feature supports prediction-loss selection and coordinate fitting; it does not
 change the grammar, use alternate starting points, consume random draws, or

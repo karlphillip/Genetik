@@ -36,7 +36,9 @@ struct InitialExpressionBatch {
 using InitialExpressionProvider =
     std::function<InitialExpressionBatch(const RegressionProblem&, std::size_t, std::uint64_t)>;
 struct SymbolicFinalRefinementConfig {
-    std::uint64_t maxLossAttempts = 0;
+    std::uint64_t maxLossAttempts = 0; // total reserve; each fit also obeys its slot
+    // When supplied, fitting.maxLossAttempts is an additional per-fit cap.
+    // When omitted, the deterministic per-structure slot supplies that cap.
     std::optional<ConstantFitConfig> fitting;
 };
 
@@ -155,6 +157,8 @@ struct SymbolicRegressionResult {
     };
     struct FinalRefinementWork {
         std::uint64_t lossAttempts = 0, structures = 0, fittingStarts = 0, improvedStarts = 0;
+        std::uint64_t cancelledStarts = 0;
+        std::uint64_t skippedIncompatibleStructures = 0;
         double cpuSeconds = 0, elapsedSeconds = 0;
         std::optional<std::size_t> selectedStructure, selectedStart;
         std::optional<double> incumbentFitness;
@@ -870,6 +874,10 @@ inline std::string expressionStructureKey(const Expression& expression) {
             key.push_back('c');
         if (expressionPowerMetadata(node.kind()))
             key += "p" + std::to_string(node.exponent());
+        if (isCustomScalarOperator(node.kind())) {
+            const auto& id = node.customOperator().id;
+            key += "u" + std::to_string(id.size()) + ":" + id;
+        }
         key.push_back(';');
     }
     return key;
@@ -885,6 +893,10 @@ inline std::string expressionExactKey(const Expression& expression) {
             key += "c" + std::to_string(std::bit_cast<std::uint64_t>(node.constantValue()));
         if (expressionPowerMetadata(node.kind()))
             key += "p" + std::to_string(node.exponent());
+        if (isCustomScalarOperator(node.kind())) {
+            const auto& id = node.customOperator().id;
+            key += "u" + std::to_string(id.size()) + ":" + id;
+        }
         key.push_back(';');
     }
     return key;
@@ -975,6 +987,8 @@ symbolicRegression(std::shared_ptr<const RegressionProblem> problem,
     if (random.execution().requested() > 1)
         (void)objective->forkParallel(random.execution()); // validate factory before initialization
     if (config.finalRefinement) {
+        const auto totalMaximum = config.maxTrainingLossAttempts;
+        const auto reserve = config.finalRefinement->maxLossAttempts;
         ConstantFitConfig finalFitting =
             config.finalRefinement->fitting.value_or(config.fitting.value_or(ConstantFitConfig{}));
         if (!config.finalRefinement->fitting) {
@@ -985,13 +999,14 @@ symbolicRegression(std::shared_ptr<const RegressionProblem> problem,
             finalFitting.minimumStep = 1e-10;
             finalFitting.maxSweeps = 128;
             finalFitting.maxProposals = 8192;
+            // With no explicit final fit configuration, each structure's slot
+            // is the local limit; the shared reserve still caps all work.
+            finalFitting.maxLossAttempts = reserve;
             finalFitting.method = ConstantFitMethod::Coordinate;
             finalFitting.rankAware = false;
             finalFitting.rankAwareFallback = false;
         }
         validateConstantFitConfig(finalFitting, *problem);
-        const auto totalMaximum = config.maxTrainingLossAttempts;
-        const auto reserve = config.finalRefinement->maxLossAttempts;
         const auto searchMaximum = totalMaximum - reserve;
         std::map<std::string, genetik_detail::FinalRefinementArchiveEntry> archive;
         const auto userSnapshot = config.generationSnapshot;
@@ -1049,36 +1064,79 @@ symbolicRegression(std::shared_ptr<const RegressionProblem> problem,
         const auto refinementStart = objective->work().lossAttempts;
         const auto refinementCpuStart = std::clock();
         const auto refinementWallStart = std::chrono::steady_clock::now();
+        const auto previousExecution = objective->setExecutionContext(&random.execution());
+        struct ClearExecutionContext {
+            TrainingObjective& objective;
+            const ExecutionContext* previous;
+            ~ClearExecutionContext() {
+                objective.setExecutionContext(previous);
+            }
+        } clearExecutionContext{*objective, previousExecution};
         // Prediction losses are nonnegative, so a zero-loss incumbent is already
         // globally minimal under the selection objective and cannot be improved.
         if (result.best && result.best->fitness() != 0.0) {
-            for (std::size_t rank = 0; rank < candidates.size(); ++rank) {
-                const auto slotBudget = reserve / 3 + (rank < reserve % 3 ? 1 : 0);
-                if (slotBudget == 0 || objective->remaining() == 0)
-                    continue;
-                auto fitting = finalFitting;
-                fitting.maxLossAttempts = std::min(slotBudget, objective->remaining());
-                if (fitting.maxLossAttempts == 0)
-                    continue;
-                const auto fit = fitConstants(candidates[rank].expression, *objective, fitting);
-                ++result.finalRefinementWork.fittingStarts;
-                if (fit.improved)
-                    ++result.finalRefinementWork.improvedStarts;
-                result.finalRefinementWork.attempts.push_back(
-                    {rank, fit.lossAttempts, fit.sweeps, fit.proposals, fit.startingLoss.score(),
-                     fit.loss.score(), fit.stop, fit.improved,
-                     candidates[rank].expression.toString()});
-                mergeLMWork(result.optimizerWork, fit.optimizerWork);
-                if (result.best && fit.loss.state() == FitnessState::Valid &&
-                    fit.loss.score() < result.best->fitness()) {
-                    genetik_detail::ScoredExpressionCandidate scored(fit.expression, problem,
-                                                                     fit.loss);
-                    scored.calculateFitness();
-                    ExpressionCandidate scoredBase = scored;
-                    result.best = std::move(scoredBase);
-                    result.bestGeneration = candidates[rank].generation;
-                    result.finalRefinementWork.selectedStructure = rank;
-                    result.finalRefinementWork.selectedStart = 0;
+            // A cancellation at an evolutionary publication boundary cancels
+            // the whole requested search, including its post-search phase.
+            if (result.stoppingReason != SearchStop::Cancelled) {
+                for (std::size_t rank = 0; rank < candidates.size(); ++rank) {
+                    if (random.execution().stopRequested()) {
+                        result.stoppingReason = SearchStop::Cancelled;
+                        break;
+                    }
+                    const auto slotBudget = reserve / 3 + (rank < reserve % 3 ? 1 : 0);
+                    if (slotBudget == 0 || objective->remaining() == 0)
+                        continue;
+                    bool compatible = true;
+                    for (const auto& node : candidates[rank].expression.nodes())
+                        if (node.kind() == ExpressionKind::Constant &&
+                            (node.constantValue() < finalFitting.lower ||
+                             node.constantValue() > finalFitting.upper)) {
+                            compatible = false;
+                            break;
+                        }
+                    if (!compatible) {
+                        ++result.finalRefinementWork.skippedIncompatibleStructures;
+                        continue;
+                    }
+                    auto fitting = finalFitting;
+                    fitting.maxLossAttempts = std::min(
+                        {slotBudget, finalFitting.maxLossAttempts, objective->remaining()});
+                    if (fitting.maxLossAttempts == 0)
+                        continue;
+                    std::optional<ConstantFitResult> fit;
+                    ++result.finalRefinementWork.fittingStarts;
+                    try {
+                        fit.emplace(fitConstants(candidates[rank].expression, *objective, fitting));
+                    } catch (const EvaluationCancelled&) {
+                        ++result.finalRefinementWork.cancelledStarts;
+                        result.stoppingReason = SearchStop::Cancelled;
+                        break;
+                    }
+                    if (fit->improved)
+                        ++result.finalRefinementWork.improvedStarts;
+                    result.finalRefinementWork.attempts.push_back(
+                        {rank, fit->lossAttempts, fit->sweeps, fit->proposals,
+                         fit->startingLoss.score(), fit->loss.score(), fit->stop, fit->improved,
+                         candidates[rank].expression.toString()});
+                    mergeLMWork(result.optimizerWork, fit->optimizerWork);
+                    if (result.best && fit->loss.state() == FitnessState::Valid &&
+                        fit->loss.score() < result.best->fitness()) {
+                        genetik_detail::ScoredExpressionCandidate scored(fit->expression, problem,
+                                                                         fit->loss);
+                        scored.calculateFitness();
+                        ExpressionCandidate scoredBase = scored;
+                        result.best = std::move(scoredBase);
+                        // This remains the archived evolutionary source
+                        // generation; refinement itself is post-search work.
+                        result.bestGeneration = candidates[rank].generation;
+                        result.finalRefinementWork.selectedStructure = rank;
+                        result.finalRefinementWork.selectedStart = 0;
+                    }
+                    if (random.execution().stopRequested()) {
+                        ++result.finalRefinementWork.cancelledStarts;
+                        result.stoppingReason = SearchStop::Cancelled;
+                        break;
+                    }
                 }
             }
         }
@@ -1088,8 +1146,11 @@ symbolicRegression(std::shared_ptr<const RegressionProblem> problem,
         result.finalRefinementWork.elapsedSeconds =
             std::chrono::duration<double>(std::chrono::steady_clock::now() - refinementWallStart)
                 .count();
-        if (result.best)
+        if (result.best) {
             result.finalRefinementWork.finalFitness = result.best->fitness();
+            result.bestConfiguredComplexity =
+                configuredExpressionComplexity(result.best->expression(), config.complexityCosts);
+        }
         result.trainingWork = objective->work();
         result.supplementalWork = objective->supplementalWork();
         return result;

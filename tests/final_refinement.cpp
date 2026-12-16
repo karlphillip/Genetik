@@ -13,6 +13,37 @@ static std::string rngState(RandomContext& random) {
     out << random.engine();
     return out.str();
 }
+static Expression customUnary(const std::string& id) {
+    CustomScalarOperator op{
+        id,
+        1,
+        [](std::span<const double> args) { return std::optional<double>(args[0] + 1.0); },
+        {}};
+    const auto node = ExpressionNode::custom(std::move(op));
+    const auto variable = ExpressionNode::variable(0);
+    const std::array<ExpressionNode, 2> nodes{variable, node};
+    return Expression(nodes, 1);
+}
+struct CancellationState {
+    ExecutionContext* execution = nullptr;
+};
+class CancellingObjective final : public TrainingObjective {
+public:
+    CancellingObjective(std::shared_ptr<const RegressionProblem> problem, std::uint64_t maximum,
+                        std::shared_ptr<CancellationState> state)
+        : TrainingObjective(std::move(problem), maximum), state_(std::move(state)) {}
+
+protected:
+    RegressionMetrics compute(const Expression& expression) override {
+        auto result = TrainingObjective::compute(expression);
+        if (executionContext())
+            state_->execution->requestStop();
+        return result;
+    }
+
+private:
+    std::shared_ptr<CancellationState> state_;
+};
 
 int main() {
     try {
@@ -85,6 +116,16 @@ int main() {
                       repeated.finalRefinementWork.lossAttempts &&
                   rngState(refinedRandom) == rngState(refinedRepeat),
               "final refinement is deterministic and does not perturb the evolutionary RNG");
+        auto reducedConfig = config;
+        reducedConfig.finalRefinement.reset();
+        reducedConfig.maxTrainingLossAttempts -= config.finalRefinement->maxLossAttempts;
+        RandomContext reducedRandom(7721);
+        const auto reduced = symbolicRegression(problem, reducedConfig, reducedRandom);
+        check(refined.candidateEvaluations == reduced.candidateEvaluations &&
+                  refined.attemptedGenerations == reduced.attemptedGenerations &&
+                  refined.publishedGenerations == reduced.publishedGenerations &&
+                  rngState(refinedRandom) == rngState(reducedRandom),
+              "final refinement preserves the corresponding reduced-budget evolutionary run");
         check(objective->work() == refined.trainingWork,
               "caller objective receives combined accounting");
 
@@ -109,6 +150,120 @@ int main() {
                   exact.finalRefinementWork.lossAttempts == 0 &&
                   exact.finalRefinementWork.fittingStarts == 0,
               "an exact zero-loss incumbent skips redundant final fitting");
+
+        // A callback cancellation is a whole-search request, not permission to
+        // spend the reserved allowance after evolution has stopped.
+        auto cancelledConfig = config;
+        cancelledConfig.generationSnapshot = [](const SymbolicRegressionSnapshot&) { return true; };
+        RandomContext cancelledRandom(7721);
+        const auto cancelled = symbolicRegression(problem, cancelledConfig, cancelledRandom);
+        check(cancelled.stoppingReason == SearchStop::Cancelled && cancelled.best &&
+                  cancelled.finalRefinementWork.lossAttempts == 0 &&
+                  cancelled.finalRefinementWork.fittingStarts == 0,
+              "cancelled evolution skips final refinement");
+        auto midCancelConfig = config;
+        midCancelConfig.maxGenerationAttempts = 1;
+        midCancelConfig.initialExpressionSlots = 1;
+        midCancelConfig.maximumInitializerWorkUnits = 1;
+        InitialExpressionProvider midCancelProvider = [](const RegressionProblem& p, std::size_t,
+                                                         std::uint64_t) {
+            const auto limits = p.limits();
+            auto expression =
+                Expression::binary(ExpressionKind::Add, Expression::variable(0, 1, limits),
+                                   Expression::constant(.1, 1, limits), limits);
+            return InitialExpressionBatch{{std::move(expression)}, 1, "cancel_fixture", {}};
+        };
+        auto cancelState = std::make_shared<CancellationState>();
+        ExecutionContext cancelExecution;
+        cancelState->execution = &cancelExecution;
+        RandomContext midCancelRandom(7721, cancelExecution);
+        auto cancellingObjective = std::make_shared<CancellingObjective>(
+            problem, midCancelConfig.maxTrainingLossAttempts, cancelState);
+        const auto midCancelled = symbolicRegression(problem, midCancelConfig, midCancelRandom,
+                                                     cancellingObjective, midCancelProvider);
+        check(midCancelled.stoppingReason == SearchStop::Cancelled &&
+                  midCancelled.finalRefinementWork.cancelledStarts == 1 &&
+                  midCancelled.finalRefinementWork.lossAttempts > 0,
+              "execution cancellation interrupts a final fit and preserves counted work");
+
+        // Explicit per-fit cap wins alongside (and is further bounded by) the
+        // deterministic per-structure slot and combined reserve.
+        auto smallFit = config;
+        smallFit.finalRefinement->fitting->maxLossAttempts = 1;
+        RandomContext smallFitRandom(6);
+        const auto smallFitResult = symbolicRegression(problem, smallFit, smallFitRandom);
+        check(smallFitResult.finalRefinementWork.fittingStarts > 0,
+              "one-attempt fit-limit fixture reaches final fitting");
+        for (const auto& attempt : smallFitResult.finalRefinementWork.attempts)
+            check(attempt.lossAttempts <= 1, "explicit one-attempt fit limit is respected");
+        auto unequalFit = config;
+        unequalFit.finalRefinement->maxLossAttempts = 30;
+        unequalFit.finalRefinement->fitting->maxLossAttempts = 7;
+        RandomContext unequalRandom(6);
+        const auto unequal = symbolicRegression(problem, unequalFit, unequalRandom);
+        check(unequal.finalRefinementWork.lossAttempts <= 21,
+              "unequal per-fit and total reserve caps are respected");
+        for (const auto& attempt : unequal.finalRefinementWork.attempts)
+            check(attempt.lossAttempts <= 7, "per-fit cap is respected beneath the structure slot");
+        auto exhausted = config;
+        exhausted.finalRefinement->maxLossAttempts = 1;
+        exhausted.finalRefinement->fitting->maxLossAttempts = 64;
+        RandomContext exhaustedRandom(6);
+        const auto exhaustedResult = symbolicRegression(problem, exhausted, exhaustedRandom);
+        check(exhaustedResult.finalRefinementWork.lossAttempts <= 1,
+              "exhausted structure-slot and shared limits do not overrun");
+        auto automatic = config;
+        automatic.finalRefinement->fitting.reset();
+        RandomContext automaticRandom(6);
+        const auto automaticResult = symbolicRegression(problem, automatic, automaticRandom);
+        check(automaticResult.finalRefinementWork.lossAttempts <=
+                  automatic.finalRefinement->maxLossAttempts,
+              "omitted per-fit configuration automatically uses the slot allowance");
+
+        auto narrow = config;
+        narrow.finalRefinement->fitting->lower = -.1;
+        narrow.finalRefinement->fitting->upper = .1;
+        RandomContext narrowRandom(7721);
+        const auto narrowResult = symbolicRegression(problem, narrow, narrowRandom);
+        check(narrowResult.best &&
+                  narrowResult.finalRefinementWork.skippedIncompatibleStructures > 0,
+              "out-of-bounds archived constants are skipped and counted");
+        check(narrowResult.bestConfiguredComplexity &&
+                  *narrowResult.bestConfiguredComplexity ==
+                      configuredExpressionComplexity(narrowResult.best->expression(),
+                                                     narrow.complexityCosts),
+              "returned configured complexity describes the returned expression");
+
+        auto weightedCosts = config;
+        weightedCosts.complexityCosts = ExpressionComplexityCosts{
+            3.0, 7.0, 11.0, {{ExpressionKind::Add, 13.0}, {ExpressionKind::Multiply, 17.0}}};
+        RandomContext weightedRandom(6);
+        const auto weighted = symbolicRegression(problem, weightedCosts, weightedRandom);
+        check(weighted.best && weighted.finalRefinementWork.selectedStructure &&
+                  weighted.bestConfiguredComplexity &&
+                  *weighted.bestConfiguredComplexity ==
+                      configuredExpressionComplexity(weighted.best->expression(),
+                                                     weightedCosts.complexityCosts),
+              "nonuniform configured complexity stays paired with returned expression");
+
+        const auto customA = customUnary("unary_a");
+        const auto customB = customUnary("unary_b");
+        check(!customA.sameRepresentation(customB) &&
+                  genetik_detail::expressionStructureKey(customA) !=
+                      genetik_detail::expressionStructureKey(customB) &&
+                  genetik_detail::expressionExactKey(customA) !=
+                      genetik_detail::expressionExactKey(customB),
+              "custom operator identity participates in both refinement keys");
+
+        // Refinement receives the same cancellation source as evolution and
+        // retains the already published incumbent if cancellation is raised.
+        auto parallelConfig = config;
+        parallelConfig.maxGenerationAttempts = 2;
+        RandomContext parallelRandom(7721, {2});
+        const auto parallel = symbolicRegression(problem, parallelConfig, parallelRandom);
+        check(parallel.best && parallel.finalRefinementWork.lossAttempts <= 96 &&
+                  parallel.trainingWork.lossAttempts <= parallelConfig.maxTrainingLossAttempts,
+              "parallel evolution and serial final fitting share bounded accounting");
 
         auto invalid = config;
         invalid.finalRefinement->maxLossAttempts = 505;

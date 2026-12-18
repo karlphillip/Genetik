@@ -340,6 +340,14 @@ add_executable(genetik_constructive_initializer_tests constructive_initializer.c
 target_link_libraries(genetik_constructive_initializer_tests PRIVATE Genetik::Genetik)
 add_test(NAME genetik_constructive_initializer_contracts COMMAND genetik_constructive_initializer_tests)
 set_tests_properties(genetik_constructive_initializer_contracts PROPERTIES TIMEOUT 120)
+add_executable(genetik_constructive_initializer_multi_tu
+    constructive_initializer_link_main.cpp
+    constructive_initializer_link_a.cpp
+    constructive_initializer_link_b.cpp)
+target_link_libraries(genetik_constructive_initializer_multi_tu PRIVATE Genetik::Genetik)
+add_test(NAME genetik_constructive_initializer_multi_translation_unit
+    COMMAND genetik_constructive_initializer_multi_tu)
+set_tests_properties(genetik_constructive_initializer_multi_translation_unit PROPERTIES TIMEOUT 120)
 if(GENETIK_BUILD_EXAMPLES)
     add_test(NAME genetik_rational_regression_quickstart COMMAND genetik_rational_regression_quickstart)
     set_tests_properties(genetik_rational_regression_quickstart PROPERTIES TIMEOUT 30)

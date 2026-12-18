@@ -41,6 +41,20 @@ returns an empty batch with `resource_limit`, allowing the search to continue
 with its ordinary random population. Invalid candidate expressions are
 rejected by Genetik's normal checked evaluator.
 
+Feature enumeration uses the configured terminal closest to `1.0` as its
+single representative constant (so the default grammar still uses `1.0`).
+When only continuous constants are configured, it uses the value nearest
+`1.0` within the configured interval. Fitted coefficients are bounded by the
+problem's `maxAbsConstant`; if a coefficient exceeds that limit, that equation
+candidate is skipped. The provider returns `unsupported_grammar` when its
+required additive/multiplicative construction operators are unavailable. Work,
+feature-count, pair-count, and temporary-memory preflights include conservative
+bounds for enumeration, feature scoring, pair sampling, beam fitting and
+workspace storage; exceeding any declared limit returns an empty
+`resource_limit` batch before the corresponding expensive stage starts.
+`beamWidth` is bounded to 64 to keep its intermediate expansion and size
+arithmetic finite.
+
 The initializer uses training information to rank features and equations, so
 it can favor expressions that match the training sample. It is an optional
 search heuristic, not evidence that a selected expression is symbolically

@@ -18,11 +18,13 @@ The 17x primary comparison has 20 independently sampled datasets and two paired 
 
 ### Primary outcomes (40 searches per workload)
 
-| Workload | A baseline | B old | C corrected | D portfolio | CTRL | C vs A paired W/L/T | C cluster gain (95% interval), p |
+| Workload | A baseline | B old | C corrected | D portfolio | CTRL | C vs A paired W/L/T | C cluster gain (95% interval), raw p, Holm p |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Mixed interaction | 1/40 | 30/40 | 23/40 | 29/40 | 2/40 | 22/0/18 | +0.55 [0.375, 0.700], 0.000061 |
-| Nested composition | 1/40 | 2/40 | 0/40 | 0/40 | 0/40 | 0/1/39 | -0.025 [-0.075, 0], 1 |
-| Log/radical | 4/40 | 2/40 | 18/40 | 1/40 | 1/40 | 17/3/20 | +0.35 [0.175, 0.525], 0.00500 |
+| Mixed interaction | 1/40 | 30/40 | 23/40 | 29/40 | 2/40 | 22/0/18 | +0.55 [0.375, 0.700], 0.000061, 0.000183 |
+| Nested composition | 1/40 | 2/40 | 0/40 | 0/40 | 0/40 | 0/1/39 | -0.025 [-0.075, 0], 1, 1 |
+| Log/radical | 4/40 | 2/40 | 18/40 | 1/40 | 1/40 | 17/3/20 | +0.35 [0.175, 0.525], 0.00500, 0.01001 |
+
+The table's raw exact sign-flip p-values use dataset-cluster mean recovery differences. Holm step-down correction across the three preregistered primary C-versus-A workload comparisons gives adjusted p-values 0.000183, 1, and 0.01001. The exploratory B/D/CTRL contrasts below are unadjusted and are not part of this primary family.
 
 C retains `(23-1)/(30-1) = 75.9%` of B’s incremental mixed recovery, narrowly above the frozen 75% threshold. For mixed interaction, B vs A was 29/0/11 paired W/L/T, cluster gain +0.725 [0.600, 0.850], p=3.8e-6. D vs A was 28/0/12, +0.700 [0.525, 0.850], p=1.5e-5; D vs CTRL was 27/0/13, +0.675 [0.525, 0.825], p=1.5e-5. Despite that mixed benefit, D’s 1/40 log/radical recovery versus A’s 4/40 is an unacceptable portfolio tradeoff under the frozen guardrail.
 
@@ -32,7 +34,7 @@ C’s median process CPU seconds on mixed/nested/log-radical were 4.093/4.641/3.
 
 On the mixed confirmation searches, B already had 29/40 test-visible threshold hits in its initial batch and reached 30/40 after evolution; final refinement added none. C had 22/40 initial hits and 23/40 after evolution. On log/radical B had no initial hit, one after evolution and two after final refinement; C had no initial hit, nine after evolution and 18 after refinement. Thus the corrected initializer’s log/radical gain was evolutionary/refinement discovery enabled by six-node feature availability, rather than a constructed expression directly solving the workload.
 
-The post-hoc 17x paired recovery matrix for B versus A is mixed: both 1, baseline-only 0, constructor-only 29, neither 10; nested: both 1, baseline-only 0, constructor-only 1, neither 38; log/radical: both 1, baseline-only 3, constructor-only 0, neither 16. The retrospective union is 31/40, 2/40, and 4/40 respectively. Training-only model ordering retained all successful returned expressions in these paired cases. The union is an offline upper bound from two fully funded runs, not an ordinary-budget result.
+This retrospective analysis uses the fresh A/B records in `confirm-17x-primary.tsv`, after both complete searches had run. The paired recovery matrix is mixed: both 1, baseline-only 0, constructor-only 29, neither 10; nested: both 0, baseline-only 1, constructor-only 2, neither 37; log/radical: both 0, baseline-only 4, constructor-only 2, neither 34. The retrospective union is therefore 30/40, 3/40, and 6/40. Training-only model ordering retained the successful returned expression in every pair where either strategy recovered. These unions are diagnostic upper bounds from two fully funded searches; they are not results achievable by one ordinary-budget run and are separate from the operational C/portfolio outcomes above.
 
 ### Minimal correction ablation
 

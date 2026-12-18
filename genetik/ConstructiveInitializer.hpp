@@ -39,7 +39,7 @@ constexpr std::size_t kFeatureNodes = 6;
 constexpr std::size_t kFeatureDepth = 4;
 constexpr std::size_t kDiverseFeatures = 48;
 constexpr std::size_t kBehaviorRows = 8;
-std::size_t expressionDepth(const Expression& e) {
+inline std::size_t expressionDepth(const Expression& e) {
     std::vector<std::size_t> depths;
     for (const auto& n : e.nodes()) {
         const auto arity = expressionArity(n.kind());
@@ -57,14 +57,14 @@ std::size_t expressionDepth(const Expression& e) {
     return depths.back();
 }
 
-std::string structureKey(const Expression& e) {
+inline std::string structureKey(const Expression& e) {
     return genetik_detail::expressionStructureKey(e);
 }
 
-std::vector<std::size_t> nodesBySize(const ExpressionGrammar& g, std::size_t dimensions,
-                                     std::size_t maximumNodes, std::size_t maximumDepth) {
-    // Counts ordered postfix syntax trees. A single fitted constant placeholder
-    // is counted separately from the five concrete terminals in the baseline.
+inline std::vector<std::size_t> nodesBySize(const ExpressionGrammar& g, std::size_t dimensions,
+                                            std::size_t maximumNodes, std::size_t maximumDepth) {
+    // Conservative count of ordered postfix templates. The feature grammar
+    // supplies one canonical allowed constant terminal when available.
     std::vector<std::vector<std::uint64_t>> count(maximumNodes + 1,
                                                   std::vector<std::uint64_t>(maximumDepth + 1));
     constexpr auto maximum = std::numeric_limits<std::uint64_t>::max();
@@ -76,11 +76,23 @@ std::vector<std::size_t> nodesBySize(const ExpressionGrammar& g, std::size_t dim
     };
     for (std::size_t d = 1; d <= maximumDepth; ++d)
         count[1][d] = dimensions >= maximum ? maximum : static_cast<std::uint64_t>(dimensions) + 1;
-    std::size_t unary = 0, binary = 0;
+    std::uint64_t unary = 0, binary = 0;
+    const auto saturatedAdd = [](std::uint64_t a, std::uint64_t b) {
+        return b > maximum - a ? maximum : a + b;
+    };
     for (auto op : g.operators) {
-        if (expressionArity(op) == 1)
-            unary += op == ExpressionKind::Powi ? std::max<std::size_t>(1, g.exponents.size()) : 1;
-        binary += expressionArity(op) == 2;
+        if (expressionArity(op) == 1) {
+            const auto count = op == ExpressionKind::Powi           ? g.exponents.size()
+                               : op == ExpressionKind::NegativePowi ? g.negativeExponents.size()
+                                                                    : std::size_t{1};
+            unary = saturatedAdd(unary, static_cast<std::uint64_t>(count));
+        }
+        if (expressionArity(op) == 2) {
+            const auto count = op == ExpressionKind::Pow && g.powerExponentsAreConstants
+                                   ? g.realExponents.size()
+                                   : std::size_t{1};
+            binary = saturatedAdd(binary, static_cast<std::uint64_t>(count));
+        }
     }
     for (std::size_t n = 2; n <= maximumNodes; ++n)
         for (std::size_t d = 2; d <= maximumDepth; ++d) {
@@ -103,11 +115,7 @@ public:
     FeatureFactory(std::size_t dimensions, ExpressionLimits limits,
                    const ExpressionGrammar& grammar)
         : dimensions_(dimensions), limits_(limits), grammar_(grammar),
-          terminalConstant_(grammar.constants.empty() ? 0.0 : 1.0) {
-        if (std::find(grammar.constants.begin(), grammar.constants.end(), terminalConstant_) ==
-            grammar.constants.end())
-            throw std::invalid_argument("enumeration requires grammar constant 1.0");
-    }
+          terminalConstant_(canonicalTerminal(grammar)) {}
 
     std::vector<Expression> enumerate(std::size_t maximumNodes, std::size_t maximumDepth) {
         std::vector<Expression> all;
@@ -127,7 +135,20 @@ private:
     std::size_t dimensions_;
     ExpressionLimits limits_;
     const ExpressionGrammar& grammar_;
-    double terminalConstant_;
+    std::optional<double> terminalConstant_;
+
+    static std::optional<double> canonicalTerminal(const ExpressionGrammar& grammar) {
+        if (!grammar.constants.empty())
+            return *std::min_element(grammar.constants.begin(), grammar.constants.end(),
+                                     [](double a, double b) {
+                                         const auto da = std::abs(a - 1.0);
+                                         const auto db = std::abs(b - 1.0);
+                                         return da == db ? a < b : da < db;
+                                     });
+        if (grammar.continuousProbability > 0)
+            return std::clamp(1.0, grammar.continuousLower, grammar.continuousUpper);
+        return {};
+    }
 
     const std::vector<Expression>& exact(std::size_t nodes, std::size_t depth) {
         const Key key{nodes, depth};
@@ -139,7 +160,8 @@ private:
         if (nodes == 1) {
             for (std::size_t i = 0; i < dimensions_; ++i)
                 result.push_back(Expression::variable(i, dimensions_, limits_));
-            result.push_back(Expression::constant(terminalConstant_, dimensions_, limits_));
+            if (terminalConstant_)
+                result.push_back(Expression::constant(*terminalConstant_, dimensions_, limits_));
         } else if (depth > 1) {
             for (auto op : grammar_.operators) {
                 if (expressionArity(op) == 1 && nodes > 1) {
@@ -155,6 +177,18 @@ private:
                             result.push_back(Expression::unary(op, child, limits_));
                         }
                     }
+                } else if (op == ExpressionKind::Pow && grammar_.powerExponentsAreConstants) {
+                    // Match ExpressionVariation's constant-exponent grammar mode.
+                    if (nodes >= 3)
+                        for (const auto& base : exact(nodes - 2, depth - 1))
+                            for (double exponent : grammar_.realExponents) {
+                                if (std::abs(exponent) > limits_.maxAbsConstant)
+                                    continue;
+                                const auto exponentExpression =
+                                    Expression::constant(exponent, dimensions_, limits_);
+                                result.push_back(Expression::binary(ExpressionKind::Pow, base,
+                                                                    exponentExpression, limits_));
+                            }
                 } else if (expressionArity(op) == 2) {
                     for (std::size_t leftNodes = 1; leftNodes + 1 < nodes; ++leftNodes) {
                         const auto& left = exact(leftNodes, depth - 1);
@@ -196,12 +230,12 @@ struct BuilderStats {
     std::vector<std::string> selectedFeatureExpressions, selectedProductExpressions;
 };
 
-double processCpu() {
+inline double processCpu() {
     return static_cast<double>(std::clock()) / CLOCKS_PER_SEC;
 }
-std::vector<Feature> evaluateFeatures(const std::vector<Expression>& expressions,
-                                      const RegressionProblem& problem, BuilderStats& stats,
-                                      double cpuLimit, bool& deadlineHit) {
+inline std::vector<Feature> evaluateFeatures(const std::vector<Expression>& expressions,
+                                             const RegressionProblem& problem, BuilderStats& stats,
+                                             double cpuLimit, bool& deadlineHit) {
     const auto& rows = problem.trainingRows();
     std::vector<Feature> features;
     features.reserve(expressions.size());
@@ -241,9 +275,9 @@ std::vector<Feature> evaluateFeatures(const std::vector<Expression>& expressions
     return features;
 }
 
-std::vector<std::size_t> behaviorallyDiverse(const std::vector<Feature>& features, std::size_t rows,
-                                             std::uint64_t& comparisons,
-                                             std::size_t limit = kDiverseFeatures) {
+inline std::vector<std::size_t> behaviorallyDiverse(const std::vector<Feature>& features,
+                                                    std::size_t rows, std::uint64_t& comparisons,
+                                                    std::size_t limit = kDiverseFeatures) {
     std::vector<std::size_t> usable;
     std::vector<std::vector<double>> signatures;
     std::vector<double> variances;
@@ -317,58 +351,6 @@ std::vector<std::size_t> behaviorallyDiverse(const std::vector<Feature>& feature
     return selected;
 }
 
-void addComposedFeatures(std::vector<Feature>& features, const std::vector<std::size_t>& diverse,
-                         std::size_t rows, ExpressionLimits limits, BuilderStats& stats,
-                         double cpuLimit, double startCpu, bool& deadlineHit) {
-    std::set<std::string> seen;
-    for (const auto& f : features)
-        seen.insert(f.key);
-    for (std::size_t i = 0; i < diverse.size(); ++i)
-        for (std::size_t j = i + 1; j < diverse.size(); ++j) {
-            ++stats.compositionAttempts;
-            if (cpuLimit > 0 && processCpu() - startCpu >= cpuLimit) {
-                deadlineHit = true;
-                return;
-            }
-            const auto& a = features[diverse[i]];
-            const auto& b = features[diverse[j]];
-            try {
-                auto expression = Expression::binary(ExpressionKind::Multiply, a.expression,
-                                                     b.expression, limits);
-                if (expression.nodeCount() > 31 || expressionDepth(expression) > 6) {
-                    ++stats.compositionRejected;
-                    continue;
-                }
-                auto key = structureKey(expression);
-                if (!seen.insert(key).second) {
-                    ++stats.duplicateStructures;
-                    ++stats.compositionRejected;
-                    continue;
-                }
-                Feature f{std::move(expression), std::move(key), {}, true, {}};
-                f.values.reserve(rows);
-                for (std::size_t r = 0; r < rows; ++r) {
-                    volatile double value = a.values[r] * b.values[r];
-                    if (!std::isfinite(value)) {
-                        f.valid = false;
-                        break;
-                    }
-                    f.values.push_back(static_cast<double>(value));
-                    ++stats.featureRows;
-                    ++stats.expressionOperations;
-                }
-                ++stats.compositionCandidates;
-                if (f.valid)
-                    features.push_back(std::move(f));
-                else
-                    ++stats.invalid;
-            } catch (const std::length_error&) {
-                ++stats.invalid;
-                ++stats.compositionRejected;
-            }
-        }
-}
-
 struct Model {
     Expression expression;
     double screenedMse = std::numeric_limits<double>::infinity();
@@ -382,8 +364,8 @@ struct BeamState {
     double mse = std::numeric_limits<double>::infinity();
 };
 
-std::vector<Expression> scaledFeatureVariants(const Feature& feature, double coefficient,
-                                              const RegressionProblem& problem) {
+inline std::vector<Expression> scaledFeatureVariants(const Feature& feature, double coefficient,
+                                                     const RegressionProblem& problem) {
     std::vector<Expression> result;
     if (coefficient == 1.0)
         return {feature.expression};
@@ -412,7 +394,7 @@ std::vector<Expression> scaledFeatureVariants(const Feature& feature, double coe
     return result;
 }
 
-bool betterModel(const Model& a, const Model& b) {
+inline bool betterModel(const Model& a, const Model& b) {
     if (a.screenedMse != b.screenedMse)
         return a.screenedMse < b.screenedMse;
     if (a.expression.nodeCount() != b.expression.nodeCount())
@@ -422,8 +404,38 @@ bool betterModel(const Model& a, const Model& b) {
     return a.expression.toString() < b.expression.toString();
 }
 
-std::optional<Model> fitBeamState(const BeamState& state, const std::vector<Feature>& features,
-                                  const RegressionProblem& problem, std::uint64_t& work) {
+inline bool expressionAllowedBy(const Expression& expression, const ExpressionGrammar& grammar,
+                                ExpressionLimits limits) {
+    const auto nodes = expression.nodes();
+    for (std::size_t i = 0; i < nodes.size(); ++i) {
+        const auto kind = nodes[i].kind();
+        if (kind == ExpressionKind::Constant) {
+            if (!std::isfinite(nodes[i].constantValue()) ||
+                std::abs(nodes[i].constantValue()) > limits.maxAbsConstant)
+                return false;
+        } else if (kind != ExpressionKind::Variable) {
+            if (std::find(grammar.operators.begin(), grammar.operators.end(), kind) ==
+                grammar.operators.end())
+                return false;
+            if (kind == ExpressionKind::Powi &&
+                std::find(grammar.exponents.begin(), grammar.exponents.end(),
+                          nodes[i].exponent()) == grammar.exponents.end())
+                return false;
+            if (kind == ExpressionKind::NegativePowi &&
+                std::find(grammar.negativeExponents.begin(), grammar.negativeExponents.end(),
+                          nodes[i].exponent()) == grammar.negativeExponents.end())
+                return false;
+            if (kind == ExpressionKind::Pow && grammar.powerExponentsAreConstants &&
+                (i == 0 || nodes[i - 1].kind() != ExpressionKind::Constant))
+                return false;
+        }
+    }
+    return expression.nodeCount() <= limits.maxNodes && expression.depth() <= limits.maxDepth;
+}
+
+inline std::optional<Model> fitBeamState(const BeamState& state,
+                                         const std::vector<Feature>& features,
+                                         const RegressionProblem& problem, std::uint64_t& work) {
     if (state.selected.empty())
         return {};
     const auto& rows = problem.trainingRows();
@@ -445,7 +457,7 @@ std::optional<Model> fitBeamState(const BeamState& state, const std::vector<Feat
     }
     work += n * columns * columns;
     for (double coefficient : beta)
-        if (!std::isfinite(coefficient) || std::abs(coefficient) > 2.0)
+        if (!std::isfinite(coefficient) || std::abs(coefficient) > problem.limits().maxAbsConstant)
             return {};
     try {
         std::vector<std::vector<Expression>> termOptions;
@@ -517,10 +529,10 @@ std::optional<Model> fitBeamState(const BeamState& state, const std::vector<Feat
     }
 }
 
-std::vector<Model> constructBeamModels(const std::vector<Feature>& features,
-                                       const RegressionProblem& problem, std::uint64_t& work,
-                                       std::size_t beamWidth,
-                                       const std::vector<std::size_t>& seedPool) {
+inline std::vector<Model> constructBeamModels(const std::vector<Feature>& features,
+                                              const RegressionProblem& problem, std::uint64_t& work,
+                                              std::size_t beamWidth,
+                                              const std::vector<std::size_t>& seedPool) {
     const auto& rows = problem.trainingRows();
     const std::size_t n = rows.size();
     if (n < 2 || beamWidth == 0)
@@ -589,7 +601,9 @@ std::vector<Model> constructBeamModels(const std::vector<Feature>& features,
             const double intercept =
                 mean - static_cast<double>(meanA / n) * ba - static_cast<double>(meanB / n) * bb;
             if (!std::isfinite(ba) || !std::isfinite(bb) || !std::isfinite(intercept) ||
-                std::abs(ba) > 2 || std::abs(bb) > 2 || std::abs(intercept) > 2)
+                std::abs(ba) > problem.limits().maxAbsConstant ||
+                std::abs(bb) > problem.limits().maxAbsConstant ||
+                std::abs(intercept) > problem.limits().maxAbsConstant)
                 continue;
             const double gain = (uy * uy * vv + vy * vy * uu - 2 * uy * vy * uv) / det;
             if (!(gain > 0) || !std::isfinite(gain))
@@ -779,146 +793,12 @@ std::vector<Model> constructBeamModels(const std::vector<Feature>& features,
     return models;
 }
 
-std::optional<Model> constructModel(const std::vector<Feature>& features,
-                                    const RegressionProblem& problem, std::uint64_t& screeningWork,
-                                    std::size_t maximumTerms) {
-    const auto& rows = problem.trainingRows();
-    const std::size_t n = rows.size();
-    if (n < 2)
-        return {};
-    long double yMean = 0;
-    for (const auto& row : rows)
-        yMean += row.target;
-    yMean /= static_cast<long double>(n);
-    std::vector<long double> y(n);
-    for (std::size_t i = 0; i < n; ++i) {
-        y[i] = static_cast<long double>(rows[i].target) - yMean;
-    }
-    std::vector<std::vector<long double>> q;
-    std::vector<std::size_t> selected;
-    for (std::size_t step = 0; step < maximumTerms; ++step) {
-        long double bestGain = -1;
-        std::size_t best = features.size();
-        std::vector<long double> bestV;
-        long double bestNorm = 0;
-        for (std::size_t k = 0; k < features.size(); ++k) {
-            if (!features[k].valid ||
-                std::find(selected.begin(), selected.end(), k) != selected.end())
-                continue;
-            std::vector<long double> v(n);
-            long double mean = 0;
-            for (double x : features[k].values)
-                mean += x;
-            mean /= static_cast<long double>(n);
-            for (std::size_t i = 0; i < n; ++i)
-                v[i] = features[k].values[i] - mean;
-            for (const auto& basis : q) {
-                long double projection = 0;
-                for (std::size_t i = 0; i < n; ++i)
-                    projection += v[i] * basis[i];
-                for (std::size_t i = 0; i < n; ++i)
-                    v[i] -= projection * basis[i];
-            }
-            long double norm2 = 0, dot = 0;
-            for (std::size_t i = 0; i < n; ++i) {
-                norm2 += v[i] * v[i];
-                dot += v[i] * y[i];
-            }
-            screeningWork += static_cast<std::uint64_t>(n * (q.size() + 1));
-            if (!(norm2 > 128 * std::numeric_limits<long double>::epsilon()) ||
-                !std::isfinite(static_cast<double>(norm2)))
-                continue;
-            const long double gain = dot * dot / norm2;
-            if (gain > bestGain || (gain == bestGain && best != features.size() &&
-                                    features[k].key < features[best].key)) {
-                bestGain = gain;
-                best = k;
-                bestNorm = norm2;
-                bestV = std::move(v);
-            }
-        }
-        if (best == features.size() || bestGain <= 0)
-            break;
-        const auto norm = std::sqrt(bestNorm);
-        for (auto& x : bestV)
-            x /= norm;
-        q.push_back(std::move(bestV));
-        selected.push_back(best);
-    }
-    if (selected.empty())
-        return {};
-    std::vector<std::vector<double>> design(n, std::vector<double>(selected.size() + 1, 1.0));
-    std::vector<double> targetValues(n);
-    for (std::size_t row = 0; row < n; ++row)
-        targetValues[row] = rows[row].target;
-    for (std::size_t column = 0; column < selected.size(); ++column)
-        for (std::size_t row = 0; row < n; ++row)
-            design[row][column + 1] = features[selected[column]].values[row];
-    std::vector<double> beta;
-    try {
-        beta = genetik_rational_detail::householderLeastSquares(design, targetValues, n,
-                                                                selected.size() + 1, 1024 * 1024);
-    } catch (const std::invalid_argument&) {
-        return {};
-    } catch (const std::length_error&) {
-        return {};
-    }
-    double intercept = beta.front();
-    std::vector<std::pair<Expression, double>> terms;
-    for (std::size_t i = 0; i < selected.size(); ++i) {
-        const double coefficient = beta[i + 1];
-        if (!std::isfinite(coefficient) || std::abs(coefficient) > 2.0)
-            return {};
-        if (coefficient == 0.0)
-            continue;
-        Expression term = features[selected[i]].expression;
-        if (coefficient != 1.0) {
-            const auto scale =
-                Expression::constant(coefficient, problem.dimensions(), problem.limits());
-            term = Expression::binary(ExpressionKind::Multiply, scale, term, problem.limits());
-        }
-        terms.push_back({std::move(term), coefficient});
-    }
-    const double bias = intercept;
-    if (!std::isfinite(bias) || std::abs(bias) > 2.0)
-        return {};
-    if (bias != 0.0)
-        terms.push_back({Expression::constant(bias, problem.dimensions(), problem.limits()), bias});
-    if (terms.empty())
-        return {};
-    // Combine shallow branches first to keep the ordinary depth limit.
-    try {
-        while (terms.size() > 1) {
-            std::stable_sort(terms.begin(), terms.end(), [](const auto& a, const auto& b) {
-                if (a.first.depth() != b.first.depth())
-                    return a.first.depth() < b.first.depth();
-                return a.first.toString() < b.first.toString();
-            });
-            auto left = std::move(terms[0].first), right = std::move(terms[1].first);
-            terms.erase(terms.begin(), terms.begin() + 2);
-            terms.push_back(
-                {Expression::binary(ExpressionKind::Add, left, right, problem.limits()), 0});
-        }
-    } catch (const std::length_error&) {
-        return {};
-    }
-    auto expression = terms.front().first;
-    if (expression.nodeCount() > problem.limits().maxNodes ||
-        expression.depth() > problem.limits().maxDepth)
-        return {};
-    double mse = problem.measure(expression).loss.score();
-    if (!std::isfinite(mse))
-        return {};
-    return Model{std::move(expression), mse, selected.size()};
-}
-
 struct BuiltBatch {
     InitialExpressionBatch batch;
     BuilderStats stats;
 };
-std::vector<std::size_t> jointFeaturePool(const std::vector<Feature>& features,
-                                          const RegressionProblem& problem, std::size_t cap,
-                                          bool systematic, std::uint64_t seed) {
+inline std::vector<std::size_t> jointFeaturePool(const std::vector<Feature>& features,
+                                                 std::size_t cap, std::uint64_t seed) {
     std::vector<std::size_t> valid;
     for (std::size_t i = 0; i < features.size(); ++i)
         if (features[i].valid)
@@ -927,78 +807,30 @@ std::vector<std::size_t> jointFeaturePool(const std::vector<Feature>& features,
     for (auto i : valid)
         if (features[i].expression.nodeCount() == 1)
             terminals.insert(i);
-    if (!systematic) {
-        std::mt19937 engine(static_cast<std::uint32_t>(seed ^ 0x7f4a7c15U));
-        std::shuffle(valid.begin(), valid.end(), engine);
-        std::vector<std::size_t> result(terminals.begin(), terminals.end());
-        std::set<std::size_t> included = terminals;
-        for (auto i : valid) {
-            if (result.size() >= cap)
-                break;
-            if (included.insert(i).second)
-                result.push_back(i);
-        }
-        std::sort(result.begin(), result.end());
-        return result;
-    }
-    const auto& rows = problem.trainingRows();
-    long double yMean = 0;
-    for (const auto& row : rows)
-        yMean += row.target;
-    yMean /= rows.size();
-    std::vector<long double> yc(rows.size());
-    for (std::size_t r = 0; r < rows.size(); ++r)
-        yc[r] = rows[r].target - yMean;
-    auto score = [&](std::size_t i) {
-        long double fm = 0;
-        for (double v : features[i].values)
-            fm += v;
-        fm /= rows.size();
-        long double ff = 0, fy = 0;
-        for (std::size_t r = 0; r < rows.size(); ++r) {
-            const long double f = features[i].values[r] - fm;
-            ff += f * f;
-            fy += f * yc[r];
-        }
-        return ff > 0 ? fy * fy / ff : 0.0L;
-    };
-    std::vector<std::pair<long double, std::size_t>> ranked;
-    ranked.reserve(valid.size());
-    for (auto i : valid)
-        ranked.push_back({score(i), i});
-    std::stable_sort(ranked.begin(), ranked.end(), [&](const auto& a, const auto& b) {
-        if (a.first != b.first)
-            return a.first > b.first;
-        return features[a.second].key < features[b.second].key;
-    });
-    std::set<std::size_t> retained;
-    retained.insert(terminals.begin(), terminals.end());
-    const std::size_t predictiveSlots = std::min<std::size_t>(cap / 4, ranked.size());
-    for (std::size_t i = 0; i < predictiveSlots; ++i)
-        retained.insert(ranked[i].second);
-    std::uint64_t comparisons = 0;
-    const auto diverse = behaviorallyDiverse(features, rows.size(), comparisons, cap);
-    for (auto index : diverse) {
-        if (retained.size() >= cap)
+
+    std::mt19937 engine(static_cast<std::uint32_t>(seed ^ 0x7f4a7c15U));
+    std::shuffle(valid.begin(), valid.end(), engine);
+    std::vector<std::size_t> result(terminals.begin(), terminals.end());
+    std::set<std::size_t> included = terminals;
+    for (auto i : valid) {
+        if (result.size() >= cap)
             break;
-        retained.insert(index);
+        if (included.insert(i).second)
+            result.push_back(i);
     }
-    if (retained.size() < cap)
-        for (const auto& item : ranked) {
-            retained.insert(item.second);
-            if (retained.size() >= cap)
-                break;
-        }
-    std::vector<std::size_t> result(retained.begin(), retained.end());
     std::sort(result.begin(), result.end());
     return result;
 }
-BuiltBatch buildJointCandidates(const RegressionProblem& problem,
-                                const ExpressionGrammar& sourceGrammar, bool systematic,
-                                std::uint64_t seed, std::size_t maximumExpressions,
-                                const ConstructiveInitializerConfig& config, double cpuLimit = 0) {
-    const std::size_t featurePoolLimit = config.maximumFeaturePool;
-    const std::size_t productRetain = config.retainedProducts;
+
+inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
+                                       const ExpressionGrammar& sourceGrammar, std::uint64_t seed,
+                                       std::size_t maximumExpressions,
+                                       const ConstructiveInitializerConfig& config,
+                                       double cpuLimit = 0) {
+    const std::size_t featurePoolLimit =
+        std::min(config.maximumFeaturePool, config.maximumEnumeratedFeatures);
+    const std::size_t productRetain =
+        std::min(config.retainedProducts, config.maximumPairCandidates);
     const std::size_t featureNodeLimit = config.maximumFeatureNodes;
     const double pairFraction = config.randomPairFraction;
     if (featurePoolLimit == 0 || productRetain == 0 || featureNodeLimit == 0 ||
@@ -1020,7 +852,20 @@ BuiltBatch buildJointCandidates(const RegressionProblem& problem,
     ExpressionLimits featureLimits{featureNodeLimit, kFeatureDepth, limits.maxAbsConstant,
                                    limits.maxArithmeticOperations};
     auto featureGrammar = sourceGrammar;
-    featureGrammar.constants = {1.0};
+    if (!sourceGrammar.constants.empty()) {
+        const auto terminal = *std::min_element(
+            sourceGrammar.constants.begin(), sourceGrammar.constants.end(), [](double a, double b) {
+                const auto da = std::abs(a - 1.0);
+                const auto db = std::abs(b - 1.0);
+                return da == db ? a < b : da < db;
+            });
+        featureGrammar.constants = {terminal};
+    } else if (sourceGrammar.continuousProbability > 0) {
+        featureGrammar.constants = {
+            std::clamp(1.0, sourceGrammar.continuousLower, sourceGrammar.continuousUpper)};
+    } else {
+        featureGrammar.constants.clear();
+    }
     featureGrammar.continuousProbability = 0;
     featureGrammar.initialMaxDepth = kFeatureDepth;
     const auto startGen = processCpu();
@@ -1036,18 +881,34 @@ BuiltBatch buildJointCandidates(const RegressionProblem& problem,
         }
         estimatedFeatures += count;
     }
-    const long double featureBytes = static_cast<long double>(estimatedFeatures) *
-                                     (sizeof(Expression) + problem.sampleCount() * sizeof(double));
+    // Bound the expression memo, returned vector, retained features, their later
+    // joint copy, contiguous centered workspace, keys and row buffers before
+    // allocating any of them. Expression-node and key storage are conservatively
+    // charged even when a particular template is smaller.
+    const long double rowCount = static_cast<long double>(problem.sampleCount());
+    const long double perFeatureBytes =
+        8 * (sizeof(Expression) + featureNodeLimit * sizeof(ExpressionNode) + 160) +
+        3 * rowCount * sizeof(double) + kBehaviorRows * sizeof(double);
+    const long double featureBytes = estimatedFeatures * perFeatureBytes;
     if (estimatedFeatures > config.maximumEnumeratedFeatures ||
         featureBytes > config.maximumFeatureBytes ||
-        static_cast<long double>(estimatedFeatures) * problem.sampleCount() >
+        static_cast<long double>(estimatedFeatures) *
+                (problem.sampleCount() + featureNodeLimit + 1) >
             config.maximumWorkUnits) {
         built.batch.status = "resource_limit";
         built.batch.detail = "feature enumeration exceeds configured count, memory or work bound";
         built.batch.workUnits = 1;
         return built;
     }
-    auto expressions = factory.enumerate(featureNodeLimit, kFeatureDepth);
+    std::vector<Expression> expressions;
+    try {
+        expressions = factory.enumerate(featureNodeLimit, kFeatureDepth);
+    } catch (const std::length_error&) {
+        built.batch.status = "resource_limit";
+        built.batch.detail = "feature enumeration exceeds configured expression limits";
+        built.batch.workUnits = 1;
+        return built;
+    }
     stats.generated = expressions.size();
     for (const auto& e : expressions)
         if (e.nodeCount() < stats.generatedByNodes.size())
@@ -1057,8 +918,20 @@ BuiltBatch buildJointCandidates(const RegressionProblem& problem,
     const double startEval = processCpu();
     auto features = evaluateFeatures(expressions, problem, stats, cpuLimit, deadline);
     stats.featureCpu = processCpu() - startEval;
+    const long double prePoolWork =
+        static_cast<long double>(estimatedFeatures) *
+            (problem.sampleCount() + featureNodeLimit + 1) +
+        static_cast<long double>(features.size()) *
+            (problem.sampleCount() +
+             std::min<std::size_t>(featurePoolLimit, kDiverseFeatures) * kBehaviorRows);
+    if (prePoolWork > config.maximumWorkUnits) {
+        built.batch.status = "resource_limit";
+        built.batch.detail = "feature scoring exceeds configured work allowance";
+        built.batch.workUnits = stats.generated + stats.featureRows;
+        return built;
+    }
     const std::size_t inputPool = std::min(featurePoolLimit, features.size());
-    auto pool = jointFeaturePool(features, problem, inputPool, systematic, seed);
+    auto pool = jointFeaturePool(features, inputPool, seed);
     for (auto index : pool)
         stats.selectedFeatureExpressions.push_back(features[index].expression.toString());
     const auto& rows = problem.trainingRows();
@@ -1092,16 +965,34 @@ BuiltBatch buildJointCandidates(const RegressionProblem& problem,
         std::max<long double>(1, std::floor(sourcePairEstimate * pairFraction));
     const long double estimatedPairBytes =
         sourcePairEstimate * sizeof(std::pair<std::size_t, std::size_t>);
+    if (!std::isfinite(sourcePairEstimate) || sourcePairEstimate < 0) {
+        built.batch.status = "resource_limit";
+        built.batch.detail = "feature-pair count overflow";
+        built.batch.workUnits = stats.generated + stats.featureRows;
+        return built;
+    }
+    const long double beamPool = static_cast<long double>(pool.size()) + productRetain;
+    const long double beamPairs = beamPool * (beamPool > 0 ? beamPool - 1 : 0) / 2;
+    const long double boundedDraws = sampledPairEstimate * 64 + 1024;
+    const long double diversityWork =
+        static_cast<long double>(features.size()) *
+        (n + std::min<std::size_t>(kDiverseFeatures, features.size()) * kBehaviorRows);
+    const long double screeningWork =
+        beamPairs * n +
+        (8 * beamPool * config.beamWidth + 16 * (beamPool + 3 * config.beamWidth)) * n;
     const long double estimatedWork =
-        estimatedFeatures * n + sampledPairEstimate * n * 2 +
-        static_cast<long double>(productRetain) * n +
-        static_cast<long double>(featurePoolLimit + productRetain) * config.beamWidth * n * 12;
+        static_cast<long double>(estimatedFeatures) * (n + featureNodeLimit + 1) +
+        sampledPairEstimate * n * 2 + static_cast<long double>(productRetain) * n + boundedDraws +
+        diversityWork + screeningWork;
+    const long double workspaceBytes =
+        featureBytes + estimatedPairBytes + beamPool * n * sizeof(double) * 4 +
+        static_cast<long double>(n) * (sizeof(double) * 4 + sizeof(std::size_t) * 8);
     if (sourcePairEstimate > config.maximumPairCandidates ||
-        featureBytes + estimatedPairBytes > config.maximumFeatureBytes ||
+        beamPairs > config.maximumPairCandidates || workspaceBytes > config.maximumFeatureBytes ||
         estimatedWork > config.maximumWorkUnits) {
         built.batch.status = "resource_limit";
         built.batch.detail = "feature pairing exceeds configured work, memory or pair bound";
-        built.batch.workUnits = 1;
+        built.batch.workUnits = stats.generated + stats.featureRows;
         return built;
     }
     double ymean = 0;
@@ -1113,89 +1004,58 @@ BuiltBatch buildJointCandidates(const RegressionProblem& problem,
         std::size_t a, b;
     };
     std::vector<std::pair<std::size_t, std::size_t>> pairs;
-    if (systematic) {
-        // Jointly screen unary-composition families before feature-pool
-        // pruning. This bounded family cross-product retains weak standalone
-        // factors such as low-correlation sine/cosine templates.
-        std::map<ExpressionKind, std::vector<std::size_t>> unaryFamilies;
-        for (std::size_t i = 0; i < features.size(); ++i) {
-            const auto root = features[i].expression.nodes().back().kind();
-            if (expressionArity(root) == 1)
-                unaryFamilies[root].push_back(i);
-        }
-        for (auto first = unaryFamilies.begin(); first != unaryFamilies.end(); ++first)
-            for (auto second = std::next(first); second != unaryFamilies.end(); ++second)
-                for (auto a : first->second)
-                    for (auto b : second->second) {
-                        if (features[a].expression.nodeCount() +
-                                    features[b].expression.nodeCount() + 1 <=
-                                limits.maxNodes &&
-                            std::max(features[a].expression.depth(),
-                                     features[b].expression.depth()) +
-                                    1 <=
-                                limits.maxDepth)
-                            pairs.emplace_back(std::min(a, b), std::max(a, b));
-                    }
-        for (std::size_t i = 0; i < pool.size(); ++i)
-            for (std::size_t j = i + 1; j < pool.size(); ++j)
-                pairs.emplace_back(std::min(pool[i], pool[j]), std::max(pool[i], pool[j]));
-        std::sort(pairs.begin(), pairs.end());
-        pairs.erase(std::unique(pairs.begin(), pairs.end()), pairs.end());
-    } else {
-        std::map<ExpressionKind, std::vector<std::size_t>> unaryFamilies;
-        for (std::size_t i = 0; i < features.size(); ++i) {
-            const auto root = features[i].expression.nodes().back().kind();
-            if (expressionArity(root) == 1)
-                unaryFamilies[root].push_back(i);
-        }
-        for (auto first = unaryFamilies.begin(); first != unaryFamilies.end(); ++first)
-            for (auto second = std::next(first); second != unaryFamilies.end(); ++second)
-                for (auto a : first->second)
-                    for (auto b : second->second)
-                        if (features[a].expression.nodeCount() +
-                                    features[b].expression.nodeCount() + 1 <=
-                                limits.maxNodes &&
-                            std::max(features[a].expression.depth(),
-                                     features[b].expression.depth()) +
-                                    1 <=
-                                limits.maxDepth)
-                            pairs.emplace_back(std::min(a, b), std::max(a, b));
-        for (std::size_t i = 0; i < pool.size(); ++i)
-            for (std::size_t j = i + 1; j < pool.size(); ++j)
-                pairs.emplace_back(std::min(pool[i], pool[j]), std::max(pool[i], pool[j]));
-        std::sort(pairs.begin(), pairs.end());
-        pairs.erase(std::unique(pairs.begin(), pairs.end()), pairs.end());
-        const std::size_t targetPairs = std::max<std::size_t>(
-            1, static_cast<std::size_t>(std::floor(pairs.size() * pairFraction)));
-        pairs.clear();
-        std::mt19937 engine(static_cast<std::uint32_t>(seed ^ 0x85ebca6bU));
-        std::uniform_int_distribution<std::size_t> pick(0,
-                                                        features.empty() ? 0 : features.size() - 1);
-        pairs.reserve(targetPairs);
-        const std::size_t maxDraws =
-            targetPairs > (std::numeric_limits<std::size_t>::max() - 1024) / 64
-                ? std::numeric_limits<std::size_t>::max()
-                : targetPairs * 64 + 1024;
-        std::size_t draws = 0;
-        while (pairs.size() < targetPairs && draws < maxDraws) {
-            ++draws;
-            auto a = pick(engine), b = pick(engine);
-            if (a == b)
-                continue;
-            if (a > b)
-                std::swap(a, b);
-            if (features[a].expression.nodeCount() + features[b].expression.nodeCount() + 1 >
-                    limits.maxNodes ||
-                std::max(features[a].expression.depth(), features[b].expression.depth()) + 1 >
-                    limits.maxDepth)
-                continue;
-            pairs.emplace_back(a, b);
-        }
-        if (pairs.size() < targetPairs) {
-            built.batch.status = "partial_pair_sampling";
-            built.batch.detail = "bounded random pair sampling produced a partial candidate set";
-        }
+
+    std::map<ExpressionKind, std::vector<std::size_t>> unaryFamilies;
+    for (std::size_t i = 0; i < features.size(); ++i) {
+        const auto root = features[i].expression.nodes().back().kind();
+        if (expressionArity(root) == 1)
+            unaryFamilies[root].push_back(i);
     }
+    for (auto first = unaryFamilies.begin(); first != unaryFamilies.end(); ++first)
+        for (auto second = std::next(first); second != unaryFamilies.end(); ++second)
+            for (auto a : first->second)
+                for (auto b : second->second)
+                    if (features[a].expression.nodeCount() + features[b].expression.nodeCount() +
+                                1 <=
+                            limits.maxNodes &&
+                        std::max(features[a].expression.depth(), features[b].expression.depth()) +
+                                1 <=
+                            limits.maxDepth)
+                        pairs.emplace_back(std::min(a, b), std::max(a, b));
+    for (std::size_t i = 0; i < pool.size(); ++i)
+        for (std::size_t j = i + 1; j < pool.size(); ++j)
+            pairs.emplace_back(std::min(pool[i], pool[j]), std::max(pool[i], pool[j]));
+    std::sort(pairs.begin(), pairs.end());
+    pairs.erase(std::unique(pairs.begin(), pairs.end()), pairs.end());
+    const std::size_t targetPairs =
+        std::max<std::size_t>(1, static_cast<std::size_t>(std::floor(pairs.size() * pairFraction)));
+    pairs.clear();
+    std::mt19937 engine(static_cast<std::uint32_t>(seed ^ 0x85ebca6bU));
+    std::uniform_int_distribution<std::size_t> pick(0, features.empty() ? 0 : features.size() - 1);
+    pairs.reserve(targetPairs);
+    const std::size_t maxDraws = targetPairs > (std::numeric_limits<std::size_t>::max() - 1024) / 64
+                                     ? std::numeric_limits<std::size_t>::max()
+                                     : targetPairs * 64 + 1024;
+    std::size_t draws = 0;
+    while (pairs.size() < targetPairs && draws < maxDraws) {
+        ++draws;
+        auto a = pick(engine), b = pick(engine);
+        if (a == b)
+            continue;
+        if (a > b)
+            std::swap(a, b);
+        if (features[a].expression.nodeCount() + features[b].expression.nodeCount() + 1 >
+                limits.maxNodes ||
+            std::max(features[a].expression.depth(), features[b].expression.depth()) + 1 >
+                limits.maxDepth)
+            continue;
+        pairs.emplace_back(a, b);
+    }
+    if (pairs.size() < targetPairs) {
+        built.batch.status = "partial_pair_sampling";
+        built.batch.detail = "bounded random pair sampling produced a partial candidate set";
+    }
+
     stats.compositionAttempts = pairs.size();
     auto pairHigher = [](const PairScore& a, const PairScore& b) {
         if (a.gain != b.gain)
@@ -1215,8 +1075,7 @@ BuiltBatch buildJointCandidates(const RegressionProblem& problem,
     // identical entries that would have entered the bounded top-K heap. The
     // heap comparator defines a total order by score and pair index, so this
     // produces the same selected multiset and final sorted candidate order.
-    if (!systematic)
-        std::sort(pairs.begin(), pairs.end());
+    std::sort(pairs.begin(), pairs.end());
     for (std::size_t pairBegin = 0; pairBegin < pairs.size();) {
         std::size_t pairEnd = pairBegin + 1;
         while (pairEnd < pairs.size() && pairs[pairEnd] == pairs[pairBegin])
@@ -1372,6 +1231,8 @@ BuiltBatch buildJointCandidates(const RegressionProblem& problem,
     for (const auto& model : models)
         orderedModels.push_back(model);
     for (auto& model : orderedModels) {
+        if (!expressionAllowedBy(model.expression, sourceGrammar, limits))
+            continue;
         const auto text = model.expression.toString();
         if (equations.insert(text).second) {
             stats.selectedEquations.push_back(text);
@@ -1389,8 +1250,6 @@ BuiltBatch buildJointCandidates(const RegressionProblem& problem,
         built.batch.status = "partial_cpu_limit";
         built.batch.detail = "joint constructor reached initializer CPU limit";
     }
-    if (built.batch.workUnits > config.maximumWorkUnits)
-        throw std::runtime_error("joint feature construction exceeded the declared work cap");
     return built;
 }
 } // namespace genetik_constructive_detail
@@ -1401,7 +1260,7 @@ constructiveInitialExpressionProvider(ExpressionGrammar grammar,
     if (!config.maximumFeatureNodes || config.maximumFeatureNodes > 6 ||
         !config.maximumFeaturePool || !config.retainedProducts || !config.beamWidth ||
         !std::isfinite(config.randomPairFraction) || config.randomPairFraction <= 0.0 ||
-        config.randomPairFraction > 1.0 || !config.maximumWorkUnits ||
+        config.randomPairFraction > 1.0 || config.beamWidth > 64 || !config.maximumWorkUnits ||
         !config.maximumFeatureBytes || !config.maximumPairCandidates ||
         !config.maximumEnumeratedFeatures)
         throw std::invalid_argument("invalid constructive initializer configuration");
@@ -1413,7 +1272,7 @@ constructiveInitialExpressionProvider(ExpressionGrammar grammar,
         auto effective = config;
         effective.maximumWorkUnits = std::min(effective.maximumWorkUnits, availableWorkUnits);
         auto built = genetik_constructive_detail::buildJointCandidates(
-            problem, grammar, false, effective.seed, maximumExpressions, effective, 0.0);
+            problem, grammar, effective.seed, maximumExpressions, effective, 0.0);
         return std::move(built.batch);
     };
 }

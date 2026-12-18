@@ -97,5 +97,147 @@ int main() {
     if (!result.best || result.best->fitnessState() != FitnessState::Valid ||
         !std::isfinite(result.best->fitness()))
         return 7;
+
+    // The feature enumerator includes every configured negative integer
+    // exponent in its pre-allocation count (3 terminals + 8 * 3 powered terms).
+    auto negativeGrammar = grammar;
+    negativeGrammar.operators = {ExpressionKind::Add, ExpressionKind::Multiply,
+                                 ExpressionKind::NegativePowi};
+    negativeGrammar.constants = {1.0};
+    negativeGrammar.negativeExponents = {1, 2, 3, 4, 5, 6, 7, 8};
+    const auto negativeCounts = genetik_constructive_detail::nodesBySize(
+        negativeGrammar, 2, 2, genetik_constructive_detail::kFeatureDepth);
+    if (negativeCounts.size() != 2 || negativeCounts[0] != 3 || negativeCounts[1] != 24)
+        return 11;
+    auto boundedEnumeration = initializerConfig;
+    boundedEnumeration.maximumFeatureNodes = 2;
+    boundedEnumeration.maximumEnumeratedFeatures = 6;
+    const auto boundedProvider =
+        constructiveInitialExpressionProvider(negativeGrammar, boundedEnumeration);
+    const auto bounded = boundedProvider(*problem, 2, boundedEnumeration.maximumWorkUnits);
+    if (bounded.status != "resource_limit" || !bounded.expressions.empty())
+        return 12;
+
+    // Exercise the previously under-accounted default-grammar path. Its
+    // constructor must stop at preflight and return the documented fallback.
+    auto twoVariableRows = rows;
+    auto twoVariableProblem = RegressionProblem::create(twoVariableRows, limits);
+    ConstructiveInitializerConfig capped;
+    capped.maximumWorkUnits = 3'100'000;
+    const auto cappedProvider = constructiveInitialExpressionProvider(ExpressionGrammar{}, capped);
+    InitialExpressionBatch cappedBatch;
+    try {
+        cappedBatch = cappedProvider(*twoVariableProblem, 2, capped.maximumWorkUnits);
+    } catch (...) {
+        return 13;
+    }
+    if (cappedBatch.status != "resource_limit" || !cappedBatch.expressions.empty() ||
+        cappedBatch.workUnits > capped.maximumWorkUnits)
+        return 14;
+
+    // Fitted coefficients and feature terminals obey the problem's actual
+    // constant limit; the provider does not require the benchmark's 1.0.
+    std::vector<RegressionRow> smallConstantRows;
+    for (double x : {-1.0, -0.5, 0.5, 1.0})
+        smallConstantRows.push_back({{x}, 0.1 * x + 0.1});
+    const auto smallLimits = ExpressionLimits{15, 5, 0.5};
+    const auto smallProblem = RegressionProblem::create(smallConstantRows, smallLimits);
+    ExpressionGrammar smallGrammar;
+    smallGrammar.operators = {ExpressionKind::Add, ExpressionKind::Multiply};
+    smallGrammar.constants = {0.0, 0.1};
+    ConstructiveInitializerConfig smallConfig;
+    smallConfig.maximumFeatureNodes = 2;
+    smallConfig.maximumFeaturePool = 12;
+    smallConfig.retainedProducts = 8;
+    smallConfig.beamWidth = 2;
+    const auto smallProvider = constructiveInitialExpressionProvider(smallGrammar, smallConfig);
+    InitialExpressionBatch smallBatch;
+    try {
+        smallBatch = smallProvider(*smallProblem, 4, smallConfig.maximumWorkUnits);
+    } catch (...) {
+        return 15;
+    }
+    if (smallBatch.status == "unsupported_grammar" ||
+        std::any_of(smallBatch.expressions.begin(), smallBatch.expressions.end(),
+                    [&](const auto& expression) {
+                        return !genetik_constructive_detail::expressionAllowedBy(
+                            expression, smallGrammar, smallLimits);
+                    }))
+        return 16;
+
+    auto grammarCompliance = [](ExpressionGrammar configured, ExpressionLimits configuredLimits,
+                                std::vector<RegressionRow> observations, std::size_t nodes) {
+        const auto regression = RegressionProblem::create(observations, configuredLimits);
+        ConstructiveInitializerConfig options;
+        options.maximumFeatureNodes = nodes;
+        options.maximumFeaturePool = 24;
+        options.retainedProducts = 12;
+        options.beamWidth = 2;
+        options.maximumWorkUnits = 20'000'000;
+        options.maximumFeatureBytes = 16 * 1024 * 1024;
+        options.maximumPairCandidates = 10'000;
+        options.maximumEnumeratedFeatures = 10'000;
+        const auto candidateProvider = constructiveInitialExpressionProvider(configured, options);
+        const auto batch = candidateProvider(*regression, 4, options.maximumWorkUnits);
+        ExpressionVariation variation(regression, configured);
+        const ExpressionLimits featureLimits{nodes, genetik_constructive_detail::kFeatureDepth,
+                                             configuredLimits.maxAbsConstant,
+                                             configuredLimits.maxArithmeticOperations};
+        genetik_constructive_detail::FeatureFactory factory(regression->dimensions(), featureLimits,
+                                                            configured);
+        const auto templates = factory.enumerate(nodes, genetik_constructive_detail::kFeatureDepth);
+        bool configuredPowerSeen = false;
+        for (const auto& expression : templates) {
+            if (!variation.grammarAccepts(expression))
+                return false;
+            for (const auto& node : expression.nodes())
+                configuredPowerSeen |= node.kind() == ExpressionKind::Pow ||
+                                       node.kind() == ExpressionKind::Powi ||
+                                       node.kind() == ExpressionKind::NegativePowi;
+        }
+        const bool powerConfigured =
+            std::any_of(configured.operators.begin(), configured.operators.end(), [](auto kind) {
+                return kind == ExpressionKind::Pow || kind == ExpressionKind::Powi ||
+                       kind == ExpressionKind::NegativePowi;
+            });
+        if (powerConfigured && !configuredPowerSeen)
+            return false;
+        for (const auto& expression : batch.expressions)
+            if (!variation.grammarAccepts(expression) ||
+                expression.nodeCount() > configuredLimits.maxNodes ||
+                expression.depth() > configuredLimits.maxDepth)
+                return false;
+        return batch.status != "unsupported_grammar";
+    };
+    std::vector<RegressionRow> positiveRows;
+    for (double x : {0.2, 0.4, 0.7, 1.0, 1.3, 1.7})
+        positiveRows.push_back({{x, x + 0.1}, std::sqrt(x) + 0.2 * (x + 0.1)});
+    auto powerGrammar = ExpressionGrammar{};
+    powerGrammar.operators = {ExpressionKind::Add, ExpressionKind::Multiply, ExpressionKind::Pow};
+    powerGrammar.realExponents = {0.5};
+    powerGrammar.constants = {0.0, 0.1};
+    if (!grammarCompliance(powerGrammar, {15, 5, 0.5}, positiveRows, 3))
+        return 17;
+    powerGrammar.powerExponentsAreConstants = false;
+    powerGrammar.realExponents = {0.5, 1.0, 2.0};
+    powerGrammar.constants = {-2.0, -1.0, 0.0, 1.0, 2.0};
+    if (!grammarCompliance(powerGrammar, limits, positiveRows, 3))
+        return 18;
+    auto integerGrammar = ExpressionGrammar{};
+    integerGrammar.operators = {ExpressionKind::Add, ExpressionKind::Multiply,
+                                ExpressionKind::Powi};
+    integerGrammar.exponents = {2};
+    if (!grammarCompliance(integerGrammar, limits, positiveRows, 2))
+        return 19;
+    auto negativePowerGrammar = ExpressionGrammar{};
+    negativePowerGrammar.operators = {ExpressionKind::Add, ExpressionKind::Multiply,
+                                      ExpressionKind::NegativePowi};
+    negativePowerGrammar.negativeExponents = {1};
+    if (!grammarCompliance(negativePowerGrammar, limits, positiveRows, 2))
+        return 20;
+    auto restrictedGrammar = ExpressionGrammar{};
+    restrictedGrammar.operators = {ExpressionKind::Add, ExpressionKind::Multiply};
+    if (!grammarCompliance(restrictedGrammar, limits, positiveRows, 2))
+        return 21;
     return 0;
 }

@@ -44,7 +44,8 @@ def main():
     by = {(r["workload"], r["dataset_seed"], r["group_seed"], r["config"]): r for r in rows}
     workloads = sorted({r["workload"] for r in rows}, key=int)
     configs = sorted({r["config"] for r in rows})
-    print("workload\tconfig\tn\trecoveries\trecovery_rate\tmedian_test_mse\tmedian_cpu\tmedian_nodes\tvs_base_search_w/l/t\tcluster_mean_delta\tcluster_ci95\tcluster_exact_p")
+    summaries = []
+    primary_p = {}
     for w in workloads:
         ds = sorted({r["dataset_seed"] for r in rows if r["workload"] == w})
         for config in configs:
@@ -74,6 +75,40 @@ def main():
                     tie += dx == 0
             ci = bootstrap(diffs) if len(diffs) >= 2 else (float('nan'), float('nan'))
             pv = signflip_p(diffs) if 0 < len(diffs) <= 22 else float('nan')
-            print(f"{w}\t{config}\t{len(rr)}\t{recs}\t{recs/len(rr):.4f}\t{statistics.median(test):.9g}\t{statistics.median(cpu):.6f}\t{statistics.median(nodes):.1f}\t{win}/{loss}/{tie}\t{statistics.mean(diffs) if diffs else float('nan'):.5f}\t{ci[0]:.5f},{ci[1]:.5f}\t{pv:.6g}")
+            adjusted = "-"
+            if config == "C" and args.compare == "A" and w in {"4", "5", "8"}:
+                primary_p[w] = pv
+            summaries.append((w, config, len(rr), recs, test, cpu, nodes, win, loss, tie,
+                              diffs, ci, pv))
+
+    # Holm step-down correction for the preregistered C-versus-A family on
+    # mixed interaction, nested composition, and log/radical workloads.
+    holm = {}
+    ordered = sorted(primary_p.items(), key=lambda item: item[1])
+    running = 0.0
+    for rank, (workload, pvalue) in enumerate(ordered):
+        running = max(running, min(1.0, (len(ordered) - rank) * pvalue))
+        holm[workload] = running
+
+    print("workload\tconfig\tn\trecoveries\trecovery_rate\tmedian_test_mse\tmedian_cpu\tmedian_nodes\tvs_base_search_w/l/t\tcluster_mean_delta\tcluster_ci95\tcluster_exact_p\tholm_adjusted_p")
+    for w, config, n, recs, test, cpu, nodes, win, loss, tie, diffs, ci, pv in summaries:
+        adjusted = f"{holm[w]:.6g}" if (config == "C" and args.compare == "A" and w in holm) else "-"
+        print(f"{w}\t{config}\t{n}\t{recs}\t{recs/n:.4f}\t{statistics.median(test):.9g}\t{statistics.median(cpu):.6f}\t{statistics.median(nodes):.1f}\t{win}/{loss}/{tie}\t{statistics.mean(diffs) if diffs else float('nan'):.5f}\t{ci[0]:.5f},{ci[1]:.5f}\t{pv:.6g}\t{adjusted}")
+
+    # Retrospective diagnostic union from two separately funded searches.
+    # This is deliberately separate from the operational model-selection rows.
+    primary = [w for w in ("4", "5", "8") if w in workloads]
+    if {"A", "B"}.issubset(configs):
+        print("\nretrospective_A_B_union\tworkload\tboth\tA_only\tB_only\tneither\tunion")
+        for w in primary:
+            pairs = {}
+            for row in rows:
+                if row["workload"] == w and row["config"] in {"A", "B"}:
+                    pairs.setdefault((row["dataset_seed"], row["group_seed"]), {})[row["config"]] = int(row["recovery"])
+            both = sum(pair.get("A", 0) and pair.get("B", 0) for pair in pairs.values())
+            a_only = sum(pair.get("A", 0) and not pair.get("B", 0) for pair in pairs.values())
+            b_only = sum(pair.get("B", 0) and not pair.get("A", 0) for pair in pairs.values())
+            neither = sum(not pair.get("A", 0) and not pair.get("B", 0) for pair in pairs.values())
+            print(f"retrospective_A_B_union\t{w}\t{both}\t{a_only}\t{b_only}\t{neither}\t{both+a_only+b_only}")
 
 if __name__ == "__main__": main()

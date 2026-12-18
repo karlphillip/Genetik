@@ -13,9 +13,8 @@ int main() {
     auto problem = RegressionProblem::create(rows, {31, 6, 2});
 
     ExpressionGrammar grammar;
-    grammar.operators = {ExpressionKind::Add, ExpressionKind::Subtract,
-                         ExpressionKind::Multiply, ExpressionKind::Sin,
-                         ExpressionKind::Cos};
+    grammar.operators = {ExpressionKind::Add, ExpressionKind::Subtract, ExpressionKind::Multiply,
+                         ExpressionKind::Sin, ExpressionKind::Cos};
     grammar.initialMaxDepth = 5;
 
     ConstructiveInitializerConfig initializer;
@@ -33,9 +32,9 @@ int main() {
     search.maximumInitializerWorkUnits = initializer.maximumWorkUnits;
     RandomContext random(9876);
     const auto result = symbolicRegression(problem, search, random, {}, provider);
-    if (!result.best) return 1;
+    if (!result.best)
+        return 1;
 
-    std::cout << result.best->text() << "\ntraining MSE: "
-              << result.best->fitness() << '\n';
+    std::cout << result.best->text() << "\ntraining MSE: " << result.best->fitness() << '\n';
     return 0;
 }

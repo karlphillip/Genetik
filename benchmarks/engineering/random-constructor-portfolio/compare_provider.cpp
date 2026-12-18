@@ -13,8 +13,8 @@ int main() {
     for (const int workloadId : {4, 5, 8}) {
         const auto workload = makeWorkload(workloadId);
         for (const std::uint64_t seed : {95001, 95002, 95101, 95102}) {
-            auto old = buildJointCandidates(*workload.training, workload.grammar, false,
-                                            seed, 2, 4, 0.0);
+            auto old =
+                buildJointCandidates(*workload.training, workload.grammar, false, seed, 2, 4, 0.0);
             ConstructiveInitializerConfig config;
             config.seed = seed;
             auto provider = constructiveInitialExpressionProvider(workload.grammar, config);
@@ -22,7 +22,8 @@ int main() {
             if (old.batch.status != candidate.status ||
                 old.batch.workUnits != candidate.workUnits ||
                 old.batch.expressions.size() != candidate.expressions.size()) {
-                std::cerr << "metadata mismatch workload=" << workloadId << " seed=" << seed << '\n';
+                std::cerr << "metadata mismatch workload=" << workloadId << " seed=" << seed
+                          << '\n';
                 return 1;
             }
             for (std::size_t i = 0; i < candidate.expressions.size(); ++i) {

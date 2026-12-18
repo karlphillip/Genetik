@@ -20,13 +20,25 @@ inline void* allocate(std::size_t size) {
     }
     throw std::bad_alloc();
 }
+} // namespace constructor_alloc_diagnostic
+void* operator new(std::size_t n) {
+    return constructor_alloc_diagnostic::allocate(n);
 }
-void* operator new(std::size_t n) { return constructor_alloc_diagnostic::allocate(n); }
-void* operator new[](std::size_t n) { return constructor_alloc_diagnostic::allocate(n); }
-void operator delete(void* p) noexcept { std::free(p); }
-void operator delete[](void* p) noexcept { std::free(p); }
-void operator delete(void* p, std::size_t) noexcept { std::free(p); }
-void operator delete[](void* p, std::size_t) noexcept { std::free(p); }
+void* operator new[](std::size_t n) {
+    return constructor_alloc_diagnostic::allocate(n);
+}
+void operator delete(void* p) noexcept {
+    std::free(p);
+}
+void operator delete[](void* p) noexcept {
+    std::free(p);
+}
+void operator delete(void* p, std::size_t) noexcept {
+    std::free(p);
+}
+void operator delete[](void* p, std::size_t) noexcept {
+    std::free(p);
+}
 void constructorAllocationStart() {
     constructor_alloc_diagnostic::calls.store(0, std::memory_order_relaxed);
     constructor_alloc_diagnostic::bytes.store(0, std::memory_order_relaxed);
@@ -47,7 +59,9 @@ std::uint64_t mixSeed(std::uint64_t x) {
     x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;
     return x ^ (x >> 31);
 }
-std::size_t nodeCount(const Expression& e) { return e.nodeCount(); }
+std::size_t nodeCount(const Expression& e) {
+    return e.nodeCount();
+}
 struct Candidate {
     Expression expression;
     double train = std::numeric_limits<double>::infinity();
@@ -62,8 +76,10 @@ struct Improvement {
     double cpu = 0, trainingMse = std::numeric_limits<double>::infinity();
 };
 bool better(const Candidate& a, const Candidate& b) {
-    if (a.train != b.train) return a.train < b.train;
-    if (a.nodes != b.nodes) return a.nodes < b.nodes;
+    if (a.train != b.train)
+        return a.train < b.train;
+    if (a.nodes != b.nodes)
+        return a.nodes < b.nodes;
     if (a.expression.toString() != b.expression.toString())
         return a.expression.toString() < b.expression.toString();
     return a.restart < b.restart;
@@ -103,10 +119,11 @@ struct Run {
     std::vector<Improvement> improvements;
 };
 Run oneSearch(const Workload& workload, int w, std::uint64_t seed, std::string arm,
-              std::uint64_t lossBudget, std::uint64_t genBudget,
-              std::uint64_t finalReserve, double cpuCap,
-              const std::shared_ptr<const RegressionProblem>& testing) {
-    Run rec; rec.arm = arm; rec.seed = seed;
+              std::uint64_t lossBudget, std::uint64_t genBudget, std::uint64_t finalReserve,
+              double cpuCap, const std::shared_ptr<const RegressionProblem>& testing) {
+    Run rec;
+    rec.arm = arm;
+    rec.seed = seed;
     auto cfg = baseConfig(workload, true);
     cfg.maxTrainingLossAttempts = lossBudget;
     cfg.maxGenerationAttempts = genBudget;
@@ -115,29 +132,38 @@ Run oneSearch(const Workload& workload, int w, std::uint64_t seed, std::string a
     cfg.finalRefinement->maxLossAttempts = std::min(finalReserve, lossBudget / 4);
     InitialExpressionProvider provider;
     if (arm == "F") {
-        cfg.initialExpressionSlots = std::getenv("GENETIK_CONSTRUCTOR_SLOTS")
-            ? static_cast<std::size_t>(std::stoull(std::getenv("GENETIK_CONSTRUCTOR_SLOTS"))) : 8;
+        cfg.initialExpressionSlots =
+            std::getenv("GENETIK_CONSTRUCTOR_SLOTS")
+                ? static_cast<std::size_t>(std::stoull(std::getenv("GENETIK_CONSTRUCTOR_SLOTS")))
+                : 8;
         cfg.maximumInitializerWorkUnits = kInitializerWorkLimit;
         provider = [&](const RegressionProblem& p, std::size_t count, std::uint64_t) {
 #ifdef GENETIK_ALLOC_DIAGNOSTICS
             const bool countAllocations = std::getenv("GENETIK_COUNT_ALLOCATIONS") != nullptr;
-            if (countAllocations) constructorAllocationStart();
+            if (countAllocations)
+                constructorAllocationStart();
 #endif
             const auto t0 = processCpu();
-            const auto beam = std::getenv("GENETIK_CONSTRUCTOR_BEAM")
-                ? static_cast<std::size_t>(std::stoull(std::getenv("GENETIK_CONSTRUCTOR_BEAM"))) : 4;
-            const double initializerFraction = std::getenv("GENETIK_CONSTRUCTOR_CPU_FRACTION")
-                ? std::stod(std::getenv("GENETIK_CONSTRUCTOR_CPU_FRACTION")) : 0.30;
+            const auto beam =
+                std::getenv("GENETIK_CONSTRUCTOR_BEAM")
+                    ? static_cast<std::size_t>(std::stoull(std::getenv("GENETIK_CONSTRUCTOR_BEAM")))
+                    : 4;
+            const double initializerFraction =
+                std::getenv("GENETIK_CONSTRUCTOR_CPU_FRACTION")
+                    ? std::stod(std::getenv("GENETIK_CONSTRUCTOR_CPU_FRACTION"))
+                    : 0.30;
             if (!(initializerFraction >= 0.0 && initializerFraction <= 0.70))
                 throw std::invalid_argument("constructor CPU fraction must be in [0, 0.70]");
             auto built = buildJointCandidates(p, workload.grammar, false, seed, count, beam,
-                                               cpuCap > 0 ? cpuCap * initializerFraction : 0.0);
+                                              cpuCap > 0 ? cpuCap * initializerFraction : 0.0);
 #ifdef GENETIK_ALLOC_DIAGNOSTICS
             if (countAllocations) {
                 constructorAllocationStop();
                 std::cout << "ALLOC\t" << w << '\t' << seed << '\t'
-                          << constructor_alloc_diagnostic::calls.load(std::memory_order_relaxed) << '\t'
-                          << constructor_alloc_diagnostic::bytes.load(std::memory_order_relaxed) << '\n';
+                          << constructor_alloc_diagnostic::calls.load(std::memory_order_relaxed)
+                          << '\t'
+                          << constructor_alloc_diagnostic::bytes.load(std::memory_order_relaxed)
+                          << '\n';
             }
 #endif
             if (std::getenv("GENETIK_PROFILE_CONSTRUCTOR"))
@@ -159,7 +185,8 @@ Run oneSearch(const Workload& workload, int w, std::uint64_t seed, std::string a
         rec.generations = std::max<std::uint64_t>(rec.generations, snap.generation);
         const double now = processCpu() - cpu0;
         const double bestScore = snap.best.fitnessState() == FitnessState::Valid
-            ? snap.best.fitness() : std::numeric_limits<double>::infinity();
+                                     ? snap.best.fitness()
+                                     : std::numeric_limits<double>::infinity();
         if (snap.generation == 0) {
             rec.initialTrain = bestScore;
             rec.initialExpression = snap.best.expression().toString();
@@ -168,12 +195,13 @@ Run oneSearch(const Workload& workload, int w, std::uint64_t seed, std::string a
         }
         if (bestScore <= 1e-4) {
             rec.anyTrainRecovery = true;
-            if (rec.firstTrainRecoveryCpu < 0) rec.firstTrainRecoveryCpu = now;
+            if (rec.firstTrainRecoveryCpu < 0)
+                rec.firstTrainRecoveryCpu = now;
         }
         if (bestScore < lastTrain) {
             lastTrain = bestScore;
-            rec.improvements.push_back({snap.generation, objective->work().lossAttempts,
-                                        now, bestScore});
+            rec.improvements.push_back(
+                {snap.generation, objective->work().lossAttempts, now, bestScore});
         }
         for (const auto& c : snap.committedCandidates) {
             const auto k = key(c.expression());
@@ -181,7 +209,8 @@ Run oneSearch(const Workload& workload, int w, std::uint64_t seed, std::string a
             if (snap.generation > 0 && k == rec.initialStructure)
                 rec.initialStructurePresentLater = true;
             if (c.fitnessState() == FitnessState::Valid && c.fitness() <= 1e-4 &&
-                potentiallySuccessfulKeys.insert(genetik_detail::expressionExactKey(c.expression())).second)
+                potentiallySuccessfulKeys.insert(genetik_detail::expressionExactKey(c.expression()))
+                    .second)
                 potentiallySuccessfulCandidates.emplace_back(c.expression(), now);
         }
         if (cpuCap > 0 && now >= cpuCap * .82)
@@ -216,15 +245,17 @@ Run oneSearch(const Workload& workload, int w, std::uint64_t seed, std::string a
     rec.evolutionCpu = std::max(0.0, rec.cpu - result.finalRefinementWork.cpuSeconds);
     if (!rec.evolutionExpression.empty()) {
         try {
-            const auto beforeFinal = parseExpression(rec.evolutionExpression,
-                workload.training->dimensions(), {}, workload.training->limits());
+            const auto beforeFinal =
+                parseExpression(rec.evolutionExpression, workload.training->dimensions(), {},
+                                workload.training->limits());
             rec.evolutionTest = scoreOrInfinity(testing->measure(beforeFinal).loss);
         } catch (...) {}
     }
     if (!rec.initialExpression.empty()) {
         try {
-            const auto initial = parseExpression(rec.initialExpression, workload.training->dimensions(),
-                                                 {}, workload.training->limits());
+            const auto initial =
+                parseExpression(rec.initialExpression, workload.training->dimensions(), {},
+                                workload.training->limits());
             rec.initialTest = scoreOrInfinity(testing->measure(initial).loss);
         } catch (...) {}
     }
@@ -242,23 +273,28 @@ Run oneSearch(const Workload& workload, int w, std::uint64_t seed, std::string a
                 rec.initialBatchTestRecovery = true;
         } catch (...) {}
     }
-    if (rec.initialBatchTestRecovery && (rec.firstTestRecoveryCpu < 0 ||
-                                         rec.initializerCpu < rec.firstTestRecoveryCpu))
+    if (rec.initialBatchTestRecovery &&
+        (rec.firstTestRecoveryCpu < 0 || rec.initializerCpu < rec.firstTestRecoveryCpu))
         rec.firstTestRecoveryCpu = rec.initializerCpu;
     if (result.best) {
         rec.chosen.expression = result.best->expression();
         rec.chosen.train = result.best->fitnessState() == FitnessState::Valid
-            ? result.best->fitness() : std::numeric_limits<double>::infinity();
+                               ? result.best->fitness()
+                               : std::numeric_limits<double>::infinity();
         rec.chosen.test = scoreOrInfinity(testing->measure(rec.chosen.expression).loss);
         rec.chosen.nodes = nodeCount(rec.chosen.expression);
         rec.chosen.restart = 0;
         rec.chosen.source = "evolution_or_final";
         const auto finalStructure = key(rec.chosen.expression);
-        rec.finalStructureInInitialBatch = finalStructure == rec.initialStructure ||
+        rec.finalStructureInInitialBatch =
+            finalStructure == rec.initialStructure ||
             std::any_of(rec.initials.begin(), rec.initials.end(), [&](const auto& text) {
-                try { return key(parseExpression(text, workload.training->dimensions(), {},
-                                                 workload.training->limits())) == finalStructure; }
-                catch (...) { return false; }
+                try {
+                    return key(parseExpression(text, workload.training->dimensions(), {},
+                                               workload.training->limits())) == finalStructure;
+                } catch (...) {
+                    return false;
+                }
             });
         rec.anyTestRecovery = rec.chosen.test <= 1e-4;
         if (rec.anyTestRecovery && rec.firstTestRecoveryCpu < 0)
@@ -269,11 +305,16 @@ Run oneSearch(const Workload& workload, int w, std::uint64_t seed, std::string a
     }
     return rec;
 }
-struct Summary { Candidate selected; std::vector<Run> runs; double totalCpu = 0, totalWall = 0; std::size_t uniqueAcross = 0; double meanJaccard = 0; };
-Summary searchSet(const Workload& workload, int w, std::uint64_t groupSeed,
-                  std::string arm, unsigned restarts, std::uint64_t totalLoss,
-                  std::uint64_t totalGenerationAttempts, std::uint64_t totalReserve,
-                  double totalCpuCap) {
+struct Summary {
+    Candidate selected;
+    std::vector<Run> runs;
+    double totalCpu = 0, totalWall = 0;
+    std::size_t uniqueAcross = 0;
+    double meanJaccard = 0;
+};
+Summary searchSet(const Workload& workload, int w, std::uint64_t groupSeed, std::string arm,
+                  unsigned restarts, std::uint64_t totalLoss, std::uint64_t totalGenerationAttempts,
+                  std::uint64_t totalReserve, double totalCpuCap) {
     Summary out;
     const auto perLoss = totalLoss / restarts;
     const auto remLoss = totalLoss % restarts;
@@ -286,14 +327,18 @@ Summary searchSet(const Workload& workload, int w, std::uint64_t groupSeed,
         const auto subSeed = mixSeed(groupSeed ^ (0xd1b54a32d192ed03ULL * (i + 1)));
         const auto elapsedBefore = out.totalCpu;
         const auto perGen = std::max<std::uint64_t>(1, baseGen + (i < remGen));
-        auto r = oneSearch(workload, w, subSeed, arm, perLoss + (i < remLoss), perGen,
-                           perReserve, perCpuCap, workload.testing);
-        if (r.firstTrainRecoveryCpu >= 0) r.firstTrainRecoveryCpu += elapsedBefore;
-        if (r.firstTestRecoveryCpu >= 0) r.firstTestRecoveryCpu += elapsedBefore;
+        auto r = oneSearch(workload, w, subSeed, arm, perLoss + (i < remLoss), perGen, perReserve,
+                           perCpuCap, workload.testing);
+        if (r.firstTrainRecoveryCpu >= 0)
+            r.firstTrainRecoveryCpu += elapsedBefore;
+        if (r.firstTestRecoveryCpu >= 0)
+            r.firstTestRecoveryCpu += elapsedBefore;
         r.chosen.restart = i;
-        out.totalCpu += r.cpu; out.totalWall += r.wall;
+        out.totalCpu += r.cpu;
+        out.totalWall += r.wall;
         unionStructures.insert(r.structureKeys.begin(), r.structureKeys.end());
-        if (out.runs.empty() || better(r.chosen, out.selected)) out.selected = r.chosen;
+        if (out.runs.empty() || better(r.chosen, out.selected))
+            out.selected = r.chosen;
         out.runs.push_back(std::move(r));
     }
     out.uniqueAcross = unionStructures.size();
@@ -302,10 +347,12 @@ Summary searchSet(const Workload& workload, int w, std::uint64_t groupSeed,
     for (std::size_t i = 0; i < out.runs.size(); ++i)
         for (std::size_t j = i + 1; j < out.runs.size(); ++j) {
             std::vector<std::string> intersection;
-            std::set_intersection(out.runs[i].structureKeys.begin(), out.runs[i].structureKeys.end(),
-                                  out.runs[j].structureKeys.begin(), out.runs[j].structureKeys.end(),
-                                  std::back_inserter(intersection));
-            const auto joined = out.runs[i].structureKeys.size() + out.runs[j].structureKeys.size() - intersection.size();
+            std::set_intersection(
+                out.runs[i].structureKeys.begin(), out.runs[i].structureKeys.end(),
+                out.runs[j].structureKeys.begin(), out.runs[j].structureKeys.end(),
+                std::back_inserter(intersection));
+            const auto joined = out.runs[i].structureKeys.size() +
+                                out.runs[j].structureKeys.size() - intersection.size();
             jaccardSum += joined ? static_cast<double>(intersection.size()) / joined : 1.0;
             ++jaccardPairs;
         }
@@ -322,7 +369,8 @@ Workload makeIndependentWorkload(int w, std::uint64_t dataSeed) {
         rows.reserve(count);
         for (std::size_t i = 0; i < count; ++i) {
             const double x = xdist(engine), z = zdist(engine);
-            rows.push_back({two ? std::vector<double>{x, z} : std::vector<double>{x}, target(w, x, z)});
+            rows.push_back(
+                {two ? std::vector<double>{x, z} : std::vector<double>{x}, target(w, x, z)});
         }
         return rows;
     };
@@ -331,11 +379,13 @@ Workload makeIndependentWorkload(int w, std::uint64_t dataSeed) {
     auto testing = RegressionProblem::create(sample(dataSeed ^ 0xa0761d6478bd642fULL, 41), limits);
     return {std::move(training), std::move(testing), grammar(w)};
 }
-}
+} // namespace
 
 int main(int argc, char** argv) {
     if (argc < 7 || argc > 10) {
-        std::cerr << "usage: restart_experiment WORKLOAD GROUP_SEED ARM(A|B|C|D|E|F) RESTARTS TOTAL_LOSS TOTAL_GENERATION_ATTEMPTS [TOTAL_RESERVE] [CPU_CAP_SECONDS] [DATASET_SEED]\n";
+        std::cerr
+            << "usage: restart_experiment WORKLOAD GROUP_SEED ARM(A|B|C|D|E|F) RESTARTS TOTAL_LOSS "
+               "TOTAL_GENERATION_ATTEMPTS [TOTAL_RESERVE] [CPU_CAP_SECONDS] [DATASET_SEED]\n";
         return 2;
     }
     const int w = std::stoi(argv[1]);
@@ -348,35 +398,80 @@ int main(int argc, char** argv) {
     const auto cpuCap = argc >= 9 ? std::stod(argv[8]) : 0.0;
     const auto datasetSeed = argc >= 10 ? std::stoull(argv[9]) : 0;
     const bool supportedWorkload = w >= 0 && w <= 10;
-    if (!supportedWorkload || (arm != "A" && arm != "B" && arm != "C" && arm != "D" && arm != "E" && arm != "F") || restarts == 0 || totalLoss < restarts * 2) return 2;
+    if (!supportedWorkload ||
+        (arm != "A" && arm != "B" && arm != "C" && arm != "D" && arm != "E" && arm != "F") ||
+        restarts == 0 || totalLoss < restarts * 2)
+        return 2;
     auto workload = datasetSeed ? makeIndependentWorkload(w, datasetSeed) : makeWorkload(w);
     const auto start = processCpu();
     const auto wall = Clock::now();
-    auto summary = searchSet(workload, w, group, arm, restarts, totalLoss, totalGen,
-                             totalReserve, cpuCap);
+    auto summary =
+        searchSet(workload, w, group, arm, restarts, totalLoss, totalGen, totalReserve, cpuCap);
     bool anyTrain = false, anyTest = false, anyGeneratedTest = false;
     double firstRecovery = -1;
     std::uint64_t attempts = 0, refineAttempts = 0, candidates = 0, generations = 0, unique = 0;
     std::uint64_t attemptedGenerations = 0, publishedGenerations = 0, unpublishedLoss = 0;
     for (std::size_t i = 0; i < summary.runs.size(); ++i) {
         const auto& r = summary.runs[i];
-        attempts += r.attempts; refineAttempts += r.finalAttempts; candidates += r.candidates;
-        generations += r.generations; unique += r.uniqueCommitted;
+        attempts += r.attempts;
+        refineAttempts += r.finalAttempts;
+        candidates += r.candidates;
+        generations += r.generations;
+        unique += r.uniqueCommitted;
         attemptedGenerations += r.attemptedGenerations;
         publishedGenerations += r.publishedGenerations;
         unpublishedLoss += r.unpublishedLoss;
-        anyTrain |= r.anyTrainRecovery; anyTest |= r.anyTestRecovery;
+        anyTrain |= r.anyTrainRecovery;
+        anyTest |= r.anyTestRecovery;
         anyGeneratedTest |= r.generatedTestRecovery || r.initialBatchTestRecovery;
-        if (r.firstTrainRecoveryCpu >= 0 && (firstRecovery < 0 || r.firstTrainRecoveryCpu < firstRecovery)) firstRecovery = r.firstTrainRecoveryCpu;
-        std::cout << std::setprecision(17) << "RESTART\t" << w << '\t' << group << '\t' << arm << '\t' << i << '\t' << r.seed << '\t' << r.initialTrain << '\t' << r.initialTest << '\t' << r.initialNodes << '\t' << r.evolutionTrain << '\t' << r.evolutionTest << '\t' << r.evolutionCpu << '\t' << r.chosen.train << '\t' << r.chosen.test << '\t' << r.chosen.nodes << '\t' << r.anyTrainRecovery << '\t' << r.anyTestRecovery << '\t' << r.initialBatchTestRecovery << '\t' << r.generatedTestRecovery << '\t' << r.attempts << '\t' << r.finalAttempts << '\t' << r.candidates << '\t' << r.attemptedGenerations << '\t' << r.publishedGenerations << '\t' << r.unpublishedLoss << '\t' << r.uniqueCommitted << '\t' << r.cpu << '\t' << r.wall << '\t' << r.firstTrainRecoveryCpu << '\t' << r.firstTestRecoveryCpu << '\t' << r.initializerCpu << '\t' << r.initializerWork << '\t' << r.initialStructurePresentLater << '\t' << r.finalStructureInInitialBatch << '\t' << r.stop << '\t' << r.rng << '\t' << r.initialExpression << '\t' << r.evolutionExpression << '\t' << r.chosen.expression.toString() << '\t' << r.fittingInvocations << '\t' << r.fittingLossAttempts << '\t' << r.finalFittingStarts << '\t' << r.finalFittingLossAttempts << '\n';
+        if (r.firstTrainRecoveryCpu >= 0 &&
+            (firstRecovery < 0 || r.firstTrainRecoveryCpu < firstRecovery))
+            firstRecovery = r.firstTrainRecoveryCpu;
+        std::cout << std::setprecision(17) << "RESTART\t" << w << '\t' << group << '\t' << arm
+                  << '\t' << i << '\t' << r.seed << '\t' << r.initialTrain << '\t' << r.initialTest
+                  << '\t' << r.initialNodes << '\t' << r.evolutionTrain << '\t' << r.evolutionTest
+                  << '\t' << r.evolutionCpu << '\t' << r.chosen.train << '\t' << r.chosen.test
+                  << '\t' << r.chosen.nodes << '\t' << r.anyTrainRecovery << '\t'
+                  << r.anyTestRecovery << '\t' << r.initialBatchTestRecovery << '\t'
+                  << r.generatedTestRecovery << '\t' << r.attempts << '\t' << r.finalAttempts
+                  << '\t' << r.candidates << '\t' << r.attemptedGenerations << '\t'
+                  << r.publishedGenerations << '\t' << r.unpublishedLoss << '\t'
+                  << r.uniqueCommitted << '\t' << r.cpu << '\t' << r.wall << '\t'
+                  << r.firstTrainRecoveryCpu << '\t' << r.firstTestRecoveryCpu << '\t'
+                  << r.initializerCpu << '\t' << r.initializerWork << '\t'
+                  << r.initialStructurePresentLater << '\t' << r.finalStructureInInitialBatch
+                  << '\t' << r.stop << '\t' << r.rng << '\t' << r.initialExpression << '\t'
+                  << r.evolutionExpression << '\t' << r.chosen.expression.toString() << '\t'
+                  << r.fittingInvocations << '\t' << r.fittingLossAttempts << '\t'
+                  << r.finalFittingStarts << '\t' << r.finalFittingLossAttempts << '\n';
         for (const auto& imp : r.improvements)
-            std::cout << "TRACE\t" << w << '\t' << group << '\t' << arm << '\t' << i << '\t' << imp.generation << '\t' << imp.lossAttempts << '\t' << std::setprecision(17) << imp.cpu << '\t' << imp.trainingMse << '\n';
-        for (const auto& e : r.initials) std::cout << "INITIAL\t" << w << '\t' << group << '\t' << arm << '\t' << i << '\t' << e << '\n';
+            std::cout << "TRACE\t" << w << '\t' << group << '\t' << arm << '\t' << i << '\t'
+                      << imp.generation << '\t' << imp.lossAttempts << '\t' << std::setprecision(17)
+                      << imp.cpu << '\t' << imp.trainingMse << '\n';
+        for (const auto& e : r.initials)
+            std::cout << "INITIAL\t" << w << '\t' << group << '\t' << arm << '\t' << i << '\t' << e
+                      << '\n';
     }
     const auto cpuOver = cpuCap > 0 ? std::max(0.0, summary.totalCpu - cpuCap) : 0.0;
     const auto cpuUnused = cpuCap > 0 ? std::max(0.0, cpuCap - summary.totalCpu) : 0.0;
-    const double firstTestRecovery = std::accumulate(summary.runs.begin(), summary.runs.end(), -1.0,
-        [](double bestCpu, const Run& run) { return run.firstTestRecoveryCpu >= 0 &&
-            (bestCpu < 0 || run.firstTestRecoveryCpu < bestCpu) ? run.firstTestRecoveryCpu : bestCpu; });
-    std::cout << std::setprecision(17) << "SET\t" << w << '\t' << group << '\t' << arm << '\t' << restarts << '\t' << totalLoss << '\t' << attempts << '\t' << (attempts >= totalLoss ? 0 : totalLoss - attempts) << '\t' << refineAttempts << '\t' << candidates << '\t' << attemptedGenerations << '\t' << publishedGenerations << '\t' << unpublishedLoss << '\t' << generations << '\t' << unique << '\t' << summary.uniqueAcross << '\t' << summary.meanJaccard << '\t' << summary.selected.train << '\t' << summary.selected.test << '\t' << summary.selected.nodes << '\t' << anyTrain << '\t' << anyTest << '\t' << anyGeneratedTest << '\t' << firstRecovery << '\t' << firstTestRecovery << '\t' << summary.totalCpu << '\t' << summary.totalWall << '\t' << cpuCap << '\t' << cpuUnused << '\t' << cpuOver << '\t' << (processCpu() - start) << '\t' << std::chrono::duration<double>(Clock::now() - wall).count() << '\t' << summary.selected.restart << '\t' << summary.selected.expression.toString() << '\n';
+    const double firstTestRecovery = std::accumulate(
+        summary.runs.begin(), summary.runs.end(), -1.0, [](double bestCpu, const Run& run) {
+            return run.firstTestRecoveryCpu >= 0 &&
+                           (bestCpu < 0 || run.firstTestRecoveryCpu < bestCpu)
+                       ? run.firstTestRecoveryCpu
+                       : bestCpu;
+        });
+    std::cout << std::setprecision(17) << "SET\t" << w << '\t' << group << '\t' << arm << '\t'
+              << restarts << '\t' << totalLoss << '\t' << attempts << '\t'
+              << (attempts >= totalLoss ? 0 : totalLoss - attempts) << '\t' << refineAttempts
+              << '\t' << candidates << '\t' << attemptedGenerations << '\t' << publishedGenerations
+              << '\t' << unpublishedLoss << '\t' << generations << '\t' << unique << '\t'
+              << summary.uniqueAcross << '\t' << summary.meanJaccard << '\t'
+              << summary.selected.train << '\t' << summary.selected.test << '\t'
+              << summary.selected.nodes << '\t' << anyTrain << '\t' << anyTest << '\t'
+              << anyGeneratedTest << '\t' << firstRecovery << '\t' << firstTestRecovery << '\t'
+              << summary.totalCpu << '\t' << summary.totalWall << '\t' << cpuCap << '\t'
+              << cpuUnused << '\t' << cpuOver << '\t' << (processCpu() - start) << '\t'
+              << std::chrono::duration<double>(Clock::now() - wall).count() << '\t'
+              << summary.selected.restart << '\t' << summary.selected.expression.toString() << '\n';
 }

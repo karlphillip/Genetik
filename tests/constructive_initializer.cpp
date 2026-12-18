@@ -15,9 +15,8 @@ int main() {
     }
     auto problem = RegressionProblem::create(rows, limits);
     ExpressionGrammar grammar;
-    grammar.operators = {ExpressionKind::Add, ExpressionKind::Subtract,
-                         ExpressionKind::Multiply, ExpressionKind::Sin,
-                         ExpressionKind::Cos};
+    grammar.operators = {ExpressionKind::Add, ExpressionKind::Subtract, ExpressionKind::Multiply,
+                         ExpressionKind::Sin, ExpressionKind::Cos};
     grammar.initialMaxDepth = 5;
 
     ConstructiveInitializerConfig initializerConfig;
@@ -25,8 +24,8 @@ int main() {
     auto provider = constructiveInitialExpressionProvider(grammar, initializerConfig);
     const auto first = provider(*problem, 2, initializerConfig.maximumWorkUnits);
     const auto repeat = provider(*problem, 2, initializerConfig.maximumWorkUnits);
-    if (first.status != "success" || first.expressions.empty() ||
-        first.expressions.size() > 2 || first.workUnits == 0)
+    if (first.status != "success" || first.expressions.empty() || first.expressions.size() > 2 ||
+        first.workUnits == 0)
         return 1;
     if (first.workUnits != repeat.workUnits || first.status != repeat.status ||
         first.expressions.size() != repeat.expressions.size())
@@ -48,12 +47,12 @@ int main() {
     for (std::size_t i = 0; i < first.expressions.size(); ++i) {
         const auto& expression = first.expressions[i];
         if (expression.toString() != repeat.expressions[i].toString() ||
-            expression.nodeCount() > limits.maxNodes ||
-            expression.depth() > limits.maxDepth)
+            expression.nodeCount() > limits.maxNodes || expression.depth() > limits.maxDepth)
             return 3;
         for (const auto& row : rows) {
             const auto value = expression.evaluate(row.inputs);
-            if (!value.valid() || !std::isfinite(value.value())) return 4;
+            if (!value.valid() || !std::isfinite(value.value()))
+                return 4;
         }
     }
 
@@ -70,12 +69,14 @@ int main() {
     } catch (const std::invalid_argument&) {
         invalidRejected = true;
     }
-    if (!invalidRejected) return 6;
+    if (!invalidRejected)
+        return 6;
 
     auto unsupportedGrammar = grammar;
-    unsupportedGrammar.operators.erase(
-        std::remove(unsupportedGrammar.operators.begin(), unsupportedGrammar.operators.end(),
-                    ExpressionKind::Multiply), unsupportedGrammar.operators.end());
+    unsupportedGrammar.operators.erase(std::remove(unsupportedGrammar.operators.begin(),
+                                                   unsupportedGrammar.operators.end(),
+                                                   ExpressionKind::Multiply),
+                                       unsupportedGrammar.operators.end());
     const auto unsupportedProvider =
         constructiveInitialExpressionProvider(unsupportedGrammar, initializerConfig);
     const auto unsupported = unsupportedProvider(*problem, 2, initializerConfig.maximumWorkUnits);

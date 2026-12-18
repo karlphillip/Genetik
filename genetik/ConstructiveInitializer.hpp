@@ -990,7 +990,11 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
     constexpr long double maximumFitWorkPerRow =
         4 * 4 + maximumVariantsPerFeature * maximumVariantsPerFeature * maximumVariantsPerFeature *
                     maximumInterceptVariants;
-    const long double beamFits = beamPool + 3 * config.beamWidth;
+    const long double beamWidth = static_cast<long double>(config.beamWidth);
+    // Charge every possible pair-state extension, including those later
+    // discarded by beam pruning, so the estimate remains conservative if
+    // fitting is moved before pruning in a future implementation.
+    const long double beamFits = beamPool + beamWidth + beamWidth * beamWidth;
     const long double estimatedWork =
         static_cast<long double>(estimatedFeatures) * (n + featureNodeLimit + 1) +
         sampledPairEstimate * n * 2 + static_cast<long double>(productRetain) * n + boundedDraws +

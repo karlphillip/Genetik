@@ -153,6 +153,14 @@ int main() {
     const auto beamLimited = beamProvider(*problem, 2, beamCapped.maximumWorkUnits);
     if (beamLimited.status != "resource_limit" || !beamLimited.expressions.empty())
         return 22;
+    auto workCappedBeam = beamCapped;
+    workCappedBeam.maximumFeatureBytes = 64 * 1024 * 1024;
+    workCappedBeam.maximumWorkUnits = 50'000'000;
+    const auto workCappedProvider =
+        constructiveInitialExpressionProvider(beamGrammar, workCappedBeam);
+    const auto workLimited = workCappedProvider(*problem, 2, workCappedBeam.maximumWorkUnits);
+    if (workLimited.status != "resource_limit" || !workLimited.expressions.empty())
+        return 23;
 
     // Fitted coefficients and feature terminals obey the problem's actual
     // constant limit; the provider does not require the benchmark's 1.0.

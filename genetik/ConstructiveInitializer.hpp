@@ -890,11 +890,13 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
         8 * (sizeof(Expression) + featureNodeLimit * sizeof(ExpressionNode) + 160) +
         3 * rowCount * sizeof(double) + kBehaviorRows * sizeof(double);
     const long double featureBytes = estimatedFeatures * perFeatureBytes;
+    const long double estimatedPrePoolWork =
+        static_cast<long double>(estimatedFeatures) *
+        (rowCount + featureNodeLimit + 1 + rowCount +
+         std::min<std::size_t>(featurePoolLimit, kDiverseFeatures) * kBehaviorRows);
     if (estimatedFeatures > config.maximumEnumeratedFeatures ||
         featureBytes > config.maximumFeatureBytes ||
-        static_cast<long double>(estimatedFeatures) *
-                (problem.sampleCount() + featureNodeLimit + 1) >
-            config.maximumWorkUnits) {
+        estimatedPrePoolWork > config.maximumWorkUnits) {
         built.batch.status = "resource_limit";
         built.batch.detail = "feature enumeration exceeds configured count, memory or work bound";
         built.batch.workUnits = 1;
@@ -980,12 +982,24 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
     const long double screeningWork =
         beamPairs * n +
         (8 * beamPool * config.beamWidth + 16 * (beamPool + 3 * config.beamWidth)) * n;
+    // A fitted three-feature state can produce up to six scaled forms per
+    // feature, their Cartesian product, and three intercept forms. Charge all
+    // resulting objective rows as well as the largest (four-column) fit.
+    constexpr long double maximumVariantsPerFeature = 6;
+    constexpr long double maximumInterceptVariants = 3;
+    constexpr long double maximumFitWorkPerRow =
+        4 * 4 + maximumVariantsPerFeature * maximumVariantsPerFeature * maximumVariantsPerFeature *
+                    maximumInterceptVariants;
+    const long double beamFits = beamPool + 3 * config.beamWidth;
     const long double estimatedWork =
         static_cast<long double>(estimatedFeatures) * (n + featureNodeLimit + 1) +
         sampledPairEstimate * n * 2 + static_cast<long double>(productRetain) * n + boundedDraws +
-        diversityWork + screeningWork;
+        diversityWork + screeningWork + beamFits * maximumFitWorkPerRow * n;
     const long double workspaceBytes =
         featureBytes + estimatedPairBytes + beamPool * n * sizeof(double) * 4 +
+        (4 * static_cast<long double>(config.beamWidth) * config.beamWidth +
+         8 * static_cast<long double>(config.beamWidth)) *
+            n * sizeof(double) +
         static_cast<long double>(n) * (sizeof(double) * 4 + sizeof(std::size_t) * 8);
     if (sourcePairEstimate > config.maximumPairCandidates ||
         beamPairs > config.maximumPairCandidates || workspaceBytes > config.maximumFeatureBytes ||

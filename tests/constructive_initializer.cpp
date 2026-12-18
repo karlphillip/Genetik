@@ -135,6 +135,25 @@ int main() {
         cappedBatch.workUnits > capped.maximumWorkUnits)
         return 14;
 
+    // Beam expansion retains up to beamWidth squared three-feature states.
+    // Its temporary vectors must be included in the memory preflight before
+    // allocating the beam workspace.
+    ExpressionGrammar beamGrammar;
+    beamGrammar.operators = {ExpressionKind::Add, ExpressionKind::Multiply};
+    beamGrammar.constants = {1.0};
+    ConstructiveInitializerConfig beamCapped;
+    beamCapped.maximumFeatureNodes = 3;
+    beamCapped.maximumFeaturePool = 32;
+    beamCapped.retainedProducts = 8;
+    beamCapped.beamWidth = 64;
+    beamCapped.maximumEnumeratedFeatures = 1'000;
+    beamCapped.maximumPairCandidates = 1'000;
+    beamCapped.maximumFeatureBytes = 1 * 1024 * 1024;
+    const auto beamProvider = constructiveInitialExpressionProvider(beamGrammar, beamCapped);
+    const auto beamLimited = beamProvider(*problem, 2, beamCapped.maximumWorkUnits);
+    if (beamLimited.status != "resource_limit" || !beamLimited.expressions.empty())
+        return 22;
+
     // Fitted coefficients and feature terminals obey the problem's actual
     // constant limit; the provider does not require the benchmark's 1.0.
     std::vector<RegressionRow> smallConstantRows;

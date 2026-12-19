@@ -2917,6 +2917,47 @@ class ContinuationLifecycleContractTests(unittest.TestCase):
 
 
 class CompletedSyntheticPreflightRecoveryContracts(unittest.TestCase):
+    def test_completed_preflight_evidence_tampering_is_rejected(self):
+        from research_execution import _verify_preflight_receipt_binding
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            run_id, protocol_sha, invocation_id = "preflight-runner", "a" * 64, "inv-1"
+            run_directory = root / "runs" / run_id
+            run_directory.mkdir(parents=True)
+            (run_directory / "stdout.bin").write_bytes(b"stage output")
+            (run_directory / "stderr.bin").write_bytes(b"")
+            receipt = {
+                "run_id": run_id, "status": "completed", "protocol_sha256": protocol_sha,
+                "phase_id": "preflight", "stage_id": "runner", "invocation_id": invocation_id,
+                "command": ["python", "stage.py"], "executable_sha256": "b" * 64,
+                "limits": {"cpu": 1}, "runtime_files": [], "input_slot_hashes": {},
+                "input_slot_paths": {}, "output_slots": {},
+                "stdout_sha256": sha(run_directory / "stdout.bin"),
+                "stderr_sha256": sha(run_directory / "stderr.bin"),
+            }
+            receipt_path = run_directory / "receipt.json"
+            receipt_path.write_text(json.dumps(receipt, sort_keys=True))
+            run = {"run_id": run_id, "stage_id": "runner"}
+            reservation = {
+                "run_id": run_id, "protocol_sha256": protocol_sha,
+                "phase_id": "preflight", "stage_id": "runner",
+                "command": receipt["command"], "executable_sha256": receipt["executable_sha256"],
+                "limits": receipt["limits"], "runtime_files": [],
+                "input_slot_hashes": {}, "input_slot_paths": {}, "output_slot_paths": {},
+            }
+            completed = {
+                "run_id": run_id, "protocol_sha256": protocol_sha, "status": "completed",
+                "invocation_id": invocation_id, "receipt_path": str(receipt_path.resolve()),
+                "receipt_sha256": sha(receipt_path),
+            }
+            self.assertEqual(_verify_preflight_receipt_binding(
+                root, run, reservation, completed, protocol_sha)["run_id"], run_id)
+            with (run_directory / "stdout.bin").open("ab") as stream:
+                stream.write(b"tampered")
+            with self.assertRaisesRegex(GateError, "stdout evidence"):
+                _verify_preflight_receipt_binding(root, run, reservation, completed, protocol_sha)
+
     def test_recovery_resource_reservation_preserves_cumulative_ceilings(self):
         from research_execution import _recovery_resource_fit
 

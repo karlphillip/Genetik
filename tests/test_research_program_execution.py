@@ -2916,5 +2916,79 @@ class ContinuationLifecycleContractTests(unittest.TestCase):
         build_ledger(0.126)
 
 
+class CompletedSyntheticPreflightRecoveryContracts(unittest.TestCase):
+    def test_recovery_resource_reservation_preserves_cumulative_ceilings(self):
+        from research_execution import _recovery_resource_fit
+
+        config = {"budget": {"max_lifetime_cpu_seconds": 18000,
+                             "max_lifetime_wall_seconds": 25200,
+                             "max_lifetime_invocations": 277},
+                  "runs": [{} for _ in range(273)],
+                  "planned_cpu_seconds": 16496, "planned_wall_seconds": 17796,
+                  "limits": {"max_total_cpu_seconds": 18000,
+                             "max_total_wall_seconds": 25200}}
+        state = {"max_lifetime_cpu_seconds": 18000, "max_lifetime_wall_seconds": 25200,
+                 "invocations_reserved": 4, "cpu_seconds_charged": 12.8,
+                 "wall_seconds_charged": 13.6}
+        _recovery_resource_fit(config, state)
+        for field, value in (("planned_cpu_seconds", 18000), ("planned_wall_seconds", 25200)):
+            with self.subTest(field=field):
+                invalid = dict(config, **{field: value})
+                with self.assertRaises(GateError):
+                    _recovery_resource_fit(invalid, state)
+        invalid_state = dict(state, invocations_reserved=5)
+        with self.assertRaisesRegex(GateError, "complete remaining"):
+            _recovery_resource_fit(config, invalid_state)
+
+    def test_recovery_ledger_transition_is_unique_and_binds_exact_predecessor(self):
+        from research_execution import (_active_protocol_sha256,
+                                        SYNTHETIC_PREFLIGHT_RECOVERY_PREDECESSOR as predecessor,
+                                        SYNTHETIC_PREFLIGHT_RECOVERY_LEDGER_HEAD as predecessor_head,
+                                        SYNTHETIC_PREFLIGHT_RECOVERY_PROGRAM as program_id)
+
+        events = [{"event": "created", "frozen_protocol_sha256": predecessor,
+                   "program_id": program_id, "event_sha256": "0" * 64}]
+        for index in range(1, 9):
+            events.append({"event": "completed", "event_sha256": f"{index:064x}"})
+        transition = {"event": "completed_synthetic_preflight_recovery_authorized",
+                      "event_index": 9, "previous_hash": events[-1]["event_sha256"],
+                      "predecessor_protocol_sha256": predecessor,
+                      "predecessor_ledger_head": predecessor_head,
+                      "program_id": program_id, "recovery_attempt": 1,
+                      "successor_protocol_sha256": "a" * 64,
+                      "event_sha256": "b" * 64}
+        events.append(transition)
+        self.assertEqual(_active_protocol_sha256(events), "a" * 64)
+        with self.assertRaisesRegex(GateError, "unique exact append"):
+            _active_protocol_sha256(events + [dict(transition)])
+        stale = [*events[:9], dict(transition, previous_hash="c" * 64)]
+        with self.assertRaisesRegex(GateError, "unique exact append"):
+            _active_protocol_sha256(stale)
+
+    def test_valid_or_interrupted_qualification_is_not_reclassified_as_failure(self):
+        from research_execution import (_verify_completed_synthetic_preflight_failure,
+                                        SYNTHETIC_PREFLIGHT_RECOVERY_PREDECESSOR as predecessor)
+
+        state = {"ledger_head": "d1a44c3bebf783c9527b3f04d4a7b0a9142eee5fef78ff865b028f55ea9a8b4c",
+                 "event_count": 9, "invocations_reserved": 4, "pending": None,
+                 "qualification_status": "preflight_pending", "terminal_status": None,
+                 "max_lifetime_invocations": 273, "max_lifetime_cpu_seconds": 18000,
+                 "max_lifetime_wall_seconds": 25200}
+        protocol = {"program_budget": {"program_id": "three-framework-after-pr133-20261219-v1"}}
+        # A qualification event, a pending worker, or any extra/interrupted
+        # preflight state must fail the exact nine-event predecessor predicate
+        # before mutable evidence is interpreted as the known false positive.
+        cases = [
+            (dict(state, qualification_status="qualified"), [{}] * 9),
+            (dict(state, pending="invocation"), [{}] * 9),
+            (dict(state, event_count=10), [{}] * 10),
+        ]
+        for altered_state, events in cases:
+            with self.subTest(state=altered_state):
+                with self.assertRaises(GateError):
+                    _verify_completed_synthetic_preflight_failure(
+                        Path("."), protocol, altered_state, events, predecessor)
+
+
 if __name__ == "__main__":
     unittest.main()

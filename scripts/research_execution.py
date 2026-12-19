@@ -51,6 +51,29 @@ PREDECESSOR_EXECUTION_GATE_ARCHIVE_PATH = (
 )
 PREDECESSOR_EXECUTION_GATE_ARCHIVE_SHA256 = "fbe9c08299250b34d87f7ee7221544670a987700bc5e1ce1e9b714bd6402593e"
 
+# One narrowly scoped append-only recovery for the post-PR #133 synthetic
+# benchmark preflight. It replaces only four completed, semantically invalid
+# preflight stage IDs; the scientific matrix and time ceilings stay frozen.
+SYNTHETIC_PREFLIGHT_RECOVERY_PROGRAM = "three-framework-after-pr133-20261219-v1"
+SYNTHETIC_PREFLIGHT_RECOVERY_PREDECESSOR = "5b08713c390bd36620258879be4e245fb2ed2a73b9540d3ca1a096201de33c24"
+SYNTHETIC_PREFLIGHT_RECOVERY_LEDGER_HEAD = "d1a44c3bebf783c9527b3f04d4a7b0a9142eee5fef78ff865b028f55ea9a8b4c"
+SYNTHETIC_PREFLIGHT_RECOVERY_OLD_INVOCATIONS = 273
+SYNTHETIC_PREFLIGHT_RECOVERY_NEW_INVOCATIONS = 277
+SYNTHETIC_PREFLIGHT_RECOVERY_CPU_CEILING = 18000
+SYNTHETIC_PREFLIGHT_RECOVERY_WALL_CEILING = 25200
+SYNTHETIC_PREFLIGHT_RECOVERY_STAGE_IDS = {
+    "runner": "preflight-runner",
+    "verifier": "preflight-verifier",
+    "scorer": "preflight-scorer",
+    "aggregator": "preflight-aggregator",
+}
+SYNTHETIC_PREFLIGHT_RECOVERY_SOURCE_HASHES = {
+    "source-pipeline_stage": "3a7dbeb73d9416ef0b9fffc4c933cf41107fadcb5a0894349ff1f81c33eb70de",
+    "source-prepare_program": "9005629861b91701747566457a38405188f4abf577b77989171e445bdbe2b508",
+    "source-test_export_contracts": "cd8b7bef348bc9410fff805a021f5b022adf6776406ffd573b3a2e62600c6895",
+    "source-admission_pipeline_stage": "4023c6bac6853e27db2ead791519f6cde402eaabfd6390c1fab38357e56db1e5",
+}
+
 
 REQUIRED_LIMITS = {
     "max_solver_invocations",
@@ -2367,7 +2390,8 @@ def _read_process_ledger_events(directory: Path) -> list[dict]:
     if successor is not None:
         claimed = successor.pop("event_sha256", None)
         if (successor.get("event") not in {"protocol_successor_authorized", "charged_preflight_admitted",
-                                             "post_smoke_correction_authorized"}
+                                             "post_smoke_correction_authorized",
+                                             "completed_synthetic_preflight_recovery_authorized"}
                 or claimed != sha256_bytes(compact_json(successor))):
             raise GateError("protocol-successor record checksum/type is invalid")
         successor["event_sha256"] = claimed
@@ -2404,6 +2428,27 @@ def _active_protocol_sha256(events: list[dict]) -> str:
         raise GateError("bounded-process ledger has no creation event")
     genesis = events[0].get("frozen_protocol_sha256")
     _require_sha256(genesis, "ledger creation protocol SHA256")
+    synthetic_recoveries = [event for event in events
+                            if event.get("event") == "completed_synthetic_preflight_recovery_authorized"]
+    if synthetic_recoveries:
+        event = synthetic_recoveries[0]
+        position = events.index(event)
+        forbidden = {"protocol_successor_authorized", "charged_preflight_admitted",
+                     "post_smoke_correction_authorized", "successor_campaign_admitted"}
+        if (len(synthetic_recoveries) != 1 or any(row.get("event") in forbidden for row in events)
+                or position != 9 or event.get("event_index") != position
+                or event.get("previous_hash") != events[position - 1].get("event_sha256")
+                or genesis != SYNTHETIC_PREFLIGHT_RECOVERY_PREDECESSOR
+                or event.get("predecessor_protocol_sha256") != genesis
+                or event.get("predecessor_ledger_head") != SYNTHETIC_PREFLIGHT_RECOVERY_LEDGER_HEAD
+                or event.get("program_id") != SYNTHETIC_PREFLIGHT_RECOVERY_PROGRAM
+                or event.get("recovery_attempt") != 1):
+            raise GateError("completed synthetic preflight recovery is not the unique exact append")
+        _require_sha256(event.get("successor_protocol_sha256"), "recovered synthetic protocol SHA256")
+        for later in events[position + 1:]:
+            if later.get("protocol_sha256") != event["successor_protocol_sha256"]:
+                raise GateError("post-recovery ledger events are not exclusive to the active successor")
+        return event["successor_protocol_sha256"]
     recoveries = [event for event in events if event.get("event") == "post_smoke_correction_authorized"]
     if recoveries:
         if len(recoveries) != 1 or any(event.get("event") in {
@@ -2519,6 +2564,26 @@ def _verify_process_ledger(directory: Path, state: dict, expected_protocol_sha25
                                    ("max_lifetime_cpu_seconds", "prior_cpu_ceiling_seconds"),
                                    ("max_lifetime_wall_seconds", "prior_wall_ceiling_seconds")):
             creation_args["budget"][field] = prior[event_field]
+    synthetic_recoveries = [event for event in events
+                            if event.get("event") == "completed_synthetic_preflight_recovery_authorized"]
+    if synthetic_recoveries:
+        if len(synthetic_recoveries) != 1:
+            raise GateError("completed synthetic preflight recovery is not one-shot")
+        recovery = synthetic_recoveries[0]
+        if (recovery.get("prior_invocation_ceiling") != SYNTHETIC_PREFLIGHT_RECOVERY_OLD_INVOCATIONS
+                or recovery.get("new_invocation_ceiling") != SYNTHETIC_PREFLIGHT_RECOVERY_NEW_INVOCATIONS
+                or recovery.get("cpu_ceiling_seconds") != SYNTHETIC_PREFLIGHT_RECOVERY_CPU_CEILING
+                or recovery.get("wall_ceiling_seconds") != SYNTHETIC_PREFLIGHT_RECOVERY_WALL_CEILING
+                or recovery.get("allocation_sha256") != sha256_bytes(canonical_json({
+                    "prior_invocation_ceiling": SYNTHETIC_PREFLIGHT_RECOVERY_OLD_INVOCATIONS,
+                    "new_invocation_ceiling": SYNTHETIC_PREFLIGHT_RECOVERY_NEW_INVOCATIONS,
+                    "cpu_ceiling_seconds": SYNTHETIC_PREFLIGHT_RECOVERY_CPU_CEILING,
+                    "wall_ceiling_seconds": SYNTHETIC_PREFLIGHT_RECOVERY_WALL_CEILING}))
+                or recovery.get("new_invocation_ceiling") != state.get("max_lifetime_invocations")
+                or recovery.get("cpu_ceiling_seconds") != state.get("max_lifetime_cpu_seconds")
+                or recovery.get("wall_ceiling_seconds") != state.get("max_lifetime_wall_seconds")):
+            raise GateError("completed synthetic preflight recovery changed an unauthorized resource ceiling")
+        creation_args["budget"]["max_lifetime_invocations"] = recovery["prior_invocation_ceiling"]
     creation_identity = _process_ledger_identity({**creation_args, "frozen_protocol_sha256": genesis_sha})
     if not events or any(state.get(key) != value for key, value in identity.items()):
         raise GateError("bounded-process ledger identity mismatch")
@@ -3736,6 +3801,12 @@ def _reconcile_active_protocol(directory: Path, config: dict, digest: str) -> No
     successor_path = ledger / "protocol-successor.json"
     if successor_path.exists():
         saved = json.loads(successor_path.read_bytes())
+        if saved.get("event") == "completed_synthetic_preflight_recovery_authorized":
+            if (saved.get("successor_protocol_sha256") != digest
+                    or Path(saved.get("successor_program_dir", "")).resolve() != directory.resolve()):
+                raise GateError("predecessor protocol is inactive after synthetic preflight recovery")
+            _reconcile_completed_synthetic_recovery(directory, config, digest, saved)
+            return
         if saved.get("event") == "post_smoke_correction_authorized":
             _reconcile_smoke_correction_active(directory, config, digest, saved)
             return
@@ -4539,6 +4610,600 @@ def recover_smoke_correction(predecessor_directory: Path, source: Path,
     return successor_sha
 
 
+def _replace_exact_strings(value: object, replacements: dict[str, str]) -> object:
+    if isinstance(value, dict):
+        return {key: _replace_exact_strings(item, replacements) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_replace_exact_strings(item, replacements) for item in value]
+    if isinstance(value, str):
+        return replacements.get(value, value)
+    return value
+
+
+def _completed_synthetic_recovery_successor(predecessor: dict,
+                                             replacements: dict[str, str]) -> dict:
+    """Construct the only permitted successor for this completed preflight defect."""
+    old_ids = set(SYNTHETIC_PREFLIGHT_RECOVERY_STAGE_IDS.values())
+    if set(replacements) != old_ids or len(set(replacements.values())) != 4:
+        raise GateError("synthetic recovery must replace exactly the four original preflight stage IDs")
+    for stage, old_id in SYNTHETIC_PREFLIGHT_RECOVERY_STAGE_IDS.items():
+        new_id = replacements[old_id]
+        if (not isinstance(new_id, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,95}", new_id)
+                or not new_id.startswith(f"{old_id}-recovery-") or new_id == old_id):
+            raise GateError(f"synthetic recovery requires a fresh {stage} run identity")
+    successor = _replace_exact_strings(copy.deepcopy(predecessor), replacements)
+    successor["program_budget"]["max_lifetime_invocations"] = SYNTHETIC_PREFLIGHT_RECOVERY_NEW_INVOCATIONS
+
+    # Pin the corrected production-stage package from the reviewed local f07faa71
+    # benchmark commit. These are the only allowed software artifact changes.
+    artifacts = {row["id"]: row for row in successor["artifacts"]}
+    original_artifacts = {row["id"]: row for row in predecessor["artifacts"]}
+    for artifact_id, expected_old in (
+            ("source-pipeline_stage", "b335b79b119d40b708b500120ae8d9f3e9494b1ed739155849358182d61f2d4e"),
+            ("source-prepare_program", "ae8c0b075fcff4ebf5579829b68ca65acc5594f1f9042189711e6ee14ec39d25"),
+            ("source-test_export_contracts", "b0ba9224e2239ca2438fa5cff1664d30dd6c2a7ee055760eded5d01f84651b62"),
+            ("source-admission_pipeline_stage", SYNTHETIC_PREFLIGHT_RECOVERY_SOURCE_HASHES[
+                "source-admission_pipeline_stage"])):
+        if artifact_id not in original_artifacts or original_artifacts[artifact_id].get("sha256") != expected_old:
+            raise GateError(f"retained predecessor does not contain the reviewed {artifact_id} identity")
+    for artifact_id in ("source-pipeline_stage", "source-prepare_program", "source-test_export_contracts"):
+        row = artifacts.get(artifact_id)
+        if row is None:
+            raise GateError(f"corrected protocol lacks {artifact_id}")
+        path = Path(row["path"])
+        if not path.is_file():
+            raise GateError(f"corrected production stage source is unavailable: {artifact_id}")
+        observed = sha256_file(path)
+        if observed != SYNTHETIC_PREFLIGHT_RECOVERY_SOURCE_HASHES[artifact_id]:
+            raise GateError(f"corrected production stage source is not the reviewed f07faa71 content: {artifact_id}")
+        row["sha256"] = observed
+    successor["artifacts"] = [row for row in successor["artifacts"]
+                               if row["id"] != "source-admission_pipeline_stage"]
+    for stage in successor["pipeline_descriptor"]["stages"].values():
+        stage["dependencies"] = [item for item in stage["dependencies"]
+                                 if item != "source-admission_pipeline_stage"]
+    from research_pipeline import descriptor_digest
+    successor["pipeline_descriptor"]["sha256"] = descriptor_digest(successor["pipeline_descriptor"])
+    successor["pipeline_identity"]["descriptor_sha256"] = successor["pipeline_descriptor"]["sha256"]
+    return successor
+
+
+def _verify_preflight_receipt_binding(directory: Path, run: dict, reserved: dict,
+                                      completed: dict, protocol_sha: str) -> dict:
+    run_id = run["run_id"]
+    expected_receipt = (directory / "runs" / run_id / "receipt.json").resolve()
+    receipt_path = Path(completed.get("receipt_path", "")).resolve()
+    if (reserved.get("run_id") != run_id or completed.get("run_id") != run_id
+            or reserved.get("protocol_sha256") != protocol_sha
+            or completed.get("protocol_sha256") != protocol_sha
+            or reserved.get("phase_id") != "preflight"
+            or reserved.get("stage_id") != run.get("stage_id")
+            or completed.get("status") != "completed" or receipt_path != expected_receipt
+            or not receipt_path.is_file()
+            or sha256_file(receipt_path) != completed.get("receipt_sha256")):
+        raise GateError("completed synthetic preflight receipt is missing, unbound, or changed")
+    receipt = json.loads(receipt_path.read_bytes())
+    if (receipt.get("run_id") != run_id or receipt.get("status") != "completed"
+            or receipt.get("protocol_sha256") != protocol_sha
+            or receipt.get("phase_id") != "preflight"
+            or receipt.get("stage_id") != run.get("stage_id")
+            or receipt.get("invocation_id") != completed.get("invocation_id")
+            or receipt.get("command") != reserved.get("command")
+            or receipt.get("executable_sha256") != reserved.get("executable_sha256")
+            or receipt.get("limits") != reserved.get("limits")
+            or receipt.get("runtime_files") != reserved.get("runtime_files")
+            or receipt.get("input_slot_hashes") != reserved.get("input_slot_hashes")
+            or receipt.get("input_slot_paths") != reserved.get("input_slot_paths")):
+        raise GateError("synthetic preflight receipt content differs from its authenticated reservation")
+    for stream in ("stdout", "stderr"):
+        path = expected_receipt.parent / f"{stream}.bin"
+        if not path.is_file() or sha256_file(path) != receipt.get(f"{stream}_sha256"):
+            raise GateError(f"retained preflight {stream} evidence is missing or changed")
+    for slot, path_value in receipt.get("input_slot_paths", {}).items():
+        paths = path_value if isinstance(path_value, list) else [path_value]
+        hashes = receipt.get("input_slot_hashes", {}).get(slot)
+        hashes = hashes if isinstance(hashes, list) else [hashes]
+        if not paths or len(paths) != len(hashes):
+            raise GateError("retained preflight input evidence has ambiguous slot bindings")
+        for path, digest in zip(paths, hashes):
+            if not Path(path).is_file() or sha256_file(Path(path)) != digest:
+                raise GateError("retained preflight input fixture is missing or hash-mismatched")
+    for slot, output in receipt.get("output_slots", {}).items():
+        path = Path(output.get("path", ""))
+        reserved_path = reserved.get("output_slot_paths", {}).get(slot)
+        if (not path.is_file() or sha256_file(path) != output.get("sha256")
+                or reserved_path is None or path.resolve() != Path(reserved_path).resolve()
+                or str(path.resolve()).startswith(str(directory.resolve()) + "/runs/") is False):
+            raise GateError(f"retained preflight output slot {slot} is missing, unbound, or changed")
+    return receipt
+
+
+def _verify_completed_synthetic_preflight_failure(directory: Path, protocol: dict,
+                                                   state: dict, events: list[dict],
+                                                   protocol_sha: str) -> str:
+    """Recompute the one known failure from immutable four-stage evidence."""
+    if (protocol.get("program_budget", {}).get("program_id") != SYNTHETIC_PREFLIGHT_RECOVERY_PROGRAM
+            or protocol_sha != SYNTHETIC_PREFLIGHT_RECOVERY_PREDECESSOR
+            or state.get("ledger_head") != SYNTHETIC_PREFLIGHT_RECOVERY_LEDGER_HEAD
+            or len(events) != 9 or state.get("event_count") != 9
+            or state.get("invocations_reserved") != 4 or state.get("pending") is not None
+            or state.get("qualification_status") != "preflight_pending"
+            or state.get("terminal_status") is not None
+            or state.get("max_lifetime_invocations") != SYNTHETIC_PREFLIGHT_RECOVERY_OLD_INVOCATIONS
+            or state.get("max_lifetime_cpu_seconds") != SYNTHETIC_PREFLIGHT_RECOVERY_CPU_CEILING
+            or state.get("max_lifetime_wall_seconds") != SYNTHETIC_PREFLIGHT_RECOVERY_WALL_CEILING):
+        raise GateError("predecessor is not the exact unqualified completed synthetic preflight")
+    if _active_protocol_sha256(events) != protocol_sha:
+        raise GateError("synthetic recovery refuses an inactive or superseded predecessor")
+    if any(item.get("event") in {"qualified", "program_started", "coordinator_phase_started"}
+           for item in events):
+        raise GateError("synthetic recovery refuses qualification, started deadline, or target execution")
+    if any(item.get("event") == "reserved" and item.get("phase_id") != "preflight"
+           for item in events):
+        raise GateError("synthetic recovery refuses a ledger with a scientific or non-preflight run")
+    runs_by_id = {row.get("run_id"): row for row in protocol.get("runs", [])}
+    reserved_by_id = {row.get("run_id"): row for row in events if row.get("event") == "reserved"}
+    completed_by_id = {row.get("run_id"): row for row in events if row.get("event") == "completed"}
+    expected_ids = set(SYNTHETIC_PREFLIGHT_RECOVERY_STAGE_IDS.values())
+    if (set(reserved_by_id) != expected_ids or set(completed_by_id) != expected_ids
+            or not expected_ids.issubset(runs_by_id)):
+        raise GateError("synthetic recovery requires exactly four completed original stage invocations")
+    receipt_hashes = {}
+    for run_id in sorted(expected_ids):
+        receipt = _verify_preflight_receipt_binding(
+            directory, runs_by_id[run_id], reserved_by_id[run_id], completed_by_id[run_id], protocol_sha)
+        receipt_hashes[run_id] = completed_by_id[run_id]["receipt_sha256"]
+
+    qualification = protocol.get("preflight_qualification", {})
+    bindings = qualification.get("expected_score_bindings")
+    if not isinstance(bindings, list) or len(bindings) != 255 or len({row.get("run_id") for row in bindings}) != 255:
+        raise GateError("retained synthetic qualification matrix is incomplete or ambiguous")
+    manifests = {}
+    for stage, filename in (("runner", "preflight-runner.json"),
+                            ("scorer", "preflight-scorer.json"),
+                            ("aggregator", "preflight-aggregator.json")):
+        path = directory / "inputs" / filename
+        receipt = json.loads((directory / "runs" / SYNTHETIC_PREFLIGHT_RECOVERY_STAGE_IDS[stage]
+                              / "receipt.json").read_bytes())
+        expected = receipt.get("input_slot_hashes", {}).get("run_manifest")
+        if (not path.is_file() or sha256_file(path) != expected):
+            raise GateError("retained synthetic stage manifest is missing or differs from its receipt")
+        manifests[stage] = json.loads(path.read_bytes())
+    runner, scorer, aggregate = manifests["runner"], manifests["scorer"], manifests["aggregator"]
+    if (runner.get("expected_run_count") != 255 or scorer.get("expected_run_count") != 255
+            or aggregate.get("expected_run_count") != 255
+            or runner.get("runs") != [{key: row[key] for key in ("run_id", "control_id", "method", "seed")}
+                                     | {"training_artifact": next(c["training"]["id"] for c in runner["controls"]
+                                                                     if c["id"] == row["control_id"])}
+                                     for row in bindings]):
+        raise GateError("retained preflight runner does not use the exact training-only 255-run matrix")
+    binding_keys = ("run_id", "control_id", "method", "seed")
+    if any([{key: row.get(key) for key in binding_keys} for row in manifest.get("runs", [])] != bindings
+           for manifest in (scorer, aggregate)):
+        raise GateError("retained synthetic stages disagree about a run identity or dataset association")
+    if any("assessment" in str(key).lower() for key in runner):
+        raise GateError("retained runner manifest exposed synthetic assessment data")
+
+    controls = {row["id"]: row for row in runner["controls"]}
+    score_controls = {row["id"]: row for row in scorer["controls"]}
+    for control_id, control in controls.items():
+        training = control["training"]
+        training_path = Path(training["path"])
+        if not training_path.is_file() or sha256_file(training_path) != training["sha256"]:
+            raise GateError("retained synthetic training fixture is missing or changed")
+        rows = json.loads(training_path.read_bytes()).get("rows")
+        if (not isinstance(rows, list) or len(rows) != 4
+                or [row.get("expected") for row in rows] != [0, 0, 0, 0]):
+            raise GateError("retained synthetic training fixture does not match the recorded defect case")
+        assessment = score_controls.get(control_id, {}).get("assessment", {})
+        assessment_path = Path(assessment.get("path", ""))
+        if not assessment_path.is_file() or sha256_file(assessment_path) != assessment.get("sha256"):
+            raise GateError("retained synthetic assessment fixture is missing or changed")
+        assessment_rows = json.loads(assessment_path.read_bytes()).get("rows")
+        if (not isinstance(assessment_rows, list) or len(assessment_rows) != 3
+                or [row.get("expected") for row in assessment_rows] != [0, 0, 0]):
+            raise GateError("retained assessment fixture does not match the recorded four/three split")
+
+    runner_output = json.loads((directory / "runs" / SYNTHETIC_PREFLIGHT_RECOVERY_STAGE_IDS["runner"]
+                                / "outputs" / "candidate_outputs.json").read_bytes())
+    verifier_output = json.loads((directory / "runs" / SYNTHETIC_PREFLIGHT_RECOVERY_STAGE_IDS["verifier"]
+                                  / "outputs" / "verified_receipts.json").read_bytes())
+    score_output = json.loads((directory / "runs" / SYNTHETIC_PREFLIGHT_RECOVERY_STAGE_IDS["scorer"]
+                               / "outputs" / "scores_output.json").read_bytes())
+    report = json.loads((directory / "runs" / SYNTHETIC_PREFLIGHT_RECOVERY_STAGE_IDS["aggregator"]
+                         / "outputs" / "report_output.json").read_bytes())
+    maps = []
+    for rows in (runner_output, verifier_output, score_output):
+        if (not isinstance(rows, list) or len(rows) != 255
+                or len({row.get("run_id") for row in rows if isinstance(row, dict)}) != 255):
+            raise GateError("retained stage output has missing or duplicate synthetic run identities")
+        maps.append({row["run_id"]: row for row in rows})
+    candidate_by_id, verifier_by_id, score_by_id = maps
+    if set(candidate_by_id) != {row["run_id"] for row in bindings}:
+        raise GateError("retained candidate output identities differ from the frozen synthetic matrix")
+    for binding in bindings:
+        candidate, verification, score = (mapping[binding["run_id"]] for mapping in maps)
+        if any(row.get(key) != binding.get(key) for row in (candidate, verification, score)
+               for key in ("run_id", "control_id", "method", "seed")):
+            raise GateError("retained synthetic stage output binding is incorrect")
+        if (candidate.get("predictions") != [0]
+                or candidate.get("training_artifact") != controls[binding["control_id"]]["training"]["id"]
+                or candidate.get("training_sha256") != controls[binding["control_id"]]["training"]["sha256"]
+                or verification.get("status") != "verified"
+                or verification.get("candidate_sha256") != sha256_bytes(compact_json(candidate))
+                or score.get("assessment_artifact") != score_controls[binding["control_id"]]["assessment"]["id"]
+                or score.get("assessment_sha256") != score_controls[binding["control_id"]]["assessment"]["sha256"]
+                or score.get("exact") is not False or score.get("checked_observations") != 3):
+            raise GateError("retained synthetic evidence does not reproduce the exact known length/score failure")
+    if (not isinstance(report, dict) or report.get("status") != "passed"
+            or report.get("assessment_source") != "synthetic"
+            or report.get("run_count") != 255 or report.get("scored_run_count") != 255
+            or report.get("exact_run_count") != 0
+            or report.get("run_ids") != [row["run_id"] for row in bindings]
+            or report.get("run_bindings") != bindings
+            or sum(row.get("exact") is True for row in score_output) != 0):
+        raise GateError("retained aggregator no longer reproduces the false-positive zero-exact report")
+    return sha256_bytes(canonical_json({
+        "protocol_sha256": protocol_sha, "ledger_head": state["ledger_head"],
+        "stage_receipt_sha256": receipt_hashes,
+        "candidate_output_sha256": sha256_file(directory / "runs" / SYNTHETIC_PREFLIGHT_RECOVERY_STAGE_IDS["runner"]
+                                                / "outputs" / "candidate_outputs.json"),
+        "score_output_sha256": sha256_file(directory / "runs" / SYNTHETIC_PREFLIGHT_RECOVERY_STAGE_IDS["scorer"]
+                                            / "outputs" / "scores_output.json"),
+        "aggregate_output_sha256": sha256_file(directory / "runs" / SYNTHETIC_PREFLIGHT_RECOVERY_STAGE_IDS["aggregator"]
+                                                / "outputs" / "report_output.json"),
+        "reason": "training-vector-length-1-vs-4;assessment-length-3;zero-exact-aggregate-reported-passed",
+    }))
+
+
+def _recovery_resource_fit(successor_config: dict, state: dict) -> None:
+    if (state.get("max_lifetime_cpu_seconds") != SYNTHETIC_PREFLIGHT_RECOVERY_CPU_CEILING
+            or state.get("max_lifetime_wall_seconds") != SYNTHETIC_PREFLIGHT_RECOVERY_WALL_CEILING
+            or successor_config["budget"].get("max_lifetime_cpu_seconds") != SYNTHETIC_PREFLIGHT_RECOVERY_CPU_CEILING
+            or successor_config["budget"].get("max_lifetime_wall_seconds") != SYNTHETIC_PREFLIGHT_RECOVERY_WALL_CEILING
+            or successor_config["budget"].get("max_lifetime_invocations") != SYNTHETIC_PREFLIGHT_RECOVERY_NEW_INVOCATIONS):
+        raise GateError("synthetic recovery may raise only the invocation ceiling from 273 to 277")
+    cpu_reservation = successor_config["planned_cpu_seconds"]
+    wall_reservation = successor_config["planned_wall_seconds"]
+    if (state["invocations_reserved"] + len(successor_config["runs"]) > SYNTHETIC_PREFLIGHT_RECOVERY_NEW_INVOCATIONS
+            or state["cpu_seconds_charged"] + cpu_reservation > SYNTHETIC_PREFLIGHT_RECOVERY_CPU_CEILING
+            or state["wall_seconds_charged"] + wall_reservation > SYNTHETIC_PREFLIGHT_RECOVERY_WALL_CEILING
+            or cpu_reservation > successor_config["limits"]["max_total_cpu_seconds"]
+            or wall_reservation > successor_config["limits"]["max_total_wall_seconds"]):
+        raise GateError("complete remaining benchmark reservations exceed the unchanged cumulative resource ceilings")
+
+
+def _load_completed_synthetic_recovery(predecessor_directory: Path, predecessor: dict,
+                                       predecessor_sha: str, successor: dict, successor_sha: str,
+                                       spec_path: Path, authorization_path: Path,
+                                       review_path: Path, failure_sha: str) -> tuple[dict, dict, dict]:
+    spec, authorization, review = (json.loads(path.read_bytes())
+                                   for path in (spec_path, authorization_path, review_path))
+    spec_sha = sha256_file(spec_path)
+    if (set(spec) != {"schema", "program_id", "correction_id", "predecessor_protocol_sha256",
+                      "predecessor_ledger_head", "successor_protocol_sha256", "replacement_run_ids",
+                      "failure_evidence_sha256", "preserved_science_sha256"}
+            or spec.get("schema") != 1 or spec.get("program_id") != SYNTHETIC_PREFLIGHT_RECOVERY_PROGRAM
+            or spec.get("predecessor_protocol_sha256") != predecessor_sha
+            or spec.get("predecessor_ledger_head") != SYNTHETIC_PREFLIGHT_RECOVERY_LEDGER_HEAD
+            or spec.get("successor_protocol_sha256") != successor_sha
+            or spec.get("failure_evidence_sha256") != failure_sha):
+        raise GateError("completed synthetic recovery specification is not bound to retained failure evidence")
+    correction_id = spec.get("correction_id")
+    if not isinstance(correction_id, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,64}", correction_id):
+        raise GateError("synthetic recovery correction ID is invalid")
+    replacements = spec.get("replacement_run_ids")
+    if not isinstance(replacements, dict):
+        raise GateError("synthetic recovery replacement map is missing")
+    for old in SYNTHETIC_PREFLIGHT_RECOVERY_STAGE_IDS.values():
+        if replacements.get(old) != f"{old}-recovery-{correction_id}":
+            raise GateError("replacement preflight stage IDs are not fresh and deterministically bound")
+    expected = _completed_synthetic_recovery_successor(predecessor, replacements)
+    if successor != expected:
+        raise GateError("corrected protocol changes protected benchmark science or exceeds the minimal recovery")
+    preserved = copy.deepcopy(predecessor)
+    preserved["program_budget"]["max_lifetime_invocations"] = SYNTHETIC_PREFLIGHT_RECOVERY_NEW_INVOCATIONS
+    if spec.get("preserved_science_sha256") != sha256_bytes(canonical_json(preserved)):
+        raise GateError("synthetic recovery scientific-plan digest does not match the exact successor projection")
+    if (not isinstance(authorization, dict)
+            or authorization != {
+                "schema": 1, "authorization_id": "completed-synthetic-preflight-recovery-r1",
+                "authorized": True, "program_id": spec["program_id"],
+                "predecessor_protocol_sha256": predecessor_sha,
+                "predecessor_ledger_head": spec["predecessor_ledger_head"],
+                "successor_protocol_sha256": successor_sha,
+                "correction_spec_sha256": spec_sha,
+                "prior_invocation_ceiling": 273, "new_invocation_ceiling": 277,
+                "cpu_ceiling_seconds": 18000, "wall_ceiling_seconds": 25200,
+                "max_recoveries": 1,
+            }):
+        raise GateError("explicit one-shot authorization does not match the user-approved invocation amendment")
+    review_log = Path(review.get("review_log_path", "")) if isinstance(review, dict) else Path()
+    if (not isinstance(review, dict) or review.get("decision") != "ready"
+            or review.get("inspected") is not True
+            or review.get("candidate_protocol_sha256") != successor_sha
+            or review.get("correction_spec_sha256") != spec_sha
+            or not isinstance(review.get("review_log_sha256"), str)
+            or not review_log.is_file() or sha256_file(review_log) != review.get("review_log_sha256")
+            or not isinstance(review.get("commands"), list) or not review["commands"]
+            or any(item.get("exit_code") != 0 for item in review["commands"])):
+        raise GateError("independent review does not qualify the exact recovery protocol and test evidence")
+    _require_sha256(review["review_log_sha256"], "synthetic recovery review log SHA256")
+    return spec, authorization, review
+
+
+def _write_completed_synthetic_recovery_package(destination: Path, predecessor_directory: Path,
+                                                successor: dict, digest: str, event: dict) -> None:
+    if destination.exists():
+        try:
+            current, current_sha = _read_frozen_program_unchecked(destination)
+            saved = json.loads((destination / "SUCCESSOR.json").read_bytes())
+        except (OSError, json.JSONDecodeError, GateError) as error:
+            raise GateError("recovery destination contains incomplete immutable evidence") from error
+        if current_sha != digest or current != successor or saved != event:
+            raise GateError("recovery destination already contains a different immutable package")
+        return
+    inputs = predecessor_directory / "inputs"
+    if not inputs.is_dir() or any(path.is_symlink() or not path.is_file() for path in inputs.rglob("*")):
+        raise GateError("predecessor controller inputs are missing or ambiguous")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    staging = Path(tempfile.mkdtemp(prefix=f".{destination.name}.staging-", dir=destination.parent))
+    try:
+        write_exclusive(staging / "program.json", canonical_json(successor))
+        write_exclusive(staging / "PROGRAM.sha256", f"{digest}  program.json\n".encode("ascii"))
+        write_exclusive(staging / "SUCCESSOR.json", canonical_json(event))
+        copied_inputs = staging / "inputs"
+        copied_inputs.mkdir()
+        for source in sorted(inputs.rglob("*")):
+            if source.is_file():
+                relative = source.relative_to(inputs)
+                target = copied_inputs / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                write_exclusive(target, source.read_bytes())
+        _fsync_directory(copied_inputs)
+        _fsync_directory(staging)
+        os.rename(staging, destination)
+        _fsync_directory(destination.parent)
+    except BaseException:
+        if staging.exists():
+            for path in sorted(staging.rglob("*"), reverse=True):
+                if path.is_file():
+                    path.unlink()
+                elif path.is_dir():
+                    path.rmdir()
+            staging.rmdir()
+        raise
+
+
+def recover_completed_synthetic_preflight(predecessor_directory: Path, source: Path,
+                                          destination: Path, recovery_spec_path: Path,
+                                          authorization_path: Path, review_path: Path,
+                                          ledger_snapshot: Path | None = None) -> str:
+    """Append one reviewed successor after this exact completed-but-invalid preflight."""
+    predecessor, predecessor_sha = _read_frozen_program_unchecked(predecessor_directory)
+    if (predecessor_sha != SYNTHETIC_PREFLIGHT_RECOVERY_PREDECESSOR
+            or predecessor.get("program_budget", {}).get("program_id") != SYNTHETIC_PREFLIGHT_RECOVERY_PROGRAM):
+        raise GateError("synthetic preflight recovery is restricted to the exact retained benchmark predecessor")
+    successor = json.loads(source.read_bytes())
+    successor_sha = sha256_bytes(canonical_json(successor))
+    ledger = Path(predecessor["program_budget"]["ledger_dir"]).resolve()
+    read_lock = None
+    if ledger_snapshot is not None:
+        snapshot = ledger_snapshot.resolve()
+        if snapshot == ledger or not snapshot.is_dir():
+            raise GateError("disposable ledger snapshot must be separate from the canonical ledger")
+        with (ledger / "process-budget.lock").open("rb") as read_lock:
+            fcntl.flock(read_lock, fcntl.LOCK_SH)
+            canonical_events = ledger / "process-events.jsonl"
+            snapshot_events = snapshot / "process-events.jsonl"
+            if not canonical_events.is_file() or not snapshot_events.is_file():
+                raise GateError("disposable ledger snapshot is missing its predecessor event chain")
+            canonical_record, snapshot_record = ledger / "protocol-successor.json", snapshot / "protocol-successor.json"
+            if not snapshot_record.exists():
+                for name in ("process-events.jsonl", "process-budget.json", "process-budget.lock"):
+                    left, right = ledger / name, snapshot / name
+                    if not left.is_file() or not right.is_file() or sha256_file(left) != sha256_file(right):
+                        raise GateError("disposable ledger snapshot differs from the canonical predecessor")
+                if canonical_record.exists():
+                    raise GateError("canonical ledger already has a successor; disposable replay is stale")
+            else:
+                base_lines = canonical_events.read_bytes().splitlines()
+                snapshot_lines = snapshot_events.read_bytes().splitlines()
+                if (canonical_record.exists() or len(snapshot_lines) < len(base_lines)
+                        or snapshot_lines[:len(base_lines)] != base_lines):
+                    raise GateError("disposable recovery ledger does not preserve the exact canonical predecessor prefix")
+        ledger = snapshot
+    destination = destination.resolve()
+    with (ledger / "process-budget.lock").open("rb" if ledger_snapshot else "a+b") as lock:
+        # Disposable qualification is still mutable: serialize concurrent
+        # recovery attempts against the snapshot just as against the live log.
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        state = json.loads((ledger / "process-budget.json").read_bytes())
+        raw_events = [json.loads(line) for line in (ledger / "process-events.jsonl").read_bytes().splitlines()]
+        events = _read_process_ledger_events(ledger)
+        record_path = ledger / "protocol-successor.json"
+        if record_path.exists():
+            existing = json.loads(record_path.read_bytes())
+            if (existing.get("event") != "completed_synthetic_preflight_recovery_authorized"
+                    or existing.get("successor_protocol_sha256") != successor_sha
+                    or Path(existing.get("successor_program_dir", "")).resolve() != destination
+                    or existing.get("recovery_spec_sha256") != sha256_file(recovery_spec_path)
+                    or existing.get("authorization_sha256") != sha256_file(authorization_path)
+                    or existing.get("review_decision_sha256") != sha256_file(review_path)):
+                raise GateError("the ledger already contains a different one-shot synthetic recovery")
+            prefix_events = events[:9]
+            prefix_state = dict(state)
+            prefix_state.update(frozen_protocol_sha256=predecessor_sha,
+                                max_lifetime_invocations=SYNTHETIC_PREFLIGHT_RECOVERY_OLD_INVOCATIONS,
+                                event_count=9, ledger_head=SYNTHETIC_PREFLIGHT_RECOVERY_LEDGER_HEAD,
+                                invocations_reserved=4, pending=None,
+                                qualification_status="preflight_pending",
+                                cpu_seconds_charged=sum(float(row["charged_cpu_seconds"]) for row in prefix_events
+                                                        if row.get("event") == "completed"),
+                                wall_seconds_charged=sum(float(row["charged_wall_seconds"]) for row in prefix_events
+                                                         if row.get("event") == "completed"))
+            _verify_process_ledger(ledger, prefix_state, predecessor_sha, events_override=prefix_events)
+            failure_sha = _verify_completed_synthetic_preflight_failure(
+                predecessor_directory, predecessor, prefix_state, prefix_events, predecessor_sha)
+            successor_config = _validate_bounded_program(successor)
+            successor_config["ledger_dir"] = ledger
+            _recovery_resource_fit(successor_config, prefix_state)
+            spec, _, _ = _load_completed_synthetic_recovery(
+                predecessor_directory, predecessor, predecessor_sha, successor, successor_sha,
+                recovery_spec_path, authorization_path, review_path, failure_sha)
+            _check_completed_synthetic_recovery_package(destination, successor, successor_sha, existing,
+                                                       predecessor_directory, recovery_spec_path,
+                                                       authorization_path, review_path, events)
+            if (state.get("frozen_protocol_sha256") == predecessor_sha
+                    and state.get("event_count") == existing.get("event_index")
+                    and state.get("ledger_head") == existing.get("previous_hash")):
+                state.update(frozen_protocol_sha256=successor_sha,
+                             max_lifetime_invocations=SYNTHETIC_PREFLIGHT_RECOVERY_NEW_INVOCATIONS,
+                             event_count=len(events), ledger_head=events[-1]["event_sha256"])
+                _replace_process_budget(ledger, state)
+            elif not (state.get("frozen_protocol_sha256") == successor_sha
+                      and state.get("max_lifetime_invocations") == SYNTHETIC_PREFLIGHT_RECOVERY_NEW_INVOCATIONS
+                      and state.get("event_count") == len(events)
+                      and state.get("ledger_head") == events[-1]["event_sha256"]):
+                raise GateError("synthetic recovery restart found an inconsistent ledger cache")
+            _verify_process_ledger(ledger, state, successor_sha)
+            return successor_sha
+        if state.get("frozen_protocol_sha256") != predecessor_sha:
+            raise GateError("synthetic recovery predecessor is inactive or its ledger cache is stale")
+        _verify_process_ledger(ledger, state, predecessor_sha, events_override=events)
+        if (state.get("ledger_head") != SYNTHETIC_PREFLIGHT_RECOVERY_LEDGER_HEAD
+                or events[-1].get("event_sha256") != SYNTHETIC_PREFLIGHT_RECOVERY_LEDGER_HEAD):
+            raise GateError("synthetic recovery predecessor ledger head changed")
+        failure_sha = _verify_completed_synthetic_preflight_failure(
+            predecessor_directory, predecessor, state, events, predecessor_sha)
+        successor_config = _validate_bounded_program(successor)
+        if successor_config["ledger_dir"] != Path(predecessor["program_budget"]["ledger_dir"]).resolve():
+            raise GateError("corrected synthetic protocol must preserve the canonical benchmark ledger")
+        successor_config["ledger_dir"] = ledger
+        _recovery_resource_fit(successor_config, state)
+        spec, authorization, review = _load_completed_synthetic_recovery(
+            predecessor_directory, predecessor, predecessor_sha, successor, successor_sha,
+            recovery_spec_path, authorization_path, review_path, failure_sha)
+        if record_path.exists() or _active_protocol_sha256(events) != predecessor_sha:
+            raise GateError("synthetic recovery was already used or predecessor is not active")
+        spec_sha, auth_sha, review_sha = map(sha256_file,
+                                             (recovery_spec_path, authorization_path, review_path))
+        event = {
+            "schema": 1, "event": "completed_synthetic_preflight_recovery_authorized",
+            "program_id": SYNTHETIC_PREFLIGHT_RECOVERY_PROGRAM,
+            "predecessor_protocol_sha256": predecessor_sha,
+            "successor_protocol_sha256": successor_sha,
+            "predecessor_program_dir": str(predecessor_directory.resolve()),
+            "successor_program_dir": str(destination),
+            "predecessor_ledger_head": state["ledger_head"],
+            "event_index": len(raw_events), "recovery_attempt": 1,
+            "recovery_id": spec["correction_id"], "failure_evidence_sha256": failure_sha,
+            "recovery_spec_path": str(recovery_spec_path.resolve()), "recovery_spec_sha256": spec_sha,
+            "authorization_path": str(authorization_path.resolve()), "authorization_sha256": auth_sha,
+            "review_decision_path": str(review_path.resolve()), "review_decision_sha256": review_sha,
+            "prior_invocation_ceiling": SYNTHETIC_PREFLIGHT_RECOVERY_OLD_INVOCATIONS,
+            "new_invocation_ceiling": SYNTHETIC_PREFLIGHT_RECOVERY_NEW_INVOCATIONS,
+            "cpu_ceiling_seconds": SYNTHETIC_PREFLIGHT_RECOVERY_CPU_CEILING,
+            "wall_ceiling_seconds": SYNTHETIC_PREFLIGHT_RECOVERY_WALL_CEILING,
+            "allocation_sha256": sha256_bytes(canonical_json({
+                "prior_invocation_ceiling": SYNTHETIC_PREFLIGHT_RECOVERY_OLD_INVOCATIONS,
+                "new_invocation_ceiling": SYNTHETIC_PREFLIGHT_RECOVERY_NEW_INVOCATIONS,
+                "cpu_ceiling_seconds": SYNTHETIC_PREFLIGHT_RECOVERY_CPU_CEILING,
+                "wall_ceiling_seconds": SYNTHETIC_PREFLIGHT_RECOVERY_WALL_CEILING})),
+            "previous_hash": state["ledger_head"],
+        }
+        event["event_sha256"] = sha256_bytes(compact_json(event))
+        _write_completed_synthetic_recovery_package(destination, predecessor_directory, successor,
+                                                    successor_sha, event)
+        _atomic_write_successor_record(record_path, event)
+        state.update(frozen_protocol_sha256=successor_sha,
+                     max_lifetime_invocations=SYNTHETIC_PREFLIGHT_RECOVERY_NEW_INVOCATIONS,
+                     event_count=state["event_count"] + 1, ledger_head=event["event_sha256"])
+        _replace_process_budget(ledger, state)
+        _verify_process_ledger(ledger, state, successor_sha)
+        return successor_sha
+
+
+def _check_completed_synthetic_recovery_package(directory: Path, protocol: dict, digest: str,
+                                                event: dict, predecessor_directory: Path,
+                                                spec_path: Path, authorization_path: Path,
+                                                review_path: Path, events: list[dict]) -> None:
+    saved, saved_digest = _read_frozen_program_unchecked(directory)
+    saved_event = json.loads((directory / "SUCCESSOR.json").read_bytes())
+    if saved != protocol or saved_digest != digest or saved_event != event:
+        raise GateError("completed synthetic recovery package differs from the immutable ledger event")
+    for path, expected, field in ((spec_path, event.get("recovery_spec_sha256"), "recovery spec"),
+                                  (authorization_path, event.get("authorization_sha256"), "authorization"),
+                                  (review_path, event.get("review_decision_sha256"), "review")):
+        if not path.is_file() or sha256_file(path) != expected:
+            raise GateError(f"completed synthetic recovery {field} evidence is missing or changed")
+    if (event.get("predecessor_program_dir") != str(predecessor_directory.resolve())
+            or event.get("predecessor_protocol_sha256") != SYNTHETIC_PREFLIGHT_RECOVERY_PREDECESSOR
+            or event.get("predecessor_ledger_head") != SYNTHETIC_PREFLIGHT_RECOVERY_LEDGER_HEAD
+            or event.get("program_id") != SYNTHETIC_PREFLIGHT_RECOVERY_PROGRAM
+            or event.get("recovery_attempt") != 1
+            or event.get("new_invocation_ceiling") != SYNTHETIC_PREFLIGHT_RECOVERY_NEW_INVOCATIONS):
+        raise GateError("completed synthetic recovery event identity is invalid")
+    _require_sha256(event.get("failure_evidence_sha256"), "synthetic recovery failure-evidence SHA256")
+
+
+def _reconcile_completed_synthetic_recovery(directory: Path, config: dict, digest: str,
+                                            event: dict) -> None:
+    ledger = config["ledger_dir"]
+    lock_fd = os.open(ledger / "process-budget.lock", os.O_CREAT | os.O_RDWR, 0o600)
+    with os.fdopen(lock_fd, "r+b") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        state_path = ledger / "process-budget.json"
+        state = json.loads(state_path.read_bytes())
+        events = _read_process_ledger_events(ledger)
+        if (not events or events[9] != event
+                or event.get("successor_protocol_sha256") != digest
+                or Path(event.get("successor_program_dir", "")).resolve() != directory.resolve()):
+            raise GateError("synthetic recovery successor is not the unique active ledger package")
+        predecessor_dir = Path(event.get("predecessor_program_dir", "")).resolve()
+        predecessor, predecessor_sha = _read_frozen_program_unchecked(predecessor_dir)
+        if predecessor_sha != SYNTHETIC_PREFLIGHT_RECOVERY_PREDECESSOR:
+            raise GateError("synthetic recovery predecessor protocol evidence changed")
+        predecessor_state = dict(state)
+        predecessor_state.update(
+            frozen_protocol_sha256=predecessor_sha,
+            max_lifetime_invocations=SYNTHETIC_PREFLIGHT_RECOVERY_OLD_INVOCATIONS,
+            event_count=9, ledger_head=SYNTHETIC_PREFLIGHT_RECOVERY_LEDGER_HEAD,
+            invocations_reserved=4, pending=None, qualification_status="preflight_pending")
+        predecessor_events = events[:9]
+        predecessor_state["cpu_seconds_charged"] = sum(
+            float(row["charged_cpu_seconds"]) for row in predecessor_events if row.get("event") == "completed")
+        predecessor_state["wall_seconds_charged"] = sum(
+            float(row["charged_wall_seconds"]) for row in predecessor_events if row.get("event") == "completed")
+        _verify_process_ledger(ledger, predecessor_state, predecessor_sha,
+                               events_override=predecessor_events)
+        failure_sha = _verify_completed_synthetic_preflight_failure(
+            predecessor_dir, predecessor, predecessor_state, predecessor_events, predecessor_sha)
+        if failure_sha != event.get("failure_evidence_sha256"):
+            raise GateError("synthetic recovery failure evidence no longer reproduces")
+        spec_path = Path(event.get("recovery_spec_path", ""))
+        authorization_path = Path(event.get("authorization_path", ""))
+        review_path = Path(event.get("review_decision_path", ""))
+        spec, _, _ = _load_completed_synthetic_recovery(
+            predecessor_dir, predecessor, predecessor_sha, config["protocol"], digest,
+            spec_path, authorization_path, review_path, failure_sha)
+        if (spec.get("correction_id") != event.get("recovery_id")
+                or event.get("recovery_spec_sha256") != sha256_file(spec_path)
+                or event.get("authorization_sha256") != sha256_file(authorization_path)
+                or event.get("review_decision_sha256") != sha256_file(review_path)):
+            raise GateError("synthetic recovery review and authorization do not bind the active package")
+        _check_completed_synthetic_recovery_package(
+            directory, config["protocol"], digest, event, predecessor_dir,
+            spec_path, authorization_path, review_path, events)
+        if (state.get("frozen_protocol_sha256") != digest
+                or state.get("max_lifetime_invocations") != SYNTHETIC_PREFLIGHT_RECOVERY_NEW_INVOCATIONS
+                or state.get("event_count") != len(events)
+                or state.get("ledger_head") != events[-1]["event_sha256"]):
+            raise GateError("synthetic recovery successor state cache is inconsistent")
+        _verify_process_ledger(ledger, state, digest)
+        fcntl.flock(lock, fcntl.LOCK_UN)
+
+
 def _check_smoke_correction_package(directory: Path, config: dict, digest: str,
                                     event: dict, events: list[dict]) -> None:
     try:
@@ -4648,6 +5313,13 @@ def _reconcile_smoke_correction_active(directory: Path, config: dict, digest: st
 def read_frozen_program(directory: Path, *, allow_legacy_predecessor: bool = False,
                         require_active: bool = True) -> tuple[dict, dict, str]:
     protocol, digest = _read_frozen_program_unchecked(directory)
+    if require_active and digest == SYNTHETIC_PREFLIGHT_RECOVERY_PREDECESSOR:
+        ledger = Path(protocol.get("program_budget", {}).get("ledger_dir", ""))
+        successor_record = ledger / "protocol-successor.json"
+        if successor_record.is_file():
+            record = json.loads(successor_record.read_bytes())
+            if record.get("event") == "completed_synthetic_preflight_recovery_authorized":
+                raise GateError("synthetic preflight predecessor is inactive after its one-shot recovery")
     config = _validate_bounded_program(protocol, allow_legacy_predecessor=allow_legacy_predecessor)
     if require_active:
         _reconcile_active_protocol(directory, config, digest)
@@ -4665,6 +5337,22 @@ def resolve_active_successor_program(directory: Path) -> Path:
     """
     predecessor_dir = directory.resolve()
     predecessor_protocol, predecessor_sha = _read_frozen_program_unchecked(predecessor_dir)
+    if predecessor_sha == SYNTHETIC_PREFLIGHT_RECOVERY_PREDECESSOR:
+        ledger = Path(predecessor_protocol["program_budget"]["ledger_dir"]).resolve()
+        events = _read_process_ledger_events(ledger)
+        if _active_protocol_sha256(events) != predecessor_sha:
+            recovery = next((event for event in events if event.get("event") ==
+                             "completed_synthetic_preflight_recovery_authorized"), None)
+            if (recovery is None or recovery.get("predecessor_program_dir") != str(predecessor_dir)
+                    or recovery.get("program_id") != SYNTHETIC_PREFLIGHT_RECOVERY_PROGRAM):
+                raise GateError("completed synthetic recovery predecessor has no valid active successor")
+            successor_dir = Path(recovery["successor_program_dir"]).resolve()
+            successor_protocol, successor_config, successor_sha = read_frozen_program(successor_dir)
+            if (successor_sha != recovery.get("successor_protocol_sha256")
+                    or successor_config["ledger_dir"] != ledger
+                    or successor_config["program_id"] != SYNTHETIC_PREFLIGHT_RECOVERY_PROGRAM):
+                raise GateError("active completed-synthetic recovery successor identity is invalid")
+            return successor_dir
     predecessor_config = _validate_bounded_program(
         predecessor_protocol, allow_legacy_predecessor=True)
     ledger = predecessor_config["ledger_dir"]
@@ -4679,7 +5367,8 @@ def resolve_active_successor_program(directory: Path) -> Path:
 
     successors = [event for event in events
                   if event.get("event") in {"protocol_successor_authorized",
-                                             "post_smoke_correction_authorized"}]
+                                             "post_smoke_correction_authorized",
+                                             "completed_synthetic_preflight_recovery_authorized"}]
     if len(successors) != 1:
         raise GateError("protocol anchor is inactive and has no unique authenticated successor")
     successor = successors[0]
@@ -4691,6 +5380,12 @@ def resolve_active_successor_program(directory: Path) -> Path:
 
     successor_dir = Path(successor.get("successor_program_dir", "")).resolve()
     successor_protocol, successor_config, successor_sha = read_frozen_program(successor_dir)
+    if successor.get("event") == "completed_synthetic_preflight_recovery_authorized":
+        if (successor_sha != active_sha
+                or successor_config["ledger_dir"] != ledger
+                or successor_config["program_id"] != predecessor_config["program_id"]):
+            raise GateError("active completed-synthetic recovery successor identity is invalid")
+        return successor_dir
     if successor.get("event") == "post_smoke_correction_authorized":
         if (successor_sha != active_sha
                 or successor_config["ledger_dir"] != ledger
@@ -5351,8 +6046,12 @@ def run_program(directory: Path, run_id: str) -> dict:
         return receipt
 
 
-def verify_program(directory: Path) -> dict:
-    protocol, config, protocol_sha = read_frozen_program(directory)
+def verify_program(directory: Path, *, _already_locked: bool = False) -> dict:
+    # Qualification rechecks receipts while holding the ledger lock. Skip the
+    # active-protocol reconciliation there: it would acquire the same flock
+    # through a second file description and deadlock. The caller has already
+    # authenticated the active protocol and holds the lock through append.
+    protocol, config, protocol_sha = read_frozen_program(directory, require_active=not _already_locked)
     state = json.loads((config["ledger_dir"] / "process-budget.json").read_text())
     events = _verify_process_ledger(config["ledger_dir"], state, protocol_sha, config.get("continuation_plan"))
     relevant = [e for e in events if e.get("protocol_sha256") == protocol_sha and e.get("event") == "completed"]
@@ -5677,7 +6376,7 @@ def qualify_program(directory: Path) -> dict:
             raise GateError("preflight aggregator output does not match the independently checked synthetic results")
         # Recheck every receipt and referenced stage artifact immediately before
         # appending the one-shot event; do not bless a stale earlier read.
-        verify_program(directory)
+        verify_program(directory, _already_locked=True)
         evidence_sha256 = sha256_bytes(canonical_json({
             "protocol_sha256": protocol_sha,
             "stage_receipt_sha256": {name: sha256_file(Path(completed[run_id]["receipt_path"]))
@@ -7745,6 +8444,17 @@ def main(argv: list[str] | None = None) -> int:
                                   help="validate the exact correction and resource envelope without writing")
     smoke_correction.add_argument("--ledger-snapshot", type=Path,
                                   help="separate byte-identical ledger copy required by --dry-run")
+    synthetic_recovery = commands.add_parser(
+        "recover-completed-synthetic-preflight",
+        help="append one correction after the exact completed but invalid synthetic benchmark preflight")
+    synthetic_recovery.add_argument("--predecessor-dir", type=Path, required=True)
+    synthetic_recovery.add_argument("--protocol", type=Path, required=True)
+    synthetic_recovery.add_argument("--destination", type=Path, required=True)
+    synthetic_recovery.add_argument("--recovery-spec", type=Path, required=True)
+    synthetic_recovery.add_argument("--authorization", type=Path, required=True)
+    synthetic_recovery.add_argument("--review-decision", type=Path, required=True)
+    synthetic_recovery.add_argument("--ledger-snapshot", type=Path,
+                                    help="byte-identical disposable ledger for isolated replay only")
     for operation in ("plan-charged-program", "admit-charged-program"):
         charged = commands.add_parser(operation, help="validate or admit the missed-law charged continuation")
         charged.add_argument("--predecessor-dir", type=Path, required=True)
@@ -7787,6 +8497,11 @@ def main(argv: list[str] | None = None) -> int:
                 args.predecessor_dir, args.protocol, args.destination,
                 args.correction_spec, args.authorization, args.review_decision,
                 args.dry_run, args.ledger_snapshot)
+            print(digest)
+        elif args.command == "recover-completed-synthetic-preflight":
+            digest = recover_completed_synthetic_preflight(
+                args.predecessor_dir, args.protocol, args.destination, args.recovery_spec,
+                args.authorization, args.review_decision, args.ledger_snapshot)
             print(digest)
         elif args.command in {"plan-charged-program", "admit-charged-program"}:
             print(charged_program_protocol(args.predecessor_dir, args.adapter,

@@ -119,13 +119,33 @@ invocation arithmetic, subject to the unresolved 512 MiB address-space gate.
 
 The canonical `/tmp/dry-recovery-check` package and its persistent
 `activated-recovery-r1-snapshot` are byte-identical for the protocol digest,
-program and successor record. The process ledger remains unchanged at 9
-reservations, 29.462596 CPU seconds and 31.128899 elapsed seconds, with no
-pending reservation. Its exact continuation still points at
-`/tmp/dry-recovery-check`; the immutable persistent snapshot is preserved at
-`Genetik-data/research-runs/competitive-benchmark-post-pr133-20261219/activated-recovery-r1-snapshot/`.
-No canonical recovery, activation, campaign reservation or assessment access
-occurred.
+program and successor record. The successor remains bound to protocol digest
+`85c976c33c7f73da77fcbeb7248ad9cf6f2702187fb8c2458bc39bd9d1db4005`; the
+canonical process ledger head is
+`153cd3ab79f5b120354a7dc883c8294e8c5167f1d57370f8569ad05ba37a62d0`.
+The process ledger remains unchanged at 9 reservations, 29.462596 CPU seconds
+and 31.128899 elapsed seconds, with no pending reservation. It has no active
+monotonic deadline (`overall_start_monotonic_ns` is unset).
+
+The live ledger capacity is still 277, leaving 268 invocations after the nine
+prior reservations. The unchanged matrix needs 273 future invocations, so the
+exact continuation requires the already-authorized one-shot append-only
+capacity extension from 277 to 282; that extension has not been applied. The
+prospective deadline must be opened only by the approved continuation after
+its storage and protocol identities are fixed; there is no prior active
+deadline to reset.
+
+The durable snapshot is byte-identical but the approved successor still
+points to `/tmp/dry-recovery-check`. The execution gate has no general
+package-path reconciliation transition for this active state. A narrowly
+reviewed append-only successor must bind the persistent snapshot under
+`Genetik-data/research-runs/competitive-benchmark-post-pr133-20261219/`, all
+current receipt/output evidence, the exact ledger head, unchanged nine
+charges, and the revised protocol digest. Do not edit the live package or
+ledger to make that relocation.
+
+No canonical recovery, capacity extension, activation, campaign reservation
+or assessment access occurred.
 
 This is not yet execution-ready: the live gate requires the exact 512 MiB
 address-space cap and the actual PySR qualification proves it insufficient.

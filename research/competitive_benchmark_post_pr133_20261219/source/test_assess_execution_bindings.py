@@ -93,6 +93,24 @@ class ExecutionBindings(unittest.TestCase):
         self.assertEqual(self.verify(candidate)["verification_status"],
                          "execution_binding_failure")
 
+    def test_outer_timeout_without_candidate_is_scored_as_search_timeout(self):
+        self.verify(status="timed_out")
+        candidate_path = self.root / "candidates" / "r-A" / "candidate.json"
+        candidate_path.unlink()
+        output_path = self.root / "protocol" / "runs" / "r-A" / "outputs.json"
+        output_path.unlink()
+        receipt_path = self.root / "protocol" / "runs" / "r-A" / "receipt.json"
+        receipt = json.loads(receipt_path.read_text())
+        receipt["output_slots"] = {}
+        write(receipt_path, receipt)
+        output = self.root / "outer-timeout.jsonl"
+        assess.verify({"matrix_path": str(self.root / "matrix.json"),
+            "candidate_root": str(self.root / "candidates"),
+            "protocol_root": str(self.root / "protocol"), "output_path": str(output)})
+        row = json.loads(output.read_text().splitlines()[0])
+        self.assertEqual(row["execution_integrity_status"], "verified_timeout_without_export")
+        self.assertEqual(row["verification_status"], "search_timeout")
+
     def test_receipt_candidate_hash_mismatch_is_not_mathematical_failure(self):
         self.verify()
         candidate_path = self.root / "candidates" / "r-A" / "candidate.json"

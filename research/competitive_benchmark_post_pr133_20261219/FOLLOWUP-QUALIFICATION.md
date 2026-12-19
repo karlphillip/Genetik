@@ -61,8 +61,10 @@ with nested adapter deadlines 36, 83 and 198 seconds respectively.
 
 The frozen 512 MiB `RLIMIT_AS` was tested first and fails PySR before search:
 Julia cannot map `lib/julia/sys.so`. PySR succeeds under the same bounded
-executor with a 4 GiB address-space cap. This demonstrates that 512 MiB is
-incompatible with the pinned Python/Julia runtime. The outer coordinator's
+executor with a 4 GiB address-space cap and the qualified 8-second supervisor
+CPU allowance; 4 GiB with the lower 3-second supervisor allowance still
+fails. This demonstrates that 512 MiB is incompatible with the pinned
+Python/Julia runtime. The outer coordinator's
 effective ceiling is also hard-coded to 512 MiB in
 `scripts/scientific_pipeline_preflight.py`; a protocol alone cannot raise it.
 The 4 GiB qualification is diagnostic evidence, not authority to change the

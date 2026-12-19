@@ -116,6 +116,16 @@ def verify(c: dict) -> int:
             row["execution_integrity_status"] = "training_artifact_hash_mismatch"
             rows.append(row)
             continue
+        if not candidate_path.is_file() and row["execution_status"] == "timed_out":
+            if row["execution_integrity_status"] == "verified_timeout_without_export":
+                row["verification_status"] = "search_timeout"
+            else:
+                row["verification_status"] = (
+                    "artifact_integrity_failure"
+                    if "integrity" in row["execution_integrity_status"]
+                    else "execution_binding_failure")
+            rows.append(row)
+            continue
         claims = {"run_id": rec.get("run_id"), "task": rec.get("task"),
                   "framework": rec.get("framework"), "seed": rec.get("seed")}
         config_claims = [rec[key] for key in ("configuration", "config") if rec.get(key) is not None]
@@ -132,10 +142,6 @@ def verify(c: dict) -> int:
             row["verification_status"] = ("artifact_integrity_failure"
                 if "integrity" in row["execution_integrity_status"] else "execution_binding_failure")
             row["expression"] = None
-            rows.append(row)
-            continue
-        if not candidate_path.is_file() and receipt_path.is_file() and row["execution_status"] == "timed_out":
-            row["verification_status"] = "search_timeout"
             rows.append(row)
             continue
         if expression:

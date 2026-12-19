@@ -73,6 +73,9 @@ and the required strict floating-point options. Newer C++ standards are allowed.
   rows bind `x0` to the first input column. Optional constant fitting, a 256 actual
   loss-call budget and four-generation ceiling bound the search. It reports the
   stopping outcome and any best expression found; exact discovery is not guaranteed.
+- [Optional constructive initializer](docs/quickstarts/constructive_initializer.md):
+  deterministically configured, training-ranked feature construction that fills
+  a bounded number of initial slots while ordinary random initialization remains available.
 
 ## Optional capabilities
 

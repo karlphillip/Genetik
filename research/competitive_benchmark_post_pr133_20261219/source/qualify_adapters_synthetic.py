@@ -17,9 +17,15 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+import os
 
 HERE = Path(__file__).resolve().parent
 PIPELINE = HERE / "pipeline_stage.py"
+REPO = HERE.parents[2]
+BOUNDED_RECORDS: list[dict] = []
+BOUNDED_LIMITS: dict | None = None
+BOUNDED_MEMORY_BYTES = 512 * 1024 * 1024
+BOUNDED_SUPERVISOR_CPU_SECONDS = 3
 
 
 def sha(path: Path) -> str:
@@ -31,10 +37,10 @@ def write_json(path: Path, value) -> None:
     path.write_text(json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n")
 
 
-def synthetic_rows(family: str, dimensions: int, offset: float):
+def synthetic_rows(family: str, dimensions: int, offset: float, count: int = 24):
     rows = []
-    for i in range(24):
-        z = (i + offset) / 12.0 - 1.0
+    for i in range(count):
+        z = 2.0 * (i + offset) / max(1, count - 1) - 1.0
         x = [z] + [((i * (j * 7 + 11) + 3 * j) % 23) / 11.0 - 1.0
                    for j in range(1, dimensions)]
         if family == "historical":
@@ -56,52 +62,114 @@ def write_csv(path: Path, dimensions: int, rows) -> None:
             w.writerow([*(format(v, ".17g") for v in x), format(y, ".17g")])
 
 
-def stage(name: str, manifest: Path, output: Path, extra=()) -> None:
+def stage(name: str, manifest: Path, output: Path, extra=(), *, allow_failure=False) -> dict | None:
     cmd = [sys.executable, str(PIPELINE), name, "--manifest", str(manifest),
            *extra, "--output", str(output)]
-    result = subprocess.run(cmd, check=False, stdout=subprocess.PIPE,
-                            stderr=subprocess.PIPE, text=True, timeout=600,
-                            env={**os.environ, "PYTHONNOUSERSITE": "1"})
-    if result.returncode:
-        raise RuntimeError(f"production {name} stage failed ({result.returncode}): "
-                           f"{result.stderr[-2000:]} {result.stdout[-2000:]}")
+    environment = {**os.environ, "PYTHONNOUSERSITE": "1"}
+    if BOUNDED_LIMITS is None:
+        result = subprocess.run(cmd, check=False, stdout=subprocess.PIPE,
+                                stderr=subprocess.PIPE, text=True, timeout=600, env=environment)
+        if result.returncode:
+            if allow_failure:
+                return {"status": "nonzero_exit", "returncode": result.returncode,
+                        "stderr": result.stderr, "stdout": result.stdout}
+            raise RuntimeError(f"production {name} stage failed ({result.returncode}): "
+                               f"{result.stderr[-2000:]} {result.stdout[-2000:]}")
+        return {"status": "completed", "returncode": result.returncode}
+    sys.path.insert(0, str(REPO / "scripts"))
+    from bounded_process import run_bounded_process
+    allowed = sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else []
+    if not allowed:
+        raise RuntimeError("bounded synthetic qualification requires observable CPU affinity")
+    bounded_argv = ["/usr/bin/taskset", "-c", str(allowed[0]), *cmd]
+    limits = {"max_address_space_bytes": BOUNDED_MEMORY_BYTES,
+              "max_cpu_seconds": BOUNDED_LIMITS[0], "max_wall_seconds": BOUNDED_LIMITS[1],
+              "max_output_bytes": 16 * 1024 * 1024, "max_stdin_bytes": 65536,
+              "max_file_bytes": 1024 * 1024 * 1024,
+              "supervisor_cpu_seconds": BOUNDED_SUPERVISOR_CPU_SECONDS}
+    result = run_bounded_process(bounded_argv, b"", environment, REPO, limits)
+    record = {key: result.get(key) for key in (
+        "status", "returncode", "cpu_seconds", "target_cpu_seconds", "supervisor_cpu_seconds",
+        "wall_seconds", "target_wall_seconds", "supervisor_wall_seconds",
+        "peak_process_group_rss_bytes", "estimated_combined_peak_rss_bytes",
+        "memory_limit_reached", "cpu_limit_reached", "timed_out", "harness_diagnostic")}
+    record.update({"stage": name, "output": str(output), "argv": bounded_argv,
+                   "affinity_cpu": allowed[0], "address_space_limit_bytes": limits["max_address_space_bytes"]})
+    BOUNDED_RECORDS.append(record)
+    write_json(output.with_suffix(output.suffix + ".bounded.json"), record)
+    if result.get("status") != "completed" or result.get("returncode") != 0:
+        details = result.get("stderr", b"").decode("utf-8", errors="replace")[-2000:]
+        if allow_failure:
+            return record
+        raise RuntimeError(f"bounded production {name} stage failed: {record}; {details}")
+    return record
 
 
-def run(root: Path, runtime: dict, search_seconds: int, process_seconds: int):
+def run(root: Path, runtime: dict, search_seconds: int, process_seconds: int,
+        representative_sizes: bool = False):
+    global BOUNDED_LIMITS, BOUNDED_SUPERVISOR_CPU_SECONDS
     out = root / "adapter-runs"
     dimensions = {"historical": 1, "recent": 2, "feynman": 5}
+    row_counts = ({"historical": 128, "recent": 128, "feynman": 512}
+                  if representative_sizes else {"historical": 24, "recent": 24, "feynman": 24})
     tasks, configs, runs, candidate_rows = [], ("A", "B", "C", "PySR", "PyOperon"), [], []
     output_paths = []
     for family, dims in dimensions.items():
         task = f"synthetic_{family}"
         train = root / "data" / f"{task}-training.csv"
         assessment = root / "data" / f"{task}-assessment.csv"
-        write_csv(train, dims, synthetic_rows(family, dims, 0.0))
-        write_csv(assessment, dims, synthetic_rows(family, dims, 0.5))
+        write_csv(train, dims, synthetic_rows(family, dims, 0.0, row_counts[family]))
+        write_csv(assessment, dims, synthetic_rows(family, dims, 0.5, max(7, row_counts[family] // 4)))
         tasks.append({"task": task, "training_path": str(train),
                       "assessment_path": str(assessment)})
         for config in configs:
             run_id = f"{task}-{config.lower()}"
             fw = "Genetik" if config in ("A", "B", "C") else config
+            profile = {"Genetik": (30, 40, 36, 3), "PySR": (135, 205, 198, 8),
+                       "PyOperon": (65, 90, 83, 8)}[fw]
+            effective_process_seconds = profile[2] if BOUNDED_LIMITS is not None else process_seconds
             manifest = {"kind": "search", "run_id": run_id, "task": task,
                 "task_family": family, "framework": fw, "configuration": config,
                 "config": config, "seed": 20261219 + len(runs),
                 "training_path": str(train), "training_sha256": sha(train),
-                "dimensions": dims, "training_rows": 24, "grammar_family": family,
+                "training_artifact": f"{task}-training",
+                "dimensions": dims, "training_rows": row_counts[family], "grammar_family": family,
                 "operon_symbols": ("add,sub,mul,div,sin" if family in ("historical", "feynman")
                                    else "add,sub,mul,div,sin,cos,exp,log,sqrt"),
-                "search_seconds": search_seconds, "process_seconds": process_seconds,
+                "search_seconds": search_seconds, "process_seconds": effective_process_seconds,
                 "output_directory": str(out / run_id), "runtime": runtime}
             manifest_path = root / "manifests" / f"{run_id}.json"
             write_json(manifest_path, manifest)
             candidate_path = root / "candidates" / f"{run_id}.json"
-            stage("runner", manifest_path, candidate_path)
-            candidate = json.loads(candidate_path.read_text())
+            if BOUNDED_LIMITS is not None:
+                BOUNDED_LIMITS = profile[:2]
+                BOUNDED_SUPERVISOR_CPU_SECONDS = profile[3]
+            stage_result = stage("runner", manifest_path, candidate_path,
+                                 allow_failure=BOUNDED_LIMITS is not None)
+            if candidate_path.is_file():
+                candidate = json.loads(candidate_path.read_text())
+            else:
+                mapped_seed = manifest["seed"] if fw == "Genetik" else manifest["seed"] % (2**32)
+                candidate = {"run_id": run_id, "task": task, "framework": fw,
+                    "configuration": config, "config": config, "seed": manifest["seed"],
+                    "framework_seed": mapped_seed,
+                    "framework_seed_mapping": "protocol_seed modulo 2**32" if fw != "Genetik" else "protocol_seed unchanged",
+                    "training_artifact": manifest["training_artifact"],
+                    "training_sha256": manifest["training_sha256"],
+                    "protocol_binding": {"run_id": run_id, "task": task, "framework": fw,
+                        "configuration": config, "protocol_seed": manifest["seed"],
+                        "framework_seed": mapped_seed,
+                        "framework_seed_mapping": "protocol_seed modulo 2**32" if fw != "Genetik" else "protocol_seed unchanged",
+                        "training_artifact": manifest["training_artifact"],
+                        "training_sha256": manifest["training_sha256"]},
+                    "candidate_status": "missing_export", "dispatch_status": "bounded_stage_failed",
+                    "bounded_stage_status": (stage_result or {}).get("status"), "expression": None}
+                write_json(candidate_path, candidate)
             runs.append({"run_id": run_id, "task": task, "task_family": family,
                 "configuration": config, "seed": manifest["seed"], "training_path": str(train),
                 "training_sha256": sha(train), "training_artifact": f"{task}-training",
                 "assessment_artifact": f"{task}-assessment", "assessment_sha256": sha(assessment),
-                "dimensions": dims, "training_rows": 24, "grammar_family": family})
+                "dimensions": dims, "training_rows": row_counts[family], "grammar_family": family})
             candidate_rows.append(candidate)
             output_paths.append(candidate_path)
 
@@ -208,10 +276,23 @@ def main():
                         help="explicit runtime manifest; all binaries/projects are pinned by path")
     parser.add_argument("--search-seconds", type=int, default=45)
     parser.add_argument("--process-seconds", type=int, default=55)
+    parser.add_argument("--bounded", action="store_true",
+                        help="run production stages through the repository bounded process supervisor")
+    parser.add_argument("--address-space-mib", type=int, default=512,
+                        help="disposable bounded-stage RLIMIT_AS (default: frozen 512 MiB)")
+    parser.add_argument("--representative-sizes", action="store_true",
+                        help="use synthetic 128-row historical/recent and 512-row Feynman-shaped inputs")
     args = parser.parse_args()
     runtime = json.loads(args.runtime.read_text())
     args.output.mkdir(parents=True, exist_ok=False)
-    report, verified, scores = run(args.output, runtime, args.search_seconds, args.process_seconds)
+    global BOUNDED_LIMITS, BOUNDED_MEMORY_BYTES, BOUNDED_SUPERVISOR_CPU_SECONDS
+    if args.bounded:
+        BOUNDED_LIMITS = (360, 420)
+    if args.address_space_mib < 512:
+        raise SystemExit("qualification address-space limit may not be below the frozen 512 MiB")
+    BOUNDED_MEMORY_BYTES = args.address_space_mib * 1024 * 1024
+    report, verified, scores = run(args.output, runtime, args.search_seconds, args.process_seconds,
+                                   representative_sizes=args.representative_sizes)
     known, known_rows = run_known_control(args.output)
     summary = {"schema": 1, "synthetic_only": True, "actual_search_runs": len(verified),
         "actual_search_all_verified": all(row["status"] == "verified" for row in verified),
@@ -219,6 +300,16 @@ def main():
         "known_equation_exact_runs": len(known_rows), "known_equation_all_exact": all(
             row["heldout_mse"] == 0.0 for row in known_rows),
         "miniature_report": report, "known_equation_report": known,
+        "bounded_execution": {"enabled": args.bounded,
+            "stage_count": len(BOUNDED_RECORDS),
+            "all_stages_completed": all(row.get("status") == "completed" for row in BOUNDED_RECORDS),
+            "charged_cpu_seconds": sum(float(row.get("cpu_seconds") or 0) for row in BOUNDED_RECORDS),
+            "elapsed_seconds": sum(float(row.get("wall_seconds") or 0) for row in BOUNDED_RECORDS),
+            "address_space_limit_bytes": BOUNDED_MEMORY_BYTES if args.bounded else None,
+            "max_supervisor_cpu_seconds": BOUNDED_SUPERVISOR_CPU_SECONDS if args.bounded else None,
+            "representative_training_rows": {"historical": 128, "recent": 128, "feynman": 512}
+                if args.representative_sizes else {"historical": 24, "recent": 24, "feynman": 24},
+            "stages": BOUNDED_RECORDS},
         "adapter_rows": [{"task": row["task"], "configuration": row["configuration"],
             "framework": row["framework"], "status": row["dispatch_status"],
             "verified": next(v["status"] for v in verified if v["run_id"] == row["run_id"]),
@@ -242,6 +333,8 @@ def main():
 
 def run_json_candidates(root: Path):
     for path in sorted((root / "candidates").glob("*.json")):
+        if path.name.endswith(".bounded.json"):
+            continue
         yield json.loads(path.read_text())
 
 

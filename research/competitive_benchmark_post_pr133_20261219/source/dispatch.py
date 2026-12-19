@@ -11,6 +11,7 @@ import time
 import resource
 from pathlib import Path
 from runtime_contract import configured_path
+from runtime_contract import framework_seed
 
 ROOT = Path(__file__).resolve().parents[3]
 STUDY = ROOT / "research/competitive_benchmark_post_pr133_20261219"
@@ -110,9 +111,28 @@ def search(c: dict) -> int:
     cpu = ((child_cpu_after.ru_utime + child_cpu_after.ru_stime) -
            (child_cpu_before.ru_utime + child_cpu_before.ru_stime))
     row = _last_json(stdout) or {}
-    row.update({"run_id": run_id, "task": c["task"], "framework": framework,
-                "seed": c["seed"], "configuration": c.get("config", "native"),
-                "adapter_executable": argv[0],
+    # Keep adapter claims intact so verification can detect a wrong seed,
+    # task, framework, or configuration. The separate binding describes the
+    # immutable invocation selected by the protocol and is receipt-bound.
+    configuration = c.get("configuration", c.get("config", "native"))
+    bound_seed = framework_seed(int(c["seed"])) if framework in {"PySR", "PyOperon"} else int(c["seed"])
+    binding = {"run_id": run_id, "task": c["task"], "framework": framework,
+               "configuration": configuration, "protocol_seed": int(c["seed"]),
+               "framework_seed": bound_seed,
+               "framework_seed_mapping": "protocol_seed modulo 2**32" if framework in {"PySR", "PyOperon"}
+                                         else "protocol_seed unchanged",
+               "training_artifact": c.get("training_artifact"),
+               "training_sha256": c.get("training_sha256")}
+    for key, value in (("run_id", run_id), ("task", c["task"]),
+                       ("framework", framework), ("seed", int(c["seed"]))):
+        row.setdefault(key, value)
+    row.setdefault("configuration", configuration)
+    row.setdefault("framework_seed", bound_seed)
+    row.setdefault("framework_seed_mapping", binding["framework_seed_mapping"])
+    row["protocol_binding"] = binding
+    row["training_artifact"] = c.get("training_artifact")
+    row["training_sha256"] = c.get("training_sha256")
+    row.update({"adapter_executable": argv[0],
                 "adapter_pythonpath": env.get("PYTHONPATH"),
                 "dispatch_status": status, "adapter_exit_code": returncode,
                 "adapter_cpu_seconds": cpu, "adapter_elapsed_seconds": elapsed,

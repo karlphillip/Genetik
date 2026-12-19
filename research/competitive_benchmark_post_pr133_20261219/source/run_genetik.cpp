@@ -155,6 +155,7 @@ int main(int argc, char** argv) {
         std::size_t constructedCount = 0;
         std::uint64_t providerWorkUnits = 0;
         std::string providerStatus = "disabled";
+        std::string providerDetail;
         bool providerCalled = false;
         if (configName != "A") {
             SymbolicFinalRefinementConfig finalRefinement;
@@ -176,6 +177,7 @@ int main(int argc, char** argv) {
                 constructedCount = batch.expressions.size();
                 providerWorkUnits = batch.workUnits;
                 providerStatus = batch.status;
+                providerDetail = batch.detail;
                 return batch;
             };
         }
@@ -231,6 +233,7 @@ int main(int argc, char** argv) {
                   << ",\"final_refinement_starts\":" << result.finalRefinementWork.fittingStarts
                   << ",\"initializer_called\":" << (providerCalled ? "true" : "false")
                   << ",\"initializer_status\":" << jsonString(providerStatus)
+                  << ",\"initializer_detail\":" << jsonString(providerDetail)
                   << ",\"initializer_work_units\":" << providerWorkUnits
                   << ",\"initializer_work_limit\":" << config.maximumInitializerWorkUnits
                   << ",\"constructed_expressions\":" << constructedCount

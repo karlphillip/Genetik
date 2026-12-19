@@ -79,6 +79,56 @@ def _validate_constructive_initializer_record(candidate: dict) -> str:
     return status
 
 
+def _validate_candidate_binding(candidate: dict, run: dict, *, qualification: bool) -> None:
+    """Fail closed on identity claims; a timeout may omit adapter claims only outside qualification."""
+    framework = run.get("framework")
+    if framework is None:
+        method = run.get("method", run.get("configuration"))
+        framework = "Genetik" if method in {"A", "B", "C"} else method
+    configuration = run.get("configuration", run.get("method"))
+    framework_seed = run.get("framework_seed")
+    if framework_seed is None:
+        framework_seed = int(run["seed"]) if framework == "Genetik" else int(run["seed"]) % (2**32)
+    seed_mapping = ("protocol_seed modulo 2**32" if framework in {"PySR", "PyOperon"}
+                    else "protocol_seed unchanged")
+    expected = {"run_id": run["run_id"], "task": run.get("task", run.get("control_id")),
+                "framework": framework, "configuration": configuration,
+                "protocol_seed": run["seed"], "framework_seed": framework_seed,
+                "framework_seed_mapping": seed_mapping,
+                "training_artifact": run.get("training_artifact"),
+                "training_sha256": run.get("training_sha256")}
+    protocol_binding = candidate.get("protocol_binding")
+    if qualification and protocol_binding != expected:
+        raise ValueError("candidate protocol binding differs from the frozen run")
+    if protocol_binding is not None and protocol_binding != expected:
+        raise ValueError("candidate protocol binding differs from the frozen run")
+    claims = {"run_id": candidate.get("run_id"), "task": candidate.get("task"),
+              "framework": candidate.get("framework"), "seed": candidate.get("seed")}
+    for key, actual in claims.items():
+        expected_value = run["seed"] if key == "seed" else expected.get(key)
+        if actual is not None and actual != expected_value:
+            raise ValueError(f"candidate {key} claim differs from the frozen run")
+        if qualification and actual is None:
+            raise ValueError(f"qualification candidate is missing its {key} claim")
+    for key in ("configuration", "config"):
+        if candidate.get(key) is not None and candidate[key] != configuration:
+            raise ValueError("candidate configuration claim differs from the frozen run")
+        if qualification and candidate.get(key) is None:
+            raise ValueError("qualification candidate is missing its configuration claim")
+    if candidate.get("framework_seed") is not None and candidate.get("framework_seed") != framework_seed:
+        raise ValueError("candidate framework seed differs from the protocol mapping")
+    if candidate.get("framework_seed_mapping") is not None and candidate.get("framework_seed_mapping") != seed_mapping:
+        raise ValueError("candidate framework seed mapping differs from the protocol")
+    if qualification and (candidate.get("framework_seed") != framework_seed or
+                          candidate.get("framework_seed_mapping") != seed_mapping):
+        raise ValueError("qualification candidate is missing its deterministic framework seed mapping")
+    for key in ("training_artifact", "training_sha256"):
+        if candidate.get(key) is not None and candidate[key] != expected.get(key):
+            raise ValueError(f"candidate {key} differs from the frozen run")
+        if qualification and candidate.get(key) != expected.get(key):
+            raise ValueError(f"qualification candidate {key} differs from the frozen run")
+
+
 def _fixture_run_manifest(manifest: dict, workdir: Path, *, include_assessment=False) -> dict:
     """Adapt frozen JSON fixtures to the same run shape consumed by normal stages."""
     controls = {row["id"]: row for row in manifest.get("controls", [])}
@@ -123,6 +173,8 @@ def _fixture_run_manifest(manifest: dict, workdir: Path, *, include_assessment=F
                      "training_path": task_paths[control_id]["training"]["path"],
                      "training_artifact": controls[control_id]["training"]["id"],
                      "training_sha256": task_paths[control_id]["training"]["sha256"]}
+        run["framework"] = "Genetik" if row["method"] in {"A", "B", "C"} else row["method"]
+        run["framework_seed"] = int(row["seed"]) if run["framework"] == "Genetik" else int(row["seed"]) % (2**32)
         if include_assessment:
             run.update({"assessment_artifact": controls[control_id]["assessment"]["id"],
                         "assessment_sha256": task_paths[control_id]["assessment"]["sha256"]})
@@ -130,7 +182,8 @@ def _fixture_run_manifest(manifest: dict, workdir: Path, *, include_assessment=F
     if len(runs) != manifest.get("expected_run_count") or len({r["run_id"] for r in runs}) != len(runs):
         raise ValueError("synthetic fixture run identities/count do not match frozen manifest")
     return {"runs": runs, "tasks": [{"task": task, **paths} for task, paths in task_paths.items()],
-            "preflight_id": manifest["preflight_id"]}
+            "preflight_id": manifest["preflight_id"],
+            "qualification": bool(manifest.get("qualification"))}
 
 
 def preflight_runner(args, manifest):
@@ -143,6 +196,20 @@ def preflight_runner(args, manifest):
         x, _ = read_csv(run["training_path"])
         candidate = {key: run[key] for key in ("run_id", "control_id", "method", "task",
                                                 "task_family", "configuration", "seed")}
+        candidate.update({"framework": run["framework"], "config": run["configuration"],
+                          "framework_seed": run["framework_seed"],
+                          "framework_seed_mapping": ("protocol_seed modulo 2**32"
+                              if run["framework"] in {"PySR", "PyOperon"}
+                              else "protocol_seed unchanged"),
+                          "training_artifact": run["training_artifact"],
+                          "training_sha256": run["training_sha256"],
+                          "protocol_binding": {key: run[key] for key in (
+                              "run_id", "task", "framework", "configuration",
+                              "framework_seed", "training_artifact", "training_sha256")}})
+        candidate["protocol_binding"]["protocol_seed"] = run["seed"]
+        candidate["protocol_binding"]["framework_seed_mapping"] = (
+            "protocol_seed modulo 2**32" if run["framework"] in {"PySR", "PyOperon"}
+            else "protocol_seed unchanged")
         predictions = evaluate("0", x).tolist()
         candidate.update({"expression": "0", "public_training_predictions": predictions,
                           "predictions": predictions, "training_artifact": run["training_artifact"],
@@ -194,7 +261,7 @@ def verifier(args, manifest):
     expected_ids = {row["run_id"] for row in manifest["runs"]}
     if len(candidates) != len(candidate_rows):
         raise ValueError("candidate output contains malformed or duplicate run identities")
-    if preflight_mode and set(candidates) != expected_ids:
+    if set(candidates) != expected_ids:
         raise ValueError("synthetic candidate identities differ from the frozen run matrix")
     receipts = []
     for run in manifest["runs"]:
@@ -212,6 +279,7 @@ def verifier(args, manifest):
                 record[key] = run[key]
         if candidate and candidate.get("expression"):
             try:
+                _validate_candidate_binding(candidate, run, qualification=bool(manifest.get("qualification")))
                 x, y = read_csv(run["training_path"])
                 validate_expression(candidate["expression"], run["task_family"])
                 pred = evaluate(candidate["expression"], x)
@@ -242,6 +310,10 @@ def verifier(args, manifest):
                 record["verification_error"] = f"{type(error).__name__}: {error}"
                 if manifest.get("qualification"):
                     raise
+        elif manifest.get("qualification"):
+            raise ValueError(f"qualification candidate is missing an export for {run['run_id']}")
+        if manifest.get("qualification") and candidate:
+            _validate_candidate_binding(candidate, run, qualification=True)
         record["status"] = status
         receipts.append(record)
     write(args.output, receipts)

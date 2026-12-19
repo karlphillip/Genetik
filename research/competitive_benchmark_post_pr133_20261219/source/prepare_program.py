@@ -163,10 +163,10 @@ def main():
             "method": item["configuration"], "seed": item["seed"],
             "training_artifact": item["training_artifact"], "assessment_artifact": item["assessment_artifact"]})
 
-    def run(run_id, phase, stage, binds, cpu_cap, wall_cap):
+    def run(run_id, phase, stage, binds, cpu_cap, wall_cap, supervisor_cpu=3):
         record = {"run_id": run_id, "phase_id": phase, "stage_id": stage, "slot_bindings": binds,
             "stdin_artifact": None, "max_cpu_seconds": cpu_cap, "max_wall_seconds": wall_cap,
-            "max_supervisor_cpu_seconds": 3}
+            "max_supervisor_cpu_seconds": supervisor_cpu}
         runs.append(record); phases[phase].append(run_id); return record
 
     # Four descriptor-bound stages are exercised by the synthetic admission gate.
@@ -195,18 +195,28 @@ def main():
         syms = "add,sub,mul,div,sin" if family == "historical" else "add,sub,mul,div,sin,cos,exp,log,sqrt"
         for config in ("A", "B", "C", "PySR", "PyOperon"):
             rid = f"qual-{family}-{config.lower()}"; fw = "Genetik" if config in ("A", "B", "C") else config
+            profile = {"Genetik": (30, 40, 36, 3), "PySR": (135, 205, 198, 8),
+                       "PyOperon": (65, 90, 83, 8)}[fw]
             cfg = {"kind": "search", "run_id": rid, "task": f"qualification_{family}", "framework": fw,
-                "config": config, "seed": 202612190900 + max(0, len(phases["preflight"]) - 4),
+                "config": config, "configuration": config,
+                "training_artifact": f"qualification-{family}",
+                "seed": 202612190900 + max(0, len(phases["preflight"]) - 4),
                 "training_path": str(train.resolve()), "training_sha256": sha(train),
                 "grammar_family": family, "operon_symbols": syms, "search_seconds": 52,
-                "process_seconds": 55, "output_directory": str((STUDY / "outputs/qualification" / rid).resolve()),
+                "process_seconds": profile[2], "output_directory": str((STUDY / "outputs/qualification" / rid).resolve()),
                 "runtime": runtime_manifest()}
             cp = configs / f"{rid}.json"; write(cp, cfg); add(artifacts, seen, f"manifest-{rid}", cp, "run-manifest")
-            run(rid, "preflight", "runner", {"run_manifest": {"kind": "artifact", "artifact_id": f"manifest-{rid}"}}, 56, 60)
+            run(rid, "preflight", "runner", {"run_manifest": {"kind": "artifact", "artifact_id": f"manifest-{rid}"}},
+                profile[0], profile[1], profile[3])
     qual_manifest = out / "manifests/qualification.json"
-    qual_runs = [{"run_id": f"qual-{fam}-{c.lower()}", "task": f"qualification_{fam}", "task_family": fam,
-        "configuration": c, "seed": 202612190900+ordinal, "training_path": str((qual_dir / f"{fam}-training.csv").resolve())}
-        for ordinal, (fam, c) in enumerate((fam,c) for fam in ("historical", "recent") for c in ("A", "B", "C", "PySR", "PyOperon"))]
+    qual_runs = []
+    for ordinal, (fam, c) in enumerate((fam,c) for fam in ("historical", "recent") for c in ("A", "B", "C", "PySR", "PyOperon")):
+        train = qual_dir / f"{fam}-training.csv"
+        qual_runs.append({"run_id": f"qual-{fam}-{c.lower()}", "task": f"qualification_{fam}",
+            "task_family": fam, "framework": "Genetik" if c in {"A", "B", "C"} else c,
+            "configuration": c, "seed": 202612190900+ordinal,
+            "training_path": str(train.resolve()), "training_artifact": f"qualification-{fam}",
+            "training_sha256": sha(train)})
     write(qual_manifest, {"qualification": True, "runs": qual_runs})
     add(artifacts, seen, "manifest-qualification-check", qual_manifest, "run-manifest")
     qual_refs = [{"kind": "run_output", "run_id": r["run_id"], "slot": "candidate_outputs"} for r in qual_runs]
@@ -216,15 +226,24 @@ def main():
     for item in matrix["runs"]:
         rid, config = item["run_id"], item["configuration"]
         fw = "Genetik" if config in ("A", "B", "C") else config
+        if fw == "Genetik":
+            outer_cpu, outer_wall, process_wall, supervisor_cpu = 30, 40, 36, 3
+        elif fw == "PySR":
+            outer_cpu, outer_wall, process_wall, supervisor_cpu = 135, 205, 198, 8
+        else:
+            outer_cpu, outer_wall, process_wall, supervisor_cpu = 65, 90, 83, 8
         cfg = {"kind": "search", "run_id": rid, "task": item["task"], "framework": fw,
-            "config": config, "seed": item["seed"], "training_path": item["training_path"],
+            "config": config, "configuration": config, "seed": item["seed"],
+            "training_artifact": item["training_artifact"],
+            "training_path": item["training_path"],
             "training_sha256": item["training_sha256"], "task_family": item["task_family"],
             "grammar_family": item["grammar_family"], "operon_symbols": item["operon_symbols"],
-            "search_seconds": 52, "process_seconds": 55,
+            "search_seconds": 52, "process_seconds": process_wall,
             "output_directory": str((STUDY / "outputs/raw" / rid).resolve()),
             "runtime": runtime_manifest()}
         cp = configs / f"{rid}.json"; write(cp, cfg); add(artifacts, seen, f"manifest-{rid}", cp, "run-manifest")
-        run(rid, "campaign", "runner", {"run_manifest": {"kind": "artifact", "artifact_id": f"manifest-{rid}"}}, 56, 60)
+        run(rid, "campaign", "runner", {"run_manifest": {"kind": "artifact", "artifact_id": f"manifest-{rid}"}},
+            outer_cpu, outer_wall, supervisor_cpu)
 
     verify_manifest = out / "manifests/verify.json"
     write(verify_manifest, {"runs": [{k: r[k] for k in ("run_id", "task", "task_family", "configuration", "seed", "training_path", "training_sha256", "training_artifact")} for r in matrix["runs"]]})

@@ -5646,16 +5646,20 @@ def qualify_program(directory: Path) -> dict:
                     or materialized.get("training", {}).get("sha256") != expected_training_sha
                     or materialized.get("assessment", {}).get("sha256") != expected_assessment_sha):
                 raise GateError("synthetic assessment artifact differs from the pinned specification")
+            training_values = [row.get("expected") for row in training["synthetic_rows"]]
             expected_values = [row.get("expected") for row in assessment["synthetic_rows"]]
-            if (output.get("training_artifact") != training.get("id") or output.get("training_sha256") != expected_training_sha
-                    or not isinstance(output.get("predictions"), list) or output["predictions"] != expected_values):
-                raise GateError("runner output does not match the frozen training identity and synthetic assessment")
+            if (output.get("training_artifact") != training.get("id")
+                    or output.get("training_sha256") != expected_training_sha
+                    or not isinstance(output.get("predictions"), list)
+                    or output["predictions"] != training_values):
+                raise GateError("runner output does not match frozen training identity/predictions")
             if (verification.get("status") != "verified"
                     or verification.get("candidate_sha256") != sha256_bytes(compact_json(output))):
                 raise GateError("verifier output does not verify the exact candidate record")
             if (score.get("assessment_artifact") != assessment.get("id")
                     or score.get("assessment_sha256") != expected_assessment_sha
                     or score.get("exact") is not True
+                    or score.get("predictions") != expected_values
                     or score.get("checked_observations") != len(expected_values)):
                 raise GateError("independent score does not match its frozen synthetic assessment")
             entry = expected_per_control.setdefault(binding["control_id"], {"run_count": 0, "exact_run_count": 0})

@@ -330,6 +330,18 @@ def _index_run_records(records: Any, runs: list[dict[str, Any]], stage: str) -> 
     return indexed
 
 
+def _validate_known_candidate_split(output: dict[str, Any], score: dict[str, Any],
+                                    training_values: list[Any],
+                                    assessment_values: list[Any], run_id: str) -> None:
+    """Keep candidate training predictions and independent assessment scores split."""
+    if output.get("predictions") != training_values:
+        raise PreflightError(f"synthetic training candidate mismatch for {run_id}")
+    if (score.get("predictions") != assessment_values
+            or score.get("exact") is not True
+            or score.get("checked_observations") != len(assessment_values)):
+        raise PreflightError(f"independent synthetic assessment mismatch for {run_id}")
+
+
 def _contains_assessment_key(value: Any) -> bool:
     if isinstance(value, dict):
         return any("assessment" in str(key).lower() or _contains_assessment_key(item)
@@ -1309,7 +1321,8 @@ def _run_preflight_impl(protocol_path: Path, spec_path: Path, receipt_path: Path
                     raise PreflightError(f"candidate output is misassociated for {run['run_id']}")
                 if output.get("training_artifact") != control["training"]["id"] or output.get("training_sha256") != file_sha(train_path):
                     raise PreflightError(f"candidate output has wrong control-specific training identity for {run['run_id']}")
-                if not isinstance(output.get("predictions"), list) or not output["predictions"]:
+                training_values = [row["expected"] for row in json.loads(train_path.read_text())["rows"]]
+                if not isinstance(output.get("predictions"), list):
                     raise PreflightError(f"candidate output predictions are missing for {run['run_id']}")
                 receipt = receipt_by_id.get(run["run_id"])
                 if not isinstance(receipt, dict) or any(receipt.get(key) != run[key] for key in ("run_id", "control_id", "method", "seed")):
@@ -1320,7 +1333,9 @@ def _run_preflight_impl(protocol_path: Path, spec_path: Path, receipt_path: Path
             scores_by_id = _index_run_records(score_records, runs, "scorer")
             for run in runs:
                 control = controls_by_id[run["control_id"]]
+                train_path = paths[control["training"]["id"]]
                 assessment_path = paths[control["assessment"]["id"]]
+                training_values = [row["expected"] for row in json.loads(train_path.read_text())["rows"]]
                 expected_values = [row["expected"] for row in json.loads(assessment_path.read_text())["rows"]]
                 score = scores_by_id.get(run["run_id"])
                 output = output_by_id[run["run_id"]]
@@ -1328,8 +1343,8 @@ def _run_preflight_impl(protocol_path: Path, spec_path: Path, receipt_path: Path
                     raise PreflightError(f"score is misassociated for {run['run_id']}")
                 if score.get("assessment_artifact") != control["assessment"]["id"] or score.get("assessment_sha256") != file_sha(assessment_path):
                     raise PreflightError(f"score used wrong control-specific assessment artifact for {run['run_id']}")
-                if output.get("predictions") != expected_values or score.get("exact") is not True or score.get("checked_observations") != len(expected_values):
-                    raise PreflightError(f"independent synthetic assessment mismatch for {run['run_id']}")
+                _validate_known_candidate_split(output, score, training_values,
+                                                expected_values, run["run_id"])
             expected_per_control = {}
             for run in runs:
                 score = scores_by_id[run["run_id"]]

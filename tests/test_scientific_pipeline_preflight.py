@@ -25,6 +25,27 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
 
 
+class IndependentSplitBindingTests(unittest.TestCase):
+    def test_training_vector_is_not_reused_as_assessment_result(self):
+        training_values = [0, 0, 0, 0]
+        assessment_values = [0, 0, 0]
+        candidate = {"expression": "0", "predictions": training_values}
+        score = {"predictions": assessment_values, "exact": True,
+                 "checked_observations": len(assessment_values)}
+        preflight_module._validate_known_candidate_split(
+            candidate, score, training_values, assessment_values, "known-run")
+        # This is the preserved regression: old qualification compared the
+        # four training predictions directly with three assessment rows.
+        bad_score = {**score, "predictions": training_values}
+        with self.assertRaisesRegex(preflight_module.PreflightError, "assessment mismatch"):
+            preflight_module._validate_known_candidate_split(
+                candidate, bad_score, training_values, assessment_values, "known-run")
+        bad_candidate = {**candidate, "predictions": [0, 1, 0, 0]}
+        with self.assertRaisesRegex(preflight_module.PreflightError, "training candidate mismatch"):
+            preflight_module._validate_known_candidate_split(
+                bad_candidate, score, training_values, assessment_values, "known-run")
+
+
 PIPELINE = r'''#!/usr/bin/env python3
 import hashlib, json, os, pathlib, sys, time
 if "GENETIK_SEALED_ASSESSMENT_PATH" in os.environ:
@@ -56,7 +77,9 @@ if stage == "runner":
         value = train["rows"][0]["expected"]
         outputs.append({**{k: run[k] for k in ("run_id", "control_id", "method", "seed")},
                         "training_artifact": control["training"]["id"],
-                        "training_sha256": control["training"]["sha256"], "predictions": [value]})
+                        "training_sha256": control["training"]["sha256"],
+                        "expression": str(value),
+                        "predictions": [r["expected"] for r in train["rows"]]})
     (workdir / "candidate-outputs.json").write_bytes(json.dumps(outputs, sort_keys=True).encode())
 elif stage == "verifier":
     outputs = json.loads((workdir / "candidate-outputs.json").read_text())
@@ -71,10 +94,12 @@ elif stage == "scorer":
         assessment = json.loads(pathlib.Path(control["assessment"]["path"]).read_text())
         expected = [r["expected"] for r in assessment["rows"]]
         output = outputs[run["run_id"]]
+        predictions = [float(output["expression"])] * len(expected)
         score = {k: run[k] for k in ("run_id", "control_id", "method", "seed")}
         score.update({"assessment_artifact": control["assessment"]["id"],
                       "assessment_sha256": control["assessment"]["sha256"],
-                      "exact": output["predictions"] == expected, "checked_observations": len(expected)})
+                      "predictions": predictions,
+                      "exact": predictions == expected, "checked_observations": len(expected)})
         if "--wrong-assessment" in sys.argv:
             score["assessment_artifact"] = "another-control-assessment"
         scores.append(score)
@@ -145,8 +170,10 @@ class ScientificPipelinePreflightTests(unittest.TestCase):
         for cid, value in (("offset-a", 13), ("offset-b", -4)):
             tr = self.root / f"{cid}-training.json"
             ass = self.root / f"{cid}-assessment.json"
-            tr.write_text(json.dumps({"train": cid}))
-            ass.write_text(json.dumps({"assessment": cid}))
+            train_rows = [{"input": [0], "expected": value}, {"input": [1], "expected": value}]
+            assessment_rows = [{"input": [2], "expected": value}, {"input": [3], "expected": value}]
+            tr.write_text(json.dumps({"rows": train_rows}))
+            ass.write_text(json.dumps({"rows": assessment_rows}))
             self.artifacts.extend([
                 {"id": f"{cid}-training", "role": "training", "control_id": cid, "path": str(tr), "sha256": sha(tr.read_bytes())},
                 {"id": f"{cid}-assessment", "role": "assessment", "control_id": cid, "path": str(ass), "sha256": sha(ass.read_bytes())},
@@ -157,7 +184,7 @@ class ScientificPipelinePreflightTests(unittest.TestCase):
                 "protocol_training_artifact": f"{cid}-training", "protocol_training_sha256": sha(tr.read_bytes()),
                 "protocol_assessment_artifact": f"{cid}-assessment", "protocol_assessment_sha256": sha(ass.read_bytes()),
                 "training": {"id": f"synthetic-{cid}-training", "synthetic_rows": [{"input": [0], "expected": value}, {"input": [1], "expected": value}]},
-                "assessment": {"id": f"synthetic-{cid}-assessment", "synthetic_rows": [{"input": [2], "expected": value}]},
+                "assessment": {"id": f"synthetic-{cid}-assessment", "synthetic_rows": assessment_rows},
             })
         self.runs = []
         for c in self.controls:
@@ -269,7 +296,7 @@ class ScientificPipelinePreflightTests(unittest.TestCase):
         }
         self.assertEqual(len(set(synthetic_ids.values())), 2)
         self.assertTrue(all(candidate["training_artifact"] == synthetic_ids[candidate["control_id"]]
-                            and candidate["predictions"] == expected_training_values[candidate["control_id"]][:1]
+                            and candidate["predictions"] == expected_training_values[candidate["control_id"]]
                             for candidate in candidates))
         harness = importlib.util.spec_from_file_location("research_execution_preflight_test", HARNESS)
         module = importlib.util.module_from_spec(harness)
@@ -590,7 +617,7 @@ for r in m['runs']:
  rows=json.loads(pathlib.Path(c['training']['path']).read_text())['rows']
  (x0,y0),(x1,y1)=[(q['inputs'][0],q['expected']) for q in rows]
  d=(y1-y0)//(x1-x0)
- out.append({**{k:r[k] for k in ('run_id','control_id','method','seed')},'training_artifact':c['training']['id'],'training_sha256':c['training']['sha256'],'predictions':[y1+d,y1+2*d]})
+ out.append({**{k:r[k] for k in ('run_id','control_id','method','seed')},'training_artifact':c['training']['id'],'training_sha256':c['training']['sha256'],'predictions':[y0,y1],'model':{'intercept':y0-d*x0,'slope':d}})
 pathlib.Path(a.candidate_output).write_text(json.dumps(out,sort_keys=True))
 ''',
             "verifier": r'''import argparse,json,pathlib,hashlib
@@ -603,8 +630,9 @@ pathlib.Path(a.verified_output).write_text(json.dumps(out,sort_keys=True))
 p=argparse.ArgumentParser();p.add_argument('--manifest');p.add_argument('--candidate-output');p.add_argument('--verified-output');p.add_argument('--assessment-bundle');p.add_argument('--scores-output');a=p.parse_args()
 m=json.loads(pathlib.Path(a.assessment_bundle).read_text());outs={r['run_id']:r for r in json.loads(pathlib.Path(a.candidate_output).read_text())}; rec={r['run_id']:r for r in json.loads(pathlib.Path(a.verified_output).read_text())}; scores=[]
 for run in m['runs']:
- c=next(x for x in m['controls'] if x['id']==run['control_id']); expected=[x['expected'] for x in json.loads(pathlib.Path(c['assessment']['path']).read_text())['rows']]; out=outs[run['run_id']]
- scores.append({**{k:run[k] for k in ('run_id','control_id','method','seed')},'assessment_artifact':c['assessment']['id'],'assessment_sha256':c['assessment']['sha256'],'exact':out['predictions']==expected and rec[run['run_id']]['status']=='verified','checked_observations':len(expected)})
+ c=next(x for x in m['controls'] if x['id']==run['control_id']); rows=json.loads(pathlib.Path(c['assessment']['path']).read_text())['rows']; expected=[x['expected'] for x in rows]; out=outs[run['run_id']]
+ predictions=[out['model']['intercept'] + out['model']['slope']*x['inputs'][0] for x in rows]
+ scores.append({**{k:run[k] for k in ('run_id','control_id','method','seed')},'assessment_artifact':c['assessment']['id'],'assessment_sha256':c['assessment']['sha256'],'predictions':predictions,'exact':predictions==expected and rec[run['run_id']]['status']=='verified','checked_observations':len(expected)})
 pathlib.Path(a.scores_output).write_text(json.dumps(scores,sort_keys=True))
 ''',
             "aggregator": r'''import argparse,json,pathlib

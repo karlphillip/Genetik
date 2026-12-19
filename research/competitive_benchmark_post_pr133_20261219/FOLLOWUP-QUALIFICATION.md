@@ -26,7 +26,7 @@ Regression coverage exercises the actual `pipeline_stage.py` CLI and
 production aggregation path, including missing exports, timeout without an
 expression, incorrect identity/seed/configuration, unexpected identities,
 assessment hash mismatch, receipt/output binding, and timing aggregation.
-All 34 source tests pass.
+All 35 source tests pass, including the outer-supervisor timeout regression.
 
 ## Actual bounded adapter qualification
 

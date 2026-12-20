@@ -624,6 +624,27 @@ class Program(Repository):
             research_gate._resolve_pipeline_inputs(root, config, target, target_dir,
                                                    protocol_sha, events)
 
+    def test_preflight_scorer_empty_execution_receipt_list_verifies(self):
+        root = Path(tempfile.mkdtemp()).resolve()
+        self.addCleanup(lambda: __import__("shutil").rmtree(root))
+        manifest = root / "manifest.json"
+        manifest.write_text("{}\n")
+        research_gate._validate_bounded_receipt_input_evidence({
+            "input_slot_paths": {"run_manifest": str(manifest), "execution_receipts": []},
+            "input_slot_hashes": {
+                "run_manifest": research_gate.sha256_file(manifest), "execution_receipts": []},
+        })
+        with self.assertRaises(research_gate.GateError):
+            research_gate._validate_bounded_receipt_input_evidence({
+                "input_slot_paths": {"candidate_outputs": []},
+                "input_slot_hashes": {"candidate_outputs": []},
+            })
+        with self.assertRaises(research_gate.GateError):
+            research_gate._validate_bounded_receipt_input_evidence({
+                "input_slot_paths": {"execution_receipts": []},
+                "input_slot_hashes": {"execution_receipts": ["a" * 64]},
+            })
+
     def test_wrong_receipt_for_same_slot_stops_dispatch(self):
         def run(directory, slot):
             self.verified["receipts"].append(dict(

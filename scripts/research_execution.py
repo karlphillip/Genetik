@@ -6133,6 +6133,31 @@ def run_program(directory: Path, run_id: str) -> dict:
         return receipt
 
 
+def _validate_bounded_receipt_input_evidence(receipt: dict) -> None:
+    for slot, input_path in receipt.get("input_slot_paths", {}).items():
+        expected_hashes = receipt.get("input_slot_hashes", {}).get(slot)
+        if isinstance(input_path, list):
+            # The preflight scorer intentionally has no execution receipts:
+            # it runs before campaign searches. Preserve empty list evidence
+            # only when the corresponding hash list is also empty; every
+            # other list input must still bind at least one authenticated
+            # artifact.
+            if (not isinstance(expected_hashes, list)
+                    or len(input_path) != len(expected_hashes)
+                    or (not input_path and slot != "execution_receipts")):
+                raise GateError(f"bounded-program input slot {slot} has malformed list path/hash evidence")
+            for item_path, expected_hash in zip(input_path, expected_hashes):
+                path = Path(item_path)
+                if not path.is_file() or sha256_file(path) != expected_hash:
+                    raise GateError(f"bounded-program input slot {slot} contains a missing or hash-mismatched item")
+        else:
+            if isinstance(expected_hashes, list):
+                raise GateError(f"bounded-program input slot {slot} has scalar/list evidence mismatch")
+            path = Path(input_path)
+            if not path.is_file() or sha256_file(path) != expected_hashes:
+                raise GateError(f"bounded-program input slot {slot} is missing or hash-mismatched")
+
+
 def verify_program(directory: Path, *, _already_locked: bool = False) -> dict:
     # Qualification rechecks receipts while holding the ledger lock. Skip the
     # active-protocol reconciliation there: it would acquire the same flock
@@ -6159,21 +6184,7 @@ def verify_program(directory: Path, *, _already_locked: bool = False) -> dict:
             output_path = Path(output.get("path", ""))
             if not output_path.is_file() or sha256_file(output_path) != output.get("sha256"):
                 raise GateError(f"bounded-program output slot {slot} is missing or hash-mismatched")
-        for slot, input_path in receipt.get("input_slot_paths", {}).items():
-            expected_hashes = receipt.get("input_slot_hashes", {}).get(slot)
-            if isinstance(input_path, list):
-                if not isinstance(expected_hashes, list) or not input_path or len(input_path) != len(expected_hashes):
-                    raise GateError(f"bounded-program input slot {slot} has malformed list path/hash evidence")
-                for item_path, expected_hash in zip(input_path, expected_hashes):
-                    path = Path(item_path)
-                    if not path.is_file() or sha256_file(path) != expected_hash:
-                        raise GateError(f"bounded-program input slot {slot} contains a missing or hash-mismatched item")
-            else:
-                if isinstance(expected_hashes, list):
-                    raise GateError(f"bounded-program input slot {slot} has scalar/list evidence mismatch")
-                path = Path(input_path)
-                if not path.is_file() or sha256_file(path) != expected_hashes:
-                    raise GateError(f"bounded-program input slot {slot} is missing or hash-mismatched")
+        _validate_bounded_receipt_input_evidence(receipt)
         receipt_checks.append({"run_id": receipt["run_id"], "status": receipt["status"],
                                "receipt_sha256": event["receipt_sha256"]})
     protocol_qualified = _protocol_has_authenticated_qualification(events, protocol, protocol_sha)

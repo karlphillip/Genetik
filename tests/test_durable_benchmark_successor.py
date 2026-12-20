@@ -44,28 +44,37 @@ class DurableBenchmarkSuccessorReplay(unittest.TestCase):
             root = Path(temp)
             source = root / "source"
             source.mkdir()
-            for name in ("pipeline_stage.py", "assess.py"):
+            for name in ("pipeline_stage.py", "assess.py", "run_genetik.cpp"):
                 (source / name).write_text("# reviewed fixture\n", encoding="utf-8")
             manifests = {}
             artifacts = [
                 {"id": "source-pipeline_stage", "path": "old/pipeline_stage.py", "sha256": "0" * 64},
                 {"id": "source-assess", "path": "old/assess.py", "sha256": "0" * 64},
+                {"id": "train", "path": str(root / "train.csv"), "sha256": "1" * 64},
+                {"id": "runtime-07", "path": "/old/run_genetik", "sha256": "2" * 64},
             ]
             runs = []
             for framework in ("Genetik", "PySR", "PyOperon"):
                 manifest_path = root / f"{framework}.json"
-                manifest_path.write_text(json.dumps({"framework": framework, "config": "A"}), encoding="utf-8")
+                manifest_path.write_text(json.dumps({"framework": framework, "config": "A",
+                    "training_artifact": "train", "training_sha256": "1" * 64}), encoding="utf-8")
                 artifact_id = f"manifest-{framework}"
                 artifacts.append({"id": artifact_id, "role": "run-manifest", "path": str(manifest_path)})
                 runs.append({"run_id": framework, "stage_id": "runner", "slot_bindings": {
                     "run_manifest": {"kind": "artifact", "artifact_id": artifact_id}}})
             qualification_manifest = root / "qualification.json"
             qualification_manifest.write_text(json.dumps({"framework": "Genetik", "run_id": "qual-historical-a",
-                                                          "output_directory": "old-output"}), encoding="utf-8")
+                "training_artifact": "train", "training_sha256": "1" * 64,
+                "output_directory": "old-output"}), encoding="utf-8")
             artifacts.append({"id": "manifest-qual-historical-a", "role": "run-manifest",
                               "path": str(qualification_manifest)})
             runs.append({"run_id": "qual-historical-a", "stage_id": "runner", "slot_bindings": {
                 "run_manifest": {"kind": "artifact", "artifact_id": "manifest-qual-historical-a"}}})
+            adapter_manifest = root / "adapter-qualification.json"
+            adapter_manifest.write_text(json.dumps({"qualification": True, "runs": [
+                {"run_id": "qual-historical-a"}]}), encoding="utf-8")
+            artifacts.append({"id": "manifest-qualification-check", "role": "run-manifest",
+                              "path": str(adapter_manifest)})
             stages = {name: {"argv": ["/usr/bin/python3.12", "/old/source/pipeline_stage.py", name]}
                       for name in ("runner", "verifier", "scorer", "aggregator")}
             predecessor = {"artifacts": artifacts, "runs": runs, "limits": {
@@ -103,6 +112,14 @@ class DurableBenchmarkSuccessorReplay(unittest.TestCase):
                                if run["run_id"] == "qual-historical-a-durable-r2")
             self.assertEqual(replacement["slot_bindings"]["run_manifest"]["artifact_id"],
                              "manifest-qual-historical-a")
+            q_artifact = next(item for item in successor["artifacts"]
+                              if item["id"] == "manifest-qualification-check")
+            q_relative = Path(q_artifact["path"]).resolve().relative_to((root / "durable").resolve())
+            with mock.patch.object(gate, "_durable_runtime_claims", return_value=runtime):
+                payloads = gate._durable_manifest_payloads(predecessor, successor, root / "durable")
+            q_manifest = json.loads(payloads[q_relative])
+            self.assertEqual(q_manifest["runs"][0]["run_id"], "qual-historical-a-durable-r2")
+            self.assertEqual(q_manifest["runs"][0]["training_artifact"], "train")
             pipeline_path = str((source / "pipeline_stage.py").resolve())
             self.assertTrue(all(pipeline_path in stage["argv"]
                                 for stage in successor["pipeline_descriptor"]["stages"].values()))
@@ -221,8 +238,9 @@ class DurableBenchmarkSuccessorReplay(unittest.TestCase):
                 self.assertEqual(json.loads(stale_state_path.read_bytes())["frozen_protocol_sha256"], digest)
                 ledger_binding[0] = ledger
 
-                # Exercise a replacement real adapter invocation and the four
-                # production qualification stages on fresh synthetic run IDs.
+                # Exercise all five actual framework configurations across
+                # both synthetic workload schemas, then verify their exports
+                # through the production adapter-qualification stage.
                 stage_ids = {
                     "runner": "preflight-runner-durable-preflight-r2",
                     "verifier": "preflight-verifier-durable-preflight-r2",
@@ -232,11 +250,38 @@ class DurableBenchmarkSuccessorReplay(unittest.TestCase):
                 for run_id in stage_ids.values():
                     result = gate.run_program(destination, run_id)
                     self.assertEqual(result["status"], "completed", result)
-                adapter_id = "qual-historical-a-durable-r2"
-                result = gate.run_program(destination, adapter_id)
-                diagnostic = (destination / "runs" / adapter_id / "stderr.bin").read_bytes().decode(
-                    "utf-8", errors="replace") if result["status"] != "completed" else ""
-                self.assertEqual(result["status"], "completed", diagnostic)
+                adapter_ids = [run["run_id"] for run in protocol["runs"]
+                               if run["phase_id"] == "preflight" and run["stage_id"] == "runner"
+                               and run.get("slot_bindings", {}).get("run_manifest", {}).get("kind") == "artifact"]
+                self.assertEqual(len(adapter_ids), 10)
+                self.assertEqual(set(adapter_ids), {
+                    "qual-historical-a-durable-r2", "qual-historical-b", "qual-historical-c",
+                    "qual-historical-pysr", "qual-historical-pyoperon", "qual-recent-a",
+                    "qual-recent-b", "qual-recent-c", "qual-recent-pysr", "qual-recent-pyoperon"})
+                for adapter_id in adapter_ids:
+                    result = gate.run_program(destination, adapter_id)
+                    diagnostic = (destination / "runs" / adapter_id / "stderr.bin").read_bytes().decode(
+                        "utf-8", errors="replace") if result["status"] != "completed" else ""
+                    self.assertEqual(result["status"], "completed", diagnostic)
+                    candidate_path = destination / "runs" / adapter_id / "outputs" / "candidate_outputs.json"
+                    candidate_value = json.loads(candidate_path.read_bytes())
+                    self.assertTrue(candidate_value.get("expression"),
+                                    f"adapter returned no expression: {adapter_id}: {candidate_value}")
+                qualification_manifest = next(item for item in protocol["artifacts"]
+                                              if item["id"] == "manifest-qualification-check")
+                qualification_ids = {row["run_id"] for row in json.loads(
+                    Path(qualification_manifest["path"]).read_bytes())["runs"]}
+                self.assertEqual(qualification_ids, set(adapter_ids))
+                adapter_verification = gate.run_program(destination, "qualify-adapters")
+                verifier_stderr = (destination / "runs" / "qualify-adapters" / "stderr.bin").read_bytes().decode(
+                    "utf-8", errors="replace") if adapter_verification["status"] != "completed" else ""
+                self.assertEqual(adapter_verification["status"], "completed",
+                                 f"{adapter_verification}\n{verifier_stderr}")
+                adapter_receipt = json.loads((destination / "runs" / "qualify-adapters" /
+                                              "outputs" / "verified_receipts.json").read_bytes())
+                self.assertEqual(len(adapter_receipt), 10)
+                self.assertTrue(all(row.get("status") == "verified" and row.get("native_parity") == "match"
+                                    for row in adapter_receipt))
                 qualified = gate.qualify_program(destination)
                 self.assertEqual(qualified["status"], "qualified")
                 self.assertRegex(qualified["preflight_evidence_sha256"], r"^[0-9a-f]{64}$")

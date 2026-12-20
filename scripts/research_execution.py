@@ -80,6 +80,9 @@ BENCHMARK_SOURCE_ROOT = Path(os.environ.get(
     str(Path(__file__).resolve().parents[3] /
         "research/competitive_benchmark_post_pr133_20261219/source"),
 )).expanduser().resolve()
+GENETIK_RESEARCH_EXECUTABLE = (
+    Path(os.environ["GENETIK_RESEARCH_GENETIK_EXECUTABLE"]).expanduser().resolve()
+    if os.environ.get("GENETIK_RESEARCH_GENETIK_EXECUTABLE") else None)
 SYNTHETIC_PREFLIGHT_RECOVERY_STAGE_IDS = {
     "runner": "preflight-runner",
     "verifier": "preflight-verifier",
@@ -5367,7 +5370,7 @@ def _validate_durable_successor_resource_fit(config: dict, state: dict) -> None:
         raise GateError("complete durable successor reservations exceed cumulative campaign ceilings")
 
 
-def _durable_runtime_claims(predecessor: dict) -> dict[str, str]:
+def _durable_runtime_claims(predecessor: dict, successor: dict | None = None) -> dict[str, str]:
     """Rebuild the already-qualified runtime mapping from pinned artifacts.
 
     The pre-PR136 run manifests omitted these claims even though the frozen
@@ -5375,7 +5378,8 @@ def _durable_runtime_claims(predecessor: dict) -> dict[str, str]:
     Derive the missing interpreter/project paths from those pinned runtime
     locations; do not copy a temporary adapter output or trust caller input.
     """
-    artifacts = {item.get("id"): item for item in predecessor.get("artifacts", [])}
+    source_program = successor if successor is not None else predecessor
+    artifacts = {item.get("id"): item for item in source_program.get("artifacts", [])}
 
     def artifact_path(ident: str) -> Path:
         item = artifacts.get(ident)
@@ -5387,6 +5391,9 @@ def _durable_runtime_claims(predecessor: dict) -> dict[str, str]:
         return path
 
     genetik = artifact_path("runtime-07")
+    if successor is not None and any(item.get("id") == "source-run-genetik"
+                                     for item in successor.get("artifacts", [])):
+        artifact_path("source-run-genetik")
     julia = artifact_path("runtime-04")
     julia_project_toml = artifact_path("runtime-05")
     artifact_path("runtime-06")
@@ -5444,9 +5451,35 @@ def _durable_successor_protocol(predecessor: dict, destination: Path) -> dict:
         for name, stage in descriptor["stages"].items()
     }
     manifests = {item["id"]: item for item in protocol["artifacts"] if item.get("role") == "run-manifest"}
-    runtime = _durable_runtime_claims(predecessor)
+    if GENETIK_RESEARCH_EXECUTABLE is not None:
+        source_path = BENCHMARK_SOURCE_ROOT / "run_genetik.cpp"
+        if (not GENETIK_RESEARCH_EXECUTABLE.is_file() or GENETIK_RESEARCH_EXECUTABLE.is_symlink()
+                or not os.access(GENETIK_RESEARCH_EXECUTABLE, os.X_OK) or not source_path.is_file()):
+            raise GateError("corrected qualified Genetik adapter source or executable is unavailable")
+        runtime_directory = destination.parent / f"{destination.name}.runtime"
+        runtime_directory.mkdir(parents=True, exist_ok=True)
+        for source, target, mode in ((GENETIK_RESEARCH_EXECUTABLE,
+                                      runtime_directory / "run_genetik", 0o500),
+                                     (source_path, runtime_directory / "run_genetik.cpp", 0o400)):
+            source_bytes = source.read_bytes()
+            if target.exists():
+                if target.is_symlink() or sha256_file(target) != sha256_bytes(source_bytes):
+                    raise GateError("durable Genetik runtime asset already differs from its reviewed source")
+            else:
+                write_exclusive(target, source_bytes, mode)
+            if sha256_file(target) != sha256_bytes(source_bytes):
+                raise GateError("durable Genetik runtime asset failed digest verification")
+        runtime_artifact = artifact_by_id.get("runtime-07")
+        if not isinstance(runtime_artifact, dict):
+            raise GateError("pinned Genetik runtime artifact identity is missing")
+        runtime_artifact["path"] = str((runtime_directory / "run_genetik").resolve())
+        runtime_artifact["sha256"] = sha256_file(runtime_directory / "run_genetik")
+        protocol["artifacts"].append({"id": "source-run-genetik", "role": "source",
+            "path": str((runtime_directory / "run_genetik.cpp").resolve()),
+            "sha256": sha256_file(runtime_directory / "run_genetik.cpp")})
+    runtime = _durable_runtime_claims(predecessor, protocol)
     renamed_run_ids = {}
-    renamed_run_ids = {}
+    qualification_run_bindings = {}
     for run in protocol["runs"]:
         if run.get("run_id") in {
                 "preflight-runner-recovery-preflight-r1",
@@ -5495,6 +5528,16 @@ def _durable_successor_protocol(predecessor: dict, destination: Path) -> dict:
         except (OSError, json.JSONDecodeError) as error:
             raise GateError("runner manifest cannot be read while constructing durable successor") from error
         manifest_value["run_id"] = renamed_run_ids.get(manifest_value.get("run_id"), run["run_id"])
+        training_digest = manifest_value.get("training_sha256")
+        if not isinstance(training_digest, str):
+            raise GateError("durable runner manifest is missing its training data digest")
+        if not isinstance(manifest_value.get("training_artifact"), str) or not manifest_value["training_artifact"]:
+            training_matches = [item["id"] for item in protocol["artifacts"]
+                                if item.get("sha256") == training_digest]
+            if len(training_matches) != 1:
+                raise GateError("durable runner training artifact identity is ambiguous")
+            manifest_value["training_artifact"] = training_matches[0]
+        qualification_run_bindings[run["run_id"]] = manifest_value
         manifest_value["output_directory"] = str((destination / "outputs" / "raw" /
                                                    manifest_value["run_id"]).resolve())
         manifest_value["runtime"] = runtime
@@ -5515,13 +5558,44 @@ def _durable_successor_protocol(predecessor: dict, destination: Path) -> dict:
             run["max_address_space_bytes"] = PYSR_ADDRESS_SPACE_BYTES
         else:
             run.pop("max_address_space_bytes", None)
+    qualification_manifest = artifact_by_id.get("manifest-qualification-check")
+    if not isinstance(qualification_manifest, dict):
+        raise GateError("adapter qualification manifest identity is missing")
+    try:
+        qualification_value = json.loads(Path(qualification_manifest["path"]).read_bytes())
+    except (OSError, json.JSONDecodeError) as error:
+        raise GateError("adapter qualification manifest cannot be read") from error
+    for candidate in qualification_value.get("runs", []):
+        if not isinstance(candidate, dict) or not isinstance(candidate.get("run_id"), str):
+            raise GateError("adapter qualification manifest contains a malformed candidate identity")
+        predecessor_run_id = candidate["run_id"]
+        candidate["run_id"] = renamed_run_ids.get(predecessor_run_id, predecessor_run_id)
+        run_manifest = qualification_run_bindings.get(candidate["run_id"])
+        if run_manifest is None:
+            raise GateError("adapter qualification entry has no corresponding frozen runner manifest")
+        training_sha256 = run_manifest.get("training_sha256")
+        if not isinstance(training_sha256, str):
+            raise GateError("adapter qualification runner manifest is missing training_sha256")
+        training_artifact = run_manifest.get("training_artifact")
+        if not isinstance(training_artifact, str) or not training_artifact:
+            matches = [item["id"] for item in protocol["artifacts"]
+                       if item.get("sha256") == training_sha256]
+            if len(matches) != 1:
+                raise GateError("adapter qualification training artifact identity is ambiguous")
+            training_artifact = matches[0]
+        candidate["training_artifact"] = training_artifact
+        candidate["training_sha256"] = training_sha256
+    qualification_relative = Path("inputs") / "run-manifests" / "qualification-check.json"
+    qualification_bytes = canonical_json(qualification_value)
+    qualification_manifest["path"] = str((destination / qualification_relative).resolve())
+    qualification_manifest["sha256"] = sha256_bytes(qualification_bytes)
     return protocol
 
 
 def _durable_manifest_payloads(predecessor: dict, successor: dict,
                                destination: Path) -> dict[Path, bytes]:
     """Materialize all runner manifests with runtime claims inside the package."""
-    runtime = _durable_runtime_claims(predecessor)
+    runtime = _durable_runtime_claims(predecessor, successor)
     old_artifacts = {item.get("id"): item for item in predecessor.get("artifacts", [])}
     new_artifacts = {item.get("id"): item for item in successor.get("artifacts", [])}
     renamed = {}
@@ -5544,6 +5618,15 @@ def _durable_manifest_payloads(predecessor: dict, successor: dict,
         except (OSError, json.JSONDecodeError) as error:
             raise GateError("runner manifest cannot be read while materializing durable successor") from error
         value["run_id"] = renamed.get(value.get("run_id"), value.get("run_id"))
+        training_digest = value.get("training_sha256")
+        if not isinstance(training_digest, str):
+            raise GateError("durable runner manifest is missing its training data digest")
+        if not isinstance(value.get("training_artifact"), str) or not value["training_artifact"]:
+            training_matches = [item["id"] for item in successor["artifacts"]
+                                if item.get("sha256") == training_digest]
+            if len(training_matches) != 1:
+                raise GateError("durable runner training artifact identity is ambiguous")
+            value["training_artifact"] = training_matches[0]
         value["output_directory"] = str((destination / "outputs" / "raw" / run["run_id"]).resolve())
         value["runtime"] = runtime
         profiles = {"Genetik": 36, "PySR": 198, "PyOperon": 83}
@@ -5557,6 +5640,53 @@ def _durable_manifest_payloads(predecessor: dict, successor: dict,
         except ValueError as error:
             raise GateError("successor run manifest escaped its durable package") from error
         payloads[relative] = canonical_json(value)
+    qualification_id = "manifest-qualification-check"
+    old = old_artifacts.get(qualification_id)
+    new = new_artifacts.get(qualification_id)
+    if not isinstance(old, dict) or not isinstance(new, dict):
+        raise GateError("adapter qualification manifest identity is missing")
+    try:
+        value = json.loads(Path(old["path"]).read_bytes())
+    except (OSError, json.JSONDecodeError) as error:
+        raise GateError("adapter qualification manifest cannot be read while materializing successor") from error
+    runner_manifests = {}
+    for before, after in zip(predecessor["runs"], successor["runs"]):
+        binding = before.get("slot_bindings", {}).get("run_manifest", {})
+        if before.get("stage_id") != "runner" or binding.get("kind") != "artifact":
+            continue
+        artifact = old_artifacts.get(binding.get("artifact_id"))
+        if not isinstance(artifact, dict):
+            raise GateError("adapter qualification entry has no frozen runner manifest")
+        try:
+            runner_manifest = json.loads(Path(artifact["path"]).read_bytes())
+        except (OSError, json.JSONDecodeError) as error:
+            raise GateError("adapter qualification runner manifest cannot be read") from error
+        runner_manifests[after["run_id"]] = runner_manifest
+    for candidate in value.get("runs", []):
+        if not isinstance(candidate, dict) or not isinstance(candidate.get("run_id"), str):
+            raise GateError("adapter qualification manifest contains a malformed candidate identity")
+        candidate["run_id"] = renamed.get(candidate["run_id"], candidate["run_id"])
+        runner_manifest = runner_manifests.get(candidate["run_id"])
+        if runner_manifest is None:
+            raise GateError("adapter qualification entry has no corresponding frozen runner manifest")
+        training_sha256 = runner_manifest.get("training_sha256")
+        if not isinstance(training_sha256, str):
+            raise GateError("adapter qualification runner manifest is missing training_sha256")
+        training_artifact = runner_manifest.get("training_artifact")
+        if not isinstance(training_artifact, str) or not training_artifact:
+            matches = [item["id"] for item in successor["artifacts"]
+                       if item.get("sha256") == training_sha256]
+            if len(matches) != 1:
+                raise GateError("adapter qualification training artifact identity is ambiguous")
+            training_artifact = matches[0]
+        candidate["training_artifact"] = training_artifact
+        candidate["training_sha256"] = training_sha256
+    target = Path(new["path"]).resolve()
+    try:
+        relative = target.relative_to(destination.resolve())
+    except ValueError as error:
+        raise GateError("successor qualification manifest escaped its durable package") from error
+    payloads[relative] = canonical_json(value)
     return payloads
 
 

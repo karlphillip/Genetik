@@ -15,6 +15,8 @@ sys.dont_write_bytecode = True
 import check_evidence
 import engineering as eng
 import engineering_hosted as hosted
+import research_execution as research_gate
+from research_pipeline import descriptor_digest, expand_argv
 
 
 def git(cwd, *args):
@@ -516,6 +518,24 @@ class Program(Repository):
     def plan(self, ids):
         return self.queue.program("batch", self.root, self.digest, ids)
 
+    def test_run_memory_override_is_opt_in_and_bounded_by_frozen_program_cap(self):
+        default = {"max_address_space_bytes": 512 * 1024 * 1024}
+        run = {"run_id": "ordinary"}
+        self.assertEqual(research_gate._effective_run_address_space_limit(run, default),
+                         512 * 1024 * 1024)
+        large_cap = {**default, "max_run_address_space_bytes": 4 * 1024 * 1024 * 1024}
+        self.assertEqual(research_gate._effective_run_address_space_limit(
+            {"run_id": "pysr", "max_address_space_bytes": 4 * 1024 * 1024 * 1024},
+            large_cap), 4 * 1024 * 1024 * 1024)
+        with self.assertRaises(research_gate.GateError):
+            research_gate._effective_run_address_space_limit(
+                {"run_id": "ordinary", "max_address_space_bytes": 4 * 1024 * 1024 * 1024},
+                default)
+        with self.assertRaises(research_gate.GateError):
+            research_gate._effective_run_address_space_limit(
+                {"run_id": "unbounded", "max_address_space_bytes": 8 * 1024 * 1024 * 1024},
+                large_cap)
+
     def test_ledger_verified_after_each_slot(self):
         def run(directory, slot):
             receipt = dict(run_id=slot, status="completed", protocol_sha256=self.digest)
@@ -539,6 +559,91 @@ class Program(Repository):
         with self.assertRaises(ValueError):
             self.queue.control(task, "retry")
         self.gate.run_program.assert_called_once()
+
+
+    def test_scoring_can_only_receive_all_authenticated_prior_runner_receipts(self):
+        root = Path(tempfile.mkdtemp()).resolve()
+        self.addCleanup(lambda: __import__("shutil").rmtree(root))
+        runs = {
+            "search-a": {"run_id": "search-a", "stage_id": "runner", "phase_id": "campaign"},
+            "search-b": {"run_id": "search-b", "stage_id": "runner", "phase_id": "campaign"},
+            "scorer": {"run_id": "scorer", "stage_id": "scorer", "phase_id": "scoring"},
+        }
+        binding = [{"kind": "run_receipt", "run_id": run_id}
+                   for run_id in ("search-a", "search-b")]
+        self.assertEqual(research_gate.validate_run_receipt_list_binding(
+            binding, "scorer", "scoring", runs), binding)
+        with self.assertRaises(research_gate.GateError):
+            research_gate.validate_run_receipt_list_binding(binding[:1], "scorer", "scoring", runs)
+        with self.assertRaises(research_gate.GateError):
+            research_gate.validate_run_receipt_list_binding(
+                [binding[0], binding[0]], "scorer", "scoring", runs)
+
+        protocol_sha = "a" * 64
+        events = []
+        for ordinal, run_id in enumerate(("search-a", "search-b")):
+            run_dir = root / "runs" / run_id
+            run_dir.mkdir(parents=True)
+            receipt_path = run_dir / "receipt.json"
+            receipt = {"protocol_sha256": protocol_sha, "run_id": run_id,
+                "invocation_id": f"inv-{ordinal}", "status": "completed",
+                "worker_process_tree_cpu_seconds": ordinal + 1.0,
+                "charged_cpu_seconds": ordinal + 1.25,
+                "target_wall_seconds": ordinal + 2.0,
+                "charged_wall_seconds": ordinal + 2.25,
+                "output_slots": {}}
+            receipt_path.write_bytes(research_gate.canonical_json(receipt) + b"\n")
+            events.append({"event": "completed", "protocol_sha256": protocol_sha,
+                "run_id": run_id, "invocation_id": receipt["invocation_id"],
+                "receipt_path": str(receipt_path), "receipt_sha256": research_gate.sha256_file(receipt_path),
+                "status": "completed"})
+
+        descriptor = {"schema": 1, "stages": {"scorer": {
+            "argv": ["/usr/bin/python3", "--receipts", "{execution_receipts}"],
+            "input_roles": ["execution_receipts"], "output_roles": []}}}
+        descriptor["sha256"] = descriptor_digest(descriptor)
+        config = {"pipeline_descriptor": descriptor, "run_by_id": runs}
+        target = {"run_id": "scorer", "stage_id": "scorer", "phase_id": "scoring",
+            "slot_bindings": {"execution_receipts": binding}}
+        target_dir = root / "runs" / "scorer"
+        target_dir.mkdir()
+        argv, hashes, outputs, paths = research_gate._resolve_pipeline_inputs(
+            root, config, target, target_dir, protocol_sha, events)
+        self.assertEqual(len(argv), 4)
+        self.assertEqual(len(hashes["execution_receipts"]), 2)
+        self.assertEqual(len(paths["execution_receipts"]), 2)
+        self.assertEqual(argv, expand_argv(descriptor, "scorer", {
+            "execution_receipts": paths["execution_receipts"]}))
+        loaded = json.loads(Path(paths["execution_receipts"][1]).read_text())
+        self.assertEqual(loaded["charged_cpu_seconds"], 2.25)
+
+        receipt_path = Path(paths["execution_receipts"][0])
+        receipt_path.chmod(0o644)
+        receipt_path.write_text("tampered")
+        with self.assertRaises(research_gate.GateError):
+            research_gate._resolve_pipeline_inputs(root, config, target, target_dir,
+                                                   protocol_sha, events)
+
+    def test_preflight_scorer_empty_execution_receipt_list_verifies(self):
+        root = Path(tempfile.mkdtemp()).resolve()
+        self.addCleanup(lambda: __import__("shutil").rmtree(root))
+        manifest = root / "manifest.json"
+        manifest.write_text("{}\n")
+        research_gate._validate_bounded_receipt_input_evidence({
+            "input_slot_paths": {"run_manifest": str(manifest), "execution_receipts": []},
+            "input_slot_hashes": {
+                "run_manifest": research_gate.sha256_file(manifest), "execution_receipts": []},
+        })
+        with self.assertRaises(research_gate.GateError):
+            research_gate._validate_bounded_receipt_input_evidence({
+                "input_slot_paths": {"candidate_outputs": []},
+                "input_slot_hashes": {"candidate_outputs": []},
+            })
+        with self.assertRaises(research_gate.GateError):
+            research_gate._validate_bounded_receipt_input_evidence({
+                "input_slot_paths": {"execution_receipts": []},
+                "input_slot_hashes": {"execution_receipts": ["a" * 64]},
+            })
 
     def test_wrong_receipt_for_same_slot_stops_dispatch(self):
         def run(directory, slot):

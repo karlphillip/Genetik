@@ -12,7 +12,7 @@ STAGES = ("runner", "verifier", "scorer", "aggregator")
 STAGE_INPUT_ROLES = {
     "runner": frozenset({"run_manifest", "training_bundle"}),
     "verifier": frozenset({"run_manifest", "candidate_outputs"}),
-    "scorer": frozenset({"run_manifest", "candidate_outputs", "verified_receipts", "assessment_bundle"}),
+    "scorer": frozenset({"run_manifest", "candidate_outputs", "verified_receipts", "assessment_bundle", "execution_receipts"}),
     "aggregator": frozenset({"run_manifest", "scores_input"}),
 }
 STAGE_OUTPUT_ROLES = {
@@ -167,6 +167,8 @@ def expand_argv(descriptor: dict, stage_name: str, slots: dict[str, str | list[s
             raise PipelineDescriptorError(f"{stage_name} missing permitted slot {slot}")
         value = slots[slot]
         paths = value if isinstance(value, list) else [value]
+        if slot == "execution_receipts" and paths == []:
+            continue
         if not paths or not all(isinstance(item, str) and Path(item).is_absolute() for item in paths):
             raise PipelineDescriptorError(f"{stage_name} slot {slot} must contain absolute path(s)")
         result.extend(str(Path(item).resolve()) for item in paths)

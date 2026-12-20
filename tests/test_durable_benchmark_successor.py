@@ -185,6 +185,24 @@ class DurableBenchmarkSuccessorReplay(unittest.TestCase):
                 self.assertEqual(active["frozen_protocol_sha256"], digest)
                 self.assertEqual(gate.read_frozen_program(destination)[2], digest)
                 self.assertEqual(gate.resolve_active_successor_program(durable_source), destination)
+                protocol = gate.read_frozen_program(destination)[0]
+                artifact_map = {item["id"]: item for item in protocol["artifacts"]}
+                profiles = {"Genetik": (30, 40, 36, 3), "PySR": (135, 205, 198, 8),
+                            "PyOperon": (65, 90, 83, 8)}
+                checked_manifests = 0
+                for run in protocol["runs"]:
+                    binding = run.get("slot_bindings", {}).get("run_manifest", {})
+                    if run.get("stage_id") != "runner" or binding.get("kind") != "artifact":
+                        continue
+                    manifest = json.loads(Path(artifact_map[binding["artifact_id"]]["path"]).read_bytes())
+                    framework = manifest["framework"]
+                    cpu, wall, deadline, supervisor = profiles[framework]
+                    self.assertEqual((run["max_cpu_seconds"], run["max_wall_seconds"],
+                                      run["max_supervisor_cpu_seconds"]), (cpu, wall, supervisor))
+                    self.assertEqual(manifest["process_seconds"], deadline)
+                    self.assertIn("runtime", manifest)
+                    checked_manifests += 1
+                self.assertEqual(checked_manifests, 265)
 
                 # Restart repair after the append committed but the budget cache did not.
                 stale_ledger = root / "stale-ledger"

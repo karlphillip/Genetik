@@ -5451,32 +5451,33 @@ def _durable_successor_protocol(predecessor: dict, destination: Path) -> dict:
         for name, stage in descriptor["stages"].items()
     }
     manifests = {item["id"]: item for item in protocol["artifacts"] if item.get("role") == "run-manifest"}
-    if GENETIK_RESEARCH_EXECUTABLE is not None:
-        source_path = BENCHMARK_SOURCE_ROOT / "run_genetik.cpp"
-        if (not GENETIK_RESEARCH_EXECUTABLE.is_file() or GENETIK_RESEARCH_EXECUTABLE.is_symlink()
-                or not os.access(GENETIK_RESEARCH_EXECUTABLE, os.X_OK) or not source_path.is_file()):
-            raise GateError("corrected qualified Genetik adapter source or executable is unavailable")
-        runtime_directory = destination.parent / f"{destination.name}.runtime"
-        runtime_directory.mkdir(parents=True, exist_ok=True)
-        for source, target, mode in ((GENETIK_RESEARCH_EXECUTABLE,
-                                      runtime_directory / "run_genetik", 0o500),
-                                     (source_path, runtime_directory / "run_genetik.cpp", 0o400)):
-            source_bytes = source.read_bytes()
-            if target.exists():
-                if target.is_symlink() or sha256_file(target) != sha256_bytes(source_bytes):
-                    raise GateError("durable Genetik runtime asset already differs from its reviewed source")
-            else:
-                write_exclusive(target, source_bytes, mode)
-            if sha256_file(target) != sha256_bytes(source_bytes):
-                raise GateError("durable Genetik runtime asset failed digest verification")
-        runtime_artifact = artifact_by_id.get("runtime-07")
-        if not isinstance(runtime_artifact, dict):
-            raise GateError("pinned Genetik runtime artifact identity is missing")
-        runtime_artifact["path"] = str((runtime_directory / "run_genetik").resolve())
-        runtime_artifact["sha256"] = sha256_file(runtime_directory / "run_genetik")
-        protocol["artifacts"].append({"id": "source-run-genetik", "role": "source",
-            "path": str((runtime_directory / "run_genetik.cpp").resolve()),
-            "sha256": sha256_file(runtime_directory / "run_genetik.cpp")})
+    if GENETIK_RESEARCH_EXECUTABLE is None:
+        raise GateError("corrected qualified Genetik executable must be explicitly pinned")
+    source_path = BENCHMARK_SOURCE_ROOT / "run_genetik.cpp"
+    if (not GENETIK_RESEARCH_EXECUTABLE.is_file() or GENETIK_RESEARCH_EXECUTABLE.is_symlink()
+            or not os.access(GENETIK_RESEARCH_EXECUTABLE, os.X_OK) or not source_path.is_file()):
+        raise GateError("corrected qualified Genetik adapter source or executable is unavailable")
+    runtime_directory = destination.parent / f"{destination.name}.runtime"
+    runtime_directory.mkdir(parents=True, exist_ok=True)
+    for source, target, mode in ((GENETIK_RESEARCH_EXECUTABLE,
+                                  runtime_directory / "run_genetik", 0o500),
+                                 (source_path, runtime_directory / "run_genetik.cpp", 0o400)):
+        source_bytes = source.read_bytes()
+        if target.exists():
+            if target.is_symlink() or sha256_file(target) != sha256_bytes(source_bytes):
+                raise GateError("durable Genetik runtime asset already differs from its reviewed source")
+        else:
+            write_exclusive(target, source_bytes, mode)
+        if sha256_file(target) != sha256_bytes(source_bytes):
+            raise GateError("durable Genetik runtime asset failed digest verification")
+    runtime_artifact = artifact_by_id.get("runtime-07")
+    if not isinstance(runtime_artifact, dict):
+        raise GateError("pinned Genetik runtime artifact identity is missing")
+    runtime_artifact["path"] = str((runtime_directory / "run_genetik").resolve())
+    runtime_artifact["sha256"] = sha256_file(runtime_directory / "run_genetik")
+    protocol["artifacts"].append({"id": "source-run-genetik", "role": "source",
+        "path": str((runtime_directory / "run_genetik.cpp").resolve()),
+        "sha256": sha256_file(runtime_directory / "run_genetik.cpp")})
     runtime = _durable_runtime_claims(predecessor, protocol)
     renamed_run_ids = {}
     qualification_run_bindings = {}

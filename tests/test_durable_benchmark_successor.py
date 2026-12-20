@@ -44,8 +44,10 @@ class DurableBenchmarkSuccessorReplay(unittest.TestCase):
             root = Path(temp)
             source = root / "source"
             source.mkdir()
-            for name in ("pipeline_stage.py", "assess.py", "run_genetik.cpp"):
+            for name in ("pipeline_stage.py", "assess.py", "run_genetik.cpp", "run_genetik"):
                 (source / name).write_text("# reviewed fixture\n", encoding="utf-8")
+            executable = source / "run_genetik"
+            executable.chmod(0o500)
             manifests = {}
             artifacts = [
                 {"id": "source-pipeline_stage", "path": "old/pipeline_stage.py", "sha256": "0" * 64},
@@ -87,6 +89,7 @@ class DurableBenchmarkSuccessorReplay(unittest.TestCase):
                 "genetik_executable", "pysr_python", "operon_python",
                 "julia_executable", "julia_project", "julia_depot")}
             with (mock.patch.object(gate, "BENCHMARK_SOURCE_ROOT", source),
+                  mock.patch.object(gate, "GENETIK_RESEARCH_EXECUTABLE", executable),
                   mock.patch.object(gate, "_durable_runtime_claims", return_value=runtime)):
                 successor = gate._durable_successor_protocol(predecessor, root / "durable")
             self.assertEqual(predecessor["program_budget"]["max_lifetime_invocations"], 277)

@@ -110,11 +110,16 @@ def _validate_candidate_binding(candidate: dict, run: dict, *, qualification: bo
             raise ValueError(f"candidate {key} claim differs from the frozen run")
         if qualification and actual is None:
             raise ValueError(f"qualification candidate is missing its {key} claim")
-    for key in ("configuration", "config"):
-        if candidate.get(key) is not None and candidate[key] != configuration:
-            raise ValueError("candidate configuration claim differs from the frozen run")
-        if qualification and candidate.get(key) is None:
-            raise ValueError("qualification candidate is missing its configuration claim")
+    # Adapters historically use either public field name.  At least one
+    # non-null claim is required for qualification; when both are present both
+    # must agree.  This preserves strict identity binding without requiring
+    # every adapter to duplicate the same value under two names.
+    configuration_claims = [candidate[key] for key in ("configuration", "config")
+                             if candidate.get(key) is not None]
+    if any(value != configuration for value in configuration_claims):
+        raise ValueError("candidate configuration claim differs from the frozen run")
+    if qualification and not configuration_claims:
+        raise ValueError("qualification candidate is missing its configuration claim")
     if candidate.get("framework_seed") is not None and candidate.get("framework_seed") != framework_seed:
         raise ValueError("candidate framework seed differs from the protocol mapping")
     if candidate.get("framework_seed_mapping") is not None and candidate.get("framework_seed_mapping") != seed_mapping:
@@ -300,6 +305,20 @@ def verifier(args, manifest):
                     "dispatch_status": candidate.get("dispatch_status"),
                     "candidate_sha256": hashlib.sha256(json.dumps(candidate, sort_keys=True,
                         separators=(",", ":")).encode()).hexdigest()})
+                # Preserve adapter-level phase measurements in the verified
+                # receipt; the scorer carries them into the final row.
+                for source, target in (("adapter_cpu_seconds", "adapter_cpu_seconds"),
+                    ("adapter_elapsed_seconds", "adapter_elapsed_seconds"),
+                    ("import_startup_seconds", "startup_seconds"),
+                    ("search_and_fit_seconds", "search_and_fit_seconds"),
+                    ("export_seconds", "export_seconds"),
+                    ("initializer_called", "initializer_called"),
+                    ("initializer_status", "initializer_status"),
+                    ("constructed_expressions", "constructed_expressions"),
+                    ("initializer_work_units", "initializer_work_units"),
+                    ("initializer_fallback", "initializer_fallback")):
+                    if source in candidate:
+                        record[target] = candidate[source]
                 if manifest.get("qualification"):
                     if status != "verified" or parity != "match":
                         raise ValueError(f"adapter export qualification failed for {run['run_id']}: status={status}, parity={parity}")
@@ -338,6 +357,28 @@ def scorer(args, manifest):
         raise ValueError("candidate output identities differ from the run manifest")
     if set(receipts) != {run["run_id"] for run in manifest["runs"]}:
         raise ValueError("verified receipt identities differ from the run manifest")
+    execution_receipts = {}
+    candidate_source_hashes = {}
+    for source_path in args.candidate_output:
+        source = read(source_path)
+        source_rows = source if isinstance(source, list) else [source]
+        for source_row in source_rows:
+            if not isinstance(source_row, dict) or not isinstance(source_row.get("run_id"), str):
+                raise ValueError("candidate output contains a malformed run identity")
+            if source_row["run_id"] in candidate_source_hashes:
+                raise ValueError("candidate output contains duplicate source run identities")
+            candidate_source_hashes[source_row["run_id"]] = sha(Path(source_path))
+    for path in getattr(args, "execution_receipts", None) or []:
+        value = read(path)
+        if not isinstance(value, dict) or not isinstance(value.get("run_id"), str):
+            raise ValueError("execution receipt is malformed")
+        if value["run_id"] in execution_receipts:
+            raise ValueError("execution receipts contain duplicate run identities")
+        if value.get("status") != "completed":
+            raise ValueError(f"execution receipt is not a completed search: {value['run_id']}")
+        execution_receipts[value["run_id"]] = (value, Path(path))
+    if execution_receipts and set(execution_receipts) != {run["run_id"] for run in manifest["runs"]}:
+        raise ValueError("execution receipt identities differ from the frozen run set")
     bundle = read(args.assessment_bundle)
     if manifest.get("preflight_id"):
         bundled = {row["id"]: row for row in bundle.get("controls", [])}
@@ -351,8 +392,34 @@ def scorer(args, manifest):
         datasets = manifest["datasets"]
     else:
         datasets = bundle.get("datasets", {})
+    # Validate evidence identity before mathematical evaluation.  Corrupt or
+    # misbound artifacts are campaign failures; only an otherwise valid
+    # expression that cannot be evaluated on the assessment domain is a
+    # mathematical outcome.
+    datasets = datasets if isinstance(datasets, dict) else {}
+    assessment_rows = {}
+    for run in manifest["runs"]:
+        if run["task"] not in datasets:
+            raise ValueError(f"assessment dataset is missing for task {run['task']}")
+        dataset = datasets[run["task"]]
+        if (dataset.get("id") != run.get("assessment_artifact")
+                or dataset.get("sha256") != run.get("assessment_sha256")):
+            raise ValueError(f"assessment binding differs from the frozen run for {run['run_id']}")
+        assessment_path = Path(dataset["path"]).resolve(strict=True)
+        if sha(assessment_path) != dataset["sha256"]:
+            raise ValueError(f"assessment artifact integrity mismatch for {run['task']}")
+        # Parse once outside the candidate-error handler: malformed data is
+        # infrastructure/evidence failure, never an invalid equation.
+        assessment_rows[run["task"]] = read_csv(dataset.get("evaluation_path", assessment_path))
+        if not preflight_mode and sha(Path(run["training_path"])) != run["training_sha256"]:
+            raise ValueError(f"training artifact integrity mismatch for {run['task']}")
     scored = []
     for run in manifest["runs"]:
+        # The validation loop above leaves its final `dataset` binding in
+        # local scope. Select the matching assessment for every run here;
+        # otherwise all scored rows can silently inherit the last workload's
+        # artifact identity despite using task-specific prediction rows.
+        dataset = datasets[run["task"]]
         candidate = candidates.get(run["run_id"], {})
         receipt = receipts.get(run["run_id"], {})
         row = {key: run[key] for key in ("run_id", "task", "task_family", "configuration", "seed")}
@@ -364,20 +431,57 @@ def scorer(args, manifest):
                     "candidate_status": candidate.get("candidate_status", "missing_export"),
                     "dispatch_status": candidate.get("dispatch_status", "missing_process_record"),
                     "primary_recovery": False})
+        # Preserve adapter timings from the actual dispatcher record and the
+        # independently verified runner-execution receipt when supplied by
+        # the frozen supervisor.  None means unavailable, never zero.
+        for key in ("adapter_cpu_seconds", "adapter_elapsed_seconds",
+                    "startup_seconds", "search_and_fit_seconds", "export_seconds",
+                    "process_tree_cpu_seconds", "charged_cpu_seconds",
+                    "elapsed_seconds", "charged_elapsed_seconds",
+                    "initializer_called", "initializer_status",
+                    "constructed_expressions", "initializer_work_units",
+                    "initializer_fallback"):
+            if key in receipt:
+                row[key] = receipt[key]
+            elif key in candidate:
+                row[key] = candidate[key]
         if receipt.get("status") == "verified":
+            candidate_sha = hashlib.sha256(json.dumps(candidate, sort_keys=True,
+                separators=(",", ":")).encode()).hexdigest()
+            if receipt.get("candidate_sha256") != candidate_sha:
+                raise ValueError("verified receipt does not bind the submitted candidate")
+            if any(receipt.get(key) != run.get(key) for key in
+                   ("run_id", "task", "task_family", "configuration", "seed")):
+                raise ValueError("verified receipt is associated with a different run")
+            if (candidate.get("run_id") != run["run_id"]
+                    or candidate.get("task") != run["task"]
+                    or candidate.get("seed") != run["seed"]
+                    or any(candidate.get(key) is not None and candidate[key] != run["configuration"]
+                           for key in ("configuration", "config"))):
+                raise ValueError("candidate identity is associated with a different run")
+            execution_record = execution_receipts.get(run["run_id"])
+            if execution_receipts:
+                execution_receipt, execution_path = execution_record
+                protocol_digest = execution_receipt.get("protocol_sha256")
+                if (not isinstance(protocol_digest, str) or len(protocol_digest) != 64
+                        or any(ch not in "0123456789abcdef" for ch in protocol_digest)
+                        or execution_receipt.get("run_id") != run["run_id"]
+                        or execution_receipt.get("status") != "completed"):
+                    raise ValueError("execution receipt is not bound to the verified search")
+                output_slot = execution_receipt.get("output_slots", {}).get("candidate_outputs")
+                if (not isinstance(output_slot, dict)
+                        or output_slot.get("sha256") != candidate_source_hashes.get(run["run_id"])):
+                    raise ValueError("execution receipt does not bind the candidate output artifact")
+                row.update({"process_tree_cpu_seconds": execution_receipt.get("worker_process_tree_cpu_seconds",
+                            execution_receipt.get("cpu_seconds")),
+                    "charged_cpu_seconds": execution_receipt.get("charged_cpu_seconds"),
+                    "elapsed_seconds": execution_receipt.get("target_wall_seconds",
+                            execution_receipt.get("wall_seconds")),
+                    "charged_elapsed_seconds": execution_receipt.get("charged_wall_seconds"),
+                    "peak_rss_bytes_lower_bound": execution_receipt.get("peak_process_group_rss_bytes"),
+                    "execution_receipt_sha256": sha(execution_path)})
             try:
-                candidate_sha = hashlib.sha256(json.dumps(candidate, sort_keys=True,
-                    separators=(",", ":")).encode()).hexdigest()
-                if receipt.get("candidate_sha256") != candidate_sha:
-                    raise ValueError("verified receipt does not bind the submitted candidate")
-                if any(receipt.get(key) != run.get(key) for key in
-                       ("run_id", "task", "task_family", "configuration", "seed")):
-                    raise ValueError("verified receipt is associated with a different run")
-                dataset = datasets[run["task"]]
-                assessment_path = Path(dataset["path"])
-                if dataset["id"] != run.get("assessment_artifact") or dataset["sha256"] != run.get("assessment_sha256") or sha(assessment_path) != dataset["sha256"]:
-                    raise ValueError("assessment data identity mismatch")
-                x, y = read_csv(dataset.get("evaluation_path", assessment_path))
+                x, y = assessment_rows[run["task"]]
                 pred = evaluate(candidate["expression"], x)
                 mse = float(((pred-y) ** 2).mean())
                 exact = bool((pred == y).all())
@@ -454,6 +558,7 @@ def main():
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--candidate-output", nargs="*"); parser.add_argument("--verified-receipts", nargs="*")
     parser.add_argument("--assessment-bundle"); parser.add_argument("--scores-input", nargs="*")
+    parser.add_argument("--execution-receipts", nargs="*", default=[])
     parser.add_argument("--output", required=True)
     args = parser.parse_args(); manifest = read(args.manifest)
     {"runner": runner, "verifier": verifier, "scorer": scorer, "aggregator": aggregator}[args.stage](args, manifest)

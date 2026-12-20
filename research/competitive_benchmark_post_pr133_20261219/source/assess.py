@@ -279,7 +279,7 @@ def aggregate(c: dict) -> dict:
                             "median_charged_cpu_seconds": statistics.median([r["charged_cpu_seconds"] for r in data if isinstance(r.get("charged_cpu_seconds"), (int, float))]) if any(isinstance(r.get("charged_cpu_seconds"), (int, float)) for r in data) else None,
                             "median_elapsed_seconds": statistics.median([r["elapsed_seconds"] for r in data if isinstance(r.get("elapsed_seconds"), (int, float))]) if any(isinstance(r.get("elapsed_seconds"), (int, float)) for r in data) else None,
                             "recovery_per_process_cpu_second": (sum(bool(r.get("primary_recovery")) for r in data) / sum((r.get("process_tree_cpu_seconds") if isinstance(r.get("process_tree_cpu_seconds"), (int, float)) else r.get("adapter_cpu_seconds", 0)) for r in data if (isinstance(r.get("process_tree_cpu_seconds"), (int, float)) or isinstance(r.get("adapter_cpu_seconds"), (int, float))) and (r.get("process_tree_cpu_seconds") or r.get("adapter_cpu_seconds", 0)) > 0)) if any(isinstance(r.get("process_tree_cpu_seconds"), (int, float)) or isinstance(r.get("adapter_cpu_seconds"), (int, float)) for r in data) else None,
-                            "initializer_fallbacks": sum(r.get("adapter_record", {}).get("initializer_status") == "resource_limit" for r in data),
+                            "initializer_fallbacks": sum(r.get("initializer_status", r.get("adapter_record", {}).get("initializer_status")) == "resource_limit" for r in data),
                             "execution_failures": sum(r.get("verification_status") in {"execution_binding_failure", "artifact_integrity_failure", "framework_failure"} for r in data),
                             "missing_or_inconsistent": sum(r.get("verification_status") not in {"verified", "search_timeout", "search_no_candidate", "invalid_export", "inconsistent_export"} for r in data)})
     paired = []
@@ -349,7 +349,7 @@ def aggregate_rows(rows: list[dict], output_path: str | Path) -> dict:
                 "median_startup_seconds": statistics.median([r["startup_seconds"] for r in data if isinstance(r.get("startup_seconds"), (int, float))]) if any(isinstance(r.get("startup_seconds"), (int, float)) for r in data) else None,
                 "median_search_and_fit_seconds": statistics.median([r["search_and_fit_seconds"] for r in data if isinstance(r.get("search_and_fit_seconds"), (int, float))]) if any(isinstance(r.get("search_and_fit_seconds"), (int, float)) for r in data) else None,
                 "median_export_seconds": statistics.median([r["export_seconds"] for r in data if isinstance(r.get("export_seconds"), (int, float))]) if any(isinstance(r.get("export_seconds"), (int, float)) for r in data) else None,
-                "initializer_fallbacks": sum(r.get("adapter_record", {}).get("initializer_status") == "resource_limit" for r in data),
+                "initializer_fallbacks": sum(r.get("initializer_status", r.get("adapter_record", {}).get("initializer_status")) == "resource_limit" for r in data),
                 "recovery_per_process_cpu_second": (sum(bool(r.get("primary_recovery")) for r in data) / sum(selected_cpu)) if selected_cpu else None,
                 "missing_invalid_or_inconsistent": sum(r.get("verification_status") not in {
                     "verified", "search_timeout", "search_no_candidate", "invalid_export", "inconsistent_export"} for r in data)})

@@ -138,8 +138,8 @@ def main():
         "input_roles": ["run_manifest"], "output_roles": ["candidate_outputs"]},
       "verifier": {"argv": pycmd + ["verifier", "--manifest", "{run_manifest}", "--candidate-output", "{candidate_outputs}", "--output", "{verified_receipts}"],
         "input_roles": ["run_manifest", "candidate_outputs"], "output_roles": ["verified_receipts"]},
-      "scorer": {"argv": pycmd + ["scorer", "--manifest", "{run_manifest}", "--candidate-output", "{candidate_outputs}", "--verified-receipts", "{verified_receipts}", "--assessment-bundle", "{assessment_bundle}", "--output", "{scores_output}"],
-        "input_roles": ["run_manifest", "candidate_outputs", "verified_receipts", "assessment_bundle"], "output_roles": ["scores_output"]},
+      "scorer": {"argv": pycmd + ["scorer", "--manifest", "{run_manifest}", "--candidate-output", "{candidate_outputs}", "--verified-receipts", "{verified_receipts}", "--assessment-bundle", "{assessment_bundle}", "--execution-receipts", "{execution_receipts}", "--output", "{scores_output}"],
+        "input_roles": ["run_manifest", "candidate_outputs", "verified_receipts", "assessment_bundle", "execution_receipts"], "output_roles": ["scores_output"]},
       "aggregator": {"argv": pycmd + ["aggregator", "--manifest", "{run_manifest}", "--scores-input", "{scores_input}", "--output", "{report_output}"],
         "input_roles": ["run_manifest", "scores_input"], "output_roles": ["report_output"]}}
     for name, stage in stages.items():
@@ -163,10 +163,12 @@ def main():
             "method": item["configuration"], "seed": item["seed"],
             "training_artifact": item["training_artifact"], "assessment_artifact": item["assessment_artifact"]})
 
-    def run(run_id, phase, stage, binds, cpu_cap, wall_cap, supervisor_cpu=3):
+    def run(run_id, phase, stage, binds, cpu_cap, wall_cap, supervisor_cpu=3,
+            address_space_bytes=512*1024**2):
         record = {"run_id": run_id, "phase_id": phase, "stage_id": stage, "slot_bindings": binds,
             "stdin_artifact": None, "max_cpu_seconds": cpu_cap, "max_wall_seconds": wall_cap,
-            "max_supervisor_cpu_seconds": supervisor_cpu}
+            "max_supervisor_cpu_seconds": supervisor_cpu,
+            "max_address_space_bytes": address_space_bytes}
         runs.append(record); phases[phase].append(run_id); return record
 
     # Four descriptor-bound stages are exercised by the synthetic admission gate.
@@ -178,7 +180,8 @@ def main():
     run("preflight-scorer", "preflight", "scorer", {"run_manifest": {"kind": "controller_file", "path": preflight_inputs["scorer"]},
         "candidate_outputs": {"kind": "run_output", "run_id": "preflight-runner", "slot": "candidate_outputs"},
         "verified_receipts": {"kind": "run_output", "run_id": "preflight-verifier", "slot": "verified_receipts"},
-        "assessment_bundle": {"kind": "controller_file", "path": "inputs/preflight-assessment.json"}}, 20, 30)
+        "assessment_bundle": {"kind": "controller_file", "path": "inputs/preflight-assessment.json"},
+        "execution_receipts": []}, 20, 30)
     run("preflight-aggregator", "preflight", "aggregator", {"run_manifest": {"kind": "controller_file", "path": preflight_inputs["aggregator"]},
         "scores_input": {"kind": "run_output", "run_id": "preflight-scorer", "slot": "scores_output"}}, 20, 30)
 
@@ -207,7 +210,7 @@ def main():
                 "runtime": runtime_manifest()}
             cp = configs / f"{rid}.json"; write(cp, cfg); add(artifacts, seen, f"manifest-{rid}", cp, "run-manifest")
             run(rid, "preflight", "runner", {"run_manifest": {"kind": "artifact", "artifact_id": f"manifest-{rid}"}},
-                profile[0], profile[1], profile[3])
+                profile[0], profile[1], profile[3], 4*1024**3 if fw == "PySR" else 512*1024**2)
     qual_manifest = out / "manifests/qualification.json"
     qual_runs = []
     for ordinal, (fam, c) in enumerate((fam,c) for fam in ("historical", "recent") for c in ("A", "B", "C", "PySR", "PyOperon")):
@@ -243,7 +246,8 @@ def main():
             "runtime": runtime_manifest()}
         cp = configs / f"{rid}.json"; write(cp, cfg); add(artifacts, seen, f"manifest-{rid}", cp, "run-manifest")
         run(rid, "campaign", "runner", {"run_manifest": {"kind": "artifact", "artifact_id": f"manifest-{rid}"}},
-            outer_cpu, outer_wall, supervisor_cpu)
+            outer_cpu, outer_wall, supervisor_cpu,
+            4*1024**3 if fw == "PySR" else 512*1024**2)
 
     verify_manifest = out / "manifests/verify.json"
     write(verify_manifest, {"runs": [{k: r[k] for k in ("run_id", "task", "task_family", "configuration", "seed", "training_path", "training_sha256", "training_artifact")} for r in matrix["runs"]]})
@@ -269,7 +273,9 @@ def main():
     run("score-heldout", "scoring", "scorer", {"run_manifest": {"kind": "artifact", "artifact_id": "manifest-score-all"},
         "candidate_outputs": all_refs,
         "verified_receipts": {"kind": "run_output", "run_id": "verify-candidates", "slot": "verified_receipts"},
-        "assessment_bundle": {"kind": "artifact", "artifact_id": "assessment-bundle-index"}}, 300, 360)
+        "assessment_bundle": {"kind": "artifact", "artifact_id": "assessment-bundle-index"},
+        "execution_receipts": [{"kind": "run_receipt", "run_id": row["run_id"]}
+                                for row in matrix["runs"]]}, 300, 360)
 
     agg_manifest = out / "manifests/aggregate.json"
     write(agg_manifest, {"tasks": [w["id"] for w in matrix["workloads"]], "configurations": ["A","B","C","PySR","PyOperon"]})
@@ -312,12 +318,16 @@ def main():
         "source_commit": "cd0818bc04604df6aa29d09409dfd3d02efd9178", "artifacts": artifacts,
         "pipeline_descriptor": descriptor, "pipeline_identity": identity,
         "limits": {"max_invocations": len(runs), "max_address_space_bytes": 512*1024**2,
+            "max_run_address_space_bytes": 4*1024**3,
             "max_cpu_seconds": 360, "max_wall_seconds": 360, "max_total_cpu_seconds": 18_000,
             "max_total_wall_seconds": 25_200, "max_stdin_bytes": 65536,
             "max_output_bytes": 16*1024**2, "max_file_bytes": 1024**3},
         "program_budget": {"program_id": PROGRAM,
             "ledger_dir": str((Path.home()/".local/state/genetik/research-process-ledgers"/PROGRAM).resolve()),
-            "max_lifetime_invocations": len(runs), "max_lifetime_cpu_seconds": 18_000,
+            # Nine prior reservations remain charged in the canonical ledger;
+            # keep the new 273-slot frozen matrix intact and authorize its full
+            # lifetime total without resetting historical accounting.
+            "max_lifetime_invocations": 282, "max_lifetime_cpu_seconds": 18_000,
             "max_lifetime_wall_seconds": 25_200},
         "phase_plan": [{"phase_id": phase, "run_ids": ids} for phase, ids in phases.items()],
         "preflight_qualification": {"stage_run_ids": {"runner":"preflight-runner","verifier":"preflight-verifier","scorer":"preflight-scorer","aggregator":"preflight-aggregator"},

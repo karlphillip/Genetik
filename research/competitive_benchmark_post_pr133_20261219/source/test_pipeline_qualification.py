@@ -175,9 +175,8 @@ class ProductionPipelineQualification(unittest.TestCase):
             assessment_bundle=str(write(self.root / "assessment-bundle.json",
                                         {"controls": self.base["controls"]})),
             output=str(self.root / "scores.json"))
-        pipeline_stage.scorer(args, scorer_manifest)
-        self.assertEqual(json.loads(Path(args.output).read_text())[0]["heldout_status"],
-                         "invalid_on_assessment")
+        with self.assertRaisesRegex(ValueError, "does not bind"):
+            pipeline_stage.scorer(args, scorer_manifest)
 
     def test_assessment_identity_and_observation_count_are_bound(self):
         _, receipts, scores = self.run_pipeline()

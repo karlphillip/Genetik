@@ -1,4 +1,76 @@
 {
+  "engineering_attempts": [
+    {
+      "cpu_seconds_charged": 395.407052,
+      "id": "early_direct_runtime",
+      "invocations": 15,
+      "outcome": "adapter candidates collected; preceding source integration iteration",
+      "wall_seconds_charged": 407.4051952618174
+    },
+    {
+      "cpu_seconds_charged": 13.396649,
+      "id": "preflight_iteration_3",
+      "invocations": 4,
+      "outcome": "bounded production preflight attempt",
+      "wall_seconds_charged": 13.83598623983562
+    },
+    {
+      "cpu_seconds_charged": 13.39161,
+      "id": "preflight_iteration_4",
+      "invocations": 4,
+      "outcome": "bounded production preflight attempt",
+      "wall_seconds_charged": 13.85965094389394
+    },
+    {
+      "cpu_seconds_charged": 13.403499,
+      "id": "preflight_iteration_5",
+      "invocations": 4,
+      "outcome": "255/255 stage outputs; qualification exposed assessment binding defect",
+      "wall_seconds_charged": 13.886317205615342
+    },
+    {
+      "cpu_seconds_charged": 3.265087,
+      "id": "preflight_source_layout_rehearsal",
+      "invocations": 1,
+      "outcome": "failed runner because disposable copy did not preserve import layout; no candidate search",
+      "wall_seconds_charged": 3.385296246036887
+    },
+    {
+      "cpu_seconds_charged": 403.186834,
+      "id": "current_production_manifest_bounded_replay",
+      "invocations": 17,
+      "outcome": "qualified preflight, 10 searches, verification, scoring and aggregation passed",
+      "wall_seconds_charged": 416.19407009799033
+    },
+    {
+      "cpu_seconds_charged": 200.222816,
+      "id": "feynman_crlf_fixture_replay",
+      "invocations": 10,
+      "outcome": "Genetik adapters rejected CRLF CSV headers; PySR/PyOperon ran; verification rejected missing Genetik exports",
+      "wall_seconds_charged": 207.1174282520078
+    },
+    {
+      "cpu_seconds_charged": 208.173496,
+      "id": "feynman_lf_fixture_replay",
+      "invocations": 12,
+      "outcome": "all five configurations completed and production verification/scoring/aggregation passed",
+      "wall_seconds_charged": 214.3059222465381
+    },
+    {
+      "cpu_seconds_charged": 3.248811,
+      "id": "initial_disposable_protocol_rehearsal",
+      "invocations": 1,
+      "outcome": "isolated protocol rehearsal",
+      "wall_seconds_charged": 3.3427758966572583
+    }
+  ],
+  "engineering_totals": {
+    "allowance_cpu_seconds": 7200,
+    "allowance_elapsed_seconds": 14400,
+    "cpu_seconds_charged": 1325.056509,
+    "invocations": 83,
+    "wall_seconds_charged": 1346.4536616471596
+  },
   "generated_qualification_manifest_sha256": "b1b5858ad81db260ab43c2af708225d6b5022d54dda09fdda94bea0b44fa1d4b",
   "preflight_exact_bindings": 255,
   "preflight_expected_bindings": 255,

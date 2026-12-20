@@ -53,6 +53,13 @@ Per-run synthetic measurements are in
 [`outputs/bounded-integration-summary.json`](outputs/bounded-integration-summary.json).
 The raw temporary executor receipts remain in disposable `/tmp` packages and
 are intentionally not published because they contain machine-specific paths.
+Across all disposable gate rehearsals for this correction, including failed
+fixture and package-layout attempts, the charged engineering total was 83
+invocations, 1,325.056509 CPU seconds, and 1,346.453662 elapsed seconds. The
+first Feynman fixture used CRLF CSV rows; Genetik rejected its header and the
+production verifier correctly rejected the missing exports. The corrected LF
+fixture then passed the full production path. All of these costs are within
+the separate 7,200 CPU-second / 14,400 elapsed-second engineering allowance.
 
 ## Qualification limits
 

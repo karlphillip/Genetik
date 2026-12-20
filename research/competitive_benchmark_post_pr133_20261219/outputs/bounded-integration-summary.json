@@ -62,6 +62,13 @@
       "invocations": 1,
       "outcome": "isolated protocol rehearsal",
       "wall_seconds_charged": 3.3427758966572583
+    },
+    {
+      "id": "preflight_iteration_8_adapter_qualification_replay",
+      "invocations": 15,
+      "cpu_seconds_charged": 71.360655,
+      "wall_seconds_charged": 53.121019256766886,
+      "outcome": "four-stage preflight and 10 adapter searches completed; verifier rejected a missing PySR qualification export"
     }
   ],
   "engineering_totals": {

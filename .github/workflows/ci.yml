@@ -253,6 +253,11 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/i2-python"
           "$RUNNER_TEMP/i2-python/bin/python" -m pip install -r docs/i2-results/requirements-python-cp312.txt
+      - name: Test competitive benchmark input, export and scoring contracts
+        run: >-
+          "$RUNNER_TEMP/i2-python/bin/python" -B -m unittest discover
+          -s research/competitive_benchmark_post_pr133_20261219/source
+          -p 'test_*.py'
       - name: Build the native/Python reference consumer
         run: |
           cmake -S . -B build/i2-python-reference -DCMAKE_BUILD_TYPE=Release \

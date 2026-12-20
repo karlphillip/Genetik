@@ -20,6 +20,7 @@ from pathlib import Path
 import resource
 import re
 import signal
+import shutil
 import subprocess
 import sys
 import selectors
@@ -34,7 +35,9 @@ from scientific_pipeline_preflight import (PreflightError, effective_coordinator
                                            validate_runtime_limits, verify_admission)
 import missed_law_continuation as missed_law
 from bounded_process import run_bounded_process
-from research_pipeline import PipelineDescriptorError, validate_descriptor as validate_pipeline_descriptor, expand_argv as expand_pipeline_argv
+from research_pipeline import (PipelineDescriptorError, validate_descriptor as validate_pipeline_descriptor,
+                               expand_argv as expand_pipeline_argv,
+                               descriptor_digest as pipeline_descriptor_digest)
 
 
 SUCCESSOR_STUDY = Path(__file__).resolve().parents[1] / "research/missed_law_successor_experiment_20261208"
@@ -61,6 +64,25 @@ SYNTHETIC_PREFLIGHT_RECOVERY_OLD_INVOCATIONS = 273
 SYNTHETIC_PREFLIGHT_RECOVERY_NEW_INVOCATIONS = 277
 SYNTHETIC_PREFLIGHT_RECOVERY_CPU_CEILING = 18000
 SYNTHETIC_PREFLIGHT_RECOVERY_WALL_CEILING = 25200
+SYNTHETIC_PREFLIGHT_DURABLE_PREDECESSOR = "85c976c33c7f73da77fcbeb7248ad9cf6f2702187fb8c2458bc39bd9d1db4005"
+SYNTHETIC_PREFLIGHT_DURABLE_LEDGER_HEAD = "153cd3ab79f5b120354a7dc883c8294e8c5167f1d57370f8569ad05ba37a62d0"
+SYNTHETIC_PREFLIGHT_DURABLE_OLD_INVOCATIONS = 277
+SYNTHETIC_PREFLIGHT_DURABLE_NEW_INVOCATIONS = 282
+SYNTHETIC_PREFLIGHT_DURABLE_SNAPSHOT_SHA256 = "0108ffe56251fd95eb7f8497e48ab61d1066dbe34cc2f9bd0a5d5413eadf4a36"
+PYSR_ADDRESS_SPACE_BYTES = 4 * 1024 * 1024 * 1024
+ORDINARY_ADDRESS_SPACE_BYTES = 512 * 1024 * 1024
+RESEARCH_DATA_ROOT = Path(os.environ.get(
+    "GENETIK_RESEARCH_DATA_ROOT",
+    str(Path(__file__).resolve().parents[3].parent / "Genetik-data"),
+)).expanduser().resolve()
+BENCHMARK_SOURCE_ROOT = Path(os.environ.get(
+    "GENETIK_RESEARCH_BENCHMARK_SOURCE_ROOT",
+    str(Path(__file__).resolve().parents[3] /
+        "research/competitive_benchmark_post_pr133_20261219/source"),
+)).expanduser().resolve()
+GENETIK_RESEARCH_EXECUTABLE = (
+    Path(os.environ["GENETIK_RESEARCH_GENETIK_EXECUTABLE"]).expanduser().resolve()
+    if os.environ.get("GENETIK_RESEARCH_GENETIK_EXECUTABLE") else None)
 SYNTHETIC_PREFLIGHT_RECOVERY_STAGE_IDS = {
     "runner": "preflight-runner",
     "verifier": "preflight-verifier",
@@ -2486,6 +2508,7 @@ def _active_protocol_sha256(events: list[dict]) -> str:
     if synthetic_recoveries:
         event = synthetic_recoveries[0]
         position = events.index(event)
+        durable = [row for row in events if row.get("event") == "durable_synthetic_successor_authorized"]
         forbidden = {"protocol_successor_authorized", "charged_preflight_admitted",
                      "post_smoke_correction_authorized", "successor_campaign_admitted"}
         if (len(synthetic_recoveries) != 1 or any(row.get("event") in forbidden for row in events)
@@ -2498,10 +2521,31 @@ def _active_protocol_sha256(events: list[dict]) -> str:
                 or event.get("recovery_attempt") != 1):
             raise GateError("completed synthetic preflight recovery is not the unique exact append")
         _require_sha256(event.get("successor_protocol_sha256"), "recovered synthetic protocol SHA256")
+        active = event["successor_protocol_sha256"]
         for later in events[position + 1:]:
-            if later.get("protocol_sha256") != event["successor_protocol_sha256"]:
+            if later.get("event") == "durable_synthetic_successor_authorized":
+                if (durable != [later] or later.get("event_index") != events.index(later)
+                        or later.get("previous_hash") != events[events.index(later) - 1].get("event_sha256")
+                        or later.get("protocol_sha256") != active
+                        or later.get("predecessor_protocol_sha256") != active
+                        or later.get("predecessor_ledger_head") != later.get("previous_hash")
+                        or later.get("predecessor_protocol_sha256") != SYNTHETIC_PREFLIGHT_DURABLE_PREDECESSOR
+                        or later.get("predecessor_ledger_head") != SYNTHETIC_PREFLIGHT_DURABLE_LEDGER_HEAD
+                        or later.get("event_index") != 20
+                        or later.get("program_id") != SYNTHETIC_PREFLIGHT_RECOVERY_PROGRAM
+                        or later.get("prior_invocation_ceiling") != SYNTHETIC_PREFLIGHT_DURABLE_OLD_INVOCATIONS
+                        or later.get("new_invocation_ceiling") != SYNTHETIC_PREFLIGHT_DURABLE_NEW_INVOCATIONS
+                        or later.get("cpu_ceiling_seconds") != SYNTHETIC_PREFLIGHT_RECOVERY_CPU_CEILING
+                        or later.get("wall_ceiling_seconds") != SYNTHETIC_PREFLIGHT_RECOVERY_WALL_CEILING
+                        or Path(later.get("successor_program_dir", "/tmp")).resolve().is_relative_to(Path("/tmp"))):
+                    raise GateError("durable synthetic successor is not the unique terminal continuation")
+                _require_sha256(later.get("source_package_sha256"), "durable predecessor package SHA256")
+                _require_sha256(later.get("successor_protocol_sha256"), "durable protocol SHA256")
+                active = later["successor_protocol_sha256"]
+                continue
+            if later.get("protocol_sha256") != active:
                 raise GateError("post-recovery ledger events are not exclusive to the active successor")
-        return event["successor_protocol_sha256"]
+        return active
     recoveries = [event for event in events if event.get("event") == "post_smoke_correction_authorized"]
     if recoveries:
         if len(recoveries) != 1 or any(event.get("event") in {
@@ -2623,6 +2667,9 @@ def _verify_process_ledger(directory: Path, state: dict, expected_protocol_sha25
         if len(synthetic_recoveries) != 1:
             raise GateError("completed synthetic preflight recovery is not one-shot")
         recovery = synthetic_recoveries[0]
+        durable = [event for event in events if event.get("event") == "durable_synthetic_successor_authorized"]
+        expected_invocations = (SYNTHETIC_PREFLIGHT_DURABLE_NEW_INVOCATIONS if durable
+                                else SYNTHETIC_PREFLIGHT_RECOVERY_NEW_INVOCATIONS)
         if (recovery.get("prior_invocation_ceiling") != SYNTHETIC_PREFLIGHT_RECOVERY_OLD_INVOCATIONS
                 or recovery.get("new_invocation_ceiling") != SYNTHETIC_PREFLIGHT_RECOVERY_NEW_INVOCATIONS
                 or recovery.get("cpu_ceiling_seconds") != SYNTHETIC_PREFLIGHT_RECOVERY_CPU_CEILING
@@ -2632,7 +2679,7 @@ def _verify_process_ledger(directory: Path, state: dict, expected_protocol_sha25
                     "new_invocation_ceiling": SYNTHETIC_PREFLIGHT_RECOVERY_NEW_INVOCATIONS,
                     "cpu_ceiling_seconds": SYNTHETIC_PREFLIGHT_RECOVERY_CPU_CEILING,
                     "wall_ceiling_seconds": SYNTHETIC_PREFLIGHT_RECOVERY_WALL_CEILING}))
-                or recovery.get("new_invocation_ceiling") != state.get("max_lifetime_invocations")
+                or expected_invocations != state.get("max_lifetime_invocations")
                 or recovery.get("cpu_ceiling_seconds") != state.get("max_lifetime_cpu_seconds")
                 or recovery.get("wall_ceiling_seconds") != state.get("max_lifetime_wall_seconds")):
             raise GateError("completed synthetic preflight recovery changed an unauthorized resource ceiling")
@@ -3852,6 +3899,11 @@ def _reconcile_active_protocol(directory: Path, config: dict, digest: str) -> No
     ledger = config["ledger_dir"]
     state_path = ledger / "process-budget.json"
     successor_path = ledger / "protocol-successor.json"
+    events = _read_process_ledger_events(ledger)
+    durable = [event for event in events if event.get("event") == "durable_synthetic_successor_authorized"]
+    if durable:
+        _reconcile_durable_synthetic_successor(directory, config, digest, durable[0])
+        return
     if successor_path.exists():
         saved = json.loads(successor_path.read_bytes())
         if saved.get("event") == "completed_synthetic_preflight_recovery_authorized":
@@ -5257,6 +5309,617 @@ def _reconcile_completed_synthetic_recovery(directory: Path, config: dict, diges
         fcntl.flock(lock, fcntl.LOCK_UN)
 
 
+def _durable_package_sha256(directory: Path) -> str:
+    """Hash every regular file in an immutable package, with path binding."""
+    if not directory.is_dir() or directory.is_symlink():
+        raise GateError("durable package root is missing or is a symlink")
+    records = []
+    for path in sorted(directory.rglob("*")):
+        if path.is_symlink():
+            raise GateError("durable package contains a symlink")
+        if path.is_file():
+            records.append({"path": path.relative_to(directory).as_posix(),
+                            "sha256": sha256_file(path), "size": path.stat().st_size})
+        elif not path.is_dir():
+            raise GateError("durable package contains an unsupported filesystem object")
+    return sha256_bytes(canonical_json(records))
+
+
+def _durable_payload_sha256(directory: Path, excluded: set[str] | None = None) -> str:
+    payload = directory / "inputs"
+    if not payload.is_dir() or payload.is_symlink():
+        raise GateError("durable successor inputs are missing")
+    excluded = excluded or set()
+    records = []
+    for path in sorted(payload.rglob("*")):
+        if path.is_symlink():
+            raise GateError("durable successor inputs contain a symlink")
+        if path.is_file():
+            relative = path.relative_to(payload).as_posix()
+            if relative in excluded:
+                continue
+            records.append({"path": relative,
+                            "sha256": sha256_file(path), "size": path.stat().st_size})
+        elif not path.is_dir():
+            raise GateError("durable successor inputs contain an unsupported filesystem object")
+    return sha256_bytes(canonical_json(records))
+
+
+def _validate_durable_successor_resource_fit(config: dict, state: dict) -> None:
+    """Require the entire unstarted matrix to fit after historical charges."""
+    cpu_cap = SYNTHETIC_PREFLIGHT_RECOVERY_CPU_CEILING
+    wall_cap = SYNTHETIC_PREFLIGHT_RECOVERY_WALL_CEILING
+    invocation_cap = SYNTHETIC_PREFLIGHT_DURABLE_NEW_INVOCATIONS
+    budget = config.get("budget", {})
+    cpu = config.get("planned_cpu_seconds")
+    wall = config.get("planned_wall_seconds")
+    runs = config.get("runs", [])
+    if (state.get("max_lifetime_cpu_seconds") != cpu_cap
+            or state.get("max_lifetime_wall_seconds") != wall_cap
+            or budget.get("max_lifetime_cpu_seconds") != cpu_cap
+            or budget.get("max_lifetime_wall_seconds") != wall_cap
+            or budget.get("max_lifetime_invocations") != invocation_cap
+            or type(cpu) not in (int, float) or not math.isfinite(cpu)
+            or type(wall) not in (int, float) or not math.isfinite(wall)
+            or type(runs) is not list
+            or state.get("invocations_reserved", 0) + len(runs) > invocation_cap
+            or state.get("cpu_seconds_charged", 0) + cpu > cpu_cap
+            or state.get("wall_seconds_charged", 0) + wall > wall_cap
+            or cpu > config.get("limits", {}).get("max_total_cpu_seconds", -1)
+            or wall > config.get("limits", {}).get("max_total_wall_seconds", -1)):
+        raise GateError("complete durable successor reservations exceed cumulative campaign ceilings")
+
+
+def _durable_runtime_claims(predecessor: dict, successor: dict | None = None) -> dict[str, str]:
+    """Rebuild the already-qualified runtime mapping from pinned artifacts.
+
+    The pre-PR136 run manifests omitted these claims even though the frozen
+    pipeline descriptor and runtime artifacts identify the same installations.
+    Derive the missing interpreter/project paths from those pinned runtime
+    locations; do not copy a temporary adapter output or trust caller input.
+    """
+    source_program = successor if successor is not None else predecessor
+    artifacts = {item.get("id"): item for item in source_program.get("artifacts", [])}
+
+    def artifact_path(ident: str) -> Path:
+        item = artifacts.get(ident)
+        if not isinstance(item, dict) or not isinstance(item.get("path"), str):
+            raise GateError(f"durable successor is missing pinned runtime artifact {ident}")
+        path = Path(item["path"]).absolute()
+        if not path.exists() or path.is_symlink() or sha256_file(path) != item.get("sha256"):
+            raise GateError(f"pinned runtime artifact changed: {ident}")
+        return path
+
+    genetik = artifact_path("runtime-07")
+    if successor is not None and any(item.get("id") == "source-run-genetik"
+                                     for item in successor.get("artifacts", [])):
+        artifact_path("source-run-genetik")
+    julia = artifact_path("runtime-04")
+    julia_project_toml = artifact_path("runtime-05")
+    artifact_path("runtime-06")
+    artifact_path("runtime-08")
+    try:
+        environment = json.loads(artifact_path("environment-lock").read_bytes())
+    except (OSError, json.JSONDecodeError) as error:
+        raise GateError("pinned runtime environment lock is unavailable or malformed") from error
+    claims = {
+        "genetik_executable": str(genetik),
+        "pysr_python": environment.get("pysr_python"),
+        "operon_python": environment.get("pyoperon_python"),
+        "julia_executable": environment.get("julia"),
+        "julia_project": environment.get("julia_project"),
+        "julia_depot": environment.get("julia_depot", str(julia.parents[3] / "julia-depot")),
+    }
+    for name, raw in claims.items():
+        if not isinstance(raw, str) or not raw:
+            raise GateError(f"pinned runtime environment is missing {name}")
+        path = Path(raw)
+        if not path.exists() or ((name.endswith("python") or name.endswith("executable"))
+                                 and not path.is_file()):
+            raise GateError(f"qualified runtime path is unavailable for {name}: {path}")
+    if claims["julia_executable"] != str(julia) or claims["julia_project"] != str(julia_project_toml.parent):
+        raise GateError("runtime environment paths disagree with pinned Julia artifacts")
+    return claims
+
+
+def _durable_successor_protocol(predecessor: dict, destination: Path) -> dict:
+    protocol = copy.deepcopy(predecessor)
+    destination = destination.resolve()
+    protocol["program_budget"]["max_lifetime_invocations"] = SYNTHETIC_PREFLIGHT_DURABLE_NEW_INVOCATIONS
+    protocol["limits"]["max_run_address_space_bytes"] = PYSR_ADDRESS_SPACE_BYTES
+    artifact_by_id = {item["id"]: item for item in protocol["artifacts"]}
+    for artifact_id, filename in (("source-pipeline_stage", "pipeline_stage.py"),
+                                  ("source-assess", "assess.py")):
+        path = BENCHMARK_SOURCE_ROOT / filename
+        if not path.is_file():
+            raise GateError(f"merged benchmark source dependency is missing: {filename}")
+        artifact = artifact_by_id.get(artifact_id)
+        if not isinstance(artifact, dict):
+            raise GateError(f"frozen benchmark source identity is missing: {artifact_id}")
+        artifact["path"] = str(path.resolve())
+        artifact["sha256"] = sha256_file(path)
+    pipeline_entrypoint = artifact_by_id["source-pipeline_stage"]["path"]
+    descriptor = protocol["pipeline_descriptor"]
+    for stage in descriptor["stages"].values():
+        stage["argv"] = [pipeline_entrypoint if token.endswith("/pipeline_stage.py") else token
+                         for token in stage["argv"]]
+    descriptor["sha256"] = pipeline_descriptor_digest(descriptor)
+    protocol["pipeline_identity"]["descriptor_sha256"] = descriptor["sha256"]
+    protocol["pipeline_identity"]["stage_argv_sha256"] = {
+        name: sha256_bytes(json.dumps(stage["argv"], sort_keys=True,
+                                      separators=(",", ":")).encode())
+        for name, stage in descriptor["stages"].items()
+    }
+    manifests = {item["id"]: item for item in protocol["artifacts"] if item.get("role") == "run-manifest"}
+    if GENETIK_RESEARCH_EXECUTABLE is None:
+        raise GateError("corrected qualified Genetik executable must be explicitly pinned")
+    source_path = BENCHMARK_SOURCE_ROOT / "run_genetik.cpp"
+    if (not GENETIK_RESEARCH_EXECUTABLE.is_file() or GENETIK_RESEARCH_EXECUTABLE.is_symlink()
+            or not os.access(GENETIK_RESEARCH_EXECUTABLE, os.X_OK) or not source_path.is_file()):
+        raise GateError("corrected qualified Genetik adapter source or executable is unavailable")
+    runtime_directory = destination.parent / f"{destination.name}.runtime"
+    runtime_directory.mkdir(parents=True, exist_ok=True)
+    for source, target, mode in ((GENETIK_RESEARCH_EXECUTABLE,
+                                  runtime_directory / "run_genetik", 0o500),
+                                 (source_path, runtime_directory / "run_genetik.cpp", 0o400)):
+        source_bytes = source.read_bytes()
+        if target.exists():
+            if target.is_symlink() or sha256_file(target) != sha256_bytes(source_bytes):
+                raise GateError("durable Genetik runtime asset already differs from its reviewed source")
+        else:
+            write_exclusive(target, source_bytes, mode)
+        if sha256_file(target) != sha256_bytes(source_bytes):
+            raise GateError("durable Genetik runtime asset failed digest verification")
+    runtime_artifact = artifact_by_id.get("runtime-07")
+    if not isinstance(runtime_artifact, dict):
+        raise GateError("pinned Genetik runtime artifact identity is missing")
+    runtime_artifact["path"] = str((runtime_directory / "run_genetik").resolve())
+    runtime_artifact["sha256"] = sha256_file(runtime_directory / "run_genetik")
+    protocol["artifacts"].append({"id": "source-run-genetik", "role": "source",
+        "path": str((runtime_directory / "run_genetik.cpp").resolve()),
+        "sha256": sha256_file(runtime_directory / "run_genetik.cpp")})
+    runtime = _durable_runtime_claims(predecessor, protocol)
+    renamed_run_ids = {}
+    qualification_run_bindings = {}
+    for run in protocol["runs"]:
+        if run.get("run_id") in {
+                "preflight-runner-recovery-preflight-r1",
+                "preflight-verifier-recovery-preflight-r1",
+                "preflight-scorer-recovery-preflight-r1",
+                "preflight-aggregator-recovery-preflight-r1"}:
+            old_id = run["run_id"]
+            run["run_id"] = old_id.removesuffix("-recovery-preflight-r1") + "-durable-preflight-r2"
+            renamed_run_ids[old_id] = run["run_id"]
+        elif run.get("run_id") == "qual-historical-a":
+            old_id = run["run_id"]
+            run["run_id"] = "qual-historical-a-durable-r2"
+            renamed_run_ids[old_id] = run["run_id"]
+    for run in protocol["runs"]:
+        def rebind_run_outputs(value: object) -> None:
+            if isinstance(value, dict):
+                if value.get("kind") == "run_output":
+                    value["run_id"] = renamed_run_ids.get(value.get("run_id"), value.get("run_id"))
+                else:
+                    for child in value.values():
+                        rebind_run_outputs(child)
+            elif isinstance(value, list):
+                for child in value:
+                    rebind_run_outputs(child)
+        rebind_run_outputs(run.get("slot_bindings", {}))
+    for phase in protocol.get("phase_plan", []):
+        phase["run_ids"] = [renamed_run_ids.get(run_id, run_id) for run_id in phase.get("run_ids", [])]
+    qualification = protocol.get("preflight_qualification", {})
+    if isinstance(qualification.get("stage_run_ids"), dict):
+        qualification["stage_run_ids"] = {
+            stage: renamed_run_ids.get(run_id, run_id)
+            for stage, run_id in qualification["stage_run_ids"].items()
+        }
+    for run in protocol["runs"]:
+        if run.get("stage_id") != "runner":
+            continue
+        manifest_binding = run.get("slot_bindings", {}).get("run_manifest", {})
+        if manifest_binding.get("kind") != "artifact":
+            continue
+        manifest = manifests.get(manifest_binding.get("artifact_id"))
+        if not isinstance(manifest, dict):
+            raise GateError("runner entry is missing its frozen manifest identity")
+        try:
+            manifest_value = json.loads(Path(manifest["path"]).read_bytes())
+            framework = manifest_value.get("framework")
+        except (OSError, json.JSONDecodeError) as error:
+            raise GateError("runner manifest cannot be read while constructing durable successor") from error
+        manifest_value["run_id"] = renamed_run_ids.get(manifest_value.get("run_id"), run["run_id"])
+        training_digest = manifest_value.get("training_sha256")
+        if not isinstance(training_digest, str):
+            raise GateError("durable runner manifest is missing its training data digest")
+        if not isinstance(manifest_value.get("training_artifact"), str) or not manifest_value["training_artifact"]:
+            training_matches = [item["id"] for item in protocol["artifacts"]
+                                if item.get("sha256") == training_digest]
+            if len(training_matches) != 1:
+                raise GateError("durable runner training artifact identity is ambiguous")
+            manifest_value["training_artifact"] = training_matches[0]
+        qualification_run_bindings[run["run_id"]] = manifest_value
+        manifest_value["output_directory"] = str((destination / "outputs" / "raw" /
+                                                   manifest_value["run_id"]).resolve())
+        manifest_value["runtime"] = runtime
+        framework = manifest_value.get("framework")
+        profiles = {"Genetik": (30, 40, 36, 3), "PySR": (135, 205, 198, 8),
+                    "PyOperon": (65, 90, 83, 8)}
+        profile = profiles.get(framework)
+        if profile is None:
+            raise GateError(f"unsupported framework in durable run manifest: {framework!r}")
+        (run["max_cpu_seconds"], run["max_wall_seconds"],
+         run["max_supervisor_cpu_seconds"]) = profile[0], profile[1], profile[3]
+        manifest_value["process_seconds"] = profile[2]
+        relative = Path("inputs") / "run-manifests" / f"{run['run_id']}.json"
+        rendered = canonical_json(manifest_value)
+        manifest["path"] = str((destination / relative).resolve())
+        manifest["sha256"] = sha256_bytes(rendered)
+        if framework == "PySR":
+            run["max_address_space_bytes"] = PYSR_ADDRESS_SPACE_BYTES
+        else:
+            run.pop("max_address_space_bytes", None)
+    qualification_manifest = artifact_by_id.get("manifest-qualification-check")
+    if not isinstance(qualification_manifest, dict):
+        raise GateError("adapter qualification manifest identity is missing")
+    try:
+        qualification_value = json.loads(Path(qualification_manifest["path"]).read_bytes())
+    except (OSError, json.JSONDecodeError) as error:
+        raise GateError("adapter qualification manifest cannot be read") from error
+    for candidate in qualification_value.get("runs", []):
+        if not isinstance(candidate, dict) or not isinstance(candidate.get("run_id"), str):
+            raise GateError("adapter qualification manifest contains a malformed candidate identity")
+        predecessor_run_id = candidate["run_id"]
+        candidate["run_id"] = renamed_run_ids.get(predecessor_run_id, predecessor_run_id)
+        run_manifest = qualification_run_bindings.get(candidate["run_id"])
+        if run_manifest is None:
+            raise GateError("adapter qualification entry has no corresponding frozen runner manifest")
+        training_sha256 = run_manifest.get("training_sha256")
+        if not isinstance(training_sha256, str):
+            raise GateError("adapter qualification runner manifest is missing training_sha256")
+        training_artifact = run_manifest.get("training_artifact")
+        if not isinstance(training_artifact, str) or not training_artifact:
+            matches = [item["id"] for item in protocol["artifacts"]
+                       if item.get("sha256") == training_sha256]
+            if len(matches) != 1:
+                raise GateError("adapter qualification training artifact identity is ambiguous")
+            training_artifact = matches[0]
+        candidate["training_artifact"] = training_artifact
+        candidate["training_sha256"] = training_sha256
+    qualification_relative = Path("inputs") / "run-manifests" / "qualification-check.json"
+    qualification_bytes = canonical_json(qualification_value)
+    qualification_manifest["path"] = str((destination / qualification_relative).resolve())
+    qualification_manifest["sha256"] = sha256_bytes(qualification_bytes)
+    return protocol
+
+
+def _durable_manifest_payloads(predecessor: dict, successor: dict,
+                               destination: Path) -> dict[Path, bytes]:
+    """Materialize all runner manifests with runtime claims inside the package."""
+    runtime = _durable_runtime_claims(predecessor, successor)
+    old_artifacts = {item.get("id"): item for item in predecessor.get("artifacts", [])}
+    new_artifacts = {item.get("id"): item for item in successor.get("artifacts", [])}
+    renamed = {}
+    for before, after in zip(predecessor["runs"], successor["runs"]):
+        renamed[before["run_id"]] = after["run_id"]
+    payloads = {}
+    for run in successor["runs"]:
+        if run.get("stage_id") != "runner":
+            continue
+        binding = run.get("slot_bindings", {}).get("run_manifest", {})
+        if binding.get("kind") != "artifact":
+            continue
+        artifact_id = binding.get("artifact_id")
+        old = old_artifacts.get(artifact_id)
+        new = new_artifacts.get(artifact_id)
+        if not isinstance(old, dict) or not isinstance(new, dict):
+            raise GateError("runner entry is missing its frozen manifest identity")
+        try:
+            value = json.loads(Path(old["path"]).read_bytes())
+        except (OSError, json.JSONDecodeError) as error:
+            raise GateError("runner manifest cannot be read while materializing durable successor") from error
+        value["run_id"] = renamed.get(value.get("run_id"), value.get("run_id"))
+        training_digest = value.get("training_sha256")
+        if not isinstance(training_digest, str):
+            raise GateError("durable runner manifest is missing its training data digest")
+        if not isinstance(value.get("training_artifact"), str) or not value["training_artifact"]:
+            training_matches = [item["id"] for item in successor["artifacts"]
+                                if item.get("sha256") == training_digest]
+            if len(training_matches) != 1:
+                raise GateError("durable runner training artifact identity is ambiguous")
+            value["training_artifact"] = training_matches[0]
+        value["output_directory"] = str((destination / "outputs" / "raw" / run["run_id"]).resolve())
+        value["runtime"] = runtime
+        profiles = {"Genetik": 36, "PySR": 198, "PyOperon": 83}
+        framework = value.get("framework")
+        if framework not in profiles:
+            raise GateError(f"unsupported framework in durable run manifest: {framework!r}")
+        value["process_seconds"] = profiles[framework]
+        target = Path(new["path"]).resolve()
+        try:
+            relative = target.relative_to(destination.resolve())
+        except ValueError as error:
+            raise GateError("successor run manifest escaped its durable package") from error
+        payloads[relative] = canonical_json(value)
+    qualification_id = "manifest-qualification-check"
+    old = old_artifacts.get(qualification_id)
+    new = new_artifacts.get(qualification_id)
+    if not isinstance(old, dict) or not isinstance(new, dict):
+        raise GateError("adapter qualification manifest identity is missing")
+    try:
+        value = json.loads(Path(old["path"]).read_bytes())
+    except (OSError, json.JSONDecodeError) as error:
+        raise GateError("adapter qualification manifest cannot be read while materializing successor") from error
+    runner_manifests = {}
+    for before, after in zip(predecessor["runs"], successor["runs"]):
+        binding = before.get("slot_bindings", {}).get("run_manifest", {})
+        if before.get("stage_id") != "runner" or binding.get("kind") != "artifact":
+            continue
+        artifact = old_artifacts.get(binding.get("artifact_id"))
+        if not isinstance(artifact, dict):
+            raise GateError("adapter qualification entry has no frozen runner manifest")
+        try:
+            runner_manifest = json.loads(Path(artifact["path"]).read_bytes())
+        except (OSError, json.JSONDecodeError) as error:
+            raise GateError("adapter qualification runner manifest cannot be read") from error
+        runner_manifests[after["run_id"]] = runner_manifest
+    for candidate in value.get("runs", []):
+        if not isinstance(candidate, dict) or not isinstance(candidate.get("run_id"), str):
+            raise GateError("adapter qualification manifest contains a malformed candidate identity")
+        candidate["run_id"] = renamed.get(candidate["run_id"], candidate["run_id"])
+        runner_manifest = runner_manifests.get(candidate["run_id"])
+        if runner_manifest is None:
+            raise GateError("adapter qualification entry has no corresponding frozen runner manifest")
+        training_sha256 = runner_manifest.get("training_sha256")
+        if not isinstance(training_sha256, str):
+            raise GateError("adapter qualification runner manifest is missing training_sha256")
+        training_artifact = runner_manifest.get("training_artifact")
+        if not isinstance(training_artifact, str) or not training_artifact:
+            matches = [item["id"] for item in successor["artifacts"]
+                       if item.get("sha256") == training_sha256]
+            if len(matches) != 1:
+                raise GateError("adapter qualification training artifact identity is ambiguous")
+            training_artifact = matches[0]
+        candidate["training_artifact"] = training_artifact
+        candidate["training_sha256"] = training_sha256
+    target = Path(new["path"]).resolve()
+    try:
+        relative = target.relative_to(destination.resolve())
+    except ValueError as error:
+        raise GateError("successor qualification manifest escaped its durable package") from error
+    payloads[relative] = canonical_json(value)
+    return payloads
+
+
+def _check_durable_synthetic_successor(directory: Path, config: dict, digest: str,
+                                       event: dict, events: list[dict]) -> None:
+    protocol, observed = _read_frozen_program_unchecked(directory)
+    try:
+        saved = json.loads((directory / "SUCCESSOR.json").read_bytes())
+    except (OSError, json.JSONDecodeError) as error:
+        raise GateError("durable successor event file is missing or malformed") from error
+    if (observed != digest or digest != event.get("successor_protocol_sha256")
+            or protocol != config["protocol"] or saved != event
+            or directory.resolve() != Path(event.get("successor_program_dir", "")).resolve()
+            or event.get("program_id") != SYNTHETIC_PREFLIGHT_RECOVERY_PROGRAM
+            or protocol.get("program_budget", {}).get("max_lifetime_invocations")
+            != SYNTHETIC_PREFLIGHT_DURABLE_NEW_INVOCATIONS):
+        raise GateError("durable successor package differs from the append-only activation")
+    if any("/tmp/dry-recovery-check" in str(value) for value in (protocol, saved)):
+        raise GateError("durable successor package still references the temporary predecessor")
+    generated_paths = [Path(item["path"]).resolve() for item in protocol["artifacts"]
+                       if item.get("role") == "run-manifest"
+                       and Path(item["path"]).resolve().is_relative_to(directory / "inputs")]
+    excluded = {path.relative_to(directory / "inputs").as_posix() for path in generated_paths}
+    if _durable_payload_sha256(directory, excluded) != event.get("successor_payload_sha256"):
+        raise GateError("durable successor input payload hash mismatch")
+    recovery = next((row for row in events if row.get("event") ==
+                     "completed_synthetic_preflight_recovery_authorized"), None)
+    if (recovery is None or recovery.get("successor_protocol_sha256") != event.get("predecessor_protocol_sha256")
+            or event.get("predecessor_ledger_head") != SYNTHETIC_PREFLIGHT_DURABLE_LEDGER_HEAD
+            or event.get("predecessor_protocol_sha256") != SYNTHETIC_PREFLIGHT_DURABLE_PREDECESSOR
+            or event.get("source_package_sha256") != event.get("predecessor_package_sha256")):
+        raise GateError("durable successor does not bind the exact retained predecessor package")
+    source_directory = Path(event.get("predecessor_program_dir", "")).resolve()
+    if source_directory == directory.resolve() or source_directory.is_relative_to(Path("/tmp")):
+        raise GateError("durable predecessor package is not on persistent storage")
+    if _durable_package_sha256(source_directory) != event.get("source_package_sha256"):
+        raise GateError("retained durable predecessor package changed after reconciliation")
+
+
+def _reconcile_durable_synthetic_successor(directory: Path, config: dict, digest: str,
+                                            event: dict) -> None:
+    ledger = config["ledger_dir"]
+    events = _read_process_ledger_events(ledger)
+    position = event.get("event_index")
+    if type(position) is not int or position >= len(events) or events[position] != event:
+        raise GateError("durable successor is missing from its authenticated ledger position")
+    _check_durable_synthetic_successor(directory, config, digest, event, events)
+    lock_fd = os.open(ledger / "process-budget.lock", os.O_CREAT | os.O_RDWR, 0o600)
+    with os.fdopen(lock_fd, "r+b") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        state_path = ledger / "process-budget.json"
+        state = json.loads(state_path.read_bytes())
+        events = _read_process_ledger_events(ledger)
+        position = event.get("event_index")
+        if (type(position) is not int or position >= len(events) or events[position] != event
+                or event.get("previous_hash") != events[position - 1].get("event_sha256")
+                or any(row.get("protocol_sha256") != digest for row in events[position + 1:])):
+            raise GateError("durable successor is not followed exclusively by active-protocol events")
+        predecessor_stale = (
+            state.get("frozen_protocol_sha256") == event.get("predecessor_protocol_sha256")
+            and state.get("event_count") == event.get("event_index")
+            and state.get("ledger_head") == event.get("previous_hash")
+            and state.get("max_lifetime_invocations") == SYNTHETIC_PREFLIGHT_DURABLE_OLD_INVOCATIONS
+        )
+        if predecessor_stale:
+            state.update(frozen_protocol_sha256=digest,
+                         max_lifetime_invocations=SYNTHETIC_PREFLIGHT_DURABLE_NEW_INVOCATIONS,
+                         event_count=len(events), ledger_head=events[-1]["event_sha256"])
+            _replace_process_budget(ledger, state)
+        elif (state.get("frozen_protocol_sha256") != digest
+              or state.get("max_lifetime_invocations") != SYNTHETIC_PREFLIGHT_DURABLE_NEW_INVOCATIONS
+              or state.get("event_count") != len(events)
+              or state.get("ledger_head") != events[-1]["event_sha256"]):
+            raise GateError("durable successor activation cache is inconsistent; fail closed")
+        _verify_process_ledger(ledger, state, digest, config.get("continuation_plan"))
+
+
+def reconcile_durable_synthetic_successor(source_directory: Path, destination: Path,
+                                           reviewed_protocol_sha256: str,
+                                           ledger_snapshot: Path | None = None) -> str:
+    """Append one durable-storage continuation after the reviewed synthetic recovery.
+
+    The operation is deliberately bound to this campaign's exact active digest,
+    ledger head, package snapshot, and invocation-only amendment. It does not
+    authorize or run any scientific invocation.
+    """
+    source_directory = source_directory.resolve()
+    destination = destination.resolve()
+    ledger = (ledger_snapshot or PROCESS_LEDGER_ROOT /
+              SYNTHETIC_PREFLIGHT_RECOVERY_PROGRAM).resolve()
+    if source_directory.is_relative_to(Path("/tmp")) or destination.is_relative_to(Path("/tmp")):
+        raise GateError("durable successor packages must not use temporary storage")
+    try:
+        source_directory.relative_to(RESEARCH_DATA_ROOT)
+        destination.relative_to(RESEARCH_DATA_ROOT)
+    except ValueError as error:
+        raise GateError("durable successor packages must remain under Genetik-data") from error
+    predecessor, predecessor_sha = _read_frozen_program_unchecked(source_directory)
+    if predecessor_sha != SYNTHETIC_PREFLIGHT_DURABLE_PREDECESSOR:
+        raise GateError("durable transition is not bound to the reviewed synthetic successor")
+    if _durable_package_sha256(source_directory) != SYNTHETIC_PREFLIGHT_DURABLE_SNAPSHOT_SHA256:
+        raise GateError("persistent predecessor snapshot differs from its reviewed complete manifest")
+    successor = _durable_successor_protocol(predecessor, destination)
+    successor_sha = sha256_bytes(canonical_json(successor))
+    if successor_sha != reviewed_protocol_sha256:
+        raise GateError("durable successor digest differs from the independently reviewed protocol")
+    if destination.exists() and destination.resolve() != source_directory:
+        existing, existing_sha = _read_frozen_program_unchecked(destination)
+        if existing_sha != successor_sha or existing != successor:
+            raise GateError("durable successor destination contains conflicting immutable evidence")
+
+    lock_fd = os.open(ledger / "process-budget.lock", os.O_CREAT | os.O_RDWR, 0o600)
+    with os.fdopen(lock_fd, "r+b") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        state = json.loads((ledger / "process-budget.json").read_bytes())
+        events = _read_process_ledger_events(ledger)
+        durable_events = [event for event in events
+                          if event.get("event") == "durable_synthetic_successor_authorized"]
+        if durable_events:
+            if (len(durable_events) != 1 or durable_events[0].get("successor_protocol_sha256") != successor_sha
+                    or Path(durable_events[0].get("successor_program_dir", "")).resolve() != destination):
+                raise GateError("a different durable successor has already been activated")
+            successor_config = _validate_bounded_program(successor)
+            if successor_config["ledger_dir"] != ledger:
+                raise GateError("durable successor must preserve the exact lifetime ledger")
+            fcntl.flock(lock, fcntl.LOCK_UN)
+            _reconcile_durable_synthetic_successor(destination, successor_config, successor_sha,
+                                                    durable_events[0])
+            return successor_sha
+        _verify_process_ledger(ledger, state, predecessor_sha)
+        if (state.get("program_id") != SYNTHETIC_PREFLIGHT_RECOVERY_PROGRAM
+                or state.get("frozen_protocol_sha256") != predecessor_sha
+                or state.get("ledger_head") != SYNTHETIC_PREFLIGHT_DURABLE_LEDGER_HEAD
+                or state.get("event_count") != 20
+                or state.get("max_lifetime_invocations") != SYNTHETIC_PREFLIGHT_DURABLE_OLD_INVOCATIONS
+                or state.get("invocations_reserved") != 9 or state.get("pending") is not None
+                or state.get("cpu_seconds_charged", 0) > SYNTHETIC_PREFLIGHT_RECOVERY_CPU_CEILING
+                or state.get("wall_seconds_charged", 0) > SYNTHETIC_PREFLIGHT_RECOVERY_WALL_CEILING
+                or any(row.get("event") == "qualified" for row in events)):
+            raise GateError("durable successor predecessor state, accounting, or qualification is not exact")
+        recovery = next((row for row in events if row.get("event") ==
+                         "completed_synthetic_preflight_recovery_authorized"), None)
+        if (recovery is None or recovery.get("successor_protocol_sha256") != predecessor_sha
+                or predecessor.get("program_budget", {}).get("max_lifetime_invocations")
+                != SYNTHETIC_PREFLIGHT_DURABLE_OLD_INVOCATIONS):
+            raise GateError("durable successor is not the unique reviewed synthetic continuation")
+        try:
+            destination.relative_to(source_directory)
+        except ValueError:
+            pass
+        else:
+            raise GateError("durable successor cannot be nested inside its predecessor snapshot")
+        source_sha = _durable_package_sha256(source_directory)
+        payload_sha = _durable_payload_sha256(source_directory)
+        event = {
+            "schema": 1, "event": "durable_synthetic_successor_authorized",
+            "program_id": SYNTHETIC_PREFLIGHT_RECOVERY_PROGRAM,
+            "protocol_sha256": predecessor_sha,
+            "predecessor_protocol_sha256": predecessor_sha,
+            "successor_protocol_sha256": successor_sha,
+            "predecessor_program_dir": str(source_directory),
+            "successor_program_dir": str(destination),
+            "predecessor_package_sha256": source_sha,
+            "source_package_sha256": source_sha,
+            "successor_payload_sha256": payload_sha,
+            "predecessor_ledger_head": state["ledger_head"],
+            "prior_invocation_ceiling": SYNTHETIC_PREFLIGHT_DURABLE_OLD_INVOCATIONS,
+            "new_invocation_ceiling": SYNTHETIC_PREFLIGHT_DURABLE_NEW_INVOCATIONS,
+            "cpu_ceiling_seconds": SYNTHETIC_PREFLIGHT_RECOVERY_CPU_CEILING,
+            "wall_ceiling_seconds": SYNTHETIC_PREFLIGHT_RECOVERY_WALL_CEILING,
+            "event_index": len(events), "previous_hash": state["ledger_head"],
+        }
+        event["event_sha256"] = sha256_bytes(compact_json(event))
+        manifest_payloads = _durable_manifest_payloads(predecessor, successor, destination)
+        manifest_paths = set(manifest_payloads)
+        if destination.exists():
+            saved_protocol, saved_sha = _read_frozen_program_unchecked(destination)
+            saved_event = json.loads((destination / "SUCCESSOR.json").read_bytes())
+            excluded = {path.relative_to("inputs").as_posix() for path in manifest_paths}
+            if (saved_protocol != successor or saved_sha != successor_sha or saved_event != event
+                    or _durable_payload_sha256(destination, excluded) != payload_sha
+                    or any((destination / relative).read_bytes() != payload
+                           for relative, payload in manifest_payloads.items())):
+                raise GateError("durable successor destination already contains different immutable evidence")
+        else:
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            staging = Path(tempfile.mkdtemp(prefix=f".{destination.name}.staging-",
+                                            dir=destination.parent))
+            try:
+                shutil.rmtree(staging)
+                shutil.copytree(source_directory, staging, symlinks=False)
+                os.chmod(staging / "program.json", 0o600)
+                os.chmod(staging / "PROGRAM.sha256", 0o600)
+                os.chmod(staging / "SUCCESSOR.json", 0o600)
+                (staging / "program.json").write_bytes(canonical_json(successor))
+                (staging / "PROGRAM.sha256").write_text(f"{successor_sha}  program.json\n", encoding="ascii")
+                for relative, payload in manifest_payloads.items():
+                    generated_path = staging / relative
+                    generated_path.parent.mkdir(parents=True, exist_ok=True)
+                    generated_path.write_bytes(payload)
+                (staging / "SUCCESSOR.json").write_bytes(canonical_json(event))
+                excluded = {path.relative_to("inputs").as_posix() for path in manifest_paths}
+                if _durable_payload_sha256(staging, excluded) != payload_sha:
+                    raise GateError("copied durable predecessor payload changed during reconciliation")
+                _fsync_directory(staging)
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                os.rename(staging, destination)
+                _fsync_directory(destination.parent)
+            except BaseException:
+                if staging.exists():
+                    shutil.rmtree(staging)
+                raise
+        successor_config = _validate_bounded_program(successor)
+        if successor_config["ledger_dir"] != ledger:
+            raise GateError("durable successor must preserve the exact lifetime ledger")
+        _validate_durable_successor_resource_fit(successor_config, state)
+        if json.loads((destination / "SUCCESSOR.json").read_bytes()) != event:
+            raise GateError("durable package event differs from the event to be appended")
+        line = compact_json(event) + b"\n"
+        with (ledger / "process-events.jsonl").open("ab") as stream:
+            stream.write(line)
+            stream.flush()
+            os.fsync(stream.fileno())
+        _fsync_directory(ledger)
+        state.update(frozen_protocol_sha256=successor_sha,
+                     max_lifetime_invocations=SYNTHETIC_PREFLIGHT_DURABLE_NEW_INVOCATIONS,
+                     event_count=len(events) + 1, ledger_head=event["event_sha256"])
+        _replace_process_budget(ledger, state)
+        _verify_process_ledger(ledger, state, successor_sha)
+        return successor_sha
+
+
 def _check_smoke_correction_package(directory: Path, config: dict, digest: str,
                                     event: dict, events: list[dict]) -> None:
     try:
@@ -5394,6 +6057,16 @@ def resolve_active_successor_program(directory: Path) -> Path:
         ledger = Path(predecessor_protocol["program_budget"]["ledger_dir"]).resolve()
         events = _read_process_ledger_events(ledger)
         if _active_protocol_sha256(events) != predecessor_sha:
+            durable = next((event for event in events if event.get("event") ==
+                            "durable_synthetic_successor_authorized"), None)
+            if durable is not None:
+                successor_dir = Path(durable["successor_program_dir"]).resolve()
+                _, durable_config, durable_sha = read_frozen_program(successor_dir)
+                if (durable_sha != durable.get("successor_protocol_sha256")
+                        or durable_config["ledger_dir"] != ledger
+                        or durable_config["program_id"] != SYNTHETIC_PREFLIGHT_RECOVERY_PROGRAM):
+                    raise GateError("active durable synthetic successor identity is invalid")
+                return successor_dir
             recovery = next((event for event in events if event.get("event") ==
                              "completed_synthetic_preflight_recovery_authorized"), None)
             if (recovery is None or recovery.get("predecessor_program_dir") != str(predecessor_dir)
@@ -5411,6 +6084,21 @@ def resolve_active_successor_program(directory: Path) -> Path:
     ledger = predecessor_config["ledger_dir"]
     events = _read_process_ledger_events(ledger)
     active_sha = _active_protocol_sha256(events)
+
+    durable = [event for event in events
+               if event.get("event") == "durable_synthetic_successor_authorized"]
+    if durable and predecessor_sha == SYNTHETIC_PREFLIGHT_DURABLE_PREDECESSOR:
+        if (len(durable) != 1 or durable[0].get("predecessor_ledger_head")
+                != SYNTHETIC_PREFLIGHT_DURABLE_LEDGER_HEAD
+                or durable[0].get("predecessor_protocol_sha256") != predecessor_sha
+                or durable[0].get("successor_protocol_sha256") != active_sha):
+            raise GateError("durable successor does not authenticate this exact predecessor anchor")
+        successor_dir = Path(durable[0]["successor_program_dir"]).resolve()
+        _, successor_config, successor_sha = read_frozen_program(successor_dir)
+        if (successor_sha != active_sha or successor_config["ledger_dir"] != ledger
+                or successor_config["program_id"] != predecessor_config["program_id"]):
+            raise GateError("active durable successor package identity is invalid")
+        return successor_dir
 
     if active_sha == predecessor_sha:
         # Normal v7 operation remains valid before succession; fail closed if
@@ -8567,6 +9255,13 @@ def main(argv: list[str] | None = None) -> int:
     campaign_successor.add_argument("--predecessor-dir", type=Path, required=True)
     campaign_successor.add_argument("--destination", type=Path, required=True)
     campaign_successor.add_argument("--reviewed-proposal-sha256", required=True)
+    durable_successor = commands.add_parser(
+        "reconcile-durable-successor",
+        help="append the one-shot persistent-storage continuation for the post-PR #133 benchmark")
+    durable_successor.add_argument("--source-dir", type=Path, required=True,
+                                   help="complete persistent copy of the active synthetic successor")
+    durable_successor.add_argument("--destination", type=Path, required=True)
+    durable_successor.add_argument("--reviewed-protocol-sha256", required=True)
     run_program_parser = commands.add_parser("run-program", help="execute one allowlisted bounded-program invocation")
     run_program_parser.add_argument("--protocol-dir", type=Path, required=True)
     run_program_parser.add_argument("--run-id", required=True)
@@ -8609,6 +9304,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "admit-successor-campaign":
             print(successor_campaign_protocol(args.predecessor_dir, args.destination,
                                               args.reviewed_proposal_sha256))
+        elif args.command == "reconcile-durable-successor":
+            print(reconcile_durable_synthetic_successor(
+                args.source_dir, args.destination, args.reviewed_protocol_sha256))
         elif args.command == "run-program":
             result = run_program(args.protocol_dir, args.run_id)
             print(json.dumps(result, sort_keys=True))

@@ -257,6 +257,11 @@ add_test(NAME genetik_completed_synthetic_preflight_recovery COMMAND ${CMAKE_COM
     "PYTHONPYCACHEPREFIX=${CMAKE_CURRENT_BINARY_DIR}/python-cache"
     ${Python3_EXECUTABLE} -B ${PROJECT_SOURCE_DIR}/tests/test_completed_synthetic_preflight_recovery.py)
 set_tests_properties(genetik_completed_synthetic_preflight_recovery PROPERTIES TIMEOUT 90)
+add_test(NAME genetik_durable_benchmark_successor COMMAND ${CMAKE_COMMAND} -E env
+    "PYTHONDONTWRITEBYTECODE=1"
+    "PYTHONPYCACHEPREFIX=${CMAKE_CURRENT_BINARY_DIR}/python-cache"
+    ${Python3_EXECUTABLE} -B ${PROJECT_SOURCE_DIR}/tests/test_durable_benchmark_successor.py)
+set_tests_properties(genetik_durable_benchmark_successor PROPERTIES TIMEOUT 90)
 add_test(NAME genetik_charged_preflight_contracts COMMAND
     ${Python3_EXECUTABLE} -B ${PROJECT_SOURCE_DIR}/tests/test_charged_preflight.py)
 set_tests_properties(genetik_charged_preflight_contracts PROPERTIES TIMEOUT 90)

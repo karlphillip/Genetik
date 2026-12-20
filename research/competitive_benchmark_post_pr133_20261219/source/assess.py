@@ -333,10 +333,10 @@ def aggregate_rows(rows: list[dict], output_path: str | Path) -> dict:
             adapter_cpu_values = [r.get("adapter_cpu_seconds") for r in data
                                   if isinstance(r.get("adapter_cpu_seconds"), (int, float)) and
                                   r["adapter_cpu_seconds"] > 0]
-            selected_cpu = [r.get("process_tree_cpu_seconds")
-                             if isinstance(r.get("process_tree_cpu_seconds"), (int, float))
-                             else r.get("adapter_cpu_seconds") for r in data]
-            selected_cpu = [value for value in selected_cpu if isinstance(value, (int, float)) and value > 0]
+            # Never mix adapter CPU with process-tree CPU or omit unsuccessful runs.
+            complete_cpu = bool(data) and all(
+                type(value) in (int, float) and math.isfinite(value) and value > 0
+                for value in (r.get("process_tree_cpu_seconds") for r in data))
             summary.append({"task": task, "configuration": config, "scheduled": len(data),
                 "scored": len(vals), "historical_recoveries": sum(bool(r.get("recovered_historical_nrmse")) for r in data),
                 "recent_mse_recoveries": sum(bool(r.get("recovered_recent_mse")) for r in data),
@@ -350,7 +350,7 @@ def aggregate_rows(rows: list[dict], output_path: str | Path) -> dict:
                 "median_search_and_fit_seconds": statistics.median([r["search_and_fit_seconds"] for r in data if isinstance(r.get("search_and_fit_seconds"), (int, float))]) if any(isinstance(r.get("search_and_fit_seconds"), (int, float)) for r in data) else None,
                 "median_export_seconds": statistics.median([r["export_seconds"] for r in data if isinstance(r.get("export_seconds"), (int, float))]) if any(isinstance(r.get("export_seconds"), (int, float)) for r in data) else None,
                 "initializer_fallbacks": sum(r.get("initializer_status", r.get("adapter_record", {}).get("initializer_status")) == "resource_limit" for r in data),
-                "recovery_per_process_cpu_second": (sum(bool(r.get("primary_recovery")) for r in data) / sum(selected_cpu)) if selected_cpu else None,
+                "recovery_per_process_cpu_second": (sum(bool(r.get("primary_recovery")) for r in data) / sum(cpu_values)) if complete_cpu else None,
                 "missing_invalid_or_inconsistent": sum(r.get("verification_status") not in {
                     "verified", "search_timeout", "search_no_candidate", "invalid_export", "inconsistent_export"} for r in data)})
     paired = []

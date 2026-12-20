@@ -200,6 +200,64 @@ class QualificationCliFailClosed(unittest.TestCase):
         self.assertEqual(summary["median_process_tree_cpu_seconds"], 1.8)
         self.assertEqual(summary["median_adapter_cpu_seconds"], 1.25)
 
+    def test_outer_costs_include_unsuccessful_searches(self):
+        import hashlib
+        run, candidates, manifest, bundle = self._ordinary_campaign()
+        self.manifest_path = manifest
+        base = json.loads(candidates.read_text())[0]
+        verified = self.root / "verified.json"
+        scores = self.root / "scores.json"
+        receipts, paths, runs = [], [], []
+        for i, changes in enumerate((
+            {},
+            {"expression": None, "dispatch_status": "timed_out", "candidate_status": "missing_export"},
+            {"native_training_predictions": [0.0, 5.0]},
+        )):
+            identity = {"run_id": f"ordinary-{i}", "seed": 11 + i}
+            runs.append({**run, **identity})
+            path = write(self.root / f"result-{i}.json", {**base, **identity, **changes})
+            paths.append(path)
+            receipts.append(write(self.root / f"receipt-{i}.json", {
+                "protocol_sha256": "a" * 64, "run_id": identity["run_id"],
+                "invocation_id": f"invocation-{i}", "status": "completed",
+                "worker_process_tree_cpu_seconds": 1.8, "charged_cpu_seconds": 2.1,
+                "target_wall_seconds": 2.2, "charged_wall_seconds": 2.5,
+                "output_slots": {"candidate_outputs": {
+                    "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}}}))
+        write(manifest, {"runs": runs})
+        self._cli("verifier", "--candidate-output", *paths, "--output", verified)
+        args = ("--candidate-output", *paths, "--verified-receipts", verified,
+                "--assessment-bundle", bundle, "--execution-receipts", *receipts,
+                "--output", scores)
+        self._cli("scorer", *args)
+        rows = json.loads(scores.read_text())
+        self.assertEqual([r["verification_status"] for r in rows],
+                         ["verified", "missing_export", "inconsistent_export"])
+        for row in rows:
+            self.assertEqual(row.get("process_tree_cpu_seconds"), 1.8)
+            self.assertEqual(row.get("charged_cpu_seconds"), 2.1)
+            self.assertEqual(row.get("elapsed_seconds"), 2.2)
+        aggregate = self.root / "aggregate.json"
+        self._cli("aggregator", "--scores-input", scores, "--output", aggregate)
+        summary = next(r for r in json.loads(aggregate.read_text())["workload_summary"]
+                       if r["configuration"] == "A")
+        self.assertAlmostEqual(summary["recovery_per_process_cpu_second"], 1 / 5.4)
+        bad = json.loads(receipts[1].read_text())
+        bad["output_slots"]["candidate_outputs"]["sha256"] = "0" * 64
+        write(receipts[1], bad)
+        self._cli("scorer", *args, succeeds=False)
+
+    def test_process_rate_requires_complete_process_cpu(self):
+        from assess import aggregate_rows
+        for second in (None, 0, -1):
+            rows = [{"task": "t", "seed": i, "configuration": "A",
+                     "primary_recovery": i == 0, "process_tree_cpu_seconds": cpu,
+                     "adapter_cpu_seconds": 1.25, "verification_status": "verified"}
+                    for i, cpu in enumerate((1.8, second))]
+            report = aggregate_rows(rows, self.root / "incomplete.json")
+            summary = next(r for r in report["workload_summary"] if r["configuration"] == "A")
+            self.assertIsNone(summary["recovery_per_process_cpu_second"])
+
     def test_preflight_scorer_binds_each_run_to_its_own_assessment(self):
         # This follows the production fixture contract with two distinct
         # training/assessment associations. The last control is deliberately

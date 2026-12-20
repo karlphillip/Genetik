@@ -436,8 +436,6 @@ def scorer(args, manifest):
         # the frozen supervisor.  None means unavailable, never zero.
         for key in ("adapter_cpu_seconds", "adapter_elapsed_seconds",
                     "startup_seconds", "search_and_fit_seconds", "export_seconds",
-                    "process_tree_cpu_seconds", "charged_cpu_seconds",
-                    "elapsed_seconds", "charged_elapsed_seconds",
                     "initializer_called", "initializer_status",
                     "constructed_expressions", "initializer_work_units",
                     "initializer_fallback"):
@@ -445,6 +443,27 @@ def scorer(args, manifest):
                 row[key] = receipt[key]
             elif key in candidate:
                 row[key] = candidate[key]
+        # A completed runner consumes resources even when its model is unusable.
+        if execution_receipts:
+            execution_receipt, execution_path = execution_receipts[run["run_id"]]
+            protocol_digest = execution_receipt.get("protocol_sha256")
+            if (not isinstance(protocol_digest, str) or len(protocol_digest) != 64
+                    or any(ch not in "0123456789abcdef" for ch in protocol_digest)
+                    or execution_receipt.get("run_id") != run["run_id"]
+                    or execution_receipt.get("status") != "completed"):
+                raise ValueError("execution receipt is not bound to the scheduled search")
+            output_slot = execution_receipt.get("output_slots", {}).get("candidate_outputs")
+            if (not isinstance(output_slot, dict)
+                    or output_slot.get("sha256") != candidate_source_hashes.get(run["run_id"])):
+                raise ValueError("execution receipt does not bind the candidate output artifact")
+            row.update({"process_tree_cpu_seconds": execution_receipt.get("worker_process_tree_cpu_seconds",
+                        execution_receipt.get("cpu_seconds")),
+                "charged_cpu_seconds": execution_receipt.get("charged_cpu_seconds"),
+                "elapsed_seconds": execution_receipt.get("target_wall_seconds",
+                        execution_receipt.get("wall_seconds")),
+                "charged_elapsed_seconds": execution_receipt.get("charged_wall_seconds"),
+                "peak_rss_bytes_lower_bound": execution_receipt.get("peak_process_group_rss_bytes"),
+                "execution_receipt_sha256": sha(execution_path)})
         if receipt.get("status") == "verified":
             candidate_sha = hashlib.sha256(json.dumps(candidate, sort_keys=True,
                 separators=(",", ":")).encode()).hexdigest()
@@ -459,27 +478,6 @@ def scorer(args, manifest):
                     or any(candidate.get(key) is not None and candidate[key] != run["configuration"]
                            for key in ("configuration", "config"))):
                 raise ValueError("candidate identity is associated with a different run")
-            execution_record = execution_receipts.get(run["run_id"])
-            if execution_receipts:
-                execution_receipt, execution_path = execution_record
-                protocol_digest = execution_receipt.get("protocol_sha256")
-                if (not isinstance(protocol_digest, str) or len(protocol_digest) != 64
-                        or any(ch not in "0123456789abcdef" for ch in protocol_digest)
-                        or execution_receipt.get("run_id") != run["run_id"]
-                        or execution_receipt.get("status") != "completed"):
-                    raise ValueError("execution receipt is not bound to the verified search")
-                output_slot = execution_receipt.get("output_slots", {}).get("candidate_outputs")
-                if (not isinstance(output_slot, dict)
-                        or output_slot.get("sha256") != candidate_source_hashes.get(run["run_id"])):
-                    raise ValueError("execution receipt does not bind the candidate output artifact")
-                row.update({"process_tree_cpu_seconds": execution_receipt.get("worker_process_tree_cpu_seconds",
-                            execution_receipt.get("cpu_seconds")),
-                    "charged_cpu_seconds": execution_receipt.get("charged_cpu_seconds"),
-                    "elapsed_seconds": execution_receipt.get("target_wall_seconds",
-                            execution_receipt.get("wall_seconds")),
-                    "charged_elapsed_seconds": execution_receipt.get("charged_wall_seconds"),
-                    "peak_rss_bytes_lower_bound": execution_receipt.get("peak_process_group_rss_bytes"),
-                    "execution_receipt_sha256": sha(execution_path)})
             try:
                 x, y = assessment_rows[run["task"]]
                 pred = evaluate(candidate["expression"], x)

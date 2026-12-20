@@ -341,6 +341,7 @@ CONTINUATION_ALLOWANCE = {"invocations": 49, "cpu_seconds": 333.0, "wall_seconds
 CONTINUATION_COORDINATOR_ALLOWANCE = {"cpu_seconds": 11.0, "exclusive_wall_seconds": 11.0}
 CONTINUATION_PHASE_IDS = ("primary_preflight", "recovery_preflight", "campaign_orchestration", "final_scoring_orchestration")
 CONTINUATION_MEMORY_BYTES = 512 * 1024 * 1024
+MAX_BOUNDED_RUN_ADDRESS_SPACE_BYTES = 4 * 1024 * 1024 * 1024
 CONTINUATION_OUTPUT_BYTES = 1024 * 1024
 HISTORICAL_STAGE_WALL_SECONDS = {
     "v2": 1.075066692661494,
@@ -365,6 +366,19 @@ def _safe_program_id(value: object, field: str) -> str:
     if not isinstance(value, str) or PROGRAM_SAFE_ID.fullmatch(value) is None:
         raise GateError(f"{field} must be a safe identifier")
     return value
+
+
+def _effective_run_address_space_limit(run: dict, limits: dict) -> int:
+    """Return the explicit per-invocation address-space cap, defaulting to policy."""
+    cap = limits.get("max_run_address_space_bytes", limits["max_address_space_bytes"])
+    requested = run.get("max_address_space_bytes", limits["max_address_space_bytes"])
+    if (isinstance(cap, bool) or not isinstance(cap, int)
+            or cap < limits["max_address_space_bytes"]
+            or cap > MAX_BOUNDED_RUN_ADDRESS_SPACE_BYTES
+            or isinstance(requested, bool) or not isinstance(requested, int)
+            or requested < 1024 * 1024 or requested > cap):
+        raise GateError("per-run address-space request is outside the frozen program cap")
+    return requested
 
 
 def _validate_controller_file_phase(phase_id: object, slot: str) -> None:
@@ -401,6 +415,36 @@ def validate_run_output_list_binding(binding: object, slot: str, target_run_id: 
         if not isinstance(source_stage, str) or not isinstance(source_slot, str):
             raise GateError("candidate_outputs list source has an invalid stage/slot")
         result.append(reference)
+    return result
+
+
+def validate_run_receipt_list_binding(binding: object, target_run_id: str,
+                                      target_phase: str, prior_runs: dict[str, dict]) -> list[dict]:
+    """Validate an ordered fan-in of completed campaign runner receipts."""
+    if not isinstance(binding, list):
+        raise GateError("execution_receipts must be a typed ordered list")
+    if not binding and target_phase != "preflight":
+        raise GateError("campaign scoring requires every runner execution receipt")
+    run_order = list(prior_runs)
+    target_index = run_order.index(target_run_id)
+    result, seen = [], set()
+    for reference in binding:
+        if (not isinstance(reference, dict) or set(reference) != {"kind", "run_id"}
+                or reference.get("kind") != "run_receipt"):
+            raise GateError("execution receipt entries must be exact run_receipt references")
+        source_id = reference["run_id"]
+        source = prior_runs.get(source_id)
+        if (not isinstance(source_id, str) or source is None or source_id == target_run_id
+                or run_order.index(source_id) >= target_index or source.get("stage_id") != "runner"
+                or source.get("phase_id") != "campaign" or source_id in seen):
+            raise GateError("execution receipt must uniquely reference an earlier campaign runner")
+        seen.add(source_id)
+        result.append({"kind": "run_receipt", "run_id": source_id})
+    if target_phase == "scoring":
+        expected = [run_id for run_id, run in prior_runs.items()
+                    if run.get("stage_id") == "runner" and run.get("phase_id") == "campaign"]
+        if [item["run_id"] for item in result] != expected:
+            raise GateError("campaign scoring receipts must cover every campaign runner in frozen order")
     return result
 
 
@@ -1106,6 +1150,11 @@ def _validate_bounded_program(
         value = limits.get(key)
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
             raise GateError(f"limits.{key} must be finite and positive")
+    max_run_memory = limits.get("max_run_address_space_bytes", limits["max_address_space_bytes"])
+    if (isinstance(max_run_memory, bool) or not isinstance(max_run_memory, int)
+            or max_run_memory < limits["max_address_space_bytes"]
+            or max_run_memory > MAX_BOUNDED_RUN_ADDRESS_SPACE_BYTES):
+        raise GateError("limits.max_run_address_space_bytes exceeds the bounded per-run policy ceiling")
     if limits["max_invocations"] > budget[invocation_cap_key]:
         raise GateError("protocol invocation cap exceeds authorized program cap")
     if limits["max_total_cpu_seconds"] > budget[cpu_cap_key] or limits["max_total_wall_seconds"] > budget[wall_cap_key]:
@@ -1222,6 +1271,9 @@ def _validate_bounded_program(
                 raise GateError(f"descriptor run {run_id} slot bindings must exactly match stage inputs")
             for slot, binding in bindings.items():
                 if isinstance(binding, list):
+                    if slot == "execution_receipts":
+                        validate_run_receipt_list_binding(binding, run_id, item["phase_id"], run_by_id)
+                        continue
                     references = validate_run_output_list_binding(binding, slot, run_id, run_by_id)
                     for reference in references:
                         source = run_by_id[reference["run_id"]]
@@ -1259,6 +1311,7 @@ def _validate_bounded_program(
             raise GateError(f"run {run_id} args must be a string array")
         run_cpu = item.get("max_cpu_seconds", limits["max_cpu_seconds"])
         run_wall = item.get("max_wall_seconds", limits["max_wall_seconds"])
+        _effective_run_address_space_limit(item, limits)
         supervisor_cpu = item.get("max_supervisor_cpu_seconds", BOUNDED_SUPERVISOR_CPU_ALLOWANCE_SECONDS)
         for name, number, cap in (("max_cpu_seconds", run_cpu, limits["max_cpu_seconds"]),
                                   ("max_wall_seconds", run_wall, limits["max_wall_seconds"])):
@@ -5580,6 +5633,30 @@ def _resolve_authenticated_run_output(directory: Path, protocol_sha: str,
     return path.resolve(), actual
 
 
+def _resolve_authenticated_run_receipt(directory: Path, protocol_sha: str,
+                                       ledger_events: list[dict], binding: dict) -> tuple[Path, str]:
+    """Resolve a runner receipt only through its immutable completion event."""
+    source_run = binding["run_id"]
+    matches = [event for event in ledger_events if event.get("event") == "completed"
+               and event.get("protocol_sha256") == protocol_sha
+               and event.get("run_id") == source_run]
+    if len(matches) != 1:
+        raise GateError("execution receipt has no unique authenticated completion event")
+    event = matches[0]
+    path = directory / "runs" / source_run / "receipt.json"
+    if (event.get("status") != "completed" or not path.is_file()
+            or Path(event.get("receipt_path", "")).resolve() != path.resolve()
+            or sha256_file(path) != event.get("receipt_sha256")):
+        raise GateError("execution receipt differs from its immutable ledger event")
+    value = json.loads(path.read_bytes())
+    if (value.get("protocol_sha256") != protocol_sha
+            or value.get("run_id") != source_run
+            or value.get("invocation_id") != event.get("invocation_id")
+            or value.get("status") != "completed"):
+        raise GateError("execution receipt identity differs from its ledger event")
+    return path.resolve(), event["receipt_sha256"]
+
+
 def _resolve_pipeline_inputs(
     directory: Path,
     config: dict,
@@ -5594,6 +5671,15 @@ def _resolve_pipeline_inputs(
     input_paths: dict[str, object] = {}
     for slot, binding in run["slot_bindings"].items():
         if isinstance(binding, list):
+            if slot == "execution_receipts":
+                references = validate_run_receipt_list_binding(
+                    binding, run["run_id"], run["phase_id"], config["run_by_id"])
+                resolved = [_resolve_authenticated_run_receipt(directory, protocol_sha, ledger_events, reference)
+                            for reference in references]
+                slots[slot] = [str(path) for path, _ in resolved]
+                input_hashes[slot] = [digest for _, digest in resolved]
+                input_paths[slot] = [str(path) for path, _ in resolved]
+                continue
             references = validate_run_output_list_binding(binding, slot, run["run_id"], config["run_by_id"])
             resolved = [_resolve_authenticated_run_output(directory, protocol_sha, ledger_events, reference)
                         for reference in references]
@@ -5682,7 +5768,7 @@ def run_program(directory: Path, run_id: str) -> dict:
     # a reservation. In particular, a coordinator worker with a 512 MiB hard
     # RLIMIT_AS cannot raise a child to a frozen 4 GiB request.
     _, inherited_hard = resource.getrlimit(resource.RLIMIT_AS)
-    requested_address_space = config["limits"]["max_address_space_bytes"]
+    requested_address_space = _effective_run_address_space_limit(run, config["limits"])
     if (inherited_hard != resource.RLIM_INFINITY
             and requested_address_space > inherited_hard):
         raise GateError(
@@ -5873,7 +5959,8 @@ def run_program(directory: Path, run_id: str) -> dict:
                        "input_slot_hashes": input_hashes,
                        "input_slot_paths": input_paths,
                        "output_slot_paths": output_paths,
-                       "reserved_at_unix_ns": time.time_ns(), "limits": limits,
+                       "reserved_at_unix_ns": time.time_ns(),
+                       "limits": {**limits, "max_address_space_bytes": requested_address_space},
                        **({"declared_max_wall_seconds": max_wall,
                            "effective_max_wall_seconds": effective_max_wall,
                            "continuation_amendment_id": continuation["amendment_id"]}
@@ -5889,7 +5976,7 @@ def run_program(directory: Path, run_id: str) -> dict:
         exec_limits = {"max_cpu_seconds": max_cpu,
                        "max_wall_seconds": effective_max_wall,
                        "supervisor_cpu_seconds": int(supervisor_cpu_allowance),
-                       "max_address_space_bytes": limits["max_address_space_bytes"],
+                       "max_address_space_bytes": requested_address_space,
                        "max_stdin_bytes": limits["max_stdin_bytes"],
                        "max_output_bytes": limits["max_output_bytes"],
                        "max_file_bytes": limits["max_file_bytes"]}
@@ -6046,6 +6133,31 @@ def run_program(directory: Path, run_id: str) -> dict:
         return receipt
 
 
+def _validate_bounded_receipt_input_evidence(receipt: dict) -> None:
+    for slot, input_path in receipt.get("input_slot_paths", {}).items():
+        expected_hashes = receipt.get("input_slot_hashes", {}).get(slot)
+        if isinstance(input_path, list):
+            # The preflight scorer intentionally has no execution receipts:
+            # it runs before campaign searches. Preserve empty list evidence
+            # only when the corresponding hash list is also empty; every
+            # other list input must still bind at least one authenticated
+            # artifact.
+            if (not isinstance(expected_hashes, list)
+                    or len(input_path) != len(expected_hashes)
+                    or (not input_path and slot != "execution_receipts")):
+                raise GateError(f"bounded-program input slot {slot} has malformed list path/hash evidence")
+            for item_path, expected_hash in zip(input_path, expected_hashes):
+                path = Path(item_path)
+                if not path.is_file() or sha256_file(path) != expected_hash:
+                    raise GateError(f"bounded-program input slot {slot} contains a missing or hash-mismatched item")
+        else:
+            if isinstance(expected_hashes, list):
+                raise GateError(f"bounded-program input slot {slot} has scalar/list evidence mismatch")
+            path = Path(input_path)
+            if not path.is_file() or sha256_file(path) != expected_hashes:
+                raise GateError(f"bounded-program input slot {slot} is missing or hash-mismatched")
+
+
 def verify_program(directory: Path, *, _already_locked: bool = False) -> dict:
     # Qualification rechecks receipts while holding the ledger lock. Skip the
     # active-protocol reconciliation there: it would acquire the same flock
@@ -6072,21 +6184,7 @@ def verify_program(directory: Path, *, _already_locked: bool = False) -> dict:
             output_path = Path(output.get("path", ""))
             if not output_path.is_file() or sha256_file(output_path) != output.get("sha256"):
                 raise GateError(f"bounded-program output slot {slot} is missing or hash-mismatched")
-        for slot, input_path in receipt.get("input_slot_paths", {}).items():
-            expected_hashes = receipt.get("input_slot_hashes", {}).get(slot)
-            if isinstance(input_path, list):
-                if not isinstance(expected_hashes, list) or not input_path or len(input_path) != len(expected_hashes):
-                    raise GateError(f"bounded-program input slot {slot} has malformed list path/hash evidence")
-                for item_path, expected_hash in zip(input_path, expected_hashes):
-                    path = Path(item_path)
-                    if not path.is_file() or sha256_file(path) != expected_hash:
-                        raise GateError(f"bounded-program input slot {slot} contains a missing or hash-mismatched item")
-            else:
-                if isinstance(expected_hashes, list):
-                    raise GateError(f"bounded-program input slot {slot} has scalar/list evidence mismatch")
-                path = Path(input_path)
-                if not path.is_file() or sha256_file(path) != expected_hashes:
-                    raise GateError(f"bounded-program input slot {slot} is missing or hash-mismatched")
+        _validate_bounded_receipt_input_evidence(receipt)
         receipt_checks.append({"run_id": receipt["run_id"], "status": receipt["status"],
                                "receipt_sha256": event["receipt_sha256"]})
     protocol_qualified = _protocol_has_authenticated_qualification(events, protocol, protocol_sha)

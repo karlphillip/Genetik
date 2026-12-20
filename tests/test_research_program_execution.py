@@ -1192,6 +1192,9 @@ class BoundedProgramExecutionTests(unittest.TestCase):
 
     @unittest.skipUnless(os.environ.get("GENETIK_RESEARCH_CPP_FIXTURE"),
                          "native process fixture is supplied by CTest")
+    @unittest.skipIf(os.environ.get("GENETIK_RESEARCH_CPP_FIXTURE_SANITIZED", "").strip().lower()
+                     in {"1", "on", "true", "yes"},
+                     "ASan reserves virtual address space beyond the bounded per-run policy ceiling")
     def test_pinned_native_cpp_process_uses_the_same_bounded_contract(self):
         executable = Path(os.environ["GENETIK_RESEARCH_CPP_FIXTURE"]).resolve()
         protocol = self.protocol()
@@ -1203,13 +1206,6 @@ class BoundedProgramExecutionTests(unittest.TestCase):
             "runtime_files": [],
         }
         protocol["program_budget"]["max_lifetime_invocations"] = 1
-        if os.environ.get("GENETIK_RESEARCH_CPP_FIXTURE_SANITIZED", "").strip().lower() in {
-            "1", "on", "true", "yes",
-        }:
-            # ASan reserves a very large virtual shadow mapping. Keep the
-            # isolated test fixture's explicit cap above that reservation;
-            # independent tests still exercise ordinary address-space limits.
-            protocol["limits"]["max_address_space_bytes"] = 1 << 46
         destination = self.root / "frozen-cpp"
         frozen = self.freeze(protocol, destination)
         result = self.command("run-program", "--protocol-dir", frozen, "--run-id", "preflight-unit")

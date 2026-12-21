@@ -350,6 +350,15 @@ add_executable(genetik_constructive_initializer_tests constructive_initializer.c
 target_link_libraries(genetik_constructive_initializer_tests PRIVATE Genetik::Genetik)
 add_test(NAME genetik_constructive_initializer_contracts COMMAND genetik_constructive_initializer_tests)
 set_tests_properties(genetik_constructive_initializer_contracts PROPERTIES TIMEOUT 120)
+add_executable(genetik_constructive_resource_limits_tests constructive_resource_limits.cpp)
+target_link_libraries(genetik_constructive_resource_limits_tests PRIVATE Genetik::Genetik)
+if(GENETIK_SANITIZERS OR GENETIK_THREAD_SANITIZER)
+    add_test(NAME genetik_constructive_resource_limits
+        COMMAND genetik_constructive_resource_limits_tests --sanitizer-smoke)
+else()
+    add_test(NAME genetik_constructive_resource_limits COMMAND genetik_constructive_resource_limits_tests)
+endif()
+set_tests_properties(genetik_constructive_resource_limits PROPERTIES TIMEOUT 120)
 add_executable(genetik_constructive_initializer_multi_tu
     constructive_initializer_link_main.cpp
     constructive_initializer_link_a.cpp

@@ -1,0 +1,2 @@
+workload	seed	dims	rows	status	work	count	peak_rss_bytes	detail
+nested	2921010001	3	128	resource_limit	1	0	3538944	feature enumeration exceeds configured count, memory or work bound	cpu=4.5e-05 generated=0 evaluated=0 valid=0 rows=0 pairAttempts=0 pairUnique=0 screen=0 modeled=0 retainedBytes=0 estimateBytes=133097984 generationCpu=0 featureCpu=0 pairCpu=0 screeningCpu=0 allocationCount=15 allocatedBytes=723 equations= featureCount=0 featureHash=1469598103934665603 productCount=0 productHash=1469598103934665603

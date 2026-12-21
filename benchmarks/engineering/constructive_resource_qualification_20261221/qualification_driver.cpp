@@ -69,6 +69,11 @@ int main(int argc,char**argv){
       grammar.operators={ExpressionKind::Add,ExpressionKind::Subtract,ExpressionKind::Multiply,
         ExpressionKind::Divide,ExpressionKind::Sin,ExpressionKind::Cos,ExpressionKind::Exp,
         ExpressionKind::Log,ExpressionKind::Sqrt}; grammar.initialMaxDepth=5;
+      if (argc > 10) {
+        const int mode = std::stoi(argv[10]);
+        if (mode == 1) { grammar.operators={ExpressionKind::Add,ExpressionKind::Subtract,ExpressionKind::Multiply}; grammar.constants={-1.0,0.0,1.0}; }
+        if (mode == 2) { grammar.operators={ExpressionKind::Add,ExpressionKind::Multiply,ExpressionKind::Sin,ExpressionKind::Cos}; grammar.constants={0.0,1.0}; }
+      }
       ConstructiveInitializerConfig c;c.seed=seed;c.maximumFeatureNodes=6;c.maximumFeaturePool=320;c.retainedProducts=96;c.beamWidth=4;c.maximumWorkUnits=100'000'000;c.maximumFeatureBytes=64*1024*1024;c.maximumPairCandidates=2'000'000;c.maximumEnumeratedFeatures=100'000;
       if (argc > 3) c.maximumFeatureNodes = std::stoull(argv[3]);
       if (argc > 4) c.maximumFeatureBytes = std::stoull(argv[4]);
@@ -111,10 +116,10 @@ int main(int argc,char**argv){
 #endif
   if(argc>1 && (std::string(argv[1])=="run" || std::string(argv[1])=="fixed")) {
     const bool fixedWork = std::string(argv[1]) == "fixed";
-    if(argc!=8){std::cerr<<"run <workload 0..7> <arm A|B|C> <cpu seconds> <dataset seed> <feature nodes> <baseline CPU per 12000 attempts>\n";return 2;}
+    if(argc<8 || argc>10){std::cerr<<"run|fixed <workload 0..7> <arm A|B|C> <cpu seconds> <dataset seed> <feature nodes> <baseline CPU per 12000 attempts> [search seed] [initializer seed]\n";return 2;}
     const std::size_t w=std::stoull(argv[2]); const std::string arm=argv[3];
     const double cpuTarget=std::stod(argv[4]); const std::uint64_t dataset=std::stoull(argv[5]);
-    const std::size_t featureNodes=std::stoull(argv[6]); const double calibrationCpu=std::stod(argv[7]); const std::size_t n=w==5?512:128;
+    const std::size_t featureNodes=std::stoull(argv[6]); const double calibrationCpu=std::stod(argv[7]); const std::uint64_t searchSeed=argc>8?std::stoull(argv[8]):dataset+910000; const std::uint64_t initializerSeed=argc>9?std::stoull(argv[9]):(searchSeed^0x9e3779b9ULL); const std::size_t n=w==5?512:128;
     auto train=RegressionProblem::create(rows(w,n,dataset),{31,6,2});
     auto test=RegressionProblem::create(rows(w,512,dataset+100000),{31,6,2});
     ExpressionGrammar grammar; grammar.operators={ExpressionKind::Add,ExpressionKind::Subtract,
@@ -135,7 +140,7 @@ int main(int argc,char**argv){
     InitialExpressionProvider provider;
     std::string initStatus="disabled";std::uint64_t initWork=0;std::size_t initCount=0;
     double initCpu=0;std::size_t initPeak=0;
-    if(cfg.initialExpressionSlots){ConstructiveInitializerConfig cc;cc.seed=dataset+3359;cc.maximumFeatureNodes=featureNodes;
+    if(cfg.initialExpressionSlots){ConstructiveInitializerConfig cc;cc.seed=initializerSeed;cc.maximumFeatureNodes=featureNodes;
       cc.maximumFeatureBytes=64*1024*1024;cc.maximumWorkUnits=100'000'000;cc.maximumFeaturePool=320;
       cc.retainedProducts=96;cc.maximumPairCandidates=2'000'000;cc.maximumEnumeratedFeatures=100'000;
       provider=constructiveInitialExpressionProvider(grammar,cc);cfg.maximumInitializerWorkUnits=cc.maximumWorkUnits;
@@ -158,11 +163,11 @@ int main(int argc,char**argv){
       if(firstTrainRecovery<0&&s.best.fitnessState()==FitnessState::Valid&&s.best.fitness()<=1e-4)
         firstTrainRecovery=(double)(std::clock()-cpu0)/CLOCKS_PER_SEC;
       const double used=(double)(std::clock()-cpu0)/CLOCKS_PER_SEC;
-      const double stopAt=std::max(0.25,cpuTarget-0.35);
+      const double stopAt=std::max(0.25,cpuTarget-0.8);
       if(!fixedWork&&used>=stopAt&&objective->work().lossAttempts<cfg.maxTrainingLossAttempts-reserve)
         objective->setPhaseMaximum(objective->work().lossAttempts);
       return false;};
-    RandomContext rng(dataset+910000);auto result=symbolicRegression(train,cfg,rng,objective,provider);
+    RandomContext rng(static_cast<std::uint32_t>(searchSeed));auto result=symbolicRegression(train,cfg,rng,objective,provider);
     const double totalCpu=(double)(std::clock()-cpu0)/CLOCKS_PER_SEC;
     const double wall=std::chrono::duration<double>(std::chrono::steady_clock::now()-wall0).count();
     std::ostringstream rngState; rngState << rng.engine();
@@ -182,7 +187,7 @@ int main(int argc,char**argv){
         initialTest=heldout.state()==FitnessState::Valid?heldout.score():std::numeric_limits<double>::infinity();
       }}
     rusage ru{};getrusage(RUSAGE_SELF,&ru);const auto peak=(std::size_t)ru.ru_maxrss*1024;
-    std::cout<<std::setprecision(17)<<specs[w].name<<'\t'<<arm<<'\t'<<cpuTarget<<'\t'<<dataset<<'\t'
+    std::cout<<std::setprecision(17)<<specs[w].name<<'\t'<<arm<<'\t'<<cpuTarget<<'\t'<<dataset<<'\t'<<searchSeed<<'\t'
       <<totalCpu<<'\t'<<wall<<'\t'<<initCpu<<'\t'<<peak<<'\t'<<initPeak<<'\t'<<result.trainingWork.lossAttempts<<'\t'
       <<result.trainingWork.fittingInvocations<<'\t'<<result.trainingWork.fittingLossAttempts<<'\t'
       <<result.finalRefinementWork.lossAttempts<<'\t'<<result.candidateEvaluations<<'\t'<<result.publishedGenerations<<'\t'

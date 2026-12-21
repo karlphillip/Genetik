@@ -1,0 +1,9 @@
+workload	n	old_recovery	corrected_recovery	test_mse_wins	test_mse_losses	test_mse_ties	expressions_changed	training_or_test_mse_rows_changed	mean_old_initializer_work	mean_corrected_initializer_work	median_old_cpu_s	median_corrected_cpu_s	median_corrected_peak_rss_bytes
+mixed	40	40	40	2	2	36	4	4	91188968.275	90557428.900	9.301974	9.334172	54048768
+nested	20	0	0	0	2	18	2	2	1.000	1.000	9.316930	9.343221	11796480
+polynomial	20	5	5	0	1	19	1	1	1.000	1.000	9.335676	9.312327	11796480
+transcendental	20	20	20	0	0	20	0	0	91146503.650	90515450.800	9.266986	9.300308	54048768
+logradical	30	7	7	0	1	29	1	1	94914465.533	94282657.367	9.248112	9.248309	69644288
+feynman5	10	0	0	0	0	10	0	0	1.000	1.000	9.543496	9.484141	11796480
+nonlinear_product	10	2	2	1	0	9	1	1	1.000	1.000	9.286610	9.319827	11796480
+fitted_compound	20	3	3	0	0	20	0	0	91198012.400	90566408.900	9.275343	9.278580	54046720

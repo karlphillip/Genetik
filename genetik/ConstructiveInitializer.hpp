@@ -78,8 +78,7 @@ inline std::uint64_t structureFingerprint(const Expression& expression) {
 using FeatureTemplateCounts = std::vector<std::vector<std::uint64_t>>;
 inline double processCpu();
 inline FeatureTemplateCounts featureTemplateCounts(const ExpressionGrammar& g,
-                                                   std::size_t dimensions,
-                                                   std::size_t maximumNodes,
+                                                   std::size_t dimensions, std::size_t maximumNodes,
                                                    std::size_t maximumDepth) {
     // Conservative count of ordered postfix templates. The feature grammar
     // supplies one canonical allowed constant terminal when available.
@@ -127,8 +126,7 @@ inline FeatureTemplateCounts featureTemplateCounts(const ExpressionGrammar& g,
             // binary operators whose two child subtrees plus operator use
             // n = left + right + 1.
             if (n >= 3)
-                count[n][d] = add(count[n][d],
-                                  multiply(constantPower, count[n - 2][d - 1]));
+                count[n][d] = add(count[n][d], multiply(constantPower, count[n - 2][d - 1]));
         }
     return count;
 }
@@ -181,7 +179,7 @@ public:
             std::set<std::string> seen;
             for (auto& e : level)
                 if (seen.insert(structureKey(e)).second)
-                if (!callback(std::move(e))) {
+                    if (!callback(std::move(e))) {
                         memo_.clear();
                         return false;
                     }
@@ -300,13 +298,14 @@ inline double processCpu() {
 inline std::vector<Feature> evaluateFeatures(std::vector<Expression>&& expressions,
                                              const RegressionProblem& problem, BuilderStats& stats,
                                              double cpuLimit, std::size_t maximumFeatureBytes,
-                                             bool& deadlineHit, bool& memoryLimitHit) {
+                                             std::size_t reservedProductSlots, bool& deadlineHit,
+                                             bool& memoryLimitHit) {
     const auto& rows = problem.trainingRows();
     std::vector<Feature> features;
     std::size_t remainingNodeBytes = 0;
     for (const auto& expression : expressions)
-        remainingNodeBytes += expression.nodeCount() *
-                              (sizeof(ExpressionNode) + sizeof(std::size_t));
+        remainingNodeBytes +=
+            expression.nodeCount() * (sizeof(ExpressionNode) + sizeof(std::size_t));
     std::size_t retainedValueBytes = 0;
     genetik_detail::EvaluationWorkspace evaluationWorkspace;
     const double startCpu = processCpu();
@@ -315,33 +314,34 @@ inline std::vector<Feature> evaluateFeatures(std::vector<Expression>&& expressio
     // avoids a peak where vector growth temporarily keeps old and new Feature
     // arrays alive at the same time. Prediction vectors remain incrementally
     // bounded below.
+    if (reservedProductSlots > std::numeric_limits<std::size_t>::max() - expressions.size()) {
+        memoryLimitHit = true;
+        return features;
+    }
+    const auto featureCapacity = expressions.size() + reservedProductSlots;
     const long double fixedShellBytes =
-        static_cast<long double>(expressions.capacity()) * sizeof(Expression) +
-        remainingNodeBytes + static_cast<long double>(expressions.size()) * sizeof(Feature);
-    if (fixedShellBytes <= maximumFeatureBytes)
-        features.reserve(expressions.size());
+        static_cast<long double>(expressions.capacity()) * sizeof(Expression) + remainingNodeBytes +
+        static_cast<long double>(featureCapacity) * sizeof(Feature);
+    if (fixedShellBytes > maximumFeatureBytes) {
+        memoryLimitHit = true;
+        return features;
+    }
+    features.reserve(featureCapacity);
     for (auto& expression : expressions) {
         if (cpuLimit > 0 && processCpu() - startCpu >= cpuLimit) {
             deadlineHit = true;
             break;
         }
         const auto nodes = expression.nodeCount();
-        const auto nodeBytes = expression.nodeCount() *
-                               (sizeof(ExpressionNode) + sizeof(std::size_t));
+        const auto nodeBytes =
+            expression.nodeCount() * (sizeof(ExpressionNode) + sizeof(std::size_t));
         ++stats.evaluated;
         if (nodes < stats.evaluatedByNodes.size())
             ++stats.evaluatedByNodes[nodes];
-        const auto nextFeatureCapacity = features.size() == features.capacity()
-                                             ? std::max<std::size_t>(1, features.capacity() * 2)
-                                             : features.capacity();
-        const auto reallocShellBytes = features.size() == features.capacity()
-                                           ? features.capacity() * sizeof(Feature)
-                                           : 0;
+        const auto nextFeatureCapacity = features.capacity();
         const auto prospectiveBytes = expressions.capacity() * sizeof(Expression) +
-                                      remainingNodeBytes +
-                                      (nextFeatureCapacity * sizeof(Feature)) +
-                                      reallocShellBytes + retainedValueBytes +
-                                      rows.size() * sizeof(double) +
+                                      remainingNodeBytes + (nextFeatureCapacity * sizeof(Feature)) +
+                                      retainedValueBytes + rows.size() * sizeof(double) +
                                       kFeatureNodes * sizeof(double) + 32;
         if (prospectiveBytes > maximumFeatureBytes) {
             // Invalid-domain templates do not need a retained prediction
@@ -368,8 +368,8 @@ inline std::vector<Feature> evaluateFeatures(std::vector<Expression>&& expressio
             memoryLimitHit = true;
             break;
         }
-        stats.peakFeatureBytes = std::max(stats.peakFeatureBytes,
-                                         static_cast<std::size_t>(prospectiveBytes));
+        stats.peakFeatureBytes =
+            std::max(stats.peakFeatureBytes, static_cast<std::size_t>(prospectiveBytes));
         Feature f{std::move(expression), {}, true, {}};
         f.values.reserve(rows.size());
         for (const auto& row : rows) {
@@ -389,13 +389,12 @@ inline std::vector<Feature> evaluateFeatures(std::vector<Expression>&& expressio
                 ++stats.validByNodes[nodes];
             features.push_back(std::move(f));
             retainedValueBytes += rows.size() * sizeof(double) + 32;
-            stats.peakFeatureBytes = std::max(
-                stats.peakFeatureBytes, static_cast<std::size_t>(
-                                            expressions.capacity() * sizeof(Expression) +
-                                            remainingNodeBytes +
-                                            features.capacity() * sizeof(Feature) +
-                                            retainedValueBytes +
-                                            kFeatureNodes * sizeof(double)));
+            stats.peakFeatureBytes =
+                std::max(stats.peakFeatureBytes,
+                         static_cast<std::size_t>(
+                             expressions.capacity() * sizeof(Expression) + remainingNodeBytes +
+                             features.capacity() * sizeof(Feature) + retainedValueBytes +
+                             kFeatureNodes * sizeof(double)));
         } else {
             remainingNodeBytes -= nodeBytes;
             ++stats.invalid;
@@ -874,8 +873,7 @@ inline std::vector<Model> constructBeamModels(const std::vector<Feature>& featur
             for (auto& scored : top) {
                 scored.q.resize(n);
                 for (std::size_t r = 0; r < n; ++r)
-                    scored.q[r] = features[scored.index].values[r] -
-                                  featureMeans[scored.index];
+                    scored.q[r] = features[scored.index].values[r] - featureMeans[scored.index];
                 for (int pass = 0; pass < 2; ++pass)
                     for (const auto& prior : state.q) {
                         double projection = 0;
@@ -980,8 +978,18 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
     BuiltBatch built;
     auto& stats = built.stats;
     auto accountedWork = [&] {
-        return stats.generated * (featureNodeLimit + 1) + stats.featureRows +
-               stats.screeningOperations + stats.pairDraws + stats.pairScoreRows;
+        constexpr auto maximum = std::numeric_limits<std::uint64_t>::max();
+        const auto add = [](std::uint64_t a, std::uint64_t b) {
+            return b > maximum - a ? maximum : a + b;
+        };
+        const auto multiply = [](std::uint64_t a, std::uint64_t b) {
+            return a && b > maximum / a ? maximum : a * b;
+        };
+        auto total = multiply(stats.generated, featureNodeLimit + 1);
+        total = add(total, stats.featureRows);
+        total = add(total, stats.screeningOperations);
+        total = add(total, stats.pairDraws);
+        return add(total, stats.pairScoreRows);
     };
     const double wholeCpu = processCpu();
     const auto limits = problem.limits();
@@ -1015,8 +1023,8 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
     featureGrammar.initialMaxDepth = kFeatureDepth;
     const auto startGen = processCpu();
     FeatureFactory factory(problem.dimensions(), featureLimits, featureGrammar);
-    const auto templateCounts =
-        featureTemplateCounts(featureGrammar, problem.dimensions(), featureNodeLimit, kFeatureDepth);
+    const auto templateCounts = featureTemplateCounts(featureGrammar, problem.dimensions(),
+                                                      featureNodeLimit, kFeatureDepth);
     std::uint64_t estimatedFeatures = 0;
     for (std::size_t nodes = 1; nodes <= featureNodeLimit; ++nodes) {
         const auto count = templateCounts[nodes][kFeatureDepth];
@@ -1026,6 +1034,12 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
             return built;
         }
         estimatedFeatures += count;
+    }
+    if (productRetain > std::numeric_limits<std::size_t>::max() - estimatedFeatures) {
+        built.batch.status = "resource_limit";
+        built.batch.detail = "joint feature capacity arithmetic overflow";
+        built.batch.workUnits = 1;
+        return built;
     }
     // Bound enumeration and its result separately. The factory releases its
     // memo before evaluation; the old estimate charged eight full expression
@@ -1039,8 +1053,7 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
         maxLevel = std::max(maxLevel, static_cast<long double>(outputCount));
         maxLevelObjects = std::max(maxLevelObjects, static_cast<long double>(outputCount));
         outputNodes += static_cast<long double>(nodes) * outputCount;
-        maxLevelNodes = std::max(maxLevelNodes,
-                                 static_cast<long double>(nodes) * outputCount);
+        maxLevelNodes = std::max(maxLevelNodes, static_cast<long double>(nodes) * outputCount);
         for (std::size_t depth = 1; depth < kFeatureDepth; ++depth) {
             const auto count = templateCounts[nodes][depth];
             memoObjects += count;
@@ -1050,28 +1063,27 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
     const long double nodeDynamicBytes = sizeof(ExpressionNode) + sizeof(std::size_t);
     const long double memoBytes =
         2 * memoObjects * sizeof(Expression) + memoNodes * nodeDynamicBytes;
-    const long double maxLevelBytes =
-        2 * maxLevelObjects * sizeof(Expression) + maxLevelNodes * nodeDynamicBytes +
-        maxLevel * (sizeof(std::string) + 32 * featureNodeLimit + 32);
-    const long double enumerationBytes = memoBytes + maxLevelBytes +
-                                         static_cast<long double>(estimatedFeatures) *
-                                             sizeof(Expression) +
-                                         outputNodes * nodeDynamicBytes;
+    const long double maxLevelBytes = 2 * maxLevelObjects * sizeof(Expression) +
+                                      maxLevelNodes * nodeDynamicBytes +
+                                      maxLevel * (sizeof(std::string) + 32 * featureNodeLimit + 32);
+    const long double enumerationBytes =
+        memoBytes + maxLevelBytes +
+        static_cast<long double>(estimatedFeatures) * sizeof(Expression) +
+        outputNodes * nodeDynamicBytes;
     // This is the worst case if every enumerated expression is valid. Invalid
     // domains are checked without retaining a full prediction vector once the
     // configured workspace limit would otherwise be crossed.
     const long double predictionBytes =
         static_cast<long double>(estimatedFeatures) * rowCount * sizeof(double);
-    const long double featureBytes = predictionBytes +
-        static_cast<long double>(estimatedFeatures) *
-            (sizeof(Feature) + featureNodeLimit * nodeDynamicBytes + 32);
-    const long double enumerationWorkEstimate = static_cast<long double>(estimatedFeatures) *
-                                                (rowCount + featureNodeLimit + 2);
+    const long double featureBytes =
+        predictionBytes + static_cast<long double>(estimatedFeatures) *
+                              (sizeof(Feature) + featureNodeLimit * nodeDynamicBytes + 32);
+    const long double enumerationWorkEstimate =
+        static_cast<long double>(estimatedFeatures) * (rowCount + featureNodeLimit + 2);
     const long double peakStaticEstimate = std::max(enumerationBytes, featureBytes);
-    stats.estimatedWorkspaceBytes =
-        peakStaticEstimate > std::numeric_limits<std::size_t>::max()
-            ? std::numeric_limits<std::size_t>::max()
-            : static_cast<std::size_t>(peakStaticEstimate);
+    stats.estimatedWorkspaceBytes = peakStaticEstimate > std::numeric_limits<std::size_t>::max()
+                                        ? std::numeric_limits<std::size_t>::max()
+                                        : static_cast<std::size_t>(peakStaticEstimate);
     stats.estimatedTemplates = estimatedFeatures;
     if (estimatedFeatures > config.maximumEnumeratedFeatures ||
         enumerationBytes > config.maximumFeatureBytes ||
@@ -1099,8 +1111,9 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
     bool deadline = false;
     bool featureMemoryLimit = false;
     const double startEval = processCpu();
-    auto features = evaluateFeatures(std::move(expressions), problem, stats, cpuLimit,
-                                     config.maximumFeatureBytes, deadline, featureMemoryLimit);
+    auto features =
+        evaluateFeatures(std::move(expressions), problem, stats, cpuLimit,
+                         config.maximumFeatureBytes, productRetain, deadline, featureMemoryLimit);
     stats.featureCpu = processCpu() - startEval;
     if (featureMemoryLimit) {
         built.batch.status = "resource_limit";
@@ -1108,10 +1121,9 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
         built.batch.workUnits = accountedWork();
         return built;
     }
-    const long double prePoolWork = static_cast<long double>(stats.generated) *
-                                        (featureNodeLimit + 1) +
-                                    stats.featureRows +
-                                    static_cast<long double>(features.size()) * 3;
+    const long double prePoolWork =
+        static_cast<long double>(stats.generated) * (featureNodeLimit + 1) + stats.featureRows +
+        static_cast<long double>(features.size()) * 3;
     if (prePoolWork > config.maximumWorkUnits) {
         built.batch.status = "resource_limit";
         built.batch.detail = "feature scoring exceeds configured work allowance";
@@ -1119,6 +1131,21 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
         return built;
     }
     const std::size_t inputPool = std::min(featurePoolLimit, features.size());
+    const long double terminalBound = static_cast<long double>(problem.dimensions()) + 1;
+    const long double poolOutputBound =
+        std::max(static_cast<long double>(inputPool), terminalBound);
+    const long double featurePoolScratchBytes =
+        3 * static_cast<long double>(features.size()) * sizeof(std::size_t) +
+        3 * poolOutputBound * sizeof(std::size_t) +
+        (poolOutputBound + terminalBound) *
+            (sizeof(std::size_t) + 3 * sizeof(void*));
+    if (static_cast<long double>(stats.peakFeatureBytes) + featurePoolScratchBytes >
+        config.maximumFeatureBytes) {
+        built.batch.status = "resource_limit";
+        built.batch.detail = "feature-pool working set exceeds configured memory allowance";
+        built.batch.workUnits = accountedWork();
+        return built;
+    }
     const double diversityStart = processCpu();
     auto pool = jointFeaturePool(features, inputPool, seed);
     stats.diversityCpu = processCpu() - diversityStart;
@@ -1145,13 +1172,12 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
         const auto root = features[index].expression.nodes().back().kind();
         if (expressionArity(root) == 1) {
             auto& count = unaryPoolCounts[root][features[index].expression.nodeCount()]
-                                              [features[index].expression.depth()];
+                                         [features[index].expression.depth()];
             if (count != std::numeric_limits<std::uint64_t>::max())
                 ++count;
         }
     }
-    auto legalCrossFamilyPairs = [&](const NodeDepthCounts& left,
-                                     const NodeDepthCounts& right) {
+    auto legalCrossFamilyPairs = [&](const NodeDepthCounts& left, const NodeDepthCounts& right) {
         long double count = 0;
         for (std::size_t na = 1; na <= featureNodeLimit; ++na)
             for (std::size_t da = 1; da <= kFeatureDepth; ++da)
@@ -1192,10 +1218,13 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
     const long double beamPool = static_cast<long double>(pool.size()) + productRetain;
     const long double beamPairs = beamPool * (beamPool > 0 ? beamPool - 1 : 0) / 2;
     const long double maxTerms = std::min<std::size_t>(3, n > 1 ? n - 1 : 0);
-    const long double expansionWork = maxTerms >= 3
-                                          ? static_cast<long double>(features.size()) *
-                                                config.beamWidth * maxTerms * n
-                                          : 0;
+    // maxTerms is capped at three, so the only beam-expansion stage scans the
+    // complete feature set, including every reserved product, against two existing
+    // orthogonal columns and the residual: three row passes per candidate.
+    const long double expansionWork =
+        maxTerms >= 3
+            ? (static_cast<long double>(features.size()) + productRetain) * config.beamWidth * 3 * n
+            : 0;
     const long double screeningWork = beamPairs * n + expansionWork;
     // A plain feature has two scale placements. A product feature has those
     // two plus four factor-preserving placements, so the true worst case is
@@ -1207,24 +1236,26 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
     // stages: nextBeam is sorted and pruned before fitting. Bound each stage
     // separately by its actual maximum arity instead of charging every
     // unpruned beamWidth-squared extension as a three-term fit.
-    long double fitWorkPerRow = beamPool * (4 + 2 * maximumInterceptVariants);
+    // A one-feature fit performs one QR solve (up to 4 row operations) and
+    // may materialize six coefficient placements for a product feature,
+    // each with up to three intercept orientations.
+    long double fitWorkPerRow =
+        beamPool * (4 + maximumVariantsPerFeature * maximumInterceptVariants);
     if (maxTerms >= 2)
-        fitWorkPerRow += beamWidth *
-                         (9 + maximumVariantsPerFeature * maximumVariantsPerFeature *
-                                  maximumInterceptVariants);
+        fitWorkPerRow += beamWidth * (9 + maximumVariantsPerFeature * maximumVariantsPerFeature *
+                                              maximumInterceptVariants);
     if (maxTerms >= 3)
-        fitWorkPerRow += beamWidth *
-                         (16 + maximumVariantsPerFeature * maximumVariantsPerFeature *
-                                   maximumVariantsPerFeature * maximumInterceptVariants);
+        fitWorkPerRow +=
+            beamWidth * (16 + maximumVariantsPerFeature * maximumVariantsPerFeature *
+                                  maximumVariantsPerFeature * maximumInterceptVariants);
     // The feature-count scan and pool shuffle are linear, not a second full
     // prediction/diversity pass. Bound every non-pair stage, then reserve a
     // worst-case 64 rejected draws and two row passes per sampled pair. The
     // sample count is capped by both declared pair and work allowances.
     const long double fixedWork =
-        static_cast<long double>(stats.generated) * (featureNodeLimit + 1) +
-        stats.featureRows + static_cast<long double>(features.size()) * 3 +
-        static_cast<long double>(productRetain) * n + screeningWork +
-        fitWorkPerRow * n + 1024;
+        static_cast<long double>(stats.generated) * (featureNodeLimit + 1) + stats.featureRows +
+        static_cast<long double>(features.size()) * 3 +
+        static_cast<long double>(productRetain) * n + screeningWork + fitWorkPerRow * n + 1024;
     if (fixedWork >= config.maximumWorkUnits) {
         built.batch.status = "resource_limit";
         built.batch.detail = "feature screening and beam work exceeds configured allowance";
@@ -1252,26 +1283,66 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
     }
     const long double estimatedPairBytes =
         sampledPairEstimate * sizeof(std::pair<std::size_t, std::size_t>);
-    const long double estimatedWork =
-        fixedWork + sampledPairEstimate * perSampleWorstCase;
+    const long double estimatedWork = fixedWork + sampledPairEstimate * perSampleWorstCase;
     stats.estimatedWork = estimatedWork;
     const long double structuralKeyBytes =
         static_cast<long double>(features.size() + productRetain) *
         sizeof(std::pair<std::uint64_t, std::size_t>);
+    struct PairScore {
+        double gain;
+        std::size_t a, b;
+    };
     const long double productBytes =
         static_cast<long double>(productRetain) *
-        (sizeof(Feature) + n * sizeof(double) + 2 * featureNodeLimit * nodeDynamicBytes);
-    const long double workspaceBytes =
+        (n * sizeof(double) + (2 * featureNodeLimit + 1) * nodeDynamicBytes);
+    // evaluateFeatures reserved enough shell slots for every retained product,
+    // so joint.reserve below is a no-op and cannot create an old+new peak.
+    const long double transientJointShellBytes = 0;
+    // Both the priority_queue backing vector and selectedPairs may grow to
+    // nearly twice the requested count. They coexist while draining/sorting.
+    const long double pairSelectionBytes =
+        4 * static_cast<long double>(productRetain) * sizeof(PairScore);
+    const long double jointPoolBytes =
+        (static_cast<long double>(pool.size()) * 4 +
+         static_cast<long double>(productRetain) * 2) *
+        sizeof(std::size_t);
+    const long double candidateExpressionBytes =
+        sizeof(Expression) + static_cast<long double>(limits.maxNodes) * nodeDynamicBytes;
+    // fitBeamState builds a Cartesian set of at most 6^3 placement variants
+    // before scoring them. Returned model trees remain live through ordering;
+    // ordering uses indices so it does not deep-copy those trees again.
+    const long double fitMaterializationBytes = (252 + 54) * candidateExpressionBytes;
+    const long double retainedModelBytes =
+        (beamPool + 2 * beamWidth) *
+        (candidateExpressionBytes + sizeof(double) + sizeof(std::size_t));
+    // The model/family/expression sets retain formatted keys while each
+    // candidate is compared. Their count is bounded by the same model count.
+    const long double candidateTextBytes =
+        (beamPool + 2 * beamWidth + pool.size() + productRetain + maximumExpressions + 1) *
+        (32 * static_cast<long double>(limits.maxNodes) + 128);
+    const long double beamShellBytes =
+        (2 * static_cast<long double>(config.beamWidth) +
+         static_cast<long double>(config.beamWidth) * config.beamWidth) *
+        sizeof(BeamState);
+    const long double modelIndexBytes =
+        3 * (beamPool + 2 * beamWidth) * sizeof(std::size_t) +
+        static_cast<long double>(maximumExpressions) * sizeof(std::size_t);
+    const long double pairAndBeamWorkspaceBytes =
         stats.peakFeatureBytes + structuralKeyBytes + estimatedPairBytes + productBytes +
+        transientJointShellBytes + pairSelectionBytes + jointPoolBytes + fitMaterializationBytes +
+        retainedModelBytes + candidateTextBytes + beamShellBytes +
+        modelIndexBytes +
         static_cast<long double>(features.size()) * sizeof(double) * 2 +
         (4 * static_cast<long double>(config.beamWidth) * config.beamWidth +
          8 * static_cast<long double>(config.beamWidth)) *
             n * sizeof(double) +
         static_cast<long double>(n) * (sizeof(double) * 4 + sizeof(std::size_t) * 8);
-    stats.estimatedWorkspaceBytes =
-        workspaceBytes > std::numeric_limits<std::size_t>::max()
-            ? std::numeric_limits<std::size_t>::max()
-            : static_cast<std::size_t>(workspaceBytes);
+    const long double workspaceBytes =
+        std::max(pairAndBeamWorkspaceBytes,
+                 static_cast<long double>(stats.peakFeatureBytes) + featurePoolScratchBytes);
+    stats.estimatedWorkspaceBytes = workspaceBytes > std::numeric_limits<std::size_t>::max()
+                                        ? std::numeric_limits<std::size_t>::max()
+                                        : static_cast<std::size_t>(workspaceBytes);
     if (sampledPairEstimate > config.maximumPairCandidates ||
         beamPairs > config.maximumPairCandidates || workspaceBytes > config.maximumFeatureBytes ||
         estimatedWork > config.maximumWorkUnits) {
@@ -1284,10 +1355,6 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
     for (const auto& row : rows)
         ymean += row.target;
     ymean /= n;
-    struct PairScore {
-        double gain;
-        std::size_t a, b;
-    };
     const std::size_t targetPairs = static_cast<std::size_t>(sampledPairEstimate);
     std::mt19937 engine(static_cast<std::uint32_t>(seed ^ 0x85ebca6bU));
     std::uniform_int_distribution<std::size_t> pick(0, features.empty() ? 0 : features.size() - 1);
@@ -1418,6 +1485,10 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
     std::sort(seen.begin(), seen.end());
     const std::size_t baseFeatureCount = features.size();
     std::vector<Feature> joint = std::move(features);
+    // Capacity was already included in the conservative workspace check.
+    // Reserving here prevents the unaccounted 2x vector growth peak while
+    // retaining every feature and the same deterministic append order.
+    joint.reserve(joint.size() + productRetain);
     std::vector<PairScore> selectedPairs;
     while (!topPairs.empty()) {
         selectedPairs.push_back(topPairs.top());
@@ -1427,9 +1498,8 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
               [&](const auto& a, const auto& b) { return pairHigher(a, b); });
     for (auto& pair : selectedPairs) {
         try {
-            auto expression =
-                Expression::binary(ExpressionKind::Multiply, joint[pair.a].expression,
-                                   joint[pair.b].expression, limits);
+            auto expression = Expression::binary(ExpressionKind::Multiply, joint[pair.a].expression,
+                                                 joint[pair.b].expression, limits);
             const auto key = structureKey(expression);
             const auto fingerprint = structureFingerprint(key);
             const auto first = std::lower_bound(
@@ -1465,8 +1535,8 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
             f.productFactors = std::make_pair(pair.a, pair.b);
             const auto featureIndex = joint.size();
             joint.push_back(std::move(f));
-            const auto insertAt = std::upper_bound(seen.begin(), seen.end(),
-                                                   std::pair{fingerprint, featureIndex});
+            const auto insertAt =
+                std::upper_bound(seen.begin(), seen.end(), std::pair{fingerprint, featureIndex});
             seen.insert(insertAt, {fingerprint, featureIndex});
             ++stats.compositionCandidates;
         } catch (const std::length_error&) {
@@ -1484,8 +1554,8 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
         stats.generationCpu + stats.featureCpu + stats.compositionCpu + stats.screeningCpu;
     std::set<std::string> equations;
     std::set<std::string> equationFamilies;
-    std::vector<Model> orderedModels;
-    orderedModels.reserve(models.size());
+    std::vector<std::size_t> orderedModelIndices;
+    orderedModelIndices.reserve(models.size() * 2);
     // Keep the best member of each coarse operator-count/variable family
     // before filling remaining slots by training loss. This prevents a set of
     // syntactic variants of one equation family from occupying every slot.
@@ -1506,23 +1576,30 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
         family += ':' + std::to_string(model.expression.depth());
         return family;
     };
-    for (const auto& model : models)
+    for (std::size_t i = 0; i < models.size(); ++i) {
+        const auto& model = models[i];
         if (equationFamilies.insert(familyKey(model)).second)
-            orderedModels.push_back(model);
-    for (const auto& model : models)
-        orderedModels.push_back(model);
-    for (auto& model : orderedModels) {
+            orderedModelIndices.push_back(i);
+    }
+    for (std::size_t i = 0; i < models.size(); ++i)
+        orderedModelIndices.push_back(i);
+    std::vector<std::size_t> selectedModelIndices;
+    selectedModelIndices.reserve(std::min(maximumExpressions, orderedModelIndices.size()));
+    for (const auto index : orderedModelIndices) {
+        const auto& model = models[index];
         if (!expressionAllowedBy(model.expression, sourceGrammar, limits))
             continue;
         const auto text = model.expression.toString();
         if (equations.insert(text).second) {
             stats.selectedEquations.push_back(text);
-            built.batch.expressions.push_back(std::move(model.expression));
+            selectedModelIndices.push_back(index);
             ++stats.constructionCandidates;
-            if (built.batch.expressions.size() >= maximumExpressions)
+            if (selectedModelIndices.size() >= maximumExpressions)
                 break;
         }
     }
+    for (const auto index : selectedModelIndices)
+        built.batch.expressions.push_back(std::move(models[index].expression));
     stats.uniqueFinalEquations = built.batch.expressions.size();
     built.batch.workUnits = accountedWork();
     stats.initializerWorkUnits = built.batch.workUnits;

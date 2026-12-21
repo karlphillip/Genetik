@@ -4,7 +4,7 @@
 
 The prototype met the frozen qualification criteria on this synthetic confirmation set. It is suitable for a focused, opt-in production PR, subject to independent review. This is evidence for the tested two-variable families and resource envelope; it is not evidence of general multivariate support or superiority to other symbolic-regression systems.
 
-The prototype adds useful six-node constructive candidates on the four tested two-variable families and improves mixed-interaction recovery under the same 10-second public-API process-CPU cap. It does not construct on the tested three- and five-variable workloads: it returns the documented `resource_limit` fallback before feature materialization. The ordinary search then proceeds.
+The prototype adds useful six-node constructive candidates on the four tested two-variable families and improves the frozen mixed-interaction numerical-threshold count under the same 10-second public-API process-CPU cap. It does not construct on the tested three- and five-variable workloads: it returns the documented `resource_limit` fallback before feature materialization. The ordinary search then proceeds. The numerical count is not evidence that the target equation was discovered: the new negative control in this revision passes the same `1e-4` threshold on all 40 mixed datasets with a different expression.
 
 ## Frozen design and qualification set
 
@@ -31,7 +31,7 @@ Numerical recovery requires both training and held-out MSE ≤ `1e-4`; this is n
 | Nonlinear product (n=10) | 2/10 | 2/10 | 2/10 | 0 / 0 | 1.000000 | — |
 | Feynman-shaped 5-variable (n=10) | 0/10 | 0/10 | 0/10 | 0 / 0 | 1.000000 | — |
 
-The exact C-vs-A mixed result passes the predeclared requirement: +13 net recoveries, at least +8, and two-sided exact McNemar p < 0.05. C also gains three log/radical recoveries. No workload has a net C-vs-A recovery loss. C-vs-B mixed is 14 wins and 0 losses (p=0.000122); B-vs-A is 0 wins and 1 loss (p=1.0), consistent with B’s six-node resource fallback plus small fixed-CPU timing variation.
+The C-vs-A mixed result passes the predeclared numerical-threshold requirement: +13 net cases, at least +8, and two-sided exact McNemar p < 0.05. C also gains three log/radical threshold cases. No workload has a net C-vs-A threshold-count loss. C-vs-B mixed is 14 wins and 0 losses (p=0.000122); B-vs-A is 0 wins and 1 loss (p=1.0), consistent with B’s six-node resource fallback plus small fixed-CPU timing variation. The negative control below shows that this outcome cannot be interpreted as symbolic equation discovery.
 
 The exact per-arm recovery confidence intervals, paired counts, and all individual scores are in `results/fresh_confirmation_summary_v2.tsv` and `results/fresh_confirmation_paired_v2.tsv`. Empty optional TSV fields use the explicit `-` marker so evidence files remain whitespace-clean; the CSV/TSV reader treats it as no error / no equation text. Marginal intervals are exact Clopper–Pearson; paired significance uses two-sided exact McNemar. These are workload-specific results; no pooled significance claim is made.
 
@@ -104,3 +104,50 @@ The full confirmation run is intentionally long (510 serial public searches, eac
 ## Limitations
 
 The result qualifies an opt-in initializer on these synthetic distributions and strict-FP build, not arbitrary regression datasets. The constructor falls back on the tested 3- and 5-variable cases; its success should not be described as general multivariate support. Log/radical has a higher median held-out MSE even while threshold recoveries increase. The fixed CPU comparison is a process-CPU-capped comparison, not a fixed-loss comparison; C performs fewer evolutionary evaluations because initialization consumes CPU. No symbolic equivalence claim is made from the MSE criterion.
+
+## Numerical threshold sensitivity and a mixed negative control
+
+The frozen recovery rule remains joint training and held-out MSE ≤`1e-4`. Recounting the retained V2 rows at stricter joint thresholds shows that these counts are a numerical tolerance classification, not a count of equation discovery:
+
+| Workload | Arm | ≤`1e-4` | ≤`1e-6` | ≤`1e-8` | ≤`1e-12` |
+|---|---:|---:|---:|---:|---:|
+| Mixed | A | 27/40 | 0/40 | 0/40 | 0/40 |
+| Mixed | B | 26/40 | 0/40 | 0/40 | 0/40 |
+| Mixed | C | 40/40 | 1/40 | 1/40 | 1/40 |
+| Log/radical | A | 4/30 | 0/30 | 0/30 | 0/30 |
+| Log/radical | B | 4/30 | 0/30 | 0/30 | 0/30 |
+| Log/radical | C | 7/30 | 5/30 | 5/30 | 5/30 |
+| Polynomial | A/B/C | 5/20 each | 3/20 each | 2/20 each | 1/20 each |
+| Transcendental | A/B | 19/20 each | 1/20 each | 0/20 | 0/20 |
+| Transcendental | C | 20/20 | 0/20 | 0/20 | 0/20 |
+| Fitted compound | A/B/C | 3/20 each | 0/20 | 0/20 | 0/20 |
+| Nested | A/B/C | 0/20 | 0/20 | 0/20 | 0/20 |
+| Nonlinear product | A/B/C | 2/10 each | 0/10 | 0/10 | 0/10 |
+| Feynman-shaped | A/B/C | 0/10 | 0/10 | 0/10 | 0/10 |
+
+For the mixed target `0.4*x + sin(x*y) - 0.2*y`, the deliberately incorrect expression `0.4*x + x*y - 0.2*y` was evaluated independently on the exact 40 retained training/test dataset pairs (same C++ `mt19937_64` input-generation seeds, no search reruns). It meets the frozen joint MSE ≤`1e-4` rule on 40/40 pairs; maximum held-out MSE is `5.42126e-5` and mean held-out MSE is `3.79881e-5`. Thus much of the original 40/40 mixed “recovery” result can be achieved by a mathematically different small-domain approximation. This does not invalidate the frozen numerical acceptance rule or measurements, but it does invalidate interpreting those counts by themselves as equation discovery or symbolic recovery. No exact symbolic-equivalence claim is made for any arm.
+
+The V2 plan prose had a dataset-count typo: its run driver and retained evidence use 30 log/radical pairs, giving 170 pairs / 510 arm runs. The plan is corrected in this revision; no records or acceptance thresholds changed.
+
+## PR #140 resource-bound correction and qualification replay
+
+The workspace regression was caused by the live `Feature` vector growing while its base feature prediction vectors were retained: the first product append could reallocate the shell array from 28,950 to 57,900 elements. The corrected path reserves all possible base and retained-product `Feature` slots before evaluating features, checks the capacity addition, and includes the still-live expression/node/prediction data and later pair, beam, model, key, and scratch storage in preflight. It does not raise the 64 MiB limit. The four-variable, 195-row, six-node fixture now returns `resource_limit` before feature materialization and the public API continues with the documented fallback.
+
+The work regression omitted retained products from the three-term beam expansion scan and undercounted the one-term product coefficient-placement/intercept combinations. Preflight now charges all base and retained-product features for the expansion, and the maximum six placements by three intercept orientations for product features at each fit arity. The 2-variable/128-row, pool-32, retained-products-96, beam-1, 1,650,000-unit case now falls back before construction. The public API returns normally, reports `resource_limit`, and never receives work above the cap. A 1,750,000-unit boundary case also remains within the allowance. Saturating work arithmetic avoids overflow in the reported accumulator.
+
+Because the corrected conservative work bound caps the number of sampled pairs, it does change the number of pair proposals. The ordered feature pool and its hash remained unchanged in constructor comparisons. The product-pair hash changed for the log/radical and fitted-compound representative probes; top constructed equations were identical in those probes. The full 170-run C-arm replay below is therefore reported separately; the original V2 archive is preserved byte-for-byte.
+
+| Workload | Original C recoveries | Corrected C recoveries | Paired held-out MSE wins / losses / ties | Changed final expressions | Median process CPU, old → corrected (s) |
+|---|---:|---:|---:|---:|---:|
+| Mixed | 40/40 | 40/40 | 2 / 2 / 36 | 4/40 | 9.302 → 9.334 |
+| Nested | 0/20 | 0/20 | 0 / 2 / 18 | 2/20 | 9.317 → 9.343 |
+| Polynomial | 5/20 | 5/20 | 0 / 1 / 19 | 1/20 | 9.336 → 9.312 |
+| Transcendental | 20/20 | 20/20 | 0 / 0 / 20 | 0/20 | 9.267 → 9.300 |
+| Log/radical | 7/30 | 7/30 | 0 / 1 / 29 | 1/30 | 9.248 → 9.248 |
+| Fitted compound | 3/20 | 3/20 | 0 / 0 / 20 | 0/20 | 9.275 → 9.279 |
+| Nonlinear product | 2/10 | 2/10 | 1 / 0 / 9 | 1/10 | 9.287 → 9.320 |
+| Feynman-shaped | 0/10 | 0/10 | 0 / 0 / 10 | 0/10 | 9.543 → 9.484 |
+
+Across all 170 pairs, the numerical recovery count was unchanged (77/170); three corrected runs had lower held-out MSE, six had higher held-out MSE, and 161 were ties under the comparison's numerical tie tolerance. The largest absolute held-out MSE change was `2.80e-4` on a non-recovered nested case; all recovery classifications remained unchanged. The corrected replay uses the same fixed datasets, search seeds, initializer seeds, strict-FP optimized driver and 10-second process-CPU target. Full per-run corrected records are in `results/corrected_c_public_replay.tsv`; paired summary is in `results/corrected_c_replay_comparison.tsv`. The original V2 rows remain in `results/fresh_confirmation_10cpu_v2.tsv`.
+
+The supplied standalone `Genetik-PR140-review.cpp` was not present in the checkout or accessible local paths during this run. The durable tests reproduce the stated workload dimensions and resource settings, including the public API fallback paths. Independent review is asked to execute both these tests and the reviewer-supplied reproducer if it is made available.

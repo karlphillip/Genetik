@@ -25,7 +25,7 @@ int main() {
     const auto first = provider(*problem, 2, initializerConfig.maximumWorkUnits);
     const auto repeat = provider(*problem, 2, initializerConfig.maximumWorkUnits);
     if (first.status != "success" || first.expressions.empty() || first.expressions.size() > 2 ||
-        first.workUnits == 0)
+        first.workUnits == 0 || first.workUnits > initializerConfig.maximumWorkUnits)
         return 1;
     if (first.workUnits != repeat.workUnits || first.status != repeat.status ||
         first.expressions.size() != repeat.expressions.size())
@@ -162,6 +162,75 @@ int main() {
     if (workLimited.workUnits > workCappedBeam.maximumWorkUnits ||
         (workLimited.status != "success" && workLimited.status != "resource_limit"))
         return 23;
+
+    // Product insertion must not grow the live Feature array past the
+    // configured workspace ceiling while base predictions remain live.
+    std::vector<RegressionRow> fourVariableRows;
+    fourVariableRows.reserve(195);
+    for (std::size_t i = 0; i < 195; ++i) {
+        const auto unit = [i](std::size_t multiplier) {
+            return -0.75 + 1.5 * static_cast<double>((i * multiplier) % 197) / 196.0;
+        };
+        const double x0 = unit(31), x1 = unit(47), x2 = unit(71), x3 = unit(89);
+        fourVariableRows.push_back({{x0, x1, x2, x3}, std::sin(x0 * x1) + std::cos(x2 - x3)});
+    }
+    const auto fourVariableProblem = RegressionProblem::create(fourVariableRows, limits);
+    ConstructiveInitializerConfig fourVariableConfig;
+    fourVariableConfig.maximumFeatureBytes = 64 * 1024 * 1024;
+    const auto fourVariableProvider =
+        constructiveInitialExpressionProvider(ExpressionGrammar{}, fourVariableConfig);
+    const auto fourVariableBatch =
+        fourVariableProvider(*fourVariableProblem, 2, fourVariableConfig.maximumWorkUnits);
+    const auto fourVariableBuilt = genetik_constructive_detail::buildJointCandidates(
+        *fourVariableProblem, ExpressionGrammar{}, fourVariableConfig.seed, 2, fourVariableConfig);
+    if (fourVariableBatch.workUnits > fourVariableConfig.maximumWorkUnits ||
+        (fourVariableBatch.status != "success" &&
+         fourVariableBatch.status != "bounded_pair_sampling" &&
+         fourVariableBatch.status != "resource_limit") ||
+        (fourVariableBuilt.batch.status != "resource_limit" &&
+         fourVariableBuilt.stats.estimatedWorkspaceBytes > fourVariableConfig.maximumFeatureBytes))
+        return 24;
+
+    // Product features are part of the beam expansion scan, and a product
+    // term may generate six scale placements times three intercept forms.
+    // This boundary used to pass preflight (1,626,536) and later report
+    // 1,699,110 work units, which made symbolicRegression throw.
+    auto productBeamConfig = ConstructiveInitializerConfig{};
+    productBeamConfig.maximumFeaturePool = 32;
+    productBeamConfig.retainedProducts = 96;
+    productBeamConfig.beamWidth = 1;
+    productBeamConfig.maximumWorkUnits = 1'650'000;
+    std::vector<RegressionRow> twoVariable128Rows;
+    twoVariable128Rows.reserve(128);
+    for (std::size_t i = 0; i < 128; ++i) {
+        const double x = -1.5 + 3.0 * i / 127.0;
+        const double y = -1.0 + 2.0 * ((i * 37) % 128) / 127.0;
+        twoVariable128Rows.push_back({{x, y}, std::sin(x * y) + 0.4 * x - 0.2 * y});
+    }
+    const auto twoVariable128Problem = RegressionProblem::create(twoVariable128Rows, limits);
+    auto productBeamProvider =
+        constructiveInitialExpressionProvider(ExpressionGrammar{}, productBeamConfig);
+    const auto productBeamBatch =
+        productBeamProvider(*twoVariable128Problem, 2, productBeamConfig.maximumWorkUnits);
+    if (productBeamBatch.status != "resource_limit" || !productBeamBatch.expressions.empty() ||
+        productBeamBatch.workUnits > productBeamConfig.maximumWorkUnits)
+        return 25;
+
+    SymbolicRegressionConfig boundedPublicSearch;
+    boundedPublicSearch.population = 8;
+    boundedPublicSearch.elites = 1;
+    boundedPublicSearch.maxGenerationAttempts = 2;
+    boundedPublicSearch.maxEvaluations = 24;
+    boundedPublicSearch.maxTrainingLossAttempts = 512;
+    boundedPublicSearch.grammar = ExpressionGrammar{};
+    boundedPublicSearch.initialExpressionSlots = 2;
+    boundedPublicSearch.maximumInitializerWorkUnits = productBeamConfig.maximumWorkUnits;
+    RandomContext boundedPublicRng(314159);
+    const auto boundedPublicResult = symbolicRegression(twoVariable128Problem, boundedPublicSearch,
+                                                        boundedPublicRng, {}, productBeamProvider);
+    if (!boundedPublicResult.best || boundedPublicResult.initializerStatus != "resource_limit" ||
+        boundedPublicResult.initializerWorkUnits > productBeamConfig.maximumWorkUnits)
+        return 26;
 
     // Fitted coefficients and feature terminals obey the problem's actual
     // constant limit; the provider does not require the benchmark's 1.0.

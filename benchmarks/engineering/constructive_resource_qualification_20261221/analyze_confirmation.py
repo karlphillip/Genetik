@@ -67,7 +67,7 @@ def median_iqr(xs):
 def main():
     with SOURCE.open(newline="", encoding="utf-8") as f:
         raw = list(csv.DictReader(f, delimiter="\t"))
-    if any(row["error"] for row in raw):
+    if any(row["error"] not in ("", "-") for row in raw):
         raise SystemExit("confirmation contains a failed invocation; preserve and inspect before summarizing")
     records = [parse_result(row) for row in raw]
     groups = {}
@@ -127,7 +127,7 @@ def main():
                 "median_child_cpu_right":statistics.median(b["child_process_cpu"] for a,b in pairs)})
     def write(path, rows):
         with path.open("w", newline="", encoding="utf-8") as f:
-            writer=csv.DictWriter(f, fieldnames=list(rows[0]), delimiter="\t")
+            writer=csv.DictWriter(f, fieldnames=list(rows[0]), delimiter="\t", lineterminator="\n")
             writer.writeheader();writer.writerows(rows)
     write(SUMMARY,summary_rows)
     write(PAIRED,paired_rows)

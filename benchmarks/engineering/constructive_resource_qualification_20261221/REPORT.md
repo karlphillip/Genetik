@@ -33,7 +33,7 @@ Numerical recovery requires both training and held-out MSE ≤ `1e-4`; this is n
 
 The exact C-vs-A mixed result passes the predeclared requirement: +13 net recoveries, at least +8, and two-sided exact McNemar p < 0.05. C also gains three log/radical recoveries. No workload has a net C-vs-A recovery loss. C-vs-B mixed is 14 wins and 0 losses (p=0.000122); B-vs-A is 0 wins and 1 loss (p=1.0), consistent with B’s six-node resource fallback plus small fixed-CPU timing variation.
 
-The exact per-arm recovery confidence intervals, paired counts, and all individual scores are in `results/fresh_confirmation_summary_v2.tsv` and `results/fresh_confirmation_paired_v2.tsv`. Marginal intervals are exact Clopper–Pearson; paired significance uses two-sided exact McNemar. These are workload-specific results; no pooled significance claim is made.
+The exact per-arm recovery confidence intervals, paired counts, and all individual scores are in `results/fresh_confirmation_summary_v2.tsv` and `results/fresh_confirmation_paired_v2.tsv`. Empty optional TSV fields use the explicit `-` marker so evidence files remain whitespace-clean; the CSV/TSV reader treats it as no error / no equation text. Marginal intervals are exact Clopper–Pearson; paired significance uses two-sided exact McNemar. These are workload-specific results; no pooled significance claim is made.
 
 ## Error, time, and complexity
 

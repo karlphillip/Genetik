@@ -65,7 +65,7 @@ def main():
               "child_process_cpu_seconds", "result_row", "error"]
     global_index = 0
     with OUT.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields, delimiter="\t")
+        writer = csv.DictWriter(stream, fieldnames=fields, delimiter="\t", lineterminator="\n")
         writer.writeheader()
         for workload, count in COUNTS.items():
             for dataset_index in range(count):
@@ -84,7 +84,7 @@ def main():
                                      "arm": arm, "sampled_peak_rss_bytes": peak,
                                      "outer_elapsed_seconds": f"{elapsed:.9f}",
                                      "child_process_cpu_seconds": f"{cpu:.9f}",
-                                     "result_row": row, "error": error})
+                                     "result_row": row, "error": error or "-"})
                     stream.flush()
                     print(NAMES[workload], dataset_index, arm,
                           "FAIL" if error else row.split("\t")[25:27],

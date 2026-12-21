@@ -77,6 +77,7 @@ PORTABLE = {
     'genetik_demo_bounded', 'genetik_demo_zero_budget', 'genetik_demo_invalid_argument',
     'genetik_constructive_recurrence_contracts', 'genetik_constructive_recurrence_example',
     'genetik_constructive_initializer_contracts', 'genetik_constructive_initializer_quickstart',
+    'genetik_constructive_resource_limits',
     'genetik_constructive_initializer_multi_translation_unit',
     'genetik_downstream', 'genetik_expression_fp_policy', 'genetik_prime_contracts',
     'genetik_prime_cli', 'genetik_workspace_contracts', 'genetik_installed_package',

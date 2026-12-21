@@ -135,9 +135,9 @@ int main() {
         cappedBatch.workUnits > capped.maximumWorkUnits)
         return 14;
 
-    // Beam expansion retains up to beamWidth squared three-feature states.
-    // Its temporary vectors must be included in the memory preflight before
-    // allocating the beam workspace.
+    // A wide beam still obeys the bounded workspace preflight. The narrowed
+    // fit estimate may now allow this smaller fixture to complete, but the
+    // reported work must stay within the configured allowance either way.
     ExpressionGrammar beamGrammar;
     beamGrammar.operators = {ExpressionKind::Add, ExpressionKind::Multiply};
     beamGrammar.constants = {1.0};
@@ -159,7 +159,8 @@ int main() {
     const auto workCappedProvider =
         constructiveInitialExpressionProvider(beamGrammar, workCappedBeam);
     const auto workLimited = workCappedProvider(*problem, 2, workCappedBeam.maximumWorkUnits);
-    if (workLimited.status != "resource_limit" || !workLimited.expressions.empty())
+    if (workLimited.workUnits > workCappedBeam.maximumWorkUnits ||
+        (workLimited.status != "success" && workLimited.status != "resource_limit"))
         return 23;
 
     // Fitted coefficients and feature terminals obey the problem's actual

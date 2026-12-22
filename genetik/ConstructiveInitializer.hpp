@@ -1121,6 +1121,14 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
         built.batch.workUnits = accountedWork();
         return built;
     }
+    // evaluateFeatures takes a reference. Its peak includes the source vector's
+    // storage on every recorded sample. Release that storage before the pool
+    // stage. Keep all node and prediction charges in the remaining upper bound.
+    const std::size_t sourceBytes = expressions.capacity() * sizeof(Expression);
+    std::vector<Expression>().swap(expressions);
+    const auto retainedFeatureBytes = stats.peakFeatureBytes >= sourceBytes
+                                          ? stats.peakFeatureBytes - sourceBytes
+                                          : stats.peakFeatureBytes;
     const long double prePoolWork =
         static_cast<long double>(stats.generated) * (featureNodeLimit + 1) + stats.featureRows +
         static_cast<long double>(features.size()) * 3;
@@ -1139,7 +1147,7 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
         3 * poolOutputBound * sizeof(std::size_t) +
         (poolOutputBound + terminalBound) *
             (sizeof(std::size_t) + 3 * sizeof(void*));
-    if (static_cast<long double>(stats.peakFeatureBytes) + featurePoolScratchBytes >
+    if (static_cast<long double>(retainedFeatureBytes) + featurePoolScratchBytes >
         config.maximumFeatureBytes) {
         built.batch.status = "resource_limit";
         built.batch.detail = "feature-pool working set exceeds configured memory allowance";
@@ -1328,7 +1336,7 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
         3 * (beamPool + 2 * beamWidth) * sizeof(std::size_t) +
         static_cast<long double>(maximumExpressions) * sizeof(std::size_t);
     const long double pairAndBeamWorkspaceBytes =
-        stats.peakFeatureBytes + structuralKeyBytes + estimatedPairBytes + productBytes +
+        retainedFeatureBytes + structuralKeyBytes + estimatedPairBytes + productBytes +
         transientJointShellBytes + pairSelectionBytes + jointPoolBytes + fitMaterializationBytes +
         retainedModelBytes + candidateTextBytes + beamShellBytes +
         modelIndexBytes +
@@ -1338,8 +1346,9 @@ inline BuiltBatch buildJointCandidates(const RegressionProblem& problem,
             n * sizeof(double) +
         static_cast<long double>(n) * (sizeof(double) * 4 + sizeof(std::size_t) * 8);
     const long double workspaceBytes =
-        std::max(pairAndBeamWorkspaceBytes,
-                 static_cast<long double>(stats.peakFeatureBytes) + featurePoolScratchBytes);
+        std::max({enumerationBytes, static_cast<long double>(stats.peakFeatureBytes),
+                  static_cast<long double>(retainedFeatureBytes) + featurePoolScratchBytes,
+                  pairAndBeamWorkspaceBytes});
     stats.estimatedWorkspaceBytes = workspaceBytes > std::numeric_limits<std::size_t>::max()
                                         ? std::numeric_limits<std::size_t>::max()
                                         : static_cast<std::size_t>(workspaceBytes);

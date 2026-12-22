@@ -4,6 +4,64 @@
 #include <future>
 #include <iostream>
 
+
+namespace {
+std::vector<RegressionRow> logRadicalRows(std::uint64_t datasetSeed) {
+    std::mt19937_64 parameterGen(datasetSeed ^ 0x9e3779b97f4a7c15ULL);
+    std::uniform_real_distribution<double> coefficient(0.3, 0.9);
+    const double a = coefficient(parameterGen), b = coefficient(parameterGen),
+                 c = coefficient(parameterGen);
+    std::mt19937_64 g(datasetSeed + 0x10000);
+    const unsigned mode = static_cast<unsigned>((datasetSeed + 0x10000) % 3);
+    std::vector<RegressionRow> result;
+    result.reserve(128);
+    for (std::size_t i = 0; i < 128; ++i) {
+        std::vector<double> x(2);
+        for (auto& value : x) {
+            std::uniform_real_distribution<double> uniform(0.15, 1.6);
+            value = uniform(g);
+            if (mode == 1) {
+                value = 0.5 * (uniform(g) + uniform(g));
+            } else if (mode == 2) {
+                std::normal_distribution<double> normal((0.15 + 1.6) / 2, (1.6 - 0.15) / 5);
+                value = std::clamp(normal(g), 0.15, 1.6);
+            }
+        }
+        result.push_back({x, a * std::log(x[0] + 1.1) + b * std::sqrt(x[1] + 1.2) + c});
+    }
+    return result;
+}
+
+bool qualifiesLogRadicalFixture(std::uint64_t seed, std::size_t* workspaceBytes = nullptr,
+                                bool verifyProvider = true) {
+    const auto observations = logRadicalRows(seed);
+    const auto regression = RegressionProblem::create(observations, {31, 8, 2});
+    ExpressionGrammar configured;
+    configured.operators = {ExpressionKind::Add, ExpressionKind::Subtract, ExpressionKind::Multiply,
+                            ExpressionKind::Divide, ExpressionKind::Sin, ExpressionKind::Cos,
+                            ExpressionKind::Exp, ExpressionKind::Log, ExpressionKind::Sqrt};
+    configured.initialMaxDepth = 5;
+    ConstructiveInitializerConfig options;
+    options.seed = seed ^ 0x719f4c27ULL;
+    const auto built = genetik_constructive_detail::buildJointCandidates(
+        *regression, configured, options.seed, 2, options);
+    if (workspaceBytes)
+        *workspaceBytes = built.stats.estimatedWorkspaceBytes;
+    if (built.batch.status != "bounded_pair_sampling" || built.batch.expressions.size() != 2 ||
+        built.batch.workUnits > options.maximumWorkUnits ||
+        built.stats.estimatedWorkspaceBytes >= options.maximumFeatureBytes)
+        return false;
+    if (!verifyProvider)
+        return true;
+    const auto provider = constructiveInitialExpressionProvider(configured, options);
+    const auto batch = provider(*regression, 2, options.maximumWorkUnits);
+    return batch.status == "bounded_pair_sampling" && batch.expressions.size() == 2 &&
+           batch.workUnits <= options.maximumWorkUnits &&
+           built.batch.expressions[0].toString() == batch.expressions[0].toString() &&
+           built.batch.expressions[1].toString() == batch.expressions[1].toString();
+}
+} // namespace
+
 int main() {
     const ExpressionLimits limits{31, 6, 2};
     std::vector<RegressionRow> rows;
@@ -261,6 +319,53 @@ int main() {
                             expression, smallGrammar, smallLimits);
                     }))
         return 16;
+
+    // These are the two recent log/radical input fixtures that used to exceed
+    // the 64 MiB estimate by 68,640 and 6,368 bytes. Releasing only the obsolete
+    // enumeration shell allows both without changing work, grammar, or RNG.
+    std::size_t firstWorkspace = 0, secondWorkspace = 0;
+    if (!qualifiesLogRadicalFixture(2026127101, &firstWorkspace) ||
+        !qualifiesLogRadicalFixture(2026127102, &secondWorkspace, false) ||
+        firstWorkspace >= 64 * 1024 * 1024 || secondWorkspace >= 64 * 1024 * 1024)
+        return 27;
+
+    // The estimate remains an enforced bound at its exact one-byte boundary.
+    const auto boundaryRows = logRadicalRows(2026127101);
+    const auto boundaryProblem = RegressionProblem::create(boundaryRows, {31, 8, 2});
+    ExpressionGrammar boundaryGrammar;
+    boundaryGrammar.operators = {ExpressionKind::Add, ExpressionKind::Subtract,
+                                 ExpressionKind::Multiply, ExpressionKind::Divide,
+                                 ExpressionKind::Sin, ExpressionKind::Cos, ExpressionKind::Exp,
+                                 ExpressionKind::Log, ExpressionKind::Sqrt};
+    boundaryGrammar.initialMaxDepth = 5;
+    ConstructiveInitializerConfig boundaryConfig;
+    boundaryConfig.seed = 2026127101 ^ 0x719f4c27ULL;
+    if (firstWorkspace == 0)
+        return 28;
+    boundaryConfig.maximumFeatureBytes = firstWorkspace - 1;
+    const auto boundaryProvider = constructiveInitialExpressionProvider(boundaryGrammar, boundaryConfig);
+    const auto belowBoundary = boundaryProvider(*boundaryProblem, 2, boundaryConfig.maximumWorkUnits);
+    if (belowBoundary.status != "resource_limit" || !belowBoundary.expressions.empty() ||
+        belowBoundary.workUnits > boundaryConfig.maximumWorkUnits)
+        return 29;
+
+    SymbolicRegressionConfig logRadicalSearch;
+    logRadicalSearch.population = 8;
+    logRadicalSearch.elites = 1;
+    logRadicalSearch.maxGenerationAttempts = 2;
+    logRadicalSearch.maxEvaluations = 24;
+    logRadicalSearch.maxTrainingLossAttempts = 512;
+    logRadicalSearch.grammar = boundaryGrammar;
+    logRadicalSearch.initialExpressionSlots = 2;
+    logRadicalSearch.maximumInitializerWorkUnits = boundaryConfig.maximumWorkUnits;
+    const auto logRadicalProvider = constructiveInitialExpressionProvider(boundaryGrammar,
+                                                                          ConstructiveInitializerConfig{});
+    RandomContext logRadicalRng(2026127101);
+    const auto logRadicalResult = symbolicRegression(boundaryProblem, logRadicalSearch,
+                                                     logRadicalRng, {}, logRadicalProvider);
+    if (!logRadicalResult.best || logRadicalResult.initializerStatus != "bounded_pair_sampling" ||
+        logRadicalResult.rawInitialExpressions.size() < 2)
+        return 30;
 
     auto grammarCompliance = [](ExpressionGrammar configured, ExpressionLimits configuredLimits,
                                 std::vector<RegressionRow> observations, std::size_t nodes) {

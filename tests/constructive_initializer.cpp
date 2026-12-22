@@ -23,7 +23,7 @@ std::vector<RegressionRow> logRadicalRows(std::uint64_t datasetSeed) {
             if (mode == 1) {
                 value = 0.5 * (uniform(g) + uniform(g));
             } else if (mode == 2) {
-                std::normal_distribution<double> normal(0.875, 0.29);
+                std::normal_distribution<double> normal((0.15 + 1.6) / 2, (1.6 - 0.15) / 5);
                 value = std::clamp(normal(g), 0.15, 1.6);
             }
         }

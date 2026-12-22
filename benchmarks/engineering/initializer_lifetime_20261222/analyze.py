@@ -28,11 +28,29 @@ def main():
     observations = {}
     for execution in executions:
         row, stages = read_run(ROOT / "raw" / execution["raw_output"])
-        observations[(execution["variant"], row[1], row[3], row[4])] = (
-            execution,
-            row,
-            stages,
-        )
+        key = (execution["variant"], row[1], row[3], row[4])
+        expected = tuple(execution[k] for k in ("variant", "workload", "budget_cpu_s", "dataset_seed"))
+        if key != expected or key in observations or execution["exit_code"] != "0":
+            raise ValueError(f"unmatched, duplicate or failed run: {expected}")
+        observations[key] = (execution, row, stages)
+
+    # STAGE and RUN records include a record-type prefix. Compare both exact
+    # serialized expressions and keys that ignore numerical constant values.
+    for (variant, workload, budget, seed), (_, row, stages) in sorted(observations.items()):
+        if variant != "lifetime_candidate" or workload != "log_radical":
+            continue
+        raw = [s for s in stages if s[2] == "raw_constructed"]
+        best = [s for s in stages if s[2] == "generation_zero_best"]
+        if len(raw) != 2 or len(best) != 1:
+            raise ValueError(f"unexpected construction trace for {seed} at {budget}s")
+        first = next((s[4] for s in stages if s[2] == "evolution_best"
+                      and s[13] == row[26]), "absent")
+        print(f"log_radical {seed} {budget}s "
+              f"raw_passes={sum(max(float(s[6]), float(s[7])) <= 1e-4 for s in raw)} "
+              f"raw_is_initial_best={any(s[14] == best[0][14] for s in raw)} "
+              f"raw_matches_final_key={any(s[13] == row[26] for s in raw)} "
+              f"raw_matches_final_text={any(s[14] == row[27] for s in raw)} "
+              f"first_evolution_best_with_final_key={first}")
 
     fields = [
         "workload", "budget_cpu_s", "variant", "n", "initializer_statuses",

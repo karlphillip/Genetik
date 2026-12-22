@@ -1,0 +1,17 @@
+workload	variant	n	statuses	median_cpu_s	median_workspace_bytes	median_tracked_peak_bytes	median_peak_rss_kib	median_features	median_pair_samples
+exp_product3	released	5	{'resource_limit': 5}	3.2e-05	133097984.0	683.0	9484.0	0.0	0.0
+exp_product3	lifetime	5	{'resource_limit': 5}	3.3e-05	133097984.0	683.0	9484.0	0.0	0.0
+feynman5	released	5	{'resource_limit': 5}	3e-05	653619456.0	683.0	9484.0	0.0	0.0
+feynman5	lifetime	5	{'resource_limit': 5}	3.3e-05	653619456.0	683.0	9484.0	0.0	0.0
+linear	released	5	{'bounded_pair_sampling': 5}	1.267083	52180528.0	49530916.0	53964.0	26673.0	132581.0
+linear	lifetime	5	{'bounded_pair_sampling': 5}	1.258085	47770096.0	45936232.0	50124.0	26673.0	132581.0
+log_radical	released	5	{'resource_limit': 5}	0.683837	67148896.0	61916376.0	67788.0	38324.0	0.0
+log_radical	lifetime	5	{'bounded_pair_sampling': 5}	1.358217	62738464.0	61129992.0	66636.0	38324.0	71890.0
+nested3	released	5	{'resource_limit': 5}	3.1e-05	133097984.0	683.0	9476.0	0.0	0.0
+nested3	lifetime	5	{'resource_limit': 5}	3.3e-05	133097984.0	683.0	9476.0	0.0	0.0
+polynomial3	released	5	{'resource_limit': 5}	3.1e-05	133097984.0	683.0	9472.0	0.0	0.0
+polynomial3	lifetime	5	{'resource_limit': 5}	3.2e-05	133097984.0	683.0	9472.0	0.0	0.0
+rational	released	5	{'bounded_pair_sampling': 5}	1.264984	52229248.0	49618111.0	54092.0	26711.0	132388.0
+rational	lifetime	5	{'bounded_pair_sampling': 5}	1.259321	47818816.0	45985704.0	50124.0	26711.0	132388.0
+trig_interaction	released	5	{'bounded_pair_sampling': 5}	1.256956	52180528.0	49660092.0	53964.0	26673.0	132581.0
+trig_interaction	lifetime	5	{'bounded_pair_sampling': 5}	1.257206	47770096.0	45936232.0	50124.0	26673.0	132581.0

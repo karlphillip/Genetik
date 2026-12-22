@@ -15,7 +15,7 @@ int main(int argc, char **argv) {
     std::uniform_real_distribution<double> coefficient(0.3, 0.9);
     const double a = coefficient(parameterGen), b = coefficient(parameterGen),
                  c0 = coefficient(parameterGen), c1 = coefficient(parameterGen);
-    std::normal_distribution<double> normal(0.875, 0.29);
+    constexpr double lo = 0.15, hi = 1.6;
     std::vector<RegressionRow> rows;
     rows.reserve(128);
     const unsigned mode = argc >= 4 ? std::stoul(argv[3]) : dataSeed % 3;
@@ -23,10 +23,15 @@ int main(int argc, char **argv) {
     for (std::size_t i = 0; i < 128; ++i) {
         std::vector<double> x(2);
         for (auto &v : x) {
-            std::uniform_real_distribution<double> u(0.15, 1.6);
+            std::uniform_real_distribution<double> u(lo, hi);
             v = u(g);
             if (mode == 1) v = 0.5 * (u(g) + u(g));
-            else if (mode == 2) v = std::clamp(normal(g), 0.15, 1.6);
+            else if (mode == 2) {
+                // Match driver.cpp::rows. Sharing the distribution across draws
+                // would reuse its cached second variate and shift the RNG stream.
+                std::normal_distribution<double> normal((lo + hi) / 2, (hi - lo) / 5);
+                v = std::clamp(normal(g), lo, hi);
+            }
         }
         const double y = a * std::log(x[0] + 1.1) + b * std::sqrt(x[1] + 1.2) + c0;
         rows.push_back({std::move(x), y});
@@ -49,7 +54,7 @@ int main(int argc, char **argv) {
     c.maximumEnumeratedFeatures = 100'000;
     auto result = genetik_constructive_detail::buildJointCandidates(*problem, grammar, initSeed, 2, c);
     const auto &s = result.stats;
-    std::cout << "status=" << result.batch.status << " detail=" << result.batch.detail
+    std::cout << std::setprecision(17) << "status=" << result.batch.status << " detail=" << result.batch.detail
               << " reported_work=" << result.batch.workUnits << " mode=" << mode
               << " generated=" << s.generated << " evaluated=" << s.evaluated
               << " valid=" << s.valid << " rows=" << s.featureRows

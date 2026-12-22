@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import csv, collections, pathlib, statistics
-from scoring import THRESHOLDS, joint_recovery
+from scoring import THRESHOLDS, joint_recovery, paired_mse
 root=pathlib.Path(__file__).resolve().parent
 runs=list(csv.DictReader((root/'results/runs.tsv').open(),delimiter='\t'))
 stages=list(csv.DictReader((root/'results/stages.tsv').open(),delimiter='\t'))
@@ -29,16 +29,17 @@ for workload in sorted({r['workload'] for r in runs}):
    print(f" {arm}: n={len(rr)} joint={rec}; total CPU={med(counts('process_cpu_s')):.3f}s search CPU={med(counts('search_cpu_s')):.3f}s init={med(counts('initializer_cpu_s')):.3f}s interpMSE={med(counts('interpolation_mse')):.3g} trainMSE={med(counts('training_mse')):.3g} extrapMSE={med(counts('extrapolation_mse')):.3g} nodes/depth={med(counts('nodes'))}/{med(counts('depth'))} unique structures={med(structures)} init={dict(statuses)}")
    summary.append([workload,budget,arm,len(rr),*rec,med(counts('process_cpu_s')),med(counts('search_cpu_s')),med(counts('elapsed_s')),med(counts('initializer_cpu_s')),med(counts('training_mse')),med(counts('interpolation_mse')),med(counts('extrapolation_mse')),med(counts('identity_challenge_mse')),med(counts('normalized_interpolation_rmse')),med(counts('nodes')),med(counts('depth')),med(counts('candidate_evaluations')),med(counts('loss_attempts')),med(counts('published_generations')),med(counts('final_refinement_attempts')),med(counts('constructed_count')),med(structures),med(exact),str(dict(statuses))])
   for other in 'BCD':
-   wins=losses=ties=add=drop=0
+   counts_mse=collections.Counter()
+   add=drop=0
    for pair in paired.values():
     if 'A' not in pair or other not in pair: continue
-    a=float(pair['A']['interpolation_mse']);b=float(pair[other]['interpolation_mse']);tol=max(1e-14,1e-6*max(a,b))
-    if b<a-tol:wins+=1
-    elif a<b-tol:losses+=1
-    else:ties+=1
+    a=float(pair['A']['interpolation_mse']);b=float(pair[other]['interpolation_mse'])
+    result=paired_mse(a if pair['A']['expression'] else None, b if pair[other]['expression'] else None)
+    counts_mse[result]+=1
     ar=joint_recovery(float(pair['A']['training_mse']),a,1e-4);br=joint_recovery(float(pair[other]['training_mse']),b,1e-4)
     add+=br and not ar;drop+=ar and not br
-   print(f' paired {other} vs A: interpolation-MSE wins/losses/ties={wins}/{losses}/{ties}; joint-1e-4 additions/losses={add}/{drop}')
+   breakdown='/'.join(str(counts_mse[k]) for k in ('win','loss','tie','missing','invalid'))
+   print(f' paired {other} vs A: interpolation-MSE wins/losses/ties/missing/invalid={breakdown}; joint-1e-4 additions/losses={add}/{drop}')
   # Candidate/returned threshold provenance is retrospective assessment only.
   order={'raw_constructed':0,'raw_initial':1,'constructed_initial_fit':2,'construction_selected':3,'generation_zero_prepared':4,'generation_zero_best':5,'evolution_best':6,'final_returned':7}
   for pair in paired.values():

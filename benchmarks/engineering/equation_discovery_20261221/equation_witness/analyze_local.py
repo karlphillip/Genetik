@@ -1,6 +1,7 @@
 """Run conservative witness checks on the frozen 128-run local archive."""
 import csv
 import json
+import math
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -63,7 +64,7 @@ def main(root):
         s["train"].append(float(r["training_mse"]))
         s["interp"].append(float(r["interpolation_mse"]))
         s["extra"].append(float(r["extrapolation_mse"]))
-        s["extra_invalid"] += not (float(r["extrapolation_mse"]) < float("inf"))
+        s["extra_invalid"] += bool(r["expression"]) and not math.isfinite(float(r["extrapolation_mse"]))
         if r["target_structure_key"] == r["expression_structure_key"]:
             s["structural"] += 1
         for threshold in (1e-4, 1e-6, 1e-8, 1e-12):

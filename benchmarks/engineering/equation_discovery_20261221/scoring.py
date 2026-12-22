@@ -8,3 +8,18 @@ def normalized_rmse(mse, training_target_rms):
     if training_target_rms <= 0:
         return float('inf')
     return (mse ** 0.5) / training_target_rms
+
+
+def paired_mse(baseline, candidate):
+    """Compare two MSEs. Missing expressions have no MSE to compare."""
+    import math
+    if baseline is None or candidate is None:
+        return "missing"
+    if not (math.isfinite(baseline) and math.isfinite(candidate)):
+        return "invalid"
+    tolerance = max(1e-14, 1e-6 * max(baseline, candidate))
+    if candidate < baseline - tolerance:
+        return "win"
+    if baseline < candidate - tolerance:
+        return "loss"
+    return "tie"

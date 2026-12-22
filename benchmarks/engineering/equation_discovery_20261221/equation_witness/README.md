@@ -41,7 +41,7 @@ These are mathematical identities over real values. They do not prove bitwise id
 
 ## Latest local 128 results
 
-`analyze_local.py` binds the preserved run TSV by exact workload, arm, budget, and dataset seed. It takes the target equation and final expression from the same immutable row and uses these domain-valid boxes: `[-1.44,1.44]` for ordinary variables, `[-1.08,1.08]` for the rational denominator variable, and `[0.02,2.5]` for both log/radical variables. The target domains are valid on these boxes. The two output files, `results/witnesses.jsonl` and `results/witness_summary.tsv`, retain every run and witness.
+`analyze_local.py` binds the preserved run TSV by exact workload, arm, budget, and dataset seed. It takes the target equation and final expression from the same immutable row and uses these domain-valid boxes: `[-1.44,1.44]` for ordinary variables, `[-1.08,1.08]` for the rational denominator variable, and `[0.02,2.5]` for both log/radical variables. The target domains are valid on these boxes. It verifies the prior symbolic-result identity set and every retained stage-to-run binding. Outputs `results/witnesses.jsonl`, `results/witness_summary.tsv`, and `results/stage_structure_summary.tsv` retain the per-run witness, per-workload/per-arm summary, and exact target-tree-key counts by stage.
 
 ```sh
 python3 -B test_witness.py

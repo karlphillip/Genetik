@@ -43,6 +43,9 @@ def main(root):
     by_id = {w["id"]: w for w in witnesses}
     prior = {r["workload"] + "/" + r["arm"] + "/" + r["budget_s"] + "/" + r["dataset_seed"]: r
              for r in csv.DictReader((root / "results" / "symbolic.tsv").open(encoding="utf-8"), delimiter="\t")}
+    expected_ids = {f"{r['workload']}/{r['arm']}/{r['cpu_budget_s']}/{r['dataset_seed']}" for r in runs}
+    if set(prior) != expected_ids:
+        raise ValueError("prior symbolic result identities do not match the run archive")
     summary = defaultdict(lambda: {"proved": 0, "disproved": 0, "unresolved": 0, "missing_candidate": 0,
                                     "n": 0, "train": [], "interp": [], "extra": [],
                                     "threshold": defaultdict(int), "structural": 0, "extra_invalid": 0})
@@ -84,6 +87,26 @@ def main(root):
                         *(s["threshold"][t] for t in (1e-4, 1e-6, 1e-8, 1e-12)), s["structural"]])
     if len(by_id) != 128 or set(by_id) != ids:
         raise ValueError("witness identity mismatch")
+    stages = list(csv.DictReader((root / "results" / "stages.tsv").open(encoding="utf-8"), delimiter="\t"))
+    runs_by_key = {(r["workload"], r["arm"], r["dataset_seed"],
+                    str(int(float(r["cpu_budget_s"])) )): r for r in runs}
+    stage_counts = defaultdict(lambda: [0, 0])
+    for row in stages:
+        workload, arm, seed, budget = row["run_id"].rsplit("-", 3)
+        run = runs_by_key.get((workload, arm, seed, budget))
+        if run is None:
+            raise ValueError(f"stage row has no run binding: {row['run_id']}")
+        slot = stage_counts[(workload, arm, row["stage"])]
+        slot[0] += 1
+        slot[1] += row["expression_structure_key"] == run["target_structure_key"]
+    if len(stages) != 15541:
+        raise ValueError(f"expected 15,541 retained stage snapshots, found {len(stages)}")
+    stage_path = root / "results" / "stage_structure_summary.tsv"
+    with stage_path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, delimiter="\t", lineterminator="\n")
+        w.writerow(["workload", "arm", "stage", "retained_rows", "target_structure_key_matches"])
+        for key, counts in sorted(stage_counts.items()):
+            w.writerow([*key, *counts])
     print(f"wrote {out} and {output}: {len(by_id)} exact run bindings")
 
 

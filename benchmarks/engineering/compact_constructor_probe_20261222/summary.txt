@@ -1,0 +1,19 @@
+workload arm count joint1e-4 joint1e-12 joint1e-12+extra median_interp median_extra median_seconds
+polynomial3 compact 3 3 3 3 1.9982e-33 1.8116e-32 0.003941
+polynomial3 three 3 2 2 2 1.5407e-33 2.2931e-32 0.056761
+polynomial3 four 3 3 0 0 2.0356e-06 8.5607e-05 0.13632
+nested3 compact 3 0 0 0 0.0070959 0.028924 0.004488
+nested3 three 3 0 0 0 0.00084177 0.048758 0.056876
+nested3 four 3 0 0 0 0.00054047 0.0062524 0.12142
+exp_product3 compact 3 2 0 0 7.3989e-05 0.0071833 0.004102
+exp_product3 three 3 2 0 0 5.5736e-05 0.0046365 0.058462
+exp_product3 four 3 3 0 0 2.1352e-06 0.00011377 0.11148
+feynman5 compact 3 1 0 0 0.00014086 0.0036316 0.010518
+feynman5 three 3 2 0 0 3.8874e-05 0.0014937 0.35409
+feynman5 four 3 1 0 0 4.1732e-05 0.0015898 0.30561
+polynomial3/compact/2026127201 same monomials True same coefficients True
+polynomial3/compact/2026127202 same monomials True same coefficients False
+polynomial3/three/2026127202 same monomials True same coefficients False
+polynomial3/compact/2026127203 same monomials True same coefficients False
+Counter({'disproved': 35, 'unresolved': 1})
+84 support cases {'same_support': 84, 'same_coefficients': 70, 'three_way_1e-12': 84}

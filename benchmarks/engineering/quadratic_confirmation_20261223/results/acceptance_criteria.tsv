@@ -1,0 +1,13 @@
+criterion	disposition	observed
+Q exact polynomial net gain >=24 vs B	PASS	69
+Q exact polynomial net gain >=24 vs R	PASS	56
+Q vs B exact McNemar Holm p < .05	PASS	6.77626357804e-21
+Q vs R exact McNemar Holm p < .05	PASS	2.77555756156e-17
+Q joint 1e-12 count exceeds B	PASS	118 vs 32
+Q joint 1e-12 count exceeds R	PASS	118 vs 39
+Q retains B 1e-4 count in every family	PASS	True
+Q pooled median nodes <=1.10x B	PASS	0.958333333333
+Q every-family interpolation median <=1.10x B	PASS	[]
+Q every-family wider median <=1.10x B	PASS	[]
+complete matrix with successful executions	PASS	1120 rows; failures=0
+all searches within 10 CPU seconds	PASS	violations=0

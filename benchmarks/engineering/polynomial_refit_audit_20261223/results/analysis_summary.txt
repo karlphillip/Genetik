@@ -1,0 +1,64 @@
+rows 280 paired datasets 70
+overall recovery counts (joint training + interpolation)
+ threshold=0.0001 {'B': 24, 'P': 55, 'Q': 44, 'R': 25}
+ threshold=1e-06 {'B': 7, 'P': 28, 'Q': 30, 'R': 9}
+ threshold=1e-12 {'B': 7, 'P': 21, 'Q': 30, 'R': 9}
+per-workload counts at 1e-4, 1e-6, 1e-12 (B/P/Q/R)
+exp_product3 0/4/0/0 0/0/0/0 0/0/0/0
+feynman5 2/2/2/2 0/0/0/0 0/0/0/0
+lograd2 4/2/4/4 0/0/0/0 0/0/0/0
+nested3 0/2/0/0 0/0/0/0 0/0/0/0
+outclass3 3/5/3/3 0/1/0/0 0/0/0/0
+poly2 2/5/5/2 2/5/5/2 2/3/5/2
+poly3_correlated 2/5/5/2 1/4/5/2 1/3/5/2
+poly3_cubic 2/2/2/2 0/0/0/0 0/0/0/0
+poly3_sparse 3/5/5/3 2/4/5/2 2/3/5/2
+poly5_interactions 0/5/5/0 0/4/5/0 0/4/5/0
+poly5_sparse 2/5/5/2 1/5/5/1 1/5/5/1
+rational3 3/5/3/3 0/0/0/0 0/0/0/0
+sparsepoly8 1/4/5/2 1/4/5/2 1/3/5/2
+trig3 0/4/0/0 0/1/0/0 0/0/0/0
+overall median CPU/complexity/refinement (B/P/Q/R)
+B cpu 8.856708999999999 max 9.390158 >10 0 nodes 23.0 refine 1200.0 loss max 252721
+P cpu 8.8783595 max 9.33671 >10 0 nodes 29.0 refine 1200.0 loss max 269663
+Q cpu 8.8890485 max 9.522666 >10 0 nodes 21.0 refine 1200.0 loss max 252722
+R cpu 8.882289 max 9.585254 >10 0 nodes 23.0 refine 1200.0 loss max 250135
+Q vs B 1e-12 exact McNemar 23 0 2.384185791015625e-07 stratified paired bootstrap risk CI (0.2714285714285714, 0.38571428571428573)
+Q vs R 1e-12 exact McNemar 21 0 9.5367431640625e-07 stratified paired bootstrap risk CI (0.22857142857142856, 0.37142857142857144)
+exact polynomial dispositions B {'generation0': 0, 'evolution_incumbent': 0, 'baseline_final': 1, 'proposal': 0, 'refitted': 0, 'selected_final': 1}
+exact polynomial dispositions P {'generation0': 0, 'evolution_incumbent': 0, 'baseline_final': 1, 'proposal': 0, 'refitted': 0, 'selected_final': 1}
+exact polynomial dispositions Q {'generation0': 0, 'evolution_incumbent': 0, 'baseline_final': 1, 'proposal': 0, 'refitted': 20, 'selected_final': 20}
+exact polynomial dispositions R {'generation0': 0, 'evolution_incumbent': 0, 'baseline_final': 1, 'proposal': 0, 'refitted': 3, 'selected_final': 4}
+support matching P/Q proposals 70 / 70 both succeed; P-only 0 Q-only 0
+Q per-family guardrails at 1e-4
+exp_product3 B 0 Q 0 pass True
+feynman5 B 2 Q 2 pass True
+lograd2 B 4 Q 4 pass True
+nested3 B 0 Q 0 pass True
+outclass3 B 3 Q 3 pass True
+poly2 B 2 Q 5 pass True
+poly3_correlated B 2 Q 5 pass True
+poly3_cubic B 2 Q 2 pass True
+poly3_sparse B 3 Q 5 pass True
+poly5_interactions B 0 Q 5 pass True
+poly5_sparse B 2 Q 5 pass True
+rational3 B 3 Q 3 pass True
+sparsepoly8 B 1 Q 5 pass True
+trig3 B 0 Q 0 pass True
+polynomial exact {'B': 1, 'P': 1, 'Q': 20, 'R': 4} strict joint1e-12 {'B': 7, 'P': 21, 'Q': 30, 'R': 9} family_guard True
+global median node ratio Q/B 0.9130434782608695
+median ratios Q/B exp_product3 interp 1.0 wider 1.0 nodes 1.0
+median ratios Q/B feynman5 interp 1.0327254031380593 wider 1.077591375884271 nodes 1.0
+median ratios Q/B lograd2 interp 1.0 wider 1.0 nodes 1.0
+median ratios Q/B nested3 interp 1.0 wider 1.0 nodes 1.0
+median ratios Q/B outclass3 interp 1.0 wider 1.0 nodes 1.0
+median ratios Q/B poly2 interp 4.508478523544569e-09 wider 1.884964586958678e-09 nodes 1.05
+median ratios Q/B poly3_correlated interp 7.580309190718152e-09 wider 3.208525035664549e-09 nodes 0.6190476190476191
+median ratios Q/B poly3_cubic interp 1.0 wider 1.0 nodes 1.0
+median ratios Q/B poly3_sparse interp 1.247916580544861e-07 wider 3.060989869152741e-08 nodes 0.625
+median ratios Q/B poly5_interactions interp 8.007969777795391e-11 wider 3.0674882468501764e-11 nodes 1.3478260869565217
+median ratios Q/B poly5_sparse interp 5.739182296503806e-10 wider 2.714052674603893e-10 nodes 0.84
+median ratios Q/B rational3 interp 1.0 wider 1.0 nodes 1.0
+median ratios Q/B sparsepoly8 interp 1.9392889674344148e-10 wider 6.649780087026756e-11 nodes 0.625
+median ratios Q/B trig3 interp 1.0 wider 1.0 nodes 1.0
+wrote benchmarks/engineering/polynomial_refit_audit_20261223/results/paired_recovery.tsv benchmarks/engineering/polynomial_refit_audit_20261223/results/symbolic_dispositions.tsv benchmarks/engineering/polynomial_refit_audit_20261223/results/per_workload_summary.tsv

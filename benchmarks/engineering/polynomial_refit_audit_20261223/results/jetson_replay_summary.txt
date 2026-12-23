@@ -1,0 +1,27 @@
+earlier compact study, any refinement 1152 / 1200
+3s B/C matches 14/14, any refinement 0/70
+10s B/C matches 70/70, any refinement 0/350
+B joint [23, 6, 2] exact 1 nodes among returned 23.0
+C joint [23, 6, 2] exact 1 nodes among returned 23.0
+P joint [49, 9, 2] exact 1 nodes among returned 29.0
+R joint [39, 9, 3] exact 1 nodes among returned 27.5
+Pfit joint [61, 33, 30] exact 20 nodes among returned 29.0
+Rfit joint [10, 6, 3] exact 3 nodes among returned 21
+Ppick joint [62, 33, 30] exact 20 nodes among returned 28.0
+Rpick joint [30, 11, 5] exact 4 nodes among returned 23.0
+Pstrict joint [43, 30, 30] exact 20 nodes among returned 21.5
+Rstrict joint [24, 8, 5] exact 4 nodes among returned 23.0
+exp_product3 joint 1e-4 B/P/R/Ppick/Rpick 0 4 4 5 1 median interpolation B/Ppick 0.0027153803533384218 1.965343237148465e-05
+feynman5 joint 1e-4 B/P/R/Ppick/Rpick 2 2 2 2 2 median interpolation B/Ppick 0.00017312755433707394 0.00017312755433707394
+lograd2 joint 1e-4 B/P/R/Ppick/Rpick 3 3 3 5 3 median interpolation B/Ppick 9.279620175819306e-05 1.3057193845720646e-05
+nested3 joint 1e-4 B/P/R/Ppick/Rpick 0 1 0 4 0 median interpolation B/Ppick 0.0015864096417148835 9.304639251332237e-06
+outclass3 joint 1e-4 B/P/R/Ppick/Rpick 3 5 5 5 4 median interpolation B/Ppick 5.6732948997616315e-05 3.1978907785219583e-06
+poly2 joint 1e-4 B/P/R/Ppick/Rpick 2 5 2 5 2 median interpolation B/Ppick 0.00030074595376286263 3.8118236446018407e-34
+poly3_correlated joint 1e-4 B/P/R/Ppick/Rpick 2 5 4 5 3 median interpolation B/Ppick 0.00019792507339365224 5.490870029225219e-34
+poly3_cubic joint 1e-4 B/P/R/Ppick/Rpick 2 2 2 2 2 median interpolation B/Ppick 0.0005162090433250027 0.00037359198702230394
+poly3_sparse joint 1e-4 B/P/R/Ppick/Rpick 3 4 4 5 3 median interpolation B/Ppick 3.713750633399584e-05 1.9245491058670043e-33
+poly5_interactions joint 1e-4 B/P/R/Ppick/Rpick 0 1 0 5 0 median interpolation B/Ppick 0.013043701137720378 2.5931699252727368e-33
+poly5_sparse joint 1e-4 B/P/R/Ppick/Rpick 2 4 2 5 2 median interpolation B/Ppick 0.001756100555283586 5.4200869022064855e-34
+rational3 joint 1e-4 B/P/R/Ppick/Rpick 3 5 5 5 4 median interpolation B/Ppick 3.4008298086498834e-05 1.449002976450002e-05
+sparsepoly8 joint 1e-4 B/P/R/Ppick/Rpick 1 4 2 5 2 median interpolation B/Ppick 0.00528893375268633 6.235653148001643e-34
+trig3 joint 1e-4 B/P/R/Ppick/Rpick 0 4 4 4 2 median interpolation B/Ppick 0.0008288055905284411 2.67821905381881e-05

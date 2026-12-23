@@ -1,0 +1,1 @@
+CONTRACT	phase_limit=evaluation_budget	phase_refine=48	exact=exact_training_fit	exact_refine=0	cancel=cancelled	cancel_refine=0

@@ -1,0 +1,841 @@
+workload	dataset_seed	arm	stage	target_degree_family	disposition	target_terms	candidate_terms
+poly2	2042129007	B	generation0	quadratic	unresolved_nonpolynomial	4	
+poly2	2042129007	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	4	
+poly2	2042129007	B	baseline_final	quadratic	unresolved_nonpolynomial	4	
+poly2	2042129007	B	proposal	quadratic	unresolved_nonpolynomial	4	
+poly2	2042129007	B	refitted	quadratic	unresolved_nonpolynomial	4	
+poly2	2042129007	B	selected_final	quadratic	unresolved_nonpolynomial	4	
+poly2	2042129007	P	generation0	quadratic	unresolved_nonpolynomial	4	
+poly2	2042129007	P	evolution_incumbent	quadratic	unresolved_nonpolynomial	4	
+poly2	2042129007	P	baseline_final	quadratic	unresolved_nonpolynomial	4	
+poly2	2042129007	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	4	4
+poly2	2042129007	P	refitted	quadratic	unresolved_nonpolynomial	4	
+poly2	2042129007	P	selected_final	quadratic	unresolved_nonpolynomial	4	
+poly2	2042129007	Q	generation0	quadratic	unresolved_nonpolynomial	4	
+poly2	2042129007	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	4	
+poly2	2042129007	Q	baseline_final	quadratic	unresolved_nonpolynomial	4	
+poly2	2042129007	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	4	4
+poly2	2042129007	Q	refitted	quadratic	proved_exact_real_polynomial_equality	4	4
+poly2	2042129007	Q	selected_final	quadratic	proved_exact_real_polynomial_equality	4	4
+poly2	2042129007	R	generation0	quadratic	unresolved_nonpolynomial	4	
+poly2	2042129007	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	4	
+poly2	2042129007	R	baseline_final	quadratic	unresolved_nonpolynomial	4	
+poly2	2042129007	R	proposal	quadratic	different_polynomial_support	4	4
+poly2	2042129007	R	refitted	quadratic	different_polynomial_support	4	4
+poly2	2042129007	R	selected_final	quadratic	unresolved_nonpolynomial	4	
+poly2	2042130016	P	generation0	quadratic	unresolved_nonpolynomial	5	
+poly2	2042130016	P	evolution_incumbent	quadratic	correct_polynomial_support_coefficient_difference	5	5
+poly2	2042130016	P	baseline_final	quadratic	correct_polynomial_support_coefficient_difference	5	5
+poly2	2042130016	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	5	5
+poly2	2042130016	P	refitted	quadratic	unresolved_nonpolynomial	5	
+poly2	2042130016	P	selected_final	quadratic	correct_polynomial_support_coefficient_difference	5	5
+poly2	2042130016	Q	generation0	quadratic	unresolved_nonpolynomial	5	
+poly2	2042130016	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	5	
+poly2	2042130016	Q	baseline_final	quadratic	unresolved_nonpolynomial	5	
+poly2	2042130016	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	5	5
+poly2	2042130016	Q	refitted	quadratic	correct_polynomial_support_coefficient_difference	5	5
+poly2	2042130016	Q	selected_final	quadratic	correct_polynomial_support_coefficient_difference	5	5
+poly2	2042130016	R	generation0	quadratic	unresolved_nonpolynomial	5	
+poly2	2042130016	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	5	
+poly2	2042130016	R	baseline_final	quadratic	unresolved_nonpolynomial	5	
+poly2	2042130016	R	proposal	quadratic	different_polynomial_support	5	5
+poly2	2042130016	R	refitted	quadratic	different_polynomial_support	5	5
+poly2	2042130016	R	selected_final	quadratic	unresolved_nonpolynomial	5	
+poly2	2042130016	B	generation0	quadratic	unresolved_nonpolynomial	5	
+poly2	2042130016	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	5	
+poly2	2042130016	B	baseline_final	quadratic	unresolved_nonpolynomial	5	
+poly2	2042130016	B	proposal	quadratic	unresolved_nonpolynomial	5	
+poly2	2042130016	B	refitted	quadratic	unresolved_nonpolynomial	5	
+poly2	2042130016	B	selected_final	quadratic	unresolved_nonpolynomial	5	
+poly2	2042131025	Q	generation0	quadratic	unresolved_nonpolynomial	5	
+poly2	2042131025	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	5	
+poly2	2042131025	Q	baseline_final	quadratic	unresolved_nonpolynomial	5	
+poly2	2042131025	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	5	5
+poly2	2042131025	Q	refitted	quadratic	correct_polynomial_support_coefficient_difference	5	5
+poly2	2042131025	Q	selected_final	quadratic	correct_polynomial_support_coefficient_difference	5	5
+poly2	2042131025	R	generation0	quadratic	unresolved_nonpolynomial	5	
+poly2	2042131025	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	5	
+poly2	2042131025	R	baseline_final	quadratic	unresolved_nonpolynomial	5	
+poly2	2042131025	R	proposal	quadratic	different_polynomial_support	5	4
+poly2	2042131025	R	refitted	quadratic	different_polynomial_support	5	4
+poly2	2042131025	R	selected_final	quadratic	unresolved_nonpolynomial	5	
+poly2	2042131025	B	generation0	quadratic	unresolved_nonpolynomial	5	
+poly2	2042131025	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	5	
+poly2	2042131025	B	baseline_final	quadratic	unresolved_nonpolynomial	5	
+poly2	2042131025	B	proposal	quadratic	unresolved_nonpolynomial	5	
+poly2	2042131025	B	refitted	quadratic	unresolved_nonpolynomial	5	
+poly2	2042131025	B	selected_final	quadratic	unresolved_nonpolynomial	5	
+poly2	2042131025	P	generation0	quadratic	correct_polynomial_support_coefficient_difference	5	5
+poly2	2042131025	P	evolution_incumbent	quadratic	correct_polynomial_support_coefficient_difference	5	5
+poly2	2042131025	P	baseline_final	quadratic	correct_polynomial_support_coefficient_difference	5	5
+poly2	2042131025	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	5	5
+poly2	2042131025	P	refitted	quadratic	unresolved_nonpolynomial	5	
+poly2	2042131025	P	selected_final	quadratic	correct_polynomial_support_coefficient_difference	5	5
+poly2	2042132034	R	generation0	quadratic	proved_exact_real_polynomial_equality	1	1
+poly2	2042132034	R	evolution_incumbent	quadratic	proved_exact_real_polynomial_equality	1	1
+poly2	2042132034	R	baseline_final	quadratic	proved_exact_real_polynomial_equality	1	1
+poly2	2042132034	R	proposal	quadratic	different_polynomial_support	1	4
+poly2	2042132034	R	refitted	quadratic	different_polynomial_support	1	4
+poly2	2042132034	R	selected_final	quadratic	proved_exact_real_polynomial_equality	1	1
+poly2	2042132034	B	generation0	quadratic	proved_exact_real_polynomial_equality	1	1
+poly2	2042132034	B	evolution_incumbent	quadratic	proved_exact_real_polynomial_equality	1	1
+poly2	2042132034	B	baseline_final	quadratic	proved_exact_real_polynomial_equality	1	1
+poly2	2042132034	B	proposal	quadratic	unresolved_nonpolynomial	1	
+poly2	2042132034	B	refitted	quadratic	unresolved_nonpolynomial	1	
+poly2	2042132034	B	selected_final	quadratic	proved_exact_real_polynomial_equality	1	1
+poly2	2042132034	P	generation0	quadratic	proved_exact_real_polynomial_equality	1	1
+poly2	2042132034	P	evolution_incumbent	quadratic	proved_exact_real_polynomial_equality	1	1
+poly2	2042132034	P	baseline_final	quadratic	proved_exact_real_polynomial_equality	1	1
+poly2	2042132034	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	1	1
+poly2	2042132034	P	refitted	quadratic	unresolved_nonpolynomial	1	
+poly2	2042132034	P	selected_final	quadratic	proved_exact_real_polynomial_equality	1	1
+poly2	2042132034	Q	generation0	quadratic	proved_exact_real_polynomial_equality	1	1
+poly2	2042132034	Q	evolution_incumbent	quadratic	proved_exact_real_polynomial_equality	1	1
+poly2	2042132034	Q	baseline_final	quadratic	proved_exact_real_polynomial_equality	1	1
+poly2	2042132034	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	1	1
+poly2	2042132034	Q	refitted	quadratic	proved_exact_real_polynomial_equality	1	1
+poly2	2042132034	Q	selected_final	quadratic	proved_exact_real_polynomial_equality	1	1
+poly2	2042133043	B	generation0	quadratic	unresolved_nonpolynomial	2	
+poly2	2042133043	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	2	
+poly2	2042133043	B	baseline_final	quadratic	unresolved_nonpolynomial	2	
+poly2	2042133043	B	proposal	quadratic	unresolved_nonpolynomial	2	
+poly2	2042133043	B	refitted	quadratic	unresolved_nonpolynomial	2	
+poly2	2042133043	B	selected_final	quadratic	unresolved_nonpolynomial	2	
+poly2	2042133043	P	generation0	quadratic	correct_polynomial_support_coefficient_difference	2	2
+poly2	2042133043	P	evolution_incumbent	quadratic	correct_polynomial_support_coefficient_difference	2	2
+poly2	2042133043	P	baseline_final	quadratic	correct_polynomial_support_coefficient_difference	2	2
+poly2	2042133043	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	2	2
+poly2	2042133043	P	refitted	quadratic	unresolved_nonpolynomial	2	
+poly2	2042133043	P	selected_final	quadratic	correct_polynomial_support_coefficient_difference	2	2
+poly2	2042133043	Q	generation0	quadratic	unresolved_nonpolynomial	2	
+poly2	2042133043	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	2	
+poly2	2042133043	Q	baseline_final	quadratic	unresolved_nonpolynomial	2	
+poly2	2042133043	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	2	2
+poly2	2042133043	Q	refitted	quadratic	proved_exact_real_polynomial_equality	2	2
+poly2	2042133043	Q	selected_final	quadratic	proved_exact_real_polynomial_equality	2	2
+poly2	2042133043	R	generation0	quadratic	unresolved_nonpolynomial	2	
+poly2	2042133043	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	2	
+poly2	2042133043	R	baseline_final	quadratic	unresolved_nonpolynomial	2	
+poly2	2042133043	R	proposal	quadratic	different_polynomial_support	2	4
+poly2	2042133043	R	refitted	quadratic	different_polynomial_support	2	4
+poly2	2042133043	R	selected_final	quadratic	unresolved_nonpolynomial	2	
+poly3_sparse	2042329013	Q	generation0	quadratic	unresolved_nonpolynomial	6	
+poly3_sparse	2042329013	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	6	
+poly3_sparse	2042329013	Q	baseline_final	quadratic	unresolved_nonpolynomial	6	
+poly3_sparse	2042329013	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly3_sparse	2042329013	Q	refitted	quadratic	proved_exact_real_polynomial_equality	6	6
+poly3_sparse	2042329013	Q	selected_final	quadratic	proved_exact_real_polynomial_equality	6	6
+poly3_sparse	2042329013	R	generation0	quadratic	unresolved_nonpolynomial	6	
+poly3_sparse	2042329013	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	6	
+poly3_sparse	2042329013	R	baseline_final	quadratic	unresolved_nonpolynomial	6	
+poly3_sparse	2042329013	R	proposal	quadratic	different_polynomial_support	6	4
+poly3_sparse	2042329013	R	refitted	quadratic	different_polynomial_support	6	4
+poly3_sparse	2042329013	R	selected_final	quadratic	unresolved_nonpolynomial	6	
+poly3_sparse	2042329013	B	generation0	quadratic	unresolved_nonpolynomial	6	
+poly3_sparse	2042329013	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	6	
+poly3_sparse	2042329013	B	baseline_final	quadratic	unresolved_nonpolynomial	6	
+poly3_sparse	2042329013	B	proposal	quadratic	unresolved_nonpolynomial	6	
+poly3_sparse	2042329013	B	refitted	quadratic	unresolved_nonpolynomial	6	
+poly3_sparse	2042329013	B	selected_final	quadratic	unresolved_nonpolynomial	6	
+poly3_sparse	2042329013	P	generation0	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly3_sparse	2042329013	P	evolution_incumbent	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly3_sparse	2042329013	P	baseline_final	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly3_sparse	2042329013	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly3_sparse	2042329013	P	refitted	quadratic	unresolved_nonpolynomial	6	
+poly3_sparse	2042329013	P	selected_final	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly3_sparse	2042330022	R	generation0	quadratic	target_support_missing_terms	1	0
+poly3_sparse	2042330022	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	1	
+poly3_sparse	2042330022	R	baseline_final	quadratic	unresolved_nonpolynomial	1	
+poly3_sparse	2042330022	R	proposal	quadratic	different_polynomial_support	1	4
+poly3_sparse	2042330022	R	refitted	quadratic	different_polynomial_support	1	4
+poly3_sparse	2042330022	R	selected_final	quadratic	unresolved_nonpolynomial	1	
+poly3_sparse	2042330022	B	generation0	quadratic	target_support_missing_terms	1	0
+poly3_sparse	2042330022	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	1	
+poly3_sparse	2042330022	B	baseline_final	quadratic	unresolved_nonpolynomial	1	
+poly3_sparse	2042330022	B	proposal	quadratic	unresolved_nonpolynomial	1	
+poly3_sparse	2042330022	B	refitted	quadratic	unresolved_nonpolynomial	1	
+poly3_sparse	2042330022	B	selected_final	quadratic	unresolved_nonpolynomial	1	
+poly3_sparse	2042330022	P	generation0	quadratic	correct_polynomial_support_coefficient_difference	1	1
+poly3_sparse	2042330022	P	evolution_incumbent	quadratic	unresolved_nonpolynomial	1	
+poly3_sparse	2042330022	P	baseline_final	quadratic	unresolved_nonpolynomial	1	
+poly3_sparse	2042330022	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	1	1
+poly3_sparse	2042330022	P	refitted	quadratic	unresolved_nonpolynomial	1	
+poly3_sparse	2042330022	P	selected_final	quadratic	unresolved_nonpolynomial	1	
+poly3_sparse	2042330022	Q	generation0	quadratic	target_support_missing_terms	1	0
+poly3_sparse	2042330022	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	1	
+poly3_sparse	2042330022	Q	baseline_final	quadratic	unresolved_nonpolynomial	1	
+poly3_sparse	2042330022	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	1	1
+poly3_sparse	2042330022	Q	refitted	quadratic	proved_exact_real_polynomial_equality	1	1
+poly3_sparse	2042330022	Q	selected_final	quadratic	proved_exact_real_polynomial_equality	1	1
+poly3_sparse	2042331031	B	generation0	quadratic	different_polynomial_support	2	1
+poly3_sparse	2042331031	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	2	
+poly3_sparse	2042331031	B	baseline_final	quadratic	unresolved_nonpolynomial	2	
+poly3_sparse	2042331031	B	proposal	quadratic	unresolved_nonpolynomial	2	
+poly3_sparse	2042331031	B	refitted	quadratic	unresolved_nonpolynomial	2	
+poly3_sparse	2042331031	B	selected_final	quadratic	unresolved_nonpolynomial	2	
+poly3_sparse	2042331031	P	generation0	quadratic	target_support_missing_terms	2	1
+poly3_sparse	2042331031	P	evolution_incumbent	quadratic	different_polynomial_support	2	3
+poly3_sparse	2042331031	P	baseline_final	quadratic	different_polynomial_support	2	3
+poly3_sparse	2042331031	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	2	2
+poly3_sparse	2042331031	P	refitted	quadratic	unresolved_nonpolynomial	2	
+poly3_sparse	2042331031	P	selected_final	quadratic	different_polynomial_support	2	3
+poly3_sparse	2042331031	Q	generation0	quadratic	different_polynomial_support	2	1
+poly3_sparse	2042331031	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	2	
+poly3_sparse	2042331031	Q	baseline_final	quadratic	unresolved_nonpolynomial	2	
+poly3_sparse	2042331031	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	2	2
+poly3_sparse	2042331031	Q	refitted	quadratic	proved_exact_real_polynomial_equality	2	2
+poly3_sparse	2042331031	Q	selected_final	quadratic	proved_exact_real_polynomial_equality	2	2
+poly3_sparse	2042331031	R	generation0	quadratic	different_polynomial_support	2	1
+poly3_sparse	2042331031	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	2	
+poly3_sparse	2042331031	R	baseline_final	quadratic	unresolved_nonpolynomial	2	
+poly3_sparse	2042331031	R	proposal	quadratic	different_polynomial_support	2	4
+poly3_sparse	2042331031	R	refitted	quadratic	different_polynomial_support	2	4
+poly3_sparse	2042331031	R	selected_final	quadratic	unresolved_nonpolynomial	2	
+poly3_sparse	2042332040	P	generation0	quadratic	correct_polynomial_support_coefficient_difference	3	3
+poly3_sparse	2042332040	P	evolution_incumbent	quadratic	correct_polynomial_support_coefficient_difference	3	3
+poly3_sparse	2042332040	P	baseline_final	quadratic	correct_polynomial_support_coefficient_difference	3	3
+poly3_sparse	2042332040	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	3	3
+poly3_sparse	2042332040	P	refitted	quadratic	unresolved_nonpolynomial	3	
+poly3_sparse	2042332040	P	selected_final	quadratic	correct_polynomial_support_coefficient_difference	3	3
+poly3_sparse	2042332040	Q	generation0	quadratic	target_support_missing_terms	3	1
+poly3_sparse	2042332040	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	3	
+poly3_sparse	2042332040	Q	baseline_final	quadratic	unresolved_nonpolynomial	3	
+poly3_sparse	2042332040	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	3	3
+poly3_sparse	2042332040	Q	refitted	quadratic	proved_exact_real_polynomial_equality	3	3
+poly3_sparse	2042332040	Q	selected_final	quadratic	proved_exact_real_polynomial_equality	3	3
+poly3_sparse	2042332040	R	generation0	quadratic	target_support_missing_terms	3	1
+poly3_sparse	2042332040	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	3	
+poly3_sparse	2042332040	R	baseline_final	quadratic	unresolved_nonpolynomial	3	
+poly3_sparse	2042332040	R	proposal	quadratic	different_polynomial_support	3	6
+poly3_sparse	2042332040	R	refitted	quadratic	different_polynomial_support	3	6
+poly3_sparse	2042332040	R	selected_final	quadratic	unresolved_nonpolynomial	3	
+poly3_sparse	2042332040	B	generation0	quadratic	target_support_missing_terms	3	1
+poly3_sparse	2042332040	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	3	
+poly3_sparse	2042332040	B	baseline_final	quadratic	unresolved_nonpolynomial	3	
+poly3_sparse	2042332040	B	proposal	quadratic	unresolved_nonpolynomial	3	
+poly3_sparse	2042332040	B	refitted	quadratic	unresolved_nonpolynomial	3	
+poly3_sparse	2042332040	B	selected_final	quadratic	unresolved_nonpolynomial	3	
+poly3_sparse	2042333049	Q	generation0	quadratic	unresolved_nonpolynomial	4	
+poly3_sparse	2042333049	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	4	
+poly3_sparse	2042333049	Q	baseline_final	quadratic	unresolved_nonpolynomial	4	
+poly3_sparse	2042333049	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	4	4
+poly3_sparse	2042333049	Q	refitted	quadratic	proved_exact_real_polynomial_equality	4	4
+poly3_sparse	2042333049	Q	selected_final	quadratic	proved_exact_real_polynomial_equality	4	4
+poly3_sparse	2042333049	R	generation0	quadratic	unresolved_nonpolynomial	4	
+poly3_sparse	2042333049	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	4	
+poly3_sparse	2042333049	R	baseline_final	quadratic	unresolved_nonpolynomial	4	
+poly3_sparse	2042333049	R	proposal	quadratic	different_polynomial_support	4	4
+poly3_sparse	2042333049	R	refitted	quadratic	different_polynomial_support	4	4
+poly3_sparse	2042333049	R	selected_final	quadratic	unresolved_nonpolynomial	4	
+poly3_sparse	2042333049	B	generation0	quadratic	unresolved_nonpolynomial	4	
+poly3_sparse	2042333049	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	4	
+poly3_sparse	2042333049	B	baseline_final	quadratic	unresolved_nonpolynomial	4	
+poly3_sparse	2042333049	B	proposal	quadratic	unresolved_nonpolynomial	4	
+poly3_sparse	2042333049	B	refitted	quadratic	unresolved_nonpolynomial	4	
+poly3_sparse	2042333049	B	selected_final	quadratic	unresolved_nonpolynomial	4	
+poly3_sparse	2042333049	P	generation0	quadratic	target_support_missing_terms	4	3
+poly3_sparse	2042333049	P	evolution_incumbent	quadratic	correct_polynomial_support_coefficient_difference	4	4
+poly3_sparse	2042333049	P	baseline_final	quadratic	correct_polynomial_support_coefficient_difference	4	4
+poly3_sparse	2042333049	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	4	4
+poly3_sparse	2042333049	P	refitted	quadratic	unresolved_nonpolynomial	4	
+poly3_sparse	2042333049	P	selected_final	quadratic	correct_polynomial_support_coefficient_difference	4	4
+poly3_correlated	2042429016	R	generation0	quadratic	unresolved_nonpolynomial	1	
+poly3_correlated	2042429016	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	1	
+poly3_correlated	2042429016	R	baseline_final	quadratic	unresolved_nonpolynomial	1	
+poly3_correlated	2042429016	R	proposal	quadratic	different_polynomial_support	1	4
+poly3_correlated	2042429016	R	refitted	quadratic	unresolved_nonpolynomial	1	
+poly3_correlated	2042429016	R	selected_final	quadratic	unresolved_nonpolynomial	1	
+poly3_correlated	2042429016	B	generation0	quadratic	unresolved_nonpolynomial	1	
+poly3_correlated	2042429016	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	1	
+poly3_correlated	2042429016	B	baseline_final	quadratic	unresolved_nonpolynomial	1	
+poly3_correlated	2042429016	B	proposal	quadratic	unresolved_nonpolynomial	1	
+poly3_correlated	2042429016	B	refitted	quadratic	unresolved_nonpolynomial	1	
+poly3_correlated	2042429016	B	selected_final	quadratic	unresolved_nonpolynomial	1	
+poly3_correlated	2042429016	P	generation0	quadratic	unresolved_nonpolynomial	1	
+poly3_correlated	2042429016	P	evolution_incumbent	quadratic	unresolved_nonpolynomial	1	
+poly3_correlated	2042429016	P	baseline_final	quadratic	unresolved_nonpolynomial	1	
+poly3_correlated	2042429016	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	1	1
+poly3_correlated	2042429016	P	refitted	quadratic	unresolved_nonpolynomial	1	
+poly3_correlated	2042429016	P	selected_final	quadratic	unresolved_nonpolynomial	1	
+poly3_correlated	2042429016	Q	generation0	quadratic	unresolved_nonpolynomial	1	
+poly3_correlated	2042429016	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	1	
+poly3_correlated	2042429016	Q	baseline_final	quadratic	unresolved_nonpolynomial	1	
+poly3_correlated	2042429016	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	1	1
+poly3_correlated	2042429016	Q	refitted	quadratic	proved_exact_real_polynomial_equality	1	1
+poly3_correlated	2042429016	Q	selected_final	quadratic	proved_exact_real_polynomial_equality	1	1
+poly3_correlated	2042430025	B	generation0	quadratic	unresolved_nonpolynomial	2	
+poly3_correlated	2042430025	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	2	
+poly3_correlated	2042430025	B	baseline_final	quadratic	unresolved_nonpolynomial	2	
+poly3_correlated	2042430025	B	proposal	quadratic	unresolved_nonpolynomial	2	
+poly3_correlated	2042430025	B	refitted	quadratic	unresolved_nonpolynomial	2	
+poly3_correlated	2042430025	B	selected_final	quadratic	unresolved_nonpolynomial	2	
+poly3_correlated	2042430025	P	generation0	quadratic	correct_polynomial_support_coefficient_difference	2	2
+poly3_correlated	2042430025	P	evolution_incumbent	quadratic	unresolved_nonpolynomial	2	
+poly3_correlated	2042430025	P	baseline_final	quadratic	unresolved_nonpolynomial	2	
+poly3_correlated	2042430025	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	2	2
+poly3_correlated	2042430025	P	refitted	quadratic	unresolved_nonpolynomial	2	
+poly3_correlated	2042430025	P	selected_final	quadratic	unresolved_nonpolynomial	2	
+poly3_correlated	2042430025	Q	generation0	quadratic	unresolved_nonpolynomial	2	
+poly3_correlated	2042430025	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	2	
+poly3_correlated	2042430025	Q	baseline_final	quadratic	unresolved_nonpolynomial	2	
+poly3_correlated	2042430025	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	2	2
+poly3_correlated	2042430025	Q	refitted	quadratic	proved_exact_real_polynomial_equality	2	2
+poly3_correlated	2042430025	Q	selected_final	quadratic	proved_exact_real_polynomial_equality	2	2
+poly3_correlated	2042430025	R	generation0	quadratic	unresolved_nonpolynomial	2	
+poly3_correlated	2042430025	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	2	
+poly3_correlated	2042430025	R	baseline_final	quadratic	unresolved_nonpolynomial	2	
+poly3_correlated	2042430025	R	proposal	quadratic	correct_polynomial_support_coefficient_difference	2	2
+poly3_correlated	2042430025	R	refitted	quadratic	proved_exact_real_polynomial_equality	2	2
+poly3_correlated	2042430025	R	selected_final	quadratic	proved_exact_real_polynomial_equality	2	2
+poly3_correlated	2042431034	P	generation0	quadratic	correct_polynomial_support_coefficient_difference	3	3
+poly3_correlated	2042431034	P	evolution_incumbent	quadratic	unresolved_nonpolynomial	3	
+poly3_correlated	2042431034	P	baseline_final	quadratic	unresolved_nonpolynomial	3	
+poly3_correlated	2042431034	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	3	3
+poly3_correlated	2042431034	P	refitted	quadratic	unresolved_nonpolynomial	3	
+poly3_correlated	2042431034	P	selected_final	quadratic	unresolved_nonpolynomial	3	
+poly3_correlated	2042431034	Q	generation0	quadratic	unresolved_nonpolynomial	3	
+poly3_correlated	2042431034	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	3	
+poly3_correlated	2042431034	Q	baseline_final	quadratic	unresolved_nonpolynomial	3	
+poly3_correlated	2042431034	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	3	3
+poly3_correlated	2042431034	Q	refitted	quadratic	proved_exact_real_polynomial_equality	3	3
+poly3_correlated	2042431034	Q	selected_final	quadratic	proved_exact_real_polynomial_equality	3	3
+poly3_correlated	2042431034	R	generation0	quadratic	unresolved_nonpolynomial	3	
+poly3_correlated	2042431034	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	3	
+poly3_correlated	2042431034	R	baseline_final	quadratic	unresolved_nonpolynomial	3	
+poly3_correlated	2042431034	R	proposal	quadratic	different_polynomial_support	3	6
+poly3_correlated	2042431034	R	refitted	quadratic	unresolved_nonpolynomial	3	
+poly3_correlated	2042431034	R	selected_final	quadratic	unresolved_nonpolynomial	3	
+poly3_correlated	2042431034	B	generation0	quadratic	unresolved_nonpolynomial	3	
+poly3_correlated	2042431034	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	3	
+poly3_correlated	2042431034	B	baseline_final	quadratic	unresolved_nonpolynomial	3	
+poly3_correlated	2042431034	B	proposal	quadratic	unresolved_nonpolynomial	3	
+poly3_correlated	2042431034	B	refitted	quadratic	unresolved_nonpolynomial	3	
+poly3_correlated	2042431034	B	selected_final	quadratic	unresolved_nonpolynomial	3	
+poly3_correlated	2042432043	Q	generation0	quadratic	unresolved_nonpolynomial	4	
+poly3_correlated	2042432043	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	4	
+poly3_correlated	2042432043	Q	baseline_final	quadratic	unresolved_nonpolynomial	4	
+poly3_correlated	2042432043	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	4	4
+poly3_correlated	2042432043	Q	refitted	quadratic	correct_polynomial_support_coefficient_difference	4	4
+poly3_correlated	2042432043	Q	selected_final	quadratic	correct_polynomial_support_coefficient_difference	4	4
+poly3_correlated	2042432043	R	generation0	quadratic	unresolved_nonpolynomial	4	
+poly3_correlated	2042432043	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	4	
+poly3_correlated	2042432043	R	baseline_final	quadratic	unresolved_nonpolynomial	4	
+poly3_correlated	2042432043	R	proposal	quadratic	different_polynomial_support	4	4
+poly3_correlated	2042432043	R	refitted	quadratic	unresolved_nonpolynomial	4	
+poly3_correlated	2042432043	R	selected_final	quadratic	unresolved_nonpolynomial	4	
+poly3_correlated	2042432043	B	generation0	quadratic	unresolved_nonpolynomial	4	
+poly3_correlated	2042432043	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	4	
+poly3_correlated	2042432043	B	baseline_final	quadratic	unresolved_nonpolynomial	4	
+poly3_correlated	2042432043	B	proposal	quadratic	unresolved_nonpolynomial	4	
+poly3_correlated	2042432043	B	refitted	quadratic	unresolved_nonpolynomial	4	
+poly3_correlated	2042432043	B	selected_final	quadratic	unresolved_nonpolynomial	4	
+poly3_correlated	2042432043	P	generation0	quadratic	target_support_missing_terms	4	3
+poly3_correlated	2042432043	P	evolution_incumbent	quadratic	target_support_plus_extra_terms	4	5
+poly3_correlated	2042432043	P	baseline_final	quadratic	target_support_plus_extra_terms	4	5
+poly3_correlated	2042432043	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	4	4
+poly3_correlated	2042432043	P	refitted	quadratic	unresolved_nonpolynomial	4	
+poly3_correlated	2042432043	P	selected_final	quadratic	target_support_plus_extra_terms	4	5
+poly3_correlated	2042433052	R	generation0	quadratic	target_support_missing_terms	5	1
+poly3_correlated	2042433052	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	5	
+poly3_correlated	2042433052	R	baseline_final	quadratic	unresolved_nonpolynomial	5	
+poly3_correlated	2042433052	R	proposal	quadratic	different_polynomial_support	5	6
+poly3_correlated	2042433052	R	refitted	quadratic	different_polynomial_support	5	6
+poly3_correlated	2042433052	R	selected_final	quadratic	unresolved_nonpolynomial	5	
+poly3_correlated	2042433052	B	generation0	quadratic	target_support_missing_terms	5	1
+poly3_correlated	2042433052	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	5	
+poly3_correlated	2042433052	B	baseline_final	quadratic	unresolved_nonpolynomial	5	
+poly3_correlated	2042433052	B	proposal	quadratic	unresolved_nonpolynomial	5	
+poly3_correlated	2042433052	B	refitted	quadratic	unresolved_nonpolynomial	5	
+poly3_correlated	2042433052	B	selected_final	quadratic	unresolved_nonpolynomial	5	
+poly3_correlated	2042433052	P	generation0	quadratic	target_support_missing_terms	5	4
+poly3_correlated	2042433052	P	evolution_incumbent	quadratic	target_support_missing_terms	5	4
+poly3_correlated	2042433052	P	baseline_final	quadratic	target_support_missing_terms	5	4
+poly3_correlated	2042433052	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	5	5
+poly3_correlated	2042433052	P	refitted	quadratic	unresolved_nonpolynomial	5	
+poly3_correlated	2042433052	P	selected_final	quadratic	target_support_missing_terms	5	4
+poly3_correlated	2042433052	Q	generation0	quadratic	target_support_missing_terms	5	1
+poly3_correlated	2042433052	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	5	
+poly3_correlated	2042433052	Q	baseline_final	quadratic	unresolved_nonpolynomial	5	
+poly3_correlated	2042433052	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	5	5
+poly3_correlated	2042433052	Q	refitted	quadratic	correct_polynomial_support_coefficient_difference	5	5
+poly3_correlated	2042433052	Q	selected_final	quadratic	correct_polynomial_support_coefficient_difference	5	5
+sparsepoly8	2043029034	P	generation0	quadratic	correct_polynomial_support_coefficient_difference	1	1
+sparsepoly8	2043029034	P	evolution_incumbent	quadratic	unresolved_nonpolynomial	1	
+sparsepoly8	2043029034	P	baseline_final	quadratic	unresolved_nonpolynomial	1	
+sparsepoly8	2043029034	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	1	1
+sparsepoly8	2043029034	P	refitted	quadratic	unresolved_nonpolynomial	1	
+sparsepoly8	2043029034	P	selected_final	quadratic	unresolved_nonpolynomial	1	
+sparsepoly8	2043029034	Q	generation0	quadratic	different_polynomial_support	1	1
+sparsepoly8	2043029034	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	1	
+sparsepoly8	2043029034	Q	baseline_final	quadratic	unresolved_nonpolynomial	1	
+sparsepoly8	2043029034	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	1	1
+sparsepoly8	2043029034	Q	refitted	quadratic	proved_exact_real_polynomial_equality	1	1
+sparsepoly8	2043029034	Q	selected_final	quadratic	proved_exact_real_polynomial_equality	1	1
+sparsepoly8	2043029034	R	generation0	quadratic	different_polynomial_support	1	1
+sparsepoly8	2043029034	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	1	
+sparsepoly8	2043029034	R	baseline_final	quadratic	unresolved_nonpolynomial	1	
+sparsepoly8	2043029034	R	proposal	quadratic	different_polynomial_support	1	4
+sparsepoly8	2043029034	R	refitted	quadratic	unresolved_nonpolynomial	1	
+sparsepoly8	2043029034	R	selected_final	quadratic	unresolved_nonpolynomial	1	
+sparsepoly8	2043029034	B	generation0	quadratic	different_polynomial_support	1	1
+sparsepoly8	2043029034	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	1	
+sparsepoly8	2043029034	B	baseline_final	quadratic	unresolved_nonpolynomial	1	
+sparsepoly8	2043029034	B	proposal	quadratic	unresolved_nonpolynomial	1	
+sparsepoly8	2043029034	B	refitted	quadratic	unresolved_nonpolynomial	1	
+sparsepoly8	2043029034	B	selected_final	quadratic	unresolved_nonpolynomial	1	
+sparsepoly8	2043030043	Q	generation0	quadratic	different_polynomial_support	2	1
+sparsepoly8	2043030043	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	2	
+sparsepoly8	2043030043	Q	baseline_final	quadratic	unresolved_nonpolynomial	2	
+sparsepoly8	2043030043	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	2	2
+sparsepoly8	2043030043	Q	refitted	quadratic	proved_exact_real_polynomial_equality	2	2
+sparsepoly8	2043030043	Q	selected_final	quadratic	proved_exact_real_polynomial_equality	2	2
+sparsepoly8	2043030043	R	generation0	quadratic	different_polynomial_support	2	1
+sparsepoly8	2043030043	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	2	
+sparsepoly8	2043030043	R	baseline_final	quadratic	unresolved_nonpolynomial	2	
+sparsepoly8	2043030043	R	proposal	quadratic	correct_polynomial_support_coefficient_difference	2	2
+sparsepoly8	2043030043	R	refitted	quadratic	proved_exact_real_polynomial_equality	2	2
+sparsepoly8	2043030043	R	selected_final	quadratic	proved_exact_real_polynomial_equality	2	2
+sparsepoly8	2043030043	B	generation0	quadratic	different_polynomial_support	2	1
+sparsepoly8	2043030043	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	2	
+sparsepoly8	2043030043	B	baseline_final	quadratic	unresolved_nonpolynomial	2	
+sparsepoly8	2043030043	B	proposal	quadratic	unresolved_nonpolynomial	2	
+sparsepoly8	2043030043	B	refitted	quadratic	unresolved_nonpolynomial	2	
+sparsepoly8	2043030043	B	selected_final	quadratic	unresolved_nonpolynomial	2	
+sparsepoly8	2043030043	P	generation0	quadratic	target_support_missing_terms	2	1
+sparsepoly8	2043030043	P	evolution_incumbent	quadratic	unresolved_nonpolynomial	2	
+sparsepoly8	2043030043	P	baseline_final	quadratic	unresolved_nonpolynomial	2	
+sparsepoly8	2043030043	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	2	2
+sparsepoly8	2043030043	P	refitted	quadratic	unresolved_nonpolynomial	2	
+sparsepoly8	2043030043	P	selected_final	quadratic	unresolved_nonpolynomial	2	
+sparsepoly8	2043031052	R	generation0	quadratic	unresolved_nonpolynomial	3	
+sparsepoly8	2043031052	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	3	
+sparsepoly8	2043031052	R	baseline_final	quadratic	unresolved_nonpolynomial	3	
+sparsepoly8	2043031052	R	proposal	quadratic	different_polynomial_support	3	4
+sparsepoly8	2043031052	R	refitted	quadratic	different_polynomial_support	3	4
+sparsepoly8	2043031052	R	selected_final	quadratic	unresolved_nonpolynomial	3	
+sparsepoly8	2043031052	B	generation0	quadratic	unresolved_nonpolynomial	3	
+sparsepoly8	2043031052	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	3	
+sparsepoly8	2043031052	B	baseline_final	quadratic	unresolved_nonpolynomial	3	
+sparsepoly8	2043031052	B	proposal	quadratic	unresolved_nonpolynomial	3	
+sparsepoly8	2043031052	B	refitted	quadratic	unresolved_nonpolynomial	3	
+sparsepoly8	2043031052	B	selected_final	quadratic	unresolved_nonpolynomial	3	
+sparsepoly8	2043031052	P	generation0	quadratic	correct_polynomial_support_coefficient_difference	3	3
+sparsepoly8	2043031052	P	evolution_incumbent	quadratic	unresolved_nonpolynomial	3	
+sparsepoly8	2043031052	P	baseline_final	quadratic	unresolved_nonpolynomial	3	
+sparsepoly8	2043031052	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	3	3
+sparsepoly8	2043031052	P	refitted	quadratic	unresolved_nonpolynomial	3	
+sparsepoly8	2043031052	P	selected_final	quadratic	unresolved_nonpolynomial	3	
+sparsepoly8	2043031052	Q	generation0	quadratic	unresolved_nonpolynomial	3	
+sparsepoly8	2043031052	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	3	
+sparsepoly8	2043031052	Q	baseline_final	quadratic	unresolved_nonpolynomial	3	
+sparsepoly8	2043031052	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	3	3
+sparsepoly8	2043031052	Q	refitted	quadratic	proved_exact_real_polynomial_equality	3	3
+sparsepoly8	2043031052	Q	selected_final	quadratic	proved_exact_real_polynomial_equality	3	3
+sparsepoly8	2043032061	B	generation0	quadratic	different_polynomial_support	4	1
+sparsepoly8	2043032061	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	4	
+sparsepoly8	2043032061	B	baseline_final	quadratic	unresolved_nonpolynomial	4	
+sparsepoly8	2043032061	B	proposal	quadratic	unresolved_nonpolynomial	4	
+sparsepoly8	2043032061	B	refitted	quadratic	unresolved_nonpolynomial	4	
+sparsepoly8	2043032061	B	selected_final	quadratic	unresolved_nonpolynomial	4	
+sparsepoly8	2043032061	P	generation0	quadratic	target_support_missing_terms	4	3
+sparsepoly8	2043032061	P	evolution_incumbent	quadratic	unresolved_nonpolynomial	4	
+sparsepoly8	2043032061	P	baseline_final	quadratic	unresolved_nonpolynomial	4	
+sparsepoly8	2043032061	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	4	4
+sparsepoly8	2043032061	P	refitted	quadratic	unresolved_nonpolynomial	4	
+sparsepoly8	2043032061	P	selected_final	quadratic	unresolved_nonpolynomial	4	
+sparsepoly8	2043032061	Q	generation0	quadratic	different_polynomial_support	4	1
+sparsepoly8	2043032061	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	4	
+sparsepoly8	2043032061	Q	baseline_final	quadratic	unresolved_nonpolynomial	4	
+sparsepoly8	2043032061	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	4	4
+sparsepoly8	2043032061	Q	refitted	quadratic	correct_polynomial_support_coefficient_difference	4	4
+sparsepoly8	2043032061	Q	selected_final	quadratic	correct_polynomial_support_coefficient_difference	4	4
+sparsepoly8	2043032061	R	generation0	quadratic	different_polynomial_support	4	1
+sparsepoly8	2043032061	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	4	
+sparsepoly8	2043032061	R	baseline_final	quadratic	unresolved_nonpolynomial	4	
+sparsepoly8	2043032061	R	proposal	quadratic	different_polynomial_support	4	4
+sparsepoly8	2043032061	R	refitted	quadratic	different_polynomial_support	4	4
+sparsepoly8	2043032061	R	selected_final	quadratic	unresolved_nonpolynomial	4	
+sparsepoly8	2043033070	P	generation0	quadratic	target_support_missing_terms	5	4
+sparsepoly8	2043033070	P	evolution_incumbent	quadratic	target_support_missing_terms	5	4
+sparsepoly8	2043033070	P	baseline_final	quadratic	target_support_missing_terms	5	4
+sparsepoly8	2043033070	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	5	5
+sparsepoly8	2043033070	P	refitted	quadratic	unresolved_nonpolynomial	5	
+sparsepoly8	2043033070	P	selected_final	quadratic	target_support_missing_terms	5	4
+sparsepoly8	2043033070	Q	generation0	quadratic	target_support_missing_terms	5	1
+sparsepoly8	2043033070	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	5	
+sparsepoly8	2043033070	Q	baseline_final	quadratic	unresolved_nonpolynomial	5	
+sparsepoly8	2043033070	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	5	5
+sparsepoly8	2043033070	Q	refitted	quadratic	correct_polynomial_support_coefficient_difference	5	5
+sparsepoly8	2043033070	Q	selected_final	quadratic	correct_polynomial_support_coefficient_difference	5	5
+sparsepoly8	2043033070	R	generation0	quadratic	target_support_missing_terms	5	1
+sparsepoly8	2043033070	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	5	
+sparsepoly8	2043033070	R	baseline_final	quadratic	unresolved_nonpolynomial	5	
+sparsepoly8	2043033070	R	proposal	quadratic	different_polynomial_support	5	4
+sparsepoly8	2043033070	R	refitted	quadratic	different_polynomial_support	5	4
+sparsepoly8	2043033070	R	selected_final	quadratic	unresolved_nonpolynomial	5	
+sparsepoly8	2043033070	B	generation0	quadratic	target_support_missing_terms	5	1
+sparsepoly8	2043033070	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	5	
+sparsepoly8	2043033070	B	baseline_final	quadratic	unresolved_nonpolynomial	5	
+sparsepoly8	2043033070	B	proposal	quadratic	unresolved_nonpolynomial	5	
+sparsepoly8	2043033070	B	refitted	quadratic	unresolved_nonpolynomial	5	
+sparsepoly8	2043033070	B	selected_final	quadratic	unresolved_nonpolynomial	5	
+poly5_sparse	2043229040	R	generation0	quadratic	unresolved_nonpolynomial	3	
+poly5_sparse	2043229040	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	3	
+poly5_sparse	2043229040	R	baseline_final	quadratic	unresolved_nonpolynomial	3	
+poly5_sparse	2043229040	R	proposal	quadratic	different_polynomial_support	3	6
+poly5_sparse	2043229040	R	refitted	quadratic	different_polynomial_support	3	6
+poly5_sparse	2043229040	R	selected_final	quadratic	unresolved_nonpolynomial	3	
+poly5_sparse	2043229040	B	generation0	quadratic	unresolved_nonpolynomial	3	
+poly5_sparse	2043229040	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	3	
+poly5_sparse	2043229040	B	baseline_final	quadratic	unresolved_nonpolynomial	3	
+poly5_sparse	2043229040	B	proposal	quadratic	unresolved_nonpolynomial	3	
+poly5_sparse	2043229040	B	refitted	quadratic	unresolved_nonpolynomial	3	
+poly5_sparse	2043229040	B	selected_final	quadratic	unresolved_nonpolynomial	3	
+poly5_sparse	2043229040	P	generation0	quadratic	correct_polynomial_support_coefficient_difference	3	3
+poly5_sparse	2043229040	P	evolution_incumbent	quadratic	correct_polynomial_support_coefficient_difference	3	3
+poly5_sparse	2043229040	P	baseline_final	quadratic	correct_polynomial_support_coefficient_difference	3	3
+poly5_sparse	2043229040	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	3	3
+poly5_sparse	2043229040	P	refitted	quadratic	unresolved_nonpolynomial	3	
+poly5_sparse	2043229040	P	selected_final	quadratic	correct_polynomial_support_coefficient_difference	3	3
+poly5_sparse	2043229040	Q	generation0	quadratic	unresolved_nonpolynomial	3	
+poly5_sparse	2043229040	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	3	
+poly5_sparse	2043229040	Q	baseline_final	quadratic	unresolved_nonpolynomial	3	
+poly5_sparse	2043229040	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	3	3
+poly5_sparse	2043229040	Q	refitted	quadratic	proved_exact_real_polynomial_equality	3	3
+poly5_sparse	2043229040	Q	selected_final	quadratic	proved_exact_real_polynomial_equality	3	3
+poly5_sparse	2043230049	B	generation0	quadratic	different_polynomial_support	4	1
+poly5_sparse	2043230049	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	4	
+poly5_sparse	2043230049	B	baseline_final	quadratic	unresolved_nonpolynomial	4	
+poly5_sparse	2043230049	B	proposal	quadratic	unresolved_nonpolynomial	4	
+poly5_sparse	2043230049	B	refitted	quadratic	unresolved_nonpolynomial	4	
+poly5_sparse	2043230049	B	selected_final	quadratic	unresolved_nonpolynomial	4	
+poly5_sparse	2043230049	P	generation0	quadratic	target_support_missing_terms	4	3
+poly5_sparse	2043230049	P	evolution_incumbent	quadratic	unresolved_nonpolynomial	4	
+poly5_sparse	2043230049	P	baseline_final	quadratic	unresolved_nonpolynomial	4	
+poly5_sparse	2043230049	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	4	4
+poly5_sparse	2043230049	P	refitted	quadratic	unresolved_nonpolynomial	4	
+poly5_sparse	2043230049	P	selected_final	quadratic	unresolved_nonpolynomial	4	
+poly5_sparse	2043230049	Q	generation0	quadratic	different_polynomial_support	4	1
+poly5_sparse	2043230049	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	4	
+poly5_sparse	2043230049	Q	baseline_final	quadratic	unresolved_nonpolynomial	4	
+poly5_sparse	2043230049	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	4	4
+poly5_sparse	2043230049	Q	refitted	quadratic	proved_exact_real_polynomial_equality	4	4
+poly5_sparse	2043230049	Q	selected_final	quadratic	proved_exact_real_polynomial_equality	4	4
+poly5_sparse	2043230049	R	generation0	quadratic	different_polynomial_support	4	1
+poly5_sparse	2043230049	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	4	
+poly5_sparse	2043230049	R	baseline_final	quadratic	unresolved_nonpolynomial	4	
+poly5_sparse	2043230049	R	proposal	quadratic	different_polynomial_support	4	4
+poly5_sparse	2043230049	R	refitted	quadratic	different_polynomial_support	4	4
+poly5_sparse	2043230049	R	selected_final	quadratic	unresolved_nonpolynomial	4	
+poly5_sparse	2043231058	P	generation0	quadratic	target_support_missing_terms	5	4
+poly5_sparse	2043231058	P	evolution_incumbent	quadratic	correct_polynomial_support_coefficient_difference	5	5
+poly5_sparse	2043231058	P	baseline_final	quadratic	unresolved_nonpolynomial	5	
+poly5_sparse	2043231058	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	5	5
+poly5_sparse	2043231058	P	refitted	quadratic	unresolved_nonpolynomial	5	
+poly5_sparse	2043231058	P	selected_final	quadratic	unresolved_nonpolynomial	5	
+poly5_sparse	2043231058	Q	generation0	quadratic	different_polynomial_support	5	1
+poly5_sparse	2043231058	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	5	
+poly5_sparse	2043231058	Q	baseline_final	quadratic	unresolved_nonpolynomial	5	
+poly5_sparse	2043231058	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	5	5
+poly5_sparse	2043231058	Q	refitted	quadratic	proved_exact_real_polynomial_equality	5	5
+poly5_sparse	2043231058	Q	selected_final	quadratic	proved_exact_real_polynomial_equality	5	5
+poly5_sparse	2043231058	R	generation0	quadratic	different_polynomial_support	5	1
+poly5_sparse	2043231058	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	5	
+poly5_sparse	2043231058	R	baseline_final	quadratic	unresolved_nonpolynomial	5	
+poly5_sparse	2043231058	R	proposal	quadratic	different_polynomial_support	5	4
+poly5_sparse	2043231058	R	refitted	quadratic	different_polynomial_support	5	4
+poly5_sparse	2043231058	R	selected_final	quadratic	unresolved_nonpolynomial	5	
+poly5_sparse	2043231058	B	generation0	quadratic	different_polynomial_support	5	1
+poly5_sparse	2043231058	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	5	
+poly5_sparse	2043231058	B	baseline_final	quadratic	unresolved_nonpolynomial	5	
+poly5_sparse	2043231058	B	proposal	quadratic	unresolved_nonpolynomial	5	
+poly5_sparse	2043231058	B	refitted	quadratic	unresolved_nonpolynomial	5	
+poly5_sparse	2043231058	B	selected_final	quadratic	unresolved_nonpolynomial	5	
+poly5_sparse	2043232067	Q	generation0	quadratic	unresolved_nonpolynomial	6	
+poly5_sparse	2043232067	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	6	
+poly5_sparse	2043232067	Q	baseline_final	quadratic	unresolved_nonpolynomial	6	
+poly5_sparse	2043232067	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_sparse	2043232067	Q	refitted	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_sparse	2043232067	Q	selected_final	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_sparse	2043232067	R	generation0	quadratic	unresolved_nonpolynomial	6	
+poly5_sparse	2043232067	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	6	
+poly5_sparse	2043232067	R	baseline_final	quadratic	unresolved_nonpolynomial	6	
+poly5_sparse	2043232067	R	proposal	quadratic	different_polynomial_support	6	4
+poly5_sparse	2043232067	R	refitted	quadratic	different_polynomial_support	6	4
+poly5_sparse	2043232067	R	selected_final	quadratic	unresolved_nonpolynomial	6	
+poly5_sparse	2043232067	B	generation0	quadratic	unresolved_nonpolynomial	6	
+poly5_sparse	2043232067	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	6	
+poly5_sparse	2043232067	B	baseline_final	quadratic	unresolved_nonpolynomial	6	
+poly5_sparse	2043232067	B	proposal	quadratic	unresolved_nonpolynomial	6	
+poly5_sparse	2043232067	B	refitted	quadratic	unresolved_nonpolynomial	6	
+poly5_sparse	2043232067	B	selected_final	quadratic	unresolved_nonpolynomial	6	
+poly5_sparse	2043232067	P	generation0	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_sparse	2043232067	P	evolution_incumbent	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_sparse	2043232067	P	baseline_final	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_sparse	2043232067	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_sparse	2043232067	P	refitted	quadratic	unresolved_nonpolynomial	6	
+poly5_sparse	2043232067	P	selected_final	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_sparse	2043233076	R	generation0	quadratic	different_polynomial_support	1	1
+poly5_sparse	2043233076	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	1	
+poly5_sparse	2043233076	R	baseline_final	quadratic	unresolved_nonpolynomial	1	
+poly5_sparse	2043233076	R	proposal	quadratic	correct_polynomial_support_coefficient_difference	1	1
+poly5_sparse	2043233076	R	refitted	quadratic	proved_exact_real_polynomial_equality	1	1
+poly5_sparse	2043233076	R	selected_final	quadratic	proved_exact_real_polynomial_equality	1	1
+poly5_sparse	2043233076	B	generation0	quadratic	different_polynomial_support	1	1
+poly5_sparse	2043233076	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	1	
+poly5_sparse	2043233076	B	baseline_final	quadratic	unresolved_nonpolynomial	1	
+poly5_sparse	2043233076	B	proposal	quadratic	unresolved_nonpolynomial	1	
+poly5_sparse	2043233076	B	refitted	quadratic	unresolved_nonpolynomial	1	
+poly5_sparse	2043233076	B	selected_final	quadratic	unresolved_nonpolynomial	1	
+poly5_sparse	2043233076	P	generation0	quadratic	correct_polynomial_support_coefficient_difference	1	1
+poly5_sparse	2043233076	P	evolution_incumbent	quadratic	unresolved_nonpolynomial	1	
+poly5_sparse	2043233076	P	baseline_final	quadratic	unresolved_nonpolynomial	1	
+poly5_sparse	2043233076	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	1	1
+poly5_sparse	2043233076	P	refitted	quadratic	unresolved_nonpolynomial	1	
+poly5_sparse	2043233076	P	selected_final	quadratic	unresolved_nonpolynomial	1	
+poly5_sparse	2043233076	Q	generation0	quadratic	different_polynomial_support	1	1
+poly5_sparse	2043233076	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	1	
+poly5_sparse	2043233076	Q	baseline_final	quadratic	unresolved_nonpolynomial	1	
+poly5_sparse	2043233076	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	1	1
+poly5_sparse	2043233076	Q	refitted	quadratic	proved_exact_real_polynomial_equality	1	1
+poly5_sparse	2043233076	Q	selected_final	quadratic	proved_exact_real_polynomial_equality	1	1
+poly3_cubic	2043329043	B	generation0	cubic	different_polynomial_support	4	1
+poly3_cubic	2043329043	B	evolution_incumbent	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043329043	B	baseline_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043329043	B	proposal	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043329043	B	refitted	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043329043	B	selected_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043329043	P	generation0	cubic	different_polynomial_support	4	4
+poly3_cubic	2043329043	P	evolution_incumbent	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043329043	P	baseline_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043329043	P	proposal	cubic	different_polynomial_support	4	7
+poly3_cubic	2043329043	P	refitted	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043329043	P	selected_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043329043	Q	generation0	cubic	different_polynomial_support	4	1
+poly3_cubic	2043329043	Q	evolution_incumbent	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043329043	Q	baseline_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043329043	Q	proposal	cubic	different_polynomial_support	4	7
+poly3_cubic	2043329043	Q	refitted	cubic	different_polynomial_support	4	7
+poly3_cubic	2043329043	Q	selected_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043329043	R	generation0	cubic	different_polynomial_support	4	1
+poly3_cubic	2043329043	R	evolution_incumbent	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043329043	R	baseline_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043329043	R	proposal	cubic	different_polynomial_support	4	4
+poly3_cubic	2043329043	R	refitted	cubic	different_polynomial_support	4	4
+poly3_cubic	2043329043	R	selected_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043330052	P	generation0	cubic	target_support_missing_terms	4	2
+poly3_cubic	2043330052	P	evolution_incumbent	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043330052	P	baseline_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043330052	P	proposal	cubic	different_polynomial_support	4	7
+poly3_cubic	2043330052	P	refitted	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043330052	P	selected_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043330052	Q	generation0	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043330052	Q	evolution_incumbent	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043330052	Q	baseline_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043330052	Q	proposal	cubic	different_polynomial_support	4	7
+poly3_cubic	2043330052	Q	refitted	cubic	different_polynomial_support	4	7
+poly3_cubic	2043330052	Q	selected_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043330052	R	generation0	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043330052	R	evolution_incumbent	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043330052	R	baseline_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043330052	R	proposal	cubic	different_polynomial_support	4	4
+poly3_cubic	2043330052	R	refitted	cubic	different_polynomial_support	4	4
+poly3_cubic	2043330052	R	selected_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043330052	B	generation0	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043330052	B	evolution_incumbent	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043330052	B	baseline_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043330052	B	proposal	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043330052	B	refitted	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043330052	B	selected_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043331061	Q	generation0	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043331061	Q	evolution_incumbent	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043331061	Q	baseline_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043331061	Q	proposal	cubic	different_polynomial_support	4	7
+poly3_cubic	2043331061	Q	refitted	cubic	different_polynomial_support	4	7
+poly3_cubic	2043331061	Q	selected_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043331061	R	generation0	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043331061	R	evolution_incumbent	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043331061	R	baseline_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043331061	R	proposal	cubic	different_polynomial_support	4	4
+poly3_cubic	2043331061	R	refitted	cubic	different_polynomial_support	4	4
+poly3_cubic	2043331061	R	selected_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043331061	B	generation0	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043331061	B	evolution_incumbent	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043331061	B	baseline_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043331061	B	proposal	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043331061	B	refitted	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043331061	B	selected_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043331061	P	generation0	cubic	different_polynomial_support	4	3
+poly3_cubic	2043331061	P	evolution_incumbent	cubic	different_polynomial_support	4	5
+poly3_cubic	2043331061	P	baseline_final	cubic	different_polynomial_support	4	5
+poly3_cubic	2043331061	P	proposal	cubic	different_polynomial_support	4	7
+poly3_cubic	2043331061	P	refitted	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043331061	P	selected_final	cubic	different_polynomial_support	4	5
+poly3_cubic	2043332070	R	generation0	cubic	different_polynomial_support	4	1
+poly3_cubic	2043332070	R	evolution_incumbent	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043332070	R	baseline_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043332070	R	proposal	cubic	different_polynomial_support	4	4
+poly3_cubic	2043332070	R	refitted	cubic	different_polynomial_support	4	4
+poly3_cubic	2043332070	R	selected_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043332070	B	generation0	cubic	different_polynomial_support	4	1
+poly3_cubic	2043332070	B	evolution_incumbent	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043332070	B	baseline_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043332070	B	proposal	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043332070	B	refitted	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043332070	B	selected_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043332070	P	generation0	cubic	different_polynomial_support	4	1
+poly3_cubic	2043332070	P	evolution_incumbent	cubic	different_polynomial_support	4	4
+poly3_cubic	2043332070	P	baseline_final	cubic	different_polynomial_support	4	4
+poly3_cubic	2043332070	P	proposal	cubic	different_polynomial_support	4	7
+poly3_cubic	2043332070	P	refitted	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043332070	P	selected_final	cubic	different_polynomial_support	4	4
+poly3_cubic	2043332070	Q	generation0	cubic	different_polynomial_support	4	1
+poly3_cubic	2043332070	Q	evolution_incumbent	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043332070	Q	baseline_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043332070	Q	proposal	cubic	different_polynomial_support	4	7
+poly3_cubic	2043332070	Q	refitted	cubic	different_polynomial_support	4	7
+poly3_cubic	2043332070	Q	selected_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043333079	B	generation0	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043333079	B	evolution_incumbent	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043333079	B	baseline_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043333079	B	proposal	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043333079	B	refitted	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043333079	B	selected_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043333079	P	generation0	cubic	target_support_missing_terms	4	2
+poly3_cubic	2043333079	P	evolution_incumbent	cubic	different_polynomial_support	4	3
+poly3_cubic	2043333079	P	baseline_final	cubic	different_polynomial_support	4	4
+poly3_cubic	2043333079	P	proposal	cubic	different_polynomial_support	4	7
+poly3_cubic	2043333079	P	refitted	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043333079	P	selected_final	cubic	different_polynomial_support	4	4
+poly3_cubic	2043333079	Q	generation0	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043333079	Q	evolution_incumbent	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043333079	Q	baseline_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043333079	Q	proposal	cubic	different_polynomial_support	4	7
+poly3_cubic	2043333079	Q	refitted	cubic	different_polynomial_support	4	7
+poly3_cubic	2043333079	Q	selected_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043333079	R	generation0	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043333079	R	evolution_incumbent	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043333079	R	baseline_final	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043333079	R	proposal	cubic	different_polynomial_support	4	4
+poly3_cubic	2043333079	R	refitted	cubic	unresolved_nonpolynomial	4	
+poly3_cubic	2043333079	R	selected_final	cubic	unresolved_nonpolynomial	4	
+poly5_interactions	2043429046	P	generation0	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043429046	P	evolution_incumbent	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043429046	P	baseline_final	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043429046	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043429046	P	refitted	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043429046	P	selected_final	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043429046	Q	generation0	quadratic	target_support_missing_terms	6	1
+poly5_interactions	2043429046	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043429046	Q	baseline_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043429046	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043429046	Q	refitted	quadratic	proved_exact_real_polynomial_equality	6	6
+poly5_interactions	2043429046	Q	selected_final	quadratic	proved_exact_real_polynomial_equality	6	6
+poly5_interactions	2043429046	R	generation0	quadratic	target_support_missing_terms	6	1
+poly5_interactions	2043429046	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043429046	R	baseline_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043429046	R	proposal	quadratic	different_polynomial_support	6	4
+poly5_interactions	2043429046	R	refitted	quadratic	different_polynomial_support	6	4
+poly5_interactions	2043429046	R	selected_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043429046	B	generation0	quadratic	target_support_missing_terms	6	1
+poly5_interactions	2043429046	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043429046	B	baseline_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043429046	B	proposal	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043429046	B	refitted	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043429046	B	selected_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043430055	Q	generation0	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043430055	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043430055	Q	baseline_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043430055	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043430055	Q	refitted	quadratic	proved_exact_real_polynomial_equality	6	6
+poly5_interactions	2043430055	Q	selected_final	quadratic	proved_exact_real_polynomial_equality	6	6
+poly5_interactions	2043430055	R	generation0	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043430055	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043430055	R	baseline_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043430055	R	proposal	quadratic	different_polynomial_support	6	7
+poly5_interactions	2043430055	R	refitted	quadratic	different_polynomial_support	6	7
+poly5_interactions	2043430055	R	selected_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043430055	B	generation0	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043430055	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043430055	B	baseline_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043430055	B	proposal	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043430055	B	refitted	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043430055	B	selected_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043430055	P	generation0	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043430055	P	evolution_incumbent	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043430055	P	baseline_final	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043430055	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043430055	P	refitted	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043430055	P	selected_final	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043431064	R	generation0	quadratic	target_support_missing_terms	6	1
+poly5_interactions	2043431064	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043431064	R	baseline_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043431064	R	proposal	quadratic	different_polynomial_support	6	4
+poly5_interactions	2043431064	R	refitted	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043431064	R	selected_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043431064	B	generation0	quadratic	target_support_missing_terms	6	1
+poly5_interactions	2043431064	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043431064	B	baseline_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043431064	B	proposal	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043431064	B	refitted	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043431064	B	selected_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043431064	P	generation0	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043431064	P	evolution_incumbent	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043431064	P	baseline_final	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043431064	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043431064	P	refitted	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043431064	P	selected_final	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043431064	Q	generation0	quadratic	target_support_missing_terms	6	1
+poly5_interactions	2043431064	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043431064	Q	baseline_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043431064	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043431064	Q	refitted	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043431064	Q	selected_final	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043432073	B	generation0	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043432073	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043432073	B	baseline_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043432073	B	proposal	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043432073	B	refitted	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043432073	B	selected_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043432073	P	generation0	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043432073	P	evolution_incumbent	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043432073	P	baseline_final	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043432073	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043432073	P	refitted	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043432073	P	selected_final	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043432073	Q	generation0	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043432073	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043432073	Q	baseline_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043432073	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043432073	Q	refitted	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043432073	Q	selected_final	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043432073	R	generation0	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043432073	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043432073	R	baseline_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043432073	R	proposal	quadratic	different_polynomial_support	6	4
+poly5_interactions	2043432073	R	refitted	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043432073	R	selected_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043433082	P	generation0	quadratic	target_support_missing_terms	6	4
+poly5_interactions	2043433082	P	evolution_incumbent	quadratic	target_support_missing_terms	6	5
+poly5_interactions	2043433082	P	baseline_final	quadratic	different_polynomial_support	6	6
+poly5_interactions	2043433082	P	proposal	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043433082	P	refitted	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043433082	P	selected_final	quadratic	different_polynomial_support	6	6
+poly5_interactions	2043433082	Q	generation0	quadratic	different_polynomial_support	6	1
+poly5_interactions	2043433082	Q	evolution_incumbent	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043433082	Q	baseline_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043433082	Q	proposal	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043433082	Q	refitted	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043433082	Q	selected_final	quadratic	correct_polynomial_support_coefficient_difference	6	6
+poly5_interactions	2043433082	R	generation0	quadratic	different_polynomial_support	6	1
+poly5_interactions	2043433082	R	evolution_incumbent	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043433082	R	baseline_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043433082	R	proposal	quadratic	different_polynomial_support	6	4
+poly5_interactions	2043433082	R	refitted	quadratic	different_polynomial_support	6	4
+poly5_interactions	2043433082	R	selected_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043433082	B	generation0	quadratic	different_polynomial_support	6	1
+poly5_interactions	2043433082	B	evolution_incumbent	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043433082	B	baseline_final	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043433082	B	proposal	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043433082	B	refitted	quadratic	unresolved_nonpolynomial	6	
+poly5_interactions	2043433082	B	selected_final	quadratic	unresolved_nonpolynomial	6	

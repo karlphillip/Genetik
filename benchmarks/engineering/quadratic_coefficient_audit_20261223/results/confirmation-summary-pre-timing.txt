@@ -1,0 +1,39 @@
+records=720 cases=240 positive=160 challenging=80 variants=3
+positive Q: accepted=160/160 (0.977,1.000) correct_support=160/160 joint_norm_le_1e-12=160/160 exact_identity=132/160 median_fit_plus_score_cpu=0.038058s
+  declines={'success': 160}
+  coefficient_ulp_distances={0: 457, 1: 30, 6: 1}
+  max_normalized_mse_median=0 max=1.4686e-29 nodes_median=11.0
+positive F: accepted=160/160 (0.977,1.000) correct_support=160/160 joint_norm_le_1e-12=160/160 exact_identity=132/160 median_fit_plus_score_cpu=0.038246s
+  declines={'success': 160}
+  coefficient_ulp_distances={0: 457, 1: 30, 6: 1}
+  max_normalized_mse_median=0 max=1.4686e-29 nodes_median=11.0
+positive F_factor: accepted=160/160 (0.977,1.000) correct_support=160/160 joint_norm_le_1e-12=160/160 exact_identity=132/160 median_fit_plus_score_cpu=0.038232s
+  declines={'success': 160}
+  coefficient_ulp_distances={0: 457, 1: 30, 6: 1}
+  max_normalized_mse_median=0 max=1.4686e-29 nodes_median=11.0
+positive expression/status mismatches Q vs F: 0/160
+positive expression/status mismatches F vs F_factor: 0/160
+paired F vs Q correct_support: wins=0 losses=0 ties=160 exact_two_sided_p=1
+paired F vs Q joint_accuracy: wins=0 losses=0 ties=160 exact_two_sided_p=1
+paired F vs Q exact_identity: wins=0 losses=0 ties=160 exact_two_sided_p=1
+paired F_factor vs Q correct_support: wins=0 losses=0 ties=160 exact_two_sided_p=1
+paired F_factor vs Q joint_accuracy: wins=0 losses=0 ties=160 exact_two_sided_p=1
+paired F_factor vs Q exact_identity: wins=0 losses=0 ties=160 exact_two_sided_p=1
+paired F_factor vs F correct_support: wins=0 losses=0 ties=160 exact_two_sided_p=1
+paired F_factor vs F joint_accuracy: wins=0 losses=0 ties=160 exact_two_sided_p=1
+paired F_factor vs F exact_identity: wins=0 losses=0 ties=160 exact_two_sided_p=1
+challenge outcomes (candidate acceptance, by family):
+  coefficient_over_bound: Q:0/2 invalid_assess=0 norm_gt_1e-4=0 F:0/2 invalid_assess=0 norm_gt_1e-4=0 F_factor:0/2 invalid_assess=0 norm_gt_1e-4=0
+  constant_only: Q:2/2 invalid_assess=0 norm_gt_1e-4=2 F:0/2 invalid_assess=0 norm_gt_1e-4=0 F_factor:0/2 invalid_assess=0 norm_gt_1e-4=0
+  duplicated_sites: Q:0/10 invalid_assess=0 norm_gt_1e-4=0 F:0/10 invalid_assess=0 norm_gt_1e-4=0 F_factor:0/10 invalid_assess=0 norm_gt_1e-4=0
+  near_collinear: Q:10/10 invalid_assess=0 norm_gt_1e-4=0 F:0/10 invalid_assess=0 norm_gt_1e-4=0 F_factor:0/10 invalid_assess=0 norm_gt_1e-4=0
+  near_constant_response: Q:3/3 invalid_assess=0 norm_gt_1e-4=3 F:0/3 invalid_assess=0 norm_gt_1e-4=0 F_factor:0/3 invalid_assess=0 norm_gt_1e-4=0
+  noisy_quadratic: Q:10/10 invalid_assess=0 norm_gt_1e-4=10 F:0/10 invalid_assess=0 norm_gt_1e-4=0 F_factor:0/10 invalid_assess=0 norm_gt_1e-4=0
+  out_of_family_trigonometric: Q:10/10 invalid_assess=0 norm_gt_1e-4=10 F:0/10 invalid_assess=0 norm_gt_1e-4=0 F_factor:0/10 invalid_assess=0 norm_gt_1e-4=0
+  rank_deficient: Q:0/10 invalid_assess=0 norm_gt_1e-4=0 F:0/10 invalid_assess=0 norm_gt_1e-4=0 F_factor:0/10 invalid_assess=0 norm_gt_1e-4=0
+  underdetermined: Q:0/10 invalid_assess=0 norm_gt_1e-4=0 F:0/10 invalid_assess=0 norm_gt_1e-4=0 F_factor:0/10 invalid_assess=0 norm_gt_1e-4=0
+  unsupported_objective: Q:0/3 invalid_assess=0 norm_gt_1e-4=0 F:0/3 invalid_assess=0 norm_gt_1e-4=0 F_factor:0/3 invalid_assess=0 norm_gt_1e-4=0
+  weak_cubic_perturbation: Q:10/10 invalid_assess=0 norm_gt_1e-4=0 F:0/10 invalid_assess=0 norm_gt_1e-4=0 F_factor:0/10 invalid_assess=0 norm_gt_1e-4=0
+resources Q: work_or_estimate_breaches=0 max_work=426004 max_estimated_workspace=176032 max_measured_live_new=165096
+resources F: work_or_estimate_breaches=0 max_work=465821 max_estimated_workspace=230224 max_measured_live_new=153680
+resources F_factor: work_or_estimate_breaches=0 max_work=465821 max_estimated_workspace=230224 max_measured_live_new=153680

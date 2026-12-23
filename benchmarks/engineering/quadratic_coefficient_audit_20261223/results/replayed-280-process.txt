@@ -1,0 +1,1 @@
+replayed=280 success=120 factored_success=5 factor_attempts=108 factor_failures=103 no_factor_success=115 nonfactored_differential_identical=172 exact_polynomial=72

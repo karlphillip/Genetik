@@ -1,0 +1,13 @@
+B {'cpu': 622.4073099999998, 'selected': 0, 'fit_units': 0, 'fit_cpu': 0.0, 'stale_train': 0, 'raw4': 11, 'raw6': 6, 'raw12': 5, 'resolved4': 11, 'resolved6': 6, 'resolved12': 5, 'exact_quadratic': 0}
+Q {'cpu': 608.1987909999999, 'selected': 30, 'fit_units': 9326786, 'fit_cpu': 3.230462, 'stale_train': 0, 'raw4': 34, 'raw6': 30, 'raw12': 30, 'resolved4': 34, 'resolved6': 30, 'resolved12': 30, 'exact_quadratic': 17}
+F {'cpu': 608.3863350000001, 'selected': 30, 'fit_units': 10820364, 'fit_cpu': 3.270064, 'stale_train': 30, 'raw4': 14, 'raw6': 6, 'raw12': 5, 'resolved4': 34, 'resolved6': 30, 'resolved12': 30, 'exact_quadratic': 17}
+Absolute binary64 step counts {0: 100, 1: 10, 2: 4, 3: 2, 4: 2, 5: 2, 7: 1, 9: 2, 17: 1, 78: 1}
+Standalone successful, count, median, max 30 0.03102 0.193157
+Standalone, one record per dataset, total, median, max 3.257892 0.017822499999999998 0.214032
+B Q {'same_expression': 36, 'quadratic_changed': 25}
+B F {'same_expression': 37, 'quadratic_changed': 25}
+Q F {'same_expression': 69}
+original {'identities': 17, 'wins': 0, 'losses': 0, 'zero_training': 1, 'objective_calls': 0, 'changes': 0, 'train_lower': 0, 'train_higher': 0, 'interpolation_lower': 0, 'interpolation_higher': 0, 'wider_lower': 0, 'wider_higher': 0}
+one {'identities': 13, 'wins': 3, 'losses': 7, 'zero_training': 1, 'objective_calls': 436, 'changes': 16, 'train_lower': 16, 'train_higher': 0, 'interpolation_lower': 5, 'interpolation_higher': 11, 'wider_lower': 4, 'wider_higher': 12}
+eight {'identities': 13, 'wins': 3, 'losses': 7, 'zero_training': 1, 'objective_calls': 1686, 'changes': 17, 'train_lower': 17, 'train_higher': 0, 'interpolation_lower': 6, 'interpolation_higher': 11, 'wider_lower': 5, 'wider_higher': 12}
+oracle {'identities': 30, 'wins': 13, 'losses': 0, 'zero_training': 1, 'objective_calls': 0, 'changes': 13, 'train_lower': 6, 'train_higher': 7, 'interpolation_lower': 12, 'interpolation_higher': 1, 'wider_lower': 11, 'wider_higher': 2}

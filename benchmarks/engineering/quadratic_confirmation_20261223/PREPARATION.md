@@ -29,7 +29,7 @@ The old generator constructed normal_distribution(0, 0) in noise-free modes. The
 
 ## Contract tests
 
-- Release driver compile: g++ -std=c++20 -O3 -DNDEBUG -ffp-contract=off -fno-fast-math -pthread, GCC 13.3.0 on AArch64 Jetson (skynet-jr, Linux 6.8.12-1021-tegra), 8 logical CPUs, schedutil.
+- Release driver compile: g++ -std=c++20 -O3 -DNDEBUG -ffp-contract=off -fno-fast-math -pthread, GCC 13.3.0 on an AArch64 Jetson development system (Linux 6.8 series), 8 logical CPUs, schedutil.
 - --contract: phase-stop search returns 48 final-refinement attempts; exact-fit skips refinement; genuine cancellation skips refinement.
 - --fixedcheck: Q/R preserve B raw/prepared population hashes, generation-zero and final RNG, fixed-work trace, work counts, candidate evaluations and generations on three archived cases; P preserves generation-zero RNG while changing exploration.
 - One archived Q arm passed the driver output/scoring path smoke test (48 fields, no missing identity).

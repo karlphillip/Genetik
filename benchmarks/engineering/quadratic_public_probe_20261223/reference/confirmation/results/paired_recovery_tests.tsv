@@ -1,0 +1,6 @@
+endpoint	arm_a	arm_b	success_a	success_b	wins_a	losses_a	ties	net_a_minus_b	exact_p_two_sided	stratified_bootstrap_95ci_net_low	stratified_bootstrap_95ci_net_high	holm_p_primary
+Q	B	70	1	69	0	51	69	3.38813178902e-21	59	79	6.77626357804e-21
+Q	R	70	14	56	0	64	56	2.77555756156e-17	46	66	2.77555756156e-17
+Q	P	70	1	69	0	51	69	3.38813178902e-21	NA	NA
+P	B	1	1	0	0	120	0	1	NA	NA
+R	B	14	1	13	0	107	13	0.000244140625	NA	NA

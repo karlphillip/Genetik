@@ -1,0 +1,10 @@
+case	status	work	depth	limit	prediction_at_2	target_at_2	training_normalized_sse
+depth	grammar_or_expression_limit	6138	-	-	-	-	-
+factor	success	11096	4	4	6	6	1.0834549247539949e-32
+zero	unstable_score	120	-	-	-	-	-
+spent	resource_limit	120	-	-	-	-	-
+aliased_cubic	success	7948	2	6	2	8	0
+weak_cubic	success	7948	2	6	2.0000001220055079	2.0000008	7.0841559058859672e-16
+arithmetic	grammar_or_expression_limit	6138	-	-	-	-	-
+small_constants	grammar_or_expression_limit	0	-	-	-	-	-
+mae	invalid_input	0	-	-	-	-	-

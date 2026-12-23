@@ -1,0 +1,4 @@
+schedule_rows 1120 unique_dataset/search_pairs 280 old_pairs 70
+split_seed_ids_new 1120 prior_overlap 0
+arm positions balanced 20/workload/position
+fresh unique pairs, all four split/search identifiers disjoint from all prior screen cases

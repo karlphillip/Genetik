@@ -1,0 +1,32 @@
+seconds 2462.493173
+B joint [24, 7, 7] exact 1 nodes 23.0
+P joint [55, 28, 21] exact 1 nodes 29.0
+Q joint [44, 30, 30] exact 20 nodes 21.0
+R joint [25, 9, 9] exact 4 nodes 23.0
+exp_product3 1e-4 B and Q [0, 0] Q/B interp wider nodes [1.0, 1.0, 1.0]
+feynman5 1e-4 B and Q [2, 2] Q/B interp wider nodes [1.0327254031380593, 1.077591375884271, 1.0]
+lograd2 1e-4 B and Q [4, 4] Q/B interp wider nodes [1.0, 1.0, 1.0]
+nested3 1e-4 B and Q [0, 0] Q/B interp wider nodes [1.0, 1.0, 1.0]
+outclass3 1e-4 B and Q [3, 3] Q/B interp wider nodes [1.0, 1.0, 1.0]
+poly2 1e-4 B and Q [2, 5] Q/B interp wider nodes [4.508478523544569e-09, 1.884964586958678e-09, 1.05]
+poly3_correlated 1e-4 B and Q [2, 5] Q/B interp wider nodes [7.580309190718152e-09, 3.208525035664549e-09, 0.6190476190476191]
+poly3_cubic 1e-4 B and Q [2, 2] Q/B interp wider nodes [1.0, 1.0, 1.0]
+poly3_sparse 1e-4 B and Q [3, 5] Q/B interp wider nodes [1.247916580544861e-07, 3.060989869152741e-08, 0.625]
+poly5_interactions 1e-4 B and Q [0, 5] Q/B interp wider nodes [8.007969777795391e-11, 3.0674882468501764e-11, 1.3478260869565217]
+poly5_sparse 1e-4 B and Q [2, 5] Q/B interp wider nodes [5.739182296503806e-10, 2.714052674603893e-10, 0.84]
+rational3 1e-4 B and Q [3, 3] Q/B interp wider nodes [1.0, 1.0, 1.0]
+sparsepoly8 1e-4 B and Q [1, 5] Q/B interp wider nodes [1.9392889674344148e-10, 6.649780087026756e-11, 0.625]
+trig3 1e-4 B and Q [0, 0] Q/B interp wider nodes [1.0, 1.0, 1.0]
+Q accepted 29 replaced exact 0
+interpolation worse than own incumbent 0
+wider worse than own incumbent 0
+R accepted 3 replaced exact 0
+interpolation worse than own incumbent 0
+wider worse than own incumbent 0
+unit exponent 0 eligible 30 selected 29 wider worse 0
+eligible public search CPU 257.963459
+total Q CPU 616.717426
+unit exponent -20 eligible 70 selected 60 wider worse 7
+direct exact 17 joint [61, 30]
+refit exact 20 joint [61, 30]
+refit exact gains and losses 4 1

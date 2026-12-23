@@ -1,0 +1,4 @@
+response_and_prediction_scale_power_of_two	Q_rows_with_baseline_and_refit	threshold_selected_refits	selected_refits_worse_on_wider	interpretation
+0	280	113	0	fixed recorded predictions; no retraining
+-10	280	134	5	fixed recorded predictions; no retraining
+-20	280	248	36	fixed recorded predictions; no retraining

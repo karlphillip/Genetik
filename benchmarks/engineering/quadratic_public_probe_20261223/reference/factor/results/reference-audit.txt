@@ -1,0 +1,20 @@
+total CPU 9823.235901
+B joint [112, 47, 32] primary exact 1 supplemental only [('poly2', '1129033272')] median nodes 24.0
+P joint [213, 109, 86] primary exact 1 supplemental only [('poly2', '1129033272')] median nodes 29.0
+Q joint [171, 123, 118] primary exact 70 supplemental only [('poly2', '1129033272')] median nodes 23.0
+R joint [114, 51, 39] primary exact 14 supplemental only [('poly2', '1129033272')] median nodes 24.0
+Q vs B 69 0 net 69
+Q vs R 56 0 net 56
+Holm vs B 6.776263578034403e-21
+Holm vs R 2.7755575615628914e-17
+guardrails passed on recorded fields
+scaled by training variance 115 Counter({'poly2': 20, 'poly3_correlated': 20, 'poly5_interactions': 20, 'poly3_sparse': 19, 'sparsepoly8': 18, 'poly5_sparse': 18})
+public CPU on eligible inputs 1004.448683
+Q total CPU 2461.684718
+all Q post-search CPU 12.955907999999974
+rescale fixed errors 0 accepted 113 worse wider 0
+rescale fixed errors -10 accepted 134 worse wider 5
+rescale fixed errors -20 accepted 248 worse wider 36
+factor enabled 0 Counter({'support': 115, 'three-way strict': 115, 'exact': 71})
+factor enabled 1 Counter({'support': 120, 'three-way strict': 120, 'exact': 72})
+changed [('poly3_sparse', '1128171977'), ('poly5_sparse', '1194572057'), ('sparsepoly8', '1376925953'), ('sparsepoly8', '1311999755'), ('poly5_sparse', '1365081779')]

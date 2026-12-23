@@ -1,0 +1,6 @@
+control	status	work	nodes	depth	train_mse	disjoint_test_mse	abs_error_at_2	expression
+repeated_sites_cubic_alias	success	7948	3	2	0	19.7578125	6	(1.0 * x0)
+small_cubic_perturbation	success	7948	3	2	2.4010727428381988e-16	2.6009524944640681e-13	6.7799449210426133e-07	(1.000000061002754 * x0)
+correlated_predictors	ill_conditioned	31088	0	0	inf	inf	inf	
+out_of_basis_sine_interaction	numerical_fit_failure	108831	0	0	inf	inf	inf	
+independent_noise	numerical_fit_failure	108831	0	0	inf	inf	inf	

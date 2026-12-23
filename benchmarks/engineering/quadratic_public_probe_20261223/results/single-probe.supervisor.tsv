@@ -1,0 +1,2 @@
+workload_index	workload	replicate	arm	dataset_seed	search_seed	return_code	signal	child_process_cpu_seconds	parent_elapsed_seconds	wall_timeout	stderr
+0	poly2	0	B	30300001	40400001	0	0	8.828736000	8.846718525	0	

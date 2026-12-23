@@ -1,0 +1,6 @@
+verified schedule and run identities: 1120/1120; pairs 280; arm rows 280 each
+execution failures: 0; loss ceiling violations: 0; combined-work violations: 0
+Q accepted training-selected refits: 113
+CPU seconds total/min/median/max: 9823.235901 1.195564 8.882859 9.808659
+supervisor elapsed total/max: 11680.880815146 12.387716224
+process-CPU cap violations: 0

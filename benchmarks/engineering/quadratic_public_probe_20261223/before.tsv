@@ -1,0 +1,10 @@
+case	status	work	depth	limit	prediction_at_2	target_at_2	training_normalized_sse
+depth	exception expression depth limit exceeded	-	-	-	-	-	-
+factor	success	11096	4	7	6	6	1.0834549247539949e-32
+zero	unstable_score	0	-	-	-	-	-
+spent	resource_limit	0	-	-	-	-	-
+aliased_cubic	success	7948	2	6	2	8	0
+weak_cubic	success	7948	2	6	2.0000001220055079	2.0000008	7.0841559058859672e-16
+arithmetic	exception expression arithmetic work limit exceeded	-	-	-	-	-	-
+small_constants	exception expression constant is non-finite or outside its bound	-	-	-	-	-	-
+mae	success	8434	3	6	4	4	0

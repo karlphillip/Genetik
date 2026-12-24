@@ -80,6 +80,7 @@ and the required strict floating-point options. Newer C++ standards are allowed.
 ## Optional capabilities
 
 - [Bounded two-variable rational fitting](docs/CONSTRUCTIVE_MULTIVARIATE_RATIONAL_REGRESSION.md): optional degree-two QR reconstruction, explicit domain certification, and known near-pole limitations.
+- [Explicit quadratic polynomial fitting](docs/QUADRATIC_POLYNOMIAL_REGRESSION.md): an opt-in bounded degree-at-most-two fitter for callers that request the model family directly; ordinary symbolic search is unchanged.
 - [Exact finite specification quickstart](examples/quickstarts/discrete_specification.cpp):
   validate a closed integer expression against immutable exact observations and
   report work. See [finite-domain validation limits](docs/DISCRETE_SPECIFICATION_VALIDATION.md);

@@ -1,5 +1,14 @@
 # Current phased development plan
 
+## Optional explicit quadratic fitting
+
+An explicit header-only degree-at-most-two fitter is available for applications
+that already know the requested family. It remains separate from automatic
+family recognition and the ordinary evolutionary driver. Its bounded QR,
+residual gate, typed declines, and data-scope limitations are documented in
+`QUADRATIC_POLYNOMIAL_REGRESSION.md`; no general search advantage or exact
+identity guarantee is claimed.
+
 The corrected rational denominator proposal screen found 2 better, 1 tied,
 and 5 worse proposal-arm winners across eight paired comparisons, with zero
 recoveries in both arms. The historical pinned post-run verification, scoring,

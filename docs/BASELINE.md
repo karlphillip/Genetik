@@ -1,5 +1,16 @@
 # Baseline and first hardening milestone
 
+## Explicit quadratic polynomial fitting
+
+`QuadraticPolynomialRegression.hpp` adds a separately invoked, header-only
+degree-at-most-two fitter for callers who explicitly request that family. It
+does not dispatch from `symbolicRegression()` and does not alter evolutionary,
+initialization, fitting, checkpoint, or default behavior. The fitter uses two
+bounded Householder solves, deterministic training-only support selection,
+typed abstention reasons, and the ordinary checked problem scorer. See
+`QUADRATIC_POLYNOMIAL_REGRESSION.md` for limits and the audit's dataset-scope
+correction.
+
 ## Rational denominator mutation experiment (2026-12)
 
 The rational denominator proposal `u / (1 + c*v)` was tested in research

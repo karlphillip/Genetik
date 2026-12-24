@@ -1,0 +1,10 @@
+measure	family	value
+component0_source_proposals	exp_product3	102
+component1_source_proposals	exp_product3	187
+guided_pair_independent_source_batches	exp_product3	4
+only_separate_source_offspring	exp_product3	34
+random_pair_independent_source_batches	exp_product3	3
+same_source_offspring_both	exp_product3	6
+component0_source_proposals	log_radical	1140
+component1_source_proposals	log_radical	461
+same_source_offspring_both	log_radical	40

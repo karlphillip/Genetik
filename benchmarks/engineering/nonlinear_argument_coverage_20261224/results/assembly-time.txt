@@ -1,0 +1,2 @@
+SCREEN	cpu_s=13.559578	elapsed_s=13.5994885	completed_batches=80	capped=0	refinement_attempts=5691
+DONE

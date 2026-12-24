@@ -1,0 +1,39 @@
+stage	family	component0_batches	component1_batches	both_batches	denominator
+offspring	log_radical	0	2	0	40
+generated	log_radical	40	40	40	40
+training_valid	log_radical	40	40	40	40
+single_fit_legal	log_radical	40	40	40	40
+shortlist	log_radical	30	1	1	40
+guided_selected_pair	log_radical	0	0	0	40
+guided_valid_pair	log_radical	0	0	0	40
+random_selected_pair	log_radical	0	0	0	40
+random_valid_pair	log_radical	0	0	0	40
+offspring	exp_product3	0	1	0	40
+generated	exp_product3	15	40	15	40
+training_valid	exp_product3	15	40	15	40
+single_fit_legal	exp_product3	15	40	15	40
+shortlist	exp_product3	15	40	15	40
+guided_selected_pair	exp_product3	0	0	7	40
+guided_valid_pair	exp_product3	0	0	7	40
+random_selected_pair	exp_product3	0	0	6	40
+random_valid_pair	exp_product3	0	0	6	40
+PROVENANCE
+measure	family	value
+component0_source_proposals	exp_product3	102
+component1_source_proposals	exp_product3	187
+guided_pair_independent_source_batches	exp_product3	4
+only_separate_source_offspring	exp_product3	34
+random_pair_independent_source_batches	exp_product3	3
+same_source_offspring_both	exp_product3	6
+component0_source_proposals	log_radical	1140
+component1_source_proposals	log_radical	461
+same_source_offspring_both	log_radical	40
+final rows: 12
+SUMMARY log_radical B n 2 train/interp/extrap [(0.0007478297895332944, 0.0029625929509921782, 0.0017379004234147255), (0.005472506805582622, 0.0031830231097992666, 0.03891432689147932)]
+SUMMARY log_radical guided n 2 train/interp/extrap [(3.3171134084389606e-05, 0.0002699843398702558, 0.00044393836225740317), (0.00013033161841270158, 3.9311232309002984e-05, 0.00023410715468764277)]
+SUMMARY log_radical random n 2 train/interp/extrap [(3.402883985444851e-05, 0.0004305505925764035, 0.0003864340614864744), (0.0001363851936445963, 4.567587948131471e-05, 0.00027547173045727394)]
+SUMMARY exp_product3 B n 2 train/interp/extrap [(0.004674280842799268, 0.002302681706163551, 0.0064142827121579085), (0.005636582628396423, 0.00747950998832368, 0.08910234016779768)]
+SUMMARY exp_product3 guided n 2 train/interp/extrap [(1.1703985131412365e-07, 6.974266104647145e-08, 6.612200559377622e-07), (7.457703311409728e-06, 4.309987028731007e-06, 0.006208381856840543)]
+SUMMARY exp_product3 random n 2 train/interp/extrap [(2.587231144042288e-07, 1.5451351828202642e-07, 1.462369174903239e-06), (7.457703311409728e-06, 4.309987028731007e-06, 0.006208381856840543)]
+screen SCREEN	cpu_s=13.559578	elapsed_s=13.5994885	completed_batches=80	capped=0	refinement_attempts=5691
+DONE

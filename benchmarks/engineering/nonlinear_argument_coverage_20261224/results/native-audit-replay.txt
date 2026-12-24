@@ -1,0 +1,26 @@
+native_parsed_stage_expressions	15541
+exp_product3	raw_initial	12	0,0	0	0
+feynman5	raw_initial	12	0	0	0
+log_radical	raw_initial	12	12,12	12	0
+nested3	raw_initial	12	0,6	0	0
+trig_interaction	raw_initial	12	0	0	0
+exp_product3	generation_zero_prepared	12	0,0	0	0
+feynman5	generation_zero_prepared	12	0	0	0
+log_radical	generation_zero_prepared	12	12,12	12	0
+nested3	generation_zero_prepared	12	0,6	0	0
+trig_interaction	generation_zero_prepared	12	0	0	0
+exp_product3	generation_zero_best	12	0,0	0	0
+feynman5	generation_zero_best	12	0	0	0
+log_radical	generation_zero_best	12	0,0	0	0
+nested3	generation_zero_best	12	0,0	0	0
+trig_interaction	generation_zero_best	12	0	0	0
+exp_product3	evolution_best	12	0,0	0	0
+feynman5	evolution_best	12	0	0	0
+log_radical	evolution_best	12	0,6	0	0
+nested3	evolution_best	12	3,6	0	0
+trig_interaction	evolution_best	12	0	0	0
+exp_product3	final_returned	12	0,0	0	0
+feynman5	final_returned	12	0	0	0
+log_radical	final_returned	12	0,6	0	0
+nested3	final_returned	12	5,6	0	0
+trig_interaction	final_returned	12	0	0	0

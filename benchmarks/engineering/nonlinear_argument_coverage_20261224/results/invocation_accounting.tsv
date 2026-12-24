@@ -1,0 +1,21 @@
+call	workload	dataset_seed	arm	outcome	process_cpu_s	elapsed_s	evidence
+1	trig_interaction	2026125101	control	completed_and_saved	0.6266	0.6290	trig_interaction-2026125101-control.txt; rounded outer child usage
+2	trig_interaction	2026125101	trace	completed_and_saved	0.6300	0.6323	trig_interaction-2026125101-trace.txt; rounded outer child usage; full RNG and published stages match
+3	trig_interaction	2026125101	control	completed_output_discarded		not individually retained	failed pair runner; same fixed-work duplicate control
+4	trig_interaction	2026125101	trace	observer_abort_generation_zero		not individually retained	failed pair runner; invalid-member score read; no evolutionary generation
+5	trig_interaction	2026125102	trace	completed_and_saved			trig_interaction-2026125102-trace.txt; timing in pair_summary.json
+6	trig_interaction	2026125102	control	completed_and_saved			trig_interaction-2026125102-control.txt; timing in pair_summary.json
+7	nested3	2026126101	control	completed_and_saved			nested3-2026126101-control.txt; timing in pair_summary.json
+8	nested3	2026126101	trace	completed_and_saved			nested3-2026126101-trace.txt; timing in pair_summary.json
+9	nested3	2026126102	trace	completed_and_saved			nested3-2026126102-trace.txt; timing in pair_summary.json
+10	nested3	2026126102	control	completed_and_saved			nested3-2026126102-control.txt; timing in pair_summary.json
+11	log_radical	2026127101	control	completed_and_saved			log_radical-2026127101-control.txt; timing in pair_summary.json
+12	log_radical	2026127101	trace	completed_and_saved			log_radical-2026127101-trace.txt; timing in pair_summary.json
+13	log_radical	2026127102	trace	completed_and_saved			log_radical-2026127102-trace.txt; timing in pair_summary.json
+14	log_radical	2026127102	control	completed_and_saved			log_radical-2026127102-control.txt; timing in pair_summary.json
+15	exp_product3	2026128101	control	completed_and_saved			exp_product3-2026128101-control.txt; timing in pair_summary.json
+16	exp_product3	2026128101	trace	completed_and_saved			exp_product3-2026128101-trace.txt; timing in pair_summary.json
+17	exp_product3	2026128102	trace	completed_and_saved			exp_product3-2026128102-trace.txt; timing in pair_summary.json
+18	exp_product3	2026128102	control	completed_and_saved			exp_product3-2026128102-control.txt; timing in pair_summary.json
+19	feynman5	2026129101	control	completed_and_saved			feynman5-2026129101-control.txt; timing in pair_summary.json
+20	feynman5	2026129101	trace	completed_and_saved			feynman5-2026129101-trace.txt; timing in pair_summary.json

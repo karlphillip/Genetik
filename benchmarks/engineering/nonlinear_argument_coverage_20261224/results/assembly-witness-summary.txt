@@ -1,0 +1,13 @@
+Counter({'disproved': 12})
+log_radical/2026127101/guided/selected disproved ['0x1.53ba2086ed53cp-3', '0x1.ca63fd9730ca6p-1'] -
+log_radical/2026127101/random/selected disproved ['0x1.53ba2086ed53cp-3', '0x1.ca63fd9730ca6p-1'] -
+log_radical/2026127101/B/selected disproved ['0x1.53ba2086ed53cp-3', '0x1.ca63fd9730ca6p-1'] -
+log_radical/2026127102/guided/selected disproved ['0x1.53ba2086ed53cp-3', '0x1.ca63fd9730ca6p-1'] -
+log_radical/2026127102/random/selected disproved ['0x1.53ba2086ed53cp-3', '0x1.ca63fd9730ca6p-1'] -
+log_radical/2026127102/B/selected disproved ['0x1.53ba2086ed53cp-3', '0x1.ca63fd9730ca6p-1'] -
+exp_product3/2026128101/guided/selected disproved ['-0x1.4545454545454p+0', '-0x1.b1b1b1b1b1b1bp-2', '0x1.b1b1b1b1b1b1bp-2'] -
+exp_product3/2026128101/random/selected disproved ['-0x1.4545454545454p+0', '-0x1.b1b1b1b1b1b1bp-2', '0x1.b1b1b1b1b1b1bp-2'] -
+exp_product3/2026128101/B/selected disproved ['-0x1.4545454545454p+0', '-0x1.b1b1b1b1b1b1bp-2', '0x1.b1b1b1b1b1b1bp-2'] -
+exp_product3/2026128102/guided/selected disproved ['-0x1.4545454545454p+0', '-0x1.b1b1b1b1b1b1bp-2', '0x1.b1b1b1b1b1b1bp-2'] -
+exp_product3/2026128102/random/selected disproved ['-0x1.4545454545454p+0', '-0x1.b1b1b1b1b1b1bp-2', '0x1.b1b1b1b1b1b1bp-2'] -
+exp_product3/2026128102/B/selected disproved ['-0x1.4545454545454p+0', '-0x1.b1b1b1b1b1b1bp-2', '0x1.b1b1b1b1b1b1bp-2'] -

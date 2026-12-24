@@ -1,0 +1,198 @@
+{
+  "pairs": [
+    {
+      "workload": "trig_interaction",
+      "dataset_seed": 2026125101,
+      "generation_limit": 20,
+      "fixed_work_equivalent": true,
+      "rng_equal": true,
+      "published_stage_equal": true,
+      "proposals": 920,
+      "committed_generations": 20,
+      "not_committed_generations": 0,
+      "control": {
+        "cpu_s": 0.6266,
+        "elapsed_s": 0.629,
+        "measurement_note": "rounded parent-process RUSAGE_CHILDREN measurement from initial paired check"
+      },
+      "trace": {
+        "cpu_s": 0.63,
+        "elapsed_s": 0.6323,
+        "measurement_note": "rounded parent-process RUSAGE_CHILDREN measurement from initial paired check"
+      }
+    },
+    {
+      "workload": "trig_interaction",
+      "dataset_seed": 2026125102,
+      "generation_limit": 20,
+      "fixed_work_equivalent": true,
+      "rng_equal": true,
+      "published_stage_equal": true,
+      "proposals": 920,
+      "committed_generations": 20,
+      "not_committed_generations": 0,
+      "control": {
+        "cpu_s": 0.17539499999999997,
+        "elapsed_s": 0.17904509883373976,
+        "run": "RUN\ttrig_interaction\tB\t10\t2026125102\t0.81819146110783691*x0 + 0.82645153018794004*sin(0.34438550789532474*x0*x1) - 0.5622983432857307*x1\t1:c;0:x0;4:;1:c;1:c;0:x0;4:;0:x1;4:;7:;4:;2:;1:c;0:x1;4:;3:;\tdisabled\t\t0\t0\t0\t0.14574300000000001\t0.14867946200000001\t6861\t1008\t20\t907\t0.001104142952945177\t0.0010093415614597905\t0.028231694901370549\t0.008393153537102481\t0.087104218843724004\t11\t5\tgeneration_limit\t1:c;0:x1;3:;0:x0;2:;1:c;4:;0:x0;1:c;4:;2:;\t(((((-0.0078417211771011353) - x1) + x0) * 0.55985239148139954) + (x0 * 0.26655814051628113))"
+      },
+      "trace": {
+        "cpu_s": 0.182118,
+        "elapsed_s": 0.18521057395264506,
+        "run": "RUN\ttrig_interaction\tB\t10\t2026125102\t0.81819146110783691*x0 + 0.82645153018794004*sin(0.34438550789532474*x0*x1) - 0.5622983432857307*x1\t1:c;0:x0;4:;1:c;1:c;0:x0;4:;0:x1;4:;7:;4:;2:;1:c;0:x1;4:;3:;\tdisabled\t\t0\t0\t0\t0.150642\t0.151180552\t6861\t1008\t20\t907\t0.001104142952945177\t0.0010093415614597905\t0.028231694901370549\t0.008393153537102481\t0.087104218843724004\t11\t5\tgeneration_limit\t1:c;0:x1;3:;0:x0;2:;1:c;4:;0:x0;1:c;4:;2:;\t(((((-0.0078417211771011353) - x1) + x0) * 0.55985239148139954) + (x0 * 0.26655814051628113))"
+      }
+    },
+    {
+      "workload": "nested3",
+      "dataset_seed": 2026126101,
+      "generation_limit": 20,
+      "fixed_work_equivalent": true,
+      "rng_equal": true,
+      "published_stage_equal": true,
+      "proposals": 920,
+      "committed_generations": 20,
+      "not_committed_generations": 0,
+      "control": {
+        "cpu_s": 0.854146,
+        "elapsed_s": 0.8578135590068996,
+        "run": "RUN\tnested3\tB\t10\t2026126101\t0.56133791410437828*sin(0.62188277653605428*x0*x1 + 0.50267108651421566*x2) + 0.37453428646563586*cos(x0 + x2)\t1:c;1:c;0:x0;4:;0:x1;4:;1:c;0:x2;4:;2:;7:;4:;1:c;0:x0;0:x2;2:;8:;4:;2:;\tdisabled\t\t0\t0\t0\t0.81828100000000004\t0.821410258\t17594\t1008\t20\t1200\t0.002567631406502196\t0.0040682434925744795\t0.10377356160012771\t0.039551851654932017\t0.59381162228961848\t19\t8\tgeneration_limit\t0:x2;9:;7:;1:c;9:;7:;7:;1:c;4:;4:;7:;0:x2;9:;7:;1:c;1:c;5:;4:;4:;\t(sin((sin(exp(x2)) * (sin(sin(exp(0.029296875))) * 1.58251953125))) * (sin(exp(x2)) * ((-0.25) / (-0.50732421875))))"
+      },
+      "trace": {
+        "cpu_s": 0.8419529999999998,
+        "elapsed_s": 0.8444498446770012,
+        "run": "RUN\tnested3\tB\t10\t2026126101\t0.56133791410437828*sin(0.62188277653605428*x0*x1 + 0.50267108651421566*x2) + 0.37453428646563586*cos(x0 + x2)\t1:c;1:c;0:x0;4:;0:x1;4:;1:c;0:x2;4:;2:;7:;4:;1:c;0:x0;0:x2;2:;8:;4:;2:;\tdisabled\t\t0\t0\t0\t0.80656700000000003\t0.80799700699999999\t17594\t1008\t20\t1200\t0.002567631406502196\t0.0040682434925744795\t0.10377356160012771\t0.039551851654932017\t0.59381162228961848\t19\t8\tgeneration_limit\t0:x2;9:;7:;1:c;9:;7:;7:;1:c;4:;4:;7:;0:x2;9:;7:;1:c;1:c;5:;4:;4:;\t(sin((sin(exp(x2)) * (sin(sin(exp(0.029296875))) * 1.58251953125))) * (sin(exp(x2)) * ((-0.25) / (-0.50732421875))))"
+      }
+    },
+    {
+      "workload": "nested3",
+      "dataset_seed": 2026126102,
+      "generation_limit": 20,
+      "fixed_work_equivalent": true,
+      "rng_equal": true,
+      "published_stage_equal": true,
+      "proposals": 920,
+      "committed_generations": 20,
+      "not_committed_generations": 0,
+      "control": {
+        "cpu_s": 0.74708,
+        "elapsed_s": 0.7493996131233871,
+        "run": "RUN\tnested3\tB\t10\t2026126102\t0.70973124311739777*sin(0.60560407658940729*x0*x1 + 0.3684492442973058*x2) + 0.84847590311765009*cos(x0 + x2)\t1:c;1:c;0:x0;4:;0:x1;4:;1:c;0:x2;4:;2:;7:;4:;1:c;0:x0;0:x2;2:;8:;4:;2:;\tdisabled\t\t0\t0\t0\t0.71239699999999995\t0.71384868700000004\t13561\t1008\t20\t1114\t0.0065432103360676752\t0.039859322383513432\t0.090220972885678929\t0.062662527782248428\t1.5671497977841713\t19\t6\tgeneration_limit\t1:c;7:;7:;9:;7:;1:c;1:c;1:c;2:;1:c;0:x2;4:;2:;4:;0:x0;8:;7:;2:;2:;\t(sin(exp(sin(sin(0.8893924206495285)))) + (((-1.0) * ((1.0 + (-0.0625)) + ((-0.3025895357131958) * x2))) + sin(cos(x0))))"
+      },
+      "trace": {
+        "cpu_s": 0.752479,
+        "elapsed_s": 0.7551052370108664,
+        "run": "RUN\tnested3\tB\t10\t2026126102\t0.70973124311739777*sin(0.60560407658940729*x0*x1 + 0.3684492442973058*x2) + 0.84847590311765009*cos(x0 + x2)\t1:c;1:c;0:x0;4:;0:x1;4:;1:c;0:x2;4:;2:;7:;4:;1:c;0:x0;0:x2;2:;8:;4:;2:;\tdisabled\t\t0\t0\t0\t0.71762499999999996\t0.71912732300000004\t13561\t1008\t20\t1114\t0.0065432103360676752\t0.039859322383513432\t0.090220972885678929\t0.062662527782248428\t1.5671497977841713\t19\t6\tgeneration_limit\t1:c;7:;7:;9:;7:;1:c;1:c;1:c;2:;1:c;0:x2;4:;2:;4:;0:x0;8:;7:;2:;2:;\t(sin(exp(sin(sin(0.8893924206495285)))) + (((-1.0) * ((1.0 + (-0.0625)) + ((-0.3025895357131958) * x2))) + sin(cos(x0))))"
+      }
+    },
+    {
+      "workload": "log_radical",
+      "dataset_seed": 2026127101,
+      "generation_limit": 20,
+      "fixed_work_equivalent": true,
+      "rng_equal": true,
+      "published_stage_equal": true,
+      "proposals": 920,
+      "committed_generations": 20,
+      "not_committed_generations": 0,
+      "control": {
+        "cpu_s": 0.6664709999999996,
+        "elapsed_s": 0.6683337530121207,
+        "run": "RUN\tlog_radical\tB\t10\t2026127101\t0.85090124873933615*log(x0 + 1.1) + 0.87608699986930061*sqrt(x1 + 1.2) + 0.38287744147072744\t1:c;0:x0;1:c;2:;6:;4:;1:c;0:x1;1:c;2:;10:;4:;2:;1:c;2:;\tdisabled\t\t0\t0\t0\t0.63473599999999997\t0.635948862\t17983\t1008\t20\t1200\t0.00074782978953329452\t0.0029625929509921782\t0.0017379004234147255\t0.0024253486206648931\t0.36522994013789861\t10\t6\tgeneration_limit\t0:x1;1:c;2:;0:x0;2:;1:c;3:;10:;1:c;2:;\t(sqrt((((x1 + 1.162109375) + x0) - 1.2333984375)) + 0.9267578125)"
+      },
+      "trace": {
+        "cpu_s": 0.6691319999999998,
+        "elapsed_s": 0.6713122962974012,
+        "run": "RUN\tlog_radical\tB\t10\t2026127101\t0.85090124873933615*log(x0 + 1.1) + 0.87608699986930061*sqrt(x1 + 1.2) + 0.38287744147072744\t1:c;0:x0;1:c;2:;6:;4:;1:c;0:x1;1:c;2:;10:;4:;2:;1:c;2:;\tdisabled\t\t0\t0\t0\t0.63670300000000002\t0.63796110800000005\t17983\t1008\t20\t1200\t0.00074782978953329452\t0.0029625929509921782\t0.0017379004234147255\t0.0024253486206648931\t0.36522994013789861\t10\t6\tgeneration_limit\t0:x1;1:c;2:;0:x0;2:;1:c;3:;10:;1:c;2:;\t(sqrt((((x1 + 1.162109375) + x0) - 1.2333984375)) + 0.9267578125)"
+      }
+    },
+    {
+      "workload": "log_radical",
+      "dataset_seed": 2026127102,
+      "generation_limit": 20,
+      "fixed_work_equivalent": true,
+      "rng_equal": true,
+      "published_stage_equal": true,
+      "proposals": 920,
+      "committed_generations": 20,
+      "not_committed_generations": 0,
+      "control": {
+        "cpu_s": 1.4967739999999994,
+        "elapsed_s": 1.5001104660332203,
+        "run": "RUN\tlog_radical\tB\t10\t2026127102\t0.88691624356710874*log(x0 + 1.1) + 0.4885568031802176*sqrt(x1 + 1.2) + 0.44147362792237066\t1:c;0:x0;1:c;2:;6:;4:;1:c;0:x1;1:c;2:;10:;4:;2:;1:c;2:;\tdisabled\t\t0\t0\t0\t1.45455\t1.4570762370000001\t27162\t1008\t20\t1200\t0.0054725068055826217\t0.0031830231097992666\t0.03891432689147932\t0.15846905949776191\t0.27170157575143861\t16\t5\tgeneration_limit\t1:c;9:;1:c;6:;2:;0:x0;8:;8:;3:;1:c;8:;0:x0;1:c;5:;3:;4:;\t(((exp(0.751953125) + log(1.003173828125)) - cos(cos(x0))) * (cos(0.794189453125) - (x0 / (-1.391845703125))))"
+      },
+      "trace": {
+        "cpu_s": 1.5037540000000003,
+        "elapsed_s": 1.509550842922181,
+        "run": "RUN\tlog_radical\tB\t10\t2026127102\t0.88691624356710874*log(x0 + 1.1) + 0.4885568031802176*sqrt(x1 + 1.2) + 0.44147362792237066\t1:c;0:x0;1:c;2:;6:;4:;1:c;0:x1;1:c;2:;10:;4:;2:;1:c;2:;\tdisabled\t\t0\t0\t0\t1.459622\t1.462427674\t27162\t1008\t20\t1200\t0.0054725068055826217\t0.0031830231097992666\t0.03891432689147932\t0.15846905949776191\t0.27170157575143861\t16\t5\tgeneration_limit\t1:c;9:;1:c;6:;2:;0:x0;8:;8:;3:;1:c;8:;0:x0;1:c;5:;3:;4:;\t(((exp(0.751953125) + log(1.003173828125)) - cos(cos(x0))) * (cos(0.794189453125) - (x0 / (-1.391845703125))))"
+      }
+    },
+    {
+      "workload": "exp_product3",
+      "dataset_seed": 2026128101,
+      "generation_limit": 20,
+      "fixed_work_equivalent": true,
+      "rng_equal": true,
+      "published_stage_equal": true,
+      "proposals": 920,
+      "committed_generations": 20,
+      "not_committed_generations": 0,
+      "control": {
+        "cpu_s": 0.7178050000000012,
+        "elapsed_s": 0.7196948933415115,
+        "run": "RUN\texp_product3\tB\t10\t2026128101\t0.83724330404553293*exp(0.40013097550866011*x0*x1) + 0.30206856827581846*sin(0.49888720707579404*x2)\t1:c;1:c;0:x0;4:;0:x1;4:;9:;4:;1:c;1:c;0:x2;4:;7:;4:;2:;\tdisabled\t\t0\t0\t0\t0.68608599999999997\t0.687331794\t16604\t1008\t20\t558\t0.0046742808427992664\t0.0023026817061635508\t0.0064142827121579085\t0.018745637822518833\t0.42139036789409057\t10\t4\tgeneration_limit\t1:c;9:;7:;0:x0;0:x1;4:;1:c;8:;4:;3:;\t(sin(exp(0.00023953616619110107)) - ((x0 * x1) * cos(1.9343007653951645)))"
+      },
+      "trace": {
+        "cpu_s": 0.7216100000000004,
+        "elapsed_s": 0.7244312432594597,
+        "run": "RUN\texp_product3\tB\t10\t2026128101\t0.83724330404553293*exp(0.40013097550866011*x0*x1) + 0.30206856827581846*sin(0.49888720707579404*x2)\t1:c;1:c;0:x0;4:;0:x1;4:;9:;4:;1:c;1:c;0:x2;4:;7:;4:;2:;\tdisabled\t\t0\t0\t0\t0.68914600000000004\t0.69061482600000001\t16604\t1008\t20\t558\t0.0046742808427992664\t0.0023026817061635508\t0.0064142827121579085\t0.018745637822518833\t0.42139036789409057\t10\t4\tgeneration_limit\t1:c;9:;7:;0:x0;0:x1;4:;1:c;8:;4:;3:;\t(sin(exp(0.00023953616619110107)) - ((x0 * x1) * cos(1.9343007653951645)))"
+      }
+    },
+    {
+      "workload": "exp_product3",
+      "dataset_seed": 2026128102,
+      "generation_limit": 20,
+      "fixed_work_equivalent": true,
+      "rng_equal": true,
+      "published_stage_equal": true,
+      "proposals": 920,
+      "committed_generations": 20,
+      "not_committed_generations": 0,
+      "control": {
+        "cpu_s": 0.1160320000000008,
+        "elapsed_s": 0.11703625461086631,
+        "run": "RUN\texp_product3\tB\t10\t2026128102\t0.81222386484666864*exp(0.40678935712598396*x0*x1) + 0.30524355571293371*sin(0.78323549921371838*x2)\t1:c;1:c;0:x0;4:;0:x1;4:;9:;4:;1:c;1:c;0:x2;4:;7:;4:;2:;\tdisabled\t\t0\t0\t0\t0.088145000000000001\t0.088419145000000005\t7702\t1008\t20\t362\t0.0056365826283964219\t0.0074795099883236803\t0.089102340167797681\t0.032331759719839412\t1.1426830386274847\t7\t3\tgeneration_limit\t1:c;0:x0;4:;1:c;1:c;3:;3:;\t((0.02863466739654541 * x0) - ((-1.8122297078371048) - (-1.0)))"
+      },
+      "trace": {
+        "cpu_s": 0.12228999999999993,
+        "elapsed_s": 0.12339946487918496,
+        "run": "RUN\texp_product3\tB\t10\t2026128102\t0.81222386484666864*exp(0.40678935712598396*x0*x1) + 0.30524355571293371*sin(0.78323549921371838*x2)\t1:c;1:c;0:x0;4:;0:x1;4:;9:;4:;1:c;1:c;0:x2;4:;7:;4:;2:;\tdisabled\t\t0\t0\t0\t0.093807000000000001\t0.094057693999999997\t7702\t1008\t20\t362\t0.0056365826283964219\t0.0074795099883236803\t0.089102340167797681\t0.032331759719839412\t1.1426830386274847\t7\t3\tgeneration_limit\t1:c;0:x0;4:;1:c;1:c;3:;3:;\t((0.02863466739654541 * x0) - ((-1.8122297078371048) - (-1.0)))"
+      }
+    },
+    {
+      "workload": "feynman5",
+      "dataset_seed": 2026129101,
+      "generation_limit": 20,
+      "fixed_work_equivalent": true,
+      "rng_equal": true,
+      "published_stage_equal": true,
+      "proposals": 920,
+      "committed_generations": 20,
+      "not_committed_generations": 0,
+      "control": {
+        "cpu_s": 0.9800989999999998,
+        "elapsed_s": 0.9850493539124727,
+        "run": "RUN\tfeynman5\tB\t10\t2026129101\t0.56601078968100382*x0*x1/sqrt(0.68910163251015399 + x2*x2 + x3*x3 + x4*x4)\t1:c;0:x0;4:;0:x1;4:;1:c;0:x2;0:x2;4:;2:;0:x3;0:x3;4:;2:;0:x4;0:x4;4:;2:;10:;5:;\tdisabled\t\t0\t0\t0\t0.94267800000000002\t0.94677093099999998\t17075\t1008\t20\t1108\t2.8330915814366452e-05\t3.1421206583141574e-05\t0.0083878341049698369\t0.0010065166372808677\t0.09462139687848227\t16\t8\tgeneration_limit\t0:x1;1:c;1:c;0:x3;8:;1:c;4:;4:;4:;0:x0;4:;4:;1:c;1:c;4:;4:;\t((x1 * ((1.0702925473451614 * (1.6510670036077499 * (cos(x3) * 0.5625))) * x0)) * (1.0625 * 0.5625))"
+      },
+      "trace": {
+        "cpu_s": 0.9963519999999989,
+        "elapsed_s": 0.9990033251233399,
+        "run": "RUN\tfeynman5\tB\t10\t2026129101\t0.56601078968100382*x0*x1/sqrt(0.68910163251015399 + x2*x2 + x3*x3 + x4*x4)\t1:c;0:x0;4:;0:x1;4:;1:c;0:x2;0:x2;4:;2:;0:x3;0:x3;4:;2:;0:x4;0:x4;4:;2:;10:;5:;\tdisabled\t\t0\t0\t0\t0.95731900000000003\t0.95901205700000003\t17075\t1008\t20\t1108\t2.8330915814366452e-05\t3.1421206583141574e-05\t0.0083878341049698369\t0.0010065166372808677\t0.09462139687848227\t16\t8\tgeneration_limit\t0:x1;1:c;1:c;0:x3;8:;1:c;4:;4:;4:;0:x0;4:;4:;1:c;1:c;4:;4:;\t((x1 * ((1.0702925473451614 * (1.6510670036077499 * (cos(x3) * 0.5625))) * x0)) * (1.0625 * 0.5625))"
+      }
+    }
+  ],
+  "search_calls_counted": 20,
+  "completed_pairs": 9,
+  "total_process_cpu_s": 11.543489999999998,
+  "total_elapsed_s": 11.588945819996297,
+  "accounting_note": "Total 11.54349 CPU / 11.58894582 elapsed seconds covers the 16 calls in pairs 2-9. Pair 1 added 1.2566 CPU / 1.2613 elapsed seconds. Two calls in a failed instrumentation attempt (one control completion whose stdout was discarded, one trace aborted at generation-zero scoring) were not individually timed or saved; the parent command returned in 2.2 seconds, bounding their combined CPU and elapsed by 2.2 seconds. Thus the 20-call total is conservatively <15.001 CPU seconds and <15.051 elapsed seconds."
+}

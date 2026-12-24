@@ -1,0 +1,39 @@
+A/B/C runs 96 stage expressions checked 15441
+disjoint archived witness intervals 96
+family stage runs component_hits pooled_hits same_tree_hits
+trig_interaction sin(x0,x1)
+trig_interaction raw_initial 12 0 0 0
+trig_interaction generation_zero_prepared 12 0 0 0
+trig_interaction generation_zero_best 12 0 0 0
+trig_interaction evolution_best 12 0 0 0
+trig_interaction final_returned 12 0 0 0
+trig_interaction final_affine_slots_ge_2 12 joint_mse_le_1e-4 12
+nested3 sin(x0,x1,x2) cos(x0,x2)
+nested3 raw_initial 12 0,6 0 0
+nested3 generation_zero_prepared 12 0,6 0 0
+nested3 generation_zero_best 12 0,0 0 0
+nested3 evolution_best 12 3,6 0 0
+nested3 final_returned 12 5,6 0 0
+nested3 final_affine_slots_ge_2 5 joint_mse_le_1e-4 0
+log_radical log(x0) sqrt(x1)
+log_radical raw_initial 12 12,12 12 0
+log_radical generation_zero_prepared 12 12,12 12 0
+log_radical generation_zero_best 12 0,0 0 0
+log_radical evolution_best 12 0,6 0 0
+log_radical final_returned 12 0,6 0 0
+log_radical final_affine_slots_ge_2 8 joint_mse_le_1e-4 3
+exp_product3 exp(x0,x1) sin(x2)
+exp_product3 raw_initial 12 0,0 0 0
+exp_product3 generation_zero_prepared 12 0,0 0 0
+exp_product3 generation_zero_best 12 0,0 0 0
+exp_product3 evolution_best 12 0,0 0 0
+exp_product3 final_returned 12 0,0 0 0
+exp_product3 final_affine_slots_ge_2 9 joint_mse_le_1e-4 8
+feynman5 sqrt(x2,x3,x4)
+feynman5 raw_initial 12 0 0 0
+feynman5 generation_zero_prepared 12 0 0 0
+feynman5 generation_zero_best 12 0 0 0
+feynman5 evolution_best 12 0 0 0
+feynman5 final_returned 12 0 0 0
+feynman5 final_affine_slots_ge_2 9 joint_mse_le_1e-4 6
+unary targets 60 final_same_tree 0 final_affine_slots_ge_2 43 joint_mse_le_1e-4 29

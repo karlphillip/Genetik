@@ -1,0 +1,1853 @@
+[
+  {
+    "workload": "exp_product3",
+    "dataset_seed": 2026128101,
+    "required": [
+      {
+        "op": "exp",
+        "vars": [
+          "x0",
+          "x1"
+        ]
+      },
+      {
+        "op": "sin",
+        "vars": [
+          "x2"
+        ]
+      }
+    ],
+    "raw_initial_component_hits": [
+      0,
+      1
+    ],
+    "raw_initial_trees_all": 0,
+    "target_structure_proposals": 0,
+    "target_structure_generations": [],
+    "proposal_count": 920,
+    "proposal_component_hits": [
+      6,
+      11
+    ],
+    "first_proposal_generation": [
+      14,
+      3
+    ],
+    "first_valid_proposal_generation": [
+      14,
+      5
+    ],
+    "valid_proposals_structure_matched": 858,
+    "invalid_proposals_structure_matched": 58,
+    "status_ambiguous_by_structure": 4,
+    "structurally_matched_proposals": 920,
+    "structurally_unmatched_proposals": 0,
+    "unmatched_status_proposals": 0,
+    "unobserved_proposals_without_member_trace": 0,
+    "member_observation_complete": true,
+    "member_generations": 21,
+    "committed_generations": 20,
+    "uncommitted_generations": 0,
+    "generation_population_component_presence": {
+      "0": [
+        false,
+        true
+      ],
+      "1": [
+        false,
+        false
+      ],
+      "2": [
+        false,
+        false
+      ],
+      "3": [
+        false,
+        true
+      ],
+      "4": [
+        false,
+        false
+      ],
+      "5": [
+        false,
+        true
+      ],
+      "6": [
+        false,
+        false
+      ],
+      "7": [
+        false,
+        true
+      ],
+      "8": [
+        false,
+        true
+      ],
+      "9": [
+        false,
+        true
+      ],
+      "10": [
+        false,
+        false
+      ],
+      "11": [
+        false,
+        false
+      ],
+      "12": [
+        false,
+        false
+      ],
+      "13": [
+        false,
+        false
+      ],
+      "14": [
+        true,
+        false
+      ],
+      "15": [
+        false,
+        false
+      ],
+      "16": [
+        true,
+        false
+      ],
+      "17": [
+        true,
+        false
+      ],
+      "18": [
+        false,
+        false
+      ],
+      "19": [
+        true,
+        false
+      ],
+      "20": [
+        true,
+        true
+      ]
+    },
+    "generation_population_tree_all": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": false,
+      "11": false,
+      "12": false,
+      "13": false,
+      "14": false,
+      "15": false,
+      "16": false,
+      "17": false,
+      "18": false,
+      "19": false,
+      "20": false
+    },
+    "member_trees_all": [],
+    "final_train_mse": "0.0046742808427992664",
+    "final_interpolation_mse": "0.0023026817061635508",
+    "final_extrapolation_mse": "0.0064142827121579085",
+    "final_nodes": 10,
+    "final_depth": 4,
+    "final_expression": "(sin(exp(0.00023953616619110107)) - ((x0 * x1) * cos(1.9343007653951645)))",
+    "first_committed_member_generation": [
+      14,
+      0
+    ],
+    "max_consecutive_generation_presence": [
+      2,
+      3
+    ],
+    "complementary_parents": 0,
+    "children_restore_all_components": 0,
+    "ambiguous_parent_links": 394,
+    "proposal_complexity_nodes": {
+      "min": 1,
+      "median": 8,
+      "max": 31
+    },
+    "unique_committed_structures_by_generation": {
+      "0": 33,
+      "1": 31,
+      "2": 27,
+      "3": 36,
+      "4": 32,
+      "5": 36,
+      "6": 33,
+      "7": 38,
+      "8": 38,
+      "9": 36,
+      "10": 41,
+      "11": 43,
+      "12": 39,
+      "13": 47,
+      "14": 47,
+      "15": 44,
+      "16": 43,
+      "17": 46,
+      "18": 45,
+      "19": 46,
+      "20": 46
+    },
+    "unique_committed_structures_min_median_max": [
+      27,
+      39,
+      47
+    ],
+    "best_improvement_generations": [
+      0,
+      2,
+      3,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "workload": "exp_product3",
+    "dataset_seed": 2026128102,
+    "required": [
+      {
+        "op": "exp",
+        "vars": [
+          "x0",
+          "x1"
+        ]
+      },
+      {
+        "op": "sin",
+        "vars": [
+          "x2"
+        ]
+      }
+    ],
+    "raw_initial_component_hits": [
+      0,
+      0
+    ],
+    "raw_initial_trees_all": 0,
+    "target_structure_proposals": 0,
+    "target_structure_generations": [],
+    "proposal_count": 920,
+    "proposal_component_hits": [
+      1,
+      8
+    ],
+    "first_proposal_generation": [
+      1,
+      3
+    ],
+    "first_valid_proposal_generation": [
+      1,
+      3
+    ],
+    "valid_proposals_structure_matched": 865,
+    "invalid_proposals_structure_matched": 51,
+    "status_ambiguous_by_structure": 4,
+    "structurally_matched_proposals": 920,
+    "structurally_unmatched_proposals": 0,
+    "unmatched_status_proposals": 0,
+    "unobserved_proposals_without_member_trace": 0,
+    "member_observation_complete": true,
+    "member_generations": 21,
+    "committed_generations": 20,
+    "uncommitted_generations": 0,
+    "generation_population_component_presence": {
+      "0": [
+        false,
+        false
+      ],
+      "1": [
+        true,
+        false
+      ],
+      "2": [
+        false,
+        false
+      ],
+      "3": [
+        false,
+        true
+      ],
+      "4": [
+        false,
+        false
+      ],
+      "5": [
+        false,
+        false
+      ],
+      "6": [
+        false,
+        false
+      ],
+      "7": [
+        false,
+        false
+      ],
+      "8": [
+        false,
+        true
+      ],
+      "9": [
+        false,
+        true
+      ],
+      "10": [
+        false,
+        false
+      ],
+      "11": [
+        false,
+        false
+      ],
+      "12": [
+        false,
+        false
+      ],
+      "13": [
+        false,
+        false
+      ],
+      "14": [
+        false,
+        false
+      ],
+      "15": [
+        false,
+        false
+      ],
+      "16": [
+        false,
+        false
+      ],
+      "17": [
+        false,
+        true
+      ],
+      "18": [
+        false,
+        true
+      ],
+      "19": [
+        false,
+        true
+      ],
+      "20": [
+        false,
+        false
+      ]
+    },
+    "generation_population_tree_all": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": false,
+      "11": false,
+      "12": false,
+      "13": false,
+      "14": false,
+      "15": false,
+      "16": false,
+      "17": false,
+      "18": false,
+      "19": false,
+      "20": false
+    },
+    "member_trees_all": [],
+    "final_train_mse": "0.0056365826283964219",
+    "final_interpolation_mse": "0.0074795099883236803",
+    "final_extrapolation_mse": "0.089102340167797681",
+    "final_nodes": 7,
+    "final_depth": 3,
+    "final_expression": "((0.02863466739654541 * x0) - ((-1.8122297078371048) - (-1.0)))",
+    "first_committed_member_generation": [
+      1,
+      3
+    ],
+    "max_consecutive_generation_presence": [
+      1,
+      3
+    ],
+    "complementary_parents": 0,
+    "children_restore_all_components": 0,
+    "ambiguous_parent_links": 850,
+    "proposal_complexity_nodes": {
+      "min": 1,
+      "median": 1,
+      "max": 13
+    },
+    "unique_committed_structures_by_generation": {
+      "0": 36,
+      "1": 28,
+      "2": 25,
+      "3": 19,
+      "4": 20,
+      "5": 18,
+      "6": 18,
+      "7": 22,
+      "8": 23,
+      "9": 17,
+      "10": 21,
+      "11": 16,
+      "12": 13,
+      "13": 15,
+      "14": 10,
+      "15": 15,
+      "16": 19,
+      "17": 17,
+      "18": 21,
+      "19": 21,
+      "20": 18
+    },
+    "unique_committed_structures_min_median_max": [
+      10,
+      19,
+      36
+    ],
+    "best_improvement_generations": [
+      0,
+      1
+    ]
+  },
+  {
+    "workload": "feynman5",
+    "dataset_seed": 2026129101,
+    "required": [
+      {
+        "op": "sqrt",
+        "vars": [
+          "x2",
+          "x3",
+          "x4"
+        ]
+      }
+    ],
+    "raw_initial_component_hits": [
+      0
+    ],
+    "raw_initial_trees_all": 0,
+    "target_structure_proposals": 0,
+    "target_structure_generations": [],
+    "proposal_count": 920,
+    "proposal_component_hits": [
+      0
+    ],
+    "first_proposal_generation": [
+      null
+    ],
+    "first_valid_proposal_generation": [
+      null
+    ],
+    "valid_proposals_structure_matched": 857,
+    "invalid_proposals_structure_matched": 61,
+    "status_ambiguous_by_structure": 2,
+    "structurally_matched_proposals": 920,
+    "structurally_unmatched_proposals": 0,
+    "unmatched_status_proposals": 0,
+    "unobserved_proposals_without_member_trace": 0,
+    "member_observation_complete": true,
+    "member_generations": 21,
+    "committed_generations": 20,
+    "uncommitted_generations": 0,
+    "generation_population_component_presence": {
+      "0": [
+        false
+      ],
+      "1": [
+        false
+      ],
+      "2": [
+        false
+      ],
+      "3": [
+        false
+      ],
+      "4": [
+        false
+      ],
+      "5": [
+        false
+      ],
+      "6": [
+        false
+      ],
+      "7": [
+        false
+      ],
+      "8": [
+        false
+      ],
+      "9": [
+        false
+      ],
+      "10": [
+        false
+      ],
+      "11": [
+        false
+      ],
+      "12": [
+        false
+      ],
+      "13": [
+        false
+      ],
+      "14": [
+        false
+      ],
+      "15": [
+        false
+      ],
+      "16": [
+        false
+      ],
+      "17": [
+        false
+      ],
+      "18": [
+        false
+      ],
+      "19": [
+        false
+      ],
+      "20": [
+        false
+      ]
+    },
+    "generation_population_tree_all": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": false,
+      "11": false,
+      "12": false,
+      "13": false,
+      "14": false,
+      "15": false,
+      "16": false,
+      "17": false,
+      "18": false,
+      "19": false,
+      "20": false
+    },
+    "member_trees_all": [],
+    "final_train_mse": "2.8330915814366452e-05",
+    "final_interpolation_mse": "3.1421206583141574e-05",
+    "final_extrapolation_mse": "0.0083878341049698369",
+    "final_nodes": 16,
+    "final_depth": 8,
+    "final_expression": "((x1 * ((1.0702925473451614 * (1.6510670036077499 * (cos(x3) * 0.5625))) * x0)) * (1.0625 * 0.5625))",
+    "first_committed_member_generation": [
+      null
+    ],
+    "max_consecutive_generation_presence": [
+      0
+    ],
+    "complementary_parents": 0,
+    "children_restore_all_components": 0,
+    "ambiguous_parent_links": 540,
+    "proposal_complexity_nodes": {
+      "min": 1,
+      "median": 4,
+      "max": 31
+    },
+    "unique_committed_structures_by_generation": {
+      "0": 39,
+      "1": 31,
+      "2": 30,
+      "3": 29,
+      "4": 29,
+      "5": 32,
+      "6": 19,
+      "7": 22,
+      "8": 25,
+      "9": 22,
+      "10": 28,
+      "11": 32,
+      "12": 31,
+      "13": 34,
+      "14": 39,
+      "15": 41,
+      "16": 44,
+      "17": 41,
+      "18": 42,
+      "19": 43,
+      "20": 42
+    },
+    "unique_committed_structures_min_median_max": [
+      19,
+      32,
+      44
+    ],
+    "best_improvement_generations": [
+      0,
+      1,
+      6,
+      9,
+      11,
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  },
+  {
+    "workload": "log_radical",
+    "dataset_seed": 2026127101,
+    "required": [
+      {
+        "op": "log",
+        "vars": [
+          "x0"
+        ]
+      },
+      {
+        "op": "sqrt",
+        "vars": [
+          "x1"
+        ]
+      }
+    ],
+    "raw_initial_component_hits": [
+      3,
+      1
+    ],
+    "raw_initial_trees_all": 0,
+    "target_structure_proposals": 0,
+    "target_structure_generations": [],
+    "proposal_count": 920,
+    "proposal_component_hits": [
+      22,
+      144
+    ],
+    "first_proposal_generation": [
+      2,
+      1
+    ],
+    "first_valid_proposal_generation": [
+      2,
+      1
+    ],
+    "valid_proposals_structure_matched": 820,
+    "invalid_proposals_structure_matched": 95,
+    "status_ambiguous_by_structure": 5,
+    "structurally_matched_proposals": 920,
+    "structurally_unmatched_proposals": 0,
+    "unmatched_status_proposals": 0,
+    "unobserved_proposals_without_member_trace": 0,
+    "member_observation_complete": true,
+    "member_generations": 21,
+    "committed_generations": 20,
+    "uncommitted_generations": 0,
+    "generation_population_component_presence": {
+      "0": [
+        true,
+        true
+      ],
+      "1": [
+        false,
+        true
+      ],
+      "2": [
+        true,
+        true
+      ],
+      "3": [
+        false,
+        true
+      ],
+      "4": [
+        false,
+        true
+      ],
+      "5": [
+        false,
+        true
+      ],
+      "6": [
+        true,
+        true
+      ],
+      "7": [
+        true,
+        true
+      ],
+      "8": [
+        false,
+        true
+      ],
+      "9": [
+        false,
+        true
+      ],
+      "10": [
+        false,
+        true
+      ],
+      "11": [
+        true,
+        true
+      ],
+      "12": [
+        true,
+        true
+      ],
+      "13": [
+        true,
+        true
+      ],
+      "14": [
+        true,
+        true
+      ],
+      "15": [
+        true,
+        true
+      ],
+      "16": [
+        true,
+        true
+      ],
+      "17": [
+        true,
+        true
+      ],
+      "18": [
+        true,
+        true
+      ],
+      "19": [
+        true,
+        true
+      ],
+      "20": [
+        true,
+        true
+      ]
+    },
+    "generation_population_tree_all": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": false,
+      "11": false,
+      "12": false,
+      "13": false,
+      "14": true,
+      "15": true,
+      "16": true,
+      "17": true,
+      "18": true,
+      "19": false,
+      "20": true
+    },
+    "member_trees_all": [
+      {
+        "generation": 14,
+        "count": 1,
+        "valid": 1,
+        "invalid": 0
+      },
+      {
+        "generation": 15,
+        "count": 1,
+        "valid": 1,
+        "invalid": 0
+      },
+      {
+        "generation": 16,
+        "count": 1,
+        "valid": 1,
+        "invalid": 0
+      },
+      {
+        "generation": 17,
+        "count": 1,
+        "valid": 0,
+        "invalid": 1
+      },
+      {
+        "generation": 18,
+        "count": 1,
+        "valid": 0,
+        "invalid": 1
+      },
+      {
+        "generation": 20,
+        "count": 1,
+        "valid": 1,
+        "invalid": 0
+      }
+    ],
+    "final_train_mse": "0.00074782978953329452",
+    "final_interpolation_mse": "0.0029625929509921782",
+    "final_extrapolation_mse": "0.0017379004234147255",
+    "final_nodes": 10,
+    "final_depth": 6,
+    "final_expression": "(sqrt((((x1 + 1.162109375) + x0) - 1.2333984375)) + 0.9267578125)",
+    "first_committed_member_generation": [
+      0,
+      0
+    ],
+    "max_consecutive_generation_presence": [
+      10,
+      21
+    ],
+    "complementary_parents": 8,
+    "children_restore_all_components": 1,
+    "ambiguous_parent_links": 214,
+    "proposal_complexity_nodes": {
+      "min": 1,
+      "median": 9,
+      "max": 31
+    },
+    "unique_committed_structures_by_generation": {
+      "0": 32,
+      "1": 26,
+      "2": 33,
+      "3": 34,
+      "4": 43,
+      "5": 43,
+      "6": 41,
+      "7": 39,
+      "8": 41,
+      "9": 43,
+      "10": 42,
+      "11": 45,
+      "12": 43,
+      "13": 47,
+      "14": 46,
+      "15": 44,
+      "16": 48,
+      "17": 47,
+      "18": 45,
+      "19": 45,
+      "20": 46
+    },
+    "unique_committed_structures_min_median_max": [
+      26,
+      43,
+      48
+    ],
+    "best_improvement_generations": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "workload": "log_radical",
+    "dataset_seed": 2026127102,
+    "required": [
+      {
+        "op": "log",
+        "vars": [
+          "x0"
+        ]
+      },
+      {
+        "op": "sqrt",
+        "vars": [
+          "x1"
+        ]
+      }
+    ],
+    "raw_initial_component_hits": [
+      3,
+      3
+    ],
+    "raw_initial_trees_all": 0,
+    "target_structure_proposals": 0,
+    "target_structure_generations": [],
+    "proposal_count": 920,
+    "proposal_component_hits": [
+      41,
+      14
+    ],
+    "first_proposal_generation": [
+      1,
+      1
+    ],
+    "first_valid_proposal_generation": [
+      4,
+      1
+    ],
+    "valid_proposals_structure_matched": 867,
+    "invalid_proposals_structure_matched": 48,
+    "status_ambiguous_by_structure": 5,
+    "structurally_matched_proposals": 920,
+    "structurally_unmatched_proposals": 0,
+    "unmatched_status_proposals": 0,
+    "unobserved_proposals_without_member_trace": 0,
+    "member_observation_complete": true,
+    "member_generations": 21,
+    "committed_generations": 20,
+    "uncommitted_generations": 0,
+    "generation_population_component_presence": {
+      "0": [
+        true,
+        true
+      ],
+      "1": [
+        true,
+        true
+      ],
+      "2": [
+        false,
+        false
+      ],
+      "3": [
+        false,
+        false
+      ],
+      "4": [
+        true,
+        true
+      ],
+      "5": [
+        false,
+        true
+      ],
+      "6": [
+        true,
+        true
+      ],
+      "7": [
+        true,
+        true
+      ],
+      "8": [
+        false,
+        false
+      ],
+      "9": [
+        true,
+        false
+      ],
+      "10": [
+        true,
+        false
+      ],
+      "11": [
+        true,
+        true
+      ],
+      "12": [
+        false,
+        true
+      ],
+      "13": [
+        true,
+        true
+      ],
+      "14": [
+        false,
+        false
+      ],
+      "15": [
+        true,
+        false
+      ],
+      "16": [
+        true,
+        false
+      ],
+      "17": [
+        true,
+        true
+      ],
+      "18": [
+        true,
+        false
+      ],
+      "19": [
+        true,
+        false
+      ],
+      "20": [
+        true,
+        false
+      ]
+    },
+    "generation_population_tree_all": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": false,
+      "11": false,
+      "12": false,
+      "13": false,
+      "14": false,
+      "15": false,
+      "16": false,
+      "17": false,
+      "18": false,
+      "19": false,
+      "20": false
+    },
+    "member_trees_all": [],
+    "final_train_mse": "0.0054725068055826217",
+    "final_interpolation_mse": "0.0031830231097992666",
+    "final_extrapolation_mse": "0.03891432689147932",
+    "final_nodes": 16,
+    "final_depth": 5,
+    "final_expression": "(((exp(0.751953125) + log(1.003173828125)) - cos(cos(x0))) * (cos(0.794189453125) - (x0 / (-1.391845703125))))",
+    "first_committed_member_generation": [
+      0,
+      0
+    ],
+    "max_consecutive_generation_presence": [
+      6,
+      4
+    ],
+    "complementary_parents": 0,
+    "children_restore_all_components": 0,
+    "ambiguous_parent_links": 262,
+    "proposal_complexity_nodes": {
+      "min": 1,
+      "median": 15,
+      "max": 31
+    },
+    "unique_committed_structures_by_generation": {
+      "0": 32,
+      "1": 35,
+      "2": 34,
+      "3": 40,
+      "4": 46,
+      "5": 44,
+      "6": 45,
+      "7": 44,
+      "8": 40,
+      "9": 41,
+      "10": 46,
+      "11": 41,
+      "12": 45,
+      "13": 46,
+      "14": 47,
+      "15": 45,
+      "16": 46,
+      "17": 47,
+      "18": 45,
+      "19": 46,
+      "20": 46
+    },
+    "unique_committed_structures_min_median_max": [
+      32,
+      45,
+      47
+    ],
+    "best_improvement_generations": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "workload": "nested3",
+    "dataset_seed": 2026126101,
+    "required": [
+      {
+        "op": "sin",
+        "vars": [
+          "x0",
+          "x1",
+          "x2"
+        ]
+      },
+      {
+        "op": "cos",
+        "vars": [
+          "x0",
+          "x2"
+        ]
+      }
+    ],
+    "raw_initial_component_hits": [
+      0,
+      1
+    ],
+    "raw_initial_trees_all": 0,
+    "target_structure_proposals": 0,
+    "target_structure_generations": [],
+    "proposal_count": 920,
+    "proposal_component_hits": [
+      0,
+      0
+    ],
+    "first_proposal_generation": [
+      null,
+      null
+    ],
+    "first_valid_proposal_generation": [
+      null,
+      null
+    ],
+    "valid_proposals_structure_matched": 864,
+    "invalid_proposals_structure_matched": 49,
+    "status_ambiguous_by_structure": 7,
+    "structurally_matched_proposals": 920,
+    "structurally_unmatched_proposals": 0,
+    "unmatched_status_proposals": 0,
+    "unobserved_proposals_without_member_trace": 0,
+    "member_observation_complete": true,
+    "member_generations": 21,
+    "committed_generations": 20,
+    "uncommitted_generations": 0,
+    "generation_population_component_presence": {
+      "0": [
+        false,
+        true
+      ],
+      "1": [
+        false,
+        false
+      ],
+      "2": [
+        false,
+        false
+      ],
+      "3": [
+        false,
+        false
+      ],
+      "4": [
+        false,
+        false
+      ],
+      "5": [
+        false,
+        false
+      ],
+      "6": [
+        false,
+        false
+      ],
+      "7": [
+        false,
+        false
+      ],
+      "8": [
+        false,
+        false
+      ],
+      "9": [
+        false,
+        false
+      ],
+      "10": [
+        false,
+        false
+      ],
+      "11": [
+        false,
+        false
+      ],
+      "12": [
+        false,
+        false
+      ],
+      "13": [
+        false,
+        false
+      ],
+      "14": [
+        false,
+        false
+      ],
+      "15": [
+        false,
+        false
+      ],
+      "16": [
+        false,
+        false
+      ],
+      "17": [
+        false,
+        false
+      ],
+      "18": [
+        false,
+        false
+      ],
+      "19": [
+        false,
+        false
+      ],
+      "20": [
+        false,
+        false
+      ]
+    },
+    "generation_population_tree_all": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": false,
+      "11": false,
+      "12": false,
+      "13": false,
+      "14": false,
+      "15": false,
+      "16": false,
+      "17": false,
+      "18": false,
+      "19": false,
+      "20": false
+    },
+    "member_trees_all": [],
+    "final_train_mse": "0.002567631406502196",
+    "final_interpolation_mse": "0.0040682434925744795",
+    "final_extrapolation_mse": "0.10377356160012771",
+    "final_nodes": 19,
+    "final_depth": 8,
+    "final_expression": "(sin((sin(exp(x2)) * (sin(sin(exp(0.029296875))) * 1.58251953125))) * (sin(exp(x2)) * ((-0.25) / (-0.50732421875))))",
+    "first_committed_member_generation": [
+      null,
+      0
+    ],
+    "max_consecutive_generation_presence": [
+      0,
+      1
+    ],
+    "complementary_parents": 0,
+    "children_restore_all_components": 0,
+    "ambiguous_parent_links": 312,
+    "proposal_complexity_nodes": {
+      "min": 1,
+      "median": 7,
+      "max": 29
+    },
+    "unique_committed_structures_by_generation": {
+      "0": 37,
+      "1": 26,
+      "2": 29,
+      "3": 28,
+      "4": 27,
+      "5": 30,
+      "6": 32,
+      "7": 38,
+      "8": 35,
+      "9": 35,
+      "10": 46,
+      "11": 45,
+      "12": 45,
+      "13": 45,
+      "14": 47,
+      "15": 46,
+      "16": 47,
+      "17": 46,
+      "18": 43,
+      "19": 43,
+      "20": 44
+    },
+    "unique_committed_structures_min_median_max": [
+      26,
+      43,
+      47
+    ],
+    "best_improvement_generations": [
+      0,
+      1,
+      2,
+      7,
+      9,
+      10,
+      13,
+      15
+    ]
+  },
+  {
+    "workload": "nested3",
+    "dataset_seed": 2026126102,
+    "required": [
+      {
+        "op": "sin",
+        "vars": [
+          "x0",
+          "x1",
+          "x2"
+        ]
+      },
+      {
+        "op": "cos",
+        "vars": [
+          "x0",
+          "x2"
+        ]
+      }
+    ],
+    "raw_initial_component_hits": [
+      0,
+      0
+    ],
+    "raw_initial_trees_all": 0,
+    "target_structure_proposals": 0,
+    "target_structure_generations": [],
+    "proposal_count": 920,
+    "proposal_component_hits": [
+      2,
+      1
+    ],
+    "first_proposal_generation": [
+      19,
+      20
+    ],
+    "first_valid_proposal_generation": [
+      19,
+      20
+    ],
+    "valid_proposals_structure_matched": 758,
+    "invalid_proposals_structure_matched": 157,
+    "status_ambiguous_by_structure": 5,
+    "structurally_matched_proposals": 920,
+    "structurally_unmatched_proposals": 0,
+    "unmatched_status_proposals": 0,
+    "unobserved_proposals_without_member_trace": 0,
+    "member_observation_complete": true,
+    "member_generations": 21,
+    "committed_generations": 20,
+    "uncommitted_generations": 0,
+    "generation_population_component_presence": {
+      "0": [
+        false,
+        false
+      ],
+      "1": [
+        false,
+        false
+      ],
+      "2": [
+        false,
+        false
+      ],
+      "3": [
+        false,
+        false
+      ],
+      "4": [
+        false,
+        false
+      ],
+      "5": [
+        false,
+        false
+      ],
+      "6": [
+        false,
+        false
+      ],
+      "7": [
+        false,
+        false
+      ],
+      "8": [
+        false,
+        false
+      ],
+      "9": [
+        false,
+        false
+      ],
+      "10": [
+        false,
+        false
+      ],
+      "11": [
+        false,
+        false
+      ],
+      "12": [
+        false,
+        false
+      ],
+      "13": [
+        false,
+        false
+      ],
+      "14": [
+        false,
+        false
+      ],
+      "15": [
+        false,
+        false
+      ],
+      "16": [
+        false,
+        false
+      ],
+      "17": [
+        false,
+        false
+      ],
+      "18": [
+        false,
+        false
+      ],
+      "19": [
+        true,
+        false
+      ],
+      "20": [
+        true,
+        true
+      ]
+    },
+    "generation_population_tree_all": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": false,
+      "11": false,
+      "12": false,
+      "13": false,
+      "14": false,
+      "15": false,
+      "16": false,
+      "17": false,
+      "18": false,
+      "19": false,
+      "20": false
+    },
+    "member_trees_all": [],
+    "final_train_mse": "0.0065432103360676752",
+    "final_interpolation_mse": "0.039859322383513432",
+    "final_extrapolation_mse": "0.090220972885678929",
+    "final_nodes": 19,
+    "final_depth": 6,
+    "final_expression": "(sin(exp(sin(sin(0.8893924206495285)))) + (((-1.0) * ((1.0 + (-0.0625)) + ((-0.3025895357131958) * x2))) + sin(cos(x0))))",
+    "first_committed_member_generation": [
+      19,
+      20
+    ],
+    "max_consecutive_generation_presence": [
+      2,
+      1
+    ],
+    "complementary_parents": 0,
+    "children_restore_all_components": 0,
+    "ambiguous_parent_links": 252,
+    "proposal_complexity_nodes": {
+      "min": 1,
+      "median": 8,
+      "max": 31
+    },
+    "unique_committed_structures_by_generation": {
+      "0": 37,
+      "1": 32,
+      "2": 29,
+      "3": 30,
+      "4": 32,
+      "5": 38,
+      "6": 37,
+      "7": 37,
+      "8": 46,
+      "9": 47,
+      "10": 46,
+      "11": 47,
+      "12": 47,
+      "13": 46,
+      "14": 45,
+      "15": 47,
+      "16": 47,
+      "17": 44,
+      "18": 47,
+      "19": 44,
+      "20": 47
+    },
+    "unique_committed_structures_min_median_max": [
+      29,
+      45,
+      47
+    ],
+    "best_improvement_generations": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      11,
+      12,
+      18,
+      19,
+      20
+    ]
+  },
+  {
+    "workload": "trig_interaction",
+    "dataset_seed": 2026125101,
+    "required": [
+      {
+        "op": "sin",
+        "vars": [
+          "x0",
+          "x1"
+        ]
+      }
+    ],
+    "raw_initial_component_hits": [
+      0
+    ],
+    "raw_initial_trees_all": 0,
+    "target_structure_proposals": 0,
+    "target_structure_generations": [],
+    "proposal_count": 920,
+    "proposal_component_hits": [
+      7
+    ],
+    "first_proposal_generation": [
+      4
+    ],
+    "first_valid_proposal_generation": [
+      null
+    ],
+    "valid_proposals_structure_matched": 0,
+    "invalid_proposals_structure_matched": 0,
+    "status_ambiguous_by_structure": 0,
+    "structurally_matched_proposals": 0,
+    "structurally_unmatched_proposals": 0,
+    "unmatched_status_proposals": 0,
+    "unobserved_proposals_without_member_trace": 920,
+    "member_observation_complete": false,
+    "member_generations": 0,
+    "committed_generations": 20,
+    "uncommitted_generations": 0,
+    "generation_population_component_presence": {},
+    "generation_population_tree_all": {},
+    "member_trees_all": [],
+    "final_train_mse": "8.1237266410954774e-05",
+    "final_interpolation_mse": "3.8807171953216168e-05",
+    "final_extrapolation_mse": "0.00016996036255655071",
+    "final_nodes": 19,
+    "final_depth": 7,
+    "final_expression": "((-0.3984375) * (x1 - (((x0 - (x0 * x1)) * (-0.291015625)) - (1.02734375 * (x1 - (2.0 * x0))))))",
+    "first_committed_member_generation": [
+      null
+    ],
+    "max_consecutive_generation_presence": [
+      0
+    ],
+    "complementary_parents": 0,
+    "children_restore_all_components": 0,
+    "ambiguous_parent_links": 920,
+    "proposal_complexity_nodes": {
+      "min": 1,
+      "median": 8,
+      "max": 31
+    },
+    "unique_committed_structures_by_generation": {},
+    "unique_committed_structures_min_median_max": [
+      null,
+      null,
+      null
+    ],
+    "best_improvement_generations": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      8,
+      10,
+      11,
+      12,
+      13
+    ]
+  },
+  {
+    "workload": "trig_interaction",
+    "dataset_seed": 2026125102,
+    "required": [
+      {
+        "op": "sin",
+        "vars": [
+          "x0",
+          "x1"
+        ]
+      }
+    ],
+    "raw_initial_component_hits": [
+      1
+    ],
+    "raw_initial_trees_all": 1,
+    "target_structure_proposals": 0,
+    "target_structure_generations": [],
+    "proposal_count": 920,
+    "proposal_component_hits": [
+      9
+    ],
+    "first_proposal_generation": [
+      5
+    ],
+    "first_valid_proposal_generation": [
+      5
+    ],
+    "valid_proposals_structure_matched": 865,
+    "invalid_proposals_structure_matched": 55,
+    "status_ambiguous_by_structure": 0,
+    "structurally_matched_proposals": 920,
+    "structurally_unmatched_proposals": 0,
+    "unmatched_status_proposals": 0,
+    "unobserved_proposals_without_member_trace": 0,
+    "member_observation_complete": true,
+    "member_generations": 21,
+    "committed_generations": 20,
+    "uncommitted_generations": 0,
+    "generation_population_component_presence": {
+      "0": [
+        true
+      ],
+      "1": [
+        false
+      ],
+      "2": [
+        false
+      ],
+      "3": [
+        false
+      ],
+      "4": [
+        false
+      ],
+      "5": [
+        true
+      ],
+      "6": [
+        false
+      ],
+      "7": [
+        false
+      ],
+      "8": [
+        false
+      ],
+      "9": [
+        true
+      ],
+      "10": [
+        false
+      ],
+      "11": [
+        false
+      ],
+      "12": [
+        false
+      ],
+      "13": [
+        false
+      ],
+      "14": [
+        false
+      ],
+      "15": [
+        false
+      ],
+      "16": [
+        false
+      ],
+      "17": [
+        false
+      ],
+      "18": [
+        true
+      ],
+      "19": [
+        true
+      ],
+      "20": [
+        true
+      ]
+    },
+    "generation_population_tree_all": {
+      "0": true,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": true,
+      "10": false,
+      "11": false,
+      "12": false,
+      "13": false,
+      "14": false,
+      "15": false,
+      "16": false,
+      "17": false,
+      "18": true,
+      "19": true,
+      "20": true
+    },
+    "member_trees_all": [
+      {
+        "generation": 0,
+        "count": 1,
+        "valid": 0,
+        "invalid": 1
+      },
+      {
+        "generation": 5,
+        "count": 1,
+        "valid": 1,
+        "invalid": 0
+      },
+      {
+        "generation": 9,
+        "count": 1,
+        "valid": 1,
+        "invalid": 0
+      },
+      {
+        "generation": 18,
+        "count": 3,
+        "valid": 3,
+        "invalid": 0
+      },
+      {
+        "generation": 19,
+        "count": 2,
+        "valid": 2,
+        "invalid": 0
+      },
+      {
+        "generation": 20,
+        "count": 2,
+        "valid": 2,
+        "invalid": 0
+      }
+    ],
+    "final_train_mse": "0.001104142952945177",
+    "final_interpolation_mse": "0.0010093415614597905",
+    "final_extrapolation_mse": "0.028231694901370549",
+    "final_nodes": 11,
+    "final_depth": 5,
+    "final_expression": "(((((-0.0078417211771011353) - x1) + x0) * 0.55985239148139954) + (x0 * 0.26655814051628113))",
+    "first_committed_member_generation": [
+      0
+    ],
+    "max_consecutive_generation_presence": [
+      3
+    ],
+    "complementary_parents": 0,
+    "children_restore_all_components": 0,
+    "ambiguous_parent_links": 852,
+    "proposal_complexity_nodes": {
+      "min": 1,
+      "median": 2,
+      "max": 23
+    },
+    "unique_committed_structures_by_generation": {
+      "0": 33,
+      "1": 23,
+      "2": 19,
+      "3": 21,
+      "4": 18,
+      "5": 25,
+      "6": 23,
+      "7": 19,
+      "8": 14,
+      "9": 14,
+      "10": 17,
+      "11": 9,
+      "12": 16,
+      "13": 18,
+      "14": 20,
+      "15": 22,
+      "16": 27,
+      "17": 30,
+      "18": 36,
+      "19": 42,
+      "20": 43
+    },
+    "unique_committed_structures_min_median_max": [
+      9,
+      21,
+      43
+    ],
+    "best_improvement_generations": [
+      0,
+      2,
+      5,
+      11,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  }
+]

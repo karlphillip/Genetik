@@ -69,6 +69,14 @@ struct SymbolicRegressionConfig {
     std::size_t initialExpressionSlots = 0;
     std::uint64_t maximumInitializerWorkUnits = 0;
     std::function<bool(const SymbolicRegressionSnapshot&)> generationSnapshot;
+#ifdef GENETIK_ENABLE_BENCHMARK_TRACE
+    // Optional read-only engineering trace. It sees generated offspring before
+    // evaluation and records whether the proposed generation was committed.
+    // The empty default consumes no RNG, objective work, or candidate evaluations.
+    std::function<void(std::uint64_t, const ExpressionCandidate&, const ExpressionCandidate&,
+                       const ExpressionCandidate&)> candidateTrace;
+    std::function<void(std::uint64_t, bool)> generationTrace;
+#endif
     // Opt-in post-search fitting reserve. Search and final fitting share
     // maxTrainingLossAttempts; the default empty value preserves prior behavior.
     std::optional<SymbolicFinalRefinementConfig> finalRefinement;
@@ -715,8 +723,14 @@ inline SymbolicRegressionResult runSymbolicSearch(
     result.rawInitialBestObjective = preparation->rawInitialBest;
     if (problem->objective().loss == RegressionLoss::MeanSquaredError)
         result.rawInitialBestMSE = preparation->rawInitialBest;
+#ifdef GENETIK_ENABLE_BENCHMARK_TRACE
+    GeneticAlgorithm<P, ExpressionCandidate, Variation> ga(
+        config.crossoverRate, config.mutationRate, random, std::move(variation), config.elites,
+        config.candidateTrace, config.generationTrace);
+#else
     GeneticAlgorithm<P, ExpressionCandidate, Variation> ga(
         config.crossoverRate, config.mutationRate, random, std::move(variation), config.elites);
+#endif
     if (population.bestSeen()) {
         result.initialBestObjective = population.bestSeen()->fitness();
         result.objectiveImprovements.push_back(

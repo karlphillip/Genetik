@@ -1,3 +1,6 @@
+#ifndef GENETIK_ENABLE_BENCHMARK_TRACE
+#error "compile this local diagnostic driver with GENETIK_ENABLE_BENCHMARK_TRACE"
+#endif
 #include <ConstructiveInitializer.hpp>
 #include <ExpressionParsing.hpp>
 #include <algorithm>
@@ -7,6 +10,7 @@
 #include <iomanip>
 #include <iostream>
 #include <limits>
+#include <map>
 #include <random>
 #include <sstream>
 #include <string>
@@ -60,9 +64,9 @@ void stageOut(const std::string&run,const Saved&s,const std::vector<RegressionRo
 }
 }
 int main(int argc,char**argv){
- if(argc!=5){std::cerr<<"usage: driver workload[0..7] arm[A..D] cpu_budget dataset_seed\n";return 2;}
+ if(argc!=5&&argc!=6){std::cerr<<"usage: driver workload[0..7] arm[A..D] cpu_budget dataset_seed [trace]\n";return 2;}
  const std::size_t w=std::stoull(argv[1]);const std::string arm=argv[2];const double budget=std::stod(argv[3]);const std::uint64_t seed=std::stoull(argv[4]);if(w>=std::size(specs)||arm.size()!=1||arm[0]<'A'||arm[0]>'D')return 2;
- const Law law=makeLaw(w,seed);const std::size_t n=w==7?256:128;
+ const bool tracing=argc==6&&std::string(argv[5])=="trace";const bool fixedWork=argc==6;const Law law=makeLaw(w,seed);const std::size_t n=w==7?256:128;
  // Keep assessment observations out of the search process until the search and
  // all training-only candidate selection have finished.
  auto trainRows=rows(w,law,n,seed+0x10000,false);
@@ -85,13 +89,14 @@ int main(int argc,char**argv){
    for(auto&s:saved)stageOut(std::string(specs[w].name)+"-D-"+std::to_string(seed)+"-"+std::to_string(static_cast<int>(budget)),s,interpRows,extraRows,identityRows,trainRows);
    std::cout<<"RUN\t"<<specs[w].name<<'\t'<<arm<<'\t'<<budget<<'\t'<<seed<<'\t'<<law.text<<'\t'<<targetKey<<'\t'<<initStatus<<'\t'<<initDetail<<'\t'<<initCount<<'\t'<<initWork<<'\t'<<initCpu<<'\t'<<cpu<<'\t'<<wall<<"\t"<<objective->work().lossAttempts<<"\t0\t0\t0\t"<<std::setprecision(17)<<selected.train<<'\t'<<mse(selected.expression,interpRows)<<'\t'<<mse(selected.expression,extraRows)<<'\t'<<mse(selected.expression,identityRows)<<'\t'<<normRmse(mse(selected.expression,interpRows),trainRows)<<'\t'<<selected.expression.nodeCount()<<'\t'<<selected.expression.depth()<<"\tno_evolution\t"<<genetik_detail::expressionStructureKey(selected.expression)<<'\t'<<selected.expression.toString()<<'\n';return 0;
  }
- const bool construct=arm=="C";const bool refine=arm=="B"||arm=="C";SymbolicRegressionConfig cfg;cfg.population=48;cfg.elites=2;cfg.grammar=grammar;cfg.fitting=fit;cfg.maxTrainingLossAttempts=2'000'000;cfg.maxEvaluations=2'000'000;cfg.maxGenerationAttempts=100'000;cfg.fitEveryGenerations=1;cfg.initialExpressionSlots=construct?2:0;
+ const bool construct=arm=="C";const bool refine=arm=="B"||arm=="C";SymbolicRegressionConfig cfg;cfg.population=48;cfg.elites=2;cfg.grammar=grammar;cfg.fitting=fit;cfg.maxTrainingLossAttempts=2'000'000;cfg.maxEvaluations=2'000'000;cfg.maxGenerationAttempts=fixedWork?20:100'000;cfg.fitEveryGenerations=1;cfg.initialExpressionSlots=construct?2:0;
  InitialExpressionProvider provider;if(construct){auto base=constructiveInitialExpressionProvider(grammar,cc);cfg.maximumInitializerWorkUnits=cc.maximumWorkUnits;provider=[base,&initCpu,&initStatus,&initDetail,&initCount,&initWork](const RegressionProblem&p,std::size_t slots,std::uint64_t allowance){const auto t=std::clock();auto batch=base(p,slots,allowance);initCpu=double(std::clock()-t)/CLOCKS_PER_SEC;initStatus=batch.status;initDetail=batch.detail;initCount=batch.expressions.size();initWork=batch.workUnits;return batch;};}
  if(refine){SymbolicFinalRefinementConfig rf;rf.maxLossAttempts=1200;rf.fitting=fit;rf.fitting->maxSweeps=128;rf.fitting->maxProposals=8192;rf.fitting->maxLossAttempts=400;cfg.finalRefinement=rf;}
- auto objective=std::make_shared<TrainingObjective>(problem,cfg.maxTrainingLossAttempts);std::vector<std::tuple<std::size_t,std::string,double>> snaps;
- const auto cpu0=std::clock();const auto wall0=std::chrono::steady_clock::now();cfg.generationSnapshot=[&](const SymbolicRegressionSnapshot&s){snaps.emplace_back(s.generation,s.best.expression().toString(),s.best.fitness());const double used=double(std::clock()-cpu0)/CLOCKS_PER_SEC;if(used>=std::max(.25,budget-.8)&&objective->work().lossAttempts<cfg.maxTrainingLossAttempts-1200)objective->setPhaseMaximum(objective->work().lossAttempts);return false;};
+ auto objective=std::make_shared<TrainingObjective>(problem,cfg.maxTrainingLossAttempts);std::vector<std::tuple<std::size_t,std::string,double>> snaps;std::map<std::uint64_t,std::vector<std::string>> committedMembers;std::vector<std::string> traceLines;std::size_t proposalSlot=0;
+ const auto cpu0=std::clock();const auto wall0=std::chrono::steady_clock::now();cfg.generationSnapshot=[&](const SymbolicRegressionSnapshot&s){snaps.emplace_back(s.generation,s.best.expression().toString(),s.best.fitness());std::vector<std::string> members;for(std::size_t i=0;i<s.committedCandidates.size();++i){const auto&c=s.committedCandidates[i];members.push_back(c.text());if(tracing){std::ostringstream o;o<<"MEMBER\t"<<s.generation<<'\t'<<i<<'\t'<<static_cast<int>(c.fitnessState())<<'\t';if(c.fitnessState()==FitnessState::Valid)o<<std::setprecision(17)<<c.fitness();else o<<"invalid";o<<'\t'<<c.text();traceLines.push_back(o.str());}}committedMembers[s.generation]=std::move(members);const double used=double(std::clock()-cpu0)/CLOCKS_PER_SEC;if(!fixedWork&&used>=std::max(.25,budget-.8)&&objective->work().lossAttempts<cfg.maxTrainingLossAttempts-1200)objective->setPhaseMaximum(objective->work().lossAttempts);return false;};
+ if(tracing){cfg.candidateTrace=[&](std::uint64_t generation,const ExpressionCandidate&child,const ExpressionCandidate&p1,const ExpressionCandidate&p2){const auto previous=generation?generation-1:0;const auto it=committedMembers.find(previous);std::vector<std::size_t>a,b;if(it!=committedMembers.end())for(std::size_t i=0;i<it->second.size();++i){if(it->second[i]==p1.text())a.push_back(i);if(it->second[i]==p2.text())b.push_back(i);}std::ostringstream o;o<<"PROPOSAL\t"<<generation<<'\t'<<proposalSlot++<<'\t'<<a.size()<<'\t';for(auto i:a)o<<i<<',';o<<'\t'<<b.size()<<'\t';for(auto i:b)o<<i<<',';o<<'\t'<<child.expression().nodeCount()<<'\t'<<child.expression().depth()<<'\t'<<child.text();traceLines.push_back(o.str());};cfg.generationTrace=[&](std::uint64_t generation,bool committed){traceLines.push_back(std::string("GENRESULT\t")+std::to_string(generation)+"\t"+(committed?"committed":"not_committed"));};}
  RandomContext rng(static_cast<std::uint32_t>(seed));auto result=symbolicRegression(problem,cfg,rng,objective,provider);const double cpu=double(std::clock()-cpu0)/CLOCKS_PER_SEC,wall=std::chrono::duration<double>(std::chrono::steady_clock::now()-wall0).count();initStatus=result.initializerStatus;initDetail=result.initializerDetail;initWork=result.initializerWorkUnits;constructedCount=initStatus!="disabled"&&initStatus!="resource_limit"?std::min<std::size_t>(cfg.initialExpressionSlots,result.rawInitialExpressions.size()):0;
- std::size_t rank=0;for(const auto&t:result.rawInitialExpressions){auto e=parseExpression(t,specs[w].dims,{},limits);const bool generated=construct&&rank<constructedCount;if(generated)saved.push_back({"raw_constructed",rank,0,true,e,mse(e,trainRows)});saved.push_back({"raw_initial",rank,0,generated,e,mse(e,trainRows)});++rank;}
+ std::size_t rank=0;for(const auto&t:result.rawInitialExpressions){auto e=parseExpression(t,specs[w].dims,{},limits);const bool generated=construct&&rank<constructedCount;if(generated)saved.push_back({"raw_constructed",rank,0,true,e,mse(e,trainRows)});saved.push_back({"raw_initial",rank,0,generated,e,mse(e,trainRows)});if(tracing&&rank<48)traceLines.push_back("INITIAL\t"+std::to_string(rank)+"\t"+t);++rank;}
  rank=0;for(const auto&t:result.preparedInitialExpressions){auto e=parseExpression(t,specs[w].dims,{},limits);const auto fitScore=rank<result.preparedInitialFitness.size()&&result.preparedInitialFitness[rank].state()==FitnessState::Valid?result.preparedInitialFitness[rank].score():mse(e,trainRows);saved.push_back({"generation_zero_prepared",rank,0,construct&&rank<constructedCount,e,fitScore});++rank;}
  bool first=true;for(const auto&[generation,text,score]:snaps){auto e=parseExpression(text,specs[w].dims,{},limits);saved.push_back({generation==0?"generation_zero_best":"evolution_best",0,generation,false,e,score});first=false;}
  (void)first;if(result.best){const auto&e=result.best->expression();saved.push_back({"final_returned",0,static_cast<std::size_t>(result.bestGeneration.value_or(0)),false,e,result.best->fitness()});}
@@ -100,4 +105,5 @@ int main(int argc,char**argv){
  const std::string run=std::string(specs[w].name)+"-"+arm+"-"+std::to_string(seed)+"-"+std::to_string(static_cast<int>(budget));for(auto&s:saved)stageOut(run,s,interpRows,extraRows,identityRows,trainRows);
  double train=result.best?result.best->fitness():std::numeric_limits<double>::infinity(),inter=result.best?mse(result.best->expression(),interpRows):train,ext=result.best?mse(result.best->expression(),extraRows):train,id=result.best?mse(result.best->expression(),identityRows):train;const std::size_t nodes=result.best?result.best->expression().nodeCount():0,depth=result.best?result.best->expression().depth():0;const std::string expr=result.best?result.best->expression().toString():"";
  std::cout<<"RUN\t"<<specs[w].name<<'\t'<<arm<<'\t'<<budget<<'\t'<<seed<<'\t'<<law.text<<'\t'<<targetKey<<'\t'<<initStatus<<'\t'<<initDetail<<'\t'<<initCount<<'\t'<<initWork<<'\t'<<initCpu<<'\t'<<cpu<<'\t'<<wall<<'\t'<<result.trainingWork.lossAttempts<<'\t'<<result.candidateEvaluations<<'\t'<<result.publishedGenerations<<'\t'<<result.finalRefinementWork.lossAttempts<<'\t'<<std::setprecision(17)<<train<<'\t'<<inter<<'\t'<<ext<<'\t'<<id<<'\t'<<normRmse(inter,trainRows)<<'\t'<<nodes<<'\t'<<depth<<'\t'<<searchStopName(result.stoppingReason)<<'\t'<<genetik_detail::expressionStructureKey(result.best->expression())<<'\t'<<expr<<'\n';
+ if(fixedWork){std::ostringstream state;state<<rng.engine();std::cout<<"RNGSTATE\t"<<state.str()<<'\n';if(tracing)for(const auto&line:traceLines)std::cout<<line<<'\n';}
 }

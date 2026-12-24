@@ -3,6 +3,9 @@
 #include "ScalarVariation.hpp"
 #include <algorithm>
 #include <exception>
+#ifdef GENETIK_ENABLE_BENCHMARK_TRACE
+#include <functional>
+#endif
 #include <limits>
 #include <stdexcept>
 #include <vector>
@@ -13,9 +16,20 @@ class GeneticAlgorithm : public GeneticAlgorithm_i<P, C> {
     friend struct RunCheckpointAccess;
 public:
     GeneticAlgorithm(const float& crossoverRate, const float& mutationRate, RandomContext& random,
-                     Variation variation = {}, std::size_t eliteCount = 0)
+                     Variation variation = {}, std::size_t eliteCount = 0
+#ifdef GENETIK_ENABLE_BENCHMARK_TRACE
+                     , std::function<void(std::uint64_t, const C&, const C&, const C&)> candidateTrace = {},
+                     std::function<void(std::uint64_t, bool)> generationTrace = {}
+#endif
+                     )
         : GeneticAlgorithm_i<P, C>(crossoverRate, mutationRate, random),
-          variation_(std::move(variation)), elites_(eliteCount) {}
+          variation_(std::move(variation)), elites_(eliteCount)
+#ifdef GENETIK_ENABLE_BENCHMARK_TRACE
+          ,
+          candidateTrace_(std::move(candidateTrace)), generationTrace_(std::move(generationTrace)) {}
+#else
+          {}
+#endif
 
     Variation& variation() noexcept { return variation_; }
     const Variation& variation() const noexcept { return variation_; }
@@ -54,12 +68,28 @@ public:
                 crossover(father, mother, a, b);
                 next.push_back(mutation(a));
                 if constexpr(requires {variation_.markOffspring(next.back(),father);}) variation_.markOffspring(next.back(),father);
+#ifdef GENETIK_ENABLE_BENCHMARK_TRACE
+                if (candidateTrace_) candidateTrace_(attempts_, next.back(), father, mother);
+#endif
                 if (next.size() < snapshot->size()) {
                     next.push_back(mutation(b));
                     if constexpr(requires {variation_.markOffspring(next.back(),mother);}) variation_.markOffspring(next.back(),mother);
+#ifdef GENETIK_ENABLE_BENCHMARK_TRACE
+                    if (candidateTrace_) candidateTrace_(attempts_, next.back(), mother, father);
+#endif
                 }
             }
+#ifdef GENETIK_ENABLE_BENCHMARK_TRACE
+            try {
+                outcome_ = population.publishGeneration(std::move(next));
+            } catch (...) {
+                if (generationTrace_) generationTrace_(attempts_, false);
+                throw;
+            }
+            if (generationTrace_) generationTrace_(attempts_, outcome_ == GenerationOutcome::Committed);
+#else
             outcome_ = population.publishGeneration(std::move(next));
+#endif
             if (outcome_ == GenerationOutcome::Committed) ++this->_evolutions;
             return outcome_;
         } catch (...) {
@@ -87,6 +117,10 @@ public:
 private:
     Variation variation_;
     std::size_t elites_;
+#ifdef GENETIK_ENABLE_BENCHMARK_TRACE
+    std::function<void(std::uint64_t, const C&, const C&, const C&)> candidateTrace_;
+    std::function<void(std::uint64_t, bool)> generationTrace_;
+#endif
     std::uint64_t attempts_ = 0;
     GenerationOutcome outcome_ = GenerationOutcome::NoViableCandidates;
     C select(const std::vector<C>& creatures) {

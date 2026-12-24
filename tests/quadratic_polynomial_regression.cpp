@@ -157,6 +157,50 @@ void testTypedDeclines() {
             "coefficient bound is reported separately");
 }
 
+void testNormalizedResidualScale() {
+    const auto grammar = arithmeticGrammar();
+    for (double scale : {1.0, std::ldexp(1.0, -600)}) {
+        std::vector<RegressionRow> cubic, linear;
+        for (double x : {-2.0, -1.0, 0.0, 1.0, 2.0}) {
+            cubic.push_back({{x}, scale * (x * x * x / 8.0)});
+            linear.push_back({{x}, scale * (x / 4.0)});
+        }
+        // The least-squares line has slope 17/40 times scale. The SSE
+        // ratio is 36/325 even when every binary64 squared error is zero.
+        const RegressionProblem problem(cubic);
+        const auto rejected = fitQuadraticPolynomial(problem, grammar);
+        require(rejected.reason == QuadraticPolynomialFitReason::ResidualRejected &&
+                    !rejected.expression,
+                "scaling a cubic must not bypass the residual gate");
+        require(std::abs(rejected.normalizedTrainingSse - 36.0 / 325.0) < 1e-14,
+                "the residual ratio is independent of the response scale");
+        QuadraticPolynomialFitConfig config;
+        config.maximumNormalizedTrainingSse = 0.12;
+        config.maximumWorkUnits = rejected.estimatedWorkUnits;
+        const auto accepted = fitQuadraticPolynomial(problem, grammar, config);
+        require(accepted.succeeded() && accepted.scoringRows == cubic.size() &&
+                    accepted.workUnits <= config.maximumWorkUnits &&
+                    accepted.normalizedTrainingSse == rejected.normalizedTrainingSse,
+                "a relaxed gate admits the same measured residual within its budget");
+        --config.maximumWorkUnits;
+        const auto limited = fitQuadraticPolynomial(problem, grammar, config);
+        require(limited.reason == QuadraticPolynomialFitReason::ResourceLimit &&
+                    limited.workUnits == 0,
+                "the full scoring bound is required before fitting");
+        require(fitQuadraticPolynomial(RegressionProblem(linear), grammar).succeeded(),
+                "a small response alone must not reject an accurate fit");
+    }
+
+    // A nonzero residual can be too small even for the reported double ratio.
+    auto almostLinear = univariateRows(0.0, 1.0, 0.0);
+    almostLinear[almostLinear.size() / 2].target = 1e-200;
+    QuadraticPolynomialFitConfig exactOnly;
+    exactOnly.maximumNormalizedTrainingSse = 0.0;
+    const auto exact = fitQuadraticPolynomial(RegressionProblem(almostLinear), grammar, exactOnly);
+    require(exact.reason == QuadraticPolynomialFitReason::ResidualRejected,
+            "a zero threshold requires exact training predictions");
+}
+
 void testRankAndResources() {
     const auto grammar = arithmeticGrammar();
     std::vector<RegressionRow> rankDeficient;
@@ -233,6 +277,7 @@ int main() {
     try {
         testSuccessAndDeterminism();
         testTypedDeclines();
+        testNormalizedResidualScale();
         testRankAndResources();
         testConcurrentCalls();
         std::cout << "quadratic polynomial contracts passed\n";

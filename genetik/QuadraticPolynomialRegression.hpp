@@ -260,7 +260,7 @@ inline std::optional<std::uint64_t> estimateMaximumWork(std::size_t rows, std::s
 
     // Worst legal support construction, placeholder replacement, basis
     // evaluation for every retained coefficient, a full-width second QR solve,
-    // and final public-problem scoring.
+    // public-problem scoring and the scaled residual pass.
     std::uint64_t construction = 0, temporary = 0;
     if (!checkedWorkMultiply(static_cast<std::uint64_t>(featureCount),
                              static_cast<std::uint64_t>(featureCount), temporary) ||
@@ -282,6 +282,7 @@ inline std::optional<std::uint64_t> estimateMaximumWork(std::size_t rows, std::s
         !checkedWorkAdd(total, replacement, std::numeric_limits<std::uint64_t>::max()) ||
         !checkedWorkAdd(total, basisEvaluation, std::numeric_limits<std::uint64_t>::max()) ||
         !addQrWorkBound(total, rows, coefficientColumns) ||
+        !checkedWorkMultiply(finalScore, 2, finalScore) ||
         !checkedWorkAdd(total, finalScore, std::numeric_limits<std::uint64_t>::max()))
         return {};
     return total;
@@ -383,6 +384,38 @@ inline bool grammarAccepts(const Expression& expression, const ExpressionGrammar
     }
     return expression.nodeCount() <= limits.maxNodes && expression.depth() <= limits.maxDepth;
 }
+
+// Binary64 MSE can round to zero even with large relative errors. Reuse
+// the same evaluator and scale both norms before forming any squares.
+inline std::optional<long double> normalizedResidual(const RegressionProblem& training,
+                                                     const Expression& expression,
+                                                     double responseScale) {
+    int exponent = 0;
+    std::frexp(responseScale, &exponent);
+    const auto scaled = [exponent](double value) {
+        return std::scalbn(static_cast<long double>(value), -exponent);
+    };
+    // Subtract a fixed origin before online centering for nearly flat targets.
+    const auto origin = scaled(training.trainingRows().front().target);
+    long double mean = 0.0L, centeredSquares = 0.0L, residualNorm = 0.0L;
+    std::size_t count = 0;
+    genetik_detail::EvaluationWorkspace workspace;
+    for (const auto& row : training.trainingRows()) {
+        const auto prediction = workspace.evaluate(expression, row.inputs);
+        if (!prediction.valid())
+            return {};
+        const auto value = scaled(row.target) - origin;
+        const auto delta = value - mean;
+        ++count;
+        mean += delta / static_cast<long double>(count);
+        centeredSquares += delta * (value - mean);
+        residualNorm = std::hypot(residualNorm, scaled(prediction.value() - row.target));
+    }
+    if (!(centeredSquares > 0.0L) || !std::isfinite(centeredSquares))
+        return {};
+    const auto ratio = residualNorm / std::sqrt(centeredSquares);
+    return ratio * ratio;
+}
 } // namespace genetik_quadratic_detail
 
 // Fits the complete degree-at-most-two monomial family to the training rows,
@@ -449,24 +482,15 @@ fitQuadraticPolynomial(const RegressionProblem& training, const ExpressionGramma
                                                   workLimit))
         return decline(Reason::ResourceLimit);
     double responseScale = 0.0;
-    long double responseMean = 0.0L;
-    long double centeredSquares = 0.0L;
-    std::size_t responseCount = 0;
     const double firstTarget = training.trainingRows().front().target;
     bool constantResponse = true;
     for (const auto& row : training.trainingRows()) {
         responseScale = std::max(responseScale, std::abs(row.target));
         constantResponse = constantResponse && row.target == firstTarget;
-        ++responseCount;
-        const auto value = static_cast<long double>(row.target);
-        const auto delta = value - responseMean;
-        responseMean += delta / static_cast<long double>(responseCount);
-        centeredSquares += delta * (value - responseMean);
     }
     if (constantResponse)
         return decline(Reason::ConstantResponseUnsupported);
-    if (!(responseScale > 0.0) || !std::isfinite(responseScale) || !(centeredSquares > 0.0L) ||
-        !std::isfinite(centeredSquares))
+    if (!(responseScale > 0.0) || !std::isfinite(responseScale))
         return decline(Reason::NumericalFailure);
 
     const auto features = genetik_quadratic_detail::makeBasis(dimensions);
@@ -714,11 +738,16 @@ fitQuadraticPolynomial(const RegressionProblem& training, const ExpressionGramma
     if (metrics.loss.state() != FitnessState::Valid || !std::isfinite(metrics.loss.score()))
         return decline(Reason::NumericalFailure);
 
-    const auto normalized = static_cast<long double>(metrics.loss.score()) *
-                            static_cast<long double>(rows) / centeredSquares;
-    result.normalizedTrainingSse = static_cast<double>(normalized);
-    if (!std::isfinite(normalized) ||
-        normalized > static_cast<long double>(config.maximumNormalizedTrainingSse))
+    if (!genetik_quadratic_detail::checkedWorkAdd(work, publicScoreUnits, workLimit))
+        return decline(Reason::ResourceLimit);
+    const auto normalized =
+        genetik_quadratic_detail::normalizedResidual(training, checked, responseScale);
+    if (!normalized)
+        return decline(Reason::NumericalFailure);
+    result.normalizedTrainingSse = static_cast<double>(*normalized);
+    if (!std::isfinite(*normalized) ||
+        *normalized > static_cast<long double>(config.maximumNormalizedTrainingSse) ||
+        (config.maximumNormalizedTrainingSse == 0.0 && metrics.maxAbsoluteError != 0.0))
         return decline(Reason::ResidualRejected);
 
     result.nodes = checked.nodeCount();

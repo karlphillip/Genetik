@@ -35,13 +35,15 @@ charged stages before allocating the design matrix.
 
 `workUnits` includes the response scan, feature construction and scaling,
 feature ranking, support construction, coefficient placeholder replacement,
-refit-basis evaluation, both QR solvers, and final public-problem scoring.
+refit-basis evaluation, both QR solvers, public-problem scoring, and a
+separate pass for the normalized residual. Each of the two final passes
+is charged one work unit per expression node per training row.
 QR operations are charged by the shared Householder routine. The other stages
 use conservative, deterministic operation bounds. `estimatedWorkUnits` is the
 preflight upper bound; it may exceed the final `workUnits` when support pruning
-reduces the second solve or materialization work. The accepted expression is
-also scored with `RegressionProblem::measureWithWork`; the returned scoring row
-and arithmetic counters are available in the result.
+reduces the second solve or materialization work. The scoring row and
+arithmetic counters report only the `RegressionProblem::measureWithWork`
+pass.
 
 The default acceptance rule is
 
@@ -49,9 +51,15 @@ The default acceptance rule is
 training SSE / centered training-target sum of squares <= 1e-12
 ```
 
-and the minimum observed QR diagonal ratio defaults to `1e-10`. These are
-explicitly named, configurable thresholds. Constant responses (including an
-all-zero response), rank-deficient designs, ill-conditioned fits, coefficients
+and the minimum observed QR diagonal ratio defaults to `1e-10`. The residual
+pass evaluates the checked expression in binary64, then scales the residuals
+and targets by a common power of two before computing the ratio. This
+preserves relative errors when the public MSE rounds to zero for tiny
+responses. A zero residual threshold requires every prediction to equal its
+training target. Both thresholds are configurable.
+
+Constant responses (including all-zero responses), rank-deficient designs,
+ill-conditioned fits, coefficients
 outside `RegressionProblem::limits().maxAbsConstant`, grammar/size failures,
 and resource limits return stable typed reasons. Allocation failures and
 unexpected operational exceptions propagate. A small or numerically

@@ -28,13 +28,17 @@ def children_cpu():
 
 def execute(argv, name, limit_cpu, limit_wall=30):
     OUT.mkdir(exist_ok=True)
+    remaining = GLOBAL_LIMIT - ARCHIVE_DEBIT - sum(float(r["cpu_s"]) for r in ledger)
+    if remaining < 1.0:
+        raise RuntimeError("less than one second remains; no child launched")
+    child_cpu_limit = max(1, int(min(limit_cpu, remaining)))
     logfile = OUT / (name + ".stdout")
     errfile = OUT / (name + ".stderr")
     before = children_cpu()
     t0 = time.monotonic()
     peak_rss_kb = 0
     def limits():
-        resource.setrlimit(resource.RLIMIT_CPU, (max(1, int(limit_cpu + 1)), max(2, int(limit_cpu + 2))))
+        resource.setrlimit(resource.RLIMIT_CPU, (child_cpu_limit, child_cpu_limit))
         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     with logfile.open("wb") as out, errfile.open("wb") as err:
         p = subprocess.Popen([str(x) for x in argv], cwd=OUT, stdout=out, stderr=err, preexec_fn=limits)

@@ -1,0 +1,4 @@
+seed	family	reason
+2026129401	log_radical	prior child attempt failed or was interrupted; all remaining arms retained as missing; no retry
+2026129527	exp_product3	cumulative prospective CPU guard stopped before refit arms; trajectory and pair pass retained, both primary outcomes missing
+2026129528-2026129540	exp_product3	not started; cumulative prospective CPU reserve exhausted

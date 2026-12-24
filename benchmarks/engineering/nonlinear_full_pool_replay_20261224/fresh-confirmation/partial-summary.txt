@@ -1,0 +1,7 @@
+completed paired primary datasets: 65 / 80
+log_radical: n=39, full=38, top32=8, paired wins/losses/ties=30/0/9, descriptive exact p=1.86264515e-09, invalid interpolation=0/0, invalid wider=0/0, median wider MSE=4.00511288e-22/0.000174324625, median arm CPU=1.92726/1.8675s, median nodes=15/15
+exp_product3: n=26, full=15, top32=4, paired wins/losses/ties=11/0/15, descriptive exact p=0.0009765625, invalid interpolation=0/2, invalid wider=0/4, median wider MSE=8.76412739e-20/0.0305621718, median arm CPU=2.0291/2.00605s, median nodes=17.0/17.0
+overall observed: full=53, top32=12, wins/losses/ties=41/0/24, descriptive exact p=9.09494702e-13
+fresh supervised child CPU=160.288636000s; summed child elapsed=163.354661833s; maximum observed child RSS=11648 KiB
+completed full-pool pair generations=1340; maximum pair-vector estimate=1728240 bytes; maximum eligible terms=380
+arm CPU ceiling violations=0 of 130 completed arms

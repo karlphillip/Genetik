@@ -1,0 +1,31 @@
+workload seed call ordered swap ac signed arg wrap new_direct new_either valid_members_ac initial_ac final_ac
+exp_product3 2026128101 exp 0 0 0 0 101 98 98 296 0 0 0
+exp_product3 2026128101 sin 0 1 1 1 5 5 4 84 1 0 0
+exp_product3 2026128102 exp 0 0 0 0 1 1 1 4 0 0 0
+exp_product3 2026128102 sin 0 0 0 0 1 1 1 89 0 0 0
+feynman5 2026129101 sqrt 0 0 0 0 0 0 0 0 0 0 0
+log_radical 2026127101 log 0 0 0 0 125 109 109 438 0 0 0
+log_radical 2026127101 sqrt 0 2 2 2 60 47 45 233 2 0 0
+log_radical 2026127102 log 0 0 0 0 54 53 53 576 0 0 0
+log_radical 2026127102 sqrt 0 0 0 0 22 21 21 148 0 0 0
+nested3 2026126101 sin 0 0 0 0 0 0 0 0 0 0 0
+nested3 2026126101 cos 0 0 0 0 1 1 1 1 0 0 0
+nested3 2026126102 sin 0 0 0 0 0 0 0 0 0 0 0
+nested3 2026126102 cos 0 0 0 0 3 3 3 3 0 0 0
+trig_interaction 2026125101 sin 0 0 0 0 3 3 3 26 NA 0 0
+trig_interaction 2026125102 sin 0 0 0 0 0 0 0 2 0 0 0
+workload seed possible distinct_shapes site_bearing sites matching_edits expected adapted either expected_either
+exp_product3 2026128101 102 73 443 1030 102 7.3386 294 352 9.817
+exp_product3 2026128102 2 2 118 140 2 0.3 92 93 6.7644
+feynman5 2026129101 0 0 383 1000 0 0.0 0 0 0.0
+log_radical 2026127101 153 118 333 632 162 17.8633 542 551 41.5034
+log_radical 2026127102 74 61 476 757 74 10.4467 636 638 40.2391
+nested3 2026126101 1 1 152 197 1 0.2 0 1 0.0286
+nested3 2026126102 3 3 98 145 3 0.6 0 3 0.073
+trig_interaction 2026125101 3 2 527 1544 3 0.3 25 26 0.4434
+trig_interaction 2026125102 0 0 237 453 0 0.0 2 2 0.0419
+workload seed generation proposal_id swapped_match_expression
+exp_product3 2026128101 5 229 sin((x2 * (-2.0)))
+log_radical 2026127101 15 647 (sqrt((0.0 + x1)) + 1.0)
+log_radical 2026127101 16 721 (sqrt(((0.0 + x1) + sqrt((sqrt((0.625 + x1)) + 1.0)))) + 0.75)
+totals {'offspring': 8280, 'member_rows': 8064, 'either': 1666, 'adapted': 1591, 'extended_edits': 129650, 'extended_hits': 2336, 'expected_either': 98.9108, 'possible': 338, 'eligible': 2767, 'sites': 5898, 'hits': 347, 'distinct_per_run': 260, 'expected_uniform': 37.0486, 'ordered': 0, 'swap': 3, 'ac': 3, 'signed': 3, 'arg': 376, 'wrap': 342}

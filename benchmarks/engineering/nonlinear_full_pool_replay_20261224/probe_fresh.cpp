@@ -3,6 +3,7 @@
 #define main archived_driver_main
 #include "assembly_refine.cpp"
 #undef main
+#include <unordered_map>
 #ifdef GENETIK_RENAME_MAIN
 #define main nonlinear_probe_main
 #endif
@@ -100,12 +101,12 @@ const std::vector<Policy> policies{
 };
 
 Result run(const Policy& p, const std::vector<Entry>& pool, const Problem& problem, double cpuCap = -1.0, std::uint64_t controlSeed = 0) {
+    if (pool.empty()) throw std::invalid_argument("empty candidate pool");
     const auto t = std::clock();
     const auto wall = Clock::now();
     const auto& first = pool.front();
     Result out{first.initial, first.generation, first.rank};
     std::vector<const Entry*> ordered;
-    if (pool.empty()) throw std::invalid_argument("empty candidate pool");
     if (p.randomDifferent) {
         ordered.push_back(&pool.front());
         std::vector<const Entry*> eligible;
@@ -206,14 +207,19 @@ int main(int argc, char** argv) try {
         }
         return 0;
     }
-    require(argc==2||argc==3,"usage: probe_fresh pair-slots.tsv [seed-list.tsv]");
+    require(argc>=2&&argc<=5,"usage: probe_fresh pair-slots.tsv [seed-list.tsv [cpu-cap-by-seed.tsv [both|fixed|cpu]]]");
+    const std::string requestedMode=argc>=5?argv[4]:"both";
+    require(requestedMode=="both"||requestedMode=="fixed"||requestedMode=="cpu"||
+            requestedMode=="fixed-primary"||requestedMode=="cpu-primary","invalid requested mode");
     const auto start=std::clock(); std::ofstream fitFile("fit-history.tsv"); require(bool(fitFile),"open fit history");
     fitFile<<"seed\tmode\tarm\tgeneration\trank\tstart_mse\tfinish_mse\tloss_attempts\tjacobians\tlinear_solves\tstop\texpression\n";
     std::ifstream input(argv[1]); require(bool(input),"open pair slots");
     std::string line; require(bool(std::getline(input,line)),"missing header");
     std::map<std::uint64_t,std::vector<std::vector<std::string>>> groups;
     std::set<std::uint64_t> selectedSeeds;
-    if(argc==3){std::ifstream sf(argv[2]);require(bool(sf),"open seed list");while(std::getline(sf,line))if(!line.empty())require(selectedSeeds.insert(std::stoull(line)).second,"duplicate selected seed");require(!selectedSeeds.empty(),"empty selected seed list");}
+    if(argc>=3){std::ifstream sf(argv[2]);require(bool(sf),"open seed list");while(std::getline(sf,line))if(!line.empty())require(selectedSeeds.insert(std::stoull(line)).second,"duplicate selected seed");require(!selectedSeeds.empty(),"empty selected seed list");}
+    std::unordered_map<std::uint64_t,double> cpuCaps;
+    if(argc>=4){std::ifstream cf(argv[3]);require(bool(cf),"open CPU cap file");while(std::getline(cf,line)){if(line.empty())continue;const auto f=splitTab(line);require(f.size()==2,"bad CPU cap row");const auto seed=std::stoull(f[0]);const auto cap=std::stod(f[1]);require(std::isfinite(cap)&&cap>0&&cpuCaps.emplace(seed,cap).second,"invalid or duplicate CPU cap");}require(cpuCaps.size()==selectedSeeds.size(),"CPU cap coverage mismatch");for(auto seed:selectedSeeds)require(cpuCaps.count(seed),"missing CPU cap");}
     while(std::getline(input,line)){auto f=splitTab(line);require(f.size()==8,"pair slot fields");groups[std::stoull(f[0])].push_back(std::move(f));}
     if(argc==2) require(groups.size()==40,"expected forty trajectories");
     else {for(auto it=groups.begin();it!=groups.end();)if(!selectedSeeds.count(it->first))it=groups.erase(it);else ++it;require(groups.size()==selectedSeeds.size(),"seed list/group identity mismatch");}
@@ -227,7 +233,9 @@ int main(int argc, char** argv) try {
             const auto generation=std::stoul(f[1]), rank=std::stoul(f[2]);
             require(std::stoull(f[0])==seed&&generation>=1&&generation<=20&&rank>=1&&rank<=8&&seen.emplace(generation,rank).second,"pair identity");
             if(f[5]=="ok") all.push_back(decode(f,prob,train.front().inputs.size()));
-            else require(f[5]=="invalid"||f[5]=="missing","pair status");
+            else require(f[5]=="missing"||f[5]=="qr_invalid"||f[5]=="coefficient_bound"||
+                         f[5]=="expression_limit"||f[5]=="training_evaluation_invalid"||
+                         f[5]=="candidate_invalid","pair status");
         }
         require(seen.size()==160,"missing retained trial slot");
         std::sort(all.begin(),all.end(),earlier);
@@ -236,14 +244,24 @@ int main(int argc, char** argv) try {
         for(const auto& e:winners) frozen<<seed<<'\t'<<e.generation<<'\t'<<e.rank<<'\t'<<e.leftText<<'\t'<<e.rightText<<'\t'<<std::setprecision(17)<<e.initial.loss<<'\t'<<e.initial.text<<'\n';
         if(winners.empty()) { std::cerr<<"no valid pair for "<<seed<<'\n'; continue; }
         const auto controlSeed=seed^0xD1B54A32D192ED03ULL;
+        const double cpuCap=cpuCaps.count(seed)?cpuCaps.at(seed):-1.0;
         for(const auto& policy:policies){
+            const bool primaryOnly=requestedMode.ends_with("-primary");
+            if(primaryOnly&&policy.name!="SdivScale")continue;
+            if(requestedMode=="fixed"&&policy.name!="S1"&&policy.name!="S2scale"&&
+               policy.name!="Sdiv"&&policy.name!="LMdivScale"&&policy.name!="SdivScale"&&
+               policy.name!="SrandDivScale")continue;
             const auto& pool=policy.k==2?all:winners;
-            out.push_back({seed,"fixed",policy.name,run(policy,pool,prob,-1.0,controlSeed)});
-            out.push_back({seed,"cpu",policy.name,run(policy,pool,prob,0.0918385,controlSeed)});
+            if(requestedMode=="both"||requestedMode=="fixed"||requestedMode=="fixed-primary")
+                out.push_back({seed,"fixed",policy.name,run(policy,pool,prob,-1.0,controlSeed)});
+            if(requestedMode=="both"||requestedMode=="cpu"||requestedMode=="cpu-primary")
+                out.push_back({seed,"cpu",policy.name,run(policy,pool,prob,cpuCap,controlSeed)});
         }
         Policy noFit{"A",false,false,false,0};
-        out.push_back({seed,"fixed","A",run(noFit,winners,prob,-1.0,controlSeed)});
-        out.push_back({seed,"cpu","A",run(noFit,winners,prob,0.0918385,controlSeed)});
+        if(requestedMode=="both"||requestedMode=="fixed"||requestedMode=="fixed-primary")
+            out.push_back({seed,"fixed","A",run(noFit,winners,prob,-1.0,controlSeed)});
+        if(requestedMode=="both"||requestedMode=="cpu"||requestedMode=="cpu-primary")
+            out.push_back({seed,"cpu","A",run(noFit,winners,prob,cpuCap,controlSeed)});
     }
     std::cerr<<"refit_cpu_s="<<double(std::clock()-start)/CLOCKS_PER_SEC<<" records="<<out.size()<<'\n';
     std::cout<<"seed\tmode\tarm\tgeneration\trank\tfits\tscales\tskipped\tloss_attempts\tjacobians\tlinear_solves\tcpu_s\twall_s\ttraining_mse\tinterpolation_mse\textrapolation_mse\tnodes\tdepth\texpression\tstops\n"<<std::setprecision(17);

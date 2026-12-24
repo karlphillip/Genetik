@@ -119,8 +119,10 @@ std::string csvQuote(std::string value) {
     return result;
 }
 std::string familyFor(std::uint64_t seed) {
-    if ((seed >= 2026127101ULL && seed <= 2026127220ULL) || (seed >= 2026127201ULL && seed <= 2026127220ULL)) return "log_radical";
-    if ((seed >= 2026128101ULL && seed <= 2026128220ULL)) return "exp_product3";
+    if ((seed >= 2026127101ULL && seed <= 2026127220ULL) ||
+        (seed >= 2026129401ULL && seed <= 2026129440ULL)) return "log_radical";
+    if ((seed >= 2026128101ULL && seed <= 2026128220ULL) ||
+        (seed >= 2026129501ULL && seed <= 2026129540ULL)) return "exp_product3";
     throw std::invalid_argument("unrecognized archived seed");
 }
 std::size_t dimensionsFor(const std::string& family) { return family == "log_radical" ? 2 : 3; }
@@ -148,17 +150,25 @@ std::vector<RegressionRow> rows(std::uint64_t seed, std::size_t count,
     const auto mode = dataSeed % 3;
     for (std::size_t i = 0; i < count; ++i) {
         std::vector<double> x(dims);
-        for (std::size_t j = 0; j < dims; ++j) {
-            const auto [lo, hi] = bounds(seed, j, extrapolation);
-            std::uniform_real_distribution<double> u(lo, hi);
-            double value = u(g);
-            if (mode == 1) value = 0.5 * (u(g) + u(g));
-            else if (mode == 2) {
-                std::normal_distribution<double> n((lo + hi) / 2, (hi - lo) / 5);
-                value = std::clamp(n(g), lo, hi);
+        bool outside = false;
+        do {
+            outside = false;
+            for (std::size_t j = 0; j < dims; ++j) {
+                const auto [lo, hi] = bounds(seed, j, extrapolation);
+                std::uniform_real_distribution<double> u(lo, hi);
+                double value = u(g);
+                if (mode == 1) value = 0.5 * (u(g) + u(g));
+                else if (mode == 2) {
+                    std::normal_distribution<double> n((lo + hi) / 2, (hi - lo) / 5);
+                    value = std::clamp(n(g), lo, hi);
+                }
+                x[j] = value;
+                if (extrapolation) {
+                    const auto [trainLo, trainHi] = bounds(seed, j, false);
+                    outside = outside || value < trainLo || value > trainHi;
+                }
             }
-            x[j] = value;
-        }
+        } while (extrapolation && !outside);
         output.push_back({x, target(seed, p, x)});
     }
     return output;

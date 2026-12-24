@@ -42,10 +42,57 @@ std::vector<std::pair<std::size_t,std::size_t>> intervals(const std::vector<Expr
 std::string unaryName(ExpressionKind k){switch(k){case ExpressionKind::Sin:return "sin";case ExpressionKind::Cos:return "cos";case ExpressionKind::Log:return "log";case ExpressionKind::Exp:return "exp";case ExpressionKind::Sqrt:return "sqrt";default:return "unknown";}}
 bool variableBearingArithmetic(const std::vector<ExpressionNode>&nodes,std::pair<std::size_t,std::size_t> in){bool has=false;for(std::size_t i=in.first;i<in.second;++i){auto k=nodes[i].kind();if(k==ExpressionKind::Variable)has=true;else if(k==ExpressionKind::Constant){}else if(k==ExpressionKind::Add||k==ExpressionKind::Subtract||k==ExpressionKind::Multiply||k==ExpressionKind::Divide){}else return false;}return has;}
 Expression slice(const Expression&e,std::pair<std::size_t,std::size_t> in,ExpressionLimits limits){auto n=e.nodes();return Expression(std::span<const ExpressionNode>(n.data()+in.first,in.second-in.first),e.variableCount(),limits);}
-std::vector<Expression> generatedTerms(const Batch&batch,std::size_t dimensions,ExpressionLimits limits,std::size_t&raw,std::size_t&dups,std::size_t&invalid,std::ofstream&sourceOut){static const std::array<ExpressionKind,5> ops{ExpressionKind::Sin,ExpressionKind::Cos,ExpressionKind::Log,ExpressionKind::Exp,ExpressionKind::Sqrt};static const std::array<double,4> starts{-1.0,-0.5,0.5,1.0};std::vector<Expression> out;std::unordered_map<std::string,std::size_t> seen;auto add=[&](Expression e,int proposal,std::size_t root,const std::string&kind,const std::string&op,std::optional<double>start){++raw;auto k=exact(e);auto [it,inserted]=seen.emplace(k,out.size());const auto termIndex=it->second;if(!inserted)++dups;else out.push_back(std::move(e));sourceOut<<(batch.family==0?"log_radical":"exp_product3")<<'\t'<<batch.seed<<'\t'<<batch.generation<<'\t'<<termIndex<<'\t'<<proposal<<'\t'<<root<<'\t'<<kind<<'\t'<<op<<'\t';if(start)sourceOut<<std::setprecision(17)<<*start;else sourceOut<<'.';sourceOut<<'\n';};for(const auto&[proposal,text]:batch.offspring){Expression parent=parseExpression("0",dimensions,{},limits);try{parent=parseExpression(text,dimensions,{},limits);}catch(...){++invalid;continue;}auto nodes=parent.nodes();auto spans=intervals(nodes);for(std::size_t i=0;i<nodes.size();++i){const auto k=nodes[i].kind();if(std::find(ops.begin(),ops.end(),k)!=ops.end()){try{add(slice(parent,spans[i],limits),proposal,i,"existing_call",unaryName(k),{});}catch(...){++invalid;}}
- for(auto op:ops){if(variableBearingArithmetic(nodes,spans[i])){try{auto arg=slice(parent,spans[i],limits);add(Expression::unary(op,arg,limits),proposal,i,"direct_wrap",unaryName(op),{});}catch(...){++invalid;}}
- if(k==ExpressionKind::Variable){const auto v=nodes[i].variableIndex();auto var=Expression::variable(v,dimensions,limits);for(double c:starts){try{auto ce=Expression::constant(c,dimensions,limits);auto arg=Expression::binary(ExpressionKind::Add,var,ce,limits);add(Expression::unary(op,arg,limits),proposal,i,"variable_shift",unaryName(op),c);auto scaled=Expression::binary(ExpressionKind::Multiply,var,ce,limits);add(Expression::unary(op,scaled,limits),proposal,i,"variable_scale",unaryName(op),c);}catch(...){++invalid;}}}
- }} }return out;}
+std::vector<Expression> generatedTerms(const Batch& batch, std::size_t dimensions,
+                                      ExpressionLimits limits, std::size_t& raw,
+                                      std::size_t& dups, std::size_t& invalid,
+                                      std::ofstream& sourceOut) {
+    static const std::array<ExpressionKind,5> ops{ExpressionKind::Sin,ExpressionKind::Cos,
+        ExpressionKind::Log,ExpressionKind::Exp,ExpressionKind::Sqrt};
+    static const std::array<double,4> starts{-1.0,-0.5,0.5,1.0};
+    std::vector<Expression> out;
+    std::unordered_map<std::string,std::size_t> seen;
+    auto attempt=[&](auto&& fn){
+        try { fn(); }
+        catch(const std::invalid_argument&) { ++invalid; }
+        catch(const std::length_error&) { ++invalid; }
+        catch(const std::out_of_range&) { ++invalid; }
+    };
+    auto add=[&](Expression e,int proposal,std::size_t root,const std::string& kind,
+                 const std::string& op,std::optional<double> start){
+        ++raw;auto k=exact(e);auto [it,inserted]=seen.emplace(k,out.size());
+        const auto termIndex=it->second;if(!inserted)++dups;else out.push_back(std::move(e));
+        sourceOut<<(batch.family==0?"log_radical":"exp_product3")<<'\t'<<batch.seed<<'\t'
+                 <<batch.generation<<'\t'<<termIndex<<'\t'<<proposal<<'\t'<<root<<'\t'
+                 <<kind<<'\t'<<op<<'\t';
+        if(start)sourceOut<<std::setprecision(17)<<*start;else sourceOut<<'.';
+        sourceOut<<'\n';
+    };
+    for(const auto& [proposal,text]:batch.offspring){
+        Expression parent=Expression::constant(0.0,dimensions,limits);
+        try { parent=parseExpression(text,dimensions,{},limits); }
+        catch(const std::invalid_argument&) { ++invalid;continue; }
+        catch(const std::length_error&) { ++invalid;continue; }
+        catch(const std::out_of_range&) { ++invalid;continue; }
+        const auto nodes=parent.nodes();const auto spans=intervals(nodes);
+        for(std::size_t i=0;i<nodes.size();++i){
+            const auto kind=nodes[i].kind();
+            if(std::find(ops.begin(),ops.end(),kind)!=ops.end())
+                attempt([&]{add(slice(parent,spans[i],limits),proposal,i,"existing_call",unaryName(kind),{});});
+            for(const auto op:ops){
+                if(variableBearingArithmetic(nodes,spans[i]))
+                    attempt([&]{auto arg=slice(parent,spans[i],limits);add(Expression::unary(op,arg,limits),proposal,i,"direct_wrap",unaryName(op),{});});
+                if(kind==ExpressionKind::Variable){
+                    const auto var=Expression::variable(nodes[i].variableIndex(),dimensions,limits);
+                    for(const auto c:starts){
+                        attempt([&]{const auto ce=Expression::constant(c,dimensions,limits);const auto arg=Expression::binary(ExpressionKind::Add,var,ce,limits);add(Expression::unary(op,arg,limits),proposal,i,"variable_shift",unaryName(op),c);});
+                        attempt([&]{const auto ce=Expression::constant(c,dimensions,limits);const auto arg=Expression::binary(ExpressionKind::Multiply,var,ce,limits);add(Expression::unary(op,arg,limits),proposal,i,"variable_scale",unaryName(op),c);});
+                    }
+                }
+            }
+        }
+    }
+    return out;
+}
 struct Term {Expression e;std::string key;std::vector<double> values;double mse{};double intercept{},coef{};};
 struct LeastSquares {std::vector<double> coefficients;double pivotRatio;};
 std::optional<LeastSquares> solve(const std::vector<std::vector<double>>& design,const std::vector<double>&y){try{auto r=genetik_rational_detail::householderLeastSquaresDetailed(design,y,10000,3,32*1024*1024);if(!std::isfinite(r.pivotRatio)||r.pivotRatio<1e-10)return {};return LeastSquares{std::move(r.coefficients),r.pivotRatio};}catch(...){return {};}}

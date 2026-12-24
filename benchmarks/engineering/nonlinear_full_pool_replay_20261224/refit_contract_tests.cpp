@@ -18,6 +18,18 @@ double targetOther(double x,double z) { return 0.4*std::sin(x)+0.3*std::cos(z)+0
 std::uint64_t bits(double x) { return std::bit_cast<std::uint64_t>(x); }
 }
 int main() try {
+    check(familyFor(2026129401ULL)=="log_radical"&&familyFor(2026129440ULL)=="log_radical"&&
+          familyFor(2026129501ULL)=="exp_product3"&&familyFor(2026129540ULL)=="exp_product3",
+          "fresh seed-family binding");
+    for (const auto seed : {2026129401ULL,2026129501ULL}) {
+        const auto extra=rows(seed,256,seed+0x30000ULL,true);
+        check(extra.size()==256,"wider assessment row count");
+        for(const auto& row:extra){bool outside=false;for(std::size_t j=0;j<row.inputs.size();++j){const auto [lo,hi]=bounds(seed,j,false);outside=outside||row.inputs[j]<lo||row.inputs[j]>hi;}check(outside,"wider row is not outside training box");}
+    }
+    bool emptyRejected=false;
+    try { (void)run(Policy{"S1",true,false,false,1}, {}, {}, -1.0, 0); }
+    catch(const std::invalid_argument&) { emptyRejected=true; }
+    check(emptyRejected,"empty candidate pool was accessed before validation");
     const ExpressionLimits lim{31,8,2.0};
     const auto train=rowsFor(targetLinear);
     auto problem=RegressionProblem::create(train,lim);

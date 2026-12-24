@@ -1,5 +1,26 @@
 # Nonlinear assembly replay across all eligible terms
 
+## Frozen fresh screen
+
+`PLAN.md` freezes the 80-dataset confirmation IDs, sampling streams,
+acceptance criteria, and the 6-process-CPU-second arm ceiling before any
+fresh data are generated. `run_fresh.py` supervises one trace per dataset,
+one shared full/top-32 term-and-pair pass, then fixed-work and primary
+equal-CPU refits. It records each child CPU/elapsed/RSS, preserves each
+child's stdout/stderr, alternates the primary arm order, and refuses an
+automatic restart once its append-only execution ledger exists. The script
+uses the recorded archived-stage debit of 1,040 CPU seconds and a conservative
+1,200-second elapsed debit; it stops before the authorized 1,200/2,400 totals.
+No failed invocation is retried.
+
+Build with `build.sh`, run the contract tests, then execute
+`python3 benchmarks/engineering/nonlinear_full_pool_replay_20261224/run_fresh.py`
+from the repository root. Generated outputs live under the untracked
+`fresh-confirmation/` directory until sanitized and reviewed. Full/top-32
+shared feature work is charged to both standalone arm budgets, while actual
+global process CPU is charged only once. The fixed-work side arms are
+exploratory and do not replace the primary CPU-capped comparison.
+
 ## Decision
 
 Test the term cutoff directly on fresh data. The [previous assignment](https://github.com/karlphillip/Genetik/blob/72a1650556a26669bc206caf434d2781ef5ec3fa/benchmarks/engineering/nonlinear_refit_budget_20261224/JETSON_TASK.md) specified unrestricted ranking. The [Jetson plan](https://github.com/karlphillip/Genetik/blob/38fa9372c116c5ec075289b4bb9b19150631d618/benchmarks/engineering/nonlinear_refit_budget_20261224/PLAN.md) explicitly restored the 32-term cutoff and [pair_screen.cpp](https://github.com/karlphillip/Genetik/blob/38fa9372c116c5ec075289b4bb9b19150631d618/benchmarks/engineering/nonlinear_refit_budget_20261224/fresh/pair_screen.cpp) enforces it. The published 10/40 applies to that restricted pool. It met the screen's original overlapping wider-domain criterion. The separate outside-box comparison flagged a log/radical regression.

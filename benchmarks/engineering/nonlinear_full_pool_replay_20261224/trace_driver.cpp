@@ -53,7 +53,11 @@ std::pair<double,double> bounds(std::size_t w,std::size_t j,bool extra){
 }
 std::vector<RegressionRow> rows(std::size_t w,const Law&p,std::size_t n,std::uint64_t seed,bool extra){
   std::mt19937_64 g(seed);std::vector<RegressionRow> out;out.reserve(n);const unsigned mode=seed%3;
-  for(std::size_t i=0;i<n;++i){std::vector<double>x(specs[w].dims);for(std::size_t j=0;j<x.size();++j){auto[lo,hi]=bounds(w,j,extra);std::uniform_real_distribution<double>u(lo,hi);double z=u(g);if(mode==1)z=.5*(u(g)+u(g));else if(mode==2){std::normal_distribution<double>q((lo+hi)/2,(hi-lo)/5);z=std::clamp(q(g),lo,hi);}x[j]=z;}out.push_back({x,f(w,p,x)});}return out;
+  for(std::size_t i=0;i<n;++i){
+    std::vector<double>x(specs[w].dims);bool outside=false;
+    do {outside=false;for(std::size_t j=0;j<x.size();++j){auto[lo,hi]=bounds(w,j,extra);std::uniform_real_distribution<double>u(lo,hi);double z=u(g);if(mode==1)z=.5*(u(g)+u(g));else if(mode==2){std::normal_distribution<double>q((lo+hi)/2,(hi-lo)/5);z=std::clamp(q(g),lo,hi);}x[j]=z;if(extra){auto[trainLo,trainHi]=bounds(w,j,false);outside=outside||z<trainLo||z>trainHi;}}}while(extra&&!outside);
+    out.push_back({x,f(w,p,x)});
+  }return out;
 }
 double mse(const Expression&e,const std::vector<RegressionRow>&r){long double sum=0;for(auto&v:r){auto y=e.evaluate(v.inputs);if(!y.valid())return std::numeric_limits<double>::infinity();long double d=static_cast<long double>(y.value())-v.target;sum+=d*d;}return static_cast<double>(sum/r.size());}
 double normRmse(double m,const std::vector<RegressionRow>&train){long double mean=0;for(auto&r:train)mean+=r.target;mean/=train.size();long double ss=0;for(auto&r:train){long double z=r.target-mean;ss+=z*z;}return ss>0?std::sqrt(m/(static_cast<double>(ss/train.size()))):std::numeric_limits<double>::infinity();}

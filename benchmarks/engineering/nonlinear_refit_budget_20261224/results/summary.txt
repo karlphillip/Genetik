@@ -1,0 +1,28 @@
+0 through_selection_cpu=0.675947
+1 through_selection_cpu=0.732288
+2 through_selection_cpu=0.719968
+3 through_selection_cpu=0.73591
+4 through_selection_cpu=0.714711
+5 through_selection_cpu=0.69192
+6 through_selection_cpu=0.683283
+7 through_selection_cpu=0.677658
+8 through_selection_cpu=0.687559
+9 through_selection_cpu=0.72679
+10 through_selection_cpu=0.693896
+11 through_selection_cpu=0.747587
+12 through_selection_cpu=0.708047
+Jetson D trials pooled at trajectory granularity: [3, 1]
+arm, joint 1e-8 and 1e-12, trials, loss attempts, median total CPU ms, median wall ms, disproved
+C20 [0, 0] 80 10240 231.985 231.387 4
+LM20 [3, 3] 80 1675 207.798 208.579 4
+LM1 [1, 1] 4 22 3.998 3.353 4
+LM2 [1, 1] 8 44 8.003 6.904 4
+LM2scale [1, 1] 8 298 36.0 35.929 4
+LMdiv [1, 1] 8 63 7.998 8.044 4
+LMdivScale [2, 2] 8 178 20.001 22.576 4
+CdivScale [0, 0] 8 1024 27.999 26.937 4
+S1 [3, 3] 4 60 11.431 8.571 4
+S2 [3, 3] 8 116 19.995 17.912 4
+S2scale [3, 3] 8 370 47.972 47.368 4
+Sdiv [3, 3] 8 172 23.999 23.473 4
+SdivScale [4, 4] 8 287 39.985 38.906 4

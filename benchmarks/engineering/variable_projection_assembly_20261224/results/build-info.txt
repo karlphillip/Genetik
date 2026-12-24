@@ -1,0 +1,11 @@
+CPU platform: aarch64 Jetson
+Compiler: GCC 13.3.0
+C++ standard: C++20
+Strict optimized flags: -O2 -DNDEBUG -ffp-contract=off -fno-fast-math -pthread
+Python: 3.12
+NumPy: 1.26.4
+BLAS threads: OPENBLAS_NUM_THREADS=1
+Numerical stage cap: 300 process CPU seconds / 600 elapsed seconds
+Final 80-batch screen: 9.652838 process CPU seconds / 9.690922 elapsed seconds from run-manifest.txt
+Reproduction rerun: 9.72357 process CPU seconds / 9.74458 elapsed seconds (reported by driver; timings vary)
+Compilation is excluded. Four trajectories, each with 20 archived batches. No new dataset observations or evolutionary search.

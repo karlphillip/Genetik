@@ -1,0 +1,5 @@
+Exact pair-audit reproduction on Jetson
+Compiler: GCC 13.3.0, aarch64; long double is 16 bytes, 113 significand bits.
+Flags: -std=c++20 -O2 -DNDEBUG -ffp-contract=off -fno-fast-math -pthread.
+The replayed audit summary is byte-identical to the published audit.txt.
+The 641-line TSV (header plus 640 trial associations) differs from the published x86-64 TSV in one expression string, row 333: seed 2026128101, generation 2, rank 4. Training MSE is byte-identical (0.0070864631762548131); only one coefficient's decimal representation differs by one final binary64 step. The Jetson is aarch64/GCC 13.3, while the source report records x86-64/GCC 14.2; long-double precision differs (113 vs 64 significant bits), changing an ill-conditioned tiny fitted coefficient. All other fields match. This row is not the frozen pair for that batch (the frozen winner is rank 1), so the coefficient text difference does not alter the selected common pair or downstream comparison.

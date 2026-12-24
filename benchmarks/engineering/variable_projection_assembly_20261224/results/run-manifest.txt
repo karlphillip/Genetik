@@ -1,0 +1,8 @@
+frozen_batches=80
+cpu_seconds=9.6528379999999991
+elapsed_seconds=9.6909220549999997
+cpu_limit_seconds=300
+elapsed_limit_seconds=600
+shared_pair_selection_and_validation_cpu_seconds=0.029846999999999999
+selected_source_trials=guided ranks 1..8; strict public training score, then nodes, then text
+D_cpu_budget=per_batch measured C process CPU; outcome is latest full-D best-so-far trace snapshot at or below the cap

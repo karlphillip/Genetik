@@ -1,0 +1,7 @@
+scoring_cpu_seconds=0.747463000
+scoring_elapsed_seconds=1.423144305
+witness_cpu_seconds=0.615124000
+witness_elapsed_seconds=0.621440947
+scored_records=1320
+witness_records=200
+statuses={'disproved': 200}

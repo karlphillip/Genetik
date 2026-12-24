@@ -1,0 +1,17 @@
+Both earlier confirmation files match all 720 case/method identities and candidate strings.
+Pilot / confirmation / overlap / union (identity) 240 240 80 400
+Pilot / confirmation / overlap / union (seed) 240 240 80 400
+All 240 challenge method records match on expression, work and stored error fields.
+Changed labels [(('grammar_or_expression_limit', 'constant_only_unsupported'), 4), (('invalid_input', 'unsupported_objective'), 6)]
+F exact by degree [(1, 11, 12), (2, 121, 148)]
+F challenge acceptances 0 []
+F fit + public score median / max ms 38.01 192.248
+F including assessment and overhead median / max ms 38.252 192.52
+F_factor exact by degree [(1, 11, 12), (2, 121, 148)]
+F_factor challenge acceptances 0 []
+F_factor fit + public score median / max ms 37.9675 192.239
+F_factor including assessment and overhead median / max ms 38.2055 192.504
+Q exact by degree [(1, 11, 12), (2, 121, 148)]
+Q challenge acceptances 45 [('constant_only', 2), ('near_collinear', 10), ('near_constant_response', 3), ('noisy_quadratic', 10), ('out_of_family_trigonometric', 10), ('weak_cubic_perturbation', 10)]
+Q fit + public score median / max ms 37.832 192.012
+Q including assessment and overhead median / max ms 38.08 192.28

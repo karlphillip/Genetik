@@ -3,7 +3,6 @@
 import csv
 import os
 import resource
-import signal
 import subprocess
 import sys
 import time
@@ -63,7 +62,8 @@ def execute(argv, name, limit_cpu, limit_wall=30):
            "stdout": str(logfile.relative_to(HERE)), "stderr": str(errfile.relative_to(HERE))}
     ledger.append(row)
     append_tsv(OUT / "process-accounting.tsv", row)
-    if ARCHIVE_WALL_DEBIT + (time.monotonic() - global_start) > GLOBAL_WALL_LIMIT:
+    prior_wall = sum(float(r["wall_s"]) for r in ledger) - wall
+    if ARCHIVE_WALL_DEBIT + prior_wall + (time.monotonic() - global_start) > GLOBAL_WALL_LIMIT:
         raise RuntimeError("global elapsed allowance reached; stage result accounted")
     if ARCHIVE_DEBIT + sum(float(r["cpu_s"]) for r in ledger) > GLOBAL_LIMIT:
         raise RuntimeError("global numerical CPU allowance reached; stage result accounted")
@@ -82,18 +82,37 @@ def append_tsv(path, row):
 
 def run():
     global ledger, global_start
-    ledger = []
     OUT.mkdir(exist_ok=True)
-    if (OUT / "process-accounting.tsv").exists():
-        raise RuntimeError("existing execution ledger: no automatic restart or rerun")
+    accounting = OUT / "process-accounting.tsv"
+    if accounting.exists():
+        if sys.argv[1:] != ["--continue-unstarted"]:
+            raise RuntimeError("existing ledger; pass --continue-unstarted to skip every attempted seed")
+        with accounting.open(newline="") as f:
+            ledger = list(csv.DictReader(f, delimiter="\t"))
+    else:
+        ledger = []
     global_start = time.monotonic()
     work = OUT / "work"
     work.mkdir(exist_ok=True)
     seeds = [(0, 2026129400 + i) for i in range(1, 41)] + [(1, 2026129500 + i) for i in range(1, 41)]
+    attempted = set()
+    for row in ledger:
+        try: attempted.add(int(row["name"].split("-")[1]))
+        except (ValueError, KeyError, IndexError): pass
+    completed = set()
+    dsfile = OUT / "datasets.tsv"
+    if dsfile.exists():
+        with dsfile.open(newline="") as f:
+            completed = {int(r["seed"]) for r in csv.DictReader(f, delimiter="\t")}
     # Each child has strict independent CPU and wall limits. Each trajectory is
     # generated once, then both pair arms use the same trace and term universe.
     for family, seed in seeds:
-        if ARCHIVE_WALL_DEBIT + (time.monotonic() - global_start) > GLOBAL_WALL_LIMIT:
+        if seed in attempted:
+            if seed not in completed:
+                append_tsv(OUT / "failures.tsv", {"seed": str(seed), "family": "log_radical" if family == 0 else "exp_product3",
+                    "reason": "prior child attempt failed or was interrupted; all remaining arms retained as missing; no retry"})
+            continue
+        if ARCHIVE_WALL_DEBIT + sum(float(r["wall_s"]) for r in ledger) + (time.monotonic() - global_start) > GLOBAL_WALL_LIMIT:
             raise RuntimeError("elapsed allowance reserve reached")
         fam = "log_radical" if family == 0 else "exp_product3"
         sd = work / str(seed); sd.mkdir(exist_ok=True)
@@ -129,7 +148,7 @@ def run():
         for pool in order:
             sdlist = sd / f"{pool}.seed-list.tsv"; sdlist.write_text(f"{seed}\n")
             capfile = sd / f"{pool}.caps.tsv"; capfile.write_text(f"{seed}\t{available[pool]:.9f}\n")
-            slotfile = pairroot / pool / "slots.tsv"
+            slotfile = pairroot / pool / f"pair-slots-{seed}.tsv"
             od = sd / f"refit-{pool}"; od.mkdir(exist_ok=True)
             # probe writes local files in cwd, so invoke through a small wrapper
             # directory by symlinking only the read-only input artifacts.
@@ -138,7 +157,7 @@ def run():
                 if not dst.exists(): dst.symlink_to(src.resolve())
             for mode in (("fixed", "cpu-primary") if pool == "full" else ("fixed-primary", "cpu-primary")):
                 log, cpu, wall = execute(
-                    [BIN / "probe_fresh", od / "slots.tsv", od / sdlist.name,
+                    [BIN / "probe_fresh", od / slotfile.name, od / sdlist.name,
                      od / capfile.name, mode],
                     f"refit-{seed}-{pool}-{mode}",
                     max(available[pool] if mode == "cpu-primary" else 24.0, .2), 60)

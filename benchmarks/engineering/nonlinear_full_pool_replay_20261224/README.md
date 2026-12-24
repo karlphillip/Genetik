@@ -13,6 +13,13 @@ uses the recorded archived-stage debit of 1,040 CPU seconds and a conservative
 1,200-second elapsed debit; it stops before the authorized 1,200/2,400 totals.
 No failed invocation is retried.
 
+During the first fresh dataset, qualification caught a wrapper-only filename
+mismatch before any refit: the tool emits `pair-slots-<seed>.tsv`. That seed's
+trajectory and pair screening are retained and charged; both refit arms are
+classified missing. The wrapper was corrected to bind the actual filename.
+`--continue-unstarted` is permitted only to skip the entire already-attempted
+seed and continue untouched frozen IDs; it never retries a process or seed.
+
 Build with `build.sh`, run the contract tests, then execute
 `python3 benchmarks/engineering/nonlinear_full_pool_replay_20261224/run_fresh.py`
 from the repository root. Generated outputs live under the untracked

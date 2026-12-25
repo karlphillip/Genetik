@@ -1,0 +1,8 @@
+Release: CONTRACTS_PASSED; example accepted.
+ASan+UBSan (ASAN_OPTIONS=detect_leaks=0, UBSAN_OPTIONS=halt_on_error=1): CONTRACTS_PASSED.
+TSan separate build: CONTRACTS_PASSED.
+Near-dependent full affine design x1=x0+1e-14*sin(i): deficient_design; 0 pair visits, 0 starts.
+3-variable correlated-predictor case x1=x0+0.1*w: residual; 593616 pairs, 12 starts, 813 LM attempts, 8 QR checks, 0 QR rejects; MSE 5.2015168515896378e-6; relative residual 0.0053194122085474969.
+Domain-stress input x0 spans [-1.95,1.95], target .4*sin(x0)+.2*cos(x1): accepted finite candidate from original stage; unsupported log/sqrt values are skipped during feature evaluation.
+Maximum supported shape (3 variables, 128 rows): accepted; 768 features, 298806 pair visits, 6 starts, 104 LM attempts, 4 QR checks, 0 rejected; process peak RSS 10752 KiB from RUSAGE_CHILDREN.ru_maxrss.
+The QR-rejected projection branch was not triggered by these cases. No exact continuous-domain or hard memory guarantee is inferred.

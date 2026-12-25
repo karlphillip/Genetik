@@ -2,6 +2,7 @@
 import argparse
 import ast
 import csv
+import io
 import json
 from pathlib import Path
 
@@ -27,6 +28,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('out', type=Path)
     parser.add_argument('schedule', type=Path)
+    parser.add_argument('--reuse-if-identical', action='store_true')
     args = parser.parse_args()
     root = args.out.resolve()
     schedule = tsv(args.schedule)
@@ -79,21 +81,29 @@ def main():
             candidate['target'] = target
             rows.append(candidate)
 
-    with (root/'candidate-manifest.tsv').open('x', newline='') as f:
-        fields = ('candidate_id','seed','family','kind','arm','generation','rank','expression','target',
-                  'stored_training','stored_interpolation','stored_wide')
-        writer = csv.DictWriter(f, fieldnames=fields, delimiter='\t', lineterminator='\n')
-        writer.writeheader(); writer.writerows(rows)
-    with (root/'native-score-input.tsv').open('x') as score, (root/'domain-input.tsv').open('x') as domain, \
-         (root/'witness-inputs.jsonl').open('x') as witness:
-        for r in rows:
-            print(r['seed'], r['expression'], sep='\t', file=score)
-            print(r['seed'], r['target'], r['expression'], sep='\t', file=domain)
-            box = [[.02,2.5],[-.8,.8]] if r['family']=='log_radical' else [[-1.44,1.44]]*3
-            print(json.dumps(dict(id=r['candidate_id'],target=r['target'],expression=r['expression'],box=box),
-                             allow_nan=False), file=witness)
+    fields = ('candidate_id','seed','family','kind','arm','generation','rank','expression','target',
+              'stored_training','stored_interpolation','stored_wide')
+    buffer=io.StringIO(newline='')
+    writer=csv.DictWriter(buffer,fieldnames=fields,delimiter='\t',lineterminator='\n')
+    writer.writeheader(); writer.writerows(rows)
+    manifest_text=buffer.getvalue()
+    score_lines=[]; domain_lines=[]; witness_lines=[]
+    for r in rows:
+        score_lines.append(f"{r['seed']}\t{r['expression']}\n")
+        domain_lines.append(f"{r['seed']}\t{r['target']}\t{r['expression']}\n")
+        box = [[.02,2.5],[-.8,.8]] if r['family']=='log_radical' else [[-1.44,1.44]]*3
+        witness_lines.append(json.dumps(dict(id=r['candidate_id'],target=r['target'],expression=r['expression'],box=box),
+                                       allow_nan=False)+'\n')
+    for name, text in (('candidate-manifest.tsv',manifest_text),('native-score-input.tsv',''.join(score_lines)),
+                       ('domain-input.tsv',''.join(domain_lines)),('witness-inputs.jsonl',''.join(witness_lines))):
+        dest=root/name
+        if dest.exists():
+            if not args.reuse_if_identical or dest.read_text()!=text:
+                raise ValueError(f'refusing to overwrite or reuse changed postprocess input: {dest}')
+        else:
+            dest.write_text(text)
     print(json.dumps(dict(candidates=len(rows), scheduled_ids=len(schedule), families={
-        k: sum(x['family']==k for x in schedule) for k in ('0','1')}), sort_keys=True))
+        k: sum(x['pair_family']==k for x in schedule) for k in ('0','1')}), sort_keys=True))
 
 
 if __name__ == '__main__':

@@ -1,6 +1,9 @@
 # Does a tighter LM gradient stop generalize?
 
-This branch contains a read-only audit of the published Jetson tolerance replay and a separate, unexecuted [fresh comparison](JETSON_TASK.md). Main remains at 28e9be6b5f930e6ea876e6fa4800df934cc769fb. No production settings change.
+This branch contains the independently reproduced archived audit and the
+completed, frozen fresh comparison. See [the full report](REPORT.md),
+[pre-execution plan](PLAN.md) and [accounting](ACCOUNTING.md). Main base is
+`28e9be6b5f930e6ea876e6fa4800df934cc769fb`. No production setting changed.
 
 ## What the archive establishes
 
@@ -30,4 +33,17 @@ Set R to benchmarks/engineering/nonlinear_coefficient_tolerance_20261225 inside 
     python3 -B "$D/audit.py" "$R" | cmp - "$D/audit.json"
     python3 -B "$D/test_confirmation.py"
 
-Seven tests include a mock of the entire scheduled trial loop. On Linux x86-64, GCC 14.2 compiled and linked the three fitting variants, trace, screen and domain drivers using the pinned source dependencies. The native seed-dispatch contract passed, as did static valid and invalid domain examples. The shell build was syntax-checked, with equivalent compiler commands used locally against connector-fetched headers. The complete checkout build and real fresh runs remain for the Jetson.
+`build.sh` verifies the three pinned source commits and builds the strict-FP
+programs. `screen.py` runs the frozen 72-ID schedule. `postrun.sh` independently
+scores each emitted winner, runs the same native boundary checks, applies the
+pinned interval counterexample checker, and makes the paired analysis. The
+full outputs are preserved in `results/fresh-screen-20261225.tar.gz`; the
+expanded directory is retained locally and excluded from the git tree to keep
+the repository diff manageable. `results/per-run-analysis.jsonl` and
+`results/analysis-summary.json` are the convenient summaries. See
+`SOURCE_SHA256SUMS`, `EXECUTABLE_SHA256SUMS` and `results/RAW_SHA256SUMS`.
+
+Four post-processing/reporting defects were found and corrected after the
+screen; none required a search, fitting or candidate change to be rerun. Their
+failed invocations are retained in `process-accounting.jsonl` and explained
+in `ACCOUNTING.md`.

@@ -6,6 +6,7 @@ import importlib.util
 import json
 import math
 import random
+import statistics
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import median
@@ -46,9 +47,24 @@ def load_shape_module(path):
     return mod
 
 
+class EraseLiterals(ast.NodeTransformer):
+    def visit_Constant(self, node):
+        return ast.Constant(1)
+
+    def visit_UnaryOp(self, node):
+        if isinstance(node.op, ast.USub) and isinstance(node.operand, ast.Constant):
+            return ast.Constant(1)
+        return self.generic_visit(node)
+
+
+def structure_key(expression):
+    return ast.dump(EraseLiterals().visit(ast.parse(expression, mode='eval')))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('out', type=Path)
+    p.add_argument('--schedule', type=Path, required=True)
     p.add_argument('--diagnose', type=Path, required=True)
     args = p.parse_args()
     root = args.out.resolve()
@@ -81,7 +97,7 @@ def main():
                 if not (a == b or (math.isinf(a) and math.isinf(b))):
                     raise ValueError(f'{cid}: stored/native {name} score mismatch {a} != {b}')
 
-    schedule = rows(root/'schedule.tsv')
+    schedule = rows(args.schedule)
     expected_ids = {int(r['seed']): 'log_radical' if r['pair_family']=='0' else 'exp_product3' for r in schedule}
     if len(schedule) != 72 or len(expected_ids) != 72:
         raise ValueError('schedule coverage')
@@ -106,6 +122,8 @@ def main():
             fr['arms'][arm] = dict(
                 winners=len(available),
                 raw_hits={f'1e-{k}':sum(hits[s,arm][k] for s in available) for k in THRESHOLDS},
+                boundary_qualified_hits={f'1e-{k}':sum(hits[s,arm][k] and domain_by_id[f'{s}/{arm}']['valid']
+                                                       for s in available) for k in THRESHOLDS},
                 qualified_1e24=sum(hits[s,arm]['qualified_24'] for s in available),
                 median_mse={split:median(score_by_id[f'{s}/{arm}'][split] for s in available)
                             if available else None for split in ('train','interpolation','wide','outside')},
@@ -137,7 +155,8 @@ def main():
                 standalone_over.append(dict(seed=seed,arm=arm,seconds=standalone))
             child_sums[arm] += float(row['child'])
     grad_cpu, base_cpu = child_sums['gradient'], child_sums['base']
-    no_12_loss = all(not (hits[s,'base'][12] and not hits[s,'gradient'][12])
+    no_12_loss = all(not (hits[s,'base'][12] and domain_by_id[f'{s}/base']['valid'] and
+                           not (hits[s,'gradient'][12] and domain_by_id[f'{s}/gradient']['valid']))
                      for s in expected_ids if (s,'base') in hits and (s,'gradient') in hits)
     primary = dict(operational_ids=len({int(Path(x['output']).parts[0]) for x in
                                        map(json.loads,(root/'process.jsonl').read_text().splitlines())
@@ -190,7 +209,9 @@ def main():
                 shape=module.shape(candidates[cid]['expression'],kind)
                 diff={k:float(shape[k]-target_shapes[seed][k]) for k in target_shapes[seed]}
                 coefficient.append(dict(seed=seed,family=family,arm=arm,disposition='shape_supported',
-                                        shape=shape,target_shape=target_shapes[seed],absolute_differences={k:abs(v) for k,v in diff.items()}))
+                                        shape={k:str(v) for k,v in shape.items()},
+                                        target_shape={k:str(v) for k,v in target_shapes[seed].items()},
+                                        absolute_differences={k:abs(v) for k,v in diff.items()}))
             except Exception as e:
                 coefficient.append(dict(seed=seed,family=family,arm=arm,disposition='shape_not_supported',reason=str(e)))
 
@@ -206,7 +227,10 @@ def main():
                 s=score_by_id[cid]; row[arm]=dict(candidate_id=cid,expression=candidates[cid]['expression'],
                     generation=candidates[cid]['generation'],rank=candidates[cid]['rank'],scores=s,
                     domain=domain_by_id[cid],witness=witness_by_id[cid],
-                    hits={f'1e-{k}':hits[seed,arm][k] for k in THRESHOLDS},qualified_1e24=hits[seed,arm]['qualified_24'])
+                    hits={f'1e-{k}':hits[seed,arm][k] for k in THRESHOLDS},
+                    boundary_qualified_hits={f'1e-{k}':hits[seed,arm][k] and domain_by_id[cid]['valid']
+                                             for k in THRESHOLDS},
+                    qualified_1e24=hits[seed,arm]['qualified_24'])
             else: row[arm]=dict(status='missing_candidate')
             cpu=root/str(seed)/arm/'cpu.json'
             if cpu.exists(): row[arm]['cost']=json.loads(cpu.read_text())
@@ -224,6 +248,18 @@ def main():
         process_totals['by_stage'][stage]['cpu_s']+=float(record['cpu_s'])
         process_totals['by_stage'][stage]['elapsed_s']+=float(record['elapsed_s'])
         process_totals['by_stage'][stage]['calls']+=1
+    standalone_costs={arm:[] for arm in ARMS}
+    for seed in expected_ids:
+        for arm in ARMS:
+            path=root/str(seed)/arm/'cpu.json'
+            if path.exists(): standalone_costs[arm].append(json.loads(path.read_text()))
+    cost_summary={}
+    for arm, vals in standalone_costs.items():
+        cost_summary[arm]={}
+        for field in ('trace','dual_screen','child','conservative_total'):
+            samples=[float(x[field]) for x in vals]
+            cost_summary[arm][field]=dict(median=statistics.median(samples) if samples else None,
+                                          maximum=max(samples) if samples else None)
     per_id_stage=defaultdict(Counter)
     for output, record in process.items():
         parts=Path(output).parts
@@ -264,8 +300,68 @@ def main():
                            jacobians=sum(int(r['jacobians']) for r in selected_fits),
                            linear_solves=sum(int(r['linear_solves']) for r in selected_fits),
                            stop_reasons=dict(Counter(r['stop'] for r in selected_fits)))
-    summary=dict(primary=primary, process_tree_costs=process_totals, fit_work_all_starts=fit_work,
+    coefficient_summary={}
+    for family in ('log_radical','exp_product3'):
+        for arm in ARMS:
+            records=[r for r in coefficient if r['family']==family and r['arm']==arm and
+                     r['disposition']=='shape_supported']
+            keys=sorted(records[0]['absolute_differences']) if records else []
+            coefficient_summary[f'{family}/{arm}']=dict(supported=len(records),
+                parameters={k:dict(median_absolute_error=statistics.median(r['absolute_differences'][k] for r in records),
+                                   maximum_absolute_error=max(r['absolute_differences'][k] for r in records))
+                            for k in keys})
+    descriptive={}
+    for family in ('log_radical','exp_product3'):
+        descriptive[family]={}
+        for kind in ('ordinary_evolution','wrong_law_control'):
+            ids=[r['candidate_id'] for r in manifest if r['family']==family and r['kind']==kind]
+            vals=[score_by_id[cid] for cid in ids]
+            descriptive[family][kind]=dict(count=len(vals),
+                median_mse={split:statistics.median(x[split] for x in vals) if vals else None
+                            for split in ('train','interpolation','wide','outside')},
+                all_three={f'1e-{k}':sum(all(math.isfinite(x[q]) and x[q]<=10.0**(-k)
+                                for q in ('train','interpolation','wide')) for x in vals) for k in THRESHOLDS},
+                interval_dispositions=dict(Counter(witness_by_id[cid]['status'] for cid in ids)))
+    mse_comparison={}
+    for family in ('log_radical','exp_product3'):
+        mse_comparison[family]={}
+        for split in ('train','interpolation','wide','outside'):
+            triples=[(s,score_by_id[f'{s}/base'][split],score_by_id[f'{s}/gradient'][split])
+                     for s,f in expected_ids.items() if f==family and f'{s}/base' in candidates and f'{s}/gradient' in candidates]
+            adverse=[dict(seed=s,base=a,gradient=b,delta=b-a,ratio=(b/a if a>0 else None))
+                     for s,a,b in triples if b>a]
+            mse_comparison[family][split]=dict(paired=len(triples),
+                gradient_lower=sum(b<a for _,a,b in triples), gradient_higher=len(adverse),
+                equal=sum(b==a for _,a,b in triples),
+                median_base=statistics.median(a for _,a,_ in triples) if triples else None,
+                median_gradient=statistics.median(b for _,_,b in triples) if triples else None,
+                all_adverse_cases=adverse)
+    selection_changes={}
+    for arm in ('gradient','both'):
+        exact=[]; structure=[]; source=[]
+        for seed in expected_ids:
+            a,b=candidates.get(f'{seed}/base'),candidates.get(f'{seed}/{arm}')
+            if not a or not b: continue
+            exact.append(a['expression'] != b['expression'])
+            structure.append(structure_key(a['expression']) != structure_key(b['expression']))
+            source.append((a['generation'],a['rank']) != (b['generation'],b['rank']))
+        selection_changes[arm]=dict(paired=len(exact),exact_expression_changed=sum(exact),
+                                    structure_changed=sum(structure),generation_rank_changed=sum(source))
+    selection_changes['gradient_vs_both'] = dict(
+        exact_expression_changed=sum(candidates[f'{s}/gradient']['expression'] != candidates[f'{s}/both']['expression']
+                                     for s in expected_ids if f'{s}/gradient' in candidates and f'{s}/both' in candidates),
+        structure_changed=sum(structure_key(candidates[f'{s}/gradient']['expression']) !=
+                              structure_key(candidates[f'{s}/both']['expression'])
+                              for s in expected_ids if f'{s}/gradient' in candidates and f'{s}/both' in candidates),
+        generation_rank_changed=sum((candidates[f'{s}/gradient']['generation'],candidates[f'{s}/gradient']['rank']) !=
+                                    (candidates[f'{s}/both']['generation'],candidates[f'{s}/both']['rank'])
+                                    for s in expected_ids if f'{s}/gradient' in candidates and f'{s}/both' in candidates))
+    summary=dict(primary=primary, process_tree_costs=process_totals,
+                 standalone_per_arm_costs=cost_summary, fit_work_all_starts=fit_work,
                  fit_work_selected_winners=winner_work, families=family_reports,
+                 selection_changes=selection_changes,
+                 ordinary_and_wrong_law_descriptives=descriptive,
+                 coefficient_precision=coefficient_summary, paired_continuous_mse=mse_comparison,
                  witness_dispositions={k:dict(v) for k,v in witnesses_by_kind.items()},
                  coefficient_shape_comparison=coefficient,
                  winner_switches={arm:sum(candidates.get(f'{s}/{arm}',{}).get('generation') !=

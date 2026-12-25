@@ -1,0 +1,159 @@
+id	family	hit	worst_mse	witness	form	issue	max_abs_error	max_error_parameter	bias	max_ulp_units
+2026129402/full/cpu-primary/SdivScale	log_radical	1	4.818978406051813e-22	disproved	family_with_free_bias		2.319063163724877e-09	sqrt_shift	0.7852777181158009	10444132.0
+2026129402/top32/cpu-primary/SdivScale	log_radical	0	1.2388447061464902e-05	disproved	unclassified	zero or duplicate call				NA
+2026129403/full/cpu-primary/SdivScale	log_radical	1	2.8193763164402107e-22	disproved	family_with_free_bias		1.8531087775386368e-09	sqrt_shift	0.416716218558943	18142818.0
+2026129403/top32/cpu-primary/SdivScale	log_radical	0	0.003471008514682781	disproved	unclassified	other call set				NA
+2026129404/full/cpu-primary/SdivScale	log_radical	1	9.690248556672063e-22	disproved	family_with_free_bias		2.6342328318662567e-09	sqrt_shift	0.7168288676411463	11863530.0
+2026129404/top32/cpu-primary/SdivScale	log_radical	0	0.0010133926374854118	disproved	unclassified	not positive-slope affine				NA
+2026129405/full/cpu-primary/SdivScale	log_radical	1	6.171558219273772e-23	disproved	family_with_free_bias		8.927089067967131e-10	sqrt_shift	0.369277260273659	8109735.0
+2026129405/top32/cpu-primary/SdivScale	log_radical	0	0.0001603227240320829	disproved	unclassified	non-polynomial argument				NA
+2026129406/full/cpu-primary/SdivScale	log_radical	1	1.3457833401520507e-22	disproved	family_with_free_bias		2.7468665120267133e-09	sqrt_shift	0.41021871918305747	12747207.0
+2026129406/top32/cpu-primary/SdivScale	log_radical	0	0.00017204980131981052	disproved	unclassified	zero or duplicate call				NA
+2026129407/full/cpu-primary/SdivScale	log_radical	1	4.429903699853281e-22	disproved	family_with_free_bias		1.428254989025132e-09	sqrt_shift	0.4416936121768949	17244216.0
+2026129407/top32/cpu-primary/SdivScale	log_radical	0	0.0005885346444869494	disproved	unclassified	non-polynomial argument				NA
+2026129408/full/cpu-primary/SdivScale	log_radical	1	6.092257858592278e-20	disproved	family_with_free_bias		3.046122576400023e-08	sqrt_shift	0.8235441757610841	137185165.0
+2026129408/top32/cpu-primary/SdivScale	log_radical	0	0.0001287423724749006	disproved	unclassified	other call set				NA
+2026129409/full/cpu-primary/SdivScale	log_radical	1	1.0985500031896414e-21	disproved	family_with_free_bias		3.1680229550801187e-09	sqrt_shift	0.3534977993882848	39045177.0
+2026129409/top32/cpu-primary/SdivScale	log_radical	0	0.0002209334240691721	disproved	unclassified	not positive-slope affine				NA
+2026129410/full/cpu-primary/SdivScale	log_radical	1	4.065639941637864e-23	disproved	family_with_free_bias		5.648161938154317e-10	sqrt_shift	0.43520363073251683	4384523.0
+2026129410/top32/cpu-primary/SdivScale	log_radical	1	4.761674924558661e-22	disproved	family_with_free_bias		1.9338968204607454e-09	sqrt_shift	0.43520363132242396	15011345.0
+2026129411/full/cpu-primary/SdivScale	log_radical	1	7.04892817471301e-23	disproved	family_with_free_bias		1.4449639262892333e-09	sqrt_shift	0.8499178463117922	6507539.0
+2026129411/top32/cpu-primary/SdivScale	log_radical	0	0.00039601735816298996	disproved	unclassified	other call set				NA
+2026129412/full/cpu-primary/SdivScale	log_radical	1	5.933967206258558e-21	disproved	family_with_free_bias		7.440813298842386e-09	sqrt_shift	0.5509830555086083	41058843.0
+2026129412/top32/cpu-primary/SdivScale	log_radical	1	6.776995876528036e-26	disproved	family_with_free_bias		2.5118129798329392e-11	sqrt_shift	0.5509830509655489	138602.0
+2026129413/full/cpu-primary/SdivScale	log_radical	1	7.779620533988399e-21	disproved	family_with_free_bias		9.284431667921922e-09	sqrt_shift	0.8605383068128943	41813363.0
+2026129413/top32/cpu-primary/SdivScale	log_radical	0	0.0005765635869489788	disproved	unclassified	not positive-slope affine				NA
+2026129414/full/cpu-primary/SdivScale	log_radical	1	1.2947068174174018e-23	disproved	family_with_free_bias		2.757108430451183e-10	sqrt_shift	0.6530692509497102	1696490.0
+2026129414/top32/cpu-primary/SdivScale	log_radical	1	1.2947068174174018e-23	disproved	family_with_free_bias		2.757108430451183e-10	sqrt_shift	0.6530692509497102	1696490.0
+2026129415/full/cpu-primary/SdivScale	log_radical	1	1.1966471135528053e-22	disproved	family_with_free_bias		2.7823641168822633e-09	sqrt_shift	0.30647325429764927	13904132.0
+2026129415/top32/cpu-primary/SdivScale	log_radical	0	2.8567871556637126e-05	disproved	unclassified	other call set				NA
+2026129416/full/cpu-primary/SdivScale	log_radical	1	2.0178538954351127e-24	disproved	family_with_free_bias		1.898616819318022e-10	sqrt_shift	0.3886051229570025	1132608.0
+2026129416/top32/cpu-primary/SdivScale	log_radical	0	0.01100407196917822	disproved	unclassified	other call set				NA
+2026129417/full/cpu-primary/SdivScale	log_radical	1	1.3993483304274876e-20	disproved	family_with_free_bias		1.1493765716963367e-08	sqrt_shift	0.7711829759511835	64288472.0
+2026129417/top32/cpu-primary/SdivScale	log_radical	1	3.5264312556314104e-21	disproved	family_with_free_bias		5.780637746255479e-09	sqrt_shift	0.7711829866782144	32332033.0
+2026129418/full/cpu-primary/SdivScale	log_radical	1	1.0817338711764116e-21	disproved	family_with_free_bias		8.701621119562063e-09	sqrt_shift	0.708943011396903	39188617.631578945
+2026129418/top32/cpu-primary/SdivScale	log_radical	0	0.00018482685828835927	disproved	unclassified	not positive-slope affine				NA
+2026129419/full/cpu-primary/SdivScale	log_radical	1	3.617662519222851e-23	disproved	family_with_free_bias		4.668769815197038e-10	sqrt_shift	0.8927197878984314	2488508.0
+2026129419/top32/cpu-primary/SdivScale	log_radical	1	3.617662519222851e-23	disproved	family_with_free_bias		4.668769815197038e-10	sqrt_shift	0.8927197878984314	2488508.0
+2026129420/full/cpu-primary/SdivScale	log_radical	1	6.310970480155994e-22	disproved	family_with_free_bias		3.0845894727349332e-09	sqrt_shift	0.6962613956065723	13891756.0
+2026129420/top32/cpu-primary/SdivScale	log_radical	0	0.012854662495804666	disproved	unclassified	other call set				NA
+2026129421/full/cpu-primary/SdivScale	log_radical	0	1.2885874693166002e-06	disproved	unclassified	nonconstant or zero denominator				NA
+2026129421/top32/cpu-primary/SdivScale	log_radical	0	5.629235007946717e-05	disproved	unclassified	other call set				NA
+2026129422/full/cpu-primary/SdivScale	log_radical	1	2.4937413625564084e-22	disproved	family_with_free_bias		1.0093157420953958e-09	sqrt_shift	0.40043453380283456	12611990.0
+2026129422/top32/cpu-primary/SdivScale	log_radical	0	0.0002017344219051096	disproved	unclassified	not positive-slope affine				NA
+2026129423/full/cpu-primary/SdivScale	log_radical	1	4.0051128803714395e-22	disproved	family_with_free_bias		2.842727164775738e-09	sqrt_shift	0.6643937460378708	12802505.0
+2026129423/top32/cpu-primary/SdivScale	log_radical	0	0.0002537218519505816	disproved	unclassified	not positive-slope affine				NA
+2026129424/full/cpu-primary/SdivScale	log_radical	1	2.2743279716657577e-21	disproved	family_with_free_bias		1.1753915618584188e-08	sqrt_shift	0.38903932846802636	55316712.0
+2026129424/top32/cpu-primary/SdivScale	log_radical	0	0.00035582134226878675	disproved	unclassified	zero or duplicate call				NA
+2026129425/full/cpu-primary/SdivScale	log_radical	1	3.041923062239346e-22	disproved	family_with_free_bias		2.443457214340583e-09	sqrt_shift	0.8783057111891783	11004353.0
+2026129425/top32/cpu-primary/SdivScale	log_radical	0	0.00037478993015757146	disproved	unclassified	other call set				NA
+2026129426/full/cpu-primary/SdivScale	log_radical	1	4.950397087160322e-22	disproved	family_with_free_bias		4.362962657822322e-09	sqrt_shift	0.30592693765033696	22799547.0
+2026129426/top32/cpu-primary/SdivScale	log_radical	0	0.00021970802761280223	disproved	unclassified	not positive-slope affine				NA
+2026129427/full/cpu-primary/SdivScale	log_radical	1	2.2555883030356677e-25	disproved	family_with_free_bias		6.02931038429233e-11	sqrt_shift	0.8692384181587085	271536.0
+2026129427/top32/cpu-primary/SdivScale	log_radical	1	1.2672011767171317e-24	disproved	family_with_free_bias		1.4291567929092253e-10	sqrt_shift	0.8692384181997032	643635.0
+2026129428/full/cpu-primary/SdivScale	log_radical	1	7.165542475364892e-22	disproved	family_with_free_bias		3.446662288908442e-09	sqrt_shift	0.38468552894558167	20890520.0
+2026129428/top32/cpu-primary/SdivScale	log_radical	0	0.008852093183083444	disproved	unclassified	other call set				NA
+2026129429/full/cpu-primary/SdivScale	log_radical	1	2.94299096283027e-23	disproved	family_with_free_bias		4.990985402741899e-10	sqrt_shift	0.580750795423044	2526918.0
+2026129429/top32/cpu-primary/SdivScale	log_radical	0	1.4371069089454124e-05	disproved	unclassified	zero or duplicate call				NA
+2026129430/full/cpu-primary/SdivScale	log_radical	1	2.262941715415632e-25	disproved	family_with_free_bias		1.1229239760268683e-10	sqrt_shift	0.4983703531266405	545990.0
+2026129430/top32/cpu-primary/SdivScale	log_radical	0	0.00021325109053536894	disproved	unclassified	not positive-slope affine				NA
+2026129431/full/cpu-primary/SdivScale	log_radical	1	2.0174889978567152e-22	disproved	family_with_free_bias		1.0456747689957524e-09	sqrt_shift	0.34874733139559805	11529035.0
+2026129431/top32/cpu-primary/SdivScale	log_radical	0	0.0005610622077473555	disproved	unclassified	other call set				NA
+2026129432/full/cpu-primary/SdivScale	log_radical	1	3.163028751267196e-22	disproved	family_with_free_bias		1.76634751269944e-09	sqrt_shift	0.6424918619463995	8896498.0
+2026129432/top32/cpu-primary/SdivScale	log_radical	0	0.00017432462482045192	disproved	unclassified	other call set				NA
+2026129433/full/cpu-primary/SdivScale	log_radical	1	9.652509675869166e-22	disproved	family_with_free_bias		5.662213142798578e-09	sqrt_shift	0.34604463113860756	34311488.0
+2026129433/top32/cpu-primary/SdivScale	log_radical	0	5.9899562690779066e-05	disproved	unclassified	zero or duplicate call				NA
+2026129434/full/cpu-primary/SdivScale	log_radical	1	2.4251522174241143e-25	disproved	family_with_free_bias		8.899192494027375e-11	sqrt_shift	0.6606301672506085	400784.0
+2026129434/top32/cpu-primary/SdivScale	log_radical	0	0.00028311585656599366	disproved	unclassified	zero or duplicate call				NA
+2026129435/full/cpu-primary/SdivScale	log_radical	1	1.099852594239859e-21	disproved	family_with_free_bias		3.3186646763994077e-09	sqrt_shift	0.46706241724126	33746048.66051207
+2026129435/top32/cpu-primary/SdivScale	log_radical	0	0.0002232193991530966	disproved	unclassified	not positive-slope affine				NA
+2026129436/full/cpu-primary/SdivScale	log_radical	1	1.2830748402941325e-20	disproved	family_with_free_bias		2.6854775070361825e-08	sqrt_shift	0.6168194410756036	120943155.0
+2026129436/top32/cpu-primary/SdivScale	log_radical	0	0.0001676289803476872	disproved	unclassified	other call set				NA
+2026129437/full/cpu-primary/SdivScale	log_radical	1	2.1521392415828195e-23	disproved	family_with_free_bias		8.820024710587404e-10	sqrt_shift	0.6006017744985784	3972186.0
+2026129437/top32/cpu-primary/SdivScale	log_radical	0	9.598254609365717e-05	disproved	unclassified	not positive-slope affine				NA
+2026129438/full/cpu-primary/SdivScale	log_radical	1	6.88644475294308e-22	disproved	family_with_free_bias		2.7016833215043334e-09	sqrt_shift	0.667225804692913	14000551.0
+2026129438/top32/cpu-primary/SdivScale	log_radical	1	2.5163616971794066e-21	disproved	family_with_free_bias		5.168169892044716e-09	sqrt_shift	0.6672258061119233	26781859.0
+2026129439/full/cpu-primary/SdivScale	log_radical	1	7.148847871373112e-21	disproved	family_with_free_bias		1.543302174944472e-08	sqrt_shift	0.5446514833561308	69504151.0
+2026129439/top32/cpu-primary/SdivScale	log_radical	0	4.610379969799347e-05	disproved	unclassified	other call set				NA
+2026129440/full/cpu-primary/SdivScale	log_radical	1	2.727022885204518e-25	disproved	family_with_free_bias		4.512397862773317e-11	sqrt_shift	0.5007388895073591	240203.0
+2026129440/top32/cpu-primary/SdivScale	log_radical	1	3.234925449669633e-21	disproved	family_with_free_bias		4.916103968355401e-09	sqrt_shift	0.5007388923862125	26170609.0
+2026129501/full/cpu-primary/SdivScale	exp_product3	0	0.0670686365320388	disproved	zero_division	zero denominator at origin				NA
+2026129501/top32/cpu-primary/SdivScale	exp_product3	0	0.0823039917192973	disproved	unclassified	non-polynomial argument				NA
+2026129502/full/cpu-primary/SdivScale	exp_product3	1	3.028018623973128e-23	disproved	family_with_free_bias		2.95692192953112e-10	exp_weight	2.949935886829532e-10	5326717.0
+2026129502/top32/cpu-primary/SdivScale	exp_product3	0	inf	disproved	unclassified	other call set				NA
+2026129503/full/cpu-primary/SdivScale	exp_product3	1	3.1707562136544973e-21	disproved	family_with_free_bias		1.4685697102834183e-10	exp_rate	1.0925216488911007e-10	1322770.0
+2026129503/top32/cpu-primary/SdivScale	exp_product3	0	0.19585753198122027	disproved	unclassified	other call set				NA
+2026129504/full/cpu-primary/SdivScale	exp_product3	1	2.536393367482153e-21	disproved	family_with_free_bias		4.965561295477983e-10	exp_rate	4.4642082508515e-10	4472580.0
+2026129504/top32/cpu-primary/SdivScale	exp_product3	0	0.02861701125204937	disproved	unclassified	other call set				NA
+2026129505/full/cpu-primary/SdivScale	exp_product3	1	2.4467406256178154e-21	disproved	family_with_free_bias		7.512597322012482e-09	sin_weight	2.29792488772988e-11	67667461.0
+2026129505/top32/cpu-primary/SdivScale	exp_product3	0	0.024963781729626048	disproved	unclassified	other call set				NA
+2026129506/full/cpu-primary/SdivScale	exp_product3	0	0.031118939944989446	disproved	unclassified	zero or duplicate call				NA
+2026129506/top32/cpu-primary/SdivScale	exp_product3	0	0.06775735407185096	disproved	unclassified	other call set				NA
+2026129507/full/cpu-primary/SdivScale	exp_product3	1	6.582808430393186e-19	disproved	family_with_free_bias		1.0612991152569862e-08	exp_weight	1.0592078229131953e-08	95593326.0
+2026129507/top32/cpu-primary/SdivScale	exp_product3	0	0.019785117563813095	disproved	unclassified	other call set				NA
+2026129508/full/cpu-primary/SdivScale	exp_product3	0	0.0005245222217723853	disproved	unclassified	zero or duplicate call				NA
+2026129508/top32/cpu-primary/SdivScale	exp_product3	0	0.001181106052346944	disproved	unclassified	zero or duplicate call				NA
+2026129509/full/cpu-primary/SdivScale	exp_product3	0	0.0325073324343852	disproved	unclassified	other call set				NA
+2026129509/top32/cpu-primary/SdivScale	exp_product3	0	0.0325073324343852	disproved	unclassified	other call set				NA
+2026129510/full/cpu-primary/SdivScale	exp_product3	0	6.101817610763069e-06	disproved	unclassified	other call set				NA
+2026129510/top32/cpu-primary/SdivScale	exp_product3	0	inf	disproved	unclassified	other call set				NA
+2026129511/full/cpu-primary/SdivScale	exp_product3	0	0.007545574293283916	disproved	unclassified	other call set				NA
+2026129511/top32/cpu-primary/SdivScale	exp_product3	0	0.007545574292138508	disproved	unclassified	other call set				NA
+2026129512/full/cpu-primary/SdivScale	exp_product3	0	0.02329972797295857	disproved	unclassified	other call set				NA
+2026129512/top32/cpu-primary/SdivScale	exp_product3	0	0.0733635257601765	disproved	unclassified	zero or duplicate call				NA
+2026129513/full/cpu-primary/SdivScale	exp_product3	1	6.282274493990132e-23	disproved	zero_division	zero denominator at origin				NA
+2026129513/top32/cpu-primary/SdivScale	exp_product3	0	0.06798256191355805	disproved	unclassified	non-polynomial argument				NA
+2026129514/full/cpu-primary/SdivScale	exp_product3	1	1.5676932209630873e-19	disproved	family_with_free_bias		3.4633057532929e-09	exp_rate	2.5305012755906143e-09	31194685.0
+2026129514/top32/cpu-primary/SdivScale	exp_product3	0	inf	disproved	unclassified	other call set				NA
+2026129515/full/cpu-primary/SdivScale	exp_product3	1	5.5342842970383335e-21	disproved	family_with_free_bias		4.017958188384796e-10	exp_weight	4.01176343100047e-10	3619055.0
+2026129515/top32/cpu-primary/SdivScale	exp_product3	1	5.5342842970383335e-21	disproved	family_with_free_bias		4.017958188384796e-10	exp_weight	4.01176343100047e-10	3619055.0
+2026129516/full/cpu-primary/SdivScale	exp_product3	1	1.851322579349441e-20	disproved	family_with_free_bias		1.4630721079100795e-09	exp_rate	7.759814873139004e-10	14020291.0
+2026129516/top32/cpu-primary/SdivScale	exp_product3	0	0.016514280826041495	disproved	unclassified	other call set				NA
+2026129517/full/cpu-primary/SdivScale	exp_product3	0	0.010451500810232855	disproved	unclassified	zero or duplicate call				NA
+2026129517/top32/cpu-primary/SdivScale	exp_product3	0	0.01782279433888937	disproved	unclassified	non-polynomial argument				NA
+2026129518/full/cpu-primary/SdivScale	exp_product3	1	3.2580992300710204e-22	disproved	family_with_free_bias		3.0881963652973354e-11	exp_rate	2.988136147374485e-11	278160.0
+2026129518/top32/cpu-primary/SdivScale	exp_product3	1	3.2580992300710204e-22	disproved	family_with_free_bias		3.0881963652973354e-11	exp_rate	2.988136147374485e-11	278160.0
+2026129519/full/cpu-primary/SdivScale	exp_product3	0	0.009063477490667571	disproved	unclassified	zero or duplicate call				NA
+2026129519/top32/cpu-primary/SdivScale	exp_product3	0	inf	disproved	unclassified	zero or duplicate call				NA
+2026129520/full/cpu-primary/SdivScale	exp_product3	1	4.428158662905883e-23	disproved	family_with_free_bias		6.988609690949943e-11	exp_rate	5.534689472298067e-11	629478.0
+2026129520/top32/cpu-primary/SdivScale	exp_product3	1	4.428158662905883e-23	disproved	family_with_free_bias		6.988609690949943e-11	exp_rate	5.534689472298067e-11	629478.0
+2026129521/full/cpu-primary/SdivScale	exp_product3	0	0.08722838645126312	disproved	unclassified	other call set				NA
+2026129521/top32/cpu-primary/SdivScale	exp_product3	0	0.11458940175668213	disproved	unclassified	non-polynomial argument				NA
+2026129522/full/cpu-primary/SdivScale	exp_product3	0	0.0005238355148314956	disproved	unclassified	zero or duplicate call				NA
+2026129522/top32/cpu-primary/SdivScale	exp_product3	0	0.0072926257316372435	disproved	unclassified	zero or duplicate call				NA
+2026129523/full/cpu-primary/SdivScale	exp_product3	1	4.486942028543612e-22	disproved	family_with_free_bias		1.4418544136418632e-10	exp_rate	1.1059829602256105e-10	1298707.0
+2026129523/top32/cpu-primary/SdivScale	exp_product3	1	4.486942028543612e-22	disproved	family_with_free_bias		1.4418544136418632e-10	exp_rate	1.1059829602256105e-10	1298707.0
+2026129524/full/cpu-primary/SdivScale	exp_product3	1	9.753222583893473e-23	disproved	family_with_free_bias		5.7202242942366865e-11	exp_rate	4.74947878513465e-11	857116.0
+2026129524/top32/cpu-primary/SdivScale	exp_product3	0	0.0654768184417994	disproved	unclassified	other call set				NA
+2026129525/full/cpu-primary/SdivScale	exp_product3	1	1.2250018143339636e-21	disproved	family_with_free_bias		3.498911160804141e-10	exp_rate	2.3170260834631808e-10	4187199.0
+2026129525/top32/cpu-primary/SdivScale	exp_product3	0	0.19194679091781253	disproved	unclassified	non-polynomial argument				NA
+2026129526/full/cpu-primary/SdivScale	exp_product3	1	4.6464666976250636e-21	disproved	family_with_free_bias		1.7680570341127577e-09	exp_rate	1.200133734352568e-09	31850484.0
+2026129526/top32/cpu-primary/SdivScale	exp_product3	0	0.006272750863706877	disproved	unclassified	other argument support				NA
+2026129527/full/cpu-primary/SdivScale	exp_product3	1	6.657542990552716e-19	disproved	family_with_free_bias		7.331365847740301e-09	exp_rate	5.433620916117344e-09	132070146.0
+2026129527/top32/cpu-primary/SdivScale	exp_product3	1	6.657542990552716e-19	disproved	family_with_free_bias		7.331365847740301e-09	exp_rate	5.433620916117344e-09	132070146.0
+2026129528/full/cpu-primary/SdivScale	exp_product3	1	1.3860650722261725e-22	disproved	family_with_free_bias		2.0528589939061703e-10	exp_rate	9.943900495697982e-11	1849051.0
+2026129528/top32/cpu-primary/SdivScale	exp_product3	1	1.3860650722261725e-22	disproved	family_with_free_bias		2.0528589939061703e-10	exp_rate	9.943900495697982e-11	1849051.0
+2026129529/full/cpu-primary/SdivScale	exp_product3	1	2.0222246516346383e-22	disproved	family_with_free_bias		5.712202377772257e-10	exp_weight	5.697145559637922e-10	10290189.0
+2026129529/top32/cpu-primary/SdivScale	exp_product3	0	0.00256632446099369	disproved	unclassified	other call set				NA
+2026129530/full/cpu-primary/SdivScale	exp_product3	0	0.5109473331285503	disproved	unclassified	other call set				NA
+2026129530/top32/cpu-primary/SdivScale	exp_product3	0	0.6355515379762829	disproved	unclassified	other call set				NA
+2026129531/full/cpu-primary/SdivScale	exp_product3	0	0.02274883722627668	disproved	unclassified	other call set				NA
+2026129531/top32/cpu-primary/SdivScale	exp_product3	0	0.03461851187179244	disproved	unclassified	other call set				NA
+2026129532/full/cpu-primary/SdivScale	exp_product3	1	1.22615275089229e-22	disproved	family_with_free_bias		2.5299495831632157e-10	exp_weight	2.515462930250283e-10	2785104.0
+2026129532/top32/cpu-primary/SdivScale	exp_product3	0	0.0011058108565501898	disproved	unclassified	zero or duplicate call				NA
+2026129533/full/cpu-primary/SdivScale	exp_product3	1	5.4234859660394256e-21	disproved	family_with_free_bias		1.4766421418954678e-10	exp_rate	1.3986197713993297e-10	1330041.0
+2026129533/top32/cpu-primary/SdivScale	exp_product3	0	inf	disproved	unclassified	non-polynomial argument				NA
+2026129534/full/cpu-primary/SdivScale	exp_product3	0	0.008603880267996867	disproved	unclassified	other call set				NA
+2026129534/top32/cpu-primary/SdivScale	exp_product3	0	0.02242250880342541	disproved	unclassified	other call set				NA
+2026129535/full/cpu-primary/SdivScale	exp_product3	0	0.010409113769455613	disproved	unclassified	non-polynomial argument				NA
+2026129535/top32/cpu-primary/SdivScale	exp_product3	0	0.012931198533601177	disproved	unclassified	non-polynomial argument				NA
+2026129536/full/cpu-primary/SdivScale	exp_product3	1	4.07496952626493e-20	disproved	family_with_free_bias		2.9982060167910163e-09	exp_weight	2.996264066064772e-09	35282666.0
+2026129536/top32/cpu-primary/SdivScale	exp_product3	0	0.03628760123586646	disproved	unclassified	other argument support				NA
+2026129537/full/cpu-primary/SdivScale	exp_product3	0	0.030933978838065868	disproved	unclassified	other call set				NA
+2026129537/top32/cpu-primary/SdivScale	exp_product3	0	0.030933978838065868	disproved	unclassified	other call set				NA
+2026129538/full/cpu-primary/SdivScale	exp_product3	0	0.00010945738071832485	disproved	unclassified	zero or duplicate call				NA
+2026129538/top32/cpu-primary/SdivScale	exp_product3	0	0.0002437177586603623	disproved	unclassified	zero or duplicate call				NA
+2026129539/full/cpu-primary/SdivScale	exp_product3	0	0.06792730656546309	disproved	unclassified	other call set				NA
+2026129539/top32/cpu-primary/SdivScale	exp_product3	0	0.23822933777666597	disproved	zero_division	zero denominator at origin				NA
+2026129540/full/cpu-primary/SdivScale	exp_product3	1	2.099234489594655e-20	disproved	family_with_free_bias		6.897719950771375e-09	exp_weight	6.892115080724119e-09	71782612.0
+2026129540/top32/cpu-primary/SdivScale	exp_product3	0	0.01980343274680575	disproved	unclassified	other call set				NA

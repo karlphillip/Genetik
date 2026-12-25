@@ -47,17 +47,18 @@ class FrozenContinuation(unittest.TestCase):
                             f.write(f"{c.PAUSED}\t{g}\t{rank}\t0\t1\t{status}\t{score}\t{expr}\n")
                 work = sd / "pairs" / pool / f"pair-work-{c.PAUSED}.tsv"
                 with work.open("w") as f:
-                    f.write("generation\tcpu_seconds\n")
-                    for g in range(1, 21): f.write(f"{g}\t0.01\n")
+                    f.write("seed\tgeneration\tcpu_seconds\n")
+                    for g in range(1, 21): f.write(f"{c.PAUSED}\t{g}\t0.01\n")
             acct = root.parent / "process-accounting.tsv"
             with acct.open("w") as f:
                 f.write("name\tcpu_s\twall_s\texit\n")
                 f.write(f"trace-{c.PAUSED}\t0.424812000\t0.5\t0\n")
                 f.write(f"pairs-{c.PAUSED}\t1.193985000\t1.2\t0\n")
-            trace_cpu, screens, trace_wall, pair_wall = c.validate_paused(root)
+            trace_cpu, screens, trace_wall, pair_wall, pair_cpu = c.validate_paused(root)
             self.assertAlmostEqual(trace_cpu, .424812)
             self.assertEqual(screens, {"full": .2, "top32": .2})
             self.assertEqual((trace_wall, pair_wall), (.5, 1.2))
+            self.assertEqual(pair_cpu, 1.193985)
             slots = sd / "pairs" / "full" / f"pair-slots-{c.PAUSED}.tsv"
             lines = slots.read_text().splitlines()
             slots.write_text("\n".join(lines[:-1]) + "\n")

@@ -215,13 +215,17 @@ def validate_paused(old_root):
         validate_slot_rows(ss, PAUSED, f"paused/{pool}")
         if len(ww) != 20 or {int(x["generation"]) for x in ww} != set(range(1, 21)):
             raise ValueError(f"paused work file incomplete: {pool}")
+        if any(int(x["seed"]) != PAUSED or not math.isfinite(float(x["cpu_seconds"]))
+               or float(x["cpu_seconds"]) < 0 for x in ww):
+            raise ValueError(f"paused work identity/cost invalid: {pool}")
         pair_rows[pool] = sum(float(x["cpu_seconds"]) for x in ww)
     if abs(float(selected[0]["cpu_s"]) - .424812) > 5e-7:
         raise ValueError("paused trace CPU differs from retained audit")
     if abs(float(selected[1]["cpu_s"]) - 1.193985) > 5e-7:
         raise ValueError("paused pair CPU differs from retained audit")
     return (float(selected[0]["cpu_s"]), pair_rows,
-            float(selected[0]["wall_s"]), float(selected[1]["wall_s"]))
+            float(selected[0]["wall_s"]), float(selected[1]["wall_s"]),
+            float(selected[1]["cpu_s"]))
 
 
 def validate_archived_raw(fresh_dir, old_root):
@@ -292,6 +296,9 @@ def validate_pairs(pair_root, seed):
         validate_slot_rows(ss, seed, f"{seed}/{pool}")
         if len(ww) != 20 or {int(x["generation"]) for x in ww} != set(range(1, 21)):
             raise ValueError(f"work file incomplete {seed}/{pool}")
+        if any(int(x["seed"]) != seed or not math.isfinite(float(x["cpu_seconds"]))
+               or float(x["cpu_seconds"]) < 0 for x in ww):
+            raise ValueError(f"work identity/cost invalid {seed}/{pool}")
         result[pool] = sum(float(x["cpu_seconds"]) for x in ww)
     return result
 
@@ -315,7 +322,6 @@ def refit(meter, binary, out, seed, pool, mode, slot, available, ordinal):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--old", type=Path, required=True, help="extracted original fresh-confirmation/work")
     ap.add_argument("--out", type=Path, required=True, help="new, empty output root")
     ap.add_argument("--bin", type=Path, required=True, help="pinned build/nonlinear-full-pool")
     ap.add_argument("--archive", type=Path, required=True, help="immutable previous raw archive")
@@ -339,9 +345,11 @@ def main():
     old_account = args.archive.parent / "fresh-confirmation" / "process-accounting.tsv"
     if not old_account.is_file():
         raise ValueError("previous process accounting is unavailable")
-    shutil.copyfile(old_account, old_root.parent / "process-accounting.tsv")
+    extracted_account = old_root.parent / "process-accounting.tsv"
+    if extracted_account.read_bytes() != old_account.read_bytes():
+        raise ValueError("raw archive process accounting differs from compact retained ledger")
     validate_archived_raw(args.archive.parent / "fresh-confirmation", old_root)
-    trace_cpu_9527, screen_cpu_9527, trace_wall_9527, pair_wall_9527 = validate_paused(old_root)
+    trace_cpu_9527, screen_cpu_9527, trace_wall_9527, pair_wall_9527, pair_cpu_9527 = validate_paused(old_root)
     # The previously failed wrapper ID is an explicit no-retry failure.
     failures = [dict(seed=str(FIRST), family="log_radical", reason="original wrapper failure; no retry")]
     dataset_rows, arm_rows = [], []
@@ -381,7 +389,7 @@ def main():
                                  wider_mse=primary["extrapolation_mse"], nodes=primary["nodes"], expression=primary["expression"]))
         dataset_rows.append(dict(family="exp_product3", seed=str(PAUSED),
                                  trace_cpu_s=f"{trace_cpu_9527:.9f}", trace_wall_s=f"{trace_wall_9527:.9f}",
-                                 pair_process_cpu_s="1.193985000", pair_wall_s=f"{pair_wall_9527:.9f}",
+                                 pair_process_cpu_s=f"{pair_cpu_9527:.9f}", pair_wall_s=f"{pair_wall_9527:.9f}",
                                  full_screen_cpu_s=f"{screen_cpu_9527['full']:.9f}",
                                  top32_screen_cpu_s=f"{screen_cpu_9527['top32']:.9f}"))
     # New IDs only. Each trace, paired screen and refit is one-shot.

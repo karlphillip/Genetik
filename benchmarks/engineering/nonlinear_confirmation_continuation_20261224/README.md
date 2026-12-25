@@ -1,38 +1,40 @@
-# Nonlinear full-pool continuation audit
+# Nonlinear full-pool continuation
 
-This directory contains a read-only check of [the published partial screen](https://github.com/karlphillip/Genetik/tree/16691cc39b17a673a8d580285fee03c08d7d4514/benchmarks/engineering/nonlinear_full_pool_replay_20261224), a post-selection witness input builder, and [the Jetson assignment](JETSON_TASK.md). No fresh datasets, searches or witness evaluations were run for this audit.
+This folder contains the frozen continuation addendum, bounded runner and unit tests, offline reconciliation/scoring-input tools, the complete result report, and sanitized continuation records. It makes no production changes.
 
-## Decision
+## Result at a glance
 
-Finish the missing stages under a new allowance. Keep the experiment separate from production. The gain in pooled numerical fits is large enough that no completion of the 15 missing pairs could overturn the pooled count margin if the retained scores stand. The family guardrails still matter.
+The full eligible-term `SdivScale` policy outscored the top-32 policy at the joint training/interpolation `1e-12` endpoint: **60/80 vs 14/80 scheduled**, with 46 wins, 0 losses and 34 ties (`p = 2.8422e-14`). Per-family scheduled counts were log/radical **38/40 vs 8/40** and exponential product **22/40 vs 6/40**. Wider assessment medians and invalid predictions also favor full-pool selection. However, the original failed wrapper for log/radical ID `2026129401` remains missing, and the frozen continuation addendum requires complete coverage for formal final fixed-work acceptance. The decision is therefore **inconclusive / not accepted**, not a pass. No missing run was retried.
 
-| Family | Paired records | Full vs top-32 hits | Full vs top-32 hits also passing wider MSE | Worst possible net count after arbitrary completion |
-|---|---:|---:|---:|---:|
-| Log/radical | 39/40 | 38 vs 8 | 38 vs 8 | +29 |
-| Exponential product | 26/40 | 15 vs 4 | 15 vs 4 | −3 |
-| Both | 65/80 | 53 vs 12 | 53 vs 12 | +26 |
+See [REPORT.md](REPORT.md) for per-family thresholds, paired uncertainty, fixed-work results, costs, controls, mathematical witnesses, gate-by-gate assessment and limitations. The result is a numerical fitting result; no output was proved mathematically equivalent.
 
-Thresholds are inclusive at MSE 1e-12 on training and interpolation. The third check adds the recorded conditioned wider error at the same threshold. Training, interpolation and wider scores are read from the compact table. This audit cannot validate the original sampling or the underlying expressions independently.
+## Reproduction and integrity checks
 
-Across all possible extra win/loss/tie counts, the maximum hypothetical two-sided binomial discordance p-value is 0.0006855642 (41 wins and 15 losses). This even allows a top-32 win for the failed wrapper. That outcome is a deliberately pessimistic sensitivity bound. Leave its real disposition unchanged. With that one pair scored as two failures, the pooled minimum gain is 27. These bounds are neither imputations nor a completed confirmation test.
+The assignment reference is `73d2a8c3a039856c1d7bd3b2a5d32b432c2354d4`. The prior result branch at `16691cc39b17a673a8d580285fee03c08d7d4514` holds the unchanged original archive. Its Git blob is `3b112988ffa2c9efd819721b70a4367558a5d6e9`; the archive SHA-256 is `4832471acb3ca66f155b90ec1ad765a4126b12244635bcd1640fc7de464d9cfb`.
 
-The exponential-product median wider-error ratio could reach 1.439 under arbitrary nonnegative missing values, above the 1.10 guardrail. The upper bound assigns infinity to every missing full score and zero to every missing top-32 score. This family also has 0 vs 2 invalid interpolation scores and 0 vs 4 invalid wider scores so far. The outcome of these family checks is open.
+The continuation archive SHA-256 is `ecf4e3491de540712295c951fac9df4ea9cf5c636f7352baeaa3ea82fae50355`. It contains new and resumed stage outputs, raw scorer input/output, all 1,187 candidate/control score rows and interval-witness rows, accounting, failure records and machine-readable summaries. The archive includes only regular files; generated symlinks to temporary work paths are omitted. It deliberately omits the 189 MiB extracted copy of prior raw data; the old raw archive is preserved on the prior investigation branch and read by the offline summarizer.
 
-## Record checks
-
-- The archived primary table gives 31 vs 10 hits and 22 wins, one loss, 17 ties. The 80 archived witness dispositions split into **40 per pool**. The report's description of all 80 as full-pool outputs is inaccurate. This check counted stored dispositions by ID without recalculating the enclosures.
-- The 395 fresh child records match the expected stage order, including one failed invocation. The largest completed primary CPU total is 3.621774 seconds. Conservatively charging each arm the entire dual-screen process instead of just its share gives at most 3.870270 seconds for trace, screening and primary refit combined. This excludes separate post hoc analyses.
-- Fresh child CPU sums to 160.288636 seconds. The runner's archived debit of 1040 seconds plus this amount exceeds the 1200-second accounting limit by 0.288636 seconds. Actual total CPU is unknown. The runner groups the lost child, probes and other overhead in one reserve. Treating the report's 40 seconds as a further independent reserve would instead produce an archived debit of 1072.309143 seconds. Do not recover any budget from either interpretation.
-- The trace driver computes ordinary-search diagnostics after search. The pair reader consumes PROPOSAL rows only. Verify this separation on the actual run. The trace driver's exponential wider endpoint uses 0.8 times 1.8, one binary64 step above the independent refit scorer's 1.44. Use the pinned scorer for uniform reporting, preserve the trace diagnostic and disclose the distinction.
-- The older score_witness.py classifies families using a cutoff predating both fresh seed ranges. The included witness_inputs.py looks up each frozen family and checks its recorded target before applying the same wrong-law substitution. It prepares the existing interval checker's inputs. Its layout tests used mock trees. Jetson validation on the actual archive remains necessary.
-
-## Offline reproduction
-
-Use this directory as D and the original benchmark directory containing PLAN.md as P. These commands read the compact tables only.
+Example using disposable local paths:
 
 ```sh
+D=benchmarks/engineering/nonlinear_confirmation_continuation_20261224
+P=/path/to/prior-results/benchmarks/engineering/nonlinear_full_pool_replay_20261224
+OUT=/tmp/nonlinear-continuation-replay
+mkdir -p "$OUT"
+tar -xzf "$D/continuation-raw.tar.gz" -C "$OUT"
+python3 -B "$D/test_continuation.py"
 python3 -B "$D/test_audit.py" "$P"
 python3 -B "$D/audit.py" "$P" | cmp - "$D/partial.json"
+python3 -B "$D/summarize_continuation.py" \
+  --retained "$P/fresh-confirmation" "$OUT"
 ```
 
-The audit checks internal associations and arithmetic. Use the pinned Git object for provenance. Complete executable verification, witness checks and the remaining numerical work require separate Jetson execution.
+The final command independently validates candidate-to-raw expression/score bindings, recomputes paired/family/threshold summaries, and loads the unchanged prior archive into the disposable output folder when absent. Its summary should match the archived `analysis/summary.json` except for the machine-specific `analysis-runtime.tsv` measurement. **Do not execute `continuation.py` against the published IDs to reproduce this report**: it is the one-shot numerical runner and would repeat consumed work. The original reportable raw records are already present in the archive.
+
+The pinned C++ binaries were built Release/strict-FP from trace source revision `fec7d48342e081314035a360cc64a17eaf7210b6`. The focused contract executable passed. The Python wrapper tests passed (5 tests), the retained audit tests passed (7 tests), and the audit JSON matched byte-for-byte. The archived continuation summary is strict JSON (non-finite missing-as-infinity values are encoded as strings).
+
+## Accounting
+
+The continuation meter reports 45.333249 process-CPU seconds and 44.407905 elapsed seconds, including the conservative four-second pre-meter charge recorded in the addendum. This is within the newly authorized 180/360 seconds. Compilation is separately accounted. The prior 1,200.288636-second charged accounting is unchanged and separately reported; no claim is made about the unknown true aggregate CPU from the prior stage.
+
+The initial safe-extraction preflight failed on an archived symlink. It was recorded, charged in the pre-meter allowance, and the extractor was changed to omit links while still rejecting unsafe paths. The original temporary failed output and old branch evidence were not modified. The successful continuation used a separate output directory. See `preflight-failures.tsv` and the archived `failures.tsv`.

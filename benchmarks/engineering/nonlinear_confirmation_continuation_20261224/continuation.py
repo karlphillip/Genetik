@@ -23,8 +23,8 @@ STOP_CPU = 150.0
 STOP_WALL = 300.0
 HARD_CPU = 180.0
 HARD_WALL = 360.0
-PREMETER_CPU_CHARGE = 2.0
-PREMETER_WALL_CHARGE = 2.0
+PREMETER_CPU_CHARGE = 4.0
+PREMETER_WALL_CHARGE = 4.0
 
 
 def rows(path):
@@ -84,20 +84,26 @@ def write_rows(path, data, fields=None):
 
 
 def safe_extract(archive, destination):
-    """Extract only unique regular relative files, without following links."""
+    """Extract unique regular relative files; omit every link without following it."""
     import tarfile
     destination.mkdir(parents=True, exist_ok=False)
     with tarfile.open(archive, "r:gz") as tf:
         seen = set()
         members = tf.getmembers()
+        omitted_links = 0
         for m in members:
             p = Path(m.name)
             if p.is_absolute() or not p.parts or ".." in p.parts or m.name in seen:
                 raise ValueError(f"unsafe/duplicate tar member {m.name!r}")
+            seen.add(m.name)
+            if m.issym() or m.islnk():
+                omitted_links += 1
+                continue
             if not (m.isfile() or m.isdir()):
                 raise ValueError(f"non-regular tar member {m.name!r}")
-            seen.add(m.name)
         for m in members:
+            if m.issym() or m.islnk():
+                continue
             target = destination / m.name
             if m.isdir():
                 target.mkdir(parents=True, exist_ok=True)
@@ -108,7 +114,7 @@ def safe_extract(archive, destination):
                     raise ValueError(f"unreadable tar member {m.name!r}")
                 with src, target.open("xb") as out:
                     shutil.copyfileobj(src, out)
-    return len(members)
+    return len(members) - omitted_links, omitted_links
 
 
 class Meter:
@@ -339,7 +345,7 @@ def main():
     meter.run([args.bin / "refit_contract_tests"], "validate-pinned-refit-contracts", 20, 45,
               out, out / "refit-contracts.stdout", out / "refit-contracts.stderr")
     # Archive members are validated before extraction. No links or path traversal.
-    extracted_count = safe_extract(args.archive, out / "previous-raw")
+    extracted_count, omitted_links = safe_extract(args.archive, out / "previous-raw")
     old_root = out / "previous-raw" / "fresh-confirmation" / "work"
     # Read-only compact ledger is next to the retained old work root.
     old_account = args.archive.parent / "fresh-confirmation" / "process-accounting.tsv"
@@ -503,7 +509,10 @@ def main():
         raise ValueError("witness identity/coverage mismatch")
     write_rows(analysis / "witness-status.tsv", [dict(id=x["id"], status=x["status"],
                reason=x.get("reason", ""), points_evaluated=str(x.get("points_evaluated", ""))) for x in witness_rows])
-    summary = dict(archive_members=extracted_count, launched_children=len(meter.records),
+    summary = dict(pre_meter_cpu_charge_s=PREMETER_CPU_CHARGE,
+                   pre_meter_wall_charge_s=PREMETER_WALL_CHARGE,
+                   archive_regular_members=extracted_count, archive_omitted_links=omitted_links,
+                   launched_children=len(meter.records),
                    meter_cpu_s=meter.cpu(), meter_wall_s=meter.wall(),
                    score_records=len(inputs), witness_records=len(witness_rows),
                    witness_status={k: sum(x["status"] == k for x in witness_rows)

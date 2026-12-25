@@ -75,6 +75,21 @@ class FrozenContinuation(unittest.TestCase):
                 tf.addfile(info, io.BytesIO(b"x"))
             with self.assertRaises(ValueError): c.safe_extract(archive, root / "out")
 
+    def test_tar_omits_links_without_following_them(self):
+        import tarfile
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td); archive = root / "linked.tar.gz"
+            with tarfile.open(archive, "w:gz") as tf:
+                import io
+                info = tarfile.TarInfo("data.txt"); info.size = 3
+                tf.addfile(info, io.BytesIO(b"ok\n"))
+                link = tarfile.TarInfo("data-link"); link.type = tarfile.SYMTYPE; link.linkname = "data.txt"
+                tf.addfile(link)
+            regular, links = c.safe_extract(archive, root / "out")
+            self.assertEqual((regular, links), (1, 1))
+            self.assertEqual((root / "out" / "data.txt").read_bytes(), b"ok\n")
+            self.assertFalse((root / "out" / "data-link").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

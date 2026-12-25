@@ -1,0 +1,2 @@
+attempt	stage	outcome	retry_policy	charged_cpu_s	charged_elapsed_s
+1	safe raw archive extraction	Stopped on archived symlink member fresh-confirmation/work/2026129514/refit-top32/top32.seed-list.tsv; no child or numerical command launched; corrected to omit links and rerun full validation	One correction allowed before any new result; original output retained outside the published package	2	2

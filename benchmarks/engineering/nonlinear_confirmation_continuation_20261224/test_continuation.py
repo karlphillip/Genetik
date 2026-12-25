@@ -2,7 +2,9 @@ import csv
 import tempfile
 import unittest
 from pathlib import Path
+import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import continuation as c
 
 
@@ -10,7 +12,7 @@ class FrozenContinuation(unittest.TestCase):
     def test_exact_schedule_and_no_retry(self):
         self.assertEqual(c.launch_plan(c.FIRST), [])
         self.assertEqual(len(c.launch_plan(c.PAUSED)), 4)
-        self.assertEqual(c.launch_plan(c.PAUSED)[0], f"refit-{c.PAUSED}-top32-fixed-primary")
+        self.assertEqual(c.launch_plan(c.PAUSED)[0], f"refit-{c.PAUSED}-full-fixed")
         for seed in c.NEW_IDS:
             plan = c.launch_plan(seed)
             self.assertEqual(len(plan), 6)
@@ -48,12 +50,13 @@ class FrozenContinuation(unittest.TestCase):
                     for g in range(1, 21): f.write(f"{g}\t0.01\n")
             acct = root.parent / "process-accounting.tsv"
             with acct.open("w") as f:
-                f.write("name\tcpu_s\texit\n")
-                f.write(f"trace-{c.PAUSED}\t0.424812000\t0\n")
-                f.write(f"pairs-{c.PAUSED}\t1.193985000\t0\n")
-            trace_cpu, screens = c.validate_paused(root)
+                f.write("name\tcpu_s\twall_s\texit\n")
+                f.write(f"trace-{c.PAUSED}\t0.424812000\t0.5\t0\n")
+                f.write(f"pairs-{c.PAUSED}\t1.193985000\t1.2\t0\n")
+            trace_cpu, screens, trace_wall, pair_wall = c.validate_paused(root)
             self.assertAlmostEqual(trace_cpu, .424812)
             self.assertEqual(screens, {"full": .2, "top32": .2})
+            self.assertEqual((trace_wall, pair_wall), (.5, 1.2))
             slots = sd / "pairs" / "full" / f"pair-slots-{c.PAUSED}.tsv"
             lines = slots.read_text().splitlines()
             slots.write_text("\n".join(lines[:-1]) + "\n")

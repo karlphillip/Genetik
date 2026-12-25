@@ -23,6 +23,8 @@ STOP_CPU = 150.0
 STOP_WALL = 300.0
 HARD_CPU = 180.0
 HARD_WALL = 360.0
+PREMETER_CPU_CHARGE = 2.0
+PREMETER_WALL_CHARGE = 2.0
 
 
 def rows(path):
@@ -45,7 +47,7 @@ def launch_plan(seed):
 
 def arm_allowance(trace_cpu, screen_cpu):
     available = 6.0 - trace_cpu - screen_cpu - .05
-    if available <= .15:
+    if available <= .15 + 1e-12:
         raise ValueError("insufficient primary refit allowance")
     return available
 
@@ -91,8 +93,9 @@ def safe_extract(archive, destination):
 
 class Meter:
     def __init__(self, path):
-        self.started = time.monotonic()
+        self.started = time.monotonic() - PREMETER_WALL_CHARGE
         self.cpu0 = self.cpu_now()
+        self.cpu_charge = PREMETER_CPU_CHARGE
         self.path = path
         self.records = []
 
@@ -102,7 +105,7 @@ class Meter:
         return time.process_time() + ch.ru_utime + ch.ru_stime
 
     def cpu(self):
-        return self.cpu_now() - self.cpu0
+        return self.cpu_now() - self.cpu0 + self.cpu_charge
 
     def wall(self):
         return time.monotonic() - self.started
@@ -115,8 +118,8 @@ class Meter:
                                  meter_wall_after_s=f"{self.wall():.9f}"))
         write_rows(self.path, self.records)
 
-    def run(self, argv, name, cpu_limit, wall_limit, cwd, stdout, stderr, stdin=None):
-        if self.cpu() >= STOP_CPU or self.wall() >= STOP_WALL:
+    def run(self, argv, name, cpu_limit, wall_limit, cwd, stdout, stderr, stdin=None, allow_reserve=False):
+        if (not allow_reserve and (self.cpu() >= STOP_CPU or self.wall() >= STOP_WALL)):
             raise RuntimeError("prospective stop margin reached; no child started")
         stdout.parent.mkdir(parents=True, exist_ok=True)
         stderr.parent.mkdir(parents=True, exist_ok=True)
@@ -194,7 +197,8 @@ def validate_paused(old_root):
         raise ValueError("paused trace CPU differs from retained audit")
     if abs(float(selected[1]["cpu_s"]) - 1.193985) > 5e-7:
         raise ValueError("paused pair CPU differs from retained audit")
-    return float(selected[0]["cpu_s"]), pair_rows
+    return (float(selected[0]["cpu_s"]), pair_rows,
+            float(selected[0]["wall_s"]), float(selected[1]["wall_s"]))
 
 
 def validate_trace(trace, seed, family):
@@ -250,6 +254,15 @@ def main():
     out = args.out
     out.mkdir(parents=True, exist_ok=False)
     meter = Meter(out / "process-accounting.tsv")
+    pinned_dir = HERE.parents[0] / "nonlinear_full_pool_replay_20261224"
+    meter.run([sys.executable, "-B", str(HERE / "test_audit.py"), str(pinned_dir)],
+              "validate-archived-audit", 10, 30, out,
+              out / "audit-test.stdout", out / "audit-test.stderr")
+    meter.run([sys.executable, "-B", str(HERE / "test_continuation.py")],
+              "validate-continuation-wrapper", 10, 30, out,
+              out / "wrapper-test.stdout", out / "wrapper-test.stderr")
+    meter.run([args.bin / "refit_contract_tests"], "validate-pinned-refit-contracts", 20, 45,
+              out, out / "refit-contracts.stdout", out / "refit-contracts.stderr")
     # Archive members are validated before extraction. No links or path traversal.
     extracted_count = safe_extract(args.archive, out / "previous-raw")
     old_root = out / "previous-raw" / "fresh-confirmation" / "work"
@@ -258,9 +271,10 @@ def main():
     if not old_account.is_file():
         raise ValueError("previous process accounting is unavailable")
     shutil.copyfile(old_account, old_root.parent / "process-accounting.tsv")
-    trace_cpu_9527, screen_cpu_9527 = validate_paused(old_root)
+    trace_cpu_9527, screen_cpu_9527, trace_wall_9527, pair_wall_9527 = validate_paused(old_root)
     # The previously failed wrapper ID is an explicit no-retry failure.
     failures = [dict(seed=str(FIRST), family="log_radical", reason="original wrapper failure; no retry")]
+    dataset_rows, arm_rows = [], []
     newroot = out / "work"
     newroot.mkdir()
     paused_dir = newroot / str(PAUSED)
@@ -275,14 +289,38 @@ def main():
         avail = {p: 0. for p in ("full", "top32")}
     if min(avail.values()) <= .15:
         failures.append(dict(seed=str(PAUSED), family="exp_product3", reason=f"insufficient cap {avail}"))
+    elif meter.cpu() >= 110 or meter.wall() >= 300:
+        failures.append(dict(seed=str(PAUSED), family="exp_product3", reason="prospective stop reserve reached"))
     else:
         order = [(x.split("-", 3)[2], x.split("-", 3)[3]) for x in launch_plan(PAUSED)]
+        completed = {}
         for pool, mode in order:
-            refit(meter, args.bin / "probe_fresh", newroot, PAUSED, pool, mode,
-                  paused_dir / "pairs" / pool / f"pair-slots-{PAUSED}.tsv", avail[pool], len(meter.records))
+            completed[pool, mode] = refit(
+                meter, args.bin / "probe_fresh", newroot, PAUSED, pool, mode,
+                paused_dir / "pairs" / pool / f"pair-slots-{PAUSED}.tsv", avail[pool], len(meter.records))[0]
+        for pool in ("full", "top32"):
+            primary = next(r for r in rows(completed[pool, "cpu-primary"]) if r["arm"] == "SdivScale")
+            proc = next(r for r in meter.records if r["name"] == f"refit-{PAUSED}-{pool}-cpu-primary")
+            total = trace_cpu_9527 + screen_cpu_9527[pool] + float(proc["cpu_s"])
+            arm_rows.append(dict(family="exp_product3", seed=str(PAUSED), pool=pool,
+                                 trace_cpu_s=f"{trace_cpu_9527:.9f}",
+                                 screen_and_shared_cpu_s=f"{screen_cpu_9527[pool]:.9f}",
+                                 refit_process_cpu_s=proc["cpu_s"], total_cpu_s=f"{total:.9f}",
+                                 ceiling_s="6.000000000", within_ceiling=str(int(total <= 6.0)),
+                                 training_mse=primary["training_mse"], interpolation_mse=primary["interpolation_mse"],
+                                 wider_mse=primary["extrapolation_mse"], nodes=primary["nodes"], expression=primary["expression"]))
+        dataset_rows.append(dict(family="exp_product3", seed=str(PAUSED),
+                                 trace_cpu_s=f"{trace_cpu_9527:.9f}", trace_wall_s=f"{trace_wall_9527:.9f}",
+                                 pair_process_cpu_s="1.193985000", pair_wall_s=f"{pair_wall_9527:.9f}",
+                                 full_screen_cpu_s=f"{screen_cpu_9527['full']:.9f}",
+                                 top32_screen_cpu_s=f"{screen_cpu_9527['top32']:.9f}"))
     # New IDs only. Each trace, paired screen and refit is one-shot.
-    dataset_rows, arm_rows = [], []
     for seed in NEW_IDS:
+        if meter.cpu() >= 110 or meter.wall() >= 300:
+            for pending in range(seed, PAUSED + 14):
+                failures.append(dict(seed=str(pending), family="exp_product3",
+                                     reason="not launched: prospective scoring/witness reserve"))
+            break
         expected = launch_plan(seed)
         if expected[:2] != [f"trace-{seed}", f"pairs-{seed}"]:
             raise RuntimeError(f"frozen launch plan mismatch {seed}")
@@ -359,7 +397,7 @@ def main():
     # Complete independent score pass; stdout is bound positionally and by seed/ID.
     scorelog = analysis / "scored-raw.tsv"; scoreerr = analysis / "scored.stderr"
     meter.run([args.bin / "probe_fresh", "--score"], "independent-score", 50, 90, out,
-              scorelog, scoreerr, stdin=analysis / "score-input.tsv")
+              scorelog, scoreerr, stdin=analysis / "score-input.tsv", allow_reserve=True)
     with scorelog.open(newline="") as f:
         score_rows = list(csv.reader(f, delimiter="\t"))
     scored = []
@@ -381,7 +419,7 @@ def main():
     write_rows(analysis / "scored.tsv", bound)
     wit = analysis / "witnesses.jsonl"; witerr = analysis / "witnesses.stderr"
     meter.run([sys.executable, "-B", str(HERE.parents[0] / "nonlinear_full_pool_replay_20261224" / "witness.py"), str(analysis / "inputs.jsonl")],
-              "interval-witnesses", 120, 180, out, wit, witerr)
+              "interval-witnesses", 120, 180, out, wit, witerr, allow_reserve=True)
     witness_rows = [json.loads(x) for x in wit.read_text().splitlines() if x]
     if len(witness_rows) != len(inputs) or [x["id"] for x in witness_rows] != [x["id"] for x in inputs]:
         raise ValueError("witness identity/coverage mismatch")

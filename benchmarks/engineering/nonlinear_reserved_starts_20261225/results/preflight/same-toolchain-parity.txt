@@ -1,0 +1,1 @@
+16 byte-identical slot files, 2560 slot comparisons

@@ -1,0 +1,17 @@
+{
+  "authorization_cpu_seconds": 1200,
+  "authorization_elapsed_seconds": 1800,
+  "preflight_conservative_cpu_seconds": 84,
+  "runner_cpu_cap_seconds": 1080,
+  "runner_elapsed_cap_seconds": 1620,
+  "runner_finalization_reserve_cpu_seconds": 25,
+  "runner_finalization_reserve_elapsed_seconds": 40,
+  "projected_fresh_work_cpu_seconds_from_archived_sample": 763.2944175463,
+  "projected_total_cpu_seconds_including_preflight": 847.2944175463,
+  "fresh_ids": 120,
+  "fresh_traces": 120,
+  "fresh_screens": 360,
+  "fresh_d_fits": 120,
+  "fresh_conditional_reserve_fit_calls_maximum": 240,
+  "retries": 0
+}

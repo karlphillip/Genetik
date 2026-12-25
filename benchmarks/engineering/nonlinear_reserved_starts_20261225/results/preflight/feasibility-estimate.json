@@ -1,0 +1,61 @@
+{
+  "archived_fit_means_cpu_s": {
+    "D": 0.03696829166666744,
+    "P": 0.03307794444444399,
+    "R": 0.036329208333334875
+  },
+  "archived_trace_mean_cpu_s": 0.5500643055555556,
+  "authorized_cpu_s": 1200.0,
+  "basis": "historical/archive-only feasibility extrapolation; no scheduled ID executed",
+  "conservative_preflight_charge_cpu_s": 84.0,
+  "current_four_trace_screen_sample": [
+    {
+      "D_screen_cpu_s": 1.339774,
+      "P_screen_cpu_s": 1.386694,
+      "R_screen_cpu_s": 1.347313,
+      "family": "log_radical",
+      "seed": 31417018
+    },
+    {
+      "D_screen_cpu_s": 3.083535,
+      "P_screen_cpu_s": 3.325701,
+      "R_screen_cpu_s": 3.2875739999999998,
+      "family": "exp_product3",
+      "seed": 31418012
+    },
+    {
+      "D_screen_cpu_s": 0.915492,
+      "P_screen_cpu_s": 1.124636,
+      "R_screen_cpu_s": 1.143468,
+      "family": "exp_product3",
+      "seed": 31418016
+    },
+    {
+      "D_screen_cpu_s": 1.762171,
+      "P_screen_cpu_s": 1.981716,
+      "R_screen_cpu_s": 1.9358,
+      "family": "exp_product3",
+      "seed": 31418032
+    }
+  ],
+  "family_screen_means": {
+    "exp_product3": {
+      "D_screen_cpu_s": 1.9203993333333333,
+      "P_screen_cpu_s": 2.1440176666666666,
+      "R_screen_cpu_s": 2.1222806666666667
+    },
+    "log_radical": {
+      "D_screen_cpu_s": 1.339774,
+      "P_screen_cpu_s": 1.386694,
+      "R_screen_cpu_s": 1.347313
+    }
+  },
+  "note": "Historical extrapolation from four archived screen traces; no fresh scheduled IDs were used in this estimate. It is a planning check, not an outcome claim.",
+  "prior_trigger_rate": 0.1388888888888889,
+  "projected_120_trace_cpu_s": 66.00771666666668,
+  "projected_D_fit_cpu_s": 4.436195000000092,
+  "projected_conditional_reserve_fit_cpu_s": 1.156785879629648,
+  "projected_fresh_stage_cpu_s": 763.2944175462965,
+  "projected_new_screen_cpu_s": 691.69372,
+  "projected_total_cpu_s": 847.2944175462965
+}

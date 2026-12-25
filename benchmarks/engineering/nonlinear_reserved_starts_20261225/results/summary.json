@@ -1,0 +1,76 @@
+{
+  "A": {
+    "disproved": 72,
+    "hits_12": 60,
+    "hits_24": 60,
+    "invalid": 4
+  },
+  "D": {
+    "disproved": 72,
+    "hits_12": 62,
+    "hits_24": 62,
+    "invalid": 0
+  },
+  "D+P": {
+    "changed": 9,
+    "disproved": 72,
+    "extra_attempts": 740,
+    "hits_12": 70,
+    "hits_24": 69,
+    "invalid": 0,
+    "over_six": [
+      "31418012"
+    ],
+    "separate_screens_cpu": 184.52861200000024,
+    "triggered": 10
+  },
+  "D+P vs A": {
+    "descriptive_p": 0.00390625,
+    "losses": 0,
+    "ties": 63,
+    "wins": 9
+  },
+  "D+P vs D": {
+    "descriptive_p": 0.015625,
+    "losses": 0,
+    "ties": 65,
+    "wins": 7
+  },
+  "D+P vs D+R": {
+    "descriptive_p": 0.0625,
+    "losses": 0,
+    "ties": 67,
+    "wins": 5
+  },
+  "D+R": {
+    "changed": 4,
+    "disproved": 72,
+    "extra_attempts": 1059,
+    "hits_12": 64,
+    "hits_24": 64,
+    "invalid": 0,
+    "over_six": [
+      "31418012"
+    ],
+    "separate_screens_cpu": 184.59701000000024,
+    "triggered": 10
+  },
+  "P": {
+    "disproved": 72,
+    "hits_12": 66,
+    "hits_24": 65,
+    "invalid": 0
+  },
+  "P vs A": {
+    "descriptive_p": 0.266845703125,
+    "losses": 4,
+    "ties": 59,
+    "wins": 9
+  },
+  "R": {
+    "disproved": 72,
+    "hits_12": 63,
+    "hits_24": 63,
+    "invalid": 0
+  }
+}

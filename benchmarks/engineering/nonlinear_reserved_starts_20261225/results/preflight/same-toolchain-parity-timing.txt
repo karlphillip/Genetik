@@ -1,0 +1,4 @@
+command=verify_slots.py with pinned compiled executables and retained four traces
+real_s=39.90
+user_cpu_s=39.50
+system_cpu_s=0.24

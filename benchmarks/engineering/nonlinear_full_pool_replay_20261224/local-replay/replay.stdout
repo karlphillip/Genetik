@@ -1,0 +1,55 @@
+build/benchmarks/full-pool.sfGA1SJT
+assembly_refine.cpp: OK
+assembly_source.cpp: OK
+pair_screen.cpp: OK
+probe_fresh.cpp: OK
+witness.py: OK
+all-pair-slots.tsv: OK
+all-refits.tsv: OK
+outside-assessment.tsv: OK
+timing.tsv: OK
+witness-inputs.jsonl: OK
+traces/2026127201.trace.tsv: OK
+traces/2026127202.trace.tsv: OK
+traces/2026127203.trace.tsv: OK
+traces/2026127204.trace.tsv: OK
+traces/2026127205.trace.tsv: OK
+traces/2026127206.trace.tsv: OK
+traces/2026127207.trace.tsv: OK
+traces/2026127208.trace.tsv: OK
+traces/2026127209.trace.tsv: OK
+traces/2026127210.trace.tsv: OK
+traces/2026127211.trace.tsv: OK
+traces/2026127212.trace.tsv: OK
+traces/2026127213.trace.tsv: OK
+traces/2026127214.trace.tsv: OK
+traces/2026127215.trace.tsv: OK
+traces/2026127216.trace.tsv: OK
+traces/2026127217.trace.tsv: OK
+traces/2026127218.trace.tsv: OK
+traces/2026127219.trace.tsv: OK
+traces/2026127220.trace.tsv: OK
+traces/2026128201.trace.tsv: OK
+traces/2026128202.trace.tsv: OK
+traces/2026128203.trace.tsv: OK
+traces/2026128204.trace.tsv: OK
+traces/2026128205.trace.tsv: OK
+traces/2026128206.trace.tsv: OK
+traces/2026128207.trace.tsv: OK
+traces/2026128208.trace.tsv: OK
+traces/2026128209.trace.tsv: OK
+traces/2026128210.trace.tsv: OK
+traces/2026128211.trace.tsv: OK
+traces/2026128212.trace.tsv: OK
+traces/2026128213.trace.tsv: OK
+traces/2026128214.trace.tsv: OK
+traces/2026128215.trace.tsv: OK
+traces/2026128216.trace.tsv: OK
+traces/2026128217.trace.tsv: OK
+traces/2026128218.trace.tsv: OK
+traces/2026128219.trace.tsv: OK
+traces/2026128220.trace.tsv: OK
+child_cpu_seconds=522.795548
+child_elapsed_seconds=524.011016
+max_rss_kib=540388
+exit_code=137

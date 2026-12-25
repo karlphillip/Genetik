@@ -1,0 +1,17 @@
+In file included from pairs.cpp:2:
+/home/karlphillip/workspaces/Genetik-nonlinear-full-pool-20261224/build/benchmarks/full-pool.sfGA1SJT/benchmarks/engineering/nonlinear_refit_budget_20261224/fresh/assembly_source.cpp: In function ‘std::pair<double, double> {anonymous}::bounds(std::size_t, std::size_t, bool)’:
+/home/karlphillip/workspaces/Genetik-nonlinear-full-pool-20261224/build/benchmarks/full-pool.sfGA1SJT/benchmarks/engineering/nonlinear_refit_budget_20261224/fresh/assembly_source.cpp:32:71: note: parameter passing for argument of type ‘std::pair<double, double>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+   32 | std::pair<double,double> bounds(std::size_t w,std::size_t j,bool extra){double lo=-.8,hi=.8;if(w==0){lo=.15;hi=1.6;}if(extra){if(w==0){lo=.02;hi=2.5;}else{lo*=1.8;hi*=1.8;}}(void)j;return {lo,hi};}
+      |                                                                       ^
+In file included from refit.cpp:4:
+/home/karlphillip/workspaces/Genetik-nonlinear-full-pool-20261224/build/benchmarks/full-pool.sfGA1SJT/benchmarks/engineering/nonlinear_refit_budget_20261224/fresh/assembly_refine.cpp: In function ‘std::pair<double, double> {anonymous}::bounds(uint64_t, std::size_t, bool)’:
+/home/karlphillip/workspaces/Genetik-nonlinear-full-pool-20261224/build/benchmarks/full-pool.sfGA1SJT/benchmarks/engineering/nonlinear_refit_budget_20261224/fresh/assembly_refine.cpp:137:85: note: parameter passing for argument of type ‘std::pair<double, double>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+  137 | std::pair<double, double> bounds(std::uint64_t seed, std::size_t, bool extrapolation) {
+      |                                                                                     ^
+In file included from cached.cpp:2:
+/home/karlphillip/workspaces/Genetik-nonlinear-full-pool-20261224/build/benchmarks/full-pool.sfGA1SJT/benchmarks/engineering/nonlinear_refit_budget_20261224/fresh/assembly_source.cpp: In function ‘std::pair<double, double> {anonymous}::bounds(std::size_t, std::size_t, bool)’:
+/home/karlphillip/workspaces/Genetik-nonlinear-full-pool-20261224/build/benchmarks/full-pool.sfGA1SJT/benchmarks/engineering/nonlinear_refit_budget_20261224/fresh/assembly_source.cpp:32:71: note: parameter passing for argument of type ‘std::pair<double, double>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+   32 | std::pair<double,double> bounds(std::size_t w,std::size_t j,bool extra){double lo=-.8,hi=.8;if(w==0){lo=.15;hi=1.6;}if(extra){if(w==0){lo=.02;hi=2.5;}else{lo*=1.8;hi*=1.8;}}(void)j;return {lo,hi};}
+      |                                                                       ^
+refit_cpu_s=4.52813 records=280
+benchmarks/engineering/nonlinear_full_pool_replay_20261224/run.sh: line 22: 2609811 Killed                  ( ulimit -t 25; timeout 45s "../$program" "$family" "$seed" "$src/traces/$seed.trace.tsv" . "$limit" ) >> ranks.tsv

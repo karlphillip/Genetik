@@ -21,6 +21,32 @@ def rows(path):
         return list(csv.DictReader(f, delimiter="\t"))
 
 
+def require_archived_a_screen(path, archived):
+    expected = archived / "pairs" / "full" / path.name
+    if path.read_bytes() != expected.read_bytes():
+        raise ValueError(f"A full-pool slots differ from pinned archive: {path.name}")
+
+
+def require_archived_a_fit(stdout, history, archived, seed):
+    old_stdout, old_hist = archived / "gradient" / "stdout.tsv", archived / "gradient" / "fit-history.tsv"
+    new, old = rows(stdout), rows(old_stdout)
+    get = lambda rr: [r for r in rr if r.get("arm") == "SdivScale" and r.get("mode") == "fixed"]
+    a, b = get(new), get(old)
+    if len(a) != 1 or len(b) != 1:
+        raise ValueError(f"A SdivScale row missing or duplicated: {seed}")
+    cols = ("seed", "generation", "rank", "fits", "scales", "skipped", "loss_attempts",
+            "jacobians", "linear_solves", "training_mse", "interpolation_mse",
+            "extrapolation_mse", "nodes", "depth", "expression", "stops")
+    if any(a[0][k] != b[0][k] for k in cols):
+        raise ValueError(f"A non-timing public result differs from archive: {seed}")
+    new_h, old_h = rows(history), rows(old_hist)
+    hcols = ("generation", "rank", "start_mse", "finish_mse", "loss_attempts", "jacobians",
+             "linear_solves", "stop", "expression")
+    select = lambda rr: [{k: r[k] for k in hcols} for r in rr if r.get("arm") == "SdivScale"]
+    if select(new_h) != select(old_h):
+        raise ValueError(f"A fit starts/history differ from archive: {seed}")
+
+
 class Meter:
     def __init__(self, out, cpu_limit, wall_limit):
         self.out, self.cpu_limit, self.wall_limit = out, cpu_limit, wall_limit
@@ -108,6 +134,8 @@ def main():
                 meter.run([bins / SCREEN_BIN[arm], str(family), str(seed), trace, root],
                           out, root / "stdout.capture", root / "stderr.capture",
                           12, 35, f"screen-{arm}-{seed}")
+                if arm == "A":
+                    require_archived_a_screen(root / "full" / f"pair-slots-{seed}.tsv", sd)
             pair_files = {
                 "A": roots["A"] / "full" / f"pair-slots-{seed}.tsv",
                 "D": roots["A"] / "full" / f"pair-slots-{seed}.tsv",
@@ -121,8 +149,10 @@ def main():
                 meter.run([bins / FIT_BIN[arm], pair_files[arm], seed_file, caps,
                            "fixed-primary"], job, job / "stdout.tsv", job / "stderr.txt",
                           8, 24, f"fit-{arm}-{seed}")
+                if arm == "A":
+                    require_archived_a_fit(job / "stdout.tsv", job / "fit-history.tsv", sd, seed)
                 hist = rows(job / "fit-history.tsv")
-                if not 1 <= len(hist) <= 2 or any(
+                if len(hist) > 2 or any(
                         r["arm"] != "SdivScale" or int(r["seed"]) != seed or
                         not 0 < int(r["loss_attempts"]) <= 128 for r in hist):
                     raise ValueError(f"invalid actual fit histories: {arm}/{seed}")

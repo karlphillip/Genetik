@@ -52,6 +52,26 @@ def arm_allowance(trace_cpu, screen_cpu):
     return available
 
 
+def validate_slot_rows(ss, seed, label):
+    allowed = {"ok", "missing", "qr_invalid", "coefficient_bound", "expression_limit",
+               "training_evaluation_invalid", "candidate_invalid"}
+    identities = set()
+    for r in ss:
+        g, rank = int(r["generation"]), int(r["rank"])
+        if int(r["seed"]) != seed or not 1 <= g <= 20 or not 1 <= rank <= 8:
+            raise ValueError(f"slot identity out of bounds {label}")
+        if (g, rank) in identities or r["status"] not in allowed:
+            raise ValueError(f"duplicate/unknown slot status {label}")
+        identities.add((g, rank))
+        score = float(r["training_mse"])
+        if math.isnan(score) or score < 0:
+            raise ValueError(f"invalid slot score {label}")
+        if r["status"] == "ok" and (not math.isfinite(score) or not r["expression"].strip()):
+            raise ValueError(f"successful slot has invalid score/expression {label}")
+    if identities != {(g, rank) for g in range(1, 21) for rank in range(1, 9)}:
+        raise ValueError(f"missing retained slot identity {label}")
+
+
 def write_rows(path, data, fields=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     if not data and not fields:
@@ -168,6 +188,8 @@ def validate_paused(old_root):
     p = old_root / str(PAUSED)
     acct = rows(old_root.parent / "process-accounting.tsv")
     selected = [r for r in acct if r["name"] in (f"trace-{PAUSED}", f"pairs-{PAUSED}")]
+    if any(r["name"].startswith(f"refit-{PAUSED}-") for r in acct):
+        raise ValueError("paused ID has a prior refit attempt")
     if [r["name"] for r in selected] != [f"trace-{PAUSED}", f"pairs-{PAUSED}"]:
         raise ValueError("paused ID does not have exactly two original process records")
     if any(int(r["exit"]) != 0 for r in selected):
@@ -190,6 +212,7 @@ def validate_paused(old_root):
             raise ValueError(f"paused slot file incomplete: {pool}")
         if any(sum(int(x["generation"]) == g for x in ss) != 8 for g in range(1, 21)):
             raise ValueError(f"paused slot multiplicity mismatch: {pool}")
+        validate_slot_rows(ss, PAUSED, f"paused/{pool}")
         if len(ww) != 20 or {int(x["generation"]) for x in ww} != set(range(1, 21)):
             raise ValueError(f"paused work file incomplete: {pool}")
         pair_rows[pool] = sum(float(x["cpu_seconds"]) for x in ww)
@@ -199,6 +222,51 @@ def validate_paused(old_root):
         raise ValueError("paused pair CPU differs from retained audit")
     return (float(selected[0]["cpu_s"]), pair_rows,
             float(selected[0]["wall_s"]), float(selected[1]["wall_s"]))
+
+
+def validate_archived_raw(fresh_dir, old_root):
+    """Bind retained process output files, pair slots and compact scores."""
+    proc = rows(fresh_dir / "process-accounting.tsv")
+    for r in proc:
+        outpath = old_root.parent / Path(r["stdout"]).name
+        errpath = old_root.parent / Path(r["stderr"]).name
+        if not outpath.is_file() or not errpath.is_file():
+            raise ValueError(f"missing retained child output {r['name']}")
+        name = r["name"]
+        if name.startswith("trace-") and int(r["exit"]) == 0:
+            seed = int(name.split("-")[1])
+            stored = old_root / str(seed) / "trace.txt"
+            if not stored.is_file() or outpath.read_bytes() != stored.read_bytes():
+                raise ValueError(f"trace process output differs from saved trace {seed}")
+        if name.startswith("refit-") and int(r["exit"]) == 0:
+            _, seed, pool, mode = name.split("-", 3)
+            saved = old_root / seed / f"refit-{pool}" / mode / "stdout.tsv"
+            if not saved.is_file() or outpath.read_bytes() != saved.read_bytes():
+                raise ValueError(f"refit process output differs from saved winner rows {name}")
+    for seed in audit.DONE:
+        for pool in ("full", "top32"):
+            slot = old_root / str(seed) / "pairs" / pool / f"pair-slots-{seed}.tsv"
+            work = old_root / str(seed) / "pairs" / pool / f"pair-work-{seed}.tsv"
+            if len(rows(slot)) != 160 or len(rows(work)) != 20:
+                raise ValueError(f"archived pair slot/work count mismatch {seed}/{pool}")
+    compact = rows(fresh_dir / "completed-primary.tsv")
+    by_seed = {int(r["seed"]): r for r in compact}
+    if set(by_seed) != audit.DONE:
+        raise ValueError("compact primary seed set differs from frozen completed set")
+    for seed, record in by_seed.items():
+        for pool in ("full", "top32"):
+            saved = old_root / str(seed) / f"refit-{pool}" / "cpu-primary" / "stdout.tsv"
+            winners = [r for r in rows(saved) if r["arm"] == "SdivScale"]
+            if len(winners) != 1:
+                raise ValueError(f"missing unique raw primary winner {seed}/{pool}")
+            winner = winners[0]
+            for dest, key in ((f"{pool}_training_mse", "training_mse"),
+                              (f"{pool}_interpolation_mse", "interpolation_mse"),
+                              (f"{pool}_wider_mse", "extrapolation_mse"),
+                              (f"{pool}_nodes", "nodes")):
+                if record[dest] != winner[key]:
+                    raise ValueError(f"raw/compact score mismatch {seed}/{pool}/{dest}")
+    return len(proc), len(compact)
 
 
 def validate_trace(trace, seed, family):
@@ -221,6 +289,7 @@ def validate_pairs(pair_root, seed):
             raise ValueError(f"slot file incomplete {seed}/{pool}")
         if any(sum(int(x["generation"]) == g for x in ss) != 8 for g in range(1, 21)):
             raise ValueError(f"slot count mismatch {seed}/{pool}")
+        validate_slot_rows(ss, seed, f"{seed}/{pool}")
         if len(ww) != 20 or {int(x["generation"]) for x in ww} != set(range(1, 21)):
             raise ValueError(f"work file incomplete {seed}/{pool}")
         result[pool] = sum(float(x["cpu_seconds"]) for x in ww)
@@ -271,6 +340,7 @@ def main():
     if not old_account.is_file():
         raise ValueError("previous process accounting is unavailable")
     shutil.copyfile(old_account, old_root.parent / "process-accounting.tsv")
+    validate_archived_raw(args.archive.parent / "fresh-confirmation", old_root)
     trace_cpu_9527, screen_cpu_9527, trace_wall_9527, pair_wall_9527 = validate_paused(old_root)
     # The previously failed wrapper ID is an explicit no-retry failure.
     failures = [dict(seed=str(FIRST), family="log_radical", reason="original wrapper failure; no retry")]

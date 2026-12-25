@@ -40,10 +40,11 @@ class FrozenContinuation(unittest.TestCase):
             for pool in ("full", "top32"):
                 slots = sd / "pairs" / pool / f"pair-slots-{c.PAUSED}.tsv"
                 with slots.open("w") as f:
-                    f.write("seed\tgeneration\trank\tleft\tright\tstatus\tfit\texpression\n")
+                    f.write("seed\tgeneration\trank\tleft\tright\tstatus\ttraining_mse\texpression\n")
                     for g in range(1, 21):
                         for rank in range(1, 9):
-                            f.write(f"{c.PAUSED}\t{g}\t{rank}\t0\t1\tok\t0\tx0\n")
+                            status, score, expr = ("qr_invalid", "inf", ".") if (g, rank) == (20, 8) else ("ok", "0", "x0")
+                            f.write(f"{c.PAUSED}\t{g}\t{rank}\t0\t1\t{status}\t{score}\t{expr}\n")
                 work = sd / "pairs" / pool / f"pair-work-{c.PAUSED}.tsv"
                 with work.open("w") as f:
                     f.write("generation\tcpu_seconds\n")

@@ -1,0 +1,59 @@
+{
+  "binary_sha256": {
+    "contracts": "52e3e0afb96deb00be188a8603bc639733cad3129451c28ad5df429cdc2f0a44",
+    "domain_batch": "4500563c4afd05c2138a40d643e084100fff7e9420eb21a3d024b63e5bed521b",
+    "fresh_pair_screen": "6a8e1fc7ee369de108af9ac40b728ba32e5733b5326158cb5829bc0a4672b61f",
+    "gradient": "b3e9776a02a058cb17a88129715cb8c4542fc45d1777c5fed2d568ddae9f5b26",
+    "guard": "b02e51acbd591bfd45efef24c254a9be56c09a118d76fd11f3a60004a00cd24e",
+    "product": "3fadcc52508d4fcfb5d4185f18d4bd981a826f19611f52328f7bd8f333d38695",
+    "random": "03bff9c9e08e778cb5975d4e8d8b3d8a93bdd9bdf53a23473310dbd6333d1b4c",
+    "tree": "74711066cfb64b6759e0ef889206019db2a2191cd09f74efb66015c560a23668"
+  },
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "flags": [
+    "-std=c++20",
+    "-O3",
+    "-DNDEBUG",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-pthread"
+  ],
+  "pins": {
+    "assignment": "c39c6ef3c55e4dac373b4edcd33fbf45e5fef691",
+    "coefficient_tolerance": "eacb10ba445b04a2463d6d200517d5722959c8cb",
+    "full_pool": "518dbb1853c9598e67c26af2b73f223f7b995955",
+    "gradient": "5dee970c27ec0b82751a8c4c743ec1e52aca0c78"
+  },
+  "platform": "Jetson ARM64 (Ubuntu 24.04; aarch64)",
+  "production_header_revision": "28e9be6b5f930e6ea876e6fa4800df934cc769fb",
+  "published_raw_replay_sha256": "63764f357743f5c2a6d23b7087fea3dce0993d7c80613fd5e7418662501821fa",
+  "published_source_sha256": {
+    "JETSON_TASK.md": "4ab5ee7b35c2fd8eac7c9e041644f86442cdc53c0c2364a08aa148ad07e5370a",
+    "PLAN.md": "f521affa7bc511acd23603beee123ae2e8fabd0f394fd5f4c0416bb5f6f4bcc8",
+    "README.md": "1a1e91c126ec386b798f3cba3039d7b3dcf37080cfc3d95dee76e8921d5edae2",
+    "REFERENCE_README.md": "4631f010905edc5f38db1dd5e2d0079ec958039fc851074b23f2446978898aff",
+    "REPORT.md": "51945815d8774ebb4970e4032fe8511188548bfe22efb9cffd7d409a1b67a719",
+    "REPRODUCE.md": "be0e3ca40b166e9db5b1a3237652d63d3de92ae9da0feb50f1eec127e308b702",
+    "analyze_five_arms.py": "6ab48aec5fde6a3e002eb10e55b12cd47a9d261b88f842d571f044dd27b0ef36",
+    "contracts.cpp": "c6644458532409b5b59009457389ec5d3475e7531f91be3effd5341b6df2313c",
+    "experiment.hpp": "36fb32dd64e2c1d44f493ff35948562437c19f7f96c961a1270e0a9eba910668",
+    "reconcile.py": "4e69a93f8a4a4dd521f38e2780c5a4af5bfe3751821d9477f786fb3a238689cc",
+    "reference_diagnose.py": "4be4c1f3c900e7f352a9372205bb48f5c70c283de4833950c2ec44136a8d61ae",
+    "run_five_arms.py": "ab6ebb0d79064fd87e22b4207823001f3b3a29eb4c8b02e1b07b1728bb07fae3",
+    "score_outputs.py": "bc96bba7f3fc54bf44e06fb6e1ce30b4bcca1c95ae5765c827ec1cecfee3b8c7",
+    "stage.py": "ef452786d8af26acbfc89c751ba32cd5c39238f00bba71ab0ea5e45c6c4fb30b",
+    "test_audit.py": "34879e3bafa942ff1245be4073d77c3e7d84b4d093fd354880639ae492e972d0",
+    "test_harness.py": "dcb30842f4e535940976c910edf1fc959d5127374b1c128a5d6e0db57d264d89"
+  },
+  "source_sha256": {
+    "analyze_five_arms.py": "6ab48aec5fde6a3e002eb10e55b12cd47a9d261b88f842d571f044dd27b0ef36",
+    "experiment.hpp": "36fb32dd64e2c1d44f493ff35948562437c19f7f96c961a1270e0a9eba910668",
+    "reference_diagnose.py": "4be4c1f3c900e7f352a9372205bb48f5c70c283de4833950c2ec44136a8d61ae",
+    "run_five_arms.py": "ab6ebb0d79064fd87e22b4207823001f3b3a29eb4c8b02e1b07b1728bb07fae3",
+    "schedule.tsv": "e440e53beea8e0c329f0e207d87eb3131bf1a4d5dc0415c378eb15e2ac1255d1",
+    "score_outputs.py": "bc96bba7f3fc54bf44e06fb6e1ce30b4bcca1c95ae5765c827ec1cecfee3b8c7",
+    "stage.py": "ef452786d8af26acbfc89c751ba32cd5c39238f00bba71ab0ea5e45c6c4fb30b",
+    "witness.py": "d7bdeded484a331e262bf3af3d7aefdcb98768dbf5488f99e75562a59751eeb6"
+  },
+  "trace_archive_sha256": "9e6d2c0952c618757c16fc790f7ffe05ec741914381fa13f8b32734b34c82933"
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "argv": [
+      "gradient",
+      "--score"
+    ],
+    "cpu_s": 0.34720536,
+    "elapsed_s": 0.3487865380011499,
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "domain_batch"
+    ],
+    "cpu_s": 0.013700888000000022,
+    "elapsed_s": 0.013813085854053497,
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "witness.py",
+      "witness-inputs.jsonl"
+    ],
+    "cpu_s": 1.5026691199999997,
+    "elapsed_s": 1.5075532249175012,
+    "returncode": 0
+  }
+]

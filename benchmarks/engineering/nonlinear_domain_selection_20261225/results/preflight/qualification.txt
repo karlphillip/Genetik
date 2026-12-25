@@ -1,0 +1,10 @@
+Independent audit:
+- Reconciliation output matched archived summary.json, stages.tsv, and assessment-box-witnesses.jsonl byte-for-byte.
+- Audit unit tests: 5 passed.
+- Supplied source schedule matched byte-for-byte.
+- Variant staging completed.
+- Harness unit tests: 3 passed.
+- Contract binary compiled with strict-FP Release flags and passed.
+- Python source compilation passed.
+- Raw per-run and scored evidence scans found no local absolute paths.
+- Baseline A pair slots and fit results were checked on every scheduled dataset by the frozen runner.

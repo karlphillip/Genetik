@@ -1,0 +1,8 @@
+new_ids 120 exp_product3 96 log_radical 24 old_schedule_overlap 0
+product_pairs {'-': 24, '01': 32, '02': 32, '12': 32}
+orders {'BDPR': 5, 'BDRP': 5, 'BPDR': 5, 'BPRD': 5, 'BRDP': 5, 'BRPD': 5, 'DBPR': 5, 'DBRP': 5, 'DPBR': 5, 'DPRB': 5, 'DRBP': 5, 'DRPB': 5, 'PBDR': 5, 'PBRD': 5, 'PDBR': 5, 'PDRB': 5, 'PRBD': 5, 'PRDB': 5, 'RBDP': 5, 'RBPD': 5, 'RDBP': 5, 'RDPB': 5, 'RPBD': 5, 'RPDB': 5}
+modes {0: 40, 1: 40, 2: 40}
+id_range 52617001 52618096
+split_offset 1 new_unique 120 old_overlap 0
+split_offset 2 new_unique 120 old_overlap 0
+split_offset 3 new_unique 120 old_overlap 0

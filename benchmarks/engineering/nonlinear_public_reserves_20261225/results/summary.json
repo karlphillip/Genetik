@@ -1,0 +1,127 @@
+{
+  "bootstrap": {
+    "interval": "percentile 2.5% and 97.5%",
+    "replicates": 20000,
+    "seed": 20261225,
+    "unit": "dataset"
+  },
+  "by_family": {
+    "exp_product3": {
+      "B": {
+        "cpu": 547.0758499999994,
+        "hits": 0,
+        "invalid_or_missing": 12,
+        "loose": 0,
+        "n": 96,
+        "nonfinite_wide": 3
+      },
+      "D": {
+        "cpu": 192.29722000000072,
+        "hits": 56,
+        "invalid_or_missing": 1,
+        "loose": 58,
+        "n": 96,
+        "nonfinite_wide": 1
+      },
+      "P": {
+        "cpu": 213.72090299999968,
+        "hits": 73,
+        "invalid_or_missing": 1,
+        "loose": 76,
+        "n": 96,
+        "nonfinite_wide": 1
+      },
+      "R": {
+        "cpu": 211.84314000000032,
+        "hits": 59,
+        "invalid_or_missing": 1,
+        "loose": 62,
+        "n": 96,
+        "nonfinite_wide": 1
+      }
+    },
+    "log_radical": {
+      "B": {
+        "cpu": 136.10514000000006,
+        "hits": 0,
+        "invalid_or_missing": 0,
+        "loose": 0,
+        "n": 24,
+        "nonfinite_wide": 0
+      },
+      "D": {
+        "cpu": 47.38220700000026,
+        "hits": 23,
+        "invalid_or_missing": 0,
+        "loose": 23,
+        "n": 24,
+        "nonfinite_wide": 0
+      },
+      "P": {
+        "cpu": 47.50051800000017,
+        "hits": 23,
+        "invalid_or_missing": 0,
+        "loose": 23,
+        "n": 24,
+        "nonfinite_wide": 0
+      },
+      "R": {
+        "cpu": 47.54259799999944,
+        "hits": 23,
+        "invalid_or_missing": 0,
+        "loose": 23,
+        "n": 24,
+        "nonfinite_wide": 0
+      }
+    }
+  },
+  "checks": {
+    "complete": true,
+    "cost": true,
+    "gain": true,
+    "guardrail": true,
+    "paired": true,
+    "preserve_loose_D": true,
+    "valid_vs_D": true
+  },
+  "cpu_ratio_P_D": 1.0898783607322242,
+  "numerical_gate": true,
+  "primary_product_vs": {
+    "B": {
+      "holm": 6.352747104407253e-22,
+      "losses": 0,
+      "mean_paired_hit_gain": 0.7604166666666666,
+      "p": 2.117582368135751e-22,
+      "paired_bootstrap_95": [
+        0.6770833333333334,
+        0.84375
+      ],
+      "ties": 23,
+      "wins": 73
+    },
+    "D": {
+      "holm": 3.0517578125e-05,
+      "losses": 0,
+      "mean_paired_hit_gain": 0.17708333333333334,
+      "p": 1.52587890625e-05,
+      "paired_bootstrap_95": [
+        0.10416666666666667,
+        0.2604166666666667
+      ],
+      "ties": 79,
+      "wins": 17
+    },
+    "R": {
+      "holm": 0.0001220703125,
+      "losses": 0,
+      "mean_paired_hit_gain": 0.14583333333333334,
+      "p": 0.0001220703125,
+      "paired_bootstrap_95": [
+        0.07291666666666667,
+        0.21875
+      ],
+      "ties": 82,
+      "wins": 14
+    }
+  }
+}

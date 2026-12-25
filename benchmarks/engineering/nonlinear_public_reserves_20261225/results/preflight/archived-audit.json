@@ -1,0 +1,65 @@
+{
+  "attributed_cpu_s": {
+    "D": 277.0553030719992,
+    "P": 273.0072878560003,
+    "R": 271.47784477600004
+  },
+  "exponential_by_replayed_operator_DPR": {
+    "add/000": 7,
+    "add/010": 8,
+    "add/111": 23,
+    "mul/000": 5,
+    "mul/011": 7,
+    "mul/111": 18,
+    "sub/000": 8,
+    "sub/010": 5,
+    "sub/111": 15
+  },
+  "hits": {
+    "exp_product3/D/1e-12": 59,
+    "exp_product3/D/1e-24": 56,
+    "exp_product3/P/1e-12": 79,
+    "exp_product3/P/1e-24": 76,
+    "exp_product3/R/1e-12": 66,
+    "exp_product3/R/1e-24": 63,
+    "log_radical/D/1e-12": 20,
+    "log_radical/D/1e-24": 20,
+    "log_radical/P/1e-12": 20,
+    "log_radical/P/1e-24": 20,
+    "log_radical/R/1e-12": 20,
+    "log_radical/R/1e-24": 20
+  },
+  "nonfinite_wide": {
+    "42518040": [
+      "D",
+      "P",
+      "R"
+    ],
+    "42518064": [
+      "D",
+      "P",
+      "R"
+    ],
+    "42518072": [
+      "D",
+      "P",
+      "R"
+    ]
+  },
+  "product_vs": {
+    "D": {
+      "holm": 3.814697265625e-06,
+      "losses": 0,
+      "p": 1.9073486328125e-06,
+      "ties": 76,
+      "wins": 20
+    },
+    "R": {
+      "holm": 0.000244140625,
+      "losses": 0,
+      "p": 0.000244140625,
+      "ties": 83,
+      "wins": 13
+    }
+  }
+}

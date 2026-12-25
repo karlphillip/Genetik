@@ -1,0 +1,6 @@
+archived audit.json exact: PASS
+archived joint-corner table exact: PASS
+schedule replay exact: PASS
+fresh 288-draw operator map exact: PASS
+rescored TSV and analysis summary exact (see score/summary cmp): PASS
+all postprocessed detail, stage, wrong-law and interval files exact: PASS

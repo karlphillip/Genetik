@@ -1,0 +1,50 @@
+{
+  "archived_refit_points_outside_assessment": 108,
+  "assessment_box_witnesses": {
+    "full_pool_refit/disproved": 216,
+    "ordinary_evolution/disproved": 71,
+    "ordinary_evolution/unresolved": 1,
+    "wrong_law_control/disproved": 72
+  },
+  "exp_product3": {
+    "cooccurrence_generations": 29,
+    "exp_generations": 29,
+    "first_slot_position": 29,
+    "matching_slots": 29,
+    "matching_starts": 25,
+    "matching_winning_start": 25,
+    "product_proposals": 29,
+    "qualified": 25,
+    "raw_hit": 27,
+    "second_fit_position": 36,
+    "sin_generations": 36,
+    "supported_winner": 25,
+    "usable_slots": 29,
+    "valid_probes": 32
+  },
+  "log_radical": {
+    "cooccurrence_generations": 36,
+    "exp_generations": 29,
+    "first_slot_position": 36,
+    "matching_slots": 36,
+    "matching_starts": 35,
+    "matching_winning_start": 35,
+    "product_proposals": 35,
+    "qualified": 35,
+    "raw_hit": 35,
+    "second_fit_position": 36,
+    "sin_generations": 0,
+    "supported_winner": 35,
+    "usable_slots": 36,
+    "valid_probes": 36
+  },
+  "primary": {
+    "base": 1,
+    "exact_p": 3.469446951953614e-18,
+    "gradient": 60,
+    "losses": 0,
+    "ties": 13,
+    "wins": 59
+  },
+  "shifted_log_radical_controls": 36
+}

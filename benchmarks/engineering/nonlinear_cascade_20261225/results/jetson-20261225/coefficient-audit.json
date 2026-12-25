@@ -1,0 +1,38 @@
+{
+  "C": {
+    "datasets": 162,
+    "interpretation": "post-hoc best permutation of coefficient magnitudes; not proof or labelled coefficient correspondence",
+    "max_relative_magnitude_mismatch": 6.097672379051054e-11,
+    "median_max_relative_magnitude_mismatch": 1.1029225463260765e-13,
+    "relative_magnitude_mismatch_le_1e-12": 68,
+    "relative_magnitude_mismatch_le_1e-8": 88,
+    "skeleton_matches": 88
+  },
+  "H": {
+    "datasets": 162,
+    "interpretation": "post-hoc best permutation of coefficient magnitudes; not proof or labelled coefficient correspondence",
+    "max_relative_magnitude_mismatch": 3.0877293022928903e-12,
+    "median_max_relative_magnitude_mismatch": 3.43113764003536e-14,
+    "relative_magnitude_mismatch_le_1e-12": 21,
+    "relative_magnitude_mismatch_le_1e-8": 25,
+    "skeleton_matches": 25
+  },
+  "S": {
+    "datasets": 162,
+    "interpretation": "post-hoc best permutation of coefficient magnitudes; not proof or labelled coefficient correspondence",
+    "max_relative_magnitude_mismatch": 6.097672379051054e-11,
+    "median_max_relative_magnitude_mismatch": 1.1029225463260765e-13,
+    "relative_magnitude_mismatch_le_1e-12": 67,
+    "relative_magnitude_mismatch_le_1e-8": 88,
+    "skeleton_matches": 88
+  },
+  "X": {
+    "datasets": 162,
+    "interpretation": "post-hoc best permutation of coefficient magnitudes; not proof or labelled coefficient correspondence",
+    "max_relative_magnitude_mismatch": 1.5126048561834676e-11,
+    "median_max_relative_magnitude_mismatch": 6.966208126206169e-14,
+    "relative_magnitude_mismatch_le_1e-12": 24,
+    "relative_magnitude_mismatch_le_1e-8": 32,
+    "skeleton_matches": 32
+  }
+}

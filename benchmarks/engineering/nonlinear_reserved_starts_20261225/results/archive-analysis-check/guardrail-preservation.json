@@ -1,0 +1,38 @@
+{
+  "exp_product3/hit_1e-12": {
+    "D_hits_lost_by_P": 0,
+    "D_hits_lost_by_R": 0,
+    "counts": {
+      "D": 59,
+      "P": 79,
+      "R": 66
+    }
+  },
+  "exp_product3/hit_1e-24": {
+    "D_hits_lost_by_P": 0,
+    "D_hits_lost_by_R": 0,
+    "counts": {
+      "D": 56,
+      "P": 76,
+      "R": 63
+    }
+  },
+  "log_radical/hit_1e-12": {
+    "D_hits_lost_by_P": 0,
+    "D_hits_lost_by_R": 0,
+    "counts": {
+      "D": 20,
+      "P": 20,
+      "R": 20
+    }
+  },
+  "log_radical/hit_1e-24": {
+    "D_hits_lost_by_P": 0,
+    "D_hits_lost_by_R": 0,
+    "counts": {
+      "D": 20,
+      "P": 20,
+      "R": 20
+    }
+  }
+}

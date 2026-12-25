@@ -1,0 +1,25 @@
+invalid_start 3 1
+invalid_start 3 2
+invalid_start 3 3
+invalid_start 3 4
+invalid_start 3 5
+invalid_start 3 6
+invalid_start 3 7
+invalid_start 3 8
+invalid_start 12 1
+invalid_start 12 2
+invalid_start 12 3
+invalid_start 12 4
+invalid_start 12 5
+invalid_start 12 6
+invalid_start 12 7
+invalid_start 12 8
+invalid_start 14 1
+invalid_start 14 2
+invalid_start 14 3
+invalid_start 14 4
+invalid_start 14 5
+invalid_start 14 6
+invalid_start 14 7
+invalid_start 14 8
+refit_cpu_s=0.043795 records=2

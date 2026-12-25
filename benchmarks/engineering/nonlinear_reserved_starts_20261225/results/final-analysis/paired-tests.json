@@ -1,0 +1,32 @@
+[
+  {
+    "comparison": "P-D",
+    "exact_two_sided_sign_p": 1.9073486328125e-06,
+    "family": "exp_product3",
+    "holm_adjusted_p": 3.814697265625e-06,
+    "losses": 0,
+    "n": 96,
+    "net_hits": 20,
+    "paired_bootstrap_95pct_delta": [
+      0.125,
+      0.2916666666666667
+    ],
+    "ties": 76,
+    "wins": 20
+  },
+  {
+    "comparison": "P-R",
+    "exact_two_sided_sign_p": 0.000244140625,
+    "family": "exp_product3",
+    "holm_adjusted_p": 0.000244140625,
+    "losses": 0,
+    "n": 96,
+    "net_hits": 13,
+    "paired_bootstrap_95pct_delta": [
+      0.07291666666666667,
+      0.20833333333333334
+    ],
+    "ties": 83,
+    "wins": 13
+  }
+]

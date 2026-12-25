@@ -1,0 +1,3 @@
+seed	mode	arm	generation	rank	start_mse	finish_mse	loss_attempts	jacobians	linear_solves	stop	expression
+42518047	fixed	SdivScale	15	1	9.4176029925583996e-07	9.2958115536635075e-07	38	15	24	step_tolerance	((0.3543451189751774 + ((-0.48642348595772528) * sin((x2 * (-0.27274420884482853))))) + (0.13589825173771547 * sin(((x0 * x1) * 1.2718630502401131))))
+42518047	fixed	SdivScale	16	8	9.4948593624200694e-07	9.4948593624200694e-07	1	1	0	singular_system	((0.35433848197910278 + (0.13222470416457108 * log((exp(x2) * 1.0)))) + (0.17163923423667804 * sin(((x0 * x1) * 1.0))))

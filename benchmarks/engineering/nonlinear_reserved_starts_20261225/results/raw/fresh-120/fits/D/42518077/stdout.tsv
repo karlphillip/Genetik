@@ -1,0 +1,3 @@
+seed	mode	arm	generation	rank	fits	scales	skipped	loss_attempts	jacobians	linear_solves	cpu_s	wall_s	training_mse	interpolation_mse	extrapolation_mse	nodes	depth	expression	stops
+42518077	fixed	SdivScale	2	5	2	1	0	49	25	24	0.011956	0.01234155	1.3192620119052566e-32	1.619526527297379e-31	3.6748970195406658e-30	17	6	((4.006354247414293e-14 + ((-0.35135724729180229) * sin((x2 * (-0.62470592885657794))))) + (0.47589258818746094 * exp(((x0 * x1) * 0.48259315736398667))))	14/1=gradient_tolerance,2/5=gradient_tolerance,
+42518077	fixed	A	14	1	0	0	0	0	0	0	0	4.8640000000000004e-06	6.0038488685696168e-07	4.9531156997672279e-05	0.0023623753806980589	17	6	((0.47635236378062024 + (0.38918231074452597 * sin((0.5625 * x2)))) + ((-0.11735623266580458) * sin(((-2.0) * (x0 * x1)))))	

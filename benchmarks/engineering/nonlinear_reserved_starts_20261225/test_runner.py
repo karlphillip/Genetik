@@ -99,3 +99,29 @@ class RunnerContracts(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class FamilyLabelCorrection(unittest.TestCase):
+    def test_family_labels_come_from_integer_schedule_and_preserve_rows(self):
+        from correct_family_metadata import correct
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            schedule = root / 'schedule.tsv'
+            selection = root / 'selection.tsv'
+            out = root / 'corrected.tsv'
+            schedule.write_text('seed\tfamily\n42517001\t0\n42518001\t1\n')
+            selection.write_text('seed\tfamily\td_expression\n42517001\texp_product3\ta\n42518001\texp_product3\tb\n')
+            result = correct(selection, schedule, out)
+            self.assertEqual([r['family'] for r in result], ['log_radical', 'exp_product3'])
+            self.assertEqual([r['d_expression'] for r in result], ['a', 'b'])
+            self.assertIn('42517001\texp_product3\ta', selection.read_text())
+
+
+class ScorerBindings(unittest.TestCase):
+    def test_baseline_and_reserve_scores_bind_to_their_selection_columns(self):
+        from score_reserved import selected_training_mse
+        row = {"d_training_mse": "0.25", "p_selected_training_mse": "0.125",
+               "r_selected_training_mse": "0.5"}
+        self.assertEqual(selected_training_mse(row, "D"), 0.25)
+        self.assertEqual(selected_training_mse(row, "P"), 0.125)
+        self.assertEqual(selected_training_mse(row, "R"), 0.5)

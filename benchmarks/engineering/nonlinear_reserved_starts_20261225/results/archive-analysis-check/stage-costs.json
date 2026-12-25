@@ -1,0 +1,20 @@
+{
+  "fit": {
+    "child_and_local_supervisor_cpu_s": 8.18975748799986,
+    "child_elapsed_s_sum": 9.152637423016131,
+    "max_child_peak_rss_kib": 13720,
+    "processes": 202
+  },
+  "screen": {
+    "child_and_local_supervisor_cpu_s": 625.023269048,
+    "child_elapsed_s_sum": 626.1636831006035,
+    "max_child_peak_rss_kib": 15776,
+    "processes": 360
+  },
+  "trace": {
+    "child_and_local_supervisor_cpu_s": 59.45326172800013,
+    "child_elapsed_s_sum": 60.012720017228276,
+    "max_child_peak_rss_kib": 13720,
+    "processes": 120
+  }
+}

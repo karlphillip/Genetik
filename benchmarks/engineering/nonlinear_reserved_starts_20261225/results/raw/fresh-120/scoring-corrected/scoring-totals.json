@@ -1,0 +1,13 @@
+{
+  "control_count": 144,
+  "domain_child_cpu_s": 0.013645000000000018,
+  "domain_elapsed_s": 0.014285314828157425,
+  "domain_supervisor_cpu_s": 0.0006932159999999965,
+  "model_count": 504,
+  "native_score_child_cpu_s": 0.330161,
+  "native_score_elapsed_s": 0.33169938810169697,
+  "native_score_supervisor_cpu_s": 0.0007814399999999944,
+  "selected_count": 360,
+  "witness_cpu_s": 1.13140192,
+  "witness_elapsed_s": 1.1350914291106164
+}

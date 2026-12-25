@@ -1,0 +1,29 @@
+{
+  "D": {
+    "fit_invocations": 120,
+    "fitting_starts": 240,
+    "gradient_tolerance_stops": 105,
+    "jacobian_evaluations": 5401,
+    "linear_solves": 7796,
+    "loss_attempts": 12274,
+    "singular_system_stops": 11
+  },
+  "P": {
+    "fit_invocations": 41,
+    "fitting_starts": 82,
+    "gradient_tolerance_stops": 31,
+    "jacobian_evaluations": 1328,
+    "linear_solves": 1930,
+    "loss_attempts": 2971,
+    "singular_system_stops": 11
+  },
+  "R": {
+    "fit_invocations": 41,
+    "fitting_starts": 82,
+    "gradient_tolerance_stops": 14,
+    "jacobian_evaluations": 1899,
+    "linear_solves": 3003,
+    "loss_attempts": 4342,
+    "singular_system_stops": 9
+  }
+}

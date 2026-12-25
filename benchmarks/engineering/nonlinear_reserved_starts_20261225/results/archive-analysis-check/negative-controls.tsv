@@ -1,0 +1,4 @@
+control	n	train_le_1e-24	joint_le_1e-24	witness_disproved	witness_unresolved	median_train_mse	median_interp_mse	median_wide_mse
+wrong_affine	24	0	0	24	0	1.311101725669892	1.317948348394069	2.7066798209639726
+wrong_linearized_exp	96	0	0	96	0	1.050329676220055e-05	1.266774835509915e-05	0.003063870242958425
+wrong_unshifted_affine	24	0	0	24	0	0.06655434486244777	0.06227990693729045	0.1266917202254784

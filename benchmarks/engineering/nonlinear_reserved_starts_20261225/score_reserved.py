@@ -86,6 +86,11 @@ def witness_module(path):
     return module
 
 
+def selected_training_mse(row, arm):
+    key = "d_training_mse" if arm == "D" else arm.lower() + "_selected_training_mse"
+    return float(row[key])
+
+
 def score(selected, guard, domain_batch, witness_path, out):
     out.mkdir(parents=True, exist_ok=False)
     models = []
@@ -96,7 +101,7 @@ def score(selected, guard, domain_batch, witness_path, out):
             if expr:
                 models.append({"candidate_id": f"{seed}/{arm}", "seed": seed, "family": family,
                                "kind": "selected", "arm": arm, "target": target,
-                               "expression": expr, "train_from_selection": float(row[arm.lower()+"_selected_training_mse"])})
+                               "expression": expr, "train_from_selection": selected_training_mse(row, arm)})
         for name, expr in controls(seed, family, target):
             models.append({"candidate_id": f"{seed}/{name}", "seed": seed, "family": family,
                            "kind": "negative_control", "arm": name, "target": target,
@@ -159,16 +164,18 @@ def score(selected, guard, domain_batch, witness_path, out):
     domain_supervisor_cpu = time.process_time() - start_cpu
     domain = (out/"domain-check.tsv").read_text().splitlines()
     require(len(domain) == len(models) + 1 and domain[0] == "seed\tvalid\tchecked", "domain rows")
-    for model, line in zip(models, domain[1:], strict=True):
+    for index, (model, line) in enumerate(zip(models, domain[1:], strict=True)):
         f = line.split("\t")
         require(len(f) == 3 and int(f[0]) == model["seed"], "domain identity")
         model["boundary_valid"] = f[1] == "1"
         model["boundary_checked"] = int(f[2])
+        scores[index]["boundary_valid"] = model["boundary_valid"]
+        scores[index]["boundary_checked"] = model["boundary_checked"]
 
     module = witness_module(witness_path)
     witness_rows = []
     start_witness_cpu = time.process_time(); start_witness_wall = time.monotonic()
-    for x in models:
+    for index, x in enumerate(models):
         box = [[0.02, 2.5], [0.02, 2.5]] if x["family"] == "log_radical" else [[-1.44, 1.44]] * 3
         result = module.check({"id": x["candidate_id"], "target": x["target"],
                                "expression": x["expression"], "box": box})
@@ -177,6 +184,7 @@ def score(selected, guard, domain_batch, witness_path, out):
                              "points_evaluated": result.get("points_evaluated", 0),
                              "point_hex": result.get("point_hex", [])})
         x["witness"] = result["status"]
+        scores[index]["witness"] = result["status"]
     witness_cpu = time.process_time() - start_witness_cpu
     witness_elapsed = time.monotonic() - start_witness_wall
 
@@ -185,7 +193,7 @@ def score(selected, guard, domain_batch, witness_path, out):
             return "infinity" if v > 0 else "-infinity" if v < 0 else "nan"
         return v
     with (out/"scored-candidates.jsonl").open("x") as f:
-        for x in models:
+        for x in scores:
             f.write(json.dumps({k: json_value(v) for k, v in x.items()},
                                sort_keys=True, allow_nan=False) + "\n")
     with (out/"witnesses.jsonl").open("x") as f:

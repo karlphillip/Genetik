@@ -1,0 +1,99 @@
+{
+  "all_children_success": true,
+  "conditional_triggers": 41,
+  "fits": 202,
+  "paired_tests": [
+    {
+      "comparison": "P-D",
+      "exact_two_sided_sign_p": 1.9073486328125e-06,
+      "family": "exp_product3",
+      "holm_adjusted_p": 3.814697265625e-06,
+      "losses": 0,
+      "n": 96,
+      "net_hits": 20,
+      "paired_bootstrap_95pct_delta": [
+        0.125,
+        0.2916666666666667
+      ],
+      "ties": 76,
+      "wins": 20
+    },
+    {
+      "comparison": "P-R",
+      "exact_two_sided_sign_p": 0.000244140625,
+      "family": "exp_product3",
+      "holm_adjusted_p": 0.000244140625,
+      "losses": 0,
+      "n": 96,
+      "net_hits": 13,
+      "paired_bootstrap_95pct_delta": [
+        0.07291666666666667,
+        0.20833333333333334
+      ],
+      "ties": 83,
+      "wins": 13
+    }
+  ],
+  "per_screen_processes": 360,
+  "physical_runner_cpu_s": 692.666288264,
+  "policy_attributed_cpu_totals_s": {
+    "D": 277.0553030719994,
+    "P": 273.0072878560003,
+    "R": 271.4778447760001
+  },
+  "policy_peak_rss_kib": {
+    "D": 15776,
+    "P": 13720,
+    "R": 13720
+  },
+  "runner_elapsed_s": 698.6000344338827,
+  "runner_reported_cpu_s": 696.041456264,
+  "scheduled": 120,
+  "scoring": {
+    "control_count": 144,
+    "domain_child_cpu_s": 0.013229000000000041,
+    "domain_elapsed_s": 0.013883544132113457,
+    "domain_supervisor_cpu_s": 0.0006598720000000058,
+    "model_count": 504,
+    "native_score_child_cpu_s": 0.33108699999999996,
+    "native_score_elapsed_s": 0.3326447643339634,
+    "native_score_supervisor_cpu_s": 0.0008647680000000019,
+    "selected_count": 360,
+    "witness_cpu_s": 1.1286712959999998,
+    "witness_elapsed_s": 1.1323690442368388
+  },
+  "shared_work_totals": {
+    "P": {
+      "augmented_finite": 28525107,
+      "feature_rows": 26016717,
+      "hits": 403414,
+      "misses": 258363,
+      "original_finite": 26173878,
+      "original_terms": 332155,
+      "projections": 28837934,
+      "public_rows": 18423808,
+      "qr_solves": 234874,
+      "qr_work": 618693032,
+      "ranking_bytes": 1324800,
+      "terms": 348482,
+      "unique_trials": 33196
+    },
+    "R": {
+      "augmented_finite": 28617617,
+      "feature_rows": 26018637,
+      "hits": 403537,
+      "misses": 258378,
+      "original_finite": 26173878,
+      "original_terms": 332155,
+      "projections": 28930547,
+      "public_rows": 18257920,
+      "qr_solves": 233615,
+      "qr_work": 613209856,
+      "ranking_bytes": 1324800,
+      "terms": 349039,
+      "unique_trials": 31922
+    }
+  },
+  "six_second_violations_by_arm_id": 0,
+  "traces": 120
+}

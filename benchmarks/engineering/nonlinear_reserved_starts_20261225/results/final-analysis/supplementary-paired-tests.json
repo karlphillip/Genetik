@@ -1,0 +1,14 @@
+{
+  "R-D": {
+    "exact_two_sided_sign_p_unadjusted": 0.015625,
+    "losses": 0,
+    "multiplicity_note": "supplementary, not part of the frozen Holm family",
+    "net_hits": 7,
+    "paired_bootstrap_95pct_delta": [
+      0.020833333333333332,
+      0.125
+    ],
+    "ties": 89,
+    "wins": 7
+  }
+}

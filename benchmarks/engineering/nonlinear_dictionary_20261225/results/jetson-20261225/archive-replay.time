@@ -1,0 +1,3 @@
+Fixed-dictionary replay, including fixture regeneration: process CPU 17.967621056 s; elapsed 17.843883497 s.
+H shadow replay, including fixture regeneration: process CPU 6.162168824 s; elapsed 5.996922241 s.
+Scoring and audit ran after those steps; their individual timers were not captured separately.

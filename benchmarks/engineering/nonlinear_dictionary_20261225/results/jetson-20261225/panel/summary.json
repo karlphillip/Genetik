@@ -1,0 +1,586 @@
+{
+  "complete": true,
+  "groups": {
+    "all": {
+      "arms": {
+        "D": {
+          "cpu": 243.88008899999969,
+          "invalid": 3,
+          "loose": 43,
+          "median_wide": 6.3736776638915696e-06,
+          "strict": 40
+        },
+        "H": {
+          "cpu": 251.2448190000002,
+          "invalid": 2,
+          "loose": 56,
+          "median_wide": 3.7067645153407273e-22,
+          "strict": 50
+        },
+        "J": {
+          "cpu": 251.35225500000047,
+          "invalid": 1,
+          "loose": 51,
+          "median_wide": 3.986536829765449e-07,
+          "strict": 47
+        },
+        "P": {
+          "cpu": 259.7941229999999,
+          "invalid": 2,
+          "loose": 52,
+          "median_wide": 1.7854261021051043e-07,
+          "strict": 48
+        },
+        "X": {
+          "cpu": 14.654332999999998,
+          "invalid": 0,
+          "loose": 47,
+          "median_wide": 1.3807661911822136e-06,
+          "strict": 40
+        }
+      },
+      "n": 108,
+      "paired": {
+        "HD": {
+          "losses": 0,
+          "p": 0.001953125,
+          "ties": 98,
+          "wins": 10
+        },
+        "HJ": {
+          "losses": 6,
+          "p": 0.60723876953125,
+          "ties": 93,
+          "wins": 9
+        },
+        "HP": {
+          "losses": 2,
+          "p": 0.6875,
+          "ties": 102,
+          "wins": 4
+        },
+        "HX": {
+          "losses": 0,
+          "p": 0.001953125,
+          "ties": 98,
+          "wins": 10
+        },
+        "XP": {
+          "losses": 12,
+          "p": 0.076812744140625,
+          "ties": 92,
+          "wins": 4
+        }
+      }
+    },
+    "cos_product": {
+      "arms": {
+        "D": {
+          "cpu": 37.190142000000066,
+          "invalid": 0,
+          "loose": 0,
+          "median_wide": 7.0191751715360985e-06,
+          "strict": 0
+        },
+        "H": {
+          "cpu": 39.01677200000001,
+          "invalid": 0,
+          "loose": 0,
+          "median_wide": 2.3828720341917188e-06,
+          "strict": 0
+        },
+        "J": {
+          "cpu": 38.936394999999855,
+          "invalid": 0,
+          "loose": 0,
+          "median_wide": 7.0191751715360985e-06,
+          "strict": 0
+        },
+        "P": {
+          "cpu": 40.320324000000085,
+          "invalid": 0,
+          "loose": 0,
+          "median_wide": 3.561769167862087e-06,
+          "strict": 0
+        },
+        "X": {
+          "cpu": 2.645687999999915,
+          "invalid": 0,
+          "loose": 0,
+          "median_wide": 2.3828720341917188e-06,
+          "strict": 0
+        }
+      },
+      "n": 18,
+      "paired": {
+        "HD": {
+          "losses": 0,
+          "p": 1.0,
+          "ties": 18,
+          "wins": 0
+        },
+        "HJ": {
+          "losses": 0,
+          "p": 1.0,
+          "ties": 18,
+          "wins": 0
+        },
+        "HP": {
+          "losses": 0,
+          "p": 1.0,
+          "ties": 18,
+          "wins": 0
+        },
+        "HX": {
+          "losses": 0,
+          "p": 1.0,
+          "ties": 18,
+          "wins": 0
+        },
+        "XP": {
+          "losses": 0,
+          "p": 1.0,
+          "ties": 18,
+          "wins": 0
+        }
+      }
+    },
+    "exp_product": {
+      "arms": {
+        "D": {
+          "cpu": 37.06435100000005,
+          "invalid": 0,
+          "loose": 11,
+          "median_wide": 6.894017722361299e-28,
+          "strict": 11
+        },
+        "H": {
+          "cpu": 37.92385799999979,
+          "invalid": 0,
+          "loose": 18,
+          "median_wide": 1.8737674860129997e-29,
+          "strict": 18
+        },
+        "J": {
+          "cpu": 38.05939500000039,
+          "invalid": 0,
+          "loose": 12,
+          "median_wide": 3.242696131640499e-28,
+          "strict": 12
+        },
+        "P": {
+          "cpu": 40.94528499999985,
+          "invalid": 0,
+          "loose": 15,
+          "median_wide": 3.967779505641263e-29,
+          "strict": 15
+        },
+        "X": {
+          "cpu": 2.737012000000142,
+          "invalid": 0,
+          "loose": 18,
+          "median_wide": 1.8737674860129997e-29,
+          "strict": 18
+        }
+      },
+      "n": 18,
+      "paired": {
+        "HD": {
+          "losses": 0,
+          "p": 0.015625,
+          "ties": 11,
+          "wins": 7
+        },
+        "HJ": {
+          "losses": 0,
+          "p": 0.03125,
+          "ties": 12,
+          "wins": 6
+        },
+        "HP": {
+          "losses": 0,
+          "p": 0.25,
+          "ties": 15,
+          "wins": 3
+        },
+        "HX": {
+          "losses": 0,
+          "p": 1.0,
+          "ties": 18,
+          "wins": 0
+        },
+        "XP": {
+          "losses": 0,
+          "p": 0.25,
+          "ties": 15,
+          "wins": 3
+        }
+      }
+    },
+    "exp_sum": {
+      "arms": {
+        "D": {
+          "cpu": 50.35068299999993,
+          "invalid": 2,
+          "loose": 7,
+          "median_wide": 0.0006612703232429982,
+          "strict": 7
+        },
+        "H": {
+          "cpu": 51.461113000000466,
+          "invalid": 2,
+          "loose": 7,
+          "median_wide": 0.0006612703232429982,
+          "strict": 7
+        },
+        "J": {
+          "cpu": 51.7024619999999,
+          "invalid": 1,
+          "loose": 13,
+          "median_wide": 1.985300171034019e-27,
+          "strict": 13
+        },
+        "P": {
+          "cpu": 50.77100099999994,
+          "invalid": 2,
+          "loose": 7,
+          "median_wide": 0.0006612703232429982,
+          "strict": 7
+        },
+        "X": {
+          "cpu": 2.059194999999818,
+          "invalid": 0,
+          "loose": 0,
+          "median_wide": 0.1353609173520285,
+          "strict": 0
+        }
+      },
+      "n": 18,
+      "paired": {
+        "HD": {
+          "losses": 0,
+          "p": 1.0,
+          "ties": 18,
+          "wins": 0
+        },
+        "HJ": {
+          "losses": 6,
+          "p": 0.03125,
+          "ties": 12,
+          "wins": 0
+        },
+        "HP": {
+          "losses": 0,
+          "p": 1.0,
+          "ties": 18,
+          "wins": 0
+        },
+        "HX": {
+          "losses": 0,
+          "p": 0.015625,
+          "ties": 11,
+          "wins": 7
+        },
+        "XP": {
+          "losses": 7,
+          "p": 0.015625,
+          "ties": 11,
+          "wins": 0
+        }
+      }
+    },
+    "log_radical": {
+      "arms": {
+        "D": {
+          "cpu": 37.483196999999706,
+          "invalid": 0,
+          "loose": 18,
+          "median_wide": 4.27306076761196e-30,
+          "strict": 18
+        },
+        "H": {
+          "cpu": 37.4527649999996,
+          "invalid": 0,
+          "loose": 18,
+          "median_wide": 4.27306076761196e-30,
+          "strict": 18
+        },
+        "J": {
+          "cpu": 37.46664200000035,
+          "invalid": 0,
+          "loose": 18,
+          "median_wide": 4.27306076761196e-30,
+          "strict": 18
+        },
+        "P": {
+          "cpu": 37.52959799999983,
+          "invalid": 0,
+          "loose": 18,
+          "median_wide": 4.27306076761196e-30,
+          "strict": 18
+        },
+        "X": {
+          "cpu": 1.4903880000003369,
+          "invalid": 0,
+          "loose": 16,
+          "median_wide": 2.033782021272921e-31,
+          "strict": 16
+        }
+      },
+      "n": 18,
+      "paired": {
+        "HD": {
+          "losses": 0,
+          "p": 1.0,
+          "ties": 18,
+          "wins": 0
+        },
+        "HJ": {
+          "losses": 0,
+          "p": 1.0,
+          "ties": 18,
+          "wins": 0
+        },
+        "HP": {
+          "losses": 0,
+          "p": 1.0,
+          "ties": 18,
+          "wins": 0
+        },
+        "HX": {
+          "losses": 0,
+          "p": 0.5,
+          "ties": 16,
+          "wins": 2
+        },
+        "XP": {
+          "losses": 2,
+          "p": 0.5,
+          "ties": 16,
+          "wins": 0
+        }
+      }
+    },
+    "nested": {
+      "arms": {
+        "D": {
+          "cpu": 41.14027400000005,
+          "invalid": 0,
+          "loose": 0,
+          "median_wide": 0.0011944236470927722,
+          "strict": 0
+        },
+        "H": {
+          "cpu": 43.38222400000008,
+          "invalid": 0,
+          "loose": 0,
+          "median_wide": 0.0011944236470927722,
+          "strict": 0
+        },
+        "J": {
+          "cpu": 43.20796300000006,
+          "invalid": 0,
+          "loose": 0,
+          "median_wide": 0.0009224744635856512,
+          "strict": 0
+        },
+        "P": {
+          "cpu": 45.24080400000011,
+          "invalid": 0,
+          "loose": 0,
+          "median_wide": 0.0011944236470927722,
+          "strict": 0
+        },
+        "X": {
+          "cpu": 2.859332999999765,
+          "invalid": 0,
+          "loose": 0,
+          "median_wide": 0.13420837829622112,
+          "strict": 0
+        }
+      },
+      "n": 18,
+      "paired": {
+        "HD": {
+          "losses": 0,
+          "p": 1.0,
+          "ties": 18,
+          "wins": 0
+        },
+        "HJ": {
+          "losses": 0,
+          "p": 1.0,
+          "ties": 18,
+          "wins": 0
+        },
+        "HP": {
+          "losses": 0,
+          "p": 1.0,
+          "ties": 18,
+          "wins": 0
+        },
+        "HX": {
+          "losses": 0,
+          "p": 1.0,
+          "ties": 18,
+          "wins": 0
+        },
+        "XP": {
+          "losses": 0,
+          "p": 1.0,
+          "ties": 18,
+          "wins": 0
+        }
+      }
+    },
+    "new_products": {
+      "arms": {
+        "D": {
+          "cpu": 77.84158399999995,
+          "invalid": 1,
+          "loose": 7,
+          "median_wide": 1.3869996388365094e-05,
+          "strict": 4
+        },
+        "H": {
+          "cpu": 81.02485900000026,
+          "invalid": 0,
+          "loose": 13,
+          "median_wide": 1.0251341845660093e-06,
+          "strict": 7
+        },
+        "J": {
+          "cpu": 80.91579299999977,
+          "invalid": 0,
+          "loose": 8,
+          "median_wide": 7.0191751715360985e-06,
+          "strict": 4
+        },
+        "P": {
+          "cpu": 85.30743500000015,
+          "invalid": 0,
+          "loose": 12,
+          "median_wide": 8.302141870380981e-07,
+          "strict": 8
+        },
+        "X": {
+          "cpu": 5.508404999999936,
+          "invalid": 0,
+          "loose": 13,
+          "median_wide": 1.0251341845660093e-06,
+          "strict": 6
+        }
+      },
+      "n": 36,
+      "paired": {
+        "HD": {
+          "losses": 0,
+          "p": 0.25,
+          "ties": 33,
+          "wins": 3
+        },
+        "HJ": {
+          "holm": 0.5,
+          "losses": 0,
+          "p": 0.25,
+          "ties": 33,
+          "wins": 3
+        },
+        "HP": {
+          "holm": 1.0,
+          "losses": 2,
+          "p": 1.0,
+          "ties": 33,
+          "wins": 1
+        },
+        "HX": {
+          "losses": 0,
+          "p": 1.0,
+          "ties": 35,
+          "wins": 1
+        },
+        "XP": {
+          "losses": 3,
+          "p": 0.625,
+          "ties": 32,
+          "wins": 1
+        }
+      }
+    },
+    "sin_product": {
+      "arms": {
+        "D": {
+          "cpu": 40.65144199999988,
+          "invalid": 1,
+          "loose": 7,
+          "median_wide": 3.5052536866148586e-05,
+          "strict": 4
+        },
+        "H": {
+          "cpu": 42.00808700000025,
+          "invalid": 0,
+          "loose": 13,
+          "median_wide": 8.087057568028681e-24,
+          "strict": 7
+        },
+        "J": {
+          "cpu": 41.97939799999991,
+          "invalid": 0,
+          "loose": 8,
+          "median_wide": 1.0514087827105824e-05,
+          "strict": 4
+        },
+        "P": {
+          "cpu": 44.98711100000007,
+          "invalid": 0,
+          "loose": 12,
+          "median_wide": 6.964289098611423e-24,
+          "strict": 8
+        },
+        "X": {
+          "cpu": 2.8627170000000213,
+          "invalid": 0,
+          "loose": 13,
+          "median_wide": 1.147355626594535e-23,
+          "strict": 6
+        }
+      },
+      "n": 18,
+      "paired": {
+        "HD": {
+          "losses": 0,
+          "p": 0.25,
+          "ties": 15,
+          "wins": 3
+        },
+        "HJ": {
+          "losses": 0,
+          "p": 0.25,
+          "ties": 15,
+          "wins": 3
+        },
+        "HP": {
+          "losses": 2,
+          "p": 1.0,
+          "ties": 15,
+          "wins": 1
+        },
+        "HX": {
+          "losses": 0,
+          "p": 1.0,
+          "ties": 17,
+          "wins": 1
+        },
+        "XP": {
+          "losses": 3,
+          "p": 0.625,
+          "ties": 14,
+          "wins": 1
+        }
+      }
+    }
+  },
+  "witnesses": {
+    "disproved": 540
+  }
+}

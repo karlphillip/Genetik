@@ -1,0 +1,574 @@
+{
+  "cos_product": {
+    "D": {
+      "STATIC_WORK": {},
+      "WORK": {
+        "calls": 18,
+        "featureRows": 3863976,
+        "invalidStarts": 6,
+        "primary": 2828,
+        "projections": 4829327,
+        "publicRows": 2613504,
+        "qrSolves": 32780,
+        "qrWork": 82269945,
+        "reserve": 0,
+        "uniquePairs": 2880
+      }
+    },
+    "H": {
+      "STATIC_WORK": {
+        "calls": 16,
+        "featureRows": 198944,
+        "invalidStarts": 0,
+        "primary": 128,
+        "projections": 71553,
+        "publicRows": 217600,
+        "qrSolves": 1715,
+        "qrWork": 4701802,
+        "reserve": 128,
+        "uniquePairs": 179
+      },
+      "WORK": {
+        "calls": 18,
+        "featureRows": 3863976,
+        "invalidStarts": 6,
+        "primary": 2828,
+        "projections": 4829327,
+        "publicRows": 2613504,
+        "qrSolves": 32780,
+        "qrWork": 82269945,
+        "reserve": 0,
+        "uniquePairs": 2880
+      }
+    },
+    "J": {
+      "STATIC_WORK": {
+        "calls": 16,
+        "featureRows": 198944,
+        "invalidStarts": 0,
+        "primary": 128,
+        "projections": 72112,
+        "publicRows": 214784,
+        "qrSolves": 1687,
+        "qrWork": 4580450,
+        "reserve": 128,
+        "uniquePairs": 151
+      },
+      "WORK": {
+        "calls": 18,
+        "featureRows": 3863976,
+        "invalidStarts": 6,
+        "primary": 2828,
+        "projections": 4829327,
+        "publicRows": 2613504,
+        "qrSolves": 32780,
+        "qrWork": 82269945,
+        "reserve": 0,
+        "uniquePairs": 2880
+      }
+    },
+    "P": {
+      "STATIC_WORK": {},
+      "WORK": {
+        "calls": 18,
+        "featureRows": 3874728,
+        "invalidStarts": 13,
+        "primary": 2828,
+        "projections": 5295656,
+        "publicRows": 2833792,
+        "qrSolves": 34526,
+        "qrWork": 89687757,
+        "reserve": 2841,
+        "uniquePairs": 4542
+      }
+    },
+    "X": {
+      "STATIC_WORK": {},
+      "WORK": {
+        "calls": 18,
+        "featureRows": 223814,
+        "invalidStarts": 0,
+        "primary": 144,
+        "projections": 80673,
+        "publicRows": 245504,
+        "qrSolves": 1933,
+        "qrWork": 5305238,
+        "reserve": 144,
+        "uniquePairs": 205
+      }
+    }
+  },
+  "exp_product": {
+    "D": {
+      "STATIC_WORK": {},
+      "WORK": {
+        "calls": 18,
+        "featureRows": 4011869,
+        "invalidStarts": 188,
+        "primary": 2532,
+        "projections": 4820073,
+        "publicRows": 2678912,
+        "qrSolves": 33913,
+        "qrWork": 85543038,
+        "reserve": 0,
+        "uniquePairs": 2880
+      }
+    },
+    "H": {
+      "STATIC_WORK": {
+        "calls": 7,
+        "featureRows": 87038,
+        "invalidStarts": 0,
+        "primary": 56,
+        "projections": 30327,
+        "publicRows": 98176,
+        "qrSolves": 784,
+        "qrWork": 2203040,
+        "reserve": 56,
+        "uniquePairs": 112
+      },
+      "WORK": {
+        "calls": 18,
+        "featureRows": 4011869,
+        "invalidStarts": 188,
+        "primary": 2532,
+        "projections": 4820073,
+        "publicRows": 2678912,
+        "qrSolves": 33913,
+        "qrWork": 85543038,
+        "reserve": 0,
+        "uniquePairs": 2880
+      }
+    },
+    "J": {
+      "STATIC_WORK": {
+        "calls": 7,
+        "featureRows": 87038,
+        "invalidStarts": 0,
+        "primary": 56,
+        "projections": 30790,
+        "publicRows": 98688,
+        "qrSolves": 784,
+        "qrWork": 2203040,
+        "reserve": 55,
+        "uniquePairs": 112
+      },
+      "WORK": {
+        "calls": 18,
+        "featureRows": 4011869,
+        "invalidStarts": 188,
+        "primary": 2532,
+        "projections": 4820073,
+        "publicRows": 2678912,
+        "qrSolves": 33913,
+        "qrWork": 85543038,
+        "reserve": 0,
+        "uniquePairs": 2880
+      }
+    },
+    "P": {
+      "STATIC_WORK": {},
+      "WORK": {
+        "calls": 18,
+        "featureRows": 4021469,
+        "invalidStarts": 199,
+        "primary": 2532,
+        "projections": 5251869,
+        "publicRows": 3017216,
+        "qrSolves": 36600,
+        "qrWork": 97055146,
+        "reserve": 2831,
+        "uniquePairs": 5492
+      }
+    },
+    "X": {
+      "STATIC_WORK": {},
+      "WORK": {
+        "calls": 18,
+        "featureRows": 223992,
+        "invalidStarts": 0,
+        "primary": 143,
+        "projections": 79449,
+        "publicRows": 254336,
+        "qrSolves": 2016,
+        "qrWork": 5664960,
+        "reserve": 144,
+        "uniquePairs": 288
+      }
+    }
+  },
+  "exp_sum": {
+    "D": {
+      "STATIC_WORK": {},
+      "WORK": {
+        "calls": 18,
+        "featureRows": 5323873,
+        "invalidStarts": 10,
+        "primary": 2567,
+        "projections": 8025420,
+        "publicRows": 3732352,
+        "qrSolves": 44017,
+        "qrWork": 111967857,
+        "reserve": 0,
+        "uniquePairs": 2880
+      }
+    },
+    "H": {
+      "STATIC_WORK": {
+        "calls": 11,
+        "featureRows": 136890,
+        "invalidStarts": 0,
+        "primary": 88,
+        "projections": 45996,
+        "publicRows": 140672,
+        "qrSolves": 1144,
+        "qrWork": 3080528,
+        "reserve": 88,
+        "uniquePairs": 88
+      },
+      "WORK": {
+        "calls": 18,
+        "featureRows": 5323873,
+        "invalidStarts": 10,
+        "primary": 2567,
+        "projections": 8025420,
+        "publicRows": 3732352,
+        "qrSolves": 44017,
+        "qrWork": 111967857,
+        "reserve": 0,
+        "uniquePairs": 2880
+      }
+    },
+    "J": {
+      "STATIC_WORK": {
+        "calls": 11,
+        "featureRows": 136890,
+        "invalidStarts": 0,
+        "primary": 88,
+        "projections": 46898,
+        "publicRows": 150144,
+        "qrSolves": 1208,
+        "qrWork": 3357904,
+        "reserve": 88,
+        "uniquePairs": 152
+      },
+      "WORK": {
+        "calls": 18,
+        "featureRows": 5323873,
+        "invalidStarts": 10,
+        "primary": 2567,
+        "projections": 8025420,
+        "publicRows": 3732352,
+        "qrSolves": 44017,
+        "qrWork": 111967857,
+        "reserve": 0,
+        "uniquePairs": 2880
+      }
+    },
+    "P": {
+      "STATIC_WORK": {},
+      "WORK": {
+        "calls": 18,
+        "featureRows": 5331937,
+        "invalidStarts": 20,
+        "primary": 2567,
+        "projections": 8534328,
+        "publicRows": 3738880,
+        "qrSolves": 44080,
+        "qrWork": 112128885,
+        "reserve": 2567,
+        "uniquePairs": 2880
+      }
+    },
+    "X": {
+      "STATIC_WORK": {},
+      "WORK": {
+        "calls": 18,
+        "featureRows": 224060,
+        "invalidStarts": 0,
+        "primary": 144,
+        "projections": 75314,
+        "publicRows": 230272,
+        "qrSolves": 1872,
+        "qrWork": 5040864,
+        "reserve": 144,
+        "uniquePairs": 144
+      }
+    }
+  },
+  "log_radical": {
+    "D": {
+      "STATIC_WORK": {},
+      "WORK": {
+        "calls": 18,
+        "featureRows": 4283932,
+        "invalidStarts": 0,
+        "primary": 2839,
+        "projections": 4462586,
+        "publicRows": 2591616,
+        "qrSolves": 36217,
+        "qrWork": 92330172,
+        "reserve": 0,
+        "uniquePairs": 2880
+      }
+    },
+    "H": {
+      "STATIC_WORK": {},
+      "WORK": {
+        "calls": 18,
+        "featureRows": 4283932,
+        "invalidStarts": 0,
+        "primary": 2839,
+        "projections": 4462586,
+        "publicRows": 2591616,
+        "qrSolves": 36217,
+        "qrWork": 92330172,
+        "reserve": 0,
+        "uniquePairs": 2880
+      }
+    },
+    "J": {
+      "STATIC_WORK": {},
+      "WORK": {
+        "calls": 18,
+        "featureRows": 4283932,
+        "invalidStarts": 0,
+        "primary": 2839,
+        "projections": 4462586,
+        "publicRows": 2591616,
+        "qrSolves": 36217,
+        "qrWork": 92330172,
+        "reserve": 0,
+        "uniquePairs": 2880
+      }
+    },
+    "P": {
+      "STATIC_WORK": {},
+      "WORK": {
+        "calls": 18,
+        "featureRows": 4285084,
+        "invalidStarts": 0,
+        "primary": 2839,
+        "projections": 4545201,
+        "publicRows": 2592384,
+        "qrSolves": 36226,
+        "qrWork": 92353176,
+        "reserve": 2839,
+        "uniquePairs": 2880
+      }
+    },
+    "X": {
+      "STATIC_WORK": {},
+      "WORK": {
+        "calls": 18,
+        "featureRows": 178110,
+        "invalidStarts": 0,
+        "primary": 144,
+        "projections": 25932,
+        "publicRows": 134912,
+        "qrSolves": 1530,
+        "qrWork": 4166712,
+        "reserve": 144,
+        "uniquePairs": 144
+      }
+    }
+  },
+  "nested": {
+    "D": {
+      "STATIC_WORK": {},
+      "WORK": {
+        "calls": 18,
+        "featureRows": 4302825,
+        "invalidStarts": 117,
+        "primary": 2521,
+        "projections": 5413695,
+        "publicRows": 2732288,
+        "qrSolves": 36214,
+        "qrWork": 90813924,
+        "reserve": 0,
+        "uniquePairs": 2880
+      }
+    },
+    "H": {
+      "STATIC_WORK": {
+        "calls": 18,
+        "featureRows": 223726,
+        "invalidStarts": 0,
+        "primary": 140,
+        "projections": 76459,
+        "publicRows": 249600,
+        "qrSolves": 2016,
+        "qrWork": 5664960,
+        "reserve": 143,
+        "uniquePairs": 288
+      },
+      "WORK": {
+        "calls": 18,
+        "featureRows": 4302825,
+        "invalidStarts": 117,
+        "primary": 2521,
+        "projections": 5413695,
+        "publicRows": 2732288,
+        "qrSolves": 36214,
+        "qrWork": 90813924,
+        "reserve": 0,
+        "uniquePairs": 2880
+      }
+    },
+    "J": {
+      "STATIC_WORK": {
+        "calls": 18,
+        "featureRows": 223726,
+        "invalidStarts": 0,
+        "primary": 140,
+        "projections": 77448,
+        "publicRows": 241408,
+        "qrSolves": 1940,
+        "qrWork": 5335576,
+        "reserve": 140,
+        "uniquePairs": 212
+      },
+      "WORK": {
+        "calls": 18,
+        "featureRows": 4302825,
+        "invalidStarts": 117,
+        "primary": 2521,
+        "projections": 5413695,
+        "publicRows": 2732288,
+        "qrSolves": 36214,
+        "qrWork": 90813924,
+        "reserve": 0,
+        "uniquePairs": 2880
+      }
+    },
+    "P": {
+      "STATIC_WORK": {},
+      "WORK": {
+        "calls": 18,
+        "featureRows": 4312425,
+        "invalidStarts": 118,
+        "primary": 2521,
+        "projections": 5859097,
+        "publicRows": 3039232,
+        "qrSolves": 38758,
+        "qrWork": 101706270,
+        "reserve": 2727,
+        "uniquePairs": 5349
+      }
+    },
+    "X": {
+      "STATIC_WORK": {},
+      "WORK": {
+        "calls": 18,
+        "featureRows": 223726,
+        "invalidStarts": 0,
+        "primary": 140,
+        "projections": 76459,
+        "publicRows": 249600,
+        "qrSolves": 2016,
+        "qrWork": 5664960,
+        "reserve": 143,
+        "uniquePairs": 288
+      }
+    }
+  },
+  "sin_product": {
+    "D": {
+      "STATIC_WORK": {},
+      "WORK": {
+        "calls": 18,
+        "featureRows": 4342682,
+        "invalidStarts": 361,
+        "primary": 2308,
+        "projections": 5447890,
+        "publicRows": 2804224,
+        "qrSolves": 36535,
+        "qrWork": 90873990,
+        "reserve": 0,
+        "uniquePairs": 2880
+      }
+    },
+    "H": {
+      "STATIC_WORK": {
+        "calls": 11,
+        "featureRows": 136594,
+        "invalidStarts": 0,
+        "primary": 83,
+        "projections": 47562,
+        "publicRows": 153472,
+        "qrSolves": 1232,
+        "qrWork": 3461920,
+        "reserve": 88,
+        "uniquePairs": 176
+      },
+      "WORK": {
+        "calls": 18,
+        "featureRows": 4342682,
+        "invalidStarts": 361,
+        "primary": 2308,
+        "projections": 5447890,
+        "publicRows": 2804224,
+        "qrSolves": 36535,
+        "qrWork": 90873990,
+        "reserve": 0,
+        "uniquePairs": 2880
+      }
+    },
+    "J": {
+      "STATIC_WORK": {
+        "calls": 11,
+        "featureRows": 136594,
+        "invalidStarts": 0,
+        "primary": 83,
+        "projections": 48105,
+        "publicRows": 154240,
+        "qrSolves": 1232,
+        "qrWork": 3461920,
+        "reserve": 88,
+        "uniquePairs": 176
+      },
+      "WORK": {
+        "calls": 18,
+        "featureRows": 4342682,
+        "invalidStarts": 361,
+        "primary": 2308,
+        "projections": 5447890,
+        "publicRows": 2804224,
+        "qrSolves": 36535,
+        "qrWork": 90873990,
+        "reserve": 0,
+        "uniquePairs": 2880
+      }
+    },
+    "P": {
+      "STATIC_WORK": {},
+      "WORK": {
+        "calls": 18,
+        "featureRows": 4354202,
+        "invalidStarts": 410,
+        "primary": 2308,
+        "projections": 5893788,
+        "publicRows": 3145600,
+        "qrSolves": 39359,
+        "qrWork": 102953186,
+        "reserve": 2673,
+        "uniquePairs": 5614
+      }
+    },
+    "X": {
+      "STATIC_WORK": {},
+      "WORK": {
+        "calls": 18,
+        "featureRows": 223700,
+        "invalidStarts": 0,
+        "primary": 139,
+        "projections": 77717,
+        "publicRows": 251392,
+        "qrSolves": 2016,
+        "qrWork": 5664960,
+        "reserve": 144,
+        "uniquePairs": 288
+      }
+    }
+  }
+}

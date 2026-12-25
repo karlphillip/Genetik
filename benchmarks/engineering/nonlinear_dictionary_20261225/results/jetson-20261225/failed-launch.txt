@@ -1,0 +1,1 @@
+One wrapper launch attempted /usr/bin/time, which is not installed on this Jetson. The command exited 127 before Python ran; no dataset or arm was started or recorded. The unchanged frozen runner was immediately launched with Bash's built-in `time -p`; all 108 datasets then completed once. This launcher failure did not cause a replacement or retry of any scientific case.

@@ -1,7 +1,9 @@
 #include "NonlinearPairRegression.hpp"
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
+#include <thread>
 #include <limits>
 #include <map>
 #include <random>
@@ -93,10 +95,12 @@ void winnerUsesDocumentedTieBreak() {
     const ExpressionLimits limits{31, 8, 2.0};
     Winner winner;
     auto complex = Expression::binary(ExpressionKind::Add,
-        Expression::constant(0.0, 2, limits),
+        Expression::constant(1.0, 2, limits),
         Expression::binary(ExpressionKind::Multiply, Expression::constant(0.0, 2, limits),
                            Expression::variable(0, 2, limits), limits), limits);
     auto simple = Expression::constant(1.0, 2, limits);
+    require(score(complex, p->trainingRows()) == score(simple, p->trainingRows()),
+            "tie-break fixture requires identical losses");
     winner.offer(complex, p, Stage::original);
     winner.offer(simple, p, Stage::zeroIntercept);
     require(winner.best && winner.best->expression.sameRepresentation(simple),
@@ -155,6 +159,32 @@ void publicContracts() {
     const auto smallScale = fit(RegressionProblem::create(tiny, supported));
     require(!smallScale.succeeded() && !smallScale.expression,
             "tiny response must not be accepted solely from squared-error underflow");
+    // This is the quickstart at a different target scale. Its first stage
+    // has tiny absolute MSE but inadequate relative accuracy.
+    auto scaled = data;
+    for (auto& row : scaled)
+        row.target = std::ldexp(row.target, -42);
+    const auto scaledProblem = RegressionProblem::create(scaled, supported);
+    const auto recovered = fit(scaledProblem);
+    require(recovered.succeeded() && recovered.relativeResidual &&
+                *recovered.relativeResidual <= 1e-12 && recovered.work.projectionChecks > 0,
+            "small responses must reach expanded fitting when relative admission fails");
+    double targetNorm = 0, errorNorm = 0;
+    for (const auto& row : scaled) {
+        const auto predicted = recovered.expression->evaluate(row.inputs);
+        require(predicted.valid(), "invalid tiny-scale prediction");
+        targetNorm = std::hypot(targetNorm, row.target);
+        errorNorm = std::hypot(errorNorm, predicted.value() - row.target);
+    }
+    require(errorNorm <= 1e-12 * targetNorm, "tiny-scale training residual too large");
+    const auto zeroTolerance = fit(scaledProblem, {.maxRelativeResidual = 0});
+    if (zeroTolerance.succeeded()) {
+        for (const auto& row : scaled)
+            require(zeroTolerance.expression->evaluate(row.inputs).value() == row.target,
+                    "zero tolerance requires identical predictions");
+    } else {
+        decline(zeroTolerance, Reason::residual);
+    }
     auto illConditioned = data;
     for (auto& row : illConditioned) {
         const double x = row.inputs[0], y = row.inputs[1];
@@ -199,12 +229,14 @@ void publicContracts() {
                                              0.75 * std::sin(0.5 * y) + noise});
     }
     const auto cancellationProblem = RegressionProblem::create(cancellationRows, supported);
-    double fullSeconds = 0;
+    const auto screeningStart = std::chrono::steady_clock::now();
+    const auto full = fit(cancellationProblem);
+    const auto duration = std::chrono::steady_clock::now() - screeningStart;
     const auto cancelWithDelay = [&](double fraction) {
         const auto pause = std::chrono::duration_cast<std::chrono::steady_clock::duration>(
-            std::chrono::duration<double>(fullSeconds * fraction));
+            duration * fraction);
         ExecutionContext context;
-        std::thread stopper([&] {
+        std::jthread stopper([&] {
             std::this_thread::sleep_for(pause);
             context.requestStop();
         });
@@ -212,13 +244,12 @@ void publicContracts() {
         stopper.join();
         return stopped;
     };
-    const auto screeningStart = std::chrono::steady_clock::now();
-    (void)fit(cancellationProblem);
-    fullSeconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - screeningStart).count();
     bool interruptedScreening = false;
-    for (double fraction : {0.35, 0.40, 0.45, 0.50}) {
-        const auto stopped = cancelWithDelay(fullSeconds * fraction);
-        if (stopped.reason == Reason::cancelled && stopped.work.pairVisits > 0) {
+    for (double fraction : {0.15, 0.10, 0.20, 0.30, 0.40, 0.50}) {
+        const auto stopped = cancelWithDelay(fraction);
+        if (stopped.reason == Reason::cancelled && stopped.work.pairVisits > 0 &&
+            stopped.work.pairVisits < full.work.pairVisits) {
+            decline(stopped, Reason::cancelled);
             require(stopped.work.fitLossAttempts <= 128 * stopped.work.starts,
                     "screening cancellation accounting");
             interruptedScreening = true;
@@ -228,16 +259,17 @@ void publicContracts() {
     require(interruptedScreening, "must observe cancellation after screening has begun");
     bool interruptedFit = false;
     for (double fraction : {0.55, 0.60, 0.65, 0.70, 0.75, 0.80}) {
-        const auto stopped = cancelWithDelay(fullSeconds * fraction);
+        const auto stopped = cancelWithDelay(fraction);
         if (stopped.reason == Reason::cancelled && stopped.work.starts > 0 &&
-            stopped.work.fitLossAttempts > 0) {
+            stopped.work.fitLossAttempts > 0 && stopped.work.fitLossAttempts < full.work.fitLossAttempts) {
+            decline(stopped, Reason::cancelled);
             require(stopped.work.fitLossAttempts <= 128 * stopped.work.starts,
                     "LM cancellation must retain actual partial loss attempts");
             interruptedFit = true;
             break;
         }
     }
-    require(interruptedFit, "must observe cancellation during bounded coefficient fitting");
+    require(interruptedFit, "must retain partial fitting work on cancellation");
 
 #endif
 

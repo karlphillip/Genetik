@@ -208,6 +208,31 @@ inline bool better(const Scored& a, const Scored& b) {
     return a.text < b.text;
 }
 
+// Early termination and final admission must agree on the response scale.
+// A rounded zero MSE (or a rounded zero ratio) is not evidence of equality.
+struct Residual {
+    double ratio;
+    bool exact;
+
+    bool passes(double tolerance) const {
+        return std::isfinite(ratio) && ratio <= tolerance &&
+               (exact || (tolerance > 0 && ratio > 0));
+    }
+};
+
+inline std::optional<Residual> trainingResidual(const Problem& problem, const Expression& model,
+                                                double targetNorm) {
+    double norm = 0;
+    bool exact = true;
+    for (const auto& row : problem->trainingRows()) {
+        const auto v = model.evaluate(row.inputs);
+        if (!v.valid() || !std::isfinite(v.value())) return std::nullopt;
+        exact = exact && v.value() == row.target;
+        norm = std::hypot(norm, v.value() - row.target);
+    }
+    return Residual{norm / targetNorm, exact};
+}
+
 struct Winner {
     std::optional<Scored> best;
     Stage stage = Stage::none;
@@ -222,7 +247,11 @@ struct Winner {
             }
         }
     }
-    bool done() const { return best && best->loss<=1e-28; }
+    bool done(const Problem& problem, double targetNorm, double tolerance) const {
+        if (!best || best->loss > 1e-28) return false;
+        const auto residual = trainingResidual(problem, best->expression, targetNorm);
+        return residual && residual->passes(tolerance);
+    }
 };
 
 inline ConstantFitConfig lm() {
@@ -666,8 +695,11 @@ inline Outcome solve(const Problem& p, const ExpressionGrammar& grammar,
     if(!qr(design,y)) return decline(Status::deficientDesign);
     Winner winner;
     originalStage(p,winner,out.work,options.cancellation);
-    if(!winner.done()) expandedStage(p,false,winner,out.work,options.cancellation);
-    if(!winner.done()) expandedStage(p,true,winner,out.work,options.cancellation);
+    if (!winner.done(p, targetNorm, options.maxRelativeResidual)) {
+        expandedStage(p,false,winner,out.work,options.cancellation);
+        if (!winner.done(p, targetNorm, options.maxRelativeResidual))
+            expandedStage(p,true,winner,out.work,options.cancellation);
+    }
     if(out.work.pairVisits>pairBound(p->dimensions()) || out.work.fitLossAttempts>maxAttempts ||
        out.work.starts>12 || out.work.projectionChecks>32 || out.work.maxFeatures>768)
         throw std::logic_error("nonlinear pair work bound exceeded");
@@ -679,20 +711,10 @@ inline Outcome solve(const Problem& p, const ExpressionGrammar& grammar,
     if(measured.loss.state()!=FitnessState::Valid || !std::isfinite(measured.loss.score()) ||
        !corners(p,model)) return decline(Status::domain);
     out.trainingMse=measured.loss.score();
-    double norm=0;
-    bool exact=true;
-    for(const auto& row:p->trainingRows()) {
-        const auto v=model.evaluate(row.inputs);
-        if(!v.valid()||!std::isfinite(v.value())) return decline(Status::domain);
-        exact &= v.value()==row.target;
-        norm=std::hypot(norm,v.value()-row.target);
-    }
-    // Never use squared error alone to admit a fit. It can round to zero.
-    const double ratio=norm/targetNorm;
-    if(!std::isfinite(ratio)) return decline(Status::residual);
-    out.relativeResidual=ratio;
-    if((!exact && (options.maxRelativeResidual==0 || ratio==0)) || ratio>options.maxRelativeResidual)
-        return decline(Status::residual);
+    const auto residual = trainingResidual(p, model, targetNorm);
+    if (!residual) return decline(Status::domain);
+    if (std::isfinite(residual->ratio)) out.relativeResidual = residual->ratio;
+    if (!residual->passes(options.maxRelativeResidual)) return decline(Status::residual);
     // Grammar restricts the returned operators, never the coefficient seeds.
     for (const auto& node : model.nodes()) {
         const auto kind=node.kind();

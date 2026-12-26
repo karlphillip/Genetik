@@ -37,7 +37,13 @@ alternative fit. Variables and constants are always permitted terminals.
 
 ## Acceptance and resource contract
 
-One conservative completeness limitation is that the current early-stop rule uses an absolute training MSE threshold (1e-28), while final admission uses the relative residual below. On tiny-scale responses, an early candidate can meet the absolute stop threshold and then fail relative admission; later dictionary stages are not resumed, so this can abstain even if an unvisited stage might have produced a qualifying fit. It cannot turn a failed residual check into acceptance.
+After each stage the solver may skip later dictionary stages only when
+the best training MSE is at most 1e-28 and the candidate passes the same
+relative residual check used for final admission. Small-scale data can
+have tiny absolute errors even when relative accuracy is poor. Continuing
+to the next stage consumes the original budget and does not guarantee
+a fit. The dictionary, within-stage pruning and numerical precision can
+still limit recovery.
 
 The default gate is relative training residual
 

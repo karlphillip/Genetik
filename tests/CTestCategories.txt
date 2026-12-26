@@ -163,3 +163,5 @@ genetik_rank_aware_fitting_contracts|numerical,scientific,unit
 genetik_rank_fallback_bounded_pipeline_contracts|integration,scientific
 genetik_bounded_study_pipeline_contracts|integration,scientific
 genetik_constructive_resource_limits|numerical,unit,integration
+
+genetik_nonlinear_pair_contracts|numerical,unit,compatibility

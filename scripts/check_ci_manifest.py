@@ -61,6 +61,7 @@ PORTABLE = {
     'genetik_performance_build_check_contracts',
     'genetik_fitting_contracts', 'genetik_rank_aware_fitting_contracts', 'genetik_symbolic_contracts',
     'genetik_quadratic_polynomial_contracts', 'genetik_quadratic_polynomial_quickstart',
+    'genetik_nonlinear_pair_contracts', 'genetik_nonlinear_pair_quickstart',
     'genetik_final_refinement_contracts',
     'genetik_rank_fallback_bounded_pipeline_contracts',
     'genetik_bounded_study_pipeline_contracts',

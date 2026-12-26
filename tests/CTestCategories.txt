@@ -65,6 +65,7 @@ genetik_rational_function_contracts|numerical,scientific,unit
 genetik_rational_regression_quickstart|numerical,smoke
 genetik_multivariate_rational_quickstart|numerical,scientific,smoke
 genetik_quadratic_polynomial_quickstart|numerical,smoke
+genetik_nonlinear_pair_quickstart|numerical,smoke
 genetik_character_parallel|integration
 genetik_repository_hygiene|unit
 genetik_typed_contracts|numerical,unit
@@ -163,3 +164,5 @@ genetik_rank_aware_fitting_contracts|numerical,scientific,unit
 genetik_rank_fallback_bounded_pipeline_contracts|integration,scientific
 genetik_bounded_study_pipeline_contracts|integration,scientific
 genetik_constructive_resource_limits|numerical,unit,integration
+
+genetik_nonlinear_pair_contracts|numerical,unit,compatibility

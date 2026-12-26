@@ -1,0 +1,6 @@
+delay_ms\treason\tpair_visits\tstarts\tfit_loss_attempts\telapsed_seconds
+80\tcancelled\t4278\t0\t0\t0.0837745
+120\tcancelled\t19200\t2\t2\t0.120430
+200\tcancelled\t298806\t6\t101\t0.200589
+300\taccepted\t298806\t6\t104\t0.201155
+500\taccepted\t298806\t6\t104\t0.201660

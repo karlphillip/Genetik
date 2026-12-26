@@ -1,0 +1,20 @@
+{
+  "archive": {
+    "accepted": 113,
+    "calls": 162,
+    "decision_mismatch": 0,
+    "expression_mismatch": 0,
+    "local_mismatch": 0,
+    "published_mismatch": 144,
+    "residual": 49
+  },
+  "qualification": {
+    "accepted": 93,
+    "calls": 144,
+    "decision_mismatch": 0,
+    "expression_mismatch": 0,
+    "local_mismatch": 0,
+    "published_mismatch": 0,
+    "residual": 51
+  }
+}

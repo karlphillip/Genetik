@@ -669,7 +669,8 @@ inline Outcome solve(const Problem& p, const ExpressionGrammar& grammar,
     checkStop(options.cancellation);
     if(!(options.maxRelativeResidual>=0) || !std::isfinite(options.maxRelativeResidual))
         return decline(Status::invalidOptions);
-    if(!p || typeid(*p)!=typeid(RegressionProblem) ||
+    const RegressionProblem* rawProblem = p.get();
+    if(!p || typeid(*rawProblem)!=typeid(RegressionProblem) ||
        p->objective().loss!=RegressionLoss::MeanSquaredError ||
        p->trainingRows().size()!=128 || p->dimensions()<2 || p->dimensions()>3 ||
        p->limits().maxNodes<31 || p->limits().maxDepth<8 || p->limits().maxAbsConstant<2 ||

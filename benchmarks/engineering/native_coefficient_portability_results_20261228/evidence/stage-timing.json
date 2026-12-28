@@ -1,0 +1,12 @@
+{
+  "train": {"python_process_cpu_seconds": 6.771273888, "child_process_cpu_seconds": 73.864509, "total_process_tree_cpu_seconds": 80.635782888, "elapsed_seconds": 80.981943995},
+  "score": {"python_process_cpu_seconds": 9.169146752, "child_process_cpu_seconds": 12.532182, "total_process_tree_cpu_seconds": 21.701328752, "elapsed_seconds": 21.120477335},
+  "verify": {"python_process_cpu_seconds": 9.17703472, "child_process_cpu_seconds": 12.525426, "total_process_tree_cpu_seconds": 21.70246072, "elapsed_seconds": 21.110153275},
+  "scheduled_stage_total_process_tree_cpu_seconds": 124.03957236,
+  "scheduled_stage_total_elapsed_seconds": 123.212574605,
+  "per_fit_child_cpu_max_seconds": 0.559027,
+  "standalone_overhead_fraction": {"U": 0.058171887145803014, "N": 0.010579904593184475},
+  "max_reported_native_scratch_bytes": 1784,
+  "max_native_row_probe_loss_row_evaluations": 1638,
+  "rss_measured": false
+}

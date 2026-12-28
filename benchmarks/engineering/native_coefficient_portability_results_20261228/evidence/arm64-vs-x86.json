@@ -1,0 +1,1059 @@
+{
+  "change_counts": {
+    "A.text": 1,
+    "A.tree": 1,
+    "D.scores": 151,
+    "D.text": 1,
+    "D.tree": 1,
+    "N.scores": 176,
+    "R.scores": 165,
+    "U.scores": 176,
+    "fit_tree": 1,
+    "fit_work": 3
+  },
+  "decisions": [
+    "pass",
+    "pass"
+  ],
+  "differences": {
+    "116000000": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000001": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000002": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000003": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000004": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000005": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000006": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000007": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000008": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000009": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000010": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000011": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000012": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000014": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000015": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000016": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000017": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000019": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000020": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000021": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000022": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000023": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000024": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000025": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000026": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000027": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000029": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000030": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000032": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000033": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000034": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000035": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000036": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000037": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000038": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000040": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000041": [
+      "D.scores",
+      "N.scores",
+      "U.scores"
+    ],
+    "116000042": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000043": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000044": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000045": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000046": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000047": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000048": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000049": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000050": [
+      "D.scores",
+      "N.scores",
+      "U.scores"
+    ],
+    "116000051": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000052": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000053": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000054": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000055": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000056": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000057": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000058": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000059": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000060": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000061": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000063": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000064": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000065": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000066": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000067": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000068": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000069": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000070": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000071": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000072": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000073": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000074": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000075": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000076": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000077": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000078": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000079": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000080": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000081": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000083": [
+      "D.scores",
+      "N.scores",
+      "U.scores"
+    ],
+    "116000086": [
+      "A.text",
+      "A.tree",
+      "D.scores",
+      "D.text",
+      "D.tree",
+      "N.scores",
+      "R.scores",
+      "U.scores",
+      "fit_tree"
+    ],
+    "116000087": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000088": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000089": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000090": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000091": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000092": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000093": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000094": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000096": [
+      "D.scores",
+      "N.scores",
+      "U.scores"
+    ],
+    "116000098": [
+      "fit_work"
+    ],
+    "116000099": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000100": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000101": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000102": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000107": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000108": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000109": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000112": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000113": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000114": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000116": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000118": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000120": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000121": [
+      "D.scores",
+      "N.scores",
+      "U.scores"
+    ],
+    "116000122": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000123": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000125": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000126": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000127": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000128": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000130": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000132": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000133": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000134": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000135": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000136": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000137": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000138": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000139": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000141": [
+      "D.scores",
+      "N.scores",
+      "U.scores"
+    ],
+    "116000142": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000143": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000152": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000153": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000154": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000155": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000157": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000158": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000159": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000161": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000162": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000164": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000165": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000167": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000168": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000169": [
+      "D.scores",
+      "N.scores",
+      "U.scores"
+    ],
+    "116000170": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000171": [
+      "D.scores",
+      "N.scores",
+      "U.scores"
+    ],
+    "116000172": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000174": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000176": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000177": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000178": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000179": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000181": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000182": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000183": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000184": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000185": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000186": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000187": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000192": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000194": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000195": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000196": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000197": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000199": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000200": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000201": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000202": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000203": [
+      "D.scores",
+      "N.scores",
+      "U.scores"
+    ],
+    "116000204": [
+      "D.scores",
+      "N.scores",
+      "U.scores"
+    ],
+    "116000205": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000206": [
+      "D.scores",
+      "N.scores",
+      "U.scores"
+    ],
+    "116000208": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000209": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000210": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000212": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000215": [
+      "fit_work"
+    ],
+    "116000216": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000217": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000219": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000220": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000221": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000222": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000224": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000231": [
+      "fit_work"
+    ],
+    "116000234": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000235": [
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000237": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ],
+    "116000238": [
+      "D.scores",
+      "N.scores",
+      "R.scores",
+      "U.scores"
+    ]
+  },
+  "native_overhead": [
+    0.010812742807684739,
+    0.010579904593184475
+  ],
+  "observed": 240
+}

@@ -1,0 +1,11 @@
+{
+  "architecture": "aarch64",
+  "compiler": "GCC 13.3.0",
+  "compile_flags": ["-std=c++20", "-pthread", "-O3", "-DNDEBUG", "-ffp-contract=off", "-fno-fast-math", "-Wall", "-Wextra", "-Wpedantic"],
+  "libc": "glibc 2.39",
+  "python": "3.12.3",
+  "production_reference": "64aa0f9abab7a05c4fbf3ce75a22cfe519258cc8",
+  "prototype_commit": "bda31ad0357468ffa5529dd1e2f1eff5be47a441",
+  "schedule": "116000000-116000239",
+  "strict_fp": true
+}

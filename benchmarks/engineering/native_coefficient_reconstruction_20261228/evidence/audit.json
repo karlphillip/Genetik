@@ -1,0 +1,64 @@
+{
+  "ac_only_matches": {
+    "D": 37,
+    "R": 77,
+    "U": 113
+  },
+  "additional_sine_sign_matches": {
+    "D": 5,
+    "R": 13,
+    "U": 18
+  },
+  "decision": "pass",
+  "fits": 240,
+  "gates": {
+    "A": true,
+    "D": true,
+    "R": true,
+    "lost_1e12": true,
+    "lost_1e24": true,
+    "native_assessment": true,
+    "native_cost": true,
+    "native_trials": true,
+    "near_grid": true,
+    "new_invalid": true,
+    "overhead": true,
+    "preserve_identities": true
+  },
+  "max_fit_cpu": 0.26623099999999944,
+  "native_comparison": {
+    "assessment_mismatches": [],
+    "cases": 240,
+    "counts": {
+      "native_trials": 554,
+      "reference_trials": 554,
+      "returned": 204
+    },
+    "mismatches": {}
+  },
+  "needs_other_algebra": [],
+  "score": {
+    "children_cpu": 6.453642,
+    "elapsed": 9.013182973998482,
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "platform": "x86_64",
+    "process_cpu": 2.978520407,
+    "python": "3.12.16",
+    "stage": "score"
+  },
+  "train": {
+    "children_cpu": 29.850236000000002,
+    "elapsed": 32.84468087099958,
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "platform": "x86_64",
+    "process_cpu": 2.528435255,
+    "python": "3.12.16",
+    "stage": "train"
+  }
+}

@@ -1,0 +1,409 @@
+{
+  "control": {
+    "cross_host_differences": {
+      "assessment_record": 0,
+      "fit_expression": 2,
+      "fit_status": 0,
+      "identity_disposition": 0,
+      "selected_expression": 6,
+      "training_input_hash": 0
+    },
+    "fit_status": {
+      "accepted": 46,
+      "residual": 2
+    },
+    "n": 48,
+    "summary": {
+      "changes": {
+        "D": {
+          "changed": [
+            98000039
+          ],
+          "gained_identities": [],
+          "lost_1e12": [],
+          "lost_1e24": [],
+          "lost_identities": [],
+          "new_invalid": [],
+          "outside_increases": [
+            {
+              "baseline": 3.258673465903203e-31,
+              "candidate": 3.7363040921112376e-31,
+              "id": 98000039
+            }
+          ]
+        },
+        "R": {
+          "changed": [
+            98000079,
+            98000112,
+            98000119,
+            98000152,
+            98000153,
+            98000154,
+            98000158,
+            98000192,
+            98000194,
+            98000199,
+            98000237
+          ],
+          "gained_identities": [],
+          "lost_1e12": [],
+          "lost_1e24": [],
+          "lost_identities": [],
+          "new_invalid": [],
+          "outside_increases": [
+            {
+              "baseline": 1.5165133493969668e-30,
+              "candidate": 1.5188244653302315e-30,
+              "id": 98000079
+            },
+            {
+              "baseline": 1.3641842074874673e-28,
+              "candidate": 1.3650412463127196e-28,
+              "id": 98000153
+            }
+          ]
+        },
+        "Z": {
+          "changed": [],
+          "gained_identities": [],
+          "lost_1e12": [],
+          "lost_1e24": [],
+          "lost_identities": [],
+          "new_invalid": [],
+          "outside_increases": []
+        }
+      },
+      "checked_targets": 48,
+      "grid_identity_ids": {
+        "A": [],
+        "D": [],
+        "R": [],
+        "Z": []
+      },
+      "panel": "supplement_only",
+      "totals": {
+        "A": {
+          "bits": [
+            0,
+            0,
+            0
+          ],
+          "bitwise_all": 0,
+          "candidates": 46,
+          "dispositions": {
+            "disproved": 46,
+            "no_candidate": 2
+          },
+          "hits": {
+            "1e-12": 46,
+            "1e-24": 45
+          },
+          "invalid": 0,
+          "median": {
+            "depth": 6.0,
+            "interpolation_mse": 8.430306941724409e-32,
+            "nodes": 16.0,
+            "outside_mse": 9.154446444542819e-30,
+            "train_mse": 7.376311687003113e-32
+          },
+          "n": 48,
+          "proved": 0,
+          "proved_and_bitwise_train": 0
+        },
+        "D": {
+          "bits": [
+            0,
+            0,
+            0
+          ],
+          "bitwise_all": 0,
+          "candidates": 46,
+          "dispositions": {
+            "disproved": 46,
+            "no_candidate": 2
+          },
+          "hits": {
+            "1e-12": 46,
+            "1e-24": 45
+          },
+          "invalid": 0,
+          "median": {
+            "depth": 6.0,
+            "interpolation_mse": 8.705203348630306e-32,
+            "nodes": 16.0,
+            "outside_mse": 9.154446444542819e-30,
+            "train_mse": 7.376311687003113e-32
+          },
+          "n": 48,
+          "proved": 0,
+          "proved_and_bitwise_train": 0
+        },
+        "R": {
+          "bits": [
+            0,
+            0,
+            0
+          ],
+          "bitwise_all": 0,
+          "candidates": 46,
+          "dispositions": {
+            "disproved": 46,
+            "no_candidate": 2
+          },
+          "hits": {
+            "1e-12": 46,
+            "1e-24": 45
+          },
+          "invalid": 0,
+          "median": {
+            "depth": 6.0,
+            "interpolation_mse": 5.103714352626175e-32,
+            "nodes": 15.0,
+            "outside_mse": 1.7774202465228696e-30,
+            "train_mse": 4.683620883506709e-32
+          },
+          "n": 48,
+          "proved": 0,
+          "proved_and_bitwise_train": 0
+        },
+        "Z": {
+          "bits": [
+            0,
+            0,
+            0
+          ],
+          "bitwise_all": 0,
+          "candidates": 46,
+          "dispositions": {
+            "disproved": 46,
+            "no_candidate": 2
+          },
+          "hits": {
+            "1e-12": 46,
+            "1e-24": 45
+          },
+          "invalid": 0,
+          "median": {
+            "depth": 6.0,
+            "interpolation_mse": 8.430306941724409e-32,
+            "nodes": 16.0,
+            "outside_mse": 9.154446444542819e-30,
+            "train_mse": 7.376311687003113e-32
+          },
+          "n": 48,
+          "proved": 0,
+          "proved_and_bitwise_train": 0
+        }
+      }
+    }
+  },
+  "cross_host": {
+    "arm_pooled_proofs": 136,
+    "arm_winner_counts": {
+      "A": 82,
+      "D": 42,
+      "R": 95
+    },
+    "differences": {
+      "assessment_record": 0,
+      "fit_expression": 1,
+      "fit_status": 0,
+      "identity_disposition": 0,
+      "selected_expression": 3,
+      "training_input_hash": 0
+    },
+    "pooled_winner_id_changes": 0,
+    "x86_pooled_proofs": 136,
+    "x86_winner_counts": {
+      "A": 82,
+      "D": 42,
+      "R": 95
+    }
+  },
+  "primary": {
+    "cpu": {
+      "child": {
+        "fit": 63.88449600000001,
+        "overhead_vs_A": {
+          "D": 0.013214714395925361,
+          "R": 0.016043695532160118,
+          "Z": 0.006418741468009001
+        },
+        "policies": {
+          "A": 0.8688519999999833,
+          "D": 0.8556969999999647,
+          "R": 1.0388830000000093,
+          "Z": 0.41563500000001774
+        },
+        "shared_execution": 67.06356299999999,
+        "standalone": {
+          "A": 64.753348,
+          "D": 65.60904499999997,
+          "R": 65.79223100000002,
+          "Z": 65.16898300000003
+        }
+      },
+      "total": {
+        "fit": 64.39336521599996,
+        "overhead_vs_A": {
+          "D": 0.02769653009349194,
+          "R": 0.032035955868327415,
+          "Z": 0.020155153048919388
+        },
+        "policies": {
+          "A": 1.0689477119999993,
+          "D": 1.8130789199999373,
+          "R": 2.097147768000046,
+          "Z": 1.3194029360000934
+        },
+        "shared_execution": 70.69194255200004,
+        "standalone": {
+          "A": 65.46231292799996,
+          "D": 67.2753918479999,
+          "R": 67.559460696,
+          "Z": 66.78171586400005
+        }
+      }
+    },
+    "family_proofs": {
+      "cos_product": {
+        "A": 0,
+        "D": 8,
+        "R": 15,
+        "Z": 0
+      },
+      "exp_product": {
+        "A": 0,
+        "D": 8,
+        "R": 17,
+        "Z": 0
+      },
+      "exp_sum": {
+        "A": 0,
+        "D": 8,
+        "R": 17,
+        "Z": 0
+      },
+      "log_radical": {
+        "A": 0,
+        "D": 8,
+        "R": 17,
+        "Z": 0
+      },
+      "nested": {
+        "A": 0,
+        "D": 7,
+        "R": 16,
+        "Z": 0
+      },
+      "sin_product": {
+        "A": 0,
+        "D": 6,
+        "R": 12,
+        "Z": 0
+      }
+    },
+    "fit_status": {
+      "accepted": 219,
+      "residual": 21
+    },
+    "n": 240,
+    "paired": {
+      "A": {
+        "exact_p": 8.077935669463161e-28,
+        "holm_p": 1.6155871338926322e-27,
+        "losses": 0,
+        "n": 96,
+        "net": 91,
+        "ties": 5,
+        "wins": 91
+      },
+      "Z": {
+        "exact_p": 8.077935669463161e-28,
+        "holm_p": 1.6155871338926322e-27,
+        "losses": 0,
+        "n": 96,
+        "net": 91,
+        "ties": 5,
+        "wins": 91
+      }
+    },
+    "pooled_proofs": 136,
+    "pooled_summary": {
+      "bitwise_all": 50,
+      "bitwise_rows": [
+        74,
+        59,
+        50
+      ],
+      "candidates": 219,
+      "disproved": 83,
+      "hits": {
+        "1e-12": 219,
+        "1e-24": 218
+      },
+      "median": {
+        "depth": 6,
+        "interpolation_mse": 1.2037062152420224e-33,
+        "nodes": 15,
+        "outside_mse": 4.369453561328541e-33,
+        "train_mse": 1.1555579666323415e-33
+      },
+      "n": 240,
+      "no_candidate": 21,
+      "proved": 136
+    },
+    "pooled_winners": {
+      "A": 82,
+      "D": 42,
+      "R": 95
+    },
+    "proofs": {
+      "A": 0,
+      "D": 45,
+      "R": 94,
+      "Z": 0
+    },
+    "regime_proofs": {
+      "continuous": {
+        "A": 0,
+        "D": 0,
+        "R": 0,
+        "Z": 0
+      },
+      "decimal": {
+        "A": 0,
+        "D": 45,
+        "R": 3,
+        "Z": 0
+      },
+      "dyadic": {
+        "A": 0,
+        "D": 0,
+        "R": 46,
+        "Z": 0
+      },
+      "near_grid": {
+        "A": 0,
+        "D": 0,
+        "R": 0,
+        "Z": 0
+      },
+      "simple_fraction": {
+        "A": 0,
+        "D": 0,
+        "R": 45,
+        "Z": 0
+      }
+    },
+    "secondary_R_D": {
+      "exact_p": 2.5896429596984333e-05,
+      "losses": 42,
+      "n": 240,
+      "net": 49,
+      "ties": 107,
+      "wins": 91
+    }
+  }
+}

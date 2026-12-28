@@ -1,0 +1,48 @@
+{
+  "control": {
+    "score": {
+      "elapsed_seconds": 3.2536383029073477,
+      "parent_process_cpu_seconds": 1.739377632,
+      "reaped_child_cpu_seconds": 1.7073559999999999,
+      "process_tree_cpu_seconds": 3.4467336319999998
+    },
+    "train": {
+      "elapsed_seconds": 13.968215128872544,
+      "parent_process_cpu_seconds": 1.085176192,
+      "reaped_child_cpu_seconds": 12.935157,
+      "process_tree_cpu_seconds": 14.020333192
+    },
+    "verify": {
+      "elapsed_seconds": 3.3204688923433423,
+      "parent_process_cpu_seconds": 1.745656704,
+      "reaped_child_cpu_seconds": 1.770807,
+      "process_tree_cpu_seconds": 3.516463704
+    }
+  },
+  "primary": {
+    "score": {
+      "elapsed_seconds": 13.907757690176368,
+      "parent_process_cpu_seconds": 7.062375936,
+      "reaped_child_cpu_seconds": 7.307430999999999,
+      "process_tree_cpu_seconds": 14.369806935999999
+    },
+    "train": {
+      "elapsed_seconds": 72.60985051700845,
+      "parent_process_cpu_seconds": 4.565184256,
+      "reaped_child_cpu_seconds": 67.81319,
+      "process_tree_cpu_seconds": 72.378374256
+    },
+    "verify": {
+      "elapsed_seconds": 13.858971378766,
+      "parent_process_cpu_seconds": 6.992822976,
+      "reaped_child_cpu_seconds": 7.332492,
+      "process_tree_cpu_seconds": 14.325314976
+    }
+  },
+  "total": {
+    "elapsed_seconds": 120.9189019109647,
+    "parent_process_cpu_seconds": 23.191393696,
+    "process_tree_cpu_seconds": 122.057026696,
+    "reaped_child_cpu_seconds": 98.86662299999999
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "method": "Independent point-enclosure spot check. The binary64 argument was converted to its exact rational, then each witness interval was compared with a 120-decimal-digit mpmath value. mpmath was already installed and is not used by the benchmark or required for reproduction.",
+  "mpmath_version": "1.2.1",
+  "random_seed": 381992,
+  "samples": {
+    "cos": 515,
+    "exp": 515,
+    "log": 265,
+    "sin": 515,
+    "sqrt": 266
+  },
+  "result": "Every computed witness interval enclosed the independent value.",
+  "unresolved_domain_case": "The least positive binary64 subnormal is too small for the 192-bit fixed-point interval representation to distinguish from zero; log correctly returned Unknown because the enclosure included the domain boundary.",
+  "values": "Deterministic points at range boundaries plus seeded uniform samples over [-20,20], restricted to real-valued domains."
+}

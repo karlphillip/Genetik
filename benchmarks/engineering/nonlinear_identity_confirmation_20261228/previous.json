@@ -1,0 +1,145 @@
+{
+  "fit_status": {
+    "accepted": 214,
+    "pipeline_failure_after_fit": 2,
+    "residual": 24
+  },
+  "missing": [
+    0,
+    1
+  ],
+  "observed": {
+    "A": {
+      "bits": [
+        0,
+        0,
+        0
+      ],
+      "bitwise_all": 0,
+      "candidates": 214,
+      "dispositions": {
+        "disproved": 214,
+        "no_candidate": 24
+      },
+      "hits": {
+        "1e-12": 214,
+        "1e-24": 212
+      },
+      "invalid": 0,
+      "median": {
+        "depth": 6.0,
+        "interpolation_mse": 2.454657899432294e-31,
+        "nodes": 16.0,
+        "outside_mse": 3.3473903003168243e-29,
+        "train_mse": 2.3601669615357954e-31
+      },
+      "n": 238,
+      "proved": 0,
+      "proved_and_bitwise_train": 0
+    },
+    "D": {
+      "bits": [
+        23,
+        19,
+        14
+      ],
+      "bitwise_all": 14,
+      "candidates": 214,
+      "dispositions": {
+        "disproved": 170,
+        "no_candidate": 24,
+        "proved_restricted_canonical_identity": 44
+      },
+      "hits": {
+        "1e-12": 214,
+        "1e-24": 213
+      },
+      "invalid": 0,
+      "median": {
+        "depth": 6.0,
+        "interpolation_mse": 5.354085245396516e-32,
+        "nodes": 15.0,
+        "outside_mse": 4.6445218725283025e-30,
+        "train_mse": 5.933067934927928e-32
+      },
+      "n": 238,
+      "proved": 44,
+      "proved_and_bitwise_train": 23
+    },
+    "R": {
+      "bits": [
+        47,
+        43,
+        31
+      ],
+      "bitwise_all": 31,
+      "candidates": 214,
+      "dispositions": {
+        "disproved": 126,
+        "no_candidate": 24,
+        "proved_restricted_canonical_identity": 88
+      },
+      "hits": {
+        "1e-12": 214,
+        "1e-24": 213
+      },
+      "invalid": 0,
+      "median": {
+        "depth": 6.0,
+        "interpolation_mse": 1.6027348255947528e-32,
+        "nodes": 15.0,
+        "outside_mse": 8.298952500986123e-32,
+        "train_mse": 1.3806510288825997e-32
+      },
+      "n": 238,
+      "proved": 88,
+      "proved_and_bitwise_train": 47
+    },
+    "Z": {
+      "bits": [
+        0,
+        0,
+        0
+      ],
+      "bitwise_all": 0,
+      "candidates": 214,
+      "dispositions": {
+        "disproved": 214,
+        "no_candidate": 24
+      },
+      "hits": {
+        "1e-12": 214,
+        "1e-24": 212
+      },
+      "invalid": 0,
+      "median": {
+        "depth": 6.0,
+        "interpolation_mse": 2.454657899432294e-31,
+        "nodes": 16.0,
+        "outside_mse": 3.3473903003168243e-29,
+        "train_mse": 2.3601669615357954e-31
+      },
+      "n": 238,
+      "proved": 0,
+      "proved_and_bitwise_train": 0
+    }
+  },
+  "observed_R_vs": {
+    "A": {
+      "exact_p": 1.0339757656912846e-25,
+      "losses": 0,
+      "n": 94,
+      "net": 84,
+      "ties": 10,
+      "wins": 84
+    },
+    "Z": {
+      "exact_p": 1.0339757656912846e-25,
+      "losses": 0,
+      "n": 94,
+      "net": 84,
+      "ties": 10,
+      "wins": 84
+    }
+  }
+}

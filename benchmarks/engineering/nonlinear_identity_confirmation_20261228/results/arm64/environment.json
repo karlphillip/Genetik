@@ -1,0 +1,10 @@
+{
+  "architecture": "aarch64",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "floating_point": "strict binary64; -ffp-contract=off -fno-fast-math",
+  "glibc": "2.39",
+  "optimization": "-O3 -DNDEBUG",
+  "python": "3.12.3",
+  "standard": "C++20",
+  "threading": "serial one-process-per-fit"
+}

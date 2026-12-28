@@ -1,0 +1,20 @@
+[
+  {
+    "binary_sha256": "95a9429eff94a1d2a115c041a7d3e44bd864aead44278ef4cb851d1c2182bd8b",
+    "child_cpu_seconds": 24.480466,
+    "controller_cpu_seconds": 0.0010245440000000092,
+    "elapsed_seconds": 24.588678676169366,
+    "fixture_source_sha256": "675db197c0831fbb023b29e233a3ec93a40dfd750cd6a2e382816a0c32b6d7c8",
+    "kind": "primary",
+    "return_code": 0
+  },
+  {
+    "binary_sha256": "9031782bb113bde3df796a9c70fa74706d97b6a436e55ca7da6723dad5e3db3a",
+    "child_cpu_seconds": 24.412928,
+    "controller_cpu_seconds": 0.0008876160000000077,
+    "elapsed_seconds": 24.537095877807587,
+    "fixture_source_sha256": "d17e1c40034f8db8fcaac74b0f842868e646b3f8d8734e469aaa3945aeb0283f",
+    "kind": "control",
+    "return_code": 0
+  }
+]

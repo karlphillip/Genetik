@@ -1,0 +1,81 @@
+{
+  "build_flags": "-std=c++20 -pthread -O3 -DNDEBUG -ffp-contract=off -fno-fast-math -Wall -Wextra -Wpedantic",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "control": {
+    "cpu_including_verification": 9.252648947,
+    "elapsed_including_verification": 9.112874276999719,
+    "freeze": {
+      "binary": "ba95807f7dfe8e5319d177a5321fdd45e29f07107ddeae8502647f4086765153",
+      "count": 48,
+      "training": "72680e09405d8e0c948df3ce0d6205e6cf36c8fe243fbf714e6f380baa7cffc8"
+    },
+    "generator_sha256": "d17e1c40034f8db8fcaac74b0f842868e646b3f8d8734e469aaa3945aeb0283f",
+    "harness": "65cf84f9b331425b1941d347de56a5d44ce7e96e",
+    "score": {
+      "children_cpu": 1.0131919999999999,
+      "elapsed": 1.5622441249997792,
+      "process_cpu": 0.67001635,
+      "stage": "score"
+    },
+    "train": {
+      "children_cpu": 5.377190000000001,
+      "elapsed": 5.964055984000879,
+      "process_cpu": 0.491443804,
+      "stage": "train"
+    },
+    "verify": {
+      "children_cpu": 1.020092,
+      "elapsed": 1.5865741679990606,
+      "process_cpu": 0.680714793,
+      "stage": "verify"
+    }
+  },
+  "machine": "x86_64 AMD EPYC 9V74, virtualized environment",
+  "primary": {
+    "cpu_including_verification": 42.766377308,
+    "elapsed_including_verification": 43.3873037100002,
+    "freeze": {
+      "binary": "701a5a10ad70babc5559271572d6736a9ebeeb70f0fcd9e5e0852d3f6c0dd323",
+      "count": 240,
+      "training": "c7b2a1ec7b3d9ea09e5598bc8dd5d88d03cb036790260b849748664b50e65679"
+    },
+    "generator_sha256": "675db197c0831fbb023b29e233a3ec93a40dfd750cd6a2e382816a0c32b6d7c8",
+    "harness": "7c84932bca1ed0404dccb1656ccf4c2e399dc268",
+    "score": {
+      "children_cpu": 3.96784,
+      "elapsed": 6.130860194998604,
+      "libc": [
+        "glibc",
+        "2.41"
+      ],
+      "platform": "x86_64",
+      "process_cpu": 2.411347035,
+      "python": "3.12.16",
+      "stage": "score"
+    },
+    "train": {
+      "children_cpu": 27.878259,
+      "elapsed": 31.11808109500089,
+      "libc": [
+        "glibc",
+        "2.41"
+      ],
+      "platform": "x86_64",
+      "process_cpu": 2.39851691,
+      "python": "3.12.16",
+      "stage": "train"
+    },
+    "verify": {
+      "children_cpu": 3.891196,
+      "elapsed": 6.138362420000703,
+      "libc": [
+        "glibc",
+        "2.41"
+      ],
+      "platform": "x86_64",
+      "process_cpu": 2.219218363,
+      "python": "3.12.16",
+      "stage": "verify"
+    }
+  }
+}

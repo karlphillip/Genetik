@@ -32,4 +32,17 @@ class FrozenSchedule(unittest.TestCase):
         ]
         for target,candidate in controls: self.assertNotEqual(form(target),form(candidate))
 
+    def test_fit_tsv_field_boundary(self):
+        line='accepted\t2415\t2\t44\t0\t0\t70\t((x0 + 1))'
+        fields=line.split('\t',7)
+        self.assertEqual(len(fields),8)
+        self.assertEqual(list(map(int,fields[1:7])),[2415,2,44,0,0,70])
+        self.assertEqual(fields[7],'((x0 + 1))')
+
+    def test_parse_rejection_has_fixed_score_schema(self):
+        rows=subprocess.check_output([BIN,'train','2','-'],text=True)
+        p=subprocess.run([BIN,'score','-','unsupported_division(x0)'],input=rows,
+                         text=True,capture_output=True,check=True)
+        self.assertEqual(len(p.stdout.strip().split('\t')),5)
+
 if __name__=='__main__': unittest.main()

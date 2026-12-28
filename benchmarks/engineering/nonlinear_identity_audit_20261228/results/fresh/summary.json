@@ -1,0 +1,696 @@
+{
+  "baseline_retention": {
+    "D": {
+      "continuous_or_near_grid_outside_mse_increase_ids": [],
+      "lost_A_proved_identity_ids": [],
+      "lost_A_strict_hits": {
+        "1e-12": [],
+        "1e-24": []
+      }
+    },
+    "R": {
+      "continuous_or_near_grid_outside_mse_increase_ids": [],
+      "lost_A_proved_identity_ids": [],
+      "lost_A_strict_hits": {
+        "1e-12": [],
+        "1e-24": []
+      }
+    },
+    "Z": {
+      "continuous_or_near_grid_outside_mse_increase_ids": [],
+      "lost_A_proved_identity_ids": [],
+      "lost_A_strict_hits": {
+        "1e-12": [],
+        "1e-24": []
+      }
+    }
+  },
+  "by_arm": {
+    "A": {
+      "base_candidate_training_admitted": 214,
+      "bitwise_training_equal": 0,
+      "candidates": 214,
+      "identity": {
+        "disproved": 214,
+        "proved_restricted_canonical_identity": 0,
+        "unresolved": 0
+      },
+      "invalid_selected": 0,
+      "median_depth": 6.0,
+      "median_mse": {
+        "interpolation_mse": 2.454657899432294e-31,
+        "outside_mse": 3.3473903003168243e-29,
+        "train_mse": 2.3601669615357954e-31
+      },
+      "median_nodes": 16.0,
+      "missing": 26,
+      "proposals_admitted": 0,
+      "proposals_generated": 0,
+      "selected_changes": 0,
+      "three_split_hits": {
+        "1e-12": 214,
+        "1e-24": 212
+      }
+    },
+    "D": {
+      "base_candidate_training_admitted": null,
+      "bitwise_training_equal": 23,
+      "candidates": 214,
+      "identity": {
+        "disproved": 170,
+        "proved_restricted_canonical_identity": 44,
+        "unresolved": 0
+      },
+      "invalid_selected": 0,
+      "median_depth": 6.0,
+      "median_mse": {
+        "interpolation_mse": 5.354085245396516e-32,
+        "outside_mse": 4.6445218725283025e-30,
+        "train_mse": 5.933067934927928e-32
+      },
+      "median_nodes": 15.0,
+      "missing": 26,
+      "proposals_admitted": 227,
+      "proposals_generated": 238,
+      "selected_changes": 45,
+      "three_split_hits": {
+        "1e-12": 214,
+        "1e-24": 213
+      }
+    },
+    "R": {
+      "base_candidate_training_admitted": null,
+      "bitwise_training_equal": 47,
+      "candidates": 214,
+      "identity": {
+        "disproved": 126,
+        "proved_restricted_canonical_identity": 88,
+        "unresolved": 0
+      },
+      "invalid_selected": 0,
+      "median_depth": 6.0,
+      "median_mse": {
+        "interpolation_mse": 1.6027348255947528e-32,
+        "outside_mse": 8.298952500986123e-32,
+        "train_mse": 1.3806510288825997e-32
+      },
+      "median_nodes": 15.0,
+      "missing": 26,
+      "proposals_admitted": 279,
+      "proposals_generated": 287,
+      "selected_changes": 95,
+      "three_split_hits": {
+        "1e-12": 214,
+        "1e-24": 213
+      }
+    },
+    "Z": {
+      "base_candidate_training_admitted": null,
+      "bitwise_training_equal": 0,
+      "candidates": 214,
+      "identity": {
+        "disproved": 214,
+        "proved_restricted_canonical_identity": 0,
+        "unresolved": 0
+      },
+      "invalid_selected": 0,
+      "median_depth": 6.0,
+      "median_mse": {
+        "interpolation_mse": 2.454657899432294e-31,
+        "outside_mse": 3.3473903003168243e-29,
+        "train_mse": 2.3601669615357954e-31
+      },
+      "median_nodes": 16.0,
+      "missing": 26,
+      "proposals_admitted": 96,
+      "proposals_generated": 106,
+      "selected_changes": 3,
+      "three_split_hits": {
+        "1e-12": 214,
+        "1e-24": 212
+      }
+    }
+  },
+  "by_family": {
+    "cos_product": {
+      "A": {
+        "candidates": 39,
+        "disproved": 39,
+        "hits_1e-12": 39,
+        "hits_1e-24": 39,
+        "n": 40,
+        "proved": 0,
+        "unresolved": 0
+      },
+      "D": {
+        "candidates": 39,
+        "disproved": 31,
+        "hits_1e-12": 39,
+        "hits_1e-24": 39,
+        "n": 40,
+        "proved": 8,
+        "unresolved": 0
+      },
+      "R": {
+        "candidates": 39,
+        "disproved": 23,
+        "hits_1e-12": 39,
+        "hits_1e-24": 39,
+        "n": 40,
+        "proved": 16,
+        "unresolved": 0
+      },
+      "Z": {
+        "candidates": 39,
+        "disproved": 39,
+        "hits_1e-12": 39,
+        "hits_1e-24": 39,
+        "n": 40,
+        "proved": 0,
+        "unresolved": 0
+      }
+    },
+    "exp_product": {
+      "A": {
+        "candidates": 40,
+        "disproved": 40,
+        "hits_1e-12": 40,
+        "hits_1e-24": 40,
+        "n": 40,
+        "proved": 0,
+        "unresolved": 0
+      },
+      "D": {
+        "candidates": 40,
+        "disproved": 32,
+        "hits_1e-12": 40,
+        "hits_1e-24": 40,
+        "n": 40,
+        "proved": 8,
+        "unresolved": 0
+      },
+      "R": {
+        "candidates": 40,
+        "disproved": 24,
+        "hits_1e-12": 40,
+        "hits_1e-24": 40,
+        "n": 40,
+        "proved": 16,
+        "unresolved": 0
+      },
+      "Z": {
+        "candidates": 40,
+        "disproved": 40,
+        "hits_1e-12": 40,
+        "hits_1e-24": 40,
+        "n": 40,
+        "proved": 0,
+        "unresolved": 0
+      }
+    },
+    "exp_sum": {
+      "A": {
+        "candidates": 39,
+        "disproved": 39,
+        "hits_1e-12": 39,
+        "hits_1e-24": 39,
+        "n": 40,
+        "proved": 0,
+        "unresolved": 0
+      },
+      "D": {
+        "candidates": 39,
+        "disproved": 31,
+        "hits_1e-12": 39,
+        "hits_1e-24": 39,
+        "n": 40,
+        "proved": 8,
+        "unresolved": 0
+      },
+      "R": {
+        "candidates": 39,
+        "disproved": 23,
+        "hits_1e-12": 39,
+        "hits_1e-24": 39,
+        "n": 40,
+        "proved": 16,
+        "unresolved": 0
+      },
+      "Z": {
+        "candidates": 39,
+        "disproved": 39,
+        "hits_1e-12": 39,
+        "hits_1e-24": 39,
+        "n": 40,
+        "proved": 0,
+        "unresolved": 0
+      }
+    },
+    "log_radical": {
+      "A": {
+        "candidates": 35,
+        "disproved": 35,
+        "hits_1e-12": 35,
+        "hits_1e-24": 35,
+        "n": 40,
+        "proved": 0,
+        "unresolved": 0
+      },
+      "D": {
+        "candidates": 35,
+        "disproved": 27,
+        "hits_1e-12": 35,
+        "hits_1e-24": 35,
+        "n": 40,
+        "proved": 8,
+        "unresolved": 0
+      },
+      "R": {
+        "candidates": 35,
+        "disproved": 21,
+        "hits_1e-12": 35,
+        "hits_1e-24": 35,
+        "n": 40,
+        "proved": 14,
+        "unresolved": 0
+      },
+      "Z": {
+        "candidates": 35,
+        "disproved": 35,
+        "hits_1e-12": 35,
+        "hits_1e-24": 35,
+        "n": 40,
+        "proved": 0,
+        "unresolved": 0
+      }
+    },
+    "nested": {
+      "A": {
+        "candidates": 34,
+        "disproved": 34,
+        "hits_1e-12": 34,
+        "hits_1e-24": 34,
+        "n": 40,
+        "proved": 0,
+        "unresolved": 0
+      },
+      "D": {
+        "candidates": 34,
+        "disproved": 28,
+        "hits_1e-12": 34,
+        "hits_1e-24": 34,
+        "n": 40,
+        "proved": 6,
+        "unresolved": 0
+      },
+      "R": {
+        "candidates": 34,
+        "disproved": 19,
+        "hits_1e-12": 34,
+        "hits_1e-24": 34,
+        "n": 40,
+        "proved": 15,
+        "unresolved": 0
+      },
+      "Z": {
+        "candidates": 34,
+        "disproved": 34,
+        "hits_1e-12": 34,
+        "hits_1e-24": 34,
+        "n": 40,
+        "proved": 0,
+        "unresolved": 0
+      }
+    },
+    "sin_product": {
+      "A": {
+        "candidates": 27,
+        "disproved": 27,
+        "hits_1e-12": 27,
+        "hits_1e-24": 25,
+        "n": 40,
+        "proved": 0,
+        "unresolved": 0
+      },
+      "D": {
+        "candidates": 27,
+        "disproved": 21,
+        "hits_1e-12": 27,
+        "hits_1e-24": 26,
+        "n": 40,
+        "proved": 6,
+        "unresolved": 0
+      },
+      "R": {
+        "candidates": 27,
+        "disproved": 16,
+        "hits_1e-12": 27,
+        "hits_1e-24": 26,
+        "n": 40,
+        "proved": 11,
+        "unresolved": 0
+      },
+      "Z": {
+        "candidates": 27,
+        "disproved": 27,
+        "hits_1e-12": 27,
+        "hits_1e-24": 25,
+        "n": 40,
+        "proved": 0,
+        "unresolved": 0
+      }
+    }
+  },
+  "by_regime": {
+    "continuous": {
+      "A": {
+        "candidates": 44,
+        "disproved": 44,
+        "hits_1e-12": 44,
+        "hits_1e-24": 44,
+        "n": 48,
+        "proved": 0,
+        "unresolved": 0
+      },
+      "D": {
+        "candidates": 44,
+        "disproved": 44,
+        "hits_1e-12": 44,
+        "hits_1e-24": 44,
+        "n": 48,
+        "proved": 0,
+        "unresolved": 0
+      },
+      "R": {
+        "candidates": 44,
+        "disproved": 44,
+        "hits_1e-12": 44,
+        "hits_1e-24": 44,
+        "n": 48,
+        "proved": 0,
+        "unresolved": 0
+      },
+      "Z": {
+        "candidates": 44,
+        "disproved": 44,
+        "hits_1e-12": 44,
+        "hits_1e-24": 44,
+        "n": 48,
+        "proved": 0,
+        "unresolved": 0
+      }
+    },
+    "decimal": {
+      "A": {
+        "candidates": 43,
+        "disproved": 43,
+        "hits_1e-12": 43,
+        "hits_1e-24": 42,
+        "n": 48,
+        "proved": 0,
+        "unresolved": 0
+      },
+      "D": {
+        "candidates": 43,
+        "disproved": 0,
+        "hits_1e-12": 43,
+        "hits_1e-24": 43,
+        "n": 48,
+        "proved": 43,
+        "unresolved": 0
+      },
+      "R": {
+        "candidates": 43,
+        "disproved": 39,
+        "hits_1e-12": 43,
+        "hits_1e-24": 42,
+        "n": 48,
+        "proved": 4,
+        "unresolved": 0
+      },
+      "Z": {
+        "candidates": 43,
+        "disproved": 43,
+        "hits_1e-12": 43,
+        "hits_1e-24": 42,
+        "n": 48,
+        "proved": 0,
+        "unresolved": 0
+      }
+    },
+    "dyadic": {
+      "A": {
+        "candidates": 42,
+        "disproved": 42,
+        "hits_1e-12": 42,
+        "hits_1e-24": 41,
+        "n": 48,
+        "proved": 0,
+        "unresolved": 0
+      },
+      "D": {
+        "candidates": 42,
+        "disproved": 41,
+        "hits_1e-12": 42,
+        "hits_1e-24": 41,
+        "n": 48,
+        "proved": 1,
+        "unresolved": 0
+      },
+      "R": {
+        "candidates": 42,
+        "disproved": 0,
+        "hits_1e-12": 42,
+        "hits_1e-24": 42,
+        "n": 48,
+        "proved": 42,
+        "unresolved": 0
+      },
+      "Z": {
+        "candidates": 42,
+        "disproved": 42,
+        "hits_1e-12": 42,
+        "hits_1e-24": 41,
+        "n": 48,
+        "proved": 0,
+        "unresolved": 0
+      }
+    },
+    "near_grid": {
+      "A": {
+        "candidates": 43,
+        "disproved": 43,
+        "hits_1e-12": 43,
+        "hits_1e-24": 43,
+        "n": 48,
+        "proved": 0,
+        "unresolved": 0
+      },
+      "D": {
+        "candidates": 43,
+        "disproved": 43,
+        "hits_1e-12": 43,
+        "hits_1e-24": 43,
+        "n": 48,
+        "proved": 0,
+        "unresolved": 0
+      },
+      "R": {
+        "candidates": 43,
+        "disproved": 43,
+        "hits_1e-12": 43,
+        "hits_1e-24": 43,
+        "n": 48,
+        "proved": 0,
+        "unresolved": 0
+      },
+      "Z": {
+        "candidates": 43,
+        "disproved": 43,
+        "hits_1e-12": 43,
+        "hits_1e-24": 43,
+        "n": 48,
+        "proved": 0,
+        "unresolved": 0
+      }
+    },
+    "simple_fraction": {
+      "A": {
+        "candidates": 42,
+        "disproved": 42,
+        "hits_1e-12": 42,
+        "hits_1e-24": 42,
+        "n": 48,
+        "proved": 0,
+        "unresolved": 0
+      },
+      "D": {
+        "candidates": 42,
+        "disproved": 42,
+        "hits_1e-12": 42,
+        "hits_1e-24": 42,
+        "n": 48,
+        "proved": 0,
+        "unresolved": 0
+      },
+      "R": {
+        "candidates": 42,
+        "disproved": 0,
+        "hits_1e-12": 42,
+        "hits_1e-24": 42,
+        "n": 48,
+        "proved": 42,
+        "unresolved": 0
+      },
+      "Z": {
+        "candidates": 42,
+        "disproved": 42,
+        "hits_1e-12": 42,
+        "hits_1e-24": 42,
+        "n": 48,
+        "proved": 0,
+        "unresolved": 0
+      }
+    }
+  },
+  "completed_fit_records": 238,
+  "cpu_seconds_recorded": {
+    "fit": 64.16778499999998,
+    "policy_overhead_vs_A_known": {
+      "D": 0.012434481848581983,
+      "R": 0.015503104902371488,
+      "Z": 0.005693803113406601
+    },
+    "proposal_evaluations": {
+      "D": 0.806817000000001,
+      "R": 1.0059259999999994,
+      "Z": 0.3694450000000007
+    },
+    "shared_base_train_evaluation": 0.7176690000000032,
+    "standalone_known": {
+      "A": 64.88545399999998,
+      "D": 65.69227099999998,
+      "R": 65.89137999999998,
+      "Z": 65.25489899999998
+    },
+    "unknown_fit_cost_ids": [
+      0,
+      1
+    ]
+  },
+  "datasets": 240,
+  "negative_controls": [
+    {
+      "canonical_equal": false,
+      "name": "one_step_coefficient",
+      "witness": {
+        "candidate_bounds": [
+          "-2998179096018544927614218038736048115223362468003794722917",
+          "-2998179096018544927614218038736048115223362468003794722910"
+        ],
+        "id": "one_step_coefficient",
+        "point_hex": [
+          "-0x1.4545454545454p+0",
+          "-0x1.b1b1b1b1b1b1bp-2",
+          "0x1.b1b1b1b1b1b1bp-2"
+        ],
+        "scale_bits": 192,
+        "status": "disproved",
+        "target_bounds": [
+          "-2998179096018544261884725168810879766240955547164252605597",
+          "-2998179096018544261884725168810879766240955547164252605591"
+        ]
+      }
+    },
+    {
+      "canonical_equal": false,
+      "name": "missing_term",
+      "witness": {
+        "candidate_bounds": [
+          "-2998179096018544261884725168810879766240955547164252605597",
+          "-2998179096018544261884725168810879766240955547164252605591"
+        ],
+        "id": "missing_term",
+        "point_hex": [
+          "-0x1.4545454545454p+0",
+          "-0x1.b1b1b1b1b1b1bp-2",
+          "0x1.b1b1b1b1b1b1bp-2"
+        ],
+        "scale_bits": 192,
+        "status": "disproved",
+        "target_bounds": [
+          "-1567558402798973357887057183876188409111247967502084801816",
+          "-1567558402798973357887057183876188409111247967502084801808"
+        ]
+      }
+    },
+    {
+      "canonical_equal": false,
+      "name": "wrong_product_argument",
+      "witness": {
+        "candidate_bounds": [
+          "-3114715325448385676859388413552376948417512768846064068196",
+          "-3114715325448385676859388413552376948417512768846064068191"
+        ],
+        "id": "wrong_product_argument",
+        "point_hex": [
+          "-0x1.4545454545454p+0",
+          "-0x1.b1b1b1b1b1b1bp-2",
+          "0x1.b1b1b1b1b1b1bp-2"
+        ],
+        "scale_bits": 192,
+        "status": "disproved",
+        "target_bounds": [
+          "1608609184550622634721952691647205885833207377281568241113",
+          "1608609184550622634721952691647205885833207377281568241115"
+        ]
+      }
+    },
+    {
+      "canonical_equal": false,
+      "name": "partial_function_shift",
+      "witness": {
+        "candidate_bounds": [
+          "1479948454887142952359617036913998475953599732490199251463",
+          "1479948454887142952359617036913998475953599732490199251468"
+        ],
+        "id": "partial_function_shift",
+        "point_hex": [
+          "0x1.53ba2086ed53cp-3",
+          "0x1.ca63fd9730ca6p-1"
+        ],
+        "scale_bits": 192,
+        "status": "disproved",
+        "target_bounds": [
+          "1479948454887141851312136858531881532797251826608268929817",
+          "1479948454887141851312136858531881532797251826608268929822"
+        ]
+      }
+    }
+  ],
+  "pipeline_failure_ids": [
+    0,
+    1
+  ],
+  "primary_comparisons": {
+    "R_vs_A": {
+      "losses": 0,
+      "n": 96,
+      "net": 84,
+      "p_holm": 2.0679515313825692e-25,
+      "p_two_sided_exact": 1.0339757656912846e-25,
+      "ties": 12,
+      "wins": 84
+    },
+    "R_vs_Z": {
+      "losses": 0,
+      "n": 96,
+      "net": 84,
+      "p_holm": 2.0679515313825692e-25,
+      "p_two_sided_exact": 1.0339757656912846e-25,
+      "ties": 12,
+      "wins": 84
+    }
+  },
+  "primary_denominator": 96
+}

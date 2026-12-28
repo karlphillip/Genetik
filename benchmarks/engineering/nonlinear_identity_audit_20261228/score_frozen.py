@@ -41,7 +41,7 @@ def exact_binomial_two_sided(wins,losses):
     tail=sum(math.comb(n,k) for k in range(min(wins,losses)+1))/(2**n)
     return min(1.0,2.0*tail)
 def holm(pvals):
-    order=sorted(pvals,key=lambda x:x[1]);out={};running=0.0;m=len(order)
+    order=sorted(pvals.items(),key=lambda x:x[1]);out={};running=0.0;m=len(order)
     for rank,(name,p) in enumerate(order):
         running=max(running,min(1.0,(m-rank)*p));out[name]=running
     return out

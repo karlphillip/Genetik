@@ -1,0 +1,12 @@
+{
+  "production_reference": "64aa0f9abab7a05c4fbf3ce75a22cfe519258cc8",
+  "reference_investigation": "8e2d4380cef37f03a0f779c33ce574883cdd6a10",
+  "architecture": "aarch64",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "compile_flags": ["-std=c++20", "-pthread", "-O3", "-DNDEBUG", "-ffp-contract=off", "-fno-fast-math"],
+  "limits": {"nodes": 31, "depth": 8, "max_abs_constant": 2.0},
+  "training_rows_per_dataset": 128,
+  "assessment_rows_per_split": 256,
+  "per_fit_process_cpu_limit_seconds": 6,
+  "note": "Training decisions use only rows received on stdin. The scoring executable receives no case ID or target metadata. Target law generation is activated only by post-decision meta/assess commands."
+}

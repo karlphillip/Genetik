@@ -14,8 +14,14 @@ The reference was `investigation/nonlinear-pooled-confirmation-20261228` at `d91
 - The strict-FP C++20 fixture was built with GCC 13.3.0 on AArch64.
 - The single prescribed 240-ID schedule completed once. There were 240 unique training hashes, 206 accepted fits and 34 legitimate residual refusals. There were no retries, missing IDs or failed invocations.
 - Production scoring and frozen-decision verification passed. The independent archive audit passed.
-- The supplied x86-vs-ARM comparison passed with **zero differences across all compared fields for all 240 IDs**, including training-input hashes, training-only winners, selected expression strings, proof dispositions, bitwise-row counts and three-split MSE. Compiler-produced fixture hashes differ, as expected, but the generated training inputs did not.
+- The supplied x86-vs-ARM `compare.py` passed with **zero differences in every field it compares** across 240 IDs. It compares training-input hashes, fit status, U source/expression, U proof disposition, U bitwise-row counts and U's three-split MSE. The complete raw records additionally contain A/R/D details; those were independently compared below.
 - The ARM64 replay of the prior retained identity-confirmation results also matched all prior pooled winner, proof and literal results: 240 primary plus 48 supplementary-control records, with no differences.
+
+### Full-arm portability detail
+
+All 240 per-ID training-input hashes were identical across hosts. Fit status and proposal source/radius order matched. All four policy arms chose the same source on every ID; U's selected expression text matched all 240. A and D selected a slightly different original fit expression for one ID (`106000083`): the fitted intercept was `-1.1395937151905808e-14` on x86-64 and `-1.139596425696012e-14` on ARM64. R and U both selected the same reconstructed exact expression on that ID. Candidate proposal literal text also differs for R, D and U on that ID because it starts from the platform-specific fit. The changed A/D expressions were interval-disproved on both hosts; witness enclosure endpoints differ but remain disjoint. Identity *dispositions* and every assessment MSE / bitwise count matched for all arms and IDs.
+
+The optimizer reported 4 fewer loss attempts on ARM64 for `106000086` (312 vs 316) and 8 fewer for `106000201` (803 vs 811), with identical accepted status and expression for both. Floating score fields (`l2`, relative residual or MSE) differ in the last bits on candidate evaluations (177 R rows, 161 D rows, 188 U rows), but no admission status, selected source, selected U expression, identity disposition or held-out assessment changed. This is a measured cross-platform floating-point/optimizer variation; do not claim identical work or all-arm raw score bits. The detail is in `results/arm64/full_arm_cross_host.json`.
 
 One packaging discrepancy: this pinned pooled branch does not contain `control/README.md`. I read the file at the referenced predecessor `4030aa95395307ec86fe2a353953e6875816f124`. It explains the older, separate 48-case `98000000` control. The current frozen pooled protocol instead embeds 48 corrected perturbed-dyadic cases as the `near_grid` regime in the 240 IDs. I followed that protocol and did not add or refit a second 48-case schedule.
 
@@ -65,7 +71,7 @@ The canonical key proves identity only for this bounded supported grammar, inter
 
 ## Resource accounting
 
-The exact summary and raw receipt archive are under `results/arm64/`.
+The exact summary, raw receipt archive and complete per-arm portability comparison are under `results/arm64/`.
 
 | Stage | Process CPU (s) | Child CPU (s) | Elapsed (s) |
 |---|---:|---:|---:|
@@ -74,7 +80,7 @@ The exact summary and raw receipt archive are under `results/arm64/`.
 | Verification replay | 8.016 | 10.894 | 18.441 |
 | **Total measured stages** | **22.172** | **98.611** | **120.283** |
 
-The summed process-tree CPU across those stages is 120.783 seconds. The maximum fit child CPU was 0.540 seconds, below its six-second cap. Training used 118,414 reported fit-loss attempts, 1,777 starts, 73,219,825 pair visits, 123,396 max-feature observations and 1,028 projection checks. U's standalone caller-inclusive cost was 74.341 seconds versus A 70.501 seconds, a 5.45% increment (the frozen 15% ceiling is met). Child-only U overhead was 2.82%; the report uses the larger total-process measure for acceptance. R and D standalone totals were 72.743 and 72.185 seconds. The complete stages are well below each 480-process-CPU-second and 600-elapsed-second outer cap.
+The summed process-tree CPU across those stages is 120.783 seconds. The maximum fit child CPU was 0.540 seconds, below its six-second cap. Training used 118,414 reported fit-loss attempts, 1,777 starts, 73,219,825 pair visits, 123,396 max-feature observations and 1,028 projection checks. U's standalone caller-inclusive cost was 74.341 seconds versus A 70.501 seconds, a 5.45% increment (the frozen 15% ceiling is met; the x86 archive reports 5.82%). Child-only U overhead was 2.82%; the report uses the larger total-process measure for acceptance. R and D standalone totals were 72.743 and 72.185 seconds. The complete stages are well below each 480-process-CPU-second and 600-elapsed-second outer cap.
 
 Compilation, tests and post-run offline audit are separate from the policy-cost comparison. This ARM run is slower than the x86 run in total fixture CPU, as expected on different CPUs, but the result does not mix its cost into the x86-vs-ARM score comparison.
 

@@ -1,0 +1,114 @@
+{
+  "arm_decision_differences": {
+    "A": [
+      106000083
+    ],
+    "D": [
+      106000083
+    ],
+    "R": [],
+    "U": []
+  },
+  "assessment_mse_or_bits_differences": {
+    "A": [],
+    "D": [],
+    "R": [],
+    "U": []
+  },
+  "candidate_score_ulp_difference_rows": {
+    "A": 0,
+    "D": 161,
+    "R": 177,
+    "U": 188
+  },
+  "fit_expression_differences": [
+    {
+      "arm64": "(((-1.139596425696012e-14) + (0.68750000000001155 * exp((x1 * 0.49999999999999251)))) + (0.37499999999963202 * sin(((x0 * x2) * 0.87500000000089262))))",
+      "id": 106000083,
+      "x86": "(((-1.1395937151905808e-14) + (0.68750000000001155 * exp((x1 * 0.49999999999999251)))) + (0.37499999999963202 * sin(((x0 * x2) * 0.87500000000089262))))"
+    }
+  ],
+  "fit_status_differences": [],
+  "fit_work_differences": [
+    {
+      "arm64": {
+        "fit_loss_attempts": 312,
+        "max_features": 96,
+        "pair_visits": 4560,
+        "projection_checks": 0,
+        "rejected_projections": 0,
+        "starts": 4
+      },
+      "id": 106000086,
+      "x86": {
+        "fit_loss_attempts": 316,
+        "max_features": 96,
+        "pair_visits": 4560,
+        "projection_checks": 0,
+        "rejected_projections": 0,
+        "starts": 4
+      }
+    },
+    {
+      "arm64": {
+        "fit_loss_attempts": 803,
+        "max_features": 768,
+        "pair_visits": 593521,
+        "projection_checks": 8,
+        "rejected_projections": 0,
+        "starts": 12
+      },
+      "id": 106000201,
+      "x86": {
+        "fit_loss_attempts": 811,
+        "max_features": 768,
+        "pair_visits": 593521,
+        "projection_checks": 8,
+        "rejected_projections": 0,
+        "starts": 12
+      }
+    }
+  ],
+  "identity_disposition_differences": {
+    "A": [],
+    "D": [],
+    "R": [],
+    "U": []
+  },
+  "identity_witness_encoding_differences": {
+    "A": [
+      106000083
+    ],
+    "D": [
+      106000083
+    ],
+    "R": [],
+    "U": []
+  },
+  "proposal_admission_status_differences": {
+    "A": [],
+    "D": [],
+    "R": [],
+    "U": []
+  },
+  "proposal_expression_text_differences": {
+    "A": [],
+    "D": [
+      106000083
+    ],
+    "R": [
+      106000083
+    ],
+    "U": [
+      106000083
+    ]
+  },
+  "proposal_order_source_radius_differences": {
+    "A": [],
+    "D": [],
+    "R": [],
+    "U": []
+  },
+  "records": 240,
+  "training_input_hashes_equal": 240
+}

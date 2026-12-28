@@ -1,0 +1,8 @@
+cap=0 attempts=1 proposals=0 evaluations=11 invalidConfig=0
+cap=8 attempts=8 proposals=8 evaluations=99 invalidConfig=0
+cap=9 attempts=8 proposals=8 evaluations=99 invalidConfig=0
+cap=18446744073709551615 attempts=8 proposals=8 evaluations=99 invalidConfig=0
+over-cap configuration accepted
+nodes=31 rows=128 calls=1361 bytes=366896 peak=17977 retained=11904
+nodes=31 rows=4096 calls=37073 bytes=9223472 peak=17977 retained=11904
+nodes=7 rows=128 calls=1293 bytes=89322 peak=5119 retained=2688

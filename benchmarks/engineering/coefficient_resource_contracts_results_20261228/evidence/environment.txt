@@ -1,0 +1,6 @@
+compiler:
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+python:
+Python 3.12.3
+strict flags: -std=c++20 -pthread -O3 -DNDEBUG -ffp-contract=off -fno-fast-math -Wall -Wextra -Wpedantic
+Linux 6.8.12-1021-tegra aarch64

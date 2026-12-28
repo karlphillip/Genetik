@@ -1,0 +1,872 @@
+{
+  "archive_differences": {
+    "106000000": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000001": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000003": [
+      "l2",
+      "relative"
+    ],
+    "106000004": [
+      "relative"
+    ],
+    "106000005": [
+      "l2",
+      "relative"
+    ],
+    "106000006": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000007": [
+      "l2",
+      "relative"
+    ],
+    "106000008": [
+      "l2",
+      "relative"
+    ],
+    "106000009": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000010": [
+      "l2",
+      "relative"
+    ],
+    "106000011": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000013": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000014": [
+      "l2",
+      "relative"
+    ],
+    "106000015": [
+      "l2",
+      "relative"
+    ],
+    "106000016": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000017": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000018": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000019": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000020": [
+      "l2",
+      "relative"
+    ],
+    "106000021": [
+      "l2",
+      "relative"
+    ],
+    "106000022": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000023": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000024": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000025": [
+      "l2",
+      "relative"
+    ],
+    "106000026": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000027": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000028": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000029": [
+      "l2",
+      "relative"
+    ],
+    "106000032": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000035": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000036": [
+      "l2",
+      "relative"
+    ],
+    "106000037": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000038": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000039": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000040": [
+      "l2",
+      "relative"
+    ],
+    "106000041": [
+      "relative"
+    ],
+    "106000042": [
+      "l2",
+      "relative"
+    ],
+    "106000043": [
+      "l2",
+      "relative"
+    ],
+    "106000044": [
+      "l2",
+      "relative"
+    ],
+    "106000045": [
+      "l2",
+      "relative"
+    ],
+    "106000046": [
+      "l2",
+      "relative"
+    ],
+    "106000047": [
+      "relative"
+    ],
+    "106000048": [
+      "l2",
+      "relative"
+    ],
+    "106000049": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000050": [
+      "l2",
+      "relative"
+    ],
+    "106000051": [
+      "l2",
+      "relative"
+    ],
+    "106000052": [
+      "l2",
+      "relative"
+    ],
+    "106000053": [
+      "relative"
+    ],
+    "106000054": [
+      "l2",
+      "relative"
+    ],
+    "106000055": [
+      "l2",
+      "relative"
+    ],
+    "106000056": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000057": [
+      "l2",
+      "relative"
+    ],
+    "106000058": [
+      "l2",
+      "relative"
+    ],
+    "106000059": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000060": [
+      "l2",
+      "relative"
+    ],
+    "106000061": [
+      "l2",
+      "relative"
+    ],
+    "106000062": [
+      "l2",
+      "relative"
+    ],
+    "106000063": [
+      "l2",
+      "relative"
+    ],
+    "106000064": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000065": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000066": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000067": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000068": [
+      "l2",
+      "relative"
+    ],
+    "106000069": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000070": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000071": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000072": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000073": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000074": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000075": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000076": [
+      "l2",
+      "relative"
+    ],
+    "106000077": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000078": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000079": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000080": [
+      "l2",
+      "relative"
+    ],
+    "106000083": [
+      "l2",
+      "relative"
+    ],
+    "106000084": [
+      "l2",
+      "relative"
+    ],
+    "106000086": [
+      "l2",
+      "relative"
+    ],
+    "106000087": [
+      "l2",
+      "relative"
+    ],
+    "106000088": [
+      "l2",
+      "relative"
+    ],
+    "106000090": [
+      "l2",
+      "relative"
+    ],
+    "106000091": [
+      "l2",
+      "relative"
+    ],
+    "106000093": [
+      "l2",
+      "relative"
+    ],
+    "106000094": [
+      "l2",
+      "relative"
+    ],
+    "106000096": [
+      "l2",
+      "relative"
+    ],
+    "106000097": [
+      "l2",
+      "relative"
+    ],
+    "106000098": [
+      "l2",
+      "relative"
+    ],
+    "106000099": [
+      "l2",
+      "relative"
+    ],
+    "106000100": [
+      "l2",
+      "relative"
+    ],
+    "106000101": [
+      "l2",
+      "relative"
+    ],
+    "106000102": [
+      "l2",
+      "relative"
+    ],
+    "106000103": [
+      "l2",
+      "relative"
+    ],
+    "106000104": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000105": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000107": [
+      "l2",
+      "relative"
+    ],
+    "106000108": [
+      "selected_score"
+    ],
+    "106000110": [
+      "relative",
+      "selected_score"
+    ],
+    "106000111": [
+      "l2",
+      "relative"
+    ],
+    "106000112": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000116": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000117": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000118": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000119": [
+      "l2",
+      "relative"
+    ],
+    "106000120": [
+      "relative"
+    ],
+    "106000121": [
+      "relative"
+    ],
+    "106000122": [
+      "relative"
+    ],
+    "106000124": [
+      "l2",
+      "relative"
+    ],
+    "106000125": [
+      "l2",
+      "relative"
+    ],
+    "106000127": [
+      "l2",
+      "relative"
+    ],
+    "106000128": [
+      "relative"
+    ],
+    "106000129": [
+      "l2",
+      "relative"
+    ],
+    "106000130": [
+      "l2",
+      "relative"
+    ],
+    "106000132": [
+      "l2",
+      "relative"
+    ],
+    "106000133": [
+      "l2",
+      "relative"
+    ],
+    "106000134": [
+      "l2",
+      "relative"
+    ],
+    "106000135": [
+      "l2",
+      "relative"
+    ],
+    "106000136": [
+      "l2",
+      "relative"
+    ],
+    "106000137": [
+      "l2",
+      "relative"
+    ],
+    "106000138": [
+      "l2",
+      "relative"
+    ],
+    "106000139": [
+      "l2",
+      "relative"
+    ],
+    "106000140": [
+      "l2",
+      "relative"
+    ],
+    "106000141": [
+      "l2"
+    ],
+    "106000143": [
+      "l2",
+      "relative"
+    ],
+    "106000144": [
+      "selected_score"
+    ],
+    "106000146": [
+      "selected_score"
+    ],
+    "106000147": [
+      "selected_score"
+    ],
+    "106000148": [
+      "selected_score"
+    ],
+    "106000149": [
+      "selected_score"
+    ],
+    "106000150": [
+      "selected_score"
+    ],
+    "106000151": [
+      "selected_score"
+    ],
+    "106000152": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000153": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000154": [
+      "l2",
+      "relative"
+    ],
+    "106000155": [
+      "l2",
+      "relative"
+    ],
+    "106000156": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000157": [
+      "l2",
+      "relative"
+    ],
+    "106000158": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000160": [
+      "l2",
+      "relative"
+    ],
+    "106000161": [
+      "l2",
+      "relative"
+    ],
+    "106000162": [
+      "l2",
+      "relative"
+    ],
+    "106000163": [
+      "l2",
+      "relative"
+    ],
+    "106000164": [
+      "l2",
+      "relative"
+    ],
+    "106000165": [
+      "l2",
+      "relative"
+    ],
+    "106000166": [
+      "l2",
+      "relative"
+    ],
+    "106000167": [
+      "l2",
+      "relative"
+    ],
+    "106000168": [
+      "l2",
+      "relative"
+    ],
+    "106000169": [
+      "l2",
+      "relative"
+    ],
+    "106000170": [
+      "l2",
+      "relative"
+    ],
+    "106000172": [
+      "l2",
+      "relative"
+    ],
+    "106000173": [
+      "l2",
+      "relative"
+    ],
+    "106000174": [
+      "l2",
+      "relative"
+    ],
+    "106000175": [
+      "l2",
+      "relative"
+    ],
+    "106000176": [
+      "l2",
+      "relative"
+    ],
+    "106000177": [
+      "l2",
+      "relative"
+    ],
+    "106000178": [
+      "l2",
+      "relative"
+    ],
+    "106000179": [
+      "l2"
+    ],
+    "106000180": [
+      "l2",
+      "relative"
+    ],
+    "106000181": [
+      "l2",
+      "relative"
+    ],
+    "106000182": [
+      "l2",
+      "relative"
+    ],
+    "106000184": [
+      "selected_score"
+    ],
+    "106000185": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000186": [
+      "selected_score"
+    ],
+    "106000187": [
+      "selected_score"
+    ],
+    "106000188": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000189": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000190": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000191": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000193": [
+      "l2",
+      "relative"
+    ],
+    "106000194": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000195": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000197": [
+      "l2",
+      "relative"
+    ],
+    "106000198": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000199": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000201": [
+      "l2",
+      "relative"
+    ],
+    "106000202": [
+      "l2",
+      "relative"
+    ],
+    "106000203": [
+      "l2",
+      "relative"
+    ],
+    "106000205": [
+      "l2",
+      "relative"
+    ],
+    "106000206": [
+      "l2",
+      "relative"
+    ],
+    "106000207": [
+      "l2",
+      "relative"
+    ],
+    "106000208": [
+      "l2",
+      "relative"
+    ],
+    "106000212": [
+      "l2",
+      "relative"
+    ],
+    "106000214": [
+      "l2",
+      "relative"
+    ],
+    "106000216": [
+      "l2",
+      "relative"
+    ],
+    "106000217": [
+      "l2",
+      "relative"
+    ],
+    "106000219": [
+      "l2",
+      "relative"
+    ],
+    "106000220": [
+      "l2",
+      "relative"
+    ],
+    "106000221": [
+      "l2",
+      "relative"
+    ],
+    "106000222": [
+      "l2",
+      "relative"
+    ],
+    "106000223": [
+      "l2",
+      "relative"
+    ],
+    "106000224": [
+      "selected_score"
+    ],
+    "106000225": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000226": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000227": [
+      "selected_score"
+    ],
+    "106000228": [
+      "selected_score"
+    ],
+    "106000229": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000230": [
+      "selected_score"
+    ],
+    "106000231": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000232": [
+      "l2",
+      "relative"
+    ],
+    "106000233": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000234": [
+      "l2",
+      "relative"
+    ],
+    "106000235": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000238": [
+      "l2",
+      "relative",
+      "selected_score"
+    ],
+    "106000239": [
+      "l2",
+      "relative",
+      "selected_score"
+    ]
+  },
+  "counts": {
+    "disproved": 80,
+    "ids": 240,
+    "proved_restricted_canonical_identity": 126,
+    "refused": 34,
+    "returned": 206,
+    "trials": 590
+  },
+  "max_score_ulp": {
+    "l2": 9,
+    "mse": 0,
+    "relative": 14
+  },
+  "revised_sha256": "83f3c80421579ad1683747c9e9f089d48453beba6a7f22f9e2736deb8a86c2e6",
+  "same_host_mismatches": {},
+  "source_sha256": "941e9cf1a87e20fe362d20b9d1db72887cc4414582130673a9cc23ff0c84fbcc"
+}

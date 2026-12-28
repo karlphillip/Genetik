@@ -1,0 +1,19 @@
+{
+  "archive_differences": {},
+  "counts": {
+    "disproved": 73,
+    "ids": 240,
+    "proved_restricted_canonical_identity": 131,
+    "refused": 36,
+    "returned": 204,
+    "trials": 554
+  },
+  "max_score_ulp": {
+    "l2": 0,
+    "mse": 0,
+    "relative": 0
+  },
+  "revised_sha256": "2bfd60f02fd5e5b73fedc72c98d7a506a6f15bc90877ae0def2ebe15dfe9fa7e",
+  "same_host_mismatches": {},
+  "source_sha256": "b31116ca10c70d93e728ef49c1e93b15c011f9917a180b5c75e45c862c9db406"
+}

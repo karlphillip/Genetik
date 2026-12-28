@@ -1,0 +1,1 @@
+{"stage":"verify","platform":"aarch64","python":"3.12.3","libc":["glibc","2.39"],"process_cpu":8.016424128,"children_cpu":10.894104,"elapsed":18.440861049108207}

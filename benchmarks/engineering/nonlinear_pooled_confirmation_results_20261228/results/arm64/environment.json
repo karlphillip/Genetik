@@ -1,0 +1,21 @@
+{
+  "architecture": "aarch64",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "completed_ids": 240,
+  "cpu": "ARM Cortex-A78AE, 8 cores",
+  "fit_cpu_cap_seconds": 6,
+  "fit_elapsed_cap_seconds": 10,
+  "fit_retries": 0,
+  "flags": "-std=c++20 -pthread -O3 -DNDEBUG -ffp-contract=off -fno-fast-math -Wall -Wextra -Wpedantic",
+  "frozen_training_ledger_sha256": "c8409d613771813b0049b26a9acbf351caa3b672c7ec1beb87153b5e6ceb3f86",
+  "libc": "glibc 2.39",
+  "note": "Only sanitized host properties are recorded; no hostname or local path is included.",
+  "production_reference": "64aa0f9abab7a05c4fbf3ce75a22cfe519258cc8",
+  "python": "3.12.3",
+  "reference_branch": "investigation/nonlinear-pooled-confirmation-20261228",
+  "reference_commit": "d917975eeb82be2e59c161a2e8cc929d34656e98",
+  "schedule_count": 240,
+  "stage_cpu_stop_seconds": 480,
+  "stage_elapsed_timeout_seconds": 600,
+  "strict_fp_binary_sha256": "e53d37f36a295995d63c994604031316c662026b70f18b0070dc63b27db5d4a6"
+}

@@ -1,0 +1,12 @@
+coefficient reconstruction contracts passed
+cap=0 attempts=0 proposals=0 evaluations=0 invalidConfig=0
+cap=8 attempts=8 proposals=8 evaluations=99 invalidConfig=0
+cap=9 attempts=0 proposals=0 evaluations=0 invalidConfig=1
+cap=18446744073709551615 attempts=0 proposals=0 evaluations=0 invalidConfig=1
+budget sweep 2583 work limits, 39 evaluation limits, scratch estimate 1088
+boundary contracts passed
+nodes=31 rows=128 calls=129 bytes=61360 peak=18225 retained=11904 estimatedScratch=7808 retainedNodes=11904 units=114252
+nodes=31 rows=4096 calls=129 bytes=61360 peak=18225 retained=11904 estimatedScratch=7808 retainedNodes=11904 units=2641868
+nodes=7 rows=128 calls=115 bytes=23354 peak=5175 retained=2688 estimatedScratch=2048 retainedNodes=2688 units=26928
+stop in final loss: 1152 rows, incumbent retained
+allocation failure unwound cleanly

@@ -1,0 +1,4 @@
+first {'ids': 240, 'returned': 206, 'trials': 590, 'proved_restricted_canonical_identity': 126, 'refused': 34, 'disproved': 80} same-host mismatches 0 archive differences 0 maximum ULP {'mse': 0, 'l2': 0, 'relative': 0}
+x86_64 {'ids': 240, 'returned': 204, 'trials': 554, 'proved_restricted_canonical_identity': 131, 'refused': 36, 'disproved': 73} same-host mismatches 0 archive differences 0 maximum ULP {'mse': 0, 'l2': 0, 'relative': 0}
+aarch64 {'ids': 240, 'returned': 204, 'trials': 554, 'proved_restricted_canonical_identity': 131, 'refused': 36, 'disproved': 73} same-host mismatches 0 archive differences 188 maximum ULP {'mse': 0, 'l2': 10, 'relative': 12}
+x86_64 CPU 13.359219505 elapsed 12.794482811998023

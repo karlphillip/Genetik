@@ -180,11 +180,11 @@ int main(int argc,char** argv) try {
         auto p=RegressionProblem::create(rows,{31,8,2});
         std::optional<Expression> parsed;
         try { parsed=parseExpression(expr,p->dimensions(),{},p->limits()); }
-        catch(...) { std::cout<<"parse\t0\tinf\tinf\n";return 0; }
+        catch(...) { std::cout<<"parse\t0\tinf\tinf\tinf\n";return 0; }
         const Expression& e=*parsed;
         const auto allowed=grammar().operators;
         for(const auto& n:e.nodes()) if(n.kind()!=ExpressionKind::Variable && n.kind()!=ExpressionKind::Constant &&
-            std::find(allowed.begin(),allowed.end(),n.kind())==allowed.end()) {std::cout<<"grammar\t0\tinf\tinf\n";return 0;}
+            std::find(allowed.begin(),allowed.end(),n.kind())==allowed.end()) {std::cout<<"grammar\t0\tinf\tinf\tinf\n";return 0;}
         double residual=0,target=0; bool finite=true;
         for(const auto& r:rows) { auto v=e.evaluate(r.inputs);if(!v.valid()||!std::isfinite(v.value())){finite=false;break;}residual=std::hypot(residual,v.value()-r.target);target=std::hypot(target,r.target); }
         const bool probes=finite && finiteProbes(p,e);

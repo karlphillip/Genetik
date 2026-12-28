@@ -34,16 +34,19 @@ def rows_for(case_id):
 
 def score(expr, rows, case_id):
     p,cpu,wall=call([BIN,'score','-',expr],rows)
-    if p.returncode: raise RuntimeError(f'eval {case_id}: {p.stderr}')
+    if p.returncode: return dict(status='score_error',probes=False,mse=None,relative=None,l2=None,cpu=cpu,wall=wall,error=p.stderr)
     fields=p.stdout.strip().split('\t')
+    if len(fields)!=5: return dict(status='score_protocol_error',probes=False,mse=None,relative=None,l2=None,cpu=cpu,wall=wall,output=p.stdout)
     number=lambda s: (lambda x: x if math.isfinite(x) else None)(float(s))
     return dict(status=fields[0],probes=fields[1]=='1',mse=number(fields[2]),
                 relative=number(fields[3]),l2=number(fields[4]),cpu=cpu,wall=wall)
 
 def main():
     results=[]
+    start_id=int(os.environ.get('START_ID','0'))
+    if not 0<=start_id<240: raise ValueError('START_ID out of range')
     with (OUT/'training_decisions.jsonl').open('x') as out:
-      for case_id in range(240):
+      for case_id in range(start_id,240):
         rows=rows_for(case_id)
         p,solver_cpu,solver_wall=call([BIN,'solve','-', '-'],rows,True)
         if p.returncode not in (0,):
@@ -52,10 +55,10 @@ def main():
             result={'id':case_id,'status':status,'exit':p.returncode,'stderr':p.stderr,
                     'solver_cpu':solver_cpu,'solver_wall':solver_wall,'arms':{}}
             results.append(result); out.write(json.dumps(result,sort_keys=True,allow_nan=False)+'\n');out.flush();continue
-        fields=p.stdout.rstrip('\n').split('\t',6)
-        if len(fields)!=7: raise RuntimeError(f'malformed solver output ID={case_id}: {p.stdout!r}')
-        status=fields[0]; work=dict(zip(('pair_visits','starts','fit_loss_attempts','projection_checks','rejected_projections','max_features'),map(int,fields[1:6])))
-        original=fields[6]
+        fields=p.stdout.rstrip('\n').split('\t',7)
+        if len(fields)!=8: raise RuntimeError(f'malformed solver output ID={case_id}: {p.stdout!r}')
+        status=fields[0]; work=dict(zip(('pair_visits','starts','fit_loss_attempts','projection_checks','rejected_projections','max_features'),map(int,fields[1:7])))
+        original=fields[7]
         arms={}
         if status=='accepted' and original:
             original_score=score(original,rows,case_id)
@@ -64,7 +67,12 @@ def main():
                        'policy_eval_cpu':0.0,'standalone_cpu':solver_cpu+original_score['cpu']}
             for arm,policy in [('Z','offset'),('R','simple'),('D','decimal')]:
                 candidates=[]
-                for radius,text in proposals(original,policy):
+                proposal_error=None
+                try:
+                    proposed=list(proposals(original,policy))
+                except (ValueError, SyntaxError, RecursionError) as e:
+                    proposed=[]; proposal_error=str(e)
+                for radius,text in proposed:
                     sc=score(text,rows,case_id)
                     candidates.append({'radius':radius,'expression':text,**sc})
                 best_expr=original; best_score=original_score; admitted=0
@@ -75,6 +83,7 @@ def main():
                             best_expr=c['expression']; best_score=c
                 arms[arm]={'selected':best_expr,'changed':best_expr!=original,'admitted':admitted,
                            'attempted':len(candidates),'candidates':candidates,'selected_score':best_score,
+                           'proposal_error':proposal_error,
                            'policy_eval_cpu':sum(c['cpu'] for c in candidates),
                            'standalone_cpu':solver_cpu+original_score['cpu']+sum(c['cpu'] for c in candidates)}
             shared_score={'mse':original_score['mse'],'relative':original_score['relative'],

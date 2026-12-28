@@ -1,0 +1,51 @@
+{
+  "ac_only_matches": {
+    "D": 40,
+    "R": 70,
+    "U": 109
+  },
+  "additional_sine_sign_matches": {
+    "D": 5,
+    "R": 12,
+    "U": 17
+  },
+  "decision": "pass",
+  "fits": 240,
+  "gates": {
+    "A": true,
+    "D": true,
+    "R": true,
+    "lost_1e12": true,
+    "lost_1e24": true,
+    "near_grid": true,
+    "new_invalid": true,
+    "overhead": true,
+    "preserve_identities": true
+  },
+  "max_fit_cpu": 0.2580170000000006,
+  "needs_other_algebra": [],
+  "score": {
+    "children_cpu": 5.585698,
+    "elapsed": 7.840440093001234,
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "platform": "x86_64",
+    "process_cpu": 2.577702554,
+    "python": "3.12.16",
+    "stage": "score"
+  },
+  "train": {
+    "children_cpu": 31.533806,
+    "elapsed": 34.663429812000686,
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "platform": "x86_64",
+    "process_cpu": 2.603464289,
+    "python": "3.12.16",
+    "stage": "train"
+  }
+}

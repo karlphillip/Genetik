@@ -1,0 +1,51 @@
+{
+  "children_cpu_sum": 42.632874,
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "elapsed_sum": 50.12086829599866,
+  "flags": "-std=c++20 -pthread -O3 -DNDEBUG -ffp-contract=off -fno-fast-math -Wall -Wextra -Wpedantic",
+  "freeze": {
+    "binary": "86ec671fa43080dfab1a131f1bffab556e07ba423e31a3b0b0db02d64aa49f90",
+    "count": 240,
+    "training": "6097983dff3c315e8cf428f1d4552c99bdf37c6f20424a6dbcdf437ea74c6889"
+  },
+  "harness": "3e6a9715aa97e188b5412946f1f627a9c25e6fed",
+  "machine": "x86_64 AMD EPYC 9V74",
+  "process_cpu_sum": 7.571920028,
+  "production": "64aa0f9abab7a05c4fbf3ce75a22cfe519258cc8",
+  "score": {
+    "children_cpu": 5.585698,
+    "elapsed": 7.840440093001234,
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "platform": "x86_64",
+    "process_cpu": 2.577702554,
+    "python": "3.12.16",
+    "stage": "score"
+  },
+  "train": {
+    "children_cpu": 31.533806,
+    "elapsed": 34.663429812000686,
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "platform": "x86_64",
+    "process_cpu": 2.603464289,
+    "python": "3.12.16",
+    "stage": "train"
+  },
+  "verify": {
+    "children_cpu": 5.51337,
+    "elapsed": 7.616998390996741,
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "platform": "x86_64",
+    "process_cpu": 2.390753185,
+    "python": "3.12.16",
+    "stage": "verify"
+  }
+}

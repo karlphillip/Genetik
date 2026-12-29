@@ -1,0 +1,14 @@
+{
+  "C_F_agree": 20,
+  "proof_C": 9,
+  "proof_F": 11,
+  "proof_T": 0,
+  "proof_any": 13,
+  "proof_random_expectation": "227/60",
+  "return_C": 21,
+  "return_F": 26,
+  "return_T": 0,
+  "return_any": 30,
+  "return_random_expectation": "347/30",
+  "trigger": 41
+}

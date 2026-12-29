@@ -1,0 +1,8629 @@
+{
+  "calls": 1774,
+  "drift": [],
+  "fresh_discordances": {
+    "J": {
+      "proof": {
+        "losses": [],
+        "wins": [
+          137900121,
+          137900114,
+          137900189,
+          137900182,
+          137900194,
+          137900157
+        ]
+      },
+      "returned": {
+        "losses": [],
+        "wins": [
+          137900121,
+          137900114,
+          137900189,
+          137900135,
+          137900007,
+          137900182,
+          137900194,
+          137900157,
+          137900127
+        ]
+      },
+      "strict": {
+        "losses": [],
+        "wins": [
+          137900121,
+          137900114,
+          137900189,
+          137900135,
+          137900007,
+          137900182,
+          137900194,
+          137900157,
+          137900127
+        ]
+      }
+    },
+    "R": {
+      "proof": {
+        "losses": [
+          137900037,
+          137900010,
+          137900034
+        ],
+        "wins": [
+          137900005,
+          137900102,
+          137900192,
+          137900036,
+          137900205,
+          137900040,
+          137900126,
+          137900105,
+          137900169,
+          137900176,
+          137900006,
+          137900121,
+          137900210,
+          137900164,
+          137900162,
+          137900114,
+          137900173,
+          137900100,
+          137900189,
+          137900038,
+          137900029,
+          137900132,
+          137900154,
+          137900165,
+          137900122,
+          137900190,
+          137900182,
+          137900194,
+          137900137,
+          137900033,
+          137900110,
+          137900014,
+          137900157,
+          137900152,
+          137900113,
+          137900160,
+          137900032,
+          137900184,
+          137900106,
+          137900128,
+          137900129,
+          137900153,
+          137900030,
+          137900136,
+          137900012
+        ]
+      },
+      "returned": {
+        "losses": [
+          137900037,
+          137900010,
+          137900034
+        ],
+        "wins": [
+          137900005,
+          137900102,
+          137900192,
+          137900036,
+          137900205,
+          137900040,
+          137900126,
+          137900105,
+          137900015,
+          137900169,
+          137900176,
+          137900006,
+          137900121,
+          137900210,
+          137900164,
+          137900162,
+          137900114,
+          137900173,
+          137900100,
+          137900189,
+          137900038,
+          137900029,
+          137900132,
+          137900154,
+          137900119,
+          137900165,
+          137900135,
+          137900122,
+          137900190,
+          137900007,
+          137900182,
+          137900194,
+          137900137,
+          137900033,
+          137900110,
+          137900014,
+          137900157,
+          137900003,
+          137900152,
+          137900113,
+          137900160,
+          137900179,
+          137900139,
+          137900171,
+          137900103,
+          137900032,
+          137900184,
+          137900115,
+          137900127,
+          137900106,
+          137900128,
+          137900129,
+          137900153,
+          137900030,
+          137900136,
+          137900012
+        ]
+      },
+      "strict": {
+        "losses": [
+          137900037,
+          137900010,
+          137900034
+        ],
+        "wins": [
+          137900005,
+          137900102,
+          137900192,
+          137900036,
+          137900205,
+          137900040,
+          137900126,
+          137900105,
+          137900169,
+          137900176,
+          137900006,
+          137900121,
+          137900210,
+          137900164,
+          137900162,
+          137900114,
+          137900173,
+          137900100,
+          137900189,
+          137900038,
+          137900029,
+          137900132,
+          137900154,
+          137900119,
+          137900165,
+          137900135,
+          137900122,
+          137900190,
+          137900007,
+          137900182,
+          137900194,
+          137900137,
+          137900033,
+          137900110,
+          137900014,
+          137900157,
+          137900003,
+          137900152,
+          137900113,
+          137900160,
+          137900179,
+          137900139,
+          137900171,
+          137900103,
+          137900032,
+          137900184,
+          137900127,
+          137900106,
+          137900128,
+          137900129,
+          137900153,
+          137900030,
+          137900136,
+          137900012
+        ]
+      }
+    },
+    "T": {
+      "proof": {
+        "losses": [],
+        "wins": [
+          137900005,
+          137900102,
+          137900116,
+          137900192,
+          137900036,
+          137900205,
+          137900040,
+          137900126,
+          137900105,
+          137900169,
+          137900156,
+          137900176,
+          137900134,
+          137900006,
+          137900121,
+          137900210,
+          137900133,
+          137900164,
+          137900162,
+          137900114,
+          137900042,
+          137900173,
+          137900100,
+          137900170,
+          137900189,
+          137900209,
+          137900041,
+          137900038,
+          137900029,
+          137900132,
+          137900154,
+          137900165,
+          137900122,
+          137900124,
+          137900190,
+          137900182,
+          137900194,
+          137900137,
+          137900033,
+          137900110,
+          137900014,
+          137900157,
+          137900148,
+          137900152,
+          137900113,
+          137900160,
+          137900032,
+          137900184,
+          137900140,
+          137900106,
+          137900128,
+          137900024,
+          137900129,
+          137900153,
+          137900030,
+          137900136,
+          137900177,
+          137900012
+        ]
+      },
+      "returned": {
+        "losses": [],
+        "wins": [
+          137900005,
+          137900102,
+          137900116,
+          137900192,
+          137900036,
+          137900205,
+          137900183,
+          137900040,
+          137900126,
+          137900105,
+          137900015,
+          137900027,
+          137900169,
+          137900156,
+          137900176,
+          137900134,
+          137900006,
+          137900121,
+          137900210,
+          137900133,
+          137900164,
+          137900162,
+          137900114,
+          137900042,
+          137900173,
+          137900100,
+          137900170,
+          137900144,
+          137900189,
+          137900209,
+          137900195,
+          137900041,
+          137900038,
+          137900029,
+          137900132,
+          137900154,
+          137900119,
+          137900165,
+          137900135,
+          137900122,
+          137900124,
+          137900190,
+          137900007,
+          137900182,
+          137900194,
+          137900137,
+          137900033,
+          137900110,
+          137900014,
+          137900157,
+          137900159,
+          137900003,
+          137900148,
+          137900152,
+          137900113,
+          137900160,
+          137900179,
+          137900139,
+          137900171,
+          137900103,
+          137900163,
+          137900032,
+          137900184,
+          137900115,
+          137900127,
+          137900140,
+          137900106,
+          137900128,
+          137900024,
+          137900129,
+          137900153,
+          137900030,
+          137900136,
+          137900177,
+          137900012
+        ]
+      },
+      "strict": {
+        "losses": [],
+        "wins": [
+          137900005,
+          137900102,
+          137900116,
+          137900192,
+          137900036,
+          137900205,
+          137900183,
+          137900040,
+          137900126,
+          137900105,
+          137900027,
+          137900169,
+          137900156,
+          137900176,
+          137900134,
+          137900006,
+          137900121,
+          137900210,
+          137900133,
+          137900164,
+          137900162,
+          137900114,
+          137900042,
+          137900173,
+          137900100,
+          137900170,
+          137900144,
+          137900189,
+          137900209,
+          137900195,
+          137900041,
+          137900038,
+          137900029,
+          137900132,
+          137900154,
+          137900119,
+          137900165,
+          137900135,
+          137900122,
+          137900124,
+          137900190,
+          137900007,
+          137900182,
+          137900194,
+          137900137,
+          137900033,
+          137900110,
+          137900014,
+          137900157,
+          137900159,
+          137900003,
+          137900148,
+          137900152,
+          137900113,
+          137900160,
+          137900179,
+          137900139,
+          137900171,
+          137900103,
+          137900163,
+          137900032,
+          137900184,
+          137900127,
+          137900140,
+          137900106,
+          137900128,
+          137900024,
+          137900129,
+          137900153,
+          137900030,
+          137900136,
+          137900177,
+          137900012
+        ]
+      }
+    }
+  },
+  "gates": {
+    "accuracy": true,
+    "archive": true,
+    "complete": true,
+    "controls": true,
+    "cost": true,
+    "legacy": true,
+    "limits": true,
+    "preservation": true,
+    "valid": true
+  },
+  "groups": {
+    "archive": {
+      "B": {
+        "attempts": 0,
+        "cpu": 48.84675600000007,
+        "excess": 0,
+        "invalid": 0,
+        "max": 0,
+        "over": 0,
+        "partial": 0,
+        "proof": 0,
+        "retries": 0,
+        "returned": 0,
+        "strict": 0,
+        "used": 0
+      },
+      "N": {
+        "attempts": 139391,
+        "cpu": 80.01163,
+        "excess": 1434,
+        "invalid": 0,
+        "max": 1152,
+        "over": 18,
+        "partial": 0,
+        "proof": 98,
+        "retries": 100,
+        "returned": 135,
+        "strict": 135,
+        "used": 6051
+      }
+    },
+    "fresh": {
+      "B": {
+        "attempts": 0,
+        "cpu": 67.00528599999971,
+        "excess": 0,
+        "invalid": 0,
+        "max": 0,
+        "over": 0,
+        "partial": 0,
+        "proof": 0,
+        "retries": 0,
+        "returned": 0,
+        "strict": 0,
+        "used": 0
+      },
+      "J": {
+        "attempts": 188200,
+        "cpu": 110.02731299999965,
+        "excess": 0,
+        "invalid": 0,
+        "max": 1024,
+        "over": 0,
+        "partial": 38,
+        "proof": 138,
+        "retries": 130,
+        "returned": 186,
+        "strict": 184,
+        "used": 5679
+      },
+      "N": {
+        "attempts": 189644,
+        "cpu": 109.65491399999986,
+        "excess": 1444,
+        "invalid": 0,
+        "max": 1141,
+        "over": 25,
+        "partial": 0,
+        "proof": 144,
+        "retries": 132,
+        "returned": 195,
+        "strict": 193,
+        "used": 7123
+      },
+      "R": {
+        "attempts": 190696,
+        "cpu": 110.46168299999995,
+        "excess": 1520,
+        "invalid": 0,
+        "max": 1150,
+        "over": 27,
+        "partial": 0,
+        "proof": 102,
+        "retries": 132,
+        "returned": 142,
+        "strict": 142,
+        "used": 8175
+      },
+      "T": {
+        "attempts": 182521,
+        "cpu": 108.72976499999972,
+        "excess": 0,
+        "invalid": 0,
+        "max": 1024,
+        "over": 0,
+        "partial": 0,
+        "proof": 86,
+        "retries": 0,
+        "returned": 120,
+        "strict": 120,
+        "used": 0
+      }
+    },
+    "legacy": {
+      "B": {
+        "attempts": 0,
+        "cpu": 0.9697449999999996,
+        "excess": 0,
+        "invalid": 0,
+        "max": 0,
+        "over": 0,
+        "partial": 0,
+        "proof": 0,
+        "retries": 0,
+        "returned": 0,
+        "strict": 0,
+        "used": 0
+      },
+      "J": {
+        "attempts": 3946,
+        "cpu": 1.800287,
+        "excess": 0,
+        "invalid": 0,
+        "max": 1024,
+        "over": 0,
+        "partial": 3,
+        "proof": 3,
+        "retries": 3,
+        "returned": 3,
+        "strict": 3,
+        "used": 153
+      },
+      "N": {
+        "attempts": 3967,
+        "cpu": 1.8026959999999996,
+        "excess": 21,
+        "invalid": 0,
+        "max": 1045,
+        "over": 1,
+        "partial": 0,
+        "proof": 3,
+        "retries": 4,
+        "returned": 3,
+        "strict": 3,
+        "used": 174
+      },
+      "R": {
+        "attempts": 4039,
+        "cpu": 1.8424899999999997,
+        "excess": 76,
+        "invalid": 0,
+        "max": 1089,
+        "over": 2,
+        "partial": 0,
+        "proof": 0,
+        "retries": 4,
+        "returned": 0,
+        "strict": 0,
+        "used": 246
+      },
+      "T": {
+        "attempts": 3793,
+        "cpu": 1.8382779999999994,
+        "excess": 0,
+        "invalid": 0,
+        "max": 1024,
+        "over": 0,
+        "partial": 0,
+        "proof": 0,
+        "retries": 0,
+        "returned": 0,
+        "strict": 0,
+        "used": 0
+      }
+    },
+    "regression": {
+      "B": {
+        "attempts": 0,
+        "cpu": 3.7577060000000007,
+        "excess": 0,
+        "invalid": 0,
+        "max": 0,
+        "over": 0,
+        "partial": 0,
+        "proof": 0,
+        "retries": 0,
+        "returned": 0,
+        "strict": 0,
+        "used": 0
+      },
+      "N": {
+        "attempts": 13936,
+        "cpu": 6.677771,
+        "excess": 938,
+        "invalid": 0,
+        "max": 1151,
+        "over": 12,
+        "partial": 0,
+        "proof": 13,
+        "retries": 12,
+        "returned": 13,
+        "strict": 13,
+        "used": 1246
+      }
+    },
+    "stress": {
+      "B": {
+        "attempts": 0,
+        "cpu": 8.379573999999991,
+        "excess": 0,
+        "invalid": 0,
+        "max": 0,
+        "over": 0,
+        "partial": 0,
+        "proof": 0,
+        "retries": 0,
+        "returned": 0,
+        "strict": 0,
+        "used": 0
+      },
+      "N": {
+        "attempts": 24105,
+        "cpu": 13.752253999999994,
+        "excess": 124,
+        "invalid": 0,
+        "max": 1112,
+        "over": 3,
+        "partial": 0,
+        "proof": 15,
+        "retries": 15,
+        "returned": 15,
+        "strict": 15,
+        "used": 1206
+      }
+    }
+  },
+  "live_retries": {
+    "131900332": {
+      "J": {
+        "attempts": 936,
+        "candidates": 5,
+        "cap": 105,
+        "excess": 0,
+        "headroom": 105,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "N": {
+        "attempts": 936,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 105,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "R": {
+        "attempts": 937,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 105,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 18
+      },
+      "T": {
+        "attempts": 919,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 105,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "131900430": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 4,
+        "cap": 117,
+        "excess": 0,
+        "headroom": 117,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 117
+      },
+      "N": {
+        "attempts": 1024,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 117,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 117
+      },
+      "R": {
+        "attempts": 1035,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 11,
+        "headroom": 117,
+        "ordinary": false,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "T": {
+        "attempts": 907,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 117,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "131900440": {
+      "J": {
+        "attempts": 962,
+        "candidates": 4,
+        "cap": 81,
+        "excess": 0,
+        "headroom": 81,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 962,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 81,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 978,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 81,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 35
+      },
+      "T": {
+        "attempts": 943,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 81,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "131901113": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 0,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      },
+      "N": {
+        "attempts": 1045,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 21,
+        "headroom": 0,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 21
+      },
+      "R": {
+        "attempts": 1089,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 65,
+        "headroom": 0,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 65
+      },
+      "T": {
+        "attempts": 1024,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 0,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "134900101": {
+      "N": {
+        "attempts": 1098,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 74,
+        "headroom": 28,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 102
+      }
+    },
+    "134900110": {
+      "N": {
+        "attempts": 1151,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 127,
+        "headroom": 0,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 127
+      }
+    },
+    "134900114": {
+      "N": {
+        "attempts": 1105,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 81,
+        "headroom": 26,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 107
+      }
+    },
+    "134900121": {
+      "N": {
+        "attempts": 1139,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 115,
+        "headroom": 7,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 122
+      }
+    },
+    "134900124": {
+      "N": {
+        "attempts": 1105,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 81,
+        "headroom": 21,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 102
+      }
+    },
+    "134900125": {
+      "N": {
+        "attempts": 1043,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 19,
+        "headroom": 0,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "134900133": {
+      "N": {
+        "attempts": 1105,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 81,
+        "headroom": 36,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 117
+      }
+    },
+    "134900137": {
+      "N": {
+        "attempts": 1074,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 50,
+        "headroom": 57,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 107
+      }
+    },
+    "134900138": {
+      "N": {
+        "attempts": 1085,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 61,
+        "headroom": 41,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 102
+      }
+    },
+    "134900141": {
+      "N": {
+        "attempts": 1109,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 85,
+        "headroom": 22,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 107
+      }
+    },
+    "134900144": {
+      "N": {
+        "attempts": 1108,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 84,
+        "headroom": 23,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 107
+      }
+    },
+    "134900158": {
+      "N": {
+        "attempts": 1104,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 80,
+        "headroom": 47,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 127
+      }
+    },
+    "135900000": {
+      "N": {
+        "attempts": 706,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 341,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 23
+      }
+    },
+    "135900001": {
+      "N": {
+        "attempts": 672,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 367,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "135900004": {
+      "N": {
+        "attempts": 811,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 320,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 107
+      }
+    },
+    "135900005": {
+      "N": {
+        "attempts": 735,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 308,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "135900006": {
+      "N": {
+        "attempts": 794,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 270,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 40
+      }
+    },
+    "135900007": {
+      "N": {
+        "attempts": 738,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 301,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "135900009": {
+      "N": {
+        "attempts": 650,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 391,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 17
+      }
+    },
+    "135900010": {
+      "N": {
+        "attempts": 897,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 233,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 106
+      }
+    },
+    "135900011": {
+      "N": {
+        "attempts": 726,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 313,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "135900013": {
+      "N": {
+        "attempts": 717,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 322,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "135900014": {
+      "N": {
+        "attempts": 914,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 238,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      }
+    },
+    "135900015": {
+      "N": {
+        "attempts": 835,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 210,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 21
+      }
+    },
+    "135900016": {
+      "N": {
+        "attempts": 772,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 291,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 39
+      }
+    },
+    "135900018": {
+      "N": {
+        "attempts": 720,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 319,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "135900020": {
+      "N": {
+        "attempts": 860,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 213,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 49
+      }
+    },
+    "135900022": {
+      "N": {
+        "attempts": 990,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 139,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 105
+      }
+    },
+    "135900024": {
+      "N": {
+        "attempts": 807,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 324,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 107
+      }
+    },
+    "135900025": {
+      "N": {
+        "attempts": 850,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 216,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 42
+      }
+    },
+    "135900026": {
+      "N": {
+        "attempts": 693,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 348,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 17
+      }
+    },
+    "135900027": {
+      "N": {
+        "attempts": 709,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 330,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "135900028": {
+      "N": {
+        "attempts": 917,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 126,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "135900029": {
+      "N": {
+        "attempts": 733,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 315,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 24
+      }
+    },
+    "135900030": {
+      "N": {
+        "attempts": 966,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 186,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      }
+    },
+    "135900032": {
+      "N": {
+        "attempts": 664,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 375,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "135900035": {
+      "N": {
+        "attempts": 603,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 438,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 17
+      }
+    },
+    "135900037": {
+      "N": {
+        "attempts": 710,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 329,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "135900040": {
+      "N": {
+        "attempts": 915,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 130,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 21
+      }
+    },
+    "135900042": {
+      "N": {
+        "attempts": 980,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 138,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 94
+      }
+    },
+    "135900043": {
+      "N": {
+        "attempts": 1044,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 20,
+        "headroom": 107,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 127
+      }
+    },
+    "135900044": {
+      "N": {
+        "attempts": 846,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 197,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "135900101": {
+      "N": {
+        "attempts": 789,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 250,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "135900102": {
+      "N": {
+        "attempts": 885,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 158,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "135900103": {
+      "N": {
+        "attempts": 839,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 200,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "135900104": {
+      "N": {
+        "attempts": 908,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 131,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "135900105": {
+      "N": {
+        "attempts": 779,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 264,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "135900106": {
+      "N": {
+        "attempts": 782,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 257,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "135900108": {
+      "N": {
+        "attempts": 830,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 213,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "135900109": {
+      "N": {
+        "attempts": 734,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 305,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "135900110": {
+      "N": {
+        "attempts": 798,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 241,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "135900111": {
+      "N": {
+        "attempts": 719,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 322,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 17
+      }
+    },
+    "135900113": {
+      "N": {
+        "attempts": 1115,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 91,
+        "headroom": 21,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 112
+      }
+    },
+    "135900114": {
+      "N": {
+        "attempts": 938,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 105,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "135900115": {
+      "N": {
+        "attempts": 1025,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 1,
+        "headroom": 101,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 102
+      }
+    },
+    "135900116": {
+      "N": {
+        "attempts": 845,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 194,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "135900120": {
+      "N": {
+        "attempts": 783,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 256,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "135900121": {
+      "N": {
+        "attempts": 882,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 176,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 34
+      }
+    },
+    "135900122": {
+      "N": {
+        "attempts": 725,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 314,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "135900123": {
+      "N": {
+        "attempts": 1143,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 119,
+        "headroom": 6,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 125
+      }
+    },
+    "135900125": {
+      "N": {
+        "attempts": 1131,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 107,
+        "headroom": 10,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 117
+      }
+    },
+    "135900126": {
+      "N": {
+        "attempts": 1104,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 80,
+        "headroom": 22,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 102
+      }
+    },
+    "135900127": {
+      "N": {
+        "attempts": 946,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 99,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 21
+      }
+    },
+    "135900129": {
+      "N": {
+        "attempts": 1139,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 115,
+        "headroom": 12,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 127
+      }
+    },
+    "135900130": {
+      "N": {
+        "attempts": 814,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 225,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "135900131": {
+      "N": {
+        "attempts": 714,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 325,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "135900134": {
+      "N": {
+        "attempts": 1099,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 75,
+        "headroom": 22,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 97
+      }
+    },
+    "135900135": {
+      "N": {
+        "attempts": 858,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 185,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "135900136": {
+      "N": {
+        "attempts": 913,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 130,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "135900137": {
+      "N": {
+        "attempts": 1051,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 27,
+        "headroom": 85,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 112
+      }
+    },
+    "135900138": {
+      "N": {
+        "attempts": 1011,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 32,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "135900140": {
+      "N": {
+        "attempts": 654,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 385,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "135900141": {
+      "N": {
+        "attempts": 861,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 243,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 80
+      }
+    },
+    "135900142": {
+      "N": {
+        "attempts": 911,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 132,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "135900144": {
+      "N": {
+        "attempts": 1152,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 128,
+        "headroom": 0,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      }
+    },
+    "135900145": {
+      "N": {
+        "attempts": 929,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 114,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "135900147": {
+      "N": {
+        "attempts": 1141,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 117,
+        "headroom": 5,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 122
+      }
+    },
+    "135900209": {
+      "N": {
+        "attempts": 986,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 110,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 72
+      }
+    },
+    "135900213": {
+      "N": {
+        "attempts": 883,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 160,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "135900300": {
+      "N": {
+        "attempts": 829,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 301,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 106
+      }
+    },
+    "135900301": {
+      "N": {
+        "attempts": 767,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 385,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      }
+    },
+    "135900304": {
+      "N": {
+        "attempts": 808,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 263,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 47
+      }
+    },
+    "135900305": {
+      "N": {
+        "attempts": 831,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 214,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 21
+      }
+    },
+    "135900306": {
+      "N": {
+        "attempts": 915,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 182,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 73
+      }
+    },
+    "135900307": {
+      "N": {
+        "attempts": 1031,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 7,
+        "headroom": 121,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      }
+    },
+    "135900310": {
+      "N": {
+        "attempts": 902,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 250,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      }
+    },
+    "135900311": {
+      "N": {
+        "attempts": 813,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 271,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 60
+      }
+    },
+    "135900312": {
+      "N": {
+        "attempts": 915,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 225,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 116
+      }
+    },
+    "135900400": {
+      "N": {
+        "attempts": 714,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 335,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 25
+      }
+    },
+    "135900401": {
+      "N": {
+        "attempts": 727,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 383,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 86
+      }
+    },
+    "135900402": {
+      "N": {
+        "attempts": 893,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 259,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      }
+    },
+    "135900403": {
+      "N": {
+        "attempts": 764,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 335,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 75
+      }
+    },
+    "135900404": {
+      "N": {
+        "attempts": 824,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 254,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 54
+      }
+    },
+    "135900405": {
+      "N": {
+        "attempts": 716,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 348,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 40
+      }
+    },
+    "135900407": {
+      "N": {
+        "attempts": 684,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 367,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 27
+      }
+    },
+    "135900408": {
+      "N": {
+        "attempts": 758,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 312,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 46
+      }
+    },
+    "135900409": {
+      "N": {
+        "attempts": 674,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 408,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 58
+      }
+    },
+    "135900411": {
+      "N": {
+        "attempts": 552,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 543,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 71
+      }
+    },
+    "135900414": {
+      "N": {
+        "attempts": 719,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 392,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 87
+      }
+    },
+    "135900415": {
+      "N": {
+        "attempts": 789,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 268,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 33
+      }
+    },
+    "135900501": {
+      "N": {
+        "attempts": 1152,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 128,
+        "headroom": 0,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      }
+    },
+    "135900502": {
+      "N": {
+        "attempts": 977,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 156,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 109
+      }
+    },
+    "135900505": {
+      "N": {
+        "attempts": 1015,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 137,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      }
+    },
+    "135900506": {
+      "N": {
+        "attempts": 1104,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 80,
+        "headroom": 48,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      }
+    },
+    "135900508": {
+      "N": {
+        "attempts": 1112,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 88,
+        "headroom": 40,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      }
+    },
+    "135900509": {
+      "N": {
+        "attempts": 967,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 185,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      }
+    },
+    "135900510": {
+      "N": {
+        "attempts": 1082,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 58,
+        "headroom": 70,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      }
+    },
+    "135900512": {
+      "N": {
+        "attempts": 1121,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 97,
+        "headroom": 31,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      }
+    },
+    "135900513": {
+      "N": {
+        "attempts": 1120,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 96,
+        "headroom": 32,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      }
+    },
+    "135900514": {
+      "N": {
+        "attempts": 869,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 232,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 77
+      }
+    },
+    "135900708": {
+      "N": {
+        "attempts": 706,
+        "candidates": 1,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 446,
+        "ordinary": false,
+        "source": 6,
+        "stop": "evaluation_limit",
+        "used": 128
+      }
+    },
+    "135900712": {
+      "N": {
+        "attempts": 958,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 115,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 49
+      }
+    },
+    "136900082": {
+      "N": {
+        "attempts": 1020,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 112,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 108
+      }
+    },
+    "136900129": {
+      "N": {
+        "attempts": 1112,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 88,
+        "headroom": 0,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 88
+      }
+    },
+    "136900212": {
+      "N": {
+        "attempts": 994,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 114,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 84
+      }
+    },
+    "136900225": {
+      "N": {
+        "attempts": 787,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 365,
+        "ordinary": false,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 128
+      }
+    },
+    "136900303": {
+      "N": {
+        "attempts": 701,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 410,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 87
+      }
+    },
+    "136900425": {
+      "N": {
+        "attempts": 889,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 202,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 67
+      }
+    },
+    "136900486": {
+      "N": {
+        "attempts": 983,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 114,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 73
+      }
+    },
+    "136900498": {
+      "N": {
+        "attempts": 1035,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 11,
+        "headroom": 0,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 11
+      }
+    },
+    "136900501": {
+      "N": {
+        "attempts": 716,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 336,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 28
+      }
+    },
+    "136900533": {
+      "N": {
+        "attempts": 816,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 299,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 91
+      }
+    },
+    "136900619": {
+      "N": {
+        "attempts": 1049,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 25,
+        "headroom": 103,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      }
+    },
+    "136900729": {
+      "N": {
+        "attempts": 868,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 240,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 84
+      }
+    },
+    "136900778": {
+      "N": {
+        "attempts": 903,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 204,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 83
+      }
+    },
+    "136900886": {
+      "N": {
+        "attempts": 793,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 288,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 57
+      }
+    },
+    "136900964": {
+      "N": {
+        "attempts": 871,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 242,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 89
+      }
+    },
+    "137900003": {
+      "J": {
+        "attempts": 742,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 299,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "N": {
+        "attempts": 742,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 299,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "R": {
+        "attempts": 747,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 299,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 22
+      },
+      "T": {
+        "attempts": 725,
+        "candidates": 2,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 299,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900005": {
+      "J": {
+        "attempts": 763,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 276,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "N": {
+        "attempts": 763,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 276,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "R": {
+        "attempts": 768,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 276,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 20
+      },
+      "T": {
+        "attempts": 748,
+        "candidates": 2,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 276,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900006": {
+      "J": {
+        "attempts": 767,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 289,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 32
+      },
+      "N": {
+        "attempts": 767,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 289,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 32
+      },
+      "R": {
+        "attempts": 783,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 289,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 48
+      },
+      "T": {
+        "attempts": 735,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 289,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900007": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 4,
+        "cap": 109,
+        "excess": 0,
+        "headroom": 109,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 109
+      },
+      "N": {
+        "attempts": 1042,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 18,
+        "headroom": 109,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 127
+      },
+      "R": {
+        "attempts": 1043,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 19,
+        "headroom": 109,
+        "ordinary": false,
+        "source": 5,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "T": {
+        "attempts": 915,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 109,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900010": {
+      "J": {
+        "attempts": 918,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 178,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 72
+      },
+      "N": {
+        "attempts": 918,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 178,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 72
+      },
+      "R": {
+        "attempts": 865,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 178,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "T": {
+        "attempts": 846,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 178,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900012": {
+      "J": {
+        "attempts": 786,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 257,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 786,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 257,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 829,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 257,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 62
+      },
+      "T": {
+        "attempts": 767,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 257,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900014": {
+      "J": {
+        "attempts": 776,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 267,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 776,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 267,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 805,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 267,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 48
+      },
+      "T": {
+        "attempts": 757,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 267,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900015": {
+      "J": {
+        "attempts": 869,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 174,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 869,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 174,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 925,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 174,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 75
+      },
+      "T": {
+        "attempts": 850,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 174,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900018": {
+      "J": {
+        "attempts": 990,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 158,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 124
+      },
+      "N": {
+        "attempts": 990,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 158,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 124
+      },
+      "R": {
+        "attempts": 935,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 158,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 69
+      },
+      "T": {
+        "attempts": 866,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 158,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900023": {
+      "J": {
+        "attempts": 872,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 240,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 88
+      },
+      "N": {
+        "attempts": 872,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 240,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 88
+      },
+      "R": {
+        "attempts": 854,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 240,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 70
+      },
+      "T": {
+        "attempts": 784,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 240,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900024": {
+      "J": {
+        "attempts": 787,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 269,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 32
+      },
+      "N": {
+        "attempts": 787,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 269,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 32
+      },
+      "R": {
+        "attempts": 787,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 269,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 32
+      },
+      "T": {
+        "attempts": 755,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 269,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900027": {
+      "J": {
+        "attempts": 869,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 174,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 869,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 174,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 869,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 174,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "T": {
+        "attempts": 850,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 174,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900029": {
+      "J": {
+        "attempts": 694,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 345,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "N": {
+        "attempts": 694,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 345,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "R": {
+        "attempts": 702,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 345,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 23
+      },
+      "T": {
+        "attempts": 679,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 345,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900030": {
+      "J": {
+        "attempts": 756,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 287,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 756,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 287,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 786,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 287,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 49
+      },
+      "T": {
+        "attempts": 737,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 287,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900032": {
+      "J": {
+        "attempts": 821,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 222,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 821,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 222,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 849,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 222,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 47
+      },
+      "T": {
+        "attempts": 802,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 222,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900033": {
+      "J": {
+        "attempts": 786,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 253,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "N": {
+        "attempts": 786,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 253,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "R": {
+        "attempts": 796,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 253,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 25
+      },
+      "T": {
+        "attempts": 771,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 253,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900034": {
+      "J": {
+        "attempts": 884,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 199,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 59
+      },
+      "N": {
+        "attempts": 884,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 199,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 59
+      },
+      "R": {
+        "attempts": 864,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 199,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 39
+      },
+      "T": {
+        "attempts": 825,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 199,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900036": {
+      "J": {
+        "attempts": 743,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 300,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 743,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 300,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 776,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 300,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 52
+      },
+      "T": {
+        "attempts": 724,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 300,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900037": {
+      "J": {
+        "attempts": 855,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 228,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 59
+      },
+      "N": {
+        "attempts": 855,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 228,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 59
+      },
+      "R": {
+        "attempts": 815,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 228,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "T": {
+        "attempts": 796,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 228,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900038": {
+      "J": {
+        "attempts": 751,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 288,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "N": {
+        "attempts": 751,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 288,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "R": {
+        "attempts": 786,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 288,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 50
+      },
+      "T": {
+        "attempts": 736,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 288,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900039": {
+      "J": {
+        "attempts": 1023,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 129,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "N": {
+        "attempts": 1023,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 129,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "R": {
+        "attempts": 1023,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 129,
+        "ordinary": false,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "T": {
+        "attempts": 895,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 129,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900040": {
+      "J": {
+        "attempts": 821,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 222,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 821,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 222,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 848,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 222,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 46
+      },
+      "T": {
+        "attempts": 802,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 222,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900041": {
+      "J": {
+        "attempts": 943,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 203,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 122
+      },
+      "N": {
+        "attempts": 943,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 203,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 122
+      },
+      "R": {
+        "attempts": 943,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 203,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 122
+      },
+      "T": {
+        "attempts": 821,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 203,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900042": {
+      "J": {
+        "attempts": 784,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 257,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "N": {
+        "attempts": 784,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 257,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "R": {
+        "attempts": 784,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 257,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "T": {
+        "attempts": 767,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 257,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900044": {
+      "J": {
+        "attempts": 975,
+        "candidates": 4,
+        "cap": 121,
+        "excess": 0,
+        "headroom": 121,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 72
+      },
+      "N": {
+        "attempts": 975,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 121,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 72
+      },
+      "R": {
+        "attempts": 975,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 121,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 72
+      },
+      "T": {
+        "attempts": 903,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 121,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900047": {
+      "J": {
+        "attempts": 949,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 195,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 120
+      },
+      "N": {
+        "attempts": 949,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 195,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 120
+      },
+      "R": {
+        "attempts": 949,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 195,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 120
+      },
+      "T": {
+        "attempts": 829,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 195,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900100": {
+      "J": {
+        "attempts": 839,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 200,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "N": {
+        "attempts": 839,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 200,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "R": {
+        "attempts": 851,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 200,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 27
+      },
+      "T": {
+        "attempts": 824,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 200,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900102": {
+      "J": {
+        "attempts": 729,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 310,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "N": {
+        "attempts": 729,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 310,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "R": {
+        "attempts": 729,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 310,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "T": {
+        "attempts": 714,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 310,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900103": {
+      "J": {
+        "attempts": 792,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 251,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 792,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 251,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 852,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 251,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 79
+      },
+      "T": {
+        "attempts": 773,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 251,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900105": {
+      "J": {
+        "attempts": 932,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 129,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 37
+      },
+      "N": {
+        "attempts": 932,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 129,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 37
+      },
+      "R": {
+        "attempts": 957,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 129,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 62
+      },
+      "T": {
+        "attempts": 895,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 129,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900106": {
+      "J": {
+        "attempts": 895,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 148,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 895,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 148,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 960,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 148,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 84
+      },
+      "T": {
+        "attempts": 876,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 148,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900110": {
+      "J": {
+        "attempts": 855,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 188,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 855,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 188,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 883,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 188,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 47
+      },
+      "T": {
+        "attempts": 836,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 188,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900113": {
+      "J": {
+        "attempts": 943,
+        "candidates": 4,
+        "cap": 100,
+        "excess": 0,
+        "headroom": 100,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 943,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 100,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 981,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 100,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 57
+      },
+      "T": {
+        "attempts": 924,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 100,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900114": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 4,
+        "cap": 26,
+        "excess": 0,
+        "headroom": 26,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 26
+      },
+      "N": {
+        "attempts": 1110,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 86,
+        "headroom": 26,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 112
+      },
+      "R": {
+        "attempts": 1108,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 84,
+        "headroom": 26,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 110
+      },
+      "T": {
+        "attempts": 998,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 26,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900115": {
+      "J": {
+        "attempts": 942,
+        "candidates": 4,
+        "cap": 101,
+        "excess": 0,
+        "headroom": 101,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 942,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 101,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 1018,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 101,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 95
+      },
+      "T": {
+        "attempts": 923,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 101,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900116": {
+      "J": {
+        "attempts": 865,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 178,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 865,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 178,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 865,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 178,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "T": {
+        "attempts": 846,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 178,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900117": {
+      "J": {
+        "attempts": 984,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 140,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 100
+      },
+      "N": {
+        "attempts": 984,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 140,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 100
+      },
+      "R": {
+        "attempts": 979,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 140,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 95
+      },
+      "T": {
+        "attempts": 884,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 140,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900119": {
+      "J": {
+        "attempts": 918,
+        "candidates": 4,
+        "cap": 125,
+        "excess": 0,
+        "headroom": 125,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 918,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 125,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 954,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 125,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 55
+      },
+      "T": {
+        "attempts": 899,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 125,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900121": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 4,
+        "cap": 17,
+        "excess": 0,
+        "headroom": 17,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 17
+      },
+      "N": {
+        "attempts": 1124,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 100,
+        "headroom": 17,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 117
+      },
+      "R": {
+        "attempts": 1131,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 107,
+        "headroom": 17,
+        "ordinary": false,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 124
+      },
+      "T": {
+        "attempts": 1007,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 17,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900122": {
+      "J": {
+        "attempts": 703,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 336,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "N": {
+        "attempts": 703,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 336,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "R": {
+        "attempts": 704,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 336,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 16
+      },
+      "T": {
+        "attempts": 688,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 336,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900124": {
+      "J": {
+        "attempts": 934,
+        "candidates": 4,
+        "cap": 109,
+        "excess": 0,
+        "headroom": 109,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 934,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 109,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 934,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 109,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "T": {
+        "attempts": 915,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 109,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900125": {
+      "J": {
+        "attempts": 1006,
+        "candidates": 3,
+        "cap": 100,
+        "excess": 0,
+        "headroom": 100,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 82
+      },
+      "N": {
+        "attempts": 1006,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 100,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 82
+      },
+      "R": {
+        "attempts": 1001,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 100,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 77
+      },
+      "T": {
+        "attempts": 924,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 100,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900126": {
+      "J": {
+        "attempts": 899,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 144,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 899,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 144,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 927,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 144,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 47
+      },
+      "T": {
+        "attempts": 880,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 144,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900127": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 4,
+        "cap": 89,
+        "excess": 0,
+        "headroom": 89,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 89
+      },
+      "N": {
+        "attempts": 1036,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 12,
+        "headroom": 89,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 101
+      },
+      "R": {
+        "attempts": 1044,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 20,
+        "headroom": 89,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 109
+      },
+      "T": {
+        "attempts": 935,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 89,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900128": {
+      "J": {
+        "attempts": 872,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 171,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 872,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 171,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 949,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 171,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 96
+      },
+      "T": {
+        "attempts": 853,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 171,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900129": {
+      "J": {
+        "attempts": 963,
+        "candidates": 3,
+        "cap": 80,
+        "excess": 0,
+        "headroom": 80,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 963,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 80,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 986,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 80,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 42
+      },
+      "T": {
+        "attempts": 944,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 80,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900132": {
+      "J": {
+        "attempts": 892,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 149,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "N": {
+        "attempts": 892,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 149,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "R": {
+        "attempts": 915,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 149,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 40
+      },
+      "T": {
+        "attempts": 875,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 149,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900133": {
+      "J": {
+        "attempts": 721,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 318,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "N": {
+        "attempts": 721,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 318,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "R": {
+        "attempts": 721,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 318,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "T": {
+        "attempts": 706,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 318,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900134": {
+      "J": {
+        "attempts": 936,
+        "candidates": 3,
+        "cap": 107,
+        "excess": 0,
+        "headroom": 107,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 936,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 107,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 936,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 107,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "T": {
+        "attempts": 917,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 107,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900135": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 4,
+        "cap": 23,
+        "excess": 0,
+        "headroom": 23,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 23
+      },
+      "N": {
+        "attempts": 1117,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 93,
+        "headroom": 23,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 116
+      },
+      "R": {
+        "attempts": 1122,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 98,
+        "headroom": 23,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 121
+      },
+      "T": {
+        "attempts": 1001,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 23,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900136": {
+      "J": {
+        "attempts": 914,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 129,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 914,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 129,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 936,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 129,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 41
+      },
+      "T": {
+        "attempts": 895,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 129,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900137": {
+      "J": {
+        "attempts": 955,
+        "candidates": 3,
+        "cap": 108,
+        "excess": 0,
+        "headroom": 108,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 39
+      },
+      "N": {
+        "attempts": 955,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 108,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 39
+      },
+      "R": {
+        "attempts": 968,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 108,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 52
+      },
+      "T": {
+        "attempts": 916,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 108,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900138": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 5,
+        "cap": 24,
+        "excess": 0,
+        "headroom": 24,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 24
+      },
+      "N": {
+        "attempts": 1128,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 104,
+        "headroom": 24,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "R": {
+        "attempts": 1066,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 42,
+        "headroom": 24,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 66
+      },
+      "T": {
+        "attempts": 1000,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 24,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900139": {
+      "J": {
+        "attempts": 971,
+        "candidates": 4,
+        "cap": 72,
+        "excess": 0,
+        "headroom": 72,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 971,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 72,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 1037,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 13,
+        "headroom": 72,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 85
+      },
+      "T": {
+        "attempts": 952,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 72,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900140": {
+      "J": {
+        "attempts": 921,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 147,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 44
+      },
+      "N": {
+        "attempts": 921,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 147,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 44
+      },
+      "R": {
+        "attempts": 921,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 147,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 44
+      },
+      "T": {
+        "attempts": 877,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 147,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900142": {
+      "J": {
+        "attempts": 879,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 171,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 26
+      },
+      "N": {
+        "attempts": 879,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 171,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 26
+      },
+      "R": {
+        "attempts": 903,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 171,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 50
+      },
+      "T": {
+        "attempts": 853,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 171,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900144": {
+      "J": {
+        "attempts": 814,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 227,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "N": {
+        "attempts": 814,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 227,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "R": {
+        "attempts": 814,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 227,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "T": {
+        "attempts": 797,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 227,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900148": {
+      "J": {
+        "attempts": 712,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 327,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "N": {
+        "attempts": 712,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 327,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "R": {
+        "attempts": 712,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 327,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "T": {
+        "attempts": 697,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 327,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900151": {
+      "J": {
+        "attempts": 983,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 139,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 98
+      },
+      "N": {
+        "attempts": 983,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 139,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 98
+      },
+      "R": {
+        "attempts": 950,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 139,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 65
+      },
+      "T": {
+        "attempts": 885,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 139,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900152": {
+      "J": {
+        "attempts": 922,
+        "candidates": 4,
+        "cap": 121,
+        "excess": 0,
+        "headroom": 121,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 922,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 121,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 993,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 121,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 90
+      },
+      "T": {
+        "attempts": 903,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 121,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900153": {
+      "J": {
+        "attempts": 890,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 153,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 890,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 153,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 894,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 153,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 23
+      },
+      "T": {
+        "attempts": 871,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 153,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900154": {
+      "J": {
+        "attempts": 736,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 303,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "N": {
+        "attempts": 736,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 303,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "R": {
+        "attempts": 741,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 303,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 20
+      },
+      "T": {
+        "attempts": 721,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 303,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900156": {
+      "J": {
+        "attempts": 686,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 353,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "N": {
+        "attempts": 686,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 353,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "R": {
+        "attempts": 686,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 353,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "T": {
+        "attempts": 671,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 353,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900157": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 0,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      },
+      "N": {
+        "attempts": 1043,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 19,
+        "headroom": 0,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 1101,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 77,
+        "headroom": 0,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 77
+      },
+      "T": {
+        "attempts": 1024,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 0,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900159": {
+      "J": {
+        "attempts": 764,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 275,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "N": {
+        "attempts": 764,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 275,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "R": {
+        "attempts": 764,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 275,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "T": {
+        "attempts": 749,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 275,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900160": {
+      "J": {
+        "attempts": 727,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 312,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "N": {
+        "attempts": 727,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 312,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "R": {
+        "attempts": 737,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 312,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 25
+      },
+      "T": {
+        "attempts": 712,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 312,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900162": {
+      "J": {
+        "attempts": 735,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 304,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "N": {
+        "attempts": 735,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 304,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "R": {
+        "attempts": 735,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 304,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "T": {
+        "attempts": 720,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 304,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900163": {
+      "J": {
+        "attempts": 729,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 327,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 32
+      },
+      "N": {
+        "attempts": 729,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 327,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 32
+      },
+      "R": {
+        "attempts": 729,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 327,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 32
+      },
+      "T": {
+        "attempts": 697,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 327,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900164": {
+      "J": {
+        "attempts": 887,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 156,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 887,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 156,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 925,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 156,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 57
+      },
+      "T": {
+        "attempts": 868,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 156,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900165": {
+      "J": {
+        "attempts": 701,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 338,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "N": {
+        "attempts": 701,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 338,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "R": {
+        "attempts": 704,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 338,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 18
+      },
+      "T": {
+        "attempts": 686,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 338,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900166": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 4,
+        "cap": 11,
+        "excess": 0,
+        "headroom": 11,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 11
+      },
+      "N": {
+        "attempts": 1100,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 76,
+        "headroom": 11,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 87
+      },
+      "R": {
+        "attempts": 1118,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 94,
+        "headroom": 11,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 105
+      },
+      "T": {
+        "attempts": 1013,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 11,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900169": {
+      "J": {
+        "attempts": 719,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 320,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "N": {
+        "attempts": 719,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 320,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "R": {
+        "attempts": 725,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 320,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 21
+      },
+      "T": {
+        "attempts": 704,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 320,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900170": {
+      "J": {
+        "attempts": 816,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 223,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "N": {
+        "attempts": 816,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 223,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "R": {
+        "attempts": 816,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 223,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "T": {
+        "attempts": 801,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 223,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900171": {
+      "J": {
+        "attempts": 982,
+        "candidates": 4,
+        "cap": 63,
+        "excess": 0,
+        "headroom": 63,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 21
+      },
+      "N": {
+        "attempts": 982,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 63,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 21
+      },
+      "R": {
+        "attempts": 1068,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 44,
+        "headroom": 63,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 107
+      },
+      "T": {
+        "attempts": 961,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 63,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900173": {
+      "J": {
+        "attempts": 911,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 132,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 911,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 132,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 942,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 132,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 50
+      },
+      "T": {
+        "attempts": 892,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 132,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900176": {
+      "J": {
+        "attempts": 942,
+        "candidates": 3,
+        "cap": 101,
+        "excess": 0,
+        "headroom": 101,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 942,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 101,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 969,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 101,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 46
+      },
+      "T": {
+        "attempts": 923,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 101,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900177": {
+      "J": {
+        "attempts": 852,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 191,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 852,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 191,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 852,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 191,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "T": {
+        "attempts": 833,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 191,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900179": {
+      "J": {
+        "attempts": 977,
+        "candidates": 4,
+        "cap": 66,
+        "excess": 0,
+        "headroom": 66,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 977,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 66,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 1008,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 66,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 50
+      },
+      "T": {
+        "attempts": 958,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 66,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900182": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 4,
+        "cap": 40,
+        "excess": 0,
+        "headroom": 40,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 40
+      },
+      "N": {
+        "attempts": 1076,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 52,
+        "headroom": 40,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 92
+      },
+      "R": {
+        "attempts": 1102,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 78,
+        "headroom": 40,
+        "ordinary": false,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 118
+      },
+      "T": {
+        "attempts": 984,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 40,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900183": {
+      "J": {
+        "attempts": 836,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 207,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 836,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 207,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 836,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 207,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "T": {
+        "attempts": 817,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 207,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900184": {
+      "J": {
+        "attempts": 841,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 202,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 841,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 202,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 862,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 202,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 40
+      },
+      "T": {
+        "attempts": 822,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 202,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900189": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 4,
+        "cap": 63,
+        "excess": 0,
+        "headroom": 63,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 63
+      },
+      "N": {
+        "attempts": 1063,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 39,
+        "headroom": 63,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 102
+      },
+      "R": {
+        "attempts": 1066,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 42,
+        "headroom": 63,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 105
+      },
+      "T": {
+        "attempts": 961,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 63,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900190": {
+      "J": {
+        "attempts": 872,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 171,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 872,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 171,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 906,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 171,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 53
+      },
+      "T": {
+        "attempts": 853,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 171,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900192": {
+      "J": {
+        "attempts": 882,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 171,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 29
+      },
+      "N": {
+        "attempts": 882,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 171,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 29
+      },
+      "R": {
+        "attempts": 898,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 171,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 45
+      },
+      "T": {
+        "attempts": 853,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 171,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900194": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 4,
+        "cap": 26,
+        "excess": 0,
+        "headroom": 26,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 26
+      },
+      "N": {
+        "attempts": 1085,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 61,
+        "headroom": 26,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 87
+      },
+      "R": {
+        "attempts": 1116,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 92,
+        "headroom": 26,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 118
+      },
+      "T": {
+        "attempts": 998,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 26,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900195": {
+      "J": {
+        "attempts": 788,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 251,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "N": {
+        "attempts": 788,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 251,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "R": {
+        "attempts": 788,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 251,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "T": {
+        "attempts": 773,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 251,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900205": {
+      "J": {
+        "attempts": 885,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 211,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 72
+      },
+      "N": {
+        "attempts": 885,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 211,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 72
+      },
+      "R": {
+        "attempts": 851,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 211,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 38
+      },
+      "T": {
+        "attempts": 813,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 211,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900209": {
+      "J": {
+        "attempts": 832,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 211,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 832,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 211,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 832,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 211,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "T": {
+        "attempts": 813,
+        "candidates": 2,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 211,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900210": {
+      "J": {
+        "attempts": 838,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 205,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "N": {
+        "attempts": 838,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 205,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "R": {
+        "attempts": 837,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 205,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 18
+      },
+      "T": {
+        "attempts": 819,
+        "candidates": 2,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 205,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900300": {
+      "J": {
+        "attempts": 733,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 309,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 18
+      },
+      "N": {
+        "attempts": 733,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 309,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 18
+      },
+      "R": {
+        "attempts": 752,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 309,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 37
+      },
+      "T": {
+        "attempts": 715,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 309,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900301": {
+      "J": {
+        "attempts": 809,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 343,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "N": {
+        "attempts": 809,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 343,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "R": {
+        "attempts": 809,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 343,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "T": {
+        "attempts": 681,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 343,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900302": {
+      "J": {
+        "attempts": 851,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 301,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "N": {
+        "attempts": 851,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 301,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "R": {
+        "attempts": 822,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 301,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 99
+      },
+      "T": {
+        "attempts": 723,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 301,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900303": {
+      "J": {
+        "attempts": 788,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 364,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "N": {
+        "attempts": 788,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 364,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "R": {
+        "attempts": 788,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 364,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "T": {
+        "attempts": 660,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 364,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900304": {
+      "J": {
+        "attempts": 794,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 282,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 52
+      },
+      "N": {
+        "attempts": 794,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 282,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 52
+      },
+      "R": {
+        "attempts": 794,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 282,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 52
+      },
+      "T": {
+        "attempts": 742,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 282,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900306": {
+      "J": {
+        "attempts": 823,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 270,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 69
+      },
+      "N": {
+        "attempts": 823,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 270,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 69
+      },
+      "R": {
+        "attempts": 823,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 270,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 69
+      },
+      "T": {
+        "attempts": 754,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 270,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900307": {
+      "J": {
+        "attempts": 875,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 221,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 72
+      },
+      "N": {
+        "attempts": 875,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 221,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 72
+      },
+      "R": {
+        "attempts": 922,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 221,
+        "ordinary": false,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 119
+      },
+      "T": {
+        "attempts": 803,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 221,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900308": {
+      "J": {
+        "attempts": 878,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 218,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 72
+      },
+      "N": {
+        "attempts": 878,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 218,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 72
+      },
+      "R": {
+        "attempts": 878,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 218,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 72
+      },
+      "T": {
+        "attempts": 806,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 218,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900312": {
+      "J": {
+        "attempts": 772,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 279,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 27
+      },
+      "N": {
+        "attempts": 772,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 279,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 27
+      },
+      "R": {
+        "attempts": 773,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 279,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 28
+      },
+      "T": {
+        "attempts": 745,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 279,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900314": {
+      "J": {
+        "attempts": 896,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 214,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 86
+      },
+      "N": {
+        "attempts": 896,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 214,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 86
+      },
+      "R": {
+        "attempts": 938,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 214,
+        "ordinary": false,
+        "source": 6,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "T": {
+        "attempts": 810,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 214,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900400": {
+      "J": {
+        "attempts": 621,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 474,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 71
+      },
+      "N": {
+        "attempts": 621,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 474,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 71
+      },
+      "R": {
+        "attempts": 565,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 474,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "T": {
+        "attempts": 550,
+        "candidates": 2,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 474,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900402": {
+      "J": {
+        "attempts": 898,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 203,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 77
+      },
+      "N": {
+        "attempts": 898,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 203,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 77
+      },
+      "R": {
+        "attempts": 845,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 203,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 24
+      },
+      "T": {
+        "attempts": 821,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 203,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900403": {
+      "J": {
+        "attempts": 634,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 413,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 23
+      },
+      "N": {
+        "attempts": 634,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 413,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 23
+      },
+      "R": {
+        "attempts": 642,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 413,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 31
+      },
+      "T": {
+        "attempts": 611,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 413,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900404": {
+      "J": {
+        "attempts": 589,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 450,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "N": {
+        "attempts": 589,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 450,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "R": {
+        "attempts": 589,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 450,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "T": {
+        "attempts": 574,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 450,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900405": {
+      "J": {
+        "attempts": 825,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 258,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 59
+      },
+      "N": {
+        "attempts": 825,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 258,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 59
+      },
+      "R": {
+        "attempts": 825,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 258,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 59
+      },
+      "T": {
+        "attempts": 766,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 258,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900406": {
+      "J": {
+        "attempts": 805,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 242,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 23
+      },
+      "N": {
+        "attempts": 805,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 242,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 23
+      },
+      "R": {
+        "attempts": 797,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 242,
+        "ordinary": false,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "T": {
+        "attempts": 782,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 242,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900407": {
+      "J": {
+        "attempts": 754,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 349,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 79
+      },
+      "N": {
+        "attempts": 754,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 349,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 79
+      },
+      "R": {
+        "attempts": 701,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 349,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 26
+      },
+      "T": {
+        "attempts": 675,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 349,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900409": {
+      "J": {
+        "attempts": 720,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 381,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 77
+      },
+      "N": {
+        "attempts": 720,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 381,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 77
+      },
+      "R": {
+        "attempts": 771,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 381,
+        "ordinary": false,
+        "source": 6,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "T": {
+        "attempts": 643,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 381,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900410": {
+      "J": {
+        "attempts": 718,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 383,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 77
+      },
+      "N": {
+        "attempts": 718,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 383,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 77
+      },
+      "R": {
+        "attempts": 658,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 383,
+        "ordinary": false,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "T": {
+        "attempts": 641,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 383,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900411": {
+      "J": {
+        "attempts": 671,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 421,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 68
+      },
+      "N": {
+        "attempts": 671,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 421,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 68
+      },
+      "R": {
+        "attempts": 731,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 421,
+        "ordinary": false,
+        "source": 6,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "T": {
+        "attempts": 603,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 421,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900412": {
+      "J": {
+        "attempts": 721,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 327,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 24
+      },
+      "N": {
+        "attempts": 721,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 327,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 24
+      },
+      "R": {
+        "attempts": 722,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 327,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 25
+      },
+      "T": {
+        "attempts": 697,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 327,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900413": {
+      "J": {
+        "attempts": 750,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 346,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 72
+      },
+      "N": {
+        "attempts": 750,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 346,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 72
+      },
+      "R": {
+        "attempts": 783,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 346,
+        "ordinary": false,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 105
+      },
+      "T": {
+        "attempts": 678,
+        "candidates": 2,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 346,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900414": {
+      "J": {
+        "attempts": 745,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 303,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 24
+      },
+      "N": {
+        "attempts": 745,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 303,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 24
+      },
+      "R": {
+        "attempts": 740,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 303,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "T": {
+        "attempts": 721,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 303,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900415": {
+      "J": {
+        "attempts": 746,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 306,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 28
+      },
+      "N": {
+        "attempts": 746,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 306,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 28
+      },
+      "R": {
+        "attempts": 771,
+        "candidates": 3,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 306,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 53
+      },
+      "T": {
+        "attempts": 718,
+        "candidates": 3,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 306,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900500": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 4,
+        "cap": 82,
+        "excess": 0,
+        "headroom": 82,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 82
+      },
+      "N": {
+        "attempts": 1070,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 46,
+        "headroom": 82,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "R": {
+        "attempts": 1056,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 32,
+        "headroom": 82,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 114
+      },
+      "T": {
+        "attempts": 942,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 82,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900501": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 5,
+        "cap": 15,
+        "excess": 0,
+        "headroom": 15,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 15
+      },
+      "N": {
+        "attempts": 1137,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 113,
+        "headroom": 15,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "R": {
+        "attempts": 1137,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 113,
+        "headroom": 15,
+        "ordinary": false,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "T": {
+        "attempts": 1009,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 15,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900502": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 5,
+        "cap": 70,
+        "excess": 0,
+        "headroom": 70,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 70
+      },
+      "N": {
+        "attempts": 1082,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 58,
+        "headroom": 70,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "R": {
+        "attempts": 1031,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 7,
+        "headroom": 70,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 77
+      },
+      "T": {
+        "attempts": 954,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 70,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900505": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 5,
+        "cap": 30,
+        "excess": 0,
+        "headroom": 30,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 30
+      },
+      "N": {
+        "attempts": 1122,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 98,
+        "headroom": 30,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "R": {
+        "attempts": 1074,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 50,
+        "headroom": 30,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 80
+      },
+      "T": {
+        "attempts": 994,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 30,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900506": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 5,
+        "cap": 92,
+        "excess": 0,
+        "headroom": 92,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 92
+      },
+      "N": {
+        "attempts": 1060,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 36,
+        "headroom": 92,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "R": {
+        "attempts": 1060,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 36,
+        "headroom": 92,
+        "ordinary": false,
+        "source": 5,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "T": {
+        "attempts": 932,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 92,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900507": {
+      "J": {
+        "attempts": 995,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 147,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 118
+      },
+      "N": {
+        "attempts": 995,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 147,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 118
+      },
+      "R": {
+        "attempts": 958,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 147,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 81
+      },
+      "T": {
+        "attempts": 877,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 147,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900508": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 5,
+        "cap": 118,
+        "excess": 0,
+        "headroom": 118,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 118
+      },
+      "N": {
+        "attempts": 1034,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 10,
+        "headroom": 118,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "R": {
+        "attempts": 1034,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 10,
+        "headroom": 118,
+        "ordinary": false,
+        "source": 6,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "T": {
+        "attempts": 906,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 118,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900509": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 5,
+        "cap": 42,
+        "excess": 0,
+        "headroom": 42,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 42
+      },
+      "N": {
+        "attempts": 1110,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 86,
+        "headroom": 42,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "R": {
+        "attempts": 1064,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 40,
+        "headroom": 42,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 82
+      },
+      "T": {
+        "attempts": 982,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 42,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900510": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 1,
+        "cap": 76,
+        "excess": 0,
+        "headroom": 76,
+        "ordinary": false,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 76
+      },
+      "N": {
+        "attempts": 1057,
+        "candidates": 1,
+        "cap": 128,
+        "excess": 33,
+        "headroom": 76,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 109
+      },
+      "R": {
+        "attempts": 1057,
+        "candidates": 1,
+        "cap": 128,
+        "excess": 33,
+        "headroom": 76,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 109
+      },
+      "T": {
+        "attempts": 948,
+        "candidates": 1,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 76,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900511": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 4,
+        "cap": 26,
+        "excess": 0,
+        "headroom": 26,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 26
+      },
+      "N": {
+        "attempts": 1126,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 102,
+        "headroom": 26,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "R": {
+        "attempts": 1126,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 102,
+        "headroom": 26,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "T": {
+        "attempts": 998,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 26,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900512": {
+      "J": {
+        "attempts": 1017,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 132,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 125
+      },
+      "N": {
+        "attempts": 1017,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 132,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 125
+      },
+      "R": {
+        "attempts": 1020,
+        "candidates": 2,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 132,
+        "ordinary": false,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "T": {
+        "attempts": 892,
+        "candidates": 2,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 132,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900513": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 5,
+        "cap": 82,
+        "excess": 0,
+        "headroom": 82,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 82
+      },
+      "N": {
+        "attempts": 1070,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 46,
+        "headroom": 82,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "R": {
+        "attempts": 1070,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 46,
+        "headroom": 82,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "T": {
+        "attempts": 942,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 82,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900514": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 5,
+        "cap": 2,
+        "excess": 0,
+        "headroom": 2,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 2
+      },
+      "N": {
+        "attempts": 1141,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 117,
+        "headroom": 2,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 119
+      },
+      "R": {
+        "attempts": 1150,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 126,
+        "headroom": 2,
+        "ordinary": false,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "T": {
+        "attempts": 1022,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 2,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900515": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 4,
+        "cap": 83,
+        "excess": 0,
+        "headroom": 83,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 83
+      },
+      "N": {
+        "attempts": 1040,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 16,
+        "headroom": 83,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 99
+      },
+      "R": {
+        "attempts": 1033,
+        "candidates": 4,
+        "cap": 128,
+        "excess": 9,
+        "headroom": 83,
+        "ordinary": false,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 92
+      },
+      "T": {
+        "attempts": 941,
+        "candidates": 4,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 83,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900700": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 5,
+        "cap": 113,
+        "excess": 0,
+        "headroom": 113,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 113
+      },
+      "N": {
+        "attempts": 1039,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 15,
+        "headroom": 113,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "R": {
+        "attempts": 1039,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 15,
+        "headroom": 113,
+        "ordinary": false,
+        "source": 2,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "T": {
+        "attempts": 911,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 113,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900705": {
+      "J": {
+        "attempts": 749,
+        "candidates": 1,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 332,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 57
+      },
+      "N": {
+        "attempts": 749,
+        "candidates": 1,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 332,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 57
+      },
+      "R": {
+        "attempts": 749,
+        "candidates": 1,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 332,
+        "ordinary": false,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 57
+      },
+      "T": {
+        "attempts": 692,
+        "candidates": 1,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 332,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900708": {
+      "J": {
+        "attempts": 991,
+        "candidates": 5,
+        "cap": 109,
+        "excess": 0,
+        "headroom": 109,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 76
+      },
+      "N": {
+        "attempts": 991,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 109,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 76
+      },
+      "R": {
+        "attempts": 974,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 109,
+        "ordinary": false,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 59
+      },
+      "T": {
+        "attempts": 915,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 109,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900710": {
+      "J": {
+        "attempts": 1024,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 0,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      },
+      "N": {
+        "attempts": 1032,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 8,
+        "headroom": 0,
+        "ordinary": false,
+        "source": 2,
+        "stop": "minimum_step",
+        "used": 8
+      },
+      "R": {
+        "attempts": 1115,
+        "candidates": 5,
+        "cap": 128,
+        "excess": 91,
+        "headroom": 0,
+        "ordinary": false,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 91
+      },
+      "T": {
+        "attempts": 1024,
+        "candidates": 5,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 0,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    },
+    "137900712": {
+      "J": {
+        "attempts": 719,
+        "candidates": 1,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 380,
+        "ordinary": false,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 75
+      },
+      "N": {
+        "attempts": 719,
+        "candidates": 1,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 380,
+        "ordinary": false,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 75
+      },
+      "R": {
+        "attempts": 719,
+        "candidates": 1,
+        "cap": 128,
+        "excess": 0,
+        "headroom": 380,
+        "ordinary": false,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 75
+      },
+      "T": {
+        "attempts": 644,
+        "candidates": 1,
+        "cap": 0,
+        "excess": 0,
+        "headroom": 380,
+        "ordinary": false,
+        "source": null,
+        "stop": null,
+        "used": 0
+      }
+    }
+  },
+  "paired": {
+    "J": {
+      "holm": 0.03125,
+      "losses": 0,
+      "net": 6,
+      "p": 0.03125,
+      "ties": 250,
+      "wins": 6
+    },
+    "R": {
+      "holm": 2.625171191539266e-10,
+      "losses": 3,
+      "net": 42,
+      "p": 1.312585595769633e-10,
+      "ties": 208,
+      "wins": 45
+    }
+  },
+  "passes": true
+}

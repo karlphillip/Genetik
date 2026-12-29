@@ -1,0 +1,19 @@
+screen contracts 0.002
+screen T 0 0.218
+screen J 0 0.219
+screen N 0 0.229
+screen R 0 0.228
+first eight 1021 retry allowance 3 used 3
+caps 3.728
+128 caps, 384 checks, 128 saturated caps
+budget sweep 2583 work limits, 39 evaluation limits, scratch estimate 1088
+coefficient reconstruction contracts passed
+nonlinear pair contracts passed
+elapsed 42.971 user 39.727 system 3.096
+screen-asan contracts 0.009
+screen-asan T 0 2.795
+screen-asan J 0 2.704
+screen-asan N 0 3.228
+screen-asan R 0 3.026
+first eight 1021 retry allowance 3 used 3
+elapsed 34.539 user 32.079 system 2.354

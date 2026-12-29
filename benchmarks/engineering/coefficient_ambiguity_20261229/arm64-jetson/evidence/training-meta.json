@@ -1,0 +1,22 @@
+{
+  "arch": "aarch64",
+  "complete": true,
+  "cpu": 169.552328624,
+  "elapsed": 170.00268867285922,
+  "largest_child_rss_KiB": 20300,
+  "log": "164fa692ed6636c74b01063a7716cc67d1a4869e878a4a6e822536c2db22b36b",
+  "mpmath": "1.2.1",
+  "python": "3.12.3",
+  "sources": {
+    "PLAN.md": "2862202e17da2c38ce2fd0c46206e7229a3c659803181cb22ede45bb00012192",
+    "build.sh": "b90d27b49c8f5ecaf088dd9ad22cecfc079b05531eaa91356686c4499a0f3a7d",
+    "data/inputs.json": "8bf36f24fc3448e9ea85ee12c0de0dd1aec397427c42243874e0d5a76a6c71e8",
+    "data/ninth-train.f64": "19cb1872b1931ae56aae8d48aa8afc0ecb96a64555eea79e5321550f4dd7a0c2",
+    "data/transfer-train.f64": "5c3b02f3922fb5e3a2eeda545b68bd345e4a90751c0fc19c4da600071d550e37",
+    "dataset.py": "00b19bd44f29f09bc3836f6e069eb6db3a4b562359d604e199307dda503a6c5e",
+    "guard.py": "90e7940cecb1daac51b6fe4c061aff43c3d18b90e9aca0ec8f944d97cd3bb92d",
+    "native.cpp": "5556b962c968d819ee91c5861d269c034e5c0a223dd0a41c322706c7d5e9452d",
+    "polish.py": "496f6c37e15aec9b67aac8687890c741d492be2905c01c28684d044c4f290dcf",
+    "train.py": "6b7b1e6195b65c916c5ecb12a1e3d015a1cea3eff4031a34485ed7fc1b2a8edb"
+  }
+}

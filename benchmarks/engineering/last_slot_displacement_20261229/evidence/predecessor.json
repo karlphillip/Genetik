@@ -1,0 +1,3871 @@
+{
+  "all": {
+    "extra_attempts": 4936,
+    "extra_evaluations": 54873,
+    "n": 480,
+    "routes": {
+      "inherit": 15,
+      "insufficient_slack": 17,
+      "ordinary": 340,
+      "retry": 108
+    },
+    "skipped_F_proofs": [
+      131900332,
+      131900430,
+      131900440,
+      131900700,
+      131901302
+    ],
+    "tally": {
+      "C": {
+        "proof": 196,
+        "returned": 392,
+        "strict": 388
+      },
+      "F": {
+        "proof": 198,
+        "returned": 398,
+        "strict": 392
+      },
+      "G": {
+        "proof": 193,
+        "returned": 390,
+        "strict": 385
+      },
+      "R": {
+        "proof": 179,
+        "returned": 367,
+        "strict": 363
+      },
+      "T": {
+        "proof": 173,
+        "returned": 350,
+        "strict": 346
+      }
+    }
+  },
+  "details": {
+    "131900000": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 429
+    },
+    "131900001": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 747
+    },
+    "131900002": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 494
+    },
+    "131900003": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 602
+    },
+    "131900004": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 549
+    },
+    "131900005": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 609
+    },
+    "131900006": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 606
+    },
+    "131900007": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 618
+    },
+    "131900008": {
+      "extra": 77,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 594
+    },
+    "131900009": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 631
+    },
+    "131900010": {
+      "extra": 15,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 823
+    },
+    "131900011": {
+      "extra": 17,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 648
+    },
+    "131900012": {
+      "extra": 25,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 808
+    },
+    "131900013": {
+      "extra": 69,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 828
+    },
+    "131900014": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 392
+    },
+    "131900015": {
+      "extra": 15,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 818
+    },
+    "131900016": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 591
+    },
+    "131900017": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 520
+    },
+    "131900018": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 580
+    },
+    "131900019": {
+      "extra": 15,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 627
+    },
+    "131900020": {
+      "extra": 28,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 815
+    },
+    "131900021": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 616
+    },
+    "131900022": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 455
+    },
+    "131900023": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 761
+    },
+    "131900024": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 575
+    },
+    "131900025": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 279
+    },
+    "131900026": {
+      "extra": 18,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 628
+    },
+    "131900027": {
+      "extra": 13,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 789
+    },
+    "131900028": {
+      "extra": 97,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 808
+    },
+    "131900029": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 452
+    },
+    "131900030": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 633
+    },
+    "131900031": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 566
+    },
+    "131900032": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 569
+    },
+    "131900033": {
+      "extra": 22,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 738
+    },
+    "131900034": {
+      "extra": 89,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 603
+    },
+    "131900035": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 514
+    },
+    "131900036": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 741
+    },
+    "131900037": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 577
+    },
+    "131900038": {
+      "extra": 31,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 826
+    },
+    "131900039": {
+      "extra": 37,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 621
+    },
+    "131900040": {
+      "extra": 24,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 604
+    },
+    "131900041": {
+      "extra": 27,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 818
+    },
+    "131900042": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 433
+    },
+    "131900043": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 592
+    },
+    "131900044": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 230
+    },
+    "131900045": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 579
+    },
+    "131900046": {
+      "extra": 23,
+      "extra_eval": 273,
+      "f_slot": 5,
+      "reason": "retry",
+      "source": "F",
+      "spent": 624
+    },
+    "131900047": {
+      "extra": 26,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 827
+    },
+    "131900048": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 430
+    },
+    "131900049": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 334
+    },
+    "131900050": {
+      "extra": 25,
+      "extra_eval": 1092,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 590
+    },
+    "131900051": {
+      "extra": 92,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 594
+    },
+    "131900052": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 600
+    },
+    "131900053": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 534
+    },
+    "131900054": {
+      "extra": 13,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 614
+    },
+    "131900055": {
+      "extra": 26,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 828
+    },
+    "131900100": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 752
+    },
+    "131900101": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 591
+    },
+    "131900102": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 603
+    },
+    "131900103": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 529
+    },
+    "131900104": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 552
+    },
+    "131900105": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 675
+    },
+    "131900106": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 638
+    },
+    "131900107": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 622
+    },
+    "131900108": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 482
+    },
+    "131900109": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 431
+    },
+    "131900110": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 612
+    },
+    "131900111": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 598
+    },
+    "131900112": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 614
+    },
+    "131900113": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 622
+    },
+    "131900114": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 567
+    },
+    "131900115": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 621
+    },
+    "131900116": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 716
+    },
+    "131900117": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 594
+    },
+    "131900118": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 445
+    },
+    "131900119": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 652
+    },
+    "131900120": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 587
+    },
+    "131900121": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 586
+    },
+    "131900122": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 510
+    },
+    "131900123": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 642
+    },
+    "131900124": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 582
+    },
+    "131900125": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 557
+    },
+    "131900126": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 519
+    },
+    "131900127": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 651
+    },
+    "131900128": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 559
+    },
+    "131900129": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 514
+    },
+    "131900130": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 646
+    },
+    "131900131": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 607
+    },
+    "131900132": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 506
+    },
+    "131900133": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 623
+    },
+    "131900134": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 623
+    },
+    "131900135": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 623
+    },
+    "131900136": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 677
+    },
+    "131900137": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 483
+    },
+    "131900138": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 653
+    },
+    "131900139": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 526
+    },
+    "131900140": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 448
+    },
+    "131900141": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 510
+    },
+    "131900142": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 635
+    },
+    "131900143": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 464
+    },
+    "131900144": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 628
+    },
+    "131900145": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 672
+    },
+    "131900146": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 727
+    },
+    "131900147": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 635
+    },
+    "131900148": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 649
+    },
+    "131900149": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 592
+    },
+    "131900150": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 748
+    },
+    "131900151": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 523
+    },
+    "131900152": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 646
+    },
+    "131900153": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 549
+    },
+    "131900154": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 735
+    },
+    "131900155": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 530
+    },
+    "131900200": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 189
+    },
+    "131900201": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 195
+    },
+    "131900202": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 222
+    },
+    "131900203": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 200
+    },
+    "131900204": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 291
+    },
+    "131900205": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 182
+    },
+    "131900206": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 211
+    },
+    "131900207": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 222
+    },
+    "131900208": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 219
+    },
+    "131900209": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 211
+    },
+    "131900210": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 262
+    },
+    "131900211": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 196
+    },
+    "131900212": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 234
+    },
+    "131900213": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 229
+    },
+    "131900214": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 216
+    },
+    "131900215": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 203
+    },
+    "131900216": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 217
+    },
+    "131900217": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 217
+    },
+    "131900218": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 230
+    },
+    "131900219": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 225
+    },
+    "131900220": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 142
+    },
+    "131900221": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 292
+    },
+    "131900222": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 227
+    },
+    "131900223": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 527
+    },
+    "131900224": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 227
+    },
+    "131900225": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 374
+    },
+    "131900226": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 181
+    },
+    "131900227": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 205
+    },
+    "131900228": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 93
+    },
+    "131900229": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 175
+    },
+    "131900230": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 221
+    },
+    "131900231": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 208
+    },
+    "131900232": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 345
+    },
+    "131900233": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 204
+    },
+    "131900234": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 182
+    },
+    "131900235": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 393
+    },
+    "131900236": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 79
+    },
+    "131900237": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 385
+    },
+    "131900238": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 166
+    },
+    "131900239": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 217
+    },
+    "131900240": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 202
+    },
+    "131900241": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 187
+    },
+    "131900242": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 204
+    },
+    "131900243": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 201
+    },
+    "131900244": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 216
+    },
+    "131900245": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 200
+    },
+    "131900246": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 87
+    },
+    "131900247": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 191
+    },
+    "131900248": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 172
+    },
+    "131900249": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 201
+    },
+    "131900250": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 195
+    },
+    "131900251": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 253
+    },
+    "131900252": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 179
+    },
+    "131900253": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 211
+    },
+    "131900254": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 207
+    },
+    "131900255": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 183
+    },
+    "131900300": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 732
+    },
+    "131900301": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 701
+    },
+    "131900302": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 555
+    },
+    "131900303": {
+      "extra": 17,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 814
+    },
+    "131900304": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 621
+    },
+    "131900305": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 607
+    },
+    "131900306": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 610
+    },
+    "131900307": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 748
+    },
+    "131900308": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 770
+    },
+    "131900309": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 727
+    },
+    "131900310": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 710
+    },
+    "131900311": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 639
+    },
+    "131900312": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 848
+    },
+    "131900313": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 674
+    },
+    "131900314": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 586
+    },
+    "131900315": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 817
+    },
+    "131900316": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 542
+    },
+    "131900317": {
+      "extra": 128,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 875
+    },
+    "131900318": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 777
+    },
+    "131900319": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 735
+    },
+    "131900320": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 490
+    },
+    "131900321": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 636
+    },
+    "131900322": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 392
+    },
+    "131900323": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 425
+    },
+    "131900324": {
+      "extra": 17,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 647
+    },
+    "131900325": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 797
+    },
+    "131900326": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 774
+    },
+    "131900327": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 728
+    },
+    "131900328": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 580
+    },
+    "131900329": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 688
+    },
+    "131900330": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 764
+    },
+    "131900331": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 456
+    },
+    "131900332": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 3,
+      "reason": "insufficient_slack",
+      "source": "T",
+      "spent": 919
+    },
+    "131900333": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 524
+    },
+    "131900334": {
+      "extra": 19,
+      "extra_eval": 1365,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 881
+    },
+    "131900335": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 550
+    },
+    "131900336": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 584
+    },
+    "131900337": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 514
+    },
+    "131900338": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 508
+    },
+    "131900339": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 710
+    },
+    "131900340": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 836
+    },
+    "131900341": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 658
+    },
+    "131900342": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 805
+    },
+    "131900343": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 814
+    },
+    "131900344": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 443
+    },
+    "131900345": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 785
+    },
+    "131900346": {
+      "extra": 19,
+      "extra_eval": 1365,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 804
+    },
+    "131900347": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 771
+    },
+    "131900348": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 639
+    },
+    "131900349": {
+      "extra": 17,
+      "extra_eval": 273,
+      "f_slot": 4,
+      "reason": "retry",
+      "source": "F",
+      "spent": 801
+    },
+    "131900350": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 533
+    },
+    "131900351": {
+      "extra": 19,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 834
+    },
+    "131900352": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 691
+    },
+    "131900353": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 829
+    },
+    "131900354": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 531
+    },
+    "131900355": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 565
+    },
+    "131900400": {
+      "extra": 84,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 741
+    },
+    "131900401": {
+      "extra": 19,
+      "extra_eval": 273,
+      "f_slot": 4,
+      "reason": "retry",
+      "source": "F",
+      "spent": 728
+    },
+    "131900402": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 743
+    },
+    "131900403": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 3,
+      "reason": "insufficient_slack",
+      "source": "T",
+      "spent": 919
+    },
+    "131900404": {
+      "extra": 105,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 795
+    },
+    "131900405": {
+      "extra": 43,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 727
+    },
+    "131900406": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 710
+    },
+    "131900407": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 607
+    },
+    "131900408": {
+      "extra": 42,
+      "extra_eval": 1638,
+      "f_slot": 4,
+      "reason": "retry",
+      "source": "F",
+      "spent": 839
+    },
+    "131900409": {
+      "extra": 19,
+      "extra_eval": 273,
+      "f_slot": 4,
+      "reason": "retry",
+      "source": "F",
+      "spent": 673
+    },
+    "131900410": {
+      "extra": 17,
+      "extra_eval": 546,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 617
+    },
+    "131900411": {
+      "extra": 19,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 784
+    },
+    "131900412": {
+      "extra": 15,
+      "extra_eval": 1092,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 714
+    },
+    "131900413": {
+      "extra": 19,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 865
+    },
+    "131900414": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 612
+    },
+    "131900415": {
+      "extra": 19,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 526
+    },
+    "131900416": {
+      "extra": 82,
+      "extra_eval": 1365,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 869
+    },
+    "131900417": {
+      "extra": 32,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 739
+    },
+    "131900418": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 633
+    },
+    "131900419": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 619
+    },
+    "131900420": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 579
+    },
+    "131900421": {
+      "extra": 19,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 814
+    },
+    "131900422": {
+      "extra": 19,
+      "extra_eval": 1365,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 692
+    },
+    "131900423": {
+      "extra": 21,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 720
+    },
+    "131900424": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 625
+    },
+    "131900425": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 712
+    },
+    "131900426": {
+      "extra": 17,
+      "extra_eval": 273,
+      "f_slot": 4,
+      "reason": "retry",
+      "source": "F",
+      "spent": 724
+    },
+    "131900427": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 630
+    },
+    "131900428": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 677
+    },
+    "131900429": {
+      "extra": 127,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 813
+    },
+    "131900430": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 3,
+      "reason": "insufficient_slack",
+      "source": "T",
+      "spent": 907
+    },
+    "131900431": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 602
+    },
+    "131900432": {
+      "extra": 15,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 654
+    },
+    "131900433": {
+      "extra": 15,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 729
+    },
+    "131900434": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 562
+    },
+    "131900435": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 652
+    },
+    "131900436": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 667
+    },
+    "131900437": {
+      "extra": 82,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 860
+    },
+    "131900438": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 716
+    },
+    "131900439": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 685
+    },
+    "131900440": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 3,
+      "reason": "insufficient_slack",
+      "source": "T",
+      "spent": 943
+    },
+    "131900441": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 732
+    },
+    "131900442": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 786
+    },
+    "131900443": {
+      "extra": 113,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 861
+    },
+    "131900444": {
+      "extra": 62,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 833
+    },
+    "131900445": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 564
+    },
+    "131900446": {
+      "extra": 112,
+      "extra_eval": 1092,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 896
+    },
+    "131900447": {
+      "extra": 13,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 717
+    },
+    "131900448": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 680
+    },
+    "131900449": {
+      "extra": 94,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 847
+    },
+    "131900450": {
+      "extra": 17,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 664
+    },
+    "131900451": {
+      "extra": 19,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 857
+    },
+    "131900452": {
+      "extra": 19,
+      "extra_eval": 1911,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 779
+    },
+    "131900453": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 617
+    },
+    "131900454": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 561
+    },
+    "131900455": {
+      "extra": 28,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 706
+    },
+    "131900500": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 608
+    },
+    "131900501": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 584
+    },
+    "131900502": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 491
+    },
+    "131900503": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 586
+    },
+    "131900504": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 664
+    },
+    "131900505": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 584
+    },
+    "131900506": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 548
+    },
+    "131900507": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 646
+    },
+    "131900508": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 520
+    },
+    "131900509": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 642
+    },
+    "131900510": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 502
+    },
+    "131900511": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 482
+    },
+    "131900512": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 482
+    },
+    "131900513": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 532
+    },
+    "131900514": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 574
+    },
+    "131900515": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 578
+    },
+    "131900516": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 544
+    },
+    "131900517": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 622
+    },
+    "131900518": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 483
+    },
+    "131900519": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 466
+    },
+    "131900520": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 594
+    },
+    "131900521": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 542
+    },
+    "131900522": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 613
+    },
+    "131900523": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 568
+    },
+    "131900524": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 608
+    },
+    "131900525": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 512
+    },
+    "131900526": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 528
+    },
+    "131900527": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 590
+    },
+    "131900528": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 630
+    },
+    "131900529": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 662
+    },
+    "131900530": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 570
+    },
+    "131900531": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 474
+    },
+    "131900532": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 589
+    },
+    "131900533": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 542
+    },
+    "131900534": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 544
+    },
+    "131900535": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 599
+    },
+    "131900536": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 470
+    },
+    "131900537": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 498
+    },
+    "131900538": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 676
+    },
+    "131900539": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 403
+    },
+    "131900540": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 476
+    },
+    "131900541": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 464
+    },
+    "131900542": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 458
+    },
+    "131900543": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 449
+    },
+    "131900544": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 526
+    },
+    "131900545": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 611
+    },
+    "131900546": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 464
+    },
+    "131900547": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 503
+    },
+    "131900548": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 548
+    },
+    "131900549": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 380
+    },
+    "131900550": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 552
+    },
+    "131900551": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 509
+    },
+    "131900552": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 472
+    },
+    "131900553": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 574
+    },
+    "131900554": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 538
+    },
+    "131900555": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 510
+    },
+    "131900600": {
+      "reason": "inherit",
+      "source": "T"
+    },
+    "131900601": {
+      "reason": "inherit",
+      "source": "T"
+    },
+    "131900602": {
+      "reason": "inherit",
+      "source": "T"
+    },
+    "131900603": {
+      "reason": "inherit",
+      "source": "T"
+    },
+    "131900604": {
+      "reason": "inherit",
+      "source": "T"
+    },
+    "131900605": {
+      "reason": "inherit",
+      "source": "T"
+    },
+    "131900606": {
+      "reason": "inherit",
+      "source": "T"
+    },
+    "131900607": {
+      "reason": "inherit",
+      "source": "T"
+    },
+    "131900700": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 3,
+      "reason": "insufficient_slack",
+      "source": "T",
+      "spent": 901
+    },
+    "131900701": {
+      "reason": "inherit",
+      "source": "T"
+    },
+    "131900702": {
+      "reason": "inherit",
+      "source": "T"
+    },
+    "131900703": {
+      "reason": "inherit",
+      "source": "T"
+    },
+    "131900704": {
+      "reason": "inherit",
+      "source": "T"
+    },
+    "131900705": {
+      "reason": "inherit",
+      "source": "T"
+    },
+    "131900706": {
+      "reason": "inherit",
+      "source": "T"
+    },
+    "131900707": {
+      "reason": "inherit",
+      "source": "T"
+    },
+    "131900800": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 827
+    },
+    "131900801": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 3,
+      "reason": "insufficient_slack",
+      "source": "T",
+      "spent": 903
+    },
+    "131900802": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 3,
+      "reason": "insufficient_slack",
+      "source": "T",
+      "spent": 940
+    },
+    "131900803": {
+      "extra": 128,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 879
+    },
+    "131900804": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 4,
+      "reason": "insufficient_slack",
+      "source": "T",
+      "spent": 940
+    },
+    "131900805": {
+      "extra": 79,
+      "extra_eval": 273,
+      "f_slot": 4,
+      "reason": "retry",
+      "source": "F",
+      "spent": 818
+    },
+    "131900806": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 3,
+      "reason": "insufficient_slack",
+      "source": "T",
+      "spent": 952
+    },
+    "131900807": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 711
+    },
+    "131900900": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 4,
+      "reason": "insufficient_slack",
+      "source": "T",
+      "spent": 940
+    },
+    "131900901": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 357
+    },
+    "131900902": {
+      "extra": 62,
+      "extra_eval": 273,
+      "f_slot": 5,
+      "reason": "retry",
+      "source": "F",
+      "spent": 663
+    },
+    "131900903": {
+      "extra": 105,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 668
+    },
+    "131900904": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 335
+    },
+    "131900905": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 263
+    },
+    "131900906": {
+      "extra": 97,
+      "extra_eval": 273,
+      "f_slot": 4,
+      "reason": "retry",
+      "source": "F",
+      "spent": 821
+    },
+    "131900907": {
+      "extra": 128,
+      "extra_eval": 273,
+      "f_slot": 5,
+      "reason": "retry",
+      "source": "F",
+      "spent": 330
+    },
+    "131901000": {
+      "extra": 15,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 600
+    },
+    "131901001": {
+      "extra": 80,
+      "extra_eval": 819,
+      "f_slot": 4,
+      "reason": "retry",
+      "source": "F",
+      "spent": 803
+    },
+    "131901002": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 569
+    },
+    "131901003": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 464
+    },
+    "131901004": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 590
+    },
+    "131901005": {
+      "extra": 29,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 822
+    },
+    "131901006": {
+      "extra": 16,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 640
+    },
+    "131901007": {
+      "extra": 128,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 789
+    },
+    "131901008": {
+      "extra": 23,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 752
+    },
+    "131901009": {
+      "extra": 35,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 836
+    },
+    "131901010": {
+      "extra": 21,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 504
+    },
+    "131901011": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 583
+    },
+    "131901012": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 562
+    },
+    "131901013": {
+      "extra": 17,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 808
+    },
+    "131901014": {
+      "extra": 27,
+      "extra_eval": 273,
+      "f_slot": 5,
+      "reason": "retry",
+      "source": "F",
+      "spent": 769
+    },
+    "131901015": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 458
+    },
+    "131901016": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 570
+    },
+    "131901017": {
+      "extra": 59,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 741
+    },
+    "131901018": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 618
+    },
+    "131901019": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 509
+    },
+    "131901020": {
+      "extra": 26,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 812
+    },
+    "131901021": {
+      "extra": 18,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 609
+    },
+    "131901022": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 557
+    },
+    "131901023": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 598
+    },
+    "131901100": {
+      "extra": 128,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 725
+    },
+    "131901101": {
+      "extra": 32,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 763
+    },
+    "131901102": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 652
+    },
+    "131901103": {
+      "extra": 26,
+      "extra_eval": 273,
+      "f_slot": 5,
+      "reason": "retry",
+      "source": "F",
+      "spent": 748
+    },
+    "131901104": {
+      "extra": 21,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 791
+    },
+    "131901105": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 611
+    },
+    "131901106": {
+      "extra": 74,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 882
+    },
+    "131901107": {
+      "extra": 60,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 735
+    },
+    "131901108": {
+      "extra": 19,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 618
+    },
+    "131901109": {
+      "extra": 26,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 752
+    },
+    "131901110": {
+      "extra": 22,
+      "extra_eval": 273,
+      "f_slot": 5,
+      "reason": "retry",
+      "source": "F",
+      "spent": 753
+    },
+    "131901111": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 651
+    },
+    "131901112": {
+      "extra": 53,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 735
+    },
+    "131901113": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 3,
+      "reason": "insufficient_slack",
+      "source": "T",
+      "spent": 1024
+    },
+    "131901114": {
+      "extra": 58,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 815
+    },
+    "131901115": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 710
+    },
+    "131901116": {
+      "extra": 45,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 787
+    },
+    "131901117": {
+      "extra": 30,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 647
+    },
+    "131901118": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 562
+    },
+    "131901119": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 3,
+      "reason": "insufficient_slack",
+      "source": "T",
+      "spent": 909
+    },
+    "131901120": {
+      "extra": 108,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 875
+    },
+    "131901121": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 646
+    },
+    "131901122": {
+      "extra": 128,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 724
+    },
+    "131901123": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 715
+    },
+    "131901200": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 547
+    },
+    "131901201": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 699
+    },
+    "131901202": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 522
+    },
+    "131901203": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 559
+    },
+    "131901204": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 635
+    },
+    "131901205": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 631
+    },
+    "131901206": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 472
+    },
+    "131901207": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 650
+    },
+    "131901208": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 628
+    },
+    "131901209": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 738
+    },
+    "131901210": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 535
+    },
+    "131901211": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 505
+    },
+    "131901212": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 522
+    },
+    "131901213": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 637
+    },
+    "131901214": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 513
+    },
+    "131901215": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 653
+    },
+    "131901216": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 451
+    },
+    "131901217": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 635
+    },
+    "131901218": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 619
+    },
+    "131901219": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 449
+    },
+    "131901220": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 755
+    },
+    "131901221": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 602
+    },
+    "131901222": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 776
+    },
+    "131901223": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 628
+    },
+    "131901300": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 720
+    },
+    "131901301": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 3,
+      "reason": "insufficient_slack",
+      "source": "T",
+      "spent": 917
+    },
+    "131901302": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 3,
+      "reason": "insufficient_slack",
+      "source": "T",
+      "spent": 988
+    },
+    "131901303": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 3,
+      "reason": "insufficient_slack",
+      "source": "T",
+      "spent": 920
+    },
+    "131901304": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 736
+    },
+    "131901305": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 691
+    },
+    "131901306": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 841
+    },
+    "131901307": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 958
+    },
+    "131901308": {
+      "extra": 15,
+      "extra_eval": 1092,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 706
+    },
+    "131901309": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 695
+    },
+    "131901310": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 675
+    },
+    "131901311": {
+      "extra": 15,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 857
+    },
+    "131901312": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 593
+    },
+    "131901313": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 642
+    },
+    "131901314": {
+      "extra": 15,
+      "extra_eval": 1092,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 689
+    },
+    "131901315": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 748
+    },
+    "131901316": {
+      "extra": 15,
+      "extra_eval": 1365,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 684
+    },
+    "131901317": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 677
+    },
+    "131901318": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 706
+    },
+    "131901319": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 3,
+      "reason": "insufficient_slack",
+      "source": "T",
+      "spent": 926
+    },
+    "131901400": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 3,
+      "reason": "insufficient_slack",
+      "source": "T",
+      "spent": 976
+    },
+    "131901401": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 553
+    },
+    "131901402": {
+      "extra": 17,
+      "extra_eval": 1365,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 829
+    },
+    "131901403": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 580
+    },
+    "131901404": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 670
+    },
+    "131901405": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 653
+    },
+    "131901406": {
+      "extra": 19,
+      "extra_eval": 1365,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 827
+    },
+    "131901407": {
+      "extra": 119,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 295
+    },
+    "131901408": {
+      "extra": 128,
+      "extra_eval": 273,
+      "f_slot": 5,
+      "reason": "retry",
+      "source": "F",
+      "spent": 632
+    },
+    "131901409": {
+      "extra": 15,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 622
+    },
+    "131901410": {
+      "extra": 36,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 711
+    },
+    "131901411": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 678
+    },
+    "131901412": {
+      "extra": 104,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 603
+    },
+    "131901413": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 615
+    },
+    "131901414": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 552
+    },
+    "131901415": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 636
+    },
+    "131901416": {
+      "extra": 22,
+      "extra_eval": 273,
+      "f_slot": 4,
+      "reason": "retry",
+      "source": "F",
+      "spent": 582
+    },
+    "131901417": {
+      "extra": 49,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 780
+    },
+    "131901418": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 448
+    },
+    "131901419": {
+      "extra": 77,
+      "extra_eval": 819,
+      "f_slot": 5,
+      "reason": "retry",
+      "source": "F",
+      "spent": 644
+    }
+  },
+  "previous_primary": {
+    "extra_attempts": 2367,
+    "extra_evaluations": 33579,
+    "n": 336,
+    "routes": {
+      "insufficient_slack": 4,
+      "ordinary": 272,
+      "retry": 60
+    },
+    "skipped_F_proofs": [
+      131900332,
+      131900430,
+      131900440
+    ],
+    "tally": {
+      "C": {
+        "proof": 154,
+        "returned": 305,
+        "strict": 301
+      },
+      "F": {
+        "proof": 155,
+        "returned": 308,
+        "strict": 303
+      },
+      "G": {
+        "proof": 152,
+        "returned": 305,
+        "strict": 300
+      },
+      "R": {
+        "proof": 143,
+        "returned": 287,
+        "strict": 283
+      },
+      "T": {
+        "proof": 137,
+        "returned": 272,
+        "strict": 268
+      }
+    }
+  }
+}

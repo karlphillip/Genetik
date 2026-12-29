@@ -1,0 +1,932 @@
+{
+  "groups": {
+    "rank_six": {
+      "both_protected": 0,
+      "last_shape_0": 32,
+      "last_shape_1": 32,
+      "ordinary_0": 18,
+      "ordinary_1": 18,
+      "pairs": 32,
+      "retry_0": 14,
+      "retry_1": 14,
+      "same_eight": 24,
+      "same_last": 32
+    },
+    "unfiltered": {
+      "both_protected": 0,
+      "ordinary_0": 13,
+      "ordinary_1": 13,
+      "pairs": 32,
+      "retry_0": 19,
+      "retry_1": 19,
+      "same_eight": 25,
+      "same_last": 32
+    }
+  },
+  "losses": [],
+  "pairs": {
+    "132900046": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900046,
+        "reason": "ordinary",
+        "t_winner": 8
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900047,
+        "reason": "ordinary",
+        "t_winner": 8
+      }
+    ],
+    "132900126": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900126,
+        "reason": "ordinary",
+        "t_winner": 8
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900127,
+        "reason": "ordinary",
+        "t_winner": 8
+      }
+    ],
+    "132900186": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900186,
+        "reason": "ordinary",
+        "t_winner": 8
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900187,
+        "reason": "ordinary",
+        "t_winner": 8
+      }
+    ],
+    "132900190": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900190,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900191,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132900194": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900194,
+        "reason": "ordinary",
+        "t_winner": 8
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900195,
+        "reason": "ordinary",
+        "t_winner": 8
+      }
+    ],
+    "132900212": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900212,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900213,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132900234": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900234,
+        "reason": "ordinary",
+        "t_winner": 8
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900235,
+        "reason": "ordinary",
+        "t_winner": 8
+      }
+    ],
+    "132900248": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900248,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900249,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132900268": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900268,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900269,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132900332": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900332,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900333,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132900350": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900350,
+        "reason": "ordinary",
+        "t_winner": 8
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900351,
+        "reason": "ordinary",
+        "t_winner": 8
+      }
+    ],
+    "132900398": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900398,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900399,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132900442": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900442,
+        "reason": "ordinary",
+        "t_winner": 8
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900443,
+        "reason": "ordinary",
+        "t_winner": 8
+      }
+    ],
+    "132900516": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900516,
+        "reason": "ordinary",
+        "t_winner": 8
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900517,
+        "reason": "ordinary",
+        "t_winner": 8
+      }
+    ],
+    "132900602": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900602,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900603,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132900634": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900634,
+        "reason": "ordinary",
+        "t_winner": 8
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900635,
+        "reason": "ordinary",
+        "t_winner": 8
+      }
+    ],
+    "132900700": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900700,
+        "reason": "ordinary",
+        "t_winner": 8
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900701,
+        "reason": "ordinary",
+        "t_winner": 8
+      }
+    ],
+    "132900800": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900800,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900801,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132900814": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900814,
+        "reason": "ordinary",
+        "t_winner": 8
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900815,
+        "reason": "ordinary",
+        "t_winner": 8
+      }
+    ],
+    "132900840": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900840,
+        "reason": "ordinary",
+        "t_winner": 8
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900841,
+        "reason": "ordinary",
+        "t_winner": 8
+      }
+    ],
+    "132900860": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900860,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900861,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132900870": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900870,
+        "reason": "ordinary",
+        "t_winner": 8
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900871,
+        "reason": "ordinary",
+        "t_winner": 8
+      }
+    ],
+    "132900874": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900874,
+        "reason": "ordinary",
+        "t_winner": 8
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900875,
+        "reason": "ordinary",
+        "t_winner": 8
+      }
+    ],
+    "132900934": [
+      {
+        "first_matching_slot": 8,
+        "id": 132900934,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132900935,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132901002": [
+      {
+        "first_matching_slot": 8,
+        "id": 132901002,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132901003,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132901134": [
+      {
+        "first_matching_slot": 8,
+        "id": 132901134,
+        "reason": "ordinary",
+        "t_winner": 8
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132901135,
+        "reason": "ordinary",
+        "t_winner": 8
+      }
+    ],
+    "132901174": [
+      {
+        "first_matching_slot": 8,
+        "id": 132901174,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132901175,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132901182": [
+      {
+        "first_matching_slot": 8,
+        "id": 132901182,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132901183,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132901186": [
+      {
+        "first_matching_slot": 8,
+        "id": 132901186,
+        "reason": "ordinary",
+        "t_winner": 8
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132901187,
+        "reason": "ordinary",
+        "t_winner": 8
+      }
+    ],
+    "132901202": [
+      {
+        "first_matching_slot": 8,
+        "id": 132901202,
+        "reason": "ordinary",
+        "t_winner": 8
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132901203,
+        "reason": "ordinary",
+        "t_winner": 8
+      }
+    ],
+    "132901348": [
+      {
+        "first_matching_slot": 8,
+        "id": 132901348,
+        "reason": "ordinary",
+        "t_winner": 8
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132901349,
+        "reason": "ordinary",
+        "t_winner": 8
+      }
+    ],
+    "132901406": [
+      {
+        "first_matching_slot": 8,
+        "id": 132901406,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 8,
+        "id": 132901407,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132910000": [
+      {
+        "first_matching_slot": 0,
+        "id": 132910000,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 0,
+        "id": 132910001,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132910002": [
+      {
+        "first_matching_slot": 4,
+        "id": 132910002,
+        "reason": "ordinary",
+        "t_winner": 4
+      },
+      {
+        "first_matching_slot": 4,
+        "id": 132910003,
+        "reason": "ordinary",
+        "t_winner": 4
+      }
+    ],
+    "132910004": [
+      {
+        "first_matching_slot": 3,
+        "id": 132910004,
+        "reason": "ordinary",
+        "t_winner": 3
+      },
+      {
+        "first_matching_slot": 3,
+        "id": 132910005,
+        "reason": "ordinary",
+        "t_winner": 3
+      }
+    ],
+    "132910006": [
+      {
+        "first_matching_slot": 3,
+        "id": 132910006,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 3,
+        "id": 132910007,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132910008": [
+      {
+        "first_matching_slot": 6,
+        "id": 132910008,
+        "reason": "ordinary",
+        "t_winner": 6
+      },
+      {
+        "first_matching_slot": 6,
+        "id": 132910009,
+        "reason": "ordinary",
+        "t_winner": 6
+      }
+    ],
+    "132910010": [
+      {
+        "first_matching_slot": 4,
+        "id": 132910010,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 4,
+        "id": 132910011,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132910012": [
+      {
+        "first_matching_slot": 4,
+        "id": 132910012,
+        "reason": "ordinary",
+        "t_winner": 4
+      },
+      {
+        "first_matching_slot": 4,
+        "id": 132910013,
+        "reason": "ordinary",
+        "t_winner": 4
+      }
+    ],
+    "132910014": [
+      {
+        "first_matching_slot": 3,
+        "id": 132910014,
+        "reason": "ordinary",
+        "t_winner": 3
+      },
+      {
+        "first_matching_slot": 3,
+        "id": 132910015,
+        "reason": "ordinary",
+        "t_winner": 3
+      }
+    ],
+    "132910016": [
+      {
+        "first_matching_slot": 4,
+        "id": 132910016,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 4,
+        "id": 132910017,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132910018": [
+      {
+        "first_matching_slot": 7,
+        "id": 132910018,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 7,
+        "id": 132910019,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132910020": [
+      {
+        "first_matching_slot": 4,
+        "id": 132910020,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 4,
+        "id": 132910021,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132910022": [
+      {
+        "first_matching_slot": 3,
+        "id": 132910022,
+        "reason": "ordinary",
+        "t_winner": 3
+      },
+      {
+        "first_matching_slot": 3,
+        "id": 132910023,
+        "reason": "ordinary",
+        "t_winner": 3
+      }
+    ],
+    "132910024": [
+      {
+        "first_matching_slot": 4,
+        "id": 132910024,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 4,
+        "id": 132910025,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132910026": [
+      {
+        "first_matching_slot": 4,
+        "id": 132910026,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 4,
+        "id": 132910027,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132910028": [
+      {
+        "first_matching_slot": 4,
+        "id": 132910028,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 4,
+        "id": 132910029,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132910030": [
+      {
+        "first_matching_slot": 0,
+        "id": 132910030,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 0,
+        "id": 132910031,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132910032": [
+      {
+        "first_matching_slot": 3,
+        "id": 132910032,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 3,
+        "id": 132910033,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132910034": [
+      {
+        "first_matching_slot": 5,
+        "id": 132910034,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 5,
+        "id": 132910035,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132910036": [
+      {
+        "first_matching_slot": 3,
+        "id": 132910036,
+        "reason": "ordinary",
+        "t_winner": 3
+      },
+      {
+        "first_matching_slot": 3,
+        "id": 132910037,
+        "reason": "ordinary",
+        "t_winner": 3
+      }
+    ],
+    "132910038": [
+      {
+        "first_matching_slot": 5,
+        "id": 132910038,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 5,
+        "id": 132910039,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132910040": [
+      {
+        "first_matching_slot": 3,
+        "id": 132910040,
+        "reason": "ordinary",
+        "t_winner": 3
+      },
+      {
+        "first_matching_slot": 3,
+        "id": 132910041,
+        "reason": "ordinary",
+        "t_winner": 3
+      }
+    ],
+    "132910042": [
+      {
+        "first_matching_slot": 5,
+        "id": 132910042,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 5,
+        "id": 132910043,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132910044": [
+      {
+        "first_matching_slot": 3,
+        "id": 132910044,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 3,
+        "id": 132910045,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132910046": [
+      {
+        "first_matching_slot": 3,
+        "id": 132910046,
+        "reason": "ordinary",
+        "t_winner": 3
+      },
+      {
+        "first_matching_slot": 3,
+        "id": 132910047,
+        "reason": "ordinary",
+        "t_winner": 3
+      }
+    ],
+    "132910048": [
+      {
+        "first_matching_slot": 4,
+        "id": 132910048,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 4,
+        "id": 132910049,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132910050": [
+      {
+        "first_matching_slot": 3,
+        "id": 132910050,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 3,
+        "id": 132910051,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132910052": [
+      {
+        "first_matching_slot": 3,
+        "id": 132910052,
+        "reason": "ordinary",
+        "t_winner": 3
+      },
+      {
+        "first_matching_slot": 3,
+        "id": 132910053,
+        "reason": "ordinary",
+        "t_winner": 3
+      }
+    ],
+    "132910054": [
+      {
+        "first_matching_slot": 3,
+        "id": 132910054,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 3,
+        "id": 132910055,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132910056": [
+      {
+        "first_matching_slot": 3,
+        "id": 132910056,
+        "reason": "retry",
+        "t_winner": 0
+      },
+      {
+        "first_matching_slot": 3,
+        "id": 132910057,
+        "reason": "retry",
+        "t_winner": 0
+      }
+    ],
+    "132910058": [
+      {
+        "first_matching_slot": 3,
+        "id": 132910058,
+        "reason": "ordinary",
+        "t_winner": 3
+      },
+      {
+        "first_matching_slot": 3,
+        "id": 132910059,
+        "reason": "ordinary",
+        "t_winner": 3
+      }
+    ],
+    "132910060": [
+      {
+        "first_matching_slot": 6,
+        "id": 132910060,
+        "reason": "ordinary",
+        "t_winner": 6
+      },
+      {
+        "first_matching_slot": 6,
+        "id": 132910061,
+        "reason": "ordinary",
+        "t_winner": 6
+      }
+    ],
+    "132910062": [
+      {
+        "first_matching_slot": 6,
+        "id": 132910062,
+        "reason": "ordinary",
+        "t_winner": 6
+      },
+      {
+        "first_matching_slot": 6,
+        "id": 132910063,
+        "reason": "ordinary",
+        "t_winner": 6
+      }
+    ]
+  },
+  "preselection_id_changes": [],
+  "work": {
+    "attempts": 3127,
+    "evaluations": 34125,
+    "max_spent": 950,
+    "ninth": 66
+  }
+}

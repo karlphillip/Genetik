@@ -1,0 +1,1065 @@
+{
+  "all": {
+    "extra_attempts": 3127,
+    "extra_evaluations": 34125,
+    "n": 128,
+    "routes": {
+      "ordinary": 62,
+      "retry": 66
+    },
+    "skipped_F_proofs": [],
+    "tally": {
+      "C": {
+        "proof": 68,
+        "returned": 84,
+        "strict": 84
+      },
+      "F": {
+        "proof": 68,
+        "returned": 75,
+        "strict": 75
+      },
+      "G": {
+        "proof": 68,
+        "returned": 75,
+        "strict": 75
+      },
+      "R": {
+        "proof": 68,
+        "returned": 73,
+        "strict": 73
+      },
+      "T": {
+        "proof": 62,
+        "returned": 62,
+        "strict": 62
+      }
+    }
+  },
+  "details": {
+    "132900046": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 592
+    },
+    "132900047": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 597
+    },
+    "132900126": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 438
+    },
+    "132900127": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 436
+    },
+    "132900186": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 583
+    },
+    "132900187": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 575
+    },
+    "132900190": {
+      "extra": 17,
+      "extra_eval": 819,
+      "f_slot": 7,
+      "reason": "retry",
+      "source": "F",
+      "spent": 606
+    },
+    "132900191": {
+      "extra": 23,
+      "extra_eval": 273,
+      "f_slot": 7,
+      "reason": "retry",
+      "source": "F",
+      "spent": 604
+    },
+    "132900194": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 622
+    },
+    "132900195": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 614
+    },
+    "132900212": {
+      "extra": 27,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 815
+    },
+    "132900213": {
+      "extra": 25,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 818
+    },
+    "132900234": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 429
+    },
+    "132900235": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 423
+    },
+    "132900248": {
+      "extra": 128,
+      "extra_eval": 273,
+      "f_slot": 4,
+      "reason": "retry",
+      "source": "F",
+      "spent": 817
+    },
+    "132900249": {
+      "extra": 113,
+      "extra_eval": 819,
+      "f_slot": 4,
+      "reason": "retry",
+      "source": "F",
+      "spent": 817
+    },
+    "132900268": {
+      "extra": 28,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 623
+    },
+    "132900269": {
+      "extra": 94,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 633
+    },
+    "132900332": {
+      "extra": 86,
+      "extra_eval": 819,
+      "f_slot": 6,
+      "reason": "retry",
+      "source": "F",
+      "spent": 618
+    },
+    "132900333": {
+      "extra": 72,
+      "extra_eval": 273,
+      "f_slot": 5,
+      "reason": "retry",
+      "source": "F",
+      "spent": 618
+    },
+    "132900350": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 574
+    },
+    "132900351": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 568
+    },
+    "132900398": {
+      "extra": 21,
+      "extra_eval": 273,
+      "f_slot": 5,
+      "reason": "retry",
+      "source": "F",
+      "spent": 639
+    },
+    "132900399": {
+      "extra": 126,
+      "extra_eval": 273,
+      "f_slot": 5,
+      "reason": "retry",
+      "source": "F",
+      "spent": 638
+    },
+    "132900442": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 494
+    },
+    "132900443": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 503
+    },
+    "132900516": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 569
+    },
+    "132900517": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 577
+    },
+    "132900602": {
+      "extra": 22,
+      "extra_eval": 273,
+      "f_slot": 5,
+      "reason": "retry",
+      "source": "F",
+      "spent": 619
+    },
+    "132900603": {
+      "extra": 19,
+      "extra_eval": 273,
+      "f_slot": 5,
+      "reason": "retry",
+      "source": "F",
+      "spent": 621
+    },
+    "132900634": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 501
+    },
+    "132900635": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 501
+    },
+    "132900700": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 576
+    },
+    "132900701": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 564
+    },
+    "132900800": {
+      "extra": 25,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 838
+    },
+    "132900801": {
+      "extra": 34,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 837
+    },
+    "132900814": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 687
+    },
+    "132900815": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 712
+    },
+    "132900840": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 450
+    },
+    "132900841": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 454
+    },
+    "132900860": {
+      "extra": 31,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 654
+    },
+    "132900861": {
+      "extra": 83,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 649
+    },
+    "132900870": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 559
+    },
+    "132900871": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 570
+    },
+    "132900874": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 439
+    },
+    "132900875": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 429
+    },
+    "132900934": {
+      "extra": 27,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 642
+    },
+    "132900935": {
+      "extra": 19,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 648
+    },
+    "132901002": {
+      "extra": 33,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 831
+    },
+    "132901003": {
+      "extra": 90,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 829
+    },
+    "132901134": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 287
+    },
+    "132901135": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 286
+    },
+    "132901174": {
+      "extra": 20,
+      "extra_eval": 273,
+      "f_slot": 5,
+      "reason": "retry",
+      "source": "F",
+      "spent": 819
+    },
+    "132901175": {
+      "extra": 32,
+      "extra_eval": 273,
+      "f_slot": 5,
+      "reason": "retry",
+      "source": "F",
+      "spent": 820
+    },
+    "132901182": {
+      "extra": 25,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 635
+    },
+    "132901183": {
+      "extra": 108,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 641
+    },
+    "132901186": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 763
+    },
+    "132901187": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 767
+    },
+    "132901202": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 563
+    },
+    "132901203": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 562
+    },
+    "132901348": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 637
+    },
+    "132901349": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 652
+    },
+    "132901406": {
+      "extra": 106,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 618
+    },
+    "132901407": {
+      "extra": 128,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 622
+    },
+    "132910000": {
+      "extra": 13,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 695
+    },
+    "132910001": {
+      "extra": 86,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 700
+    },
+    "132910002": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 613
+    },
+    "132910003": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 614
+    },
+    "132910004": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 452
+    },
+    "132910005": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 452
+    },
+    "132910006": {
+      "extra": 28,
+      "extra_eval": 546,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 815
+    },
+    "132910007": {
+      "extra": 15,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 814
+    },
+    "132910008": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 572
+    },
+    "132910009": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 563
+    },
+    "132910010": {
+      "extra": 15,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 608
+    },
+    "132910011": {
+      "extra": 77,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 609
+    },
+    "132910012": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 466
+    },
+    "132910013": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 463
+    },
+    "132910014": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 444
+    },
+    "132910015": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 440
+    },
+    "132910016": {
+      "extra": 15,
+      "extra_eval": 1092,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 623
+    },
+    "132910017": {
+      "extra": 18,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 631
+    },
+    "132910018": {
+      "extra": 22,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 613
+    },
+    "132910019": {
+      "extra": 15,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 619
+    },
+    "132910020": {
+      "extra": 15,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 717
+    },
+    "132910021": {
+      "extra": 63,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 701
+    },
+    "132910022": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 558
+    },
+    "132910023": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 560
+    },
+    "132910024": {
+      "extra": 23,
+      "extra_eval": 1092,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 574
+    },
+    "132910025": {
+      "extra": 102,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 568
+    },
+    "132910026": {
+      "extra": 25,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 809
+    },
+    "132910027": {
+      "extra": 18,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 809
+    },
+    "132910028": {
+      "extra": 15,
+      "extra_eval": 1365,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 815
+    },
+    "132910029": {
+      "extra": 15,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 815
+    },
+    "132910030": {
+      "extra": 28,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 821
+    },
+    "132910031": {
+      "extra": 33,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 817
+    },
+    "132910032": {
+      "extra": 19,
+      "extra_eval": 1365,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 772
+    },
+    "132910033": {
+      "extra": 19,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 772
+    },
+    "132910034": {
+      "extra": 21,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 706
+    },
+    "132910035": {
+      "extra": 30,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 708
+    },
+    "132910036": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 649
+    },
+    "132910037": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 635
+    },
+    "132910038": {
+      "extra": 20,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 716
+    },
+    "132910039": {
+      "extra": 18,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 712
+    },
+    "132910040": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 504
+    },
+    "132910041": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 499
+    },
+    "132910042": {
+      "extra": 116,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 820
+    },
+    "132910043": {
+      "extra": 128,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 821
+    },
+    "132910044": {
+      "extra": 112,
+      "extra_eval": 1911,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 814
+    },
+    "132910045": {
+      "extra": 23,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 804
+    },
+    "132910046": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 696
+    },
+    "132910047": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 701
+    },
+    "132910048": {
+      "extra": 69,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 829
+    },
+    "132910049": {
+      "extra": 82,
+      "extra_eval": 819,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 818
+    },
+    "132910050": {
+      "extra": 19,
+      "extra_eval": 1365,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 893
+    },
+    "132910051": {
+      "extra": 42,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 835
+    },
+    "132910052": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 572
+    },
+    "132910053": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 503
+    },
+    "132910054": {
+      "extra": 112,
+      "extra_eval": 1365,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 838
+    },
+    "132910055": {
+      "extra": 28,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 839
+    },
+    "132910056": {
+      "extra": 19,
+      "extra_eval": 1365,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 833
+    },
+    "132910057": {
+      "extra": 47,
+      "extra_eval": 273,
+      "f_slot": 3,
+      "reason": "retry",
+      "source": "F",
+      "spent": 843
+    },
+    "132910058": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 512
+    },
+    "132910059": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 574
+    },
+    "132910060": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 703
+    },
+    "132910061": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 703
+    },
+    "132910062": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 667
+    },
+    "132910063": {
+      "extra": 0,
+      "extra_eval": 0,
+      "f_slot": 8,
+      "reason": "ordinary",
+      "source": "T",
+      "spent": 652
+    }
+  }
+}

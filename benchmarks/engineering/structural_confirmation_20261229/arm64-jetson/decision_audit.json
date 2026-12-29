@@ -1,0 +1,74 @@
+{
+  "alternative_trial_starts_bound": 10280,
+  "assessment_hash_differences": 0,
+  "baseline_work_differences": [
+    {
+      "arm64": [
+        "593616",
+        "12",
+        "576"
+      ],
+      "case": 130900222,
+      "x86": [
+        "593616",
+        "12",
+        "573"
+      ]
+    },
+    {
+      "arm64": [
+        "593616",
+        "12",
+        "618"
+      ],
+      "case": 130900410,
+      "x86": [
+        "593616",
+        "12",
+        "694"
+      ]
+    },
+    {
+      "arm64": [
+        "589122",
+        "12",
+        "318"
+      ],
+      "case": 130901011,
+      "x86": [
+        "589122",
+        "12",
+        "439"
+      ]
+    }
+  ],
+  "h_exact_t_z_mappings": 257,
+  "max_b_plus_alternative_case_arm": [
+    130900906,
+    "R"
+  ],
+  "max_b_plus_alternative_cpu_seconds": 0.8570569999999975,
+  "max_child_cpu_seconds": 0.5766030000000057,
+  "max_child_elapsed_seconds": 0.5789483920671046,
+  "panel_cases": 272,
+  "per_case_decision_rows_equal": 1632,
+  "policy_signature_matches": {
+    "A": 257,
+    "H": 257,
+    "R": 257,
+    "T": 257,
+    "Z": 257
+  },
+  "recorded_alternative_calls": 1285,
+  "route_differences": 0,
+  "score_record_differences": 0,
+  "training_hash_differences": 0,
+  "trial_diagnostic_float_max_abs_deltas": {
+    "affine": 0.0,
+    "final_l2": 1.0658141036401503e-14,
+    "relative1": 1.5543122344752192e-15,
+    "relative2": 1.5543122344752192e-15,
+    "tangent": 0.0
+  },
+  "witness_file_byte_equal": true
+}

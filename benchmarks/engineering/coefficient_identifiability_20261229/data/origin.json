@@ -1,0 +1,8 @@
+{
+  "runs.jsonl.gz": "7fd60bd99cbbf3e726a09158f0cb5be3725e27e8a95fcd529ff364f77c5cae80",
+  "scores.jsonl.gz": "48828ea57e8f7101b770ddf3c73cb3c29288bc3e01893e82e530d9423563f69a",
+  "targets/boundary.f64": "ee55d1f14cf3fed32034c445cba770c283917d0d19eab000c29d85a34217a29b",
+  "targets/interpolation.f64": "3a8d82b25a9c7561d0d43b1cd02debaf4edd779632c8dafab563e679eb68d8fd",
+  "targets/outside.f64": "562ddc74cb7e266a521481b283a60064f881b670ccf3c175733c00ffb031ec90",
+  "targets/train.f64": "dd38b6a018f06c56e2f3aea8c137ea6b56d05a53be3045b82e3dec3f84ca82d7"
+}

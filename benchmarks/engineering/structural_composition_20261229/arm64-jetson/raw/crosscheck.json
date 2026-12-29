@@ -1,0 +1,1 @@
+{"additional": [{"arm": "R", "case": 129700006, "expression": "((0.5 * (exp((0.375 * x2)) * exp((0.375 * (x0 * x1))))) + (0.75 * cos((0.75 * x0))))", "target": "0.5*exp(0.375*(x0*x1+x2))+0.75*cos(-0.75*x0)"}], "expanded_proofs": 89, "largest_difference": 0.0, "physical_returns": 172, "restricted_proofs": 88, "score_differences": 0, "score_values": 688, "sympy": "1.12"}

@@ -1,0 +1,12 @@
+125e5c579ed6adcde4166bdf19f5f90ebaedb142a4638c15d3a80c0173ef6ac9  ./REPORT.md
+ac903bfcd0153ec599cd0b8df1a254b2c027e6b0635fc703e50b2856a6dad00d  ./REPRODUCE.md
+a3136bf4c6cc8885e08fd78b3006e5e6ad6d446e56ee9e4d0275d39a74c7a966  ./raw/audit/per_case.csv
+00d709126582899a00489a63f1fb21e24928bfede4d62a7122cd2574c2edc7b9  ./raw/audit/summary.json
+38082e704a9b9617780a5f825e2ffa8fd498706feaed7d05fbbccd5375180247  ./raw/audit/witnesses.json
+79c29394f8abf38de4f76fa32051e6f17e0364d8ffca52bdc75b8f288779f6e4  ./raw/comparison.json
+d0d43fc1e16fc480a81f6aa0677a15acc7bf687034afa75ac217465b8925b384  ./raw/crosscheck.json
+2689c49b285060c3cc398cbc66eaad6f45ec606e098ff0283ecd3ff0a4505d90  ./raw/diagnosis.json
+8c60d09277a5c28760d741d22df7a2a5417c21c04dada2bdfb4d12286fc52b46  ./raw/panel/library.tsv.gz
+28ee6bab22b5c9c9ca97b736cb5f635febbef237b41c290a98c57a0a72cd801b  ./raw/panel/meta.json
+24df022063d19cb21abdd115bbacce84a37fff25229b2214a6590c38a7726bfa  ./raw/panel/runs.jsonl.gz
+6d5f39ae2118409d9e3a6f6b5a3e963550c6d1f59293860fe6f783c414414f06  ./raw/panel/scores.jsonl.gz

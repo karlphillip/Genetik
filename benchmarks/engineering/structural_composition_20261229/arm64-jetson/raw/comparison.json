@@ -1,0 +1,577 @@
+{
+  "cases_changed": 112,
+  "counts": {
+    "A/any_non_timing_field": 112,
+    "B/any_non_timing_field": 2,
+    "B/work": 2,
+    "R/any_non_timing_field": 112,
+    "T/any_non_timing_field": 112
+  },
+  "details": {
+    "129700000": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700001": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700002": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700003": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700004": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700005": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700006": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700007": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700008": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700009": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700010": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700011": [
+      "A/any_non_timing_field",
+      "B/work",
+      "B/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700012": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700013": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700014": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700015": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700100": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700101": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700102": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700103": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700104": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700105": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700106": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700107": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700108": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700109": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700110": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700111": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700112": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700113": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700114": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700115": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700200": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700201": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700202": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700203": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700204": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700205": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700206": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700207": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700208": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700209": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700210": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700211": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700212": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700213": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700214": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700215": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700300": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700301": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700302": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700303": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700304": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700305": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700306": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700307": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700308": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700309": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700310": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700311": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700312": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700313": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700314": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700315": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700400": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700401": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700402": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700403": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700404": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700405": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700406": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700407": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700408": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700409": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700410": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700411": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700412": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700413": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700414": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700415": [
+      "A/any_non_timing_field",
+      "B/work",
+      "B/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700500": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700501": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700502": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700503": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700504": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700505": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700506": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700507": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700508": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700509": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700510": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700511": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700512": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700513": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700514": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700515": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700800": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700801": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700802": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700803": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700804": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700805": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700806": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700807": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700900": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700901": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700902": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700903": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700904": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700905": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700906": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ],
+    "129700907": [
+      "A/any_non_timing_field",
+      "R/any_non_timing_field",
+      "T/any_non_timing_field"
+    ]
+  },
+  "panel": 128
+}

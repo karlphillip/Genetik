@@ -1,0 +1,6276 @@
+{
+  "excluded": {
+    "C_changes": {
+      "F": {
+        "proof": {
+          "gain": [],
+          "loss": []
+        },
+        "returned": {
+          "gain": [],
+          "loss": []
+        },
+        "strict": {
+          "gain": [],
+          "loss": []
+        }
+      },
+      "R": {
+        "proof": {
+          "gain": [],
+          "loss": []
+        },
+        "returned": {
+          "gain": [],
+          "loss": []
+        },
+        "strict": {
+          "gain": [],
+          "loss": []
+        }
+      },
+      "T": {
+        "proof": {
+          "gain": [],
+          "loss": []
+        },
+        "returned": {
+          "gain": [],
+          "loss": []
+        },
+        "strict": {
+          "gain": [],
+          "loss": []
+        }
+      }
+    },
+    "capped_pair_histogram": {
+      "1": 3,
+      "2": 2,
+      "3": 2,
+      "4": 1,
+      "5": 3
+    },
+    "compatible_available": 0,
+    "compatible_chosen": {
+      "C": 0,
+      "F": 0,
+      "R": 0,
+      "T": 0
+    },
+    "compatible_chosen_when_several": {
+      "C": 0,
+      "F": 0,
+      "R": 0,
+      "T": 0
+    },
+    "details": [
+      {
+        "case": 131900804,
+        "choices": {
+          "C": {
+            "attempts": 94,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 94,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 110,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          3,
+          6
+        ],
+        "family": "triple_sin",
+        "grid": true
+      },
+      {
+        "case": 131900806,
+        "choices": {
+          "C": {
+            "attempts": 13,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 13,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "triple_sin",
+        "grid": true
+      },
+      {
+        "case": 131900906,
+        "choices": {
+          "C": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 97,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 28,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 5,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          3,
+          4,
+          6
+        ],
+        "family": "nested_sum",
+        "grid": true
+      },
+      {
+        "case": 131900801,
+        "choices": {
+          "C": {
+            "attempts": 93,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 93,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          5
+        ],
+        "family": "triple_sin",
+        "grid": false
+      },
+      {
+        "case": 131900803,
+        "choices": {
+          "C": {
+            "attempts": 57,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "triple_sin",
+        "grid": false
+      },
+      {
+        "case": 131900900,
+        "choices": {
+          "C": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 96,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 39,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          3,
+          4,
+          5
+        ],
+        "family": "nested_sum",
+        "grid": true
+      },
+      {
+        "case": 131900902,
+        "choices": {
+          "C": {
+            "attempts": 62,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 62,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 62,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          4
+        ],
+        "family": "nested_sum",
+        "grid": true
+      },
+      {
+        "case": 131900805,
+        "choices": {
+          "C": {
+            "attempts": 79,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 79,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 79,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 109,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          3
+        ],
+        "family": "triple_sin",
+        "grid": false
+      },
+      {
+        "case": 131900903,
+        "choices": {
+          "C": {
+            "attempts": 105,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 105,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 123,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 9,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "family": "nested_sum",
+        "grid": false
+      },
+      {
+        "case": 131900907,
+        "choices": {
+          "C": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 5,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          4
+        ],
+        "family": "nested_sum",
+        "grid": false
+      },
+      {
+        "case": 131900802,
+        "choices": {
+          "C": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 112,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 95,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "triple_sin",
+        "grid": true
+      }
+    ],
+    "extensions_returned": {
+      "C": 0,
+      "F": 0,
+      "R": 0,
+      "T": 0
+    },
+    "last_slot_capped_when_triggered": {
+      "C": 4,
+      "F": 4,
+      "R": 3,
+      "T": 6
+    },
+    "last_slot_median_attempts_when_triggered": {
+      "C": 94,
+      "F": 105,
+      "R": 93,
+      "T": 128
+    },
+    "last_slot_returns_when_triggered": {
+      "C": 0,
+      "F": 0,
+      "R": 0,
+      "T": 0
+    },
+    "n": 16,
+    "route": {
+      "no_capped_pair": 5,
+      "substitute": 11
+    },
+    "source_agreement_with_C": {
+      "F": 5,
+      "R": 5
+    },
+    "winner_proofs_after_reconstruction": {
+      "C": 0,
+      "F": 0,
+      "R": 0,
+      "T": 0
+    },
+    "winner_proofs_before_reconstruction": {
+      "C": 0,
+      "F": 0,
+      "R": 0,
+      "T": 0
+    },
+    "work_excluding_B": {
+      "C": 11371,
+      "F": 11513,
+      "R": 11287,
+      "T": 11347
+    }
+  },
+  "offset": {
+    "C_changes": {
+      "F": {
+        "proof": {
+          "gain": [],
+          "loss": []
+        },
+        "returned": {
+          "gain": [],
+          "loss": []
+        },
+        "strict": {
+          "gain": [],
+          "loss": []
+        }
+      },
+      "R": {
+        "proof": {
+          "gain": [],
+          "loss": []
+        },
+        "returned": {
+          "gain": [],
+          "loss": []
+        },
+        "strict": {
+          "gain": [],
+          "loss": []
+        }
+      },
+      "T": {
+        "proof": {
+          "gain": [],
+          "loss": []
+        },
+        "returned": {
+          "gain": [],
+          "loss": []
+        },
+        "strict": {
+          "gain": [],
+          "loss": []
+        }
+      }
+    },
+    "capped_pair_histogram": {
+      "2": 4,
+      "3": 10,
+      "4": 11,
+      "5": 5
+    },
+    "compatible_available": 23,
+    "compatible_chosen": {
+      "C": 13,
+      "F": 10,
+      "R": 9,
+      "T": 1
+    },
+    "compatible_chosen_when_several": {
+      "C": 13,
+      "F": 10,
+      "R": 9,
+      "T": 1
+    },
+    "details": [
+      {
+        "case": 131901106,
+        "choices": {
+          "C": {
+            "attempts": 74,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 74,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 21,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          3
+        ],
+        "eligible": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "case": 131901119,
+        "choices": {
+          "C": {
+            "attempts": 79,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 79,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 108,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          3
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          6
+        ],
+        "family": "biased_product",
+        "grid": false
+      },
+      {
+        "case": 131901107,
+        "choices": {
+          "C": {
+            "attempts": 25,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 60,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 25,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          5
+        ],
+        "eligible": [
+          2,
+          3,
+          5
+        ],
+        "family": "biased_product",
+        "grid": false
+      },
+      {
+        "case": 131901104,
+        "choices": {
+          "C": {
+            "attempts": 68,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 21,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 68,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "case": 131901120,
+        "choices": {
+          "C": {
+            "attempts": 108,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 108,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          3
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "case": 131901007,
+        "choices": {
+          "C": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          3
+        ],
+        "eligible": [
+          2,
+          3,
+          6
+        ],
+        "family": "biased_exp",
+        "grid": false
+      },
+      {
+        "case": 131901006,
+        "choices": {
+          "C": {
+            "attempts": 23,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 16,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 23,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          6
+        ],
+        "eligible": [
+          2,
+          3,
+          6
+        ],
+        "family": "biased_exp",
+        "grid": true
+      },
+      {
+        "case": 131901100,
+        "choices": {
+          "C": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 52,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "case": 131901013,
+        "choices": {
+          "C": {
+            "attempts": 82,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 17,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 82,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "biased_exp",
+        "grid": false
+      },
+      {
+        "case": 131901000,
+        "choices": {
+          "C": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 22,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          3
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "biased_exp",
+        "grid": true
+      },
+      {
+        "case": 131901101,
+        "choices": {
+          "C": {
+            "attempts": 32,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 32,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 32,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 88,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3
+        ],
+        "family": "biased_product",
+        "grid": false
+      },
+      {
+        "case": 131901103,
+        "choices": {
+          "C": {
+            "attempts": 26,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 26,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 29,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          4
+        ],
+        "eligible": [
+          4,
+          5,
+          6
+        ],
+        "family": "biased_product",
+        "grid": false
+      },
+      {
+        "case": 131901114,
+        "choices": {
+          "C": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 58,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 45,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          3
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "case": 131901117,
+        "choices": {
+          "C": {
+            "attempts": 30,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 30,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 53,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          5
+        ],
+        "family": "biased_product",
+        "grid": false
+      },
+      {
+        "case": 131901112,
+        "choices": {
+          "C": {
+            "attempts": 69,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 53,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 53,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          5
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "case": 131901020,
+        "choices": {
+          "C": {
+            "attempts": 121,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 26,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 121,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "biased_exp",
+        "grid": true
+      },
+      {
+        "case": 131901005,
+        "choices": {
+          "C": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 29,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 29,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "biased_exp",
+        "grid": false
+      },
+      {
+        "case": 131901017,
+        "choices": {
+          "C": {
+            "attempts": 59,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 59,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 62,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 120,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3
+        ],
+        "family": "biased_exp",
+        "grid": false
+      },
+      {
+        "case": 131901009,
+        "choices": {
+          "C": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 35,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          6
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "biased_exp",
+        "grid": false
+      },
+      {
+        "case": 131901122,
+        "choices": {
+          "C": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          5
+        ],
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "case": 131901014,
+        "choices": {
+          "C": {
+            "attempts": 27,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 27,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 27,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          4,
+          5,
+          6
+        ],
+        "family": "biased_exp",
+        "grid": true
+      },
+      {
+        "case": 131901113,
+        "choices": {
+          "C": {
+            "attempts": 89,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 21,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 65,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "biased_product",
+        "grid": false
+      },
+      {
+        "case": 131901008,
+        "choices": {
+          "C": {
+            "attempts": 23,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 23,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 47,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          6
+        ],
+        "family": "biased_exp",
+        "grid": true
+      },
+      {
+        "case": 131901110,
+        "choices": {
+          "C": {
+            "attempts": 22,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 22,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 22,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          5
+        ],
+        "eligible": [
+          4,
+          5
+        ],
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "case": 131901021,
+        "choices": {
+          "C": {
+            "attempts": 17,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 18,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 23,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          6
+        ],
+        "family": "biased_exp",
+        "grid": false
+      },
+      {
+        "case": 131901001,
+        "choices": {
+          "C": {
+            "attempts": 80,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 80,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 13,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          5
+        ],
+        "eligible": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "biased_exp",
+        "grid": false
+      },
+      {
+        "case": 131901116,
+        "choices": {
+          "C": {
+            "attempts": 45,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 45,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 112,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          3
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "case": 131901010,
+        "choices": {
+          "C": {
+            "attempts": 21,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 21,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 21,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 40,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3
+        ],
+        "family": "biased_exp",
+        "grid": true
+      },
+      {
+        "case": 131901109,
+        "choices": {
+          "C": {
+            "attempts": 75,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 26,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 59,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "biased_product",
+        "grid": false
+      },
+      {
+        "case": 131901108,
+        "choices": {
+          "C": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 63,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 53,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          5
+        ],
+        "family": "biased_product",
+        "grid": true
+      }
+    ],
+    "extensions_returned": {
+      "C": 42,
+      "F": 42,
+      "R": 42,
+      "T": 42
+    },
+    "last_slot_capped_when_triggered": {
+      "C": 4,
+      "F": 3,
+      "R": 3,
+      "T": 25
+    },
+    "last_slot_median_attempts_when_triggered": {
+      "C": 52.0,
+      "F": 29.5,
+      "R": 49.5,
+      "T": 128.0
+    },
+    "last_slot_returns_when_triggered": {
+      "C": 0,
+      "F": 0,
+      "R": 0,
+      "T": 0
+    },
+    "n": 72,
+    "route": {
+      "prefix_success": 42,
+      "substitute": 30
+    },
+    "source_agreement_with_C": {
+      "F": 15,
+      "R": 11
+    },
+    "winner_proofs_after_reconstruction": {
+      "C": 20,
+      "F": 20,
+      "R": 20,
+      "T": 20
+    },
+    "winner_proofs_before_reconstruction": {
+      "C": 0,
+      "F": 0,
+      "R": 0,
+      "T": 0
+    },
+    "work_excluding_B": {
+      "C": 46006,
+      "F": 45655,
+      "R": 45904,
+      "T": 47754
+    }
+  },
+  "primary": {
+    "C_changes": {
+      "F": {
+        "proof": {
+          "gain": [
+            131900444,
+            131900426,
+            131900400
+          ],
+          "loss": [
+            131900416,
+            131900430,
+            131900050,
+            131900452
+          ]
+        },
+        "returned": {
+          "gain": [
+            131900444,
+            131900455,
+            131900047,
+            131900426,
+            131900415,
+            131900400,
+            131900405
+          ],
+          "loss": [
+            131900012,
+            131900416,
+            131900430,
+            131900015,
+            131900451,
+            131900413,
+            131900050,
+            131900452,
+            131900429,
+            131900437
+          ]
+        },
+        "strict": {
+          "gain": [
+            131900444,
+            131900455,
+            131900047,
+            131900426,
+            131900415,
+            131900400,
+            131900405
+          ],
+          "loss": [
+            131900012,
+            131900416,
+            131900430,
+            131900015,
+            131900451,
+            131900050,
+            131900452,
+            131900429,
+            131900437
+          ]
+        }
+      },
+      "R": {
+        "proof": {
+          "gain": [
+            131900054,
+            131900444,
+            131900422,
+            131900440,
+            131900426,
+            131900324,
+            131900332,
+            131900346,
+            131900010,
+            131900400,
+            131900410,
+            131900446
+          ],
+          "loss": [
+            131900034
+          ]
+        },
+        "returned": {
+          "gain": [
+            131900351,
+            131900054,
+            131900444,
+            131900422,
+            131900421,
+            131900401,
+            131900440,
+            131900455,
+            131900349,
+            131900047,
+            131900426,
+            131900324,
+            131900332,
+            131900346,
+            131900400,
+            131900410,
+            131900417,
+            131900405,
+            131900423,
+            131900446,
+            131900303,
+            131900019
+          ],
+          "loss": [
+            131900012,
+            131900015,
+            131900034,
+            131900051
+          ]
+        },
+        "strict": {
+          "gain": [
+            131900351,
+            131900054,
+            131900444,
+            131900422,
+            131900421,
+            131900401,
+            131900440,
+            131900455,
+            131900349,
+            131900047,
+            131900426,
+            131900324,
+            131900332,
+            131900346,
+            131900400,
+            131900410,
+            131900417,
+            131900405,
+            131900423,
+            131900446,
+            131900303,
+            131900019
+          ],
+          "loss": [
+            131900012,
+            131900015,
+            131900034,
+            131900051
+          ]
+        }
+      },
+      "T": {
+        "proof": {
+          "gain": [
+            131900054,
+            131900444,
+            131900422,
+            131900440,
+            131900412,
+            131900426,
+            131900324,
+            131900432,
+            131900332,
+            131900346,
+            131900010,
+            131900400,
+            131900408,
+            131900410,
+            131900450,
+            131900334,
+            131900446
+          ],
+          "loss": []
+        },
+        "returned": {
+          "gain": [
+            131900351,
+            131900054,
+            131900444,
+            131900027,
+            131900422,
+            131900421,
+            131900401,
+            131900433,
+            131900409,
+            131900440,
+            131900455,
+            131900412,
+            131900349,
+            131900411,
+            131900047,
+            131900426,
+            131900324,
+            131900432,
+            131900332,
+            131900346,
+            131900010,
+            131900415,
+            131900400,
+            131900408,
+            131900410,
+            131900450,
+            131900417,
+            131900405,
+            131900423,
+            131900334,
+            131900446,
+            131900303,
+            131900019
+          ],
+          "loss": []
+        },
+        "strict": {
+          "gain": [
+            131900351,
+            131900054,
+            131900444,
+            131900027,
+            131900422,
+            131900421,
+            131900401,
+            131900433,
+            131900409,
+            131900440,
+            131900455,
+            131900412,
+            131900349,
+            131900411,
+            131900047,
+            131900426,
+            131900324,
+            131900432,
+            131900332,
+            131900346,
+            131900010,
+            131900415,
+            131900400,
+            131900408,
+            131900410,
+            131900450,
+            131900417,
+            131900405,
+            131900423,
+            131900334,
+            131900446,
+            131900303,
+            131900019
+          ],
+          "loss": []
+        }
+      }
+    },
+    "capped_pair_histogram": {
+      "2": 1,
+      "3": 24,
+      "4": 26,
+      "5": 13
+    },
+    "compatible_available": 49,
+    "compatible_chosen": {
+      "C": 33,
+      "F": 35,
+      "R": 11,
+      "T": 1
+    },
+    "compatible_chosen_when_several": {
+      "C": 33,
+      "F": 35,
+      "R": 11,
+      "T": 1
+    },
+    "details": [
+      {
+        "case": 131900046,
+        "choices": {
+          "C": {
+            "attempts": 13,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 23,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 23,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          4,
+          5,
+          6
+        ],
+        "family": "triple_exp",
+        "grid": true
+      },
+      {
+        "case": 131900012,
+        "choices": {
+          "C": {
+            "attempts": 90,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 25,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 25,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          3
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "triple_exp",
+        "grid": true
+      },
+      {
+        "case": 131900416,
+        "choices": {
+          "C": {
+            "attempts": 74,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 82,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 74,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "family": "nonlinear_product",
+        "grid": true
+      },
+      {
+        "case": 131900403,
+        "choices": {
+          "C": {
+            "attempts": 76,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 72,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 17,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "nonlinear_product",
+        "grid": false
+      },
+      {
+        "case": 131900351,
+        "choices": {
+          "C": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 69,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 91,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "family": "cos_contrast",
+        "grid": false
+      },
+      {
+        "case": 131900054,
+        "choices": {
+          "C": {
+            "attempts": 13,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 13,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 13,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 28,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "triple_exp",
+        "grid": true
+      },
+      {
+        "case": 131900444,
+        "choices": {
+          "C": {
+            "attempts": 19,
+            "proof": 1,
+            "returned": 1,
+            "source": 5,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 62,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 88,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          5
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": true
+      },
+      {
+        "case": 131900027,
+        "choices": {
+          "C": {
+            "attempts": 13,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 13,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 13,
+            "proof": 0,
+            "returned": 1,
+            "source": 3,
+            "strict": 1
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          6
+        ],
+        "family": "triple_exp",
+        "grid": false
+      },
+      {
+        "case": 131900422,
+        "choices": {
+          "C": {
+            "attempts": 19,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 19,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 53,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          5,
+          6
+        ],
+        "family": "nonlinear_product",
+        "grid": true
+      },
+      {
+        "case": 131900421,
+        "choices": {
+          "C": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 45,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": false
+      },
+      {
+        "case": 131900401,
+        "choices": {
+          "C": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 1,
+            "source": 3,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 1,
+            "source": 3,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 30,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          3
+        ],
+        "eligible": [
+          3,
+          4,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": false
+      },
+      {
+        "case": 131900041,
+        "choices": {
+          "C": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 27,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 40,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "triple_exp",
+        "grid": false
+      },
+      {
+        "case": 131900433,
+        "choices": {
+          "C": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "T": {
+            "attempts": 126,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": false
+      },
+      {
+        "case": 131900409,
+        "choices": {
+          "C": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 1,
+            "source": 3,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 1,
+            "source": 3,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 1,
+            "source": 3,
+            "strict": 1
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          3
+        ],
+        "eligible": [
+          3,
+          4,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": false
+      },
+      {
+        "case": 131900033,
+        "choices": {
+          "C": {
+            "attempts": 23,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 22,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 23,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          6
+        ],
+        "family": "triple_exp",
+        "grid": false
+      },
+      {
+        "case": 131900440,
+        "choices": {
+          "C": {
+            "attempts": 19,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 19,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 35,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": true
+      },
+      {
+        "case": 131900455,
+        "choices": {
+          "C": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 1,
+            "source": 5,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 28,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 28,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          5
+        ],
+        "eligible": [
+          2,
+          4,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": false
+      },
+      {
+        "case": 131900412,
+        "choices": {
+          "C": {
+            "attempts": 15,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 15,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 15,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "T": {
+            "attempts": 94,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3
+        ],
+        "family": "nonlinear_product",
+        "grid": true
+      },
+      {
+        "case": 131900430,
+        "choices": {
+          "C": {
+            "attempts": 76,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 117,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": true
+      },
+      {
+        "case": 131900013,
+        "choices": {
+          "C": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 69,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "triple_exp",
+        "grid": false
+      },
+      {
+        "case": 131900349,
+        "choices": {
+          "C": {
+            "attempts": 17,
+            "proof": 0,
+            "returned": 1,
+            "source": 3,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 17,
+            "proof": 0,
+            "returned": 1,
+            "source": 3,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 73,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          3
+        ],
+        "eligible": [
+          3,
+          4,
+          6
+        ],
+        "family": "cos_contrast",
+        "grid": false
+      },
+      {
+        "case": 131900015,
+        "choices": {
+          "C": {
+            "attempts": 3,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "triple_exp",
+        "grid": false
+      },
+      {
+        "case": 131900011,
+        "choices": {
+          "C": {
+            "attempts": 17,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 17,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 17,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          6
+        ],
+        "family": "triple_exp",
+        "grid": false
+      },
+      {
+        "case": 131900411,
+        "choices": {
+          "C": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "T": {
+            "attempts": 112,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          5,
+          6
+        ],
+        "family": "nonlinear_product",
+        "grid": false
+      },
+      {
+        "case": 131900451,
+        "choices": {
+          "C": {
+            "attempts": 79,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 79,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": false
+      },
+      {
+        "case": 131900047,
+        "choices": {
+          "C": {
+            "attempts": 17,
+            "proof": 0,
+            "returned": 1,
+            "source": 6,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 26,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 25,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          6
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "triple_exp",
+        "grid": false
+      },
+      {
+        "case": 131900426,
+        "choices": {
+          "C": {
+            "attempts": 15,
+            "proof": 1,
+            "returned": 1,
+            "source": 5,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 17,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 42,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          5
+        ],
+        "eligible": [
+          3,
+          4,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": true
+      },
+      {
+        "case": 131900447,
+        "choices": {
+          "C": {
+            "attempts": 13,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 13,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          4,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": false
+      },
+      {
+        "case": 131900413,
+        "choices": {
+          "C": {
+            "attempts": 91,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 91,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": false
+      },
+      {
+        "case": 131900055,
+        "choices": {
+          "C": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 26,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "triple_exp",
+        "grid": false
+      },
+      {
+        "case": 131900324,
+        "choices": {
+          "C": {
+            "attempts": 17,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 17,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 4,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 38,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          4,
+          5
+        ],
+        "family": "cos_contrast",
+        "grid": true
+      },
+      {
+        "case": 131900040,
+        "choices": {
+          "C": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 24,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 24,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 24,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "triple_exp",
+        "grid": true
+      },
+      {
+        "case": 131900432,
+        "choices": {
+          "C": {
+            "attempts": 15,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 15,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 15,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": true
+      },
+      {
+        "case": 131900050,
+        "choices": {
+          "C": {
+            "attempts": 43,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 25,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 45,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 13,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "triple_exp",
+        "grid": true
+      },
+      {
+        "case": 131900034,
+        "choices": {
+          "C": {
+            "attempts": 89,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 89,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 25,
+            "proof": 1,
+            "returned": 1,
+            "source": 4,
+            "strict": 1
+          },
+          "T": {
+            "attempts": 17,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          4
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "triple_exp",
+        "grid": true
+      },
+      {
+        "case": 131900051,
+        "choices": {
+          "C": {
+            "attempts": 92,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 92,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 13,
+            "proof": 0,
+            "returned": 1,
+            "source": 5,
+            "strict": 1
+          },
+          "T": {
+            "attempts": 18,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          4
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "triple_exp",
+        "grid": false
+      },
+      {
+        "case": 131900332,
+        "choices": {
+          "C": {
+            "attempts": 17,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 17,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 18,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "cos_contrast",
+        "grid": true
+      },
+      {
+        "case": 131900346,
+        "choices": {
+          "C": {
+            "attempts": 19,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 19,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 39,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "family": "cos_contrast",
+        "grid": true
+      },
+      {
+        "case": 131900038,
+        "choices": {
+          "C": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 31,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 24,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "triple_exp",
+        "grid": true
+      },
+      {
+        "case": 131900010,
+        "choices": {
+          "C": {
+            "attempts": 15,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 15,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 1,
+            "source": 3,
+            "strict": 1
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "triple_exp",
+        "grid": true
+      },
+      {
+        "case": 131900452,
+        "choices": {
+          "C": {
+            "attempts": 68,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 19,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 77,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": true
+      },
+      {
+        "case": 131900404,
+        "choices": {
+          "C": {
+            "attempts": 66,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 105,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 105,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          5
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": true
+      },
+      {
+        "case": 131900415,
+        "choices": {
+          "C": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 1,
+            "source": 4,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 1,
+            "source": 4,
+            "strict": 1
+          },
+          "T": {
+            "attempts": 36,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          4
+        ],
+        "eligible": [
+          2,
+          4,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": false
+      },
+      {
+        "case": 131900429,
+        "choices": {
+          "C": {
+            "attempts": 97,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 127,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 97,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          6
+        ],
+        "family": "nonlinear_product",
+        "grid": false
+      },
+      {
+        "case": 131900400,
+        "choices": {
+          "C": {
+            "attempts": 44,
+            "proof": 1,
+            "returned": 1,
+            "source": 3,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 84,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 57,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          3
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": true
+      },
+      {
+        "case": 131900443,
+        "choices": {
+          "C": {
+            "attempts": 93,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 113,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 113,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          5
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": false
+      },
+      {
+        "case": 131900408,
+        "choices": {
+          "C": {
+            "attempts": 42,
+            "proof": 1,
+            "returned": 1,
+            "source": 3,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 42,
+            "proof": 1,
+            "returned": 1,
+            "source": 3,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 42,
+            "proof": 1,
+            "returned": 1,
+            "source": 3,
+            "strict": 1
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          3
+        ],
+        "eligible": [
+          3,
+          4,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": true
+      },
+      {
+        "case": 131900437,
+        "choices": {
+          "C": {
+            "attempts": 99,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 82,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 80,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": false
+      },
+      {
+        "case": 131900410,
+        "choices": {
+          "C": {
+            "attempts": 17,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 17,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 42,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 59,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": true
+      },
+      {
+        "case": 131900450,
+        "choices": {
+          "C": {
+            "attempts": 17,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 17,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 17,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": true
+      },
+      {
+        "case": 131900417,
+        "choices": {
+          "C": {
+            "attempts": 32,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 32,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 24,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          4,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": false
+      },
+      {
+        "case": 131900405,
+        "choices": {
+          "C": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 1,
+            "source": 5,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 43,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 17,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          5
+        ],
+        "eligible": [
+          2,
+          4,
+          5
+        ],
+        "family": "nonlinear_product",
+        "grid": false
+      },
+      {
+        "case": 131900423,
+        "choices": {
+          "C": {
+            "attempts": 21,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 21,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 91,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 83,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "family": "nonlinear_product",
+        "grid": false
+      },
+      {
+        "case": 131900008,
+        "choices": {
+          "C": {
+            "attempts": 77,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 77,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 77,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 18,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          5
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "triple_exp",
+        "grid": true
+      },
+      {
+        "case": 131900334,
+        "choices": {
+          "C": {
+            "attempts": 19,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 19,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 19,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "cos_contrast",
+        "grid": true
+      },
+      {
+        "case": 131900026,
+        "choices": {
+          "C": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 18,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 18,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          6
+        ],
+        "family": "triple_exp",
+        "grid": true
+      },
+      {
+        "case": 131900446,
+        "choices": {
+          "C": {
+            "attempts": 112,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 112,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 90,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "family": "nonlinear_product",
+        "grid": true
+      },
+      {
+        "case": 131900039,
+        "choices": {
+          "C": {
+            "attempts": 22,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 37,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 37,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          6
+        ],
+        "family": "triple_exp",
+        "grid": false
+      },
+      {
+        "case": 131900317,
+        "choices": {
+          "C": {
+            "attempts": 7,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 31,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 17,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "cos_contrast",
+        "grid": false
+      },
+      {
+        "case": 131900028,
+        "choices": {
+          "C": {
+            "attempts": 17,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 97,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 17,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          6
+        ],
+        "family": "triple_exp",
+        "grid": true
+      },
+      {
+        "case": 131900020,
+        "choices": {
+          "C": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 28,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "triple_exp",
+        "grid": true
+      },
+      {
+        "case": 131900449,
+        "choices": {
+          "C": {
+            "attempts": 94,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 94,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 94,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          3
+        ],
+        "eligible": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "family": "nonlinear_product",
+        "grid": false
+      },
+      {
+        "case": 131900303,
+        "choices": {
+          "C": {
+            "attempts": 17,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 17,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 23,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "cos_contrast",
+        "grid": false
+      },
+      {
+        "case": 131900019,
+        "choices": {
+          "C": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 22,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "triple_exp",
+        "grid": false
+      }
+    ],
+    "exploratory_bootstrap": {
+      "proof_C_F": {
+        "interval95_counts": [
+          -6,
+          4
+        ],
+        "net": -1
+      },
+      "proof_C_R": {
+        "interval95_counts": [
+          5,
+          18
+        ],
+        "net": 11
+      },
+      "proof_C_T": {
+        "interval95_counts": [
+          10,
+          24
+        ],
+        "net": 17
+      },
+      "strict_C_F": {
+        "interval95_counts": [
+          -10,
+          6
+        ],
+        "net": -2
+      },
+      "strict_C_R": {
+        "interval95_counts": [
+          9,
+          27
+        ],
+        "net": 18
+      },
+      "strict_C_T": {
+        "interval95_counts": [
+          23,
+          43
+        ],
+        "net": 33
+      }
+    },
+    "extensions_returned": {
+      "C": 305,
+      "F": 308,
+      "R": 287,
+      "T": 272
+    },
+    "last_slot_capped_when_triggered": {
+      "C": 5,
+      "F": 1,
+      "R": 4,
+      "T": 48
+    },
+    "last_slot_median_attempts_when_triggered": {
+      "C": 19.0,
+      "F": 21.5,
+      "R": 29.0,
+      "T": 128.0
+    },
+    "last_slot_returns_when_triggered": {
+      "C": 33,
+      "F": 36,
+      "R": 15,
+      "T": 0
+    },
+    "n": 336,
+    "route": {
+      "prefix_success": 272,
+      "substitute": 64
+    },
+    "source_agreement_with_C": {
+      "F": 31,
+      "R": 19
+    },
+    "winner_proofs_after_reconstruction": {
+      "C": 154,
+      "F": 155,
+      "R": 143,
+      "T": 137
+    },
+    "winner_proofs_before_reconstruction": {
+      "C": 0,
+      "F": 0,
+      "R": 0,
+      "T": 0
+    },
+    "work_excluding_B": {
+      "C": 184674,
+      "F": 184448,
+      "R": 184789,
+      "T": 188796
+    }
+  },
+  "supported": {
+    "C_changes": {
+      "F": {
+        "proof": {
+          "gain": [],
+          "loss": []
+        },
+        "returned": {
+          "gain": [],
+          "loss": []
+        },
+        "strict": {
+          "gain": [],
+          "loss": []
+        }
+      },
+      "R": {
+        "proof": {
+          "gain": [
+            131900700
+          ],
+          "loss": []
+        },
+        "returned": {
+          "gain": [
+            131900700
+          ],
+          "loss": []
+        },
+        "strict": {
+          "gain": [
+            131900700
+          ],
+          "loss": []
+        }
+      },
+      "T": {
+        "proof": {
+          "gain": [
+            131900700
+          ],
+          "loss": []
+        },
+        "returned": {
+          "gain": [
+            131900700
+          ],
+          "loss": []
+        },
+        "strict": {
+          "gain": [
+            131900700
+          ],
+          "loss": []
+        }
+      }
+    },
+    "capped_pair_histogram": {
+      "2": 1
+    },
+    "compatible_available": 1,
+    "compatible_chosen": {
+      "C": 1,
+      "F": 1,
+      "R": 0,
+      "T": 0
+    },
+    "compatible_chosen_when_several": {
+      "C": 1,
+      "F": 1,
+      "R": 0,
+      "T": 0
+    },
+    "details": [
+      {
+        "case": 131900700,
+        "choices": {
+          "C": {
+            "attempts": 25,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 25,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 27,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          6
+        ],
+        "family": "cos_difference",
+        "grid": true
+      }
+    ],
+    "extensions_returned": {
+      "C": 1,
+      "F": 1,
+      "R": 0,
+      "T": 0
+    },
+    "last_slot_capped_when_triggered": {
+      "C": 0,
+      "F": 0,
+      "R": 0,
+      "T": 1
+    },
+    "last_slot_median_attempts_when_triggered": {
+      "C": 25,
+      "F": 25,
+      "R": 27,
+      "T": 128
+    },
+    "last_slot_returns_when_triggered": {
+      "C": 1,
+      "F": 1,
+      "R": 0,
+      "T": 0
+    },
+    "n": 16,
+    "route": {
+      "shared_B": 15,
+      "substitute": 1
+    },
+    "source_agreement_with_C": {
+      "F": 1,
+      "R": 0
+    },
+    "winner_proofs_after_reconstruction": {
+      "C": 1,
+      "F": 1,
+      "R": 0,
+      "T": 0
+    },
+    "winner_proofs_before_reconstruction": {
+      "C": 0,
+      "F": 0,
+      "R": 0,
+      "T": 0
+    },
+    "work_excluding_B": {
+      "C": 798,
+      "F": 798,
+      "R": 800,
+      "T": 901
+    }
+  },
+  "transfer": {
+    "C_changes": {
+      "F": {
+        "proof": {
+          "gain": [],
+          "loss": [
+            131901402
+          ]
+        },
+        "returned": {
+          "gain": [],
+          "loss": [
+            131901319,
+            131901303,
+            131901301
+          ]
+        },
+        "strict": {
+          "gain": [],
+          "loss": [
+            131901319,
+            131901303
+          ]
+        }
+      },
+      "R": {
+        "proof": {
+          "gain": [
+            131901316,
+            131901302,
+            131901406,
+            131901308,
+            131901314
+          ],
+          "loss": []
+        },
+        "returned": {
+          "gain": [
+            131901316,
+            131901302,
+            131901402,
+            131901308,
+            131901311,
+            131901314
+          ],
+          "loss": []
+        },
+        "strict": {
+          "gain": [
+            131901316,
+            131901302,
+            131901402,
+            131901308,
+            131901311,
+            131901314
+          ],
+          "loss": []
+        }
+      },
+      "T": {
+        "proof": {
+          "gain": [
+            131901316,
+            131901302,
+            131901406,
+            131901308,
+            131901314
+          ],
+          "loss": []
+        },
+        "returned": {
+          "gain": [
+            131901316,
+            131901302,
+            131901406,
+            131901409,
+            131901402,
+            131901308,
+            131901311,
+            131901314
+          ],
+          "loss": []
+        },
+        "strict": {
+          "gain": [
+            131901316,
+            131901302,
+            131901406,
+            131901409,
+            131901402,
+            131901308,
+            131901311,
+            131901314
+          ],
+          "loss": []
+        }
+      }
+    },
+    "capped_pair_histogram": {
+      "1": 1,
+      "2": 1,
+      "3": 3,
+      "4": 11,
+      "5": 3
+    },
+    "compatible_available": 11,
+    "compatible_chosen": {
+      "C": 6,
+      "F": 11,
+      "R": 1,
+      "T": 0
+    },
+    "compatible_chosen_when_several": {
+      "C": 6,
+      "F": 11,
+      "R": 1,
+      "T": 0
+    },
+    "details": [
+      {
+        "case": 131901316,
+        "choices": {
+          "C": {
+            "attempts": 15,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 15,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 23,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 37,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "sine_cosine_product",
+        "grid": true
+      },
+      {
+        "case": 131901410,
+        "choices": {
+          "C": {
+            "attempts": 33,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 36,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 33,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "exp_contrast",
+        "grid": true
+      },
+      {
+        "case": 131901302,
+        "choices": {
+          "C": {
+            "attempts": 39,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 39,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 97,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "sine_cosine_product",
+        "grid": true
+      },
+      {
+        "case": 131901400,
+        "choices": {
+          "C": {
+            "attempts": 79,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 79,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 20,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          4,
+          6
+        ],
+        "family": "exp_contrast",
+        "grid": true
+      },
+      {
+        "case": 131901419,
+        "choices": {
+          "C": {
+            "attempts": 77,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 77,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 77,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          4,
+          5,
+          6
+        ],
+        "family": "exp_contrast",
+        "grid": false
+      },
+      {
+        "case": 131901407,
+        "choices": {
+          "C": {
+            "attempts": 119,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 119,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 119,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 10,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2
+        ],
+        "family": "exp_contrast",
+        "grid": false
+      },
+      {
+        "case": 131901319,
+        "choices": {
+          "C": {
+            "attempts": 89,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 60,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "sine_cosine_product",
+        "grid": false
+      },
+      {
+        "case": 131901417,
+        "choices": {
+          "C": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 49,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 98,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "exp_contrast",
+        "grid": false
+      },
+      {
+        "case": 131901406,
+        "choices": {
+          "C": {
+            "attempts": 19,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 19,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 1,
+            "source": 3,
+            "strict": 1
+          },
+          "T": {
+            "attempts": 100,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "exp_contrast",
+        "grid": true
+      },
+      {
+        "case": 131901409,
+        "choices": {
+          "C": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 1,
+            "source": 3,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "T": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "exp_contrast",
+        "grid": false
+      },
+      {
+        "case": 131901402,
+        "choices": {
+          "C": {
+            "attempts": 17,
+            "proof": 0,
+            "returned": 1,
+            "source": 3,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 17,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "exp_contrast",
+        "grid": true
+      },
+      {
+        "case": 131901308,
+        "choices": {
+          "C": {
+            "attempts": 15,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 15,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 55,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 61,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          5
+        ],
+        "family": "sine_cosine_product",
+        "grid": true
+      },
+      {
+        "case": 131901416,
+        "choices": {
+          "C": {
+            "attempts": 22,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 22,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 22,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          3,
+          5
+        ],
+        "family": "exp_contrast",
+        "grid": true
+      },
+      {
+        "case": 131901311,
+        "choices": {
+          "C": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 15,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 16,
+            "proof": 0,
+            "returned": 0,
+            "source": 5,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "family": "sine_cosine_product",
+        "grid": false
+      },
+      {
+        "case": 131901412,
+        "choices": {
+          "C": {
+            "attempts": 110,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 104,
+            "proof": 0,
+            "returned": 0,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 3,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 16,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "exp_contrast",
+        "grid": true
+      },
+      {
+        "case": 131901303,
+        "choices": {
+          "C": {
+            "attempts": 92,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 21,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 100,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "family": "sine_cosine_product",
+        "grid": false
+      },
+      {
+        "case": 131901301,
+        "choices": {
+          "C": {
+            "attempts": 69,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 19,
+            "proof": 0,
+            "returned": 1,
+            "source": 2,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 69,
+            "proof": 0,
+            "returned": 0,
+            "source": 3,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "family": "sine_cosine_product",
+        "grid": false
+      },
+      {
+        "case": 131901314,
+        "choices": {
+          "C": {
+            "attempts": 15,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "F": {
+            "attempts": 15,
+            "proof": 1,
+            "returned": 1,
+            "source": 2,
+            "strict": 1
+          },
+          "R": {
+            "attempts": 21,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 38,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [
+          2
+        ],
+        "eligible": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "family": "sine_cosine_product",
+        "grid": true
+      },
+      {
+        "case": 131901408,
+        "choices": {
+          "C": {
+            "attempts": 118,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "F": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 4,
+            "strict": 0
+          },
+          "R": {
+            "attempts": 118,
+            "proof": 0,
+            "returned": 0,
+            "source": 6,
+            "strict": 0
+          },
+          "T": {
+            "attempts": 128,
+            "proof": 0,
+            "returned": 0,
+            "source": 7,
+            "strict": 0
+          }
+        },
+        "compatible_prefix_pairs": [],
+        "eligible": [
+          4,
+          5,
+          6
+        ],
+        "family": "exp_contrast",
+        "grid": true
+      }
+    ],
+    "extensions_returned": {
+      "C": 29,
+      "F": 32,
+      "R": 23,
+      "T": 21
+    },
+    "last_slot_capped_when_triggered": {
+      "C": 0,
+      "F": 1,
+      "R": 0,
+      "T": 11
+    },
+    "last_slot_median_attempts_when_triggered": {
+      "C": 33,
+      "F": 21,
+      "R": 23,
+      "T": 128
+    },
+    "last_slot_returns_when_triggered": {
+      "C": 8,
+      "F": 11,
+      "R": 2,
+      "T": 0
+    },
+    "n": 40,
+    "route": {
+      "prefix_success": 21,
+      "substitute": 19
+    },
+    "source_agreement_with_C": {
+      "F": 9,
+      "R": 7
+    },
+    "winner_proofs_after_reconstruction": {
+      "C": 14,
+      "F": 15,
+      "R": 9,
+      "T": 9
+    },
+    "winner_proofs_before_reconstruction": {
+      "C": 0,
+      "F": 0,
+      "R": 0,
+      "T": 0
+    },
+    "work_excluding_B": {
+      "C": 27441,
+      "F": 27291,
+      "R": 27369,
+      "T": 28255
+    }
+  }
+}

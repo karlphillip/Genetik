@@ -1,0 +1,20 @@
+{
+  "max": {
+    "checks": 21301,
+    "single_checks": 366,
+    "single_trials": 12,
+    "trials": 6552
+  },
+  "totals": {
+    "G_veto": 10,
+    "H_veto": 13,
+    "checks": 795428,
+    "collisions": 28,
+    "inputs": 513,
+    "refusals": 150,
+    "replacements": 233,
+    "single_checks": 19750,
+    "single_trials": 2146,
+    "trials": 289942
+  }
+}

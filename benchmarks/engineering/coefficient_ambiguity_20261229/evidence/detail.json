@@ -1,0 +1,261 @@
+{
+  "controls": {
+    "G_changed_all_bits": 16,
+    "G_changed_mse": {
+      "boundary": {
+        "equal": 13,
+        "improved": 4
+      },
+      "interpolation": {
+        "improved": 17
+      },
+      "outside": {
+        "improved": 17
+      },
+      "train": {
+        "improved": 17
+      }
+    },
+    "G_changed_proved": 17,
+    "G_changes": 17,
+    "H_extra_vetoes": [
+      {
+        "G": "proved",
+        "H": "proved",
+        "case": 136900805
+      }
+    ],
+    "gain_by_family": {},
+    "gain_by_source": {},
+    "no_policy_hit_changes": true,
+    "vetoes": [
+      {
+        "G": "proved",
+        "O": "proved",
+        "U": "proved",
+        "U_bits": [
+          128,
+          256,
+          256,
+          27
+        ],
+        "any_true_neighbor": false,
+        "case": 134900114
+      },
+      {
+        "G": "proved",
+        "O": "proved",
+        "U": "disproved",
+        "U_bits": [
+          128,
+          238,
+          153,
+          19
+        ],
+        "any_true_neighbor": false,
+        "case": 134900138
+      },
+      {
+        "G": "proved",
+        "O": "proved",
+        "U": "proved",
+        "U_bits": [
+          128,
+          256,
+          256,
+          27
+        ],
+        "any_true_neighbor": false,
+        "case": 134900141
+      },
+      {
+        "G": "proved",
+        "O": "proved",
+        "U": "proved",
+        "U_bits": [
+          128,
+          256,
+          256,
+          27
+        ],
+        "any_true_neighbor": false,
+        "case": 134900144
+      }
+    ]
+  },
+  "cpu": {
+    "cpu": {
+      "max": 0.9679074690000107,
+      "sum": 90.47448720000006
+    },
+    "guard_cpu": {
+      "max": 0.03623681499999998,
+      "sum": 1.199374979
+    },
+    "solve_cpu": {
+      "max": 0.864256867,
+      "sum": 57.270765582
+    }
+  },
+  "ordinary": {
+    "G_changed_all_bits": 83,
+    "G_changed_mse": {
+      "boundary": {
+        "equal": 32,
+        "improved": 55
+      },
+      "interpolation": {
+        "improved": 87
+      },
+      "outside": {
+        "improved": 87
+      },
+      "train": {
+        "improved": 87
+      }
+    },
+    "G_changed_proved": 87,
+    "G_changes": 87,
+    "H_extra_vetoes": [
+      {
+        "G": "proved",
+        "H": "proved",
+        "case": 135900124
+      },
+      {
+        "G": "proved",
+        "H": "disproved",
+        "case": 135900211
+      }
+    ],
+    "gain_by_family": {
+      "cos_contrast": 4,
+      "mixed_argument": 3,
+      "nonlinear_product": 10,
+      "sine_cosine_product": 4,
+      "solo": 3
+    },
+    "gain_by_source": {
+      "N": 24
+    },
+    "no_policy_hit_changes": true,
+    "vetoes": [
+      {
+        "G": "disproved",
+        "O": "disproved",
+        "U": "disproved",
+        "U_bits": [
+          128,
+          253,
+          225,
+          27
+        ],
+        "any_true_neighbor": true,
+        "case": 135900003
+      },
+      {
+        "G": "proved",
+        "O": "proved",
+        "U": "disproved",
+        "U_bits": [
+          128,
+          256,
+          244,
+          27
+        ],
+        "any_true_neighbor": true,
+        "case": 135900102
+      },
+      {
+        "G": "proved",
+        "O": "proved",
+        "U": "proved",
+        "U_bits": [
+          128,
+          256,
+          256,
+          27
+        ],
+        "any_true_neighbor": false,
+        "case": 135900105
+      },
+      {
+        "G": "proved",
+        "O": "proved",
+        "U": "proved",
+        "U_bits": [
+          128,
+          256,
+          256,
+          27
+        ],
+        "any_true_neighbor": false,
+        "case": 135900114
+      },
+      {
+        "G": "proved",
+        "O": "proved",
+        "U": "proved",
+        "U_bits": [
+          128,
+          256,
+          256,
+          27
+        ],
+        "any_true_neighbor": false,
+        "case": 135900136
+      }
+    ]
+  },
+  "peak_screen_rows": 398200,
+  "transfer": {
+    "G_changed_all_bits": 117,
+    "G_changed_mse": {
+      "boundary": {
+        "equal": 48,
+        "improved": 71
+      },
+      "interpolation": {
+        "improved": 119
+      },
+      "outside": {
+        "improved": 119
+      },
+      "train": {
+        "improved": 119
+      }
+    },
+    "G_changed_proved": 119,
+    "G_changes": 119,
+    "H_extra_vetoes": [],
+    "gain_by_family": {
+      "biased_trig": 1,
+      "cos_contrast": 12,
+      "cos_difference": 2,
+      "mixed_argument": 10,
+      "nonlinear_product": 7,
+      "square_exp": 13,
+      "trig_times": 6
+    },
+    "gain_by_source": {
+      "B": 2,
+      "T": 49
+    },
+    "no_policy_hit_changes": true,
+    "vetoes": [
+      {
+        "G": "disproved",
+        "O": "disproved",
+        "U": "proved",
+        "U_bits": [
+          128,
+          252,
+          242,
+          27
+        ],
+        "any_true_neighbor": false,
+        "case": 130900329
+      }
+    ]
+  }
+}

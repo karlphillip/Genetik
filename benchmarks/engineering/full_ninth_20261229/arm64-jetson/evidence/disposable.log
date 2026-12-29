@@ -1,0 +1,6 @@
+completed training 16
+{'cpu': 24.998314144, 'elapsed': 25.030917261727154, 'largest_child_rss_KiB': 18048}
+
+real	0m25.141s
+user	0m24.353s
+sys	0m0.755s

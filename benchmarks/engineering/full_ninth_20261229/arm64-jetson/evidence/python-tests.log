@@ -1,0 +1,27 @@
+test_argument (test_screen.Proof.test_argument) ... ok
+test_capped_route (test_screen.Proof.test_capped_route) ... ok
+test_counterexample (test_screen.Proof.test_counterexample) ... ok
+test_literal (test_screen.Proof.test_literal) ... ok
+test_panel (test_screen.Proof.test_panel) ... ok
+test_schedule (test_screen.Proof.test_schedule) ... ok
+test_statistics (test_screen.Proof.test_statistics) ... ok
+test_zero_seed_still_requires_correct_basis (test_screen.Proof.test_zero_seed_still_requires_correct_basis) ... ok
+test_binding (test_screen.Rehearsal.test_binding) ... ok
+test_budget_override (test_screen.Rehearsal.test_budget_override) ... ok
+test_guard_prefix (test_screen.Rehearsal.test_guard_prefix) ... ok
+test_reject_bad_ninth (test_screen.Rehearsal.test_reject_bad_ninth) ... ok
+test_reject_extra_columns (test_screen.Rehearsal.test_reject_extra_columns) ... ok
+test_replay (test_screen.Rehearsal.test_replay) ... ok
+test_surgery (test_screen.Rehearsal.test_surgery) ... ok
+test_tamper (test_screen.Rehearsal.test_tamper) ... ok
+test_changed_charge (test_decision.Audit.test_changed_charge) ... ok
+test_displaced_admission (test_decision.Audit.test_displaced_admission) ... ok
+test_short_cap (test_decision.Audit.test_short_cap) ... ok
+test_wrong_draw (test_decision.Audit.test_wrong_draw) ... ok
+test_exact (test_decision.Inference.test_exact) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 3.182s
+
+OK
+fresh {'B': (0, 0, 0), 'T': (9, 9, 9), 'J': (12, 12, 12), 'N': (12, 12, 12), 'R': (9, 9, 9)}

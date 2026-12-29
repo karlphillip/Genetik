@@ -1,0 +1,14 @@
+{
+  "arms": [
+    "B",
+    "J",
+    "N",
+    "R",
+    "T"
+  ],
+  "cases": 497,
+  "score_differences": {},
+  "structured_differences": {
+    "B/non_timing_signature": 5
+  }
+}

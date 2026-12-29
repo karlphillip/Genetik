@@ -1,0 +1,10 @@
+screen-asan contracts 0.07
+screen-asan T 0 133.678
+screen-asan J 0 134.29
+screen-asan N 0 149.828
+screen-asan R 0 149.779
+first eight 1021 retry allowance 3 used 3
+
+real	10m8.532s
+user	10m4.422s
+sys	0m2.788s

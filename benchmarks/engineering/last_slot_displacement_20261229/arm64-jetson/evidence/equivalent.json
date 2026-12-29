@@ -1,0 +1,16 @@
+{
+  "additional_selected_by_arm": {
+    "C": 16,
+    "F": 7,
+    "G": 7,
+    "R": 5
+  },
+  "rank_six_T": {
+    "accepted": 36,
+    "declined": 28,
+    "expanded_7": 36,
+    "expanded_8": 36,
+    "has_capped_pair": 32,
+    "restricted_8": 36
+  }
+}

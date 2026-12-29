@@ -1,0 +1,9 @@
+completed training 16
+completed training 32
+completed training 48
+completed training 64
+completed training 80
+completed training 96
+completed training 112
+completed training 128
+{'cpu': 194.82978664, 'elapsed': 194.53892775112763, 'largest_child_rss_KiB': 19744}

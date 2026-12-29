@@ -1,0 +1,91 @@
+{
+  "cases": [
+    {
+      "case": 133900028,
+      "lost": true,
+      "results": {
+        "B": {
+          "classification": "refused",
+          "invalid": 0,
+          "nodes": null,
+          "outside": null,
+          "proof": 0,
+          "returned": 0,
+          "shape": 0,
+          "strict": 0,
+          "worst": null
+        },
+        "C": {
+          "classification": "refused",
+          "invalid": 0,
+          "nodes": null,
+          "outside": null,
+          "proof": 0,
+          "returned": 0,
+          "shape": 0,
+          "strict": 0,
+          "worst": null
+        },
+        "F": {
+          "classification": "refused",
+          "invalid": 0,
+          "nodes": null,
+          "outside": null,
+          "proof": 0,
+          "returned": 0,
+          "shape": 0,
+          "strict": 0,
+          "worst": null
+        },
+        "G": {
+          "classification": "proof",
+          "invalid": 0,
+          "nodes": 21,
+          "outside": 3.659266894335748e-33,
+          "proof": 1,
+          "returned": 1,
+          "shape": 1,
+          "strict": 1,
+          "worst": 3.659266894335748e-33
+        },
+        "R": {
+          "classification": "refused",
+          "invalid": 0,
+          "nodes": null,
+          "outside": null,
+          "proof": 0,
+          "returned": 0,
+          "shape": 0,
+          "strict": 0,
+          "worst": null
+        },
+        "T": {
+          "classification": "proof",
+          "invalid": 0,
+          "nodes": 21,
+          "outside": 3.659266894335748e-33,
+          "proof": 1,
+          "returned": 1,
+          "shape": 1,
+          "strict": 1,
+          "worst": 3.659266894335748e-33
+        }
+      }
+    }
+  ],
+  "screens": 15,
+  "witnesses": {
+    "133900028_G": {
+      "id": "133900028_G",
+      "points_evaluated": 16,
+      "reason": "no separation",
+      "status": "unresolved"
+    },
+    "133900028_T": {
+      "id": "133900028_T",
+      "points_evaluated": 16,
+      "reason": "no separation",
+      "status": "unresolved"
+    }
+  }
+}

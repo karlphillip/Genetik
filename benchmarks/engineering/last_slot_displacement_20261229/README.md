@@ -1,6 +1,6 @@
 # Last-slot displacement test
 
-[Results](REPORT.md) · [Plan](PLAN.md) · [Decisions](evidence/per_case.csv) · [ARM64 task](JETSON_TASK.md)
+[Results](REPORT.md) · [Plan](PLAN.md) · [Decisions](evidence/per_case.csv) · [ARM64 task](JETSON_TASK.md) · [ARM64 qualification](arm64-jetson/REPORT.md)
 
 The [frozen harness](https://github.com/karlphillip/Genetik/commit/eaf955b7ee97585a9fe09f200341f6dc6c37c513)
 uses public Genetik headers from `7f9e845780d1c9442822dccf1d1a2b0dedd38aab`.

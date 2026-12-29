@@ -1,5 +1,12 @@
 # Current phased development plan
 
+## Optional postprocessing of fitted coefficients
+
+Callers with a reason to expect small fractions or hundredths can use
+[coefficient reconstruction](COEFFICIENT_RECONSTRUCTION.md). The operation
+requires an existing model. Automatic search integration, a hard allocator
+ceiling and continuous-domain certification remain outside its scope.
+
 ## Optional explicit quadratic fitting
 
 An explicit header-only degree-at-most-two fitter is available for applications

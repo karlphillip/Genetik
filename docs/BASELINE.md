@@ -1,5 +1,15 @@
 # Baseline and first hardening milestone
 
+## Explicit coefficient reconstruction
+
+The optional [coefficient postprocessor](COEFFICIENT_RECONSTRUCTION.md)
+accepts an existing expression and a training problem. It preserves the
+training-only order, strict L2 comparison and resource semantics of the
+[reviewed prototype](https://github.com/karlphillip/Genetik/commit/d8ff9e7400e6a340569b5aaf5447e6b0a3cf0224).
+It adds a separate public header. Existing search, fitting, RNG, checkpoint
+and objective behavior remain unchanged. The scratch check is an estimate,
+and stop requests can wait for a native MSE pass.
+
 ## Explicit quadratic polynomial fitting
 
 `QuadraticPolynomialRegression.hpp` adds a separately invoked, header-only

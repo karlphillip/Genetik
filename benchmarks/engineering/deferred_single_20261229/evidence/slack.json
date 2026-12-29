@@ -1,0 +1,1772 @@
+{
+  "challenge": {
+    "D_first": {
+      "added_attempts": 2303,
+      "details": [
+        {
+          "admitted": false,
+          "case": 136900082,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 132,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 136900129,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 40,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 136900212,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 158,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 136900225,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 365,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 136900242,
+          "observed_cost": 45,
+          "proof": 1,
+          "remaining": 464,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 136900285,
+          "observed_cost": 15,
+          "proof": 1,
+          "remaining": 537,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 136900303,
+          "observed_cost": 69,
+          "proof": 0,
+          "remaining": 392,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 136900372,
+          "observed_cost": 94,
+          "proof": 1,
+          "remaining": 55,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 136900404,
+          "observed_cost": 17,
+          "proof": 1,
+          "remaining": 100,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 136900425,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 263,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 136900446,
+          "observed_cost": 29,
+          "proof": 1,
+          "remaining": 589,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 136900486,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 169,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 136900498,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 117,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 136900501,
+          "observed_cost": 73,
+          "proof": 0,
+          "remaining": 381,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 136900533,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 336,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 136900571,
+          "observed_cost": 54,
+          "proof": 1,
+          "remaining": 326,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 136900573,
+          "observed_cost": 102,
+          "proof": 1,
+          "remaining": 41,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 136900581,
+          "observed_cost": 31,
+          "proof": 1,
+          "remaining": 453,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 136900619,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 103,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 136900635,
+          "observed_cost": 37,
+          "proof": 1,
+          "remaining": 325,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 136900729,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 284,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 136900778,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 249,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 136900827,
+          "observed_cost": 32,
+          "proof": 1,
+          "remaining": 346,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 136900886,
+          "observed_cost": 45,
+          "proof": 0,
+          "remaining": 276,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 136900908,
+          "observed_cost": 82,
+          "proof": 1,
+          "remaining": 183,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 136900944,
+          "observed_cost": 42,
+          "proof": 1,
+          "remaining": 4,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 136900964,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 281,
+          "strict": 0
+        }
+      ],
+      "excess_cases": 6,
+      "max_total": 1112,
+      "n": 32,
+      "primary_attempts": 22832,
+      "proofs": 15,
+      "rescued": [
+        136900242,
+        136900285,
+        136900372,
+        136900404,
+        136900446,
+        136900571,
+        136900573,
+        136900581,
+        136900635,
+        136900827,
+        136900908,
+        136900944
+      ],
+      "returns": 15,
+      "strict": 15,
+      "total_excess": 262
+    },
+    "T_first": {
+      "added_attempts": 1206,
+      "details": [
+        {
+          "admitted": false,
+          "case": 136900082,
+          "observed_cost": 108,
+          "proof": 0,
+          "remaining": 112,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 136900129,
+          "observed_cost": 88,
+          "proof": 0,
+          "remaining": 0,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 136900212,
+          "observed_cost": 84,
+          "proof": 0,
+          "remaining": 114,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 136900225,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 365,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 136900303,
+          "observed_cost": 87,
+          "proof": 0,
+          "remaining": 410,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 136900425,
+          "observed_cost": 67,
+          "proof": 0,
+          "remaining": 202,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 136900486,
+          "observed_cost": 73,
+          "proof": 0,
+          "remaining": 114,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 136900498,
+          "observed_cost": 11,
+          "proof": 0,
+          "remaining": 0,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 136900501,
+          "observed_cost": 28,
+          "proof": 0,
+          "remaining": 336,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 136900533,
+          "observed_cost": 91,
+          "proof": 0,
+          "remaining": 299,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 136900619,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 103,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 136900729,
+          "observed_cost": 84,
+          "proof": 0,
+          "remaining": 240,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 136900778,
+          "observed_cost": 83,
+          "proof": 0,
+          "remaining": 204,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 136900886,
+          "observed_cost": 57,
+          "proof": 0,
+          "remaining": 288,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 136900964,
+          "observed_cost": 89,
+          "proof": 0,
+          "remaining": 242,
+          "strict": 0
+        }
+      ],
+      "excess_cases": 3,
+      "max_total": 1112,
+      "n": 32,
+      "primary_attempts": 22899,
+      "proofs": 15,
+      "rescued": [],
+      "returns": 15,
+      "strict": 15,
+      "total_excess": 124
+    }
+  },
+  "controls": {
+    "D_first": {
+      "added_attempts": 0,
+      "details": [],
+      "excess_cases": 0,
+      "max_total": 1023,
+      "n": 13,
+      "primary_attempts": 12475,
+      "proofs": 13,
+      "rescued": [],
+      "returns": 13,
+      "strict": 13,
+      "total_excess": 0
+    },
+    "T_first": {
+      "added_attempts": 1246,
+      "details": [
+        {
+          "admitted": true,
+          "case": 134900101,
+          "observed_cost": 102,
+          "proof": 1,
+          "remaining": 28,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 134900110,
+          "observed_cost": 127,
+          "proof": 1,
+          "remaining": 0,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 134900114,
+          "observed_cost": 107,
+          "proof": 1,
+          "remaining": 26,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 134900121,
+          "observed_cost": 122,
+          "proof": 1,
+          "remaining": 7,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 134900124,
+          "observed_cost": 102,
+          "proof": 1,
+          "remaining": 21,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 134900125,
+          "observed_cost": 19,
+          "proof": 1,
+          "remaining": 0,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 134900133,
+          "observed_cost": 117,
+          "proof": 1,
+          "remaining": 36,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 134900137,
+          "observed_cost": 107,
+          "proof": 1,
+          "remaining": 57,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 134900138,
+          "observed_cost": 102,
+          "proof": 1,
+          "remaining": 41,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 134900141,
+          "observed_cost": 107,
+          "proof": 1,
+          "remaining": 22,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 134900144,
+          "observed_cost": 107,
+          "proof": 1,
+          "remaining": 23,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 134900158,
+          "observed_cost": 127,
+          "proof": 1,
+          "remaining": 47,
+          "strict": 1
+        }
+      ],
+      "excess_cases": 12,
+      "max_total": 1151,
+      "n": 13,
+      "primary_attempts": 12690,
+      "proofs": 13,
+      "rescued": [
+        134900101,
+        134900110,
+        134900114,
+        134900121,
+        134900124,
+        134900125,
+        134900133,
+        134900137,
+        134900138,
+        134900141,
+        134900144,
+        134900158
+      ],
+      "returns": 13,
+      "strict": 13,
+      "total_excess": 938
+    }
+  },
+  "fresh": {
+    "D_first": {
+      "added_attempts": 2879,
+      "details": [
+        {
+          "admitted": false,
+          "case": 135900415,
+          "observed_cost": 76,
+          "proof": 0,
+          "remaining": 311,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900006,
+          "observed_cost": 22,
+          "proof": 0,
+          "remaining": 252,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900022,
+          "observed_cost": 19,
+          "proof": 0,
+          "remaining": 53,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900513,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 32,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900400,
+          "observed_cost": 94,
+          "proof": 0,
+          "remaining": 404,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900411,
+          "observed_cost": 98,
+          "proof": 0,
+          "remaining": 570,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900307,
+          "observed_cost": 23,
+          "proof": 0,
+          "remaining": 16,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900301,
+          "observed_cost": 17,
+          "proof": 0,
+          "remaining": 274,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900712,
+          "observed_cost": 13,
+          "proof": 0,
+          "remaining": 79,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900501,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 0,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900401,
+          "observed_cost": 71,
+          "proof": 0,
+          "remaining": 368,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900402,
+          "observed_cost": 98,
+          "proof": 0,
+          "remaining": 229,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900043,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 108,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900310,
+          "observed_cost": 17,
+          "proof": 0,
+          "remaining": 139,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900306,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 237,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900502,
+          "observed_cost": 58,
+          "proof": 0,
+          "remaining": 105,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900042,
+          "observed_cost": 21,
+          "proof": 0,
+          "remaining": 65,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900000,
+          "observed_cost": 21,
+          "proof": 0,
+          "remaining": 339,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900407,
+          "observed_cost": 81,
+          "proof": 0,
+          "remaining": 421,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900312,
+          "observed_cost": 16,
+          "proof": 0,
+          "remaining": 125,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900025,
+          "observed_cost": 115,
+          "proof": 0,
+          "remaining": 289,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900141,
+          "observed_cost": 25,
+          "proof": 0,
+          "remaining": 188,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900029,
+          "observed_cost": 20,
+          "proof": 0,
+          "remaining": 311,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900405,
+          "observed_cost": 72,
+          "proof": 0,
+          "remaining": 380,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900403,
+          "observed_cost": 59,
+          "proof": 0,
+          "remaining": 319,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900509,
+          "observed_cost": 33,
+          "proof": 0,
+          "remaining": 90,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900300,
+          "observed_cost": 22,
+          "proof": 0,
+          "remaining": 217,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900414,
+          "observed_cost": 98,
+          "proof": 0,
+          "remaining": 403,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900311,
+          "observed_cost": 17,
+          "proof": 0,
+          "remaining": 228,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900409,
+          "observed_cost": 71,
+          "proof": 0,
+          "remaining": 421,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900123,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 9,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900514,
+          "observed_cost": 31,
+          "proof": 0,
+          "remaining": 186,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900708,
+          "observed_cost": 56,
+          "proof": 0,
+          "remaining": 374,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900030,
+          "observed_cost": 16,
+          "proof": 0,
+          "remaining": 74,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900510,
+          "observed_cost": 58,
+          "proof": 0,
+          "remaining": 0,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900506,
+          "observed_cost": 80,
+          "proof": 0,
+          "remaining": 0,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900505,
+          "observed_cost": 76,
+          "proof": 0,
+          "remaining": 85,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900014,
+          "observed_cost": 19,
+          "proof": 0,
+          "remaining": 129,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900512,
+          "observed_cost": 97,
+          "proof": 0,
+          "remaining": 0,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900305,
+          "observed_cost": 20,
+          "proof": 0,
+          "remaining": 213,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900404,
+          "observed_cost": 83,
+          "proof": 0,
+          "remaining": 283,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900508,
+          "observed_cost": 88,
+          "proof": 0,
+          "remaining": 0,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900144,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 0,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900304,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 344,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900020,
+          "observed_cost": 18,
+          "proof": 0,
+          "remaining": 182,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900408,
+          "observed_cost": 64,
+          "proof": 0,
+          "remaining": 330,
+          "strict": 0
+        }
+      ],
+      "excess_cases": 10,
+      "max_total": 1152,
+      "n": 192,
+      "primary_attempts": 132456,
+      "proofs": 98,
+      "rescued": [],
+      "returns": 135,
+      "strict": 135,
+      "total_excess": 821
+    },
+    "T_first": {
+      "added_attempts": 6051,
+      "details": [
+        {
+          "admitted": true,
+          "case": 135900035,
+          "observed_cost": 17,
+          "proof": 0,
+          "remaining": 438,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900122,
+          "observed_cost": 15,
+          "proof": 1,
+          "remaining": 314,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900134,
+          "observed_cost": 97,
+          "proof": 1,
+          "remaining": 22,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900110,
+          "observed_cost": 15,
+          "proof": 1,
+          "remaining": 241,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900108,
+          "observed_cost": 19,
+          "proof": 1,
+          "remaining": 213,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900116,
+          "observed_cost": 15,
+          "proof": 1,
+          "remaining": 194,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900415,
+          "observed_cost": 33,
+          "proof": 0,
+          "remaining": 268,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900111,
+          "observed_cost": 17,
+          "proof": 0,
+          "remaining": 322,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900006,
+          "observed_cost": 40,
+          "proof": 0,
+          "remaining": 270,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900129,
+          "observed_cost": 127,
+          "proof": 1,
+          "remaining": 12,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900022,
+          "observed_cost": 105,
+          "proof": 0,
+          "remaining": 139,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900513,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 32,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900113,
+          "observed_cost": 112,
+          "proof": 1,
+          "remaining": 21,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900015,
+          "observed_cost": 21,
+          "proof": 0,
+          "remaining": 210,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900120,
+          "observed_cost": 15,
+          "proof": 1,
+          "remaining": 256,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900209,
+          "observed_cost": 72,
+          "proof": 1,
+          "remaining": 110,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900400,
+          "observed_cost": 25,
+          "proof": 0,
+          "remaining": 335,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900411,
+          "observed_cost": 71,
+          "proof": 0,
+          "remaining": 543,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900004,
+          "observed_cost": 107,
+          "proof": 1,
+          "remaining": 320,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900136,
+          "observed_cost": 19,
+          "proof": 1,
+          "remaining": 130,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900307,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 121,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900103,
+          "observed_cost": 15,
+          "proof": 0,
+          "remaining": 200,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900121,
+          "observed_cost": 34,
+          "proof": 1,
+          "remaining": 176,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900301,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 385,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900032,
+          "observed_cost": 15,
+          "proof": 1,
+          "remaining": 375,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900712,
+          "observed_cost": 49,
+          "proof": 0,
+          "remaining": 115,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900001,
+          "observed_cost": 15,
+          "proof": 1,
+          "remaining": 367,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900501,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 0,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900147,
+          "observed_cost": 122,
+          "proof": 0,
+          "remaining": 5,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900106,
+          "observed_cost": 15,
+          "proof": 1,
+          "remaining": 257,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900131,
+          "observed_cost": 15,
+          "proof": 0,
+          "remaining": 325,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900401,
+          "observed_cost": 86,
+          "proof": 0,
+          "remaining": 383,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900007,
+          "observed_cost": 15,
+          "proof": 0,
+          "remaining": 301,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900402,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 259,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900105,
+          "observed_cost": 19,
+          "proof": 1,
+          "remaining": 264,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900043,
+          "observed_cost": 127,
+          "proof": 0,
+          "remaining": 107,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900009,
+          "observed_cost": 17,
+          "proof": 1,
+          "remaining": 391,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900310,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 250,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900306,
+          "observed_cost": 73,
+          "proof": 0,
+          "remaining": 182,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900101,
+          "observed_cost": 15,
+          "proof": 1,
+          "remaining": 250,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900013,
+          "observed_cost": 15,
+          "proof": 1,
+          "remaining": 322,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900104,
+          "observed_cost": 15,
+          "proof": 1,
+          "remaining": 131,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900502,
+          "observed_cost": 109,
+          "proof": 0,
+          "remaining": 156,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900145,
+          "observed_cost": 19,
+          "proof": 1,
+          "remaining": 114,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900114,
+          "observed_cost": 19,
+          "proof": 1,
+          "remaining": 105,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900042,
+          "observed_cost": 94,
+          "proof": 0,
+          "remaining": 138,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900000,
+          "observed_cost": 23,
+          "proof": 0,
+          "remaining": 341,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900407,
+          "observed_cost": 27,
+          "proof": 0,
+          "remaining": 367,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900312,
+          "observed_cost": 116,
+          "proof": 0,
+          "remaining": 225,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900025,
+          "observed_cost": 42,
+          "proof": 0,
+          "remaining": 216,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900018,
+          "observed_cost": 15,
+          "proof": 1,
+          "remaining": 319,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900010,
+          "observed_cost": 106,
+          "proof": 1,
+          "remaining": 233,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900125,
+          "observed_cost": 117,
+          "proof": 1,
+          "remaining": 10,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900024,
+          "observed_cost": 107,
+          "proof": 1,
+          "remaining": 324,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900138,
+          "observed_cost": 19,
+          "proof": 1,
+          "remaining": 32,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900141,
+          "observed_cost": 80,
+          "proof": 0,
+          "remaining": 243,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900127,
+          "observed_cost": 21,
+          "proof": 0,
+          "remaining": 99,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900029,
+          "observed_cost": 24,
+          "proof": 0,
+          "remaining": 315,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900405,
+          "observed_cost": 40,
+          "proof": 0,
+          "remaining": 348,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900403,
+          "observed_cost": 75,
+          "proof": 0,
+          "remaining": 335,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900509,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 185,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900027,
+          "observed_cost": 15,
+          "proof": 0,
+          "remaining": 330,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900300,
+          "observed_cost": 106,
+          "proof": 0,
+          "remaining": 301,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900414,
+          "observed_cost": 87,
+          "proof": 0,
+          "remaining": 392,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900137,
+          "observed_cost": 112,
+          "proof": 1,
+          "remaining": 85,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900016,
+          "observed_cost": 39,
+          "proof": 1,
+          "remaining": 291,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900037,
+          "observed_cost": 15,
+          "proof": 1,
+          "remaining": 329,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900311,
+          "observed_cost": 60,
+          "proof": 0,
+          "remaining": 271,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900409,
+          "observed_cost": 58,
+          "proof": 0,
+          "remaining": 408,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900123,
+          "observed_cost": 125,
+          "proof": 0,
+          "remaining": 6,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900011,
+          "observed_cost": 15,
+          "proof": 0,
+          "remaining": 313,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900514,
+          "observed_cost": 77,
+          "proof": 0,
+          "remaining": 232,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900708,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 446,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900130,
+          "observed_cost": 15,
+          "proof": 1,
+          "remaining": 225,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900126,
+          "observed_cost": 102,
+          "proof": 1,
+          "remaining": 22,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900142,
+          "observed_cost": 19,
+          "proof": 0,
+          "remaining": 132,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900044,
+          "observed_cost": 19,
+          "proof": 1,
+          "remaining": 197,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900026,
+          "observed_cost": 17,
+          "proof": 1,
+          "remaining": 348,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900028,
+          "observed_cost": 19,
+          "proof": 1,
+          "remaining": 126,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900030,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 186,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900510,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 70,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900005,
+          "observed_cost": 19,
+          "proof": 1,
+          "remaining": 308,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900506,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 48,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900213,
+          "observed_cost": 19,
+          "proof": 1,
+          "remaining": 160,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900115,
+          "observed_cost": 102,
+          "proof": 0,
+          "remaining": 101,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900505,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 137,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900014,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 238,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900109,
+          "observed_cost": 15,
+          "proof": 1,
+          "remaining": 305,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900140,
+          "observed_cost": 15,
+          "proof": 1,
+          "remaining": 385,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900512,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 31,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900305,
+          "observed_cost": 21,
+          "proof": 0,
+          "remaining": 214,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900135,
+          "observed_cost": 19,
+          "proof": 0,
+          "remaining": 185,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900404,
+          "observed_cost": 54,
+          "proof": 0,
+          "remaining": 254,
+          "strict": 0
+        },
+        {
+          "admitted": true,
+          "case": 135900040,
+          "observed_cost": 21,
+          "proof": 1,
+          "remaining": 130,
+          "strict": 1
+        },
+        {
+          "admitted": true,
+          "case": 135900102,
+          "observed_cost": 19,
+          "proof": 1,
+          "remaining": 158,
+          "strict": 1
+        },
+        {
+          "admitted": false,
+          "case": 135900508,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 40,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900144,
+          "observed_cost": 128,
+          "proof": 0,
+          "remaining": 0,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900304,
+          "observed_cost": 47,
+          "proof": 0,
+          "remaining": 263,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900020,
+          "observed_cost": 49,
+          "proof": 0,
+          "remaining": 213,
+          "strict": 0
+        },
+        {
+          "admitted": false,
+          "case": 135900408,
+          "observed_cost": 46,
+          "proof": 0,
+          "remaining": 312,
+          "strict": 0
+        }
+      ],
+      "excess_cases": 18,
+      "max_total": 1152,
+      "n": 192,
+      "primary_attempts": 133340,
+      "proofs": 98,
+      "rescued": [
+        135900035,
+        135900122,
+        135900134,
+        135900110,
+        135900108,
+        135900116,
+        135900111,
+        135900129,
+        135900113,
+        135900015,
+        135900120,
+        135900209,
+        135900004,
+        135900136,
+        135900103,
+        135900121,
+        135900032,
+        135900001,
+        135900147,
+        135900106,
+        135900131,
+        135900007,
+        135900105,
+        135900009,
+        135900101,
+        135900013,
+        135900104,
+        135900145,
+        135900114,
+        135900018,
+        135900010,
+        135900125,
+        135900024,
+        135900138,
+        135900127,
+        135900027,
+        135900137,
+        135900016,
+        135900037,
+        135900011,
+        135900130,
+        135900126,
+        135900142,
+        135900044,
+        135900026,
+        135900028,
+        135900005,
+        135900213,
+        135900115,
+        135900109,
+        135900140,
+        135900135,
+        135900040,
+        135900102
+      ],
+      "returns": 135,
+      "strict": 135,
+      "total_excess": 1434
+    }
+  }
+}

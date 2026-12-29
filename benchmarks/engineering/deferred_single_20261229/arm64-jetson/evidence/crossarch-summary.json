@@ -1,0 +1,70 @@
+{
+  "cases": 237,
+  "interpretation": "Alternative raw diagnostic floats differ across architectures; all structured fit/selection signatures and assessment rows match. B has four small work-count changes, all remain refusals.",
+  "raw_non_timing_text_differences_by_arm": {
+    "B": 4,
+    "D": 237,
+    "F": 237,
+    "J": 237,
+    "T": 237,
+    "W": 237
+  },
+  "score_rows_exactly_equal": 237,
+  "shared_B_work_differences": [
+    {
+      "arm64_work": [
+        "593616",
+        "12",
+        "1255"
+      ],
+      "case": 136900129,
+      "x86_work": [
+        "593616",
+        "12",
+        "1257"
+      ]
+    },
+    {
+      "arm64_work": [
+        "593616",
+        "12",
+        "1135"
+      ],
+      "case": 135900129,
+      "x86_work": [
+        "593616",
+        "12",
+        "1132"
+      ]
+    },
+    {
+      "arm64_work": [
+        "593616",
+        "11",
+        "1045"
+      ],
+      "case": 135900500,
+      "x86_work": [
+        "593616",
+        "11",
+        "1041"
+      ]
+    },
+    {
+      "arm64_work": [
+        "593616",
+        "12",
+        "1218"
+      ],
+      "case": 135900117,
+      "x86_work": [
+        "593616",
+        "12",
+        "1210"
+      ]
+    }
+  ],
+  "structured_signature_changes": {
+    "B/work": 4
+  }
+}

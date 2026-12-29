@@ -1,0 +1,14 @@
+Qualification command results (before the one-shot panel):
+- Published source/evidence SHA256SUMS: all entries OK.
+- Frozen audit files and separate decision/slack recounts: byte-identical.
+- Previous control check: twelve F-only identities and incident 133900028 verified.
+- Strict Release build and native screen contracts: pass.
+- Disposable runner: completed 16 training cases; 25.426894 CPU / 25.402190 elapsed seconds; 17,280 KiB largest child RSS.
+- Harness/decision unittest suite: 20 passed.
+- Cap sweep: 128 cap values x 3 modes = 384 passed; 128 saturated caps.
+- Coefficient reconstruction and nonlinear pair contracts, including multi-TU checks: pass.
+- ASan/UBSan disposable smoke: T 134.576 s, F 131.406 s, J 134.405 s, D 137.962 s, W 138.039 s; all exit 0, no sanitizer report; partial-grant fixture retained.
+- Full fixed panel then ran once; resource results are in meta.json.
+
+Compilation and qualification were not included in the panel resource charge.
+Their overall wall-time durations were not separately recorded.

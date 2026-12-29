@@ -18,6 +18,7 @@ from analyze import (
     shape,
     witness,
 )
+from bindings import bind_start
 from fixtures import law, rows, schedule
 from run import call
 
@@ -57,6 +58,19 @@ class Proof(unittest.TestCase):
         tests = {"x": {"p": 0.04}, "y": {"p": 0.001}, "z": {"p": 0.03}}
         adjust(tests)
         self.assertEqual([tests[k]["holm"] for k in "xyz"], [0.06, 0.003, 0.06])
+
+    def test_zero_seed_still_requires_correct_basis(self):
+        expr = "(0.75 * sin(0.625*x0) + 0.0 * exp(-0.625*x1)) + 0.5"
+        correct = "exp(-0.625*x1)"
+        self.assertEqual(shape(expr), shape("sin(0.625*x0)"))
+        bind_start(expr, "sin(0.625*x0)", correct, False)
+        for wrong in ("exp(-0.625*x2)", "cos(-0.625*x1)", "exp(0.625*x1)", None):
+            with self.assertRaises(RuntimeError):
+                bind_start(expr, "sin(0.625*x0)", wrong, False)
+        with self.assertRaises(RuntimeError):
+            bind_start(expr, "sin(0.625*x0)", correct, True)
+        with self.assertRaises(RuntimeError):
+            bind_start(expr.replace("0.0 *", "2.0 *"), "sin(0.625*x0)", correct, False)
 
     def test_schedule(self):
         self.assertEqual(len({n for n, _, _ in schedule()}), 272)

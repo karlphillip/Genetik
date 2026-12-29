@@ -13,6 +13,7 @@ from functools import lru_cache
 from pathlib import Path
 from statistics import median
 
+from bindings import Library, check_source
 from fixtures import FAMILIES, law, rows, schedule, seed_for
 from run import BASE, HERE, check, digest, encoded, final, result
 
@@ -95,12 +96,14 @@ def shape(text):
 
 def decode(library):
     terms = {"main": [], "side": []}
+    expressions = {"main": [], "side": []}
     for line in library.splitlines():
         key, expr = line.split("\t")
         terms[key].append(shape(expr))
+        expressions[key].append(expr)
     check(list(map(len, terms.values())) == [1152, 45], "basis dimensions")
     main, side = terms.values()
-    return [tuple(sorted(a + b)) for a in main for b in [*side, ()]]
+    return Library(expressions, [tuple(sorted(a + b)) for a in main for b in [*side, ()]])
 
 
 def exact_p(w, l):
@@ -157,7 +160,7 @@ def audit_run(run, truth, code, arm, target):
     eligible = []
     for i, t in enumerate(trials):
         check(len(t) == 13, "trial fields")
-        check(code[int(t[1])] == shape(t[10]), "start differs from library")
+        code.bind(int(t[1]), t[10], arm, i)
         rank = int(t[2])
         check(0 <= rank < len(groups[i >= 2]) and groups[i >= 2][rank] == int(t[1]), "slot")
         if arm == "A":
@@ -277,7 +280,7 @@ def analyze(directory, output):
     metadata = json.loads((directory / "meta.json").read_text())
     check(metadata.get("complete") and metadata["base"] == BASE, "source")
     for s, h in metadata["source"].items():
-        check(digest((HERE / s).read_bytes()) == h, "changed " + s)
+        check_source(s, h)
     panel = schedule(metadata["test"])
 
     def read(name):

@@ -1,0 +1,1229 @@
+{
+  "all": {
+    "A": {
+      "before_proof": 1,
+      "classifications": {
+        "disproved": 42,
+        "proof": 41,
+        "refused": 45
+      },
+      "cpu": 44.503464000000015,
+      "exact_any": 32,
+      "extra_cpu": 14.239418000000052,
+      "fitted_any": 78,
+      "invalid": 0,
+      "median_nodes": 17,
+      "n": 128,
+      "peak": 0.5731120000000018,
+      "proof": 41,
+      "returned": 83,
+      "shape": 75,
+      "shortlisted": 96,
+      "slot": 78,
+      "strict": 83
+    },
+    "B": {
+      "before_proof": 1,
+      "classifications": {
+        "disproved": 7,
+        "proof": 9,
+        "refused": 112
+      },
+      "cpu": 30.26404599999996,
+      "extra_cpu": 0,
+      "invalid": 0,
+      "median_nodes": 15.0,
+      "n": 128,
+      "peak": 0.45585600000000426,
+      "proof": 9,
+      "returned": 16,
+      "shape": 16,
+      "strict": 16
+    },
+    "R": {
+      "before_proof": 1,
+      "classifications": {
+        "disproved": 11,
+        "proof": 16,
+        "refused": 100,
+        "unresolved": 1
+      },
+      "cpu": 47.002205999999966,
+      "exact_any": 7,
+      "extra_cpu": 16.738160000000004,
+      "fitted_any": 9,
+      "invalid": 0,
+      "median_nodes": 15.0,
+      "n": 128,
+      "peak": 0.6283560000000037,
+      "proof": 16,
+      "returned": 28,
+      "shape": 25,
+      "shortlisted": 96,
+      "slot": 9,
+      "strict": 27
+    },
+    "T": {
+      "before_proof": 1,
+      "classifications": {
+        "disproved": 44,
+        "proof": 49,
+        "refused": 35
+      },
+      "cpu": 46.95077399999993,
+      "exact_any": 40,
+      "extra_cpu": 16.686727999999974,
+      "fitted_any": 92,
+      "invalid": 0,
+      "median_nodes": 17,
+      "n": 128,
+      "peak": 0.6005449999999968,
+      "proof": 49,
+      "returned": 93,
+      "shape": 85,
+      "shortlisted": 96,
+      "slot": 92,
+      "strict": 93
+    }
+  },
+  "by_family": {
+    "cos_contrast": {
+      "A": {
+        "before_proof": 0,
+        "classifications": {
+          "disproved": 8,
+          "proof": 6,
+          "refused": 2
+        },
+        "cpu": 6.048210999999986,
+        "exact_any": 6,
+        "extra_cpu": 2.1933289999999888,
+        "fitted_any": 14,
+        "invalid": 0,
+        "median_nodes": 21.0,
+        "n": 16,
+        "peak": 0.4679310000000001,
+        "proof": 6,
+        "returned": 14,
+        "shape": 14,
+        "shortlisted": 16,
+        "slot": 14,
+        "strict": 14
+      },
+      "B": {
+        "before_proof": 0,
+        "classifications": {
+          "refused": 16
+        },
+        "cpu": 3.8548819999999973,
+        "extra_cpu": 0,
+        "invalid": 0,
+        "median_nodes": null,
+        "n": 16,
+        "peak": 0.3141159999999985,
+        "proof": 0,
+        "returned": 0,
+        "shape": 0,
+        "strict": 0
+      },
+      "R": {
+        "before_proof": 0,
+        "classifications": {
+          "disproved": 1,
+          "proof": 3,
+          "refused": 12
+        },
+        "cpu": 6.235102000000018,
+        "exact_any": 3,
+        "extra_cpu": 2.380220000000021,
+        "fitted_any": 4,
+        "invalid": 0,
+        "median_nodes": 19.0,
+        "n": 16,
+        "peak": 0.49677400000000205,
+        "proof": 3,
+        "returned": 4,
+        "shape": 4,
+        "shortlisted": 16,
+        "slot": 4,
+        "strict": 4
+      },
+      "T": {
+        "before_proof": 0,
+        "classifications": {
+          "disproved": 8,
+          "proof": 7,
+          "refused": 1
+        },
+        "cpu": 6.393783999999989,
+        "exact_any": 7,
+        "extra_cpu": 2.5389019999999913,
+        "fitted_any": 15,
+        "invalid": 0,
+        "median_nodes": 21,
+        "n": 16,
+        "peak": 0.47014599999999973,
+        "proof": 7,
+        "returned": 15,
+        "shape": 15,
+        "shortlisted": 16,
+        "slot": 15,
+        "strict": 15
+      }
+    },
+    "cos_difference": {
+      "A": {
+        "before_proof": 0,
+        "classifications": {
+          "disproved": 4,
+          "proof": 4
+        },
+        "cpu": 1.0151730000000097,
+        "exact_any": 0,
+        "extra_cpu": 0,
+        "fitted_any": 0,
+        "invalid": 0,
+        "median_nodes": 15.0,
+        "n": 8,
+        "peak": 0.14540800000000154,
+        "proof": 4,
+        "returned": 8,
+        "shape": 8,
+        "shortlisted": 0,
+        "slot": 0,
+        "strict": 8
+      },
+      "B": {
+        "before_proof": 0,
+        "classifications": {
+          "disproved": 4,
+          "proof": 4
+        },
+        "cpu": 1.0151730000000097,
+        "extra_cpu": 0,
+        "invalid": 0,
+        "median_nodes": 15.0,
+        "n": 8,
+        "peak": 0.14540800000000154,
+        "proof": 4,
+        "returned": 8,
+        "shape": 8,
+        "strict": 8
+      },
+      "R": {
+        "before_proof": 0,
+        "classifications": {
+          "disproved": 4,
+          "proof": 4
+        },
+        "cpu": 1.0151730000000097,
+        "exact_any": 0,
+        "extra_cpu": 0,
+        "fitted_any": 0,
+        "invalid": 0,
+        "median_nodes": 15.0,
+        "n": 8,
+        "peak": 0.14540800000000154,
+        "proof": 4,
+        "returned": 8,
+        "shape": 8,
+        "shortlisted": 0,
+        "slot": 0,
+        "strict": 8
+      },
+      "T": {
+        "before_proof": 0,
+        "classifications": {
+          "disproved": 4,
+          "proof": 4
+        },
+        "cpu": 1.0151730000000097,
+        "exact_any": 0,
+        "extra_cpu": 0,
+        "fitted_any": 0,
+        "invalid": 0,
+        "median_nodes": 15.0,
+        "n": 8,
+        "peak": 0.14540800000000154,
+        "proof": 4,
+        "returned": 8,
+        "shape": 8,
+        "shortlisted": 0,
+        "slot": 0,
+        "strict": 8
+      }
+    },
+    "exp_pair": {
+      "A": {
+        "before_proof": 1,
+        "classifications": {
+          "disproved": 3,
+          "proof": 5
+        },
+        "cpu": 0.5146679999999861,
+        "exact_any": 0,
+        "extra_cpu": 0,
+        "fitted_any": 0,
+        "invalid": 0,
+        "median_nodes": 15.0,
+        "n": 8,
+        "peak": 0.13365600000000022,
+        "proof": 5,
+        "returned": 8,
+        "shape": 8,
+        "shortlisted": 0,
+        "slot": 0,
+        "strict": 8
+      },
+      "B": {
+        "before_proof": 1,
+        "classifications": {
+          "disproved": 3,
+          "proof": 5
+        },
+        "cpu": 0.5146679999999861,
+        "extra_cpu": 0,
+        "invalid": 0,
+        "median_nodes": 15.0,
+        "n": 8,
+        "peak": 0.13365600000000022,
+        "proof": 5,
+        "returned": 8,
+        "shape": 8,
+        "strict": 8
+      },
+      "R": {
+        "before_proof": 1,
+        "classifications": {
+          "disproved": 3,
+          "proof": 5
+        },
+        "cpu": 0.5146679999999861,
+        "exact_any": 0,
+        "extra_cpu": 0,
+        "fitted_any": 0,
+        "invalid": 0,
+        "median_nodes": 15.0,
+        "n": 8,
+        "peak": 0.13365600000000022,
+        "proof": 5,
+        "returned": 8,
+        "shape": 8,
+        "shortlisted": 0,
+        "slot": 0,
+        "strict": 8
+      },
+      "T": {
+        "before_proof": 1,
+        "classifications": {
+          "disproved": 3,
+          "proof": 5
+        },
+        "cpu": 0.5146679999999861,
+        "exact_any": 0,
+        "extra_cpu": 0,
+        "fitted_any": 0,
+        "invalid": 0,
+        "median_nodes": 15.0,
+        "n": 8,
+        "peak": 0.13365600000000022,
+        "proof": 5,
+        "returned": 8,
+        "shape": 8,
+        "shortlisted": 0,
+        "slot": 0,
+        "strict": 8
+      }
+    },
+    "mixed_argument": {
+      "A": {
+        "before_proof": 0,
+        "classifications": {
+          "disproved": 8,
+          "proof": 8
+        },
+        "cpu": 5.463598999999972,
+        "exact_any": 8,
+        "extra_cpu": 1.252668999999984,
+        "fitted_any": 16,
+        "invalid": 0,
+        "median_nodes": 14.0,
+        "n": 16,
+        "peak": 0.5364680000000064,
+        "proof": 8,
+        "returned": 16,
+        "shape": 13,
+        "shortlisted": 16,
+        "slot": 16,
+        "strict": 16
+      },
+      "B": {
+        "before_proof": 0,
+        "classifications": {
+          "refused": 16
+        },
+        "cpu": 4.210929999999988,
+        "extra_cpu": 0,
+        "invalid": 0,
+        "median_nodes": null,
+        "n": 16,
+        "peak": 0.45585600000000426,
+        "proof": 0,
+        "returned": 0,
+        "shape": 0,
+        "strict": 0
+      },
+      "R": {
+        "before_proof": 0,
+        "classifications": {
+          "disproved": 3,
+          "proof": 2,
+          "refused": 11
+        },
+        "cpu": 6.15053499999998,
+        "exact_any": 2,
+        "extra_cpu": 1.9396049999999923,
+        "fitted_any": 1,
+        "invalid": 0,
+        "median_nodes": 20,
+        "n": 16,
+        "peak": 0.6283560000000037,
+        "proof": 2,
+        "returned": 5,
+        "shape": 3,
+        "shortlisted": 16,
+        "slot": 1,
+        "strict": 4
+      },
+      "T": {
+        "before_proof": 0,
+        "classifications": {
+          "disproved": 8,
+          "proof": 8
+        },
+        "cpu": 5.4382020000000075,
+        "exact_any": 8,
+        "extra_cpu": 1.2272720000000197,
+        "fitted_any": 16,
+        "invalid": 0,
+        "median_nodes": 14.0,
+        "n": 16,
+        "peak": 0.582531000000003,
+        "proof": 8,
+        "returned": 16,
+        "shape": 12,
+        "shortlisted": 16,
+        "slot": 16,
+        "strict": 16
+      }
+    },
+    "nested_sum": {
+      "A": {
+        "before_proof": 0,
+        "classifications": {
+          "refused": 8
+        },
+        "cpu": 3.5013480000000117,
+        "exact_any": 0,
+        "extra_cpu": 1.1646990000000013,
+        "fitted_any": 0,
+        "invalid": 0,
+        "median_nodes": null,
+        "n": 8,
+        "peak": 0.5043190000000095,
+        "proof": 0,
+        "returned": 0,
+        "shape": 0,
+        "shortlisted": 0,
+        "slot": 0,
+        "strict": 0
+      },
+      "B": {
+        "before_proof": 0,
+        "classifications": {
+          "refused": 8
+        },
+        "cpu": 2.33664900000001,
+        "extra_cpu": 0,
+        "invalid": 0,
+        "median_nodes": null,
+        "n": 8,
+        "peak": 0.31531400000000076,
+        "proof": 0,
+        "returned": 0,
+        "shape": 0,
+        "strict": 0
+      },
+      "R": {
+        "before_proof": 0,
+        "classifications": {
+          "refused": 8
+        },
+        "cpu": 3.63003400000001,
+        "exact_any": 0,
+        "extra_cpu": 1.2933849999999998,
+        "fitted_any": 0,
+        "invalid": 0,
+        "median_nodes": null,
+        "n": 8,
+        "peak": 0.5067290000000071,
+        "proof": 0,
+        "returned": 0,
+        "shape": 0,
+        "shortlisted": 0,
+        "slot": 0,
+        "strict": 0
+      },
+      "T": {
+        "before_proof": 0,
+        "classifications": {
+          "refused": 8
+        },
+        "cpu": 3.6866750000000255,
+        "exact_any": 0,
+        "extra_cpu": 1.350026000000015,
+        "fitted_any": 0,
+        "invalid": 0,
+        "median_nodes": null,
+        "n": 8,
+        "peak": 0.5139189999999996,
+        "proof": 0,
+        "returned": 0,
+        "shape": 0,
+        "shortlisted": 0,
+        "slot": 0,
+        "strict": 0
+      }
+    },
+    "nonlinear_product": {
+      "A": {
+        "before_proof": 0,
+        "classifications": {
+          "disproved": 3,
+          "proof": 2,
+          "refused": 11
+        },
+        "cpu": 6.589705000000041,
+        "exact_any": 2,
+        "extra_cpu": 2.382052000000056,
+        "fitted_any": 10,
+        "invalid": 0,
+        "median_nodes": 22,
+        "n": 16,
+        "peak": 0.5135080000000016,
+        "proof": 2,
+        "returned": 5,
+        "shape": 5,
+        "shortlisted": 16,
+        "slot": 10,
+        "strict": 5
+      },
+      "B": {
+        "before_proof": 0,
+        "classifications": {
+          "refused": 16
+        },
+        "cpu": 4.207652999999985,
+        "extra_cpu": 0,
+        "invalid": 0,
+        "median_nodes": null,
+        "n": 16,
+        "peak": 0.31178299999999126,
+        "proof": 0,
+        "returned": 0,
+        "shape": 0,
+        "strict": 0
+      },
+      "R": {
+        "before_proof": 0,
+        "classifications": {
+          "refused": 16
+        },
+        "cpu": 6.836801999999966,
+        "exact_any": 0,
+        "extra_cpu": 2.6291489999999804,
+        "fitted_any": 1,
+        "invalid": 0,
+        "median_nodes": null,
+        "n": 16,
+        "peak": 0.5248229999999836,
+        "proof": 0,
+        "returned": 0,
+        "shape": 0,
+        "shortlisted": 16,
+        "slot": 1,
+        "strict": 0
+      },
+      "T": {
+        "before_proof": 0,
+        "classifications": {
+          "disproved": 3,
+          "proof": 4,
+          "refused": 9
+        },
+        "cpu": 7.011836999999942,
+        "exact_any": 4,
+        "extra_cpu": 2.8041839999999567,
+        "fitted_any": 16,
+        "invalid": 0,
+        "median_nodes": 20,
+        "n": 16,
+        "peak": 0.6005449999999968,
+        "proof": 4,
+        "returned": 7,
+        "shape": 7,
+        "shortlisted": 16,
+        "slot": 16,
+        "strict": 7
+      }
+    },
+    "square_exp": {
+      "A": {
+        "before_proof": 0,
+        "classifications": {
+          "disproved": 8,
+          "proof": 7,
+          "refused": 1
+        },
+        "cpu": 6.356966000000015,
+        "exact_any": 7,
+        "extra_cpu": 2.154431000000038,
+        "fitted_any": 15,
+        "invalid": 0,
+        "median_nodes": 18,
+        "n": 16,
+        "peak": 0.545470999999992,
+        "proof": 7,
+        "returned": 15,
+        "shape": 12,
+        "shortlisted": 16,
+        "slot": 15,
+        "strict": 15
+      },
+      "B": {
+        "before_proof": 0,
+        "classifications": {
+          "refused": 16
+        },
+        "cpu": 4.202534999999977,
+        "extra_cpu": 0,
+        "invalid": 0,
+        "median_nodes": null,
+        "n": 16,
+        "peak": 0.3898149999999916,
+        "proof": 0,
+        "returned": 0,
+        "shape": 0,
+        "strict": 0
+      },
+      "R": {
+        "before_proof": 0,
+        "classifications": {
+          "refused": 16
+        },
+        "cpu": 6.615985999999942,
+        "exact_any": 0,
+        "extra_cpu": 2.4134509999999647,
+        "fitted_any": 1,
+        "invalid": 0,
+        "median_nodes": null,
+        "n": 16,
+        "peak": 0.5388289999999998,
+        "proof": 0,
+        "returned": 0,
+        "shape": 0,
+        "shortlisted": 16,
+        "slot": 1,
+        "strict": 0
+      },
+      "T": {
+        "before_proof": 0,
+        "classifications": {
+          "disproved": 8,
+          "proof": 8
+        },
+        "cpu": 6.391688999999997,
+        "exact_any": 8,
+        "extra_cpu": 2.18915400000002,
+        "fitted_any": 16,
+        "invalid": 0,
+        "median_nodes": 17.0,
+        "n": 16,
+        "peak": 0.5563439999999957,
+        "proof": 8,
+        "returned": 16,
+        "shape": 13,
+        "shortlisted": 16,
+        "slot": 16,
+        "strict": 16
+      }
+    },
+    "trig_times": {
+      "A": {
+        "before_proof": 0,
+        "classifications": {
+          "disproved": 5,
+          "proof": 4,
+          "refused": 7
+        },
+        "cpu": 5.492808000000013,
+        "exact_any": 4,
+        "extra_cpu": 1.4709599999999998,
+        "fitted_any": 9,
+        "invalid": 0,
+        "median_nodes": 17,
+        "n": 16,
+        "peak": 0.45040300000000144,
+        "proof": 4,
+        "returned": 9,
+        "shape": 9,
+        "shortlisted": 16,
+        "slot": 9,
+        "strict": 9
+      },
+      "B": {
+        "before_proof": 0,
+        "classifications": {
+          "refused": 16
+        },
+        "cpu": 4.021848000000013,
+        "extra_cpu": 0,
+        "invalid": 0,
+        "median_nodes": null,
+        "n": 16,
+        "peak": 0.3251860000000022,
+        "proof": 0,
+        "returned": 0,
+        "shape": 0,
+        "strict": 0
+      },
+      "R": {
+        "before_proof": 0,
+        "classifications": {
+          "proof": 2,
+          "refused": 14
+        },
+        "cpu": 6.172607000000029,
+        "exact_any": 2,
+        "extra_cpu": 2.1507590000000167,
+        "fitted_any": 2,
+        "invalid": 0,
+        "median_nodes": 15.0,
+        "n": 16,
+        "peak": 0.5249390000000034,
+        "proof": 2,
+        "returned": 2,
+        "shape": 2,
+        "shortlisted": 16,
+        "slot": 2,
+        "strict": 2
+      },
+      "T": {
+        "before_proof": 0,
+        "classifications": {
+          "disproved": 8,
+          "proof": 8
+        },
+        "cpu": 6.1668079999999925,
+        "exact_any": 8,
+        "extra_cpu": 2.1449599999999798,
+        "fitted_any": 16,
+        "invalid": 0,
+        "median_nodes": 16.0,
+        "n": 16,
+        "peak": 0.49967900000000043,
+        "proof": 8,
+        "returned": 16,
+        "shape": 16,
+        "shortlisted": 16,
+        "slot": 16,
+        "strict": 16
+      }
+    },
+    "triple_exp": {
+      "A": {
+        "before_proof": 0,
+        "classifications": {
+          "disproved": 3,
+          "proof": 5,
+          "refused": 8
+        },
+        "cpu": 5.723152999999989,
+        "exact_any": 5,
+        "extra_cpu": 2.2863679999999955,
+        "fitted_any": 14,
+        "invalid": 0,
+        "median_nodes": 19.0,
+        "n": 16,
+        "peak": 0.49674699999999916,
+        "proof": 5,
+        "returned": 8,
+        "shape": 6,
+        "shortlisted": 16,
+        "slot": 14,
+        "strict": 8
+      },
+      "B": {
+        "before_proof": 0,
+        "classifications": {
+          "refused": 16
+        },
+        "cpu": 3.436784999999994,
+        "extra_cpu": 0,
+        "invalid": 0,
+        "median_nodes": null,
+        "n": 16,
+        "peak": 0.2973089999999985,
+        "proof": 0,
+        "returned": 0,
+        "shape": 0,
+        "strict": 0
+      },
+      "R": {
+        "before_proof": 0,
+        "classifications": {
+          "refused": 15,
+          "unresolved": 1
+        },
+        "cpu": 5.933062000000016,
+        "exact_any": 0,
+        "extra_cpu": 2.496277000000022,
+        "fitted_any": 0,
+        "invalid": 0,
+        "median_nodes": 20,
+        "n": 16,
+        "peak": 0.5392520000000047,
+        "proof": 0,
+        "returned": 1,
+        "shape": 0,
+        "shortlisted": 16,
+        "slot": 0,
+        "strict": 1
+      },
+      "T": {
+        "before_proof": 0,
+        "classifications": {
+          "disproved": 2,
+          "proof": 5,
+          "refused": 9
+        },
+        "cpu": 6.201664999999984,
+        "exact_any": 5,
+        "extra_cpu": 2.76487999999999,
+        "fitted_any": 13,
+        "invalid": 0,
+        "median_nodes": 19,
+        "n": 16,
+        "peak": 0.5411789999999925,
+        "proof": 5,
+        "returned": 7,
+        "shape": 6,
+        "shortlisted": 16,
+        "slot": 13,
+        "strict": 7
+      }
+    },
+    "triple_sin": {
+      "A": {
+        "before_proof": 0,
+        "classifications": {
+          "refused": 8
+        },
+        "cpu": 3.7978329999999914,
+        "exact_any": 0,
+        "extra_cpu": 1.3349099999999887,
+        "fitted_any": 0,
+        "invalid": 0,
+        "median_nodes": null,
+        "n": 8,
+        "peak": 0.5731120000000018,
+        "proof": 0,
+        "returned": 0,
+        "shape": 0,
+        "shortlisted": 0,
+        "slot": 0,
+        "strict": 0
+      },
+      "B": {
+        "before_proof": 0,
+        "classifications": {
+          "refused": 8
+        },
+        "cpu": 2.4629230000000026,
+        "extra_cpu": 0,
+        "invalid": 0,
+        "median_nodes": null,
+        "n": 8,
+        "peak": 0.3448320000000038,
+        "proof": 0,
+        "returned": 0,
+        "shape": 0,
+        "strict": 0
+      },
+      "R": {
+        "before_proof": 0,
+        "classifications": {
+          "refused": 8
+        },
+        "cpu": 3.8982370000000097,
+        "exact_any": 0,
+        "extra_cpu": 1.435314000000007,
+        "fitted_any": 0,
+        "invalid": 0,
+        "median_nodes": null,
+        "n": 8,
+        "peak": 0.5429509999999995,
+        "proof": 0,
+        "returned": 0,
+        "shape": 0,
+        "shortlisted": 0,
+        "slot": 0,
+        "strict": 0
+      },
+      "T": {
+        "before_proof": 0,
+        "classifications": {
+          "refused": 8
+        },
+        "cpu": 4.1302730000000025,
+        "exact_any": 0,
+        "extra_cpu": 1.6673499999999999,
+        "fitted_any": 0,
+        "invalid": 0,
+        "median_nodes": null,
+        "n": 8,
+        "peak": 0.5381689999999999,
+        "proof": 0,
+        "returned": 0,
+        "shape": 0,
+        "shortlisted": 0,
+        "slot": 0,
+        "strict": 0
+      }
+    }
+  },
+  "calls": 464,
+  "continuous": {
+    "A": {
+      "before_proof": 0,
+      "classifications": {
+        "disproved": 35,
+        "refused": 13
+      },
+      "cpu": 17.233703000000013,
+      "exact_any": 0,
+      "extra_cpu": 5.72742700000004,
+      "fitted_any": 41,
+      "invalid": 0,
+      "median_nodes": 18,
+      "n": 48,
+      "peak": 0.5002910000000043,
+      "proof": 0,
+      "returned": 35,
+      "shape": 27,
+      "shortlisted": 48,
+      "slot": 41,
+      "strict": 35
+    },
+    "B": {
+      "before_proof": 0,
+      "classifications": {
+        "refused": 48
+      },
+      "cpu": 11.506275999999975,
+      "extra_cpu": 0,
+      "invalid": 0,
+      "median_nodes": null,
+      "n": 48,
+      "peak": 0.37369699999999995,
+      "proof": 0,
+      "returned": 0,
+      "shape": 0,
+      "strict": 0
+    },
+    "R": {
+      "before_proof": 0,
+      "classifications": {
+        "disproved": 4,
+        "refused": 44
+      },
+      "cpu": 18.21706799999998,
+      "exact_any": 0,
+      "extra_cpu": 6.710792000000007,
+      "fitted_any": 3,
+      "invalid": 0,
+      "median_nodes": 19.5,
+      "n": 48,
+      "peak": 0.5249390000000034,
+      "proof": 0,
+      "returned": 4,
+      "shape": 2,
+      "shortlisted": 48,
+      "slot": 3,
+      "strict": 3
+    },
+    "T": {
+      "before_proof": 0,
+      "classifications": {
+        "disproved": 37,
+        "refused": 11
+      },
+      "cpu": 18.138728999999913,
+      "exact_any": 0,
+      "extra_cpu": 6.632452999999937,
+      "fitted_any": 46,
+      "invalid": 0,
+      "median_nodes": 18,
+      "n": 48,
+      "peak": 0.49967900000000043,
+      "proof": 0,
+      "returned": 37,
+      "shape": 29,
+      "shortlisted": 48,
+      "slot": 46,
+      "strict": 37
+    }
+  },
+  "covered": {
+    "A": {
+      "before_proof": 0,
+      "classifications": {
+        "disproved": 35,
+        "proof": 32,
+        "refused": 29
+      },
+      "cpu": 35.67444200000001,
+      "exact_any": 32,
+      "extra_cpu": 11.739809000000061,
+      "fitted_any": 78,
+      "invalid": 0,
+      "median_nodes": 18,
+      "n": 96,
+      "peak": 0.545470999999992,
+      "proof": 32,
+      "returned": 67,
+      "shape": 59,
+      "shortlisted": 96,
+      "slot": 78,
+      "strict": 67
+    },
+    "B": {
+      "before_proof": 0,
+      "classifications": {
+        "refused": 96
+      },
+      "cpu": 23.934632999999955,
+      "extra_cpu": 0,
+      "invalid": 0,
+      "median_nodes": null,
+      "n": 96,
+      "peak": 0.45585600000000426,
+      "proof": 0,
+      "returned": 0,
+      "shape": 0,
+      "strict": 0
+    },
+    "R": {
+      "before_proof": 0,
+      "classifications": {
+        "disproved": 4,
+        "proof": 7,
+        "refused": 84,
+        "unresolved": 1
+      },
+      "cpu": 37.94409399999995,
+      "exact_any": 7,
+      "extra_cpu": 14.009460999999996,
+      "fitted_any": 9,
+      "invalid": 0,
+      "median_nodes": 19.0,
+      "n": 96,
+      "peak": 0.6283560000000037,
+      "proof": 7,
+      "returned": 12,
+      "shape": 9,
+      "shortlisted": 96,
+      "slot": 9,
+      "strict": 11
+    },
+    "T": {
+      "before_proof": 0,
+      "classifications": {
+        "disproved": 37,
+        "proof": 40,
+        "refused": 19
+      },
+      "cpu": 37.60398499999991,
+      "exact_any": 40,
+      "extra_cpu": 13.669351999999957,
+      "fitted_any": 92,
+      "invalid": 0,
+      "median_nodes": 18,
+      "n": 96,
+      "peak": 0.6005449999999968,
+      "proof": 40,
+      "returned": 77,
+      "shape": 69,
+      "shortlisted": 96,
+      "slot": 92,
+      "strict": 77
+    }
+  },
+  "criteria": {
+    "cpu": true,
+    "effect": true,
+    "families": true,
+    "holm": true,
+    "negative": true,
+    "retain": true,
+    "valid": true
+  },
+  "exploratory": {
+    "A/B": {
+      "losses": 0,
+      "net": 32,
+      "p": 4.656612873077393e-10,
+      "ties": 64,
+      "wins": 32
+    },
+    "A/R": {
+      "losses": 3,
+      "net": 25,
+      "p": 4.649162292480469e-06,
+      "ties": 65,
+      "wins": 28
+    }
+  },
+  "grid": {
+    "A": {
+      "before_proof": 0,
+      "classifications": {
+        "proof": 32,
+        "refused": 16
+      },
+      "cpu": 18.440739000000004,
+      "exact_any": 32,
+      "extra_cpu": 6.012382000000023,
+      "fitted_any": 37,
+      "invalid": 0,
+      "median_nodes": 16.0,
+      "n": 48,
+      "peak": 0.545470999999992,
+      "proof": 32,
+      "returned": 32,
+      "shape": 32,
+      "shortlisted": 48,
+      "slot": 37,
+      "strict": 32
+    },
+    "B": {
+      "before_proof": 0,
+      "classifications": {
+        "refused": 48
+      },
+      "cpu": 12.42835699999998,
+      "extra_cpu": 0,
+      "invalid": 0,
+      "median_nodes": null,
+      "n": 48,
+      "peak": 0.45585600000000426,
+      "proof": 0,
+      "returned": 0,
+      "shape": 0,
+      "strict": 0
+    },
+    "R": {
+      "before_proof": 0,
+      "classifications": {
+        "proof": 7,
+        "refused": 40,
+        "unresolved": 1
+      },
+      "cpu": 19.72702599999997,
+      "exact_any": 7,
+      "extra_cpu": 7.2986689999999905,
+      "fitted_any": 6,
+      "invalid": 0,
+      "median_nodes": 19.0,
+      "n": 48,
+      "peak": 0.6283560000000037,
+      "proof": 7,
+      "returned": 8,
+      "shape": 7,
+      "shortlisted": 48,
+      "slot": 6,
+      "strict": 8
+    },
+    "T": {
+      "before_proof": 0,
+      "classifications": {
+        "proof": 40,
+        "refused": 8
+      },
+      "cpu": 19.465256,
+      "exact_any": 40,
+      "extra_cpu": 7.03689900000002,
+      "fitted_any": 46,
+      "invalid": 0,
+      "median_nodes": 16.0,
+      "n": 48,
+      "peak": 0.6005449999999968,
+      "proof": 40,
+      "returned": 40,
+      "shape": 40,
+      "shortlisted": 48,
+      "slot": 46,
+      "strict": 40
+    }
+  },
+  "paired": {
+    "T/A": {
+      "holm": 0.0078125,
+      "losses": 0,
+      "net": 8,
+      "p": 0.0078125,
+      "ties": 88,
+      "wins": 8
+    },
+    "T/B": {
+      "holm": 5.4569682106375694e-12,
+      "losses": 0,
+      "net": 40,
+      "p": 1.8189894035458565e-12,
+      "ties": 56,
+      "wins": 40
+    },
+    "T/R": {
+      "holm": 4.190951585769653e-09,
+      "losses": 1,
+      "net": 33,
+      "p": 2.0954757928848267e-09,
+      "ties": 61,
+      "wins": 34
+    }
+  },
+  "passed": true,
+  "strict_pairs": {
+    "T/A": {
+      "losses": 1,
+      "net": 10,
+      "p": 0.00634765625,
+      "ties": 84,
+      "wins": 11
+    },
+    "T/B": {
+      "losses": 0,
+      "net": 77,
+      "p": 1.3234889800848443e-23,
+      "ties": 19,
+      "wins": 77
+    },
+    "T/R": {
+      "losses": 1,
+      "net": 66,
+      "p": 4.675621868843738e-19,
+      "ties": 28,
+      "wins": 67
+    }
+  }
+}

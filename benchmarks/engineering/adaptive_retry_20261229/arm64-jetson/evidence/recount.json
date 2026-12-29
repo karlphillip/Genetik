@@ -1,0 +1,5957 @@
+{
+  "checks": {
+    "counterexample": true,
+    "cpu": true,
+    "earlier_primary": true,
+    "excluded": true,
+    "fresh_addition": true,
+    "no_invalid": true,
+    "zero_budget": true
+  },
+  "compared": {
+    "FT": {
+      "proof": {
+        "losses": 0,
+        "net": 52,
+        "p": 4.440892098500626e-16,
+        "ties": 140,
+        "wins": 52
+      },
+      "returned": {
+        "losses": 0,
+        "net": 63,
+        "ties": 129,
+        "wins": 63
+      },
+      "strict": {
+        "losses": 0,
+        "net": 63,
+        "ties": 129,
+        "wins": 63
+      }
+    },
+    "JF": {
+      "proof": {
+        "holm": 0.0009765625,
+        "losses": 12,
+        "net": -12,
+        "p": 0.00048828125,
+        "ties": 180,
+        "wins": 0
+      },
+      "returned": {
+        "losses": 12,
+        "net": -12,
+        "ties": 180,
+        "wins": 0
+      },
+      "strict": {
+        "losses": 12,
+        "net": -12,
+        "ties": 180,
+        "wins": 0
+      }
+    },
+    "JG": {
+      "proof": {
+        "holm": 0.0625,
+        "losses": 0,
+        "net": 5,
+        "p": 0.0625,
+        "ties": 187,
+        "wins": 5
+      },
+      "returned": {
+        "losses": 0,
+        "net": 7,
+        "ties": 185,
+        "wins": 7
+      },
+      "strict": {
+        "losses": 0,
+        "net": 7,
+        "ties": 185,
+        "wins": 7
+      }
+    },
+    "JT": {
+      "proof": {
+        "holm": 5.4569682106375694e-12,
+        "losses": 0,
+        "net": 40,
+        "p": 1.8189894035458565e-12,
+        "ties": 152,
+        "wins": 40
+      },
+      "returned": {
+        "losses": 0,
+        "net": 51,
+        "ties": 141,
+        "wins": 51
+      },
+      "strict": {
+        "losses": 0,
+        "net": 51,
+        "ties": 141,
+        "wins": 51
+      }
+    },
+    "JV": {
+      "proof": {
+        "losses": 3,
+        "net": 5,
+        "p": 0.2265625,
+        "ties": 181,
+        "wins": 8
+      },
+      "returned": {
+        "losses": 4,
+        "net": 8,
+        "ties": 176,
+        "wins": 12
+      },
+      "strict": {
+        "losses": 4,
+        "net": 8,
+        "ties": 176,
+        "wins": 12
+      }
+    },
+    "JW": {
+      "proof": {
+        "losses": 2,
+        "net": 23,
+        "p": 5.647540092468262e-06,
+        "ties": 165,
+        "wins": 25
+      },
+      "returned": {
+        "losses": 2,
+        "net": 30,
+        "ties": 158,
+        "wins": 32
+      },
+      "strict": {
+        "losses": 2,
+        "net": 30,
+        "ties": 158,
+        "wins": 32
+      }
+    },
+    "VG": {
+      "proof": {
+        "losses": 5,
+        "net": 0,
+        "p": 1,
+        "ties": 182,
+        "wins": 5
+      },
+      "returned": {
+        "losses": 7,
+        "net": -1,
+        "ties": 179,
+        "wins": 6
+      },
+      "strict": {
+        "losses": 7,
+        "net": -1,
+        "ties": 179,
+        "wins": 6
+      }
+    },
+    "VW": {
+      "proof": {
+        "losses": 3,
+        "net": 18,
+        "p": 0.0002771615982055664,
+        "ties": 168,
+        "wins": 21
+      },
+      "returned": {
+        "losses": 5,
+        "net": 22,
+        "ties": 160,
+        "wins": 27
+      },
+      "strict": {
+        "losses": 5,
+        "net": 22,
+        "ties": 160,
+        "wins": 27
+      }
+    },
+    "WG": {
+      "proof": {
+        "losses": 22,
+        "net": -18,
+        "p": 0.0005335211753845215,
+        "ties": 166,
+        "wins": 4
+      },
+      "returned": {
+        "losses": 28,
+        "net": -23,
+        "ties": 159,
+        "wins": 5
+      },
+      "strict": {
+        "losses": 28,
+        "net": -23,
+        "ties": 159,
+        "wins": 5
+      }
+    }
+  },
+  "inherited": [],
+  "panels": {
+    "controls": {
+      "B": {
+        "cpu": 8.924862000000003,
+        "invalid": 0,
+        "median_cpu": 0.49437899999999857,
+        "peak_cpu": 0.5508419999999994,
+        "proof": 0,
+        "returned": 0,
+        "strict": 0
+      },
+      "F": {
+        "cpu": 13.738309999999991,
+        "invalid": 0,
+        "median_cpu": 0.7669429999999995,
+        "peak_cpu": 0.8325529999999954,
+        "proof": 5,
+        "returned": 8,
+        "strict": 7
+      },
+      "G": {
+        "cpu": 14.070018999999993,
+        "extra_evals": 0,
+        "extra_spent": 0,
+        "invalid": 0,
+        "median_cpu": 0.7870719999999967,
+        "partial_count": 0,
+        "partial_proofs": [],
+        "partial_stops": {},
+        "partial_strict": [],
+        "peak_cpu": 0.8559960000000011,
+        "proof": 1,
+        "returned": 1,
+        "starts": 0,
+        "strict": 1
+      },
+      "J": {
+        "cpu": 14.395506000000019,
+        "extra_evals": 13650,
+        "extra_spent": 917,
+        "invalid": 0,
+        "median_cpu": 0.7990735000000075,
+        "partial_count": 16,
+        "partial_proofs": [
+          131900332,
+          131900430,
+          131900440,
+          131900700,
+          131901302
+        ],
+        "partial_stops": {
+          "evaluation_limit": 7,
+          "minimum_step": 9
+        },
+        "partial_strict": [
+          131900332,
+          131900430,
+          131900440,
+          131900700,
+          131901302,
+          131901303,
+          131901319
+        ],
+        "peak_cpu": 0.8701510000000017,
+        "proof": 6,
+        "returned": 9,
+        "starts": 16,
+        "strict": 8
+      },
+      "T": {
+        "cpu": 14.07174500000001,
+        "invalid": 0,
+        "median_cpu": 0.7850185000000014,
+        "peak_cpu": 0.8584170000000029,
+        "proof": 1,
+        "returned": 1,
+        "strict": 1
+      },
+      "V": {
+        "cpu": 14.382874000000013,
+        "extra_evals": 13650,
+        "extra_spent": 984,
+        "invalid": 0,
+        "median_cpu": 0.8025460000000049,
+        "partial_count": 16,
+        "partial_proofs": [
+          131900332,
+          131900440,
+          131900700,
+          131901302
+        ],
+        "partial_stops": {
+          "evaluation_limit": 5,
+          "minimum_step": 11
+        },
+        "partial_strict": [
+          131900332,
+          131900440,
+          131900700,
+          131901302
+        ],
+        "peak_cpu": 0.881415999999998,
+        "proof": 5,
+        "returned": 5,
+        "starts": 16,
+        "strict": 5
+      },
+      "W": {
+        "cpu": 14.345665999999987,
+        "extra_evals": 5460,
+        "extra_spent": 920,
+        "invalid": 0,
+        "median_cpu": 0.798483,
+        "partial_count": 16,
+        "partial_proofs": [],
+        "partial_stops": {
+          "evaluation_limit": 4,
+          "minimum_step": 12
+        },
+        "partial_strict": [],
+        "peak_cpu": 0.8813700000000004,
+        "proof": 1,
+        "returned": 1,
+        "starts": 16,
+        "strict": 1
+      }
+    },
+    "fresh": {
+      "B": {
+        "cpu": 92.91324199999967,
+        "invalid": 0,
+        "median_cpu": 0.48964400000005526,
+        "peak_cpu": 0.5864680000000249,
+        "proof": 0,
+        "returned": 0,
+        "strict": 0
+      },
+      "F": {
+        "cpu": 137.76571699999974,
+        "invalid": 0,
+        "median_cpu": 0.7116819999999962,
+        "peak_cpu": 0.8723130000000054,
+        "proof": 105,
+        "returned": 144,
+        "strict": 144
+      },
+      "G": {
+        "cpu": 140.23747499999976,
+        "extra_evals": 61425,
+        "extra_spent": 3225,
+        "invalid": 0,
+        "median_cpu": 0.7265694999999894,
+        "partial_count": 0,
+        "partial_proofs": [],
+        "partial_stops": {},
+        "partial_strict": [],
+        "peak_cpu": 0.8861140000000205,
+        "proof": 88,
+        "returned": 125,
+        "starts": 74,
+        "strict": 125
+      },
+      "J": {
+        "cpu": 140.68300399999993,
+        "extra_evals": 76167,
+        "extra_spent": 4951,
+        "invalid": 0,
+        "median_cpu": 0.7277185000000301,
+        "partial_count": 30,
+        "partial_proofs": [
+          134900109,
+          134900154,
+          134900116,
+          134900006,
+          134900146
+        ],
+        "partial_stops": {
+          "evaluation_limit": 20,
+          "minimum_step": 10
+        },
+        "partial_strict": [
+          134900109,
+          134900154,
+          134900003,
+          134900163,
+          134900116,
+          134900006,
+          134900146
+        ],
+        "peak_cpu": 0.9042259999999942,
+        "proof": 93,
+        "returned": 132,
+        "starts": 104,
+        "strict": 132
+      },
+      "T": {
+        "cpu": 139.29289699999887,
+        "invalid": 0,
+        "median_cpu": 0.7251170000000258,
+        "peak_cpu": 0.8868579999999042,
+        "proof": 53,
+        "returned": 81,
+        "strict": 81
+      },
+      "V": {
+        "cpu": 140.84187800000007,
+        "extra_evals": 82992,
+        "extra_spent": 4917,
+        "invalid": 0,
+        "median_cpu": 0.7302975000000202,
+        "partial_count": 30,
+        "partial_proofs": [
+          134900109,
+          134900116
+        ],
+        "partial_stops": {
+          "evaluation_limit": 17,
+          "minimum_step": 13
+        },
+        "partial_strict": [
+          134900109,
+          134900116
+        ],
+        "peak_cpu": 0.8991110000000191,
+        "proof": 88,
+        "returned": 124,
+        "starts": 104,
+        "strict": 124
+      },
+      "W": {
+        "cpu": 140.96265199999993,
+        "extra_evals": 53508,
+        "extra_spent": 5749,
+        "invalid": 0,
+        "median_cpu": 0.7322134999999932,
+        "partial_count": 30,
+        "partial_proofs": [
+          134900116,
+          134900146
+        ],
+        "partial_stops": {
+          "evaluation_limit": 21,
+          "minimum_step": 9
+        },
+        "partial_strict": [
+          134900003,
+          134900116,
+          134900146
+        ],
+        "peak_cpu": 0.9022230000000064,
+        "proof": 70,
+        "returned": 102,
+        "starts": 104,
+        "strict": 102
+      }
+    }
+  },
+  "retries": {
+    "131900332": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 105,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "V": {
+        "cap": 105,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "W": {
+        "cap": 105,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 18
+      }
+    },
+    "131900403": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 105,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 72
+      },
+      "V": {
+        "cap": 105,
+        "evaluations": 819,
+        "source": 7,
+        "stop": "minimum_step",
+        "used": 76
+      },
+      "W": {
+        "cap": 105,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 17
+      }
+    },
+    "131900430": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 117,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 117
+      },
+      "V": {
+        "cap": 117,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 76
+      },
+      "W": {
+        "cap": 117,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "evaluation_limit",
+        "used": 117
+      }
+    },
+    "131900440": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 81,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 81,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "W": {
+        "cap": 81,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 35
+      }
+    },
+    "131900700": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 123,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 25
+      },
+      "V": {
+        "cap": 123,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 25
+      },
+      "W": {
+        "cap": 123,
+        "evaluations": 273,
+        "source": 7,
+        "stop": "minimum_step",
+        "used": 27
+      }
+    },
+    "131900801": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 121,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 121
+      },
+      "V": {
+        "cap": 121,
+        "evaluations": 819,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 93
+      },
+      "W": {
+        "cap": 121,
+        "evaluations": 819,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 93
+      }
+    },
+    "131900802": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 84,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 84
+      },
+      "V": {
+        "cap": 84,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "evaluation_limit",
+        "used": 84
+      },
+      "W": {
+        "cap": 84,
+        "evaluations": 273,
+        "source": 7,
+        "stop": "evaluation_limit",
+        "used": 84
+      }
+    },
+    "131900804": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 84,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 84
+      },
+      "V": {
+        "cap": 84,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 84
+      },
+      "W": {
+        "cap": 84,
+        "evaluations": 273,
+        "source": 7,
+        "stop": "evaluation_limit",
+        "used": 84
+      }
+    },
+    "131900806": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 72,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 72
+      },
+      "V": {
+        "cap": 72,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 13
+      },
+      "W": {
+        "cap": 72,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 13
+      }
+    },
+    "131900900": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 84,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 84
+      },
+      "V": {
+        "cap": 84,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "evaluation_limit",
+        "used": 84
+      },
+      "W": {
+        "cap": 84,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 39
+      }
+    },
+    "131901113": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "131901119": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 115,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 79
+      },
+      "V": {
+        "cap": 115,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 79
+      },
+      "W": {
+        "cap": 115,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 108
+      }
+    },
+    "131901301": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 107,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 107,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 69
+      },
+      "W": {
+        "cap": 107,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 69
+      }
+    },
+    "131901302": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 36,
+        "evaluations": 1911,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 36
+      },
+      "V": {
+        "cap": 36,
+        "evaluations": 1911,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 36
+      },
+      "W": {
+        "cap": 36,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 36
+      }
+    },
+    "131901303": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 104,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 21
+      },
+      "V": {
+        "cap": 104,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 92
+      },
+      "W": {
+        "cap": 104,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 100
+      }
+    },
+    "131901319": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 98,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 98,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 89
+      },
+      "W": {
+        "cap": 98,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 60
+      }
+    },
+    "131901400": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 48,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 48
+      },
+      "V": {
+        "cap": 48,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 48
+      },
+      "W": {
+        "cap": 48,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 20
+      }
+    },
+    "133900028": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900000": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "134900001": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900002": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1638,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 49
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1638,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 49
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1638,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 49
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 1638,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 49
+      }
+    },
+    "134900003": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 76,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 76,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 76
+      },
+      "W": {
+        "cap": 76,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "134900004": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900005": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900006": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 116,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 116,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 69
+      },
+      "W": {
+        "cap": 116,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 62
+      }
+    },
+    "134900007": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 32
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 32
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 32
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 32
+      }
+    },
+    "134900008": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900009": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 23
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 23
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 546,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 23
+      }
+    },
+    "134900010": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900011": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 17
+      }
+    },
+    "134900012": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900013": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1638,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 112
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1638,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 112
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 89
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 120
+      }
+    },
+    "134900014": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900015": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900016": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900017": {
+      "G": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 85
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 85
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 85
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 117
+      }
+    },
+    "134900018": {
+      "G": {
+        "cap": 128,
+        "evaluations": 546,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 546,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 546,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 546,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 17
+      }
+    },
+    "134900019": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900020": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 46
+      }
+    },
+    "134900021": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900022": {
+      "G": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 78
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 78
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 78
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 78
+      }
+    },
+    "134900023": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 85
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "134900024": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 23
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 23
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 546,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 546,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 17
+      }
+    },
+    "134900025": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900026": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 91,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 91
+      },
+      "V": {
+        "cap": 91,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 64
+      },
+      "W": {
+        "cap": 91,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 91
+      }
+    },
+    "134900027": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900028": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 90
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 90
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 82
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 90
+      }
+    },
+    "134900029": {
+      "G": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 100
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 100
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1638,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 112
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 100
+      }
+    },
+    "134900030": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1911,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1911,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1911,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 1911,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "134900031": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900032": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900033": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1911,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1911,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1911,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 1911,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "134900034": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900035": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 52
+      }
+    },
+    "134900036": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 21
+      }
+    },
+    "134900037": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 39
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 39
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 39
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 83
+      }
+    },
+    "134900038": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900039": {
+      "G": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 90
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 90
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 90
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 109
+      }
+    },
+    "134900040": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 39
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 39
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 39
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 62
+      }
+    },
+    "134900041": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 34
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 34
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 34
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 59
+      }
+    },
+    "134900042": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1638,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 37
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1638,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 37
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1638,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 37
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 1638,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 37
+      }
+    },
+    "134900043": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 88
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 60
+      }
+    },
+    "134900044": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900045": {
+      "G": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 69
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 69
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 39
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 54
+      }
+    },
+    "134900046": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 52
+      }
+    },
+    "134900047": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900048": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900049": {
+      "G": {
+        "cap": 128,
+        "evaluations": 546,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 546,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 546,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 546,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 17
+      }
+    },
+    "134900050": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 21
+      }
+    },
+    "134900051": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900052": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 124
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 124
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 94
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 124
+      }
+    },
+    "134900053": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900054": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 92
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 92
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 65
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 7,
+        "stop": "minimum_step",
+        "used": 95
+      }
+    },
+    "134900055": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900056": {
+      "G": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 23
+      }
+    },
+    "134900057": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "134900058": {
+      "G": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 92
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 92
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 91
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 546,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 91
+      }
+    },
+    "134900059": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900060": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900061": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 34
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 34
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 34
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 39
+      }
+    },
+    "134900062": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900063": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900100": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900101": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 28,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 28
+      },
+      "V": {
+        "cap": 28,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 28
+      },
+      "W": {
+        "cap": 28,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "evaluation_limit",
+        "used": 28
+      }
+    },
+    "134900102": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900103": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900104": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900105": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900106": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900107": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900108": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900109": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 96,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 96,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "W": {
+        "cap": 96,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 43
+      }
+    },
+    "134900110": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900111": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900112": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900113": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900114": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 26,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 26
+      },
+      "V": {
+        "cap": 26,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 26
+      },
+      "W": {
+        "cap": 26,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 26
+      }
+    },
+    "134900115": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 32
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 32
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 32
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 35
+      }
+    },
+    "134900116": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 124,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 124,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "W": {
+        "cap": 124,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "134900117": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "134900118": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 62
+      }
+    },
+    "134900119": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900120": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 7,
+        "stop": "minimum_step",
+        "used": 21
+      }
+    },
+    "134900121": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 7,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 7
+      },
+      "V": {
+        "cap": 7,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 7
+      },
+      "W": {
+        "cap": 7,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "evaluation_limit",
+        "used": 7
+      }
+    },
+    "134900122": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900123": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 46
+      }
+    },
+    "134900124": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 21,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 21
+      },
+      "V": {
+        "cap": 21,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 21
+      },
+      "W": {
+        "cap": 21,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 21
+      }
+    },
+    "134900125": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900126": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 44
+      }
+    },
+    "134900127": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900128": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "134900129": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900130": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 102
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 102
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 106
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 7,
+        "stop": "minimum_step",
+        "used": 101
+      }
+    },
+    "134900131": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900132": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 51
+      }
+    },
+    "134900133": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 36,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 36
+      },
+      "V": {
+        "cap": 36,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 36
+      },
+      "W": {
+        "cap": 36,
+        "evaluations": 273,
+        "source": 7,
+        "stop": "evaluation_limit",
+        "used": 36
+      }
+    },
+    "134900134": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900135": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900136": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900137": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 57,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 57
+      },
+      "V": {
+        "cap": 57,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 57
+      },
+      "W": {
+        "cap": 57,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 57
+      }
+    },
+    "134900138": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 41,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 41
+      },
+      "V": {
+        "cap": 41,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 41
+      },
+      "W": {
+        "cap": 41,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 41
+      }
+    },
+    "134900139": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900140": {
+      "G": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 20
+      }
+    },
+    "134900141": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 22,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 22
+      },
+      "V": {
+        "cap": 22,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 22
+      },
+      "W": {
+        "cap": 22,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "evaluation_limit",
+        "used": 22
+      }
+    },
+    "134900142": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900143": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900144": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 23,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 23
+      },
+      "V": {
+        "cap": 23,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 23
+      },
+      "W": {
+        "cap": 23,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 23
+      }
+    },
+    "134900145": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1638,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1638,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1638,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 1638,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "134900146": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 116,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 116
+      },
+      "V": {
+        "cap": 116,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 64
+      },
+      "W": {
+        "cap": 116,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 116
+      }
+    },
+    "134900147": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900148": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900149": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 113,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 113
+      },
+      "V": {
+        "cap": 113,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 89
+      },
+      "W": {
+        "cap": 113,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 89
+      }
+    },
+    "134900150": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 15
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 17
+      }
+    },
+    "134900151": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 43
+      }
+    },
+    "134900152": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900153": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900154": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 105,
+        "evaluations": 1911,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 87
+      },
+      "V": {
+        "cap": 105,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 61
+      },
+      "W": {
+        "cap": 105,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 61
+      }
+    },
+    "134900155": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900156": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900157": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 30
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 30
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1092,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 30
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 37
+      }
+    },
+    "134900158": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 47,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 47
+      },
+      "V": {
+        "cap": 47,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 47
+      },
+      "W": {
+        "cap": 47,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "evaluation_limit",
+        "used": 47
+      }
+    },
+    "134900159": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900160": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900161": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 52
+      }
+    },
+    "134900162": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900163": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 61,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 61,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 61
+      },
+      "W": {
+        "cap": 61,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "evaluation_limit",
+        "used": 61
+      }
+    },
+    "134900200": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 77
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 77
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 77
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 38
+      }
+    },
+    "134900201": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900202": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900203": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900204": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900205": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900206": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900207": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900208": {
+      "G": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 1365,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      }
+    },
+    "134900209": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900210": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900211": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 16
+      }
+    },
+    "134900212": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900213": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900214": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900215": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900300": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 29
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 29
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 52
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 52
+      }
+    },
+    "134900301": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 56
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 56
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 56
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 75
+      }
+    },
+    "134900302": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900303": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900304": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900305": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900306": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 91
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 112
+      }
+    },
+    "134900307": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900308": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 106,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 53
+      },
+      "V": {
+        "cap": 106,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 19
+      },
+      "W": {
+        "cap": 106,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 60
+      }
+    },
+    "134900309": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 30
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 30
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 30
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 30
+      }
+    },
+    "134900310": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900311": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900312": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 77
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 77
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 62
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 24
+      }
+    },
+    "134900313": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900314": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 20
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 20
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 20
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 7,
+        "stop": "minimum_step",
+        "used": 45
+      }
+    },
+    "134900315": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900400": {
+      "G": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 78
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 78
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 51
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 51
+      }
+    },
+    "134900401": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900402": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 26
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 26
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 26
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 75
+      }
+    },
+    "134900403": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 17
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 80
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 28
+      }
+    },
+    "134900404": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 54
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 54
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 54
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 54
+      }
+    },
+    "134900405": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 128
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 7,
+        "stop": "minimum_step",
+        "used": 18
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 128
+      }
+    },
+    "134900406": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 23
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 23
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 23
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 49
+      }
+    },
+    "134900407": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 29
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 29
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 99
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "evaluation_limit",
+        "used": 128
+      }
+    },
+    "134900408": {
+      "G": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 73
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 73
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 13
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "134900409": {
+      "G": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 83
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 83
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 83
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 15
+      }
+    },
+    "134900410": {
+      "G": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 73
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 73
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 89
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 7,
+        "stop": "evaluation_limit",
+        "used": 128
+      }
+    },
+    "134900411": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900412": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 27
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 27
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 27
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 7,
+        "stop": "evaluation_limit",
+        "used": 128
+      }
+    },
+    "134900413": {
+      "G": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 67
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 67
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 63
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 63
+      }
+    },
+    "134900414": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 33
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 33
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 26
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 26
+      }
+    },
+    "134900415": {
+      "G": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 63
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 63
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 63
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 21
+      }
+    },
+    "134900500": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 119,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 119
+      },
+      "V": {
+        "cap": 119,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 119
+      },
+      "W": {
+        "cap": 119,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "evaluation_limit",
+        "used": 119
+      }
+    },
+    "134900501": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 91,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 91
+      },
+      "V": {
+        "cap": 91,
+        "evaluations": 273,
+        "source": 7,
+        "stop": "evaluation_limit",
+        "used": 91
+      },
+      "W": {
+        "cap": 91,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "evaluation_limit",
+        "used": 91
+      }
+    },
+    "134900502": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 87,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 54
+      },
+      "V": {
+        "cap": 87,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 54
+      },
+      "W": {
+        "cap": 87,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "evaluation_limit",
+        "used": 87
+      }
+    },
+    "134900503": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 98,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 98
+      },
+      "V": {
+        "cap": 98,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "evaluation_limit",
+        "used": 98
+      },
+      "W": {
+        "cap": 98,
+        "evaluations": 819,
+        "source": 7,
+        "stop": "evaluation_limit",
+        "used": 98
+      }
+    },
+    "134900504": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 104,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 93
+      },
+      "V": {
+        "cap": 104,
+        "evaluations": 819,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 85
+      },
+      "W": {
+        "cap": 104,
+        "evaluations": 819,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 85
+      }
+    },
+    "134900505": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 121
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 121
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 4,
+        "stop": "minimum_step",
+        "used": 90
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 121
+      }
+    },
+    "134900506": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 90,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 90
+      },
+      "V": {
+        "cap": 90,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 90
+      },
+      "W": {
+        "cap": 90,
+        "evaluations": 819,
+        "source": 4,
+        "stop": "evaluation_limit",
+        "used": 90
+      }
+    },
+    "134900507": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900508": {
+      "G": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 113
+      },
+      "J": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 113
+      },
+      "V": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 113
+      },
+      "W": {
+        "cap": 128,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 113
+      }
+    },
+    "134900509": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 82,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 82
+      },
+      "V": {
+        "cap": 82,
+        "evaluations": 819,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 76
+      },
+      "W": {
+        "cap": 82,
+        "evaluations": 273,
+        "source": 7,
+        "stop": "evaluation_limit",
+        "used": 82
+      }
+    },
+    "134900510": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 74,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 74
+      },
+      "V": {
+        "cap": 74,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "evaluation_limit",
+        "used": 74
+      },
+      "W": {
+        "cap": 74,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "evaluation_limit",
+        "used": 74
+      }
+    },
+    "134900511": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 81,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 80
+      },
+      "V": {
+        "cap": 81,
+        "evaluations": 819,
+        "source": 5,
+        "stop": "minimum_step",
+        "used": 69
+      },
+      "W": {
+        "cap": 81,
+        "evaluations": 819,
+        "source": 3,
+        "stop": "minimum_step",
+        "used": 80
+      }
+    },
+    "134900512": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900513": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 82,
+        "evaluations": 273,
+        "source": 3,
+        "stop": "evaluation_limit",
+        "used": 82
+      },
+      "V": {
+        "cap": 82,
+        "evaluations": 273,
+        "source": 6,
+        "stop": "minimum_step",
+        "used": 77
+      },
+      "W": {
+        "cap": 82,
+        "evaluations": 273,
+        "source": 5,
+        "stop": "evaluation_limit",
+        "used": 82
+      }
+    },
+    "134900514": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    },
+    "134900515": {
+      "G": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "J": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "V": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      },
+      "W": {
+        "cap": 0,
+        "source": 0,
+        "used": 0
+      }
+    }
+  },
+  "shared_B_attempts": {
+    "control": 18328,
+    "fresh": 186307
+  }
+}

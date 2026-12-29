@@ -1,0 +1,28 @@
+Pinned source and evidence
+  Required source commit: b585ab11bd5b7ddaf69d5fae1f03c6737bf89760 (verified)
+  Production base: 7f9e845780d1c9442822dccf1d1a2b0dedd38aab (verified)
+  SHA256SUMS: all entries passed
+  Published portable audit/per-case, summary and witnesses: byte-identical
+  Published separate recount: byte-identical
+  Prior link check_controls.py: verified all 17 insufficient-slack records and displacement incident
+  Published opportunity.py replay with prior inputs: byte-identical to evidence/opportunity.json
+
+Release and disposable checks
+  Strict Release build: passed
+  Native screen contracts: passed
+  Disposable IDs 66100-66111: passed; runner measured 24.096 process CPU seconds, 24.167 elapsed seconds, max child RSS 16,896 KiB
+  Harness/accounting tests: 20 passed
+  Release sweep: 128 budget caps x local/objective/both = 384 checks passed; 128 example caps saturated
+  Multi-translation-unit coefficient reconstruction: passed
+  Multi-translation-unit nonlinear pair: passed
+
+ASan/UBSan
+  ASan/UBSan build and native screen contracts: passed
+  Repository checks.sh sanitize uses a 120-second per-child smoke timeout; ARM64 T reached that timeout without a sanitizer diagnostic.
+  Temporary copy of the unchanged smoke harness with only per-child timeout increased from 120 to 300 seconds: T 124.311s, G 124.328s, J 127.818s, F 126.356s; partial-grant assertion passed; no ASan/UBSan diagnostic. The tracked smoke.py was not changed.
+
+Fixed ARM64 panel (one execution)
+  210/210 IDs; 1,470 training calls; zero runner failures
+  431.22809592 process CPU seconds; 431.07652645 elapsed seconds; max child RSS 29,040 KiB
+  Maximum observed B plus one alternative: 0.904226 process CPU seconds
+  Audit, account, comparison and crosscheck completed successfully

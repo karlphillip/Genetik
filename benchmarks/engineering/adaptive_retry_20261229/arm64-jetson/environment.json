@@ -1,0 +1,20 @@
+{
+  "architecture": "aarch64",
+  "board": "NVIDIA Jetson Orin NX",
+  "kernel": "Linux 6.8.12-1021-tegra",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "python": "3.12.3",
+  "sympy": "1.12",
+  "compiler_flags": "-std=c++20 -O3 -DNDEBUG -ffp-contract=off -fno-fast-math -pthread -Wall -Wextra -Wpedantic -Werror -Igenetik",
+  "source_commit": "b585ab11bd5b7ddaf69d5fae1f03c6737bf89760",
+  "production_base": "7f9e845780d1c9442822dccf1d1a2b0dedd38aab",
+  "schedule": "210 cases; 18 retained controls plus 192 fixed fresh cases; seven arms per case",
+  "resource_limits": {
+    "outer_cpu_seconds": 800,
+    "outer_elapsed_seconds": 1200,
+    "native_child_cpu_seconds": 3,
+    "native_child_elapsed_seconds": 10,
+    "native_child_address_space_bytes": 536870912,
+    "B_plus_one_alternative_cpu_seconds": 6
+  }
+}

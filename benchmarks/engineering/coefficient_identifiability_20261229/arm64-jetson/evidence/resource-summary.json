@@ -1,0 +1,506 @@
+{
+  "architecture": "aarch64",
+  "comparison": {
+    "cases": 256,
+    "differing_cases": {
+      "assessment": [],
+      "bits": [],
+      "mse": [],
+      "proof": [],
+      "selection": [],
+      "strict": [],
+      "trace": []
+    },
+    "file_differences": {
+      "cases_csv_changed": false,
+      "controls": 0,
+      "sensitivity": 0,
+      "summary": 0,
+      "witnesses": 0
+    },
+    "same": true
+  },
+  "continuous_summary": {
+    "A": {
+      "all_bits": 8,
+      "expanded": 10,
+      "outcomes": {
+        "disproved": 40,
+        "proved": 10
+      },
+      "proof": 10,
+      "proof_vs_n": [
+        10,
+        0,
+        54
+      ],
+      "status": {
+        "matched": 11,
+        "miss": 39
+      },
+      "strict": 48,
+      "strict_vs_n": [
+        0,
+        0,
+        64
+      ],
+      "support": 50,
+      "train_bits": 11,
+      "wrong_changes": [
+        137900147
+      ]
+    },
+    "I": {
+      "all_bits": 1,
+      "expanded": 1,
+      "outcomes": {
+        "disproved": 49,
+        "proved": 1
+      },
+      "proof": 1,
+      "proof_vs_n": [
+        1,
+        0,
+        63
+      ],
+      "status": {
+        "matched": 1,
+        "miss": 49
+      },
+      "strict": 48,
+      "strict_vs_n": [
+        0,
+        0,
+        64
+      ],
+      "support": 49,
+      "train_bits": 1,
+      "wrong_changes": []
+    },
+    "N": {
+      "all_bits": 0,
+      "expanded": 0,
+      "outcomes": {
+        "disproved": 50
+      },
+      "proof": 0,
+      "proof_vs_n": [
+        0,
+        0,
+        64
+      ],
+      "status": {
+        "incumbent": 50
+      },
+      "strict": 48,
+      "strict_vs_n": [
+        0,
+        0,
+        64
+      ],
+      "support": 48,
+      "train_bits": 0,
+      "wrong_changes": []
+    },
+    "P": {
+      "all_bits": 1,
+      "expanded": 1,
+      "outcomes": {
+        "disproved": 49,
+        "proved": 1
+      },
+      "proof": 1,
+      "proof_vs_n": [
+        1,
+        0,
+        63
+      ],
+      "status": {
+        "matched": 1,
+        "miss": 49
+      },
+      "strict": 48,
+      "strict_vs_n": [
+        0,
+        0,
+        64
+      ],
+      "support": 49,
+      "train_bits": 1,
+      "wrong_changes": []
+    },
+    "U": {
+      "all_bits": 26,
+      "expanded": 28,
+      "outcomes": {
+        "disproved": 22,
+        "proved": 28
+      },
+      "proof": 28,
+      "proof_vs_n": [
+        28,
+        0,
+        36
+      ],
+      "status": {
+        "ambiguous": 4,
+        "matched": 29,
+        "miss": 17
+      },
+      "strict": 49,
+      "strict_vs_n": [
+        1,
+        0,
+        63
+      ],
+      "support": 50,
+      "train_bits": 29,
+      "wrong_changes": [
+        137900139
+      ]
+    },
+    "n": 64,
+    "returned": 50
+  },
+  "grid_summary": {
+    "A": {
+      "all_bits": 37,
+      "expanded": 143,
+      "outcomes": {
+        "disproved": 2,
+        "proved": 143
+      },
+      "proof": 143,
+      "proof_vs_n": [
+        0,
+        1,
+        191
+      ],
+      "status": {
+        "ambiguous": 3,
+        "keep": 13,
+        "matched": 26,
+        "miss": 103
+      },
+      "strict": 145,
+      "strict_vs_n": [
+        0,
+        0,
+        192
+      ],
+      "support": 145,
+      "train_bits": 39,
+      "wrong_changes": [
+        137900110
+      ]
+    },
+    "I": {
+      "all_bits": 12,
+      "expanded": 143,
+      "outcomes": {
+        "disproved": 2,
+        "proved": 143
+      },
+      "proof": 143,
+      "proof_vs_n": [
+        0,
+        1,
+        191
+      ],
+      "status": {
+        "ambiguous": 2,
+        "keep": 13,
+        "matched": 1,
+        "miss": 129
+      },
+      "strict": 145,
+      "strict_vs_n": [
+        0,
+        0,
+        192
+      ],
+      "support": 145,
+      "train_bits": 14,
+      "wrong_changes": [
+        137900176
+      ]
+    },
+    "N": {
+      "all_bits": 12,
+      "expanded": 144,
+      "outcomes": {
+        "disproved": 1,
+        "proved": 144
+      },
+      "proof": 144,
+      "proof_vs_n": [
+        0,
+        0,
+        192
+      ],
+      "status": {
+        "incumbent": 145
+      },
+      "strict": 145,
+      "strict_vs_n": [
+        0,
+        0,
+        192
+      ],
+      "support": 145,
+      "train_bits": 13,
+      "wrong_changes": []
+    },
+    "P": {
+      "all_bits": 12,
+      "expanded": 144,
+      "outcomes": {
+        "disproved": 1,
+        "proved": 144
+      },
+      "proof": 144,
+      "proof_vs_n": [
+        0,
+        0,
+        192
+      ],
+      "status": {
+        "keep": 13,
+        "miss": 132
+      },
+      "strict": 145,
+      "strict_vs_n": [
+        0,
+        0,
+        192
+      ],
+      "support": 145,
+      "train_bits": 13,
+      "wrong_changes": []
+    },
+    "U": {
+      "all_bits": 110,
+      "expanded": 144,
+      "outcomes": {
+        "disproved": 1,
+        "proved": 144
+      },
+      "proof": 144,
+      "proof_vs_n": [
+        1,
+        1,
+        190
+      ],
+      "status": {
+        "ambiguous": 10,
+        "keep": 13,
+        "matched": 101,
+        "miss": 21
+      },
+      "strict": 145,
+      "strict_vs_n": [
+        0,
+        0,
+        192
+      ],
+      "support": 145,
+      "train_bits": 114,
+      "wrong_changes": [
+        137900158
+      ]
+    },
+    "n": 192,
+    "returned": 145
+  },
+  "independent_scan_candidate_trials": 4636250,
+  "independent_scan_row_checks": 7647116,
+  "largest_child_peak_rss_kib": 21260,
+  "max_child_cpu_seconds": 1.3898763120000126,
+  "max_recorded_per_case_n_attempts": 1141,
+  "median_child_cpu_seconds": 0.5516024320000028,
+  "n_cases_above_1024_attempts": 25,
+  "n_total_attempts": 189644,
+  "polish_calls": 195,
+  "posthoc_sensitivity": {
+    "continuous": {
+      "flags": 3,
+      "n": 64,
+      "proof_losses": 0,
+      "proofs": 26,
+      "strict": 49,
+      "strict_losses": 0,
+      "wrong_changes": 0
+    },
+    "grid": {
+      "flags": 15,
+      "n": 192,
+      "proof_losses": 0,
+      "proofs": 145,
+      "strict": 145,
+      "strict_losses": 0,
+      "wrong_changes": 0
+    }
+  },
+  "preserved_refusals": 61,
+  "production_base": "7f9e845780d1c9442822dccf1d1a2b0dedd38aab",
+  "scheduled_cases": 256,
+  "score_summary": {
+    "A": {
+      "all_bits": 45,
+      "expanded": 153,
+      "outcomes": {
+        "disproved": 42,
+        "proved": 153
+      },
+      "proof": 153,
+      "proof_vs_n": [
+        10,
+        1,
+        245
+      ],
+      "status": {
+        "ambiguous": 3,
+        "keep": 13,
+        "matched": 37,
+        "miss": 142
+      },
+      "strict": 193,
+      "strict_vs_n": [
+        0,
+        0,
+        256
+      ],
+      "support": 195,
+      "train_bits": 50,
+      "wrong_changes": [
+        137900110,
+        137900147
+      ]
+    },
+    "I": {
+      "all_bits": 13,
+      "expanded": 144,
+      "outcomes": {
+        "disproved": 51,
+        "proved": 144
+      },
+      "proof": 144,
+      "proof_vs_n": [
+        1,
+        1,
+        254
+      ],
+      "status": {
+        "ambiguous": 2,
+        "keep": 13,
+        "matched": 2,
+        "miss": 178
+      },
+      "strict": 193,
+      "strict_vs_n": [
+        0,
+        0,
+        256
+      ],
+      "support": 194,
+      "train_bits": 15,
+      "wrong_changes": [
+        137900176
+      ]
+    },
+    "N": {
+      "all_bits": 12,
+      "expanded": 144,
+      "outcomes": {
+        "disproved": 51,
+        "proved": 144
+      },
+      "proof": 144,
+      "proof_vs_n": [
+        0,
+        0,
+        256
+      ],
+      "status": {
+        "incumbent": 195
+      },
+      "strict": 193,
+      "strict_vs_n": [
+        0,
+        0,
+        256
+      ],
+      "support": 193,
+      "train_bits": 13,
+      "wrong_changes": []
+    },
+    "P": {
+      "all_bits": 13,
+      "expanded": 145,
+      "outcomes": {
+        "disproved": 50,
+        "proved": 145
+      },
+      "proof": 145,
+      "proof_vs_n": [
+        1,
+        0,
+        255
+      ],
+      "status": {
+        "keep": 13,
+        "matched": 1,
+        "miss": 181
+      },
+      "strict": 193,
+      "strict_vs_n": [
+        0,
+        0,
+        256
+      ],
+      "support": 194,
+      "train_bits": 14,
+      "wrong_changes": []
+    },
+    "U": {
+      "all_bits": 136,
+      "expanded": 172,
+      "outcomes": {
+        "disproved": 23,
+        "proved": 172
+      },
+      "proof": 172,
+      "proof_vs_n": [
+        29,
+        1,
+        226
+      ],
+      "status": {
+        "ambiguous": 14,
+        "keep": 13,
+        "matched": 130,
+        "miss": 38
+      },
+      "strict": 194,
+      "strict_vs_n": [
+        1,
+        0,
+        255
+      ],
+      "support": 195,
+      "train_bits": 143,
+      "wrong_changes": [
+        137900139,
+        137900158
+      ]
+    },
+    "n": 256,
+    "returned": 195
+  },
+  "source_commit": "dac069709bcfec1bcfd3f404f4c71b09a474f3d6",
+  "sum_child_cpu_seconds": 99.884554552,
+  "tied_scan_candidate_trials": 454575,
+  "tied_scan_row_checks": 822288,
+  "training_elapsed_seconds": 100.27017601625994,
+  "training_process_tree_cpu_seconds": 100.133268376
+}

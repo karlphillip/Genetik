@@ -1,0 +1,12 @@
+Release compile: real 6.580 s, user 6.203 s, sys 0.310 s
+ASan/UBSan compile: real 7.887 s, user 7.369 s, sys 0.426 s
+Python contracts (12): real 1.421 s, user 1.287 s, sys 0.115 s
+Interval-witness contracts (6): real 0.252 s, user 0.231 s, sys 0.020 s
+ASan/UBSan native smoke: real 0.793 s, user 0.750 s, sys 0.037 s
+ARM64 fixed training replay: real 100.432 s, user 95.105 s, sys 5.075 s
+Archived score replay: real 7.624 s, user 7.107 s, sys 0.521 s
+Archived sensitivity replay: real 3.627 s, user 3.291 s, sys 0.351 s
+Archived independent scan: real 25.600 s, user 25.453 s, sys 0.091 s
+ARM64 scoring: real 7.653 s, user 7.217 s, sys 0.448 s
+ARM64 sensitivity audit: real 3.724 s, user 3.402 s, sys 0.350 s
+ARM64 independent scan: real 25.773 s, user 25.531 s, sys 0.079 s

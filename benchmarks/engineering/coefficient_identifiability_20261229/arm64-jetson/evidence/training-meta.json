@@ -1,0 +1,20 @@
+{
+  "arch": "aarch64",
+  "complete": true,
+  "cpu": 100.133268376,
+  "elapsed": 100.27017601625994,
+  "largest_child_rss_KiB": 21260,
+  "log": "a291f6091f53e21162e48d2ac36d676137985eac8da8ec403db12f55e35dd8d5",
+  "mpmath": "1.2.1",
+  "python": "3.12.3",
+  "sources": {
+    "PLAN.md": "1dfdb5f9aa0e03b5eba5bff6a192b38ad2b4b69c47f0b24d189570ce2e55b781",
+    "build.sh": "cd6dd3cceaf36c06a9da2d02983c7abae8a473bbce5dcfcd7add90b0024c3332",
+    "data/inputs.json": "e219dd91654ecd567bd0eda45a55fa65c1408f9b11b53e10a5bfc882910610d6",
+    "data/train.f64": "8343265956cebf2ee1104b20b44df336b3beee8253a881635d5e1343eb110d25",
+    "dataset.py": "49bc671e1dbb1665da20bdeb50486210febcb5b4c4886bb092a19d2e850142be",
+    "native.cpp": "5556b962c968d819ee91c5861d269c034e5c0a223dd0a41c322706c7d5e9452d",
+    "polish.py": "496f6c37e15aec9b67aac8687890c741d492be2905c01c28684d044c4f290dcf",
+    "train.py": "8f511f8f046579733142c56d2edaff85915afeeae233a6fcb2a9de2f261ea534"
+  }
+}

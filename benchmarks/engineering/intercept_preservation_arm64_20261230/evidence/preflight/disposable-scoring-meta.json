@@ -1,0 +1,1 @@
+{"cases": 18, "disposable": true, "elapsed_seconds": 0.4829414221458137, "interval_box": [[-1.4, 1.4], [-1.4, 1.4], [-1.4, 1.4]], "policy_rows": 72, "process_cpu_seconds": 0.19171670399999996, "scorer_worker_cpu_seconds": 0.30567900000000003, "scorer_worker_elapsed_seconds": 0.32355146296322346, "split_observations": 667, "threshold": 1e-24, "type": "metadata"}

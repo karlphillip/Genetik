@@ -1,0 +1,1 @@
+exact target: bitwise equal on all 667 rows; negative control: partial bitwise count 28, nontrivial MSE, interval-disproved

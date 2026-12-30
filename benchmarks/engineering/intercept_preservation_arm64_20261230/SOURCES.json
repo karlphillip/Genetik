@@ -1,0 +1,41 @@
+{
+  "production_base": "7f9e845780d1c9442822dccf1d1a2b0dedd38aab",
+  "handoff": {
+    "branch": "investigation/intercept-preservation-audit-20261230",
+    "commit": "4a6b3e3d1f994c133735a36064ae89c189d8ab79",
+    "directory": "benchmarks/engineering/intercept_preservation_20261230"
+  },
+  "attribution": {
+    "branch": "investigation/guarded-upstream-attribution-20261230",
+    "commit": "51d63717bf90852e37ee81333d1177252eb7b746",
+    "directory": "benchmarks/engineering/guarded_upstream_attribution_20261230",
+    "copied_files": {
+      "inputs.json": "ba3c3cafb7ba2ba3f02c5d8a9fe9fd4c4146c7c4a75c82650fb5bab3c631220a",
+      "summary.json": "9d2b25ca5fe603da71a23fa878ef541ffccd938a77f2f8b8712aced2493a1ea1",
+      "refusals.csv": "ab6124e49fec195543b6601da4fcf5a7095d2b350bdad032224cdcab940ccb35",
+      "attribute.py": "f893db1815a2ba46c1da59fbf7e6478ab2dde03175de069d999aff810b6baf4c"
+    }
+  },
+  "original_training_worker": {
+    "branch": "investigation/guarded-upstream-intercept-20261230",
+    "commit": "96f52b6b03299b4dd7035abe90a74f471785b77e",
+    "files": [
+      "benchmarks/engineering/guarded_intercept_20261230/screen.cpp",
+      "benchmarks/engineering/guarded_intercept_20261230/fixtures.py",
+      "benchmarks/engineering/guarded_intercept_20261230/controls.json"
+    ],
+    "screen_source_sha256": "53571314614467748aa902f26a9e50747b821a82d006954d4677cbf56738026c"
+  },
+  "identity_checker": {
+    "branch": "investigation/ambiguity-confirmation-20261229",
+    "commit": "46551de34d3826f9142d9febd0e41a01f8c483fa",
+    "path": "benchmarks/engineering/ambiguity_confirmation_20261229/algebra.py",
+    "sha256": "f764c2d00feb20432003ba4acafc960bf7762bf5bd194b1b8bf76113de29f55b"
+  },
+  "interval_witness": {
+    "commit": "7f9e845780d1c9442822dccf1d1a2b0dedd38aab",
+    "path": "benchmarks/engineering/equation_discovery_20261221/equation_witness/witness.py",
+    "sha256": "d7bdeded484a331e262bf3af3d7aefdcb98768dbf5488f99e75562a59751eeb6"
+  },
+  "generated_schedule_sha256": "a12465744f9075d2e33ef9e0eadcc4add0ae1b8f9b3d468bcc343e8ce5fa2b4d"
+}

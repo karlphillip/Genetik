@@ -1,0 +1,82 @@
+{
+  "N_combined": {
+    "at_cap": 48,
+    "below_cap": 12,
+    "matching_start": 60,
+    "matching_start_with_target_offset": 41,
+    "missed_shortlist": 5,
+    "not_fitted": 3,
+    "outside_library": 16,
+    "refused": 84
+  },
+  "T_control_pass_with_target_offset": 0,
+  "T_paired_control": {
+    "ineligible": 2,
+    "misses": 46,
+    "passes": 27
+  },
+  "by_panel_route": {
+    "audit_B": {
+      "at_cap": 0,
+      "below_cap": 0,
+      "matching_start": 0,
+      "matching_start_with_target_offset": 0,
+      "missed_shortlist": 0,
+      "not_fitted": 0,
+      "outside_library": 0,
+      "refused": 0
+    },
+    "audit_N": {
+      "at_cap": 41,
+      "below_cap": 12,
+      "matching_start": 53,
+      "matching_start_with_target_offset": 41,
+      "missed_shortlist": 4,
+      "not_fitted": 2,
+      "outside_library": 16,
+      "refused": 75
+    },
+    "audit_T": {
+      "at_cap": 48,
+      "below_cap": 0,
+      "matching_start": 48,
+      "matching_start_with_target_offset": 15,
+      "missed_shortlist": 1,
+      "not_fitted": 10,
+      "outside_library": 16,
+      "refused": 75
+    },
+    "confirmation_N": {
+      "at_cap": 7,
+      "below_cap": 0,
+      "matching_start": 7,
+      "matching_start_with_target_offset": 0,
+      "missed_shortlist": 1,
+      "not_fitted": 1,
+      "outside_library": 0,
+      "refused": 9
+    }
+  },
+  "historical_N_incumbents": {
+    "cases": 241,
+    "proofs": 129,
+    "returned": 166,
+    "strict_hits": 166
+  },
+  "scheduled": {
+    "audit_B": 15,
+    "audit_N": 241,
+    "audit_T": 257,
+    "confirmation_N": 256
+  },
+  "total": {
+    "at_cap": 96,
+    "below_cap": 12,
+    "matching_start": 108,
+    "matching_start_with_target_offset": 56,
+    "missed_shortlist": 6,
+    "not_fitted": 13,
+    "outside_library": 32,
+    "refused": 159
+  }
+}

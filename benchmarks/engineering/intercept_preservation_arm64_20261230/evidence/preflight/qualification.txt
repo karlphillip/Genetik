@@ -1,0 +1,9 @@
+ARM64 engineering qualification (before prospective schedule):
+- Pinned source attribution replay: summary.json and refusals.csv match byte-for-byte.
+- Pinned 241-case offline replay: derived/ matches byte-for-byte.
+- Release C++20 build, profile contracts and selector unit tests: passed.
+- Bounded smoke IDs 72000-72017: 72 calls; keep=24, retry=8, no_retry=4; no failures under 3 CPU seconds / 10 elapsed seconds / 512 MiB child caps.
+- ASan/UBSan worker contract execution: passed (LeakSanitizer disabled, as in prior qualification).
+- Disposable production-path CLI sequence: 54 bounded N/S/U fits and 72 independent scores including the N first-eight diagnostic candidate; exact records and bindings passed.
+- Disposable exact target: all 667 predictions bitwise equal; sine-product to product replacement: interval-disproved and numerically distinct.
+- No prospective 256-case worker call was executed at this preflight revision.

@@ -1,0 +1,100 @@
+--- a/screen.cpp
++++ b/screen.cpp
+@@ -1,4 +1,5 @@
+ // Training-only structural composition screen. No target, family, or assessment input.
++#include "rescue.hpp"
+ #include <CoefficientReconstruction.hpp>
+ #include <NonlinearPairRegression.hpp>
+ #include <algorithm>
+@@ -839,8 +840,12 @@
+         checkColumns(lib, rows);
+         return;
+     }
+-    const size_t limit = ceiling(arm);
+-    require(seed < 60, "control draw");
++    const bool hybrid = arm == 'S' || arm == 'U';
++    const char prefix = hybrid ? 'N' : arm;
++    const size_t limit = ceiling(prefix);
++    require(seed < (hybrid ? 840u : 60u), "control draw");
++    std::array<rescue::Start, 8> ordinary{};
++    size_t executed = 0;
+     Pool pool(lib);
+     const auto chosen = pool.choose();
+     require(chosen.size() == 8, "ordinary starts");
+@@ -868,16 +873,27 @@
+     double prefixBest = std::numeric_limits<double>::infinity();
+     int prefixIndex = -1;
+     size_t index = 0, attempts = 0;
+-    for (size_t k = 0; k < 9; ++k) {
++    for (size_t k = 0; k < (hybrid ? 10u : 9u); ++k) {
+         size_t source = k;
+         if (k == 8) {
+             require(attempts == history.spent(), "prefix accounting");
+-            const auto ninth = retry(history, arm, winner != ".", seed);
++            const auto ninth = retry(history, prefix, winner != ".", seed % 60);
+             if (!ninth.allowance)
+-                break;
++                continue;
+             source = ninth.source;
+             cfg.maxLossAttempts = ninth.allowance;
+         }
++        if (k == 9) {
++            const auto mode = arm == 'S' ? rescue::Mode::ranked : rescue::Mode::uniform;
++            const auto pick = rescue::choose(ordinary, attempts, winner != ".", mode,
++                                             static_cast<unsigned>(seed));
++            std::cout << "route\t" << executed << '\t' << attempts << '\t'
++                      << (pick ? int(*pick) : -1) << '\n';
++            if (!pick)
++                break;
++            source = *pick;
++            cfg.maxLossAttempts = 128;
++        }
+         require(attempts + cfg.maxLossAttempts <= limit, "before fit");
+         // Start from the identical clipped affine seed. Policy P analytically
+         // profiles only the root additive intercept for ordinary starts.
+@@ -887,7 +903,7 @@
+         std::size_t fitAttempts = 0;
+         std::string fitStop;
+         std::optional<ProfiledFit> profiledFit;
+-        if (arm == 'P' && k < 8) {
++        if (k == 9 || (arm == 'P' && k < 8)) {
+             profiledFit = fitWithProfiledIntercept(materialize(lib, s, true), p,
+                                                    cfg.maxLossAttempts, cfg.lower, cfg.upper,
+                                                    cfg.levenbergMarquardt.gradientTolerance,
+@@ -914,15 +930,17 @@
+                 "reconstruction");
+         const auto& e = rec.improved() ? *rec.replacementExpression() : fittedExpression;
+         require(rec.selected && rec.baseline && std::isfinite(rec.selected->l2), "score");
+-        if (k < 8)
++        if (k < 8) {
+             history.attempts[k] = fitAttempts;
++            ordinary[k] = {fitAttempts, rec.selected->relative};
++        }
+         const auto printed = e.toString();
+         require(e.sameRepresentation(parseExpression(printed, 3, {}, limits)), "roundtrip");
+         if (rec.selected->verdict == CoefficientReconstructionVerdict::admitted &&
+             rec.selected->l2 < best) {
+             winner = printed;
+             best = rec.selected->l2;
+-            index = k;
++            index = executed;
+         }
+         if (k < 8 && rec.selected->verdict == CoefficientReconstructionVerdict::admitted &&
+             rec.selected->l2 < prefixBest) {
+@@ -937,7 +955,7 @@
+                   << fittedExpression.toString() << '\t' << printed << '\t'
+                   << cfg.maxLossAttempts << '\t' << fitStop << '\n';
+         if (profiledFit) {
+-            std::cout << "pwork\t" << k << '\t' << profiledFit->work.objectiveEvaluations
++            std::cout << "pwork\t" << executed << '\t' << profiledFit->work.objectiveEvaluations
+                       << '\t' << profiledFit->work.jacobianEvaluations << '\t'
+                       << profiledFit->work.forwardEvaluations << '\t'
+                       << profiledFit->work.derivativeEvaluations << '\t'
+@@ -953,6 +971,7 @@
+                       << profiledFit->lastEvaluatedBias << '\t'
+                       << profiledFit->returnedAcceptedBias << '\n';
+         }
++        ++executed;
+     }
+     require(attempts <= limit && chosen.size() == 8, "fit budget");
+     std::cout << "final\t" << pool.visited << '\t' << pool.singular << '\t' << attempts << '\t'

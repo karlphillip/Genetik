@@ -1,0 +1,534 @@
+{
+  "cost": {
+    "binary64": {
+      "break_even_rows": 17.395490048616875,
+      "fold_us_per_output": 0.735099387254927,
+      "panel_ms": 63.94068850000001,
+      "speedup_median": 1.1725727507610453,
+      "speedup_range": [
+        1.0428831471219877,
+        1.2803339795056585
+      ]
+    },
+    "exact": {
+      "break_even_rows": 42.35264237827236,
+      "fold_us_per_output": 0.7353725490197033,
+      "panel_ms": 71.89631312499989,
+      "speedup_median": 1.0630609370346682,
+      "speedup_range": [
+        0.9803694529377488,
+        1.1732159502146873
+      ]
+    },
+    "original": {
+      "panel_ms": 76.36727362499995,
+      "speedup_median": 1.0,
+      "speedup_range": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "panels": {
+    "all": {
+      "binary64": {
+        "changed": 402,
+        "different": 57,
+        "equal": 211,
+        "invalid": 0,
+        "nodes": 9892,
+        "nodes_reduction": 0.16360869197598715,
+        "operations": 3346048,
+        "operations_reduction": 0.2037708263531418,
+        "probe_invalid": 1938,
+        "probe_valid": 43662,
+        "records": 510,
+        "unclassified": 498,
+        "valid": 337920,
+        "with_different": 51,
+        "with_uncertified": 322,
+        "with_unclassified": 302
+      },
+      "exact": {
+        "changed": 206,
+        "equal": 267,
+        "invalid": 0,
+        "nodes": 11169,
+        "nodes_reduction": 0.05563541050139509,
+        "operations": 3979136,
+        "operations_reduction": 0.05312052633182052,
+        "probe_invalid": 1938,
+        "probe_valid": 43662,
+        "records": 510,
+        "valid": 337920,
+        "with_different": 0,
+        "with_uncertified": 0,
+        "with_unclassified": 0
+      },
+      "original": {
+        "changed": 0,
+        "invalid": 0,
+        "nodes": 11827,
+        "operations": 4202368,
+        "probe_invalid": 1938,
+        "probe_valid": 43662,
+        "records": 510,
+        "valid": 337920,
+        "with_different": 0,
+        "with_uncertified": 0,
+        "with_unclassified": 0
+      }
+    },
+    "feynman5": {
+      "binary64": {
+        "changed": 24,
+        "equal": 15,
+        "invalid": 0,
+        "nodes": 513,
+        "nodes_reduction": 0.18181818181818177,
+        "operations": 273408,
+        "operations_reduction": 0.2192982456140351,
+        "probe_invalid": 1536,
+        "probe_valid": 29184,
+        "records": 30,
+        "unclassified": 27,
+        "valid": 30720,
+        "with_different": 0,
+        "with_uncertified": 18,
+        "with_unclassified": 18
+      },
+      "exact": {
+        "changed": 15,
+        "equal": 18,
+        "invalid": 0,
+        "nodes": 561,
+        "nodes_reduction": 0.10526315789473684,
+        "operations": 316416,
+        "operations_reduction": 0.0964912280701754,
+        "probe_invalid": 1536,
+        "probe_valid": 29184,
+        "records": 30,
+        "valid": 30720,
+        "with_different": 0,
+        "with_uncertified": 0,
+        "with_unclassified": 0
+      },
+      "original": {
+        "changed": 0,
+        "invalid": 0,
+        "nodes": 627,
+        "operations": 350208,
+        "probe_invalid": 1536,
+        "probe_valid": 29184,
+        "records": 30,
+        "valid": 30720,
+        "with_different": 0,
+        "with_uncertified": 0,
+        "with_unclassified": 0
+      }
+    },
+    "fitted_compound": {
+      "binary64": {
+        "changed": 52,
+        "different": 13,
+        "equal": 16,
+        "invalid": 0,
+        "nodes": 1075,
+        "nodes_reduction": 0.18313069908814594,
+        "operations": 350720,
+        "operations_reduction": 0.2303370786516854,
+        "probe_invalid": 64,
+        "probe_valid": 896,
+        "records": 60,
+        "unclassified": 57,
+        "valid": 38400,
+        "with_different": 12,
+        "with_uncertified": 40,
+        "with_unclassified": 35
+      },
+      "exact": {
+        "changed": 24,
+        "equal": 24,
+        "invalid": 0,
+        "nodes": 1250,
+        "nodes_reduction": 0.050151975683890626,
+        "operations": 434560,
+        "operations_reduction": 0.0463483146067416,
+        "probe_invalid": 64,
+        "probe_valid": 896,
+        "records": 60,
+        "valid": 38400,
+        "with_different": 0,
+        "with_uncertified": 0,
+        "with_unclassified": 0
+      },
+      "original": {
+        "changed": 0,
+        "invalid": 0,
+        "nodes": 1316,
+        "operations": 455680,
+        "probe_invalid": 64,
+        "probe_valid": 896,
+        "records": 60,
+        "valid": 38400,
+        "with_different": 0,
+        "with_uncertified": 0,
+        "with_unclassified": 0
+      }
+    },
+    "logradical": {
+      "binary64": {
+        "changed": 74,
+        "different": 13,
+        "equal": 25,
+        "invalid": 0,
+        "nodes": 1510,
+        "nodes_reduction": 0.19936373276776242,
+        "operations": 503040,
+        "operations_reduction": 0.24928366762177645,
+        "probe_invalid": 128,
+        "probe_valid": 1312,
+        "records": 90,
+        "unclassified": 111,
+        "valid": 57600,
+        "with_different": 11,
+        "with_uncertified": 69,
+        "with_unclassified": 62
+      },
+      "exact": {
+        "changed": 31,
+        "equal": 38,
+        "invalid": 0,
+        "nodes": 1800,
+        "nodes_reduction": 0.04559915164369033,
+        "operations": 642560,
+        "operations_reduction": 0.04106972301814704,
+        "probe_invalid": 128,
+        "probe_valid": 1312,
+        "records": 90,
+        "valid": 57600,
+        "with_different": 0,
+        "with_uncertified": 0,
+        "with_unclassified": 0
+      },
+      "original": {
+        "changed": 0,
+        "invalid": 0,
+        "nodes": 1886,
+        "operations": 670080,
+        "probe_invalid": 128,
+        "probe_valid": 1312,
+        "records": 90,
+        "valid": 57600,
+        "with_different": 0,
+        "with_uncertified": 0,
+        "with_unclassified": 0
+      }
+    },
+    "mixed": {
+      "binary64": {
+        "changed": 94,
+        "different": 8,
+        "equal": 51,
+        "invalid": 0,
+        "nodes": 2418,
+        "nodes_reduction": 0.15306479859894917,
+        "operations": 753280,
+        "operations_reduction": 0.1998640380693406,
+        "probe_invalid": 98,
+        "probe_valid": 1822,
+        "records": 120,
+        "unclassified": 124,
+        "valid": 76800,
+        "with_different": 7,
+        "with_uncertified": 78,
+        "with_unclassified": 75
+      },
+      "exact": {
+        "changed": 48,
+        "equal": 62,
+        "invalid": 0,
+        "nodes": 2723,
+        "nodes_reduction": 0.04623467600700526,
+        "operations": 899200,
+        "operations_reduction": 0.0448674371176071,
+        "probe_invalid": 98,
+        "probe_valid": 1822,
+        "records": 120,
+        "valid": 76800,
+        "with_different": 0,
+        "with_uncertified": 0,
+        "with_unclassified": 0
+      },
+      "original": {
+        "changed": 0,
+        "invalid": 0,
+        "nodes": 2855,
+        "operations": 941440,
+        "probe_invalid": 98,
+        "probe_valid": 1822,
+        "records": 120,
+        "valid": 76800,
+        "with_different": 0,
+        "with_uncertified": 0,
+        "with_unclassified": 0
+      }
+    },
+    "nested": {
+      "binary64": {
+        "changed": 42,
+        "different": 9,
+        "equal": 21,
+        "invalid": 0,
+        "nodes": 1419,
+        "nodes_reduction": 0.12944785276073623,
+        "operations": 465920,
+        "operations_reduction": 0.16032295271049601,
+        "probe_invalid": 0,
+        "probe_valid": 3840,
+        "records": 60,
+        "unclassified": 57,
+        "valid": 38400,
+        "with_different": 9,
+        "with_uncertified": 36,
+        "with_unclassified": 36
+      },
+      "exact": {
+        "changed": 19,
+        "equal": 22,
+        "invalid": 0,
+        "nodes": 1580,
+        "nodes_reduction": 0.030674846625766916,
+        "operations": 538880,
+        "operations_reduction": 0.028835063437139596,
+        "probe_invalid": 0,
+        "probe_valid": 3840,
+        "records": 60,
+        "valid": 38400,
+        "with_different": 0,
+        "with_uncertified": 0,
+        "with_unclassified": 0
+      },
+      "original": {
+        "changed": 0,
+        "invalid": 0,
+        "nodes": 1630,
+        "operations": 554880,
+        "probe_invalid": 0,
+        "probe_valid": 3840,
+        "records": 60,
+        "valid": 38400,
+        "with_different": 0,
+        "with_uncertified": 0,
+        "with_unclassified": 0
+      }
+    },
+    "nonlinear_product": {
+      "binary64": {
+        "changed": 18,
+        "equal": 12,
+        "invalid": 0,
+        "nodes": 564,
+        "nodes_reduction": 0.1607142857142857,
+        "operations": 192000,
+        "operations_reduction": 0.1869918699186992,
+        "probe_invalid": 0,
+        "probe_valid": 1920,
+        "records": 30,
+        "unclassified": 21,
+        "valid": 19200,
+        "with_different": 0,
+        "with_uncertified": 12,
+        "with_unclassified": 12
+      },
+      "exact": {
+        "changed": 9,
+        "equal": 18,
+        "invalid": 0,
+        "nodes": 624,
+        "nodes_reduction": 0.0714285714285714,
+        "operations": 220800,
+        "operations_reduction": 0.06504065040650409,
+        "probe_invalid": 0,
+        "probe_valid": 1920,
+        "records": 30,
+        "valid": 19200,
+        "with_different": 0,
+        "with_uncertified": 0,
+        "with_unclassified": 0
+      },
+      "original": {
+        "changed": 0,
+        "invalid": 0,
+        "nodes": 672,
+        "operations": 236160,
+        "probe_invalid": 0,
+        "probe_valid": 1920,
+        "records": 30,
+        "valid": 19200,
+        "with_different": 0,
+        "with_uncertified": 0,
+        "with_unclassified": 0
+      }
+    },
+    "polynomial": {
+      "binary64": {
+        "changed": 51,
+        "different": 6,
+        "equal": 46,
+        "invalid": 0,
+        "nodes": 1326,
+        "nodes_reduction": 0.14119170984455953,
+        "operations": 443520,
+        "operations_reduction": 0.170059880239521,
+        "probe_invalid": 96,
+        "probe_valid": 3744,
+        "records": 60,
+        "unclassified": 54,
+        "valid": 38400,
+        "with_different": 6,
+        "with_uncertified": 33,
+        "with_unclassified": 30
+      },
+      "exact": {
+        "changed": 34,
+        "equal": 49,
+        "invalid": 0,
+        "nodes": 1422,
+        "nodes_reduction": 0.07901554404145072,
+        "operations": 495360,
+        "operations_reduction": 0.0730538922155689,
+        "probe_invalid": 96,
+        "probe_valid": 3744,
+        "records": 60,
+        "valid": 38400,
+        "with_different": 0,
+        "with_uncertified": 0,
+        "with_unclassified": 0
+      },
+      "original": {
+        "changed": 0,
+        "invalid": 0,
+        "nodes": 1544,
+        "operations": 534400,
+        "probe_invalid": 96,
+        "probe_valid": 3744,
+        "records": 60,
+        "valid": 38400,
+        "with_different": 0,
+        "with_uncertified": 0,
+        "with_unclassified": 0
+      }
+    },
+    "transcendental": {
+      "binary64": {
+        "changed": 47,
+        "different": 8,
+        "equal": 25,
+        "invalid": 0,
+        "nodes": 1067,
+        "nodes_reduction": 0.17733230531996913,
+        "operations": 364160,
+        "operations_reduction": 0.20752089136490248,
+        "probe_invalid": 16,
+        "probe_valid": 944,
+        "records": 60,
+        "unclassified": 47,
+        "valid": 38400,
+        "with_different": 6,
+        "with_uncertified": 36,
+        "with_unclassified": 34
+      },
+      "exact": {
+        "changed": 26,
+        "equal": 36,
+        "invalid": 0,
+        "nodes": 1209,
+        "nodes_reduction": 0.06784888203546646,
+        "operations": 431360,
+        "operations_reduction": 0.06128133704735372,
+        "probe_invalid": 16,
+        "probe_valid": 944,
+        "records": 60,
+        "valid": 38400,
+        "with_different": 0,
+        "with_uncertified": 0,
+        "with_unclassified": 0
+      },
+      "original": {
+        "changed": 0,
+        "invalid": 0,
+        "nodes": 1297,
+        "operations": 459520,
+        "probe_invalid": 16,
+        "probe_valid": 944,
+        "records": 60,
+        "valid": 38400,
+        "with_different": 0,
+        "with_uncertified": 0,
+        "with_unclassified": 0
+      }
+    }
+  },
+  "supplementary": {
+    "disproved": 5,
+    "eligible": 70,
+    "records": [
+      {
+        "binary64": "21998007767887344446058182983979516328813831/713623846352979940529142984724747568191373312",
+        "delta": "511700421642034255957443805146042208079191/282274609603072674254062882816205512607853203509915445886976",
+        "offset": 0,
+        "original": "15827633367087990539909491007014617597253380919/513454523758032654321255691349880203429808177152",
+        "record": [
+          "mixed",
+          "142000006",
+          "C"
+        ]
+      },
+      {
+        "binary64": "35706103175656840903/1180591620717411303424",
+        "delta": "388210474091297055/166153499473114484112975882535043072",
+        "offset": 0,
+        "original": "5025187279898144379693191537084129/166153499473114484112975882535043072",
+        "record": [
+          "mixed",
+          "142000025",
+          "C"
+        ]
+      },
+      {
+        "binary64": "4938188279945550999413446224785/162259276829213363391578010288128",
+        "delta": "-6577137920985925/332306998946228968225951765070086144",
+        "offset": 0,
+        "original": "10113409597328488453375875789345605/332306998946228968225951765070086144",
+        "record": [
+          "mixed",
+          "142000039",
+          "C"
+        ]
+      },
+      {
+        "binary64": "12221862170591724083/9223372036854775808",
+        "delta": "84899/1927684755702648143872",
+        "offset": 0,
+        "original": "72599539/54788096",
+        "record": [
+          "logradical",
+          "142040025",
+          "A"
+        ]
+      },
+      {
+        "binary64": "12221862170591724083/9223372036854775808",
+        "delta": "84899/1927684755702648143872",
+        "offset": 0,
+        "original": "72599539/54788096",
+        "record": [
+          "logradical",
+          "142040025",
+          "B"
+        ]
+      }
+    ]
+  }
+}

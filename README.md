@@ -84,6 +84,10 @@ and the required strict floating-point options. Newer C++ standards are allowed.
 - [Coefficient reconstruction](docs/COEFFICIENT_RECONSTRUCTION.md) tries simple fractions
   and hundredths on an existing expression. The [quickstart](examples/quickstarts/coefficient_reconstruction.cpp)
   shows how to keep the original when no proposal improves training L2.
+- [Guarded coefficient refinement](docs/GUARDED_COEFFICIENT_REFINEMENT.md)
+  checks exact training predictions and neighboring literals on noiseless
+  three-input data. The [quickstart](examples/quickstarts/guarded_coefficient_refinement.cpp)
+  keeps the incumbent when the check declines.
 - [Exact finite specification quickstart](examples/quickstarts/discrete_specification.cpp):
   validate a closed integer expression against immutable exact observations and
   report work. See [finite-domain validation limits](docs/DISCRETE_SPECIFICATION_VALIDATION.md);

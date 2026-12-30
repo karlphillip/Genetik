@@ -156,6 +156,9 @@ if(GENETIK_BUILD_EXAMPLES)
     add_executable(genetik_coefficient_reconstruction_quickstart
         examples/quickstarts/coefficient_reconstruction.cpp)
     target_link_libraries(genetik_coefficient_reconstruction_quickstart PRIVATE Genetik::Genetik)
+    add_executable(genetik_guarded_coefficient_refinement_quickstart
+        examples/quickstarts/guarded_coefficient_refinement.cpp)
+    target_link_libraries(genetik_guarded_coefficient_refinement_quickstart PRIVATE Genetik::Genetik)
     add_executable(genetik_nonlinear_pair_quickstart examples/quickstarts/nonlinear_pair.cpp)
     target_link_libraries(genetik_nonlinear_pair_quickstart PRIVATE Genetik::Genetik)
     add_executable(genetik_derivative_regression_campaign apps/campaigns/derivative_regression_campaign.cpp)

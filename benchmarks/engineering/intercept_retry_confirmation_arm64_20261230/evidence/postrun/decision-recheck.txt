@@ -1,0 +1,20 @@
+{
+  "decision": {
+    "checks": {
+      "holm_both": true,
+      "nonzero_offset_strict_gain_vs_N": true,
+      "proof_gain_vs_N": true,
+      "proof_gain_vs_U": true,
+      "worker_CPU": true
+    },
+    "holm": {
+      "S_vs_N": 1.1368683772161603e-13,
+      "S_vs_U": 6.938353180885315e-08
+    },
+    "status": "pass"
+  },
+  "record_recheck": {
+    "retries": 213,
+    "same_slot": 63
+  }
+}

@@ -1,0 +1,7 @@
+handoff_source_blob_checks=7/7
+strata_reproduction=passed
+results_manifest=passed
+frozen_stage_manifest=passed
+frozen_build_manifest=passed
+top_level_manifest=passed
+diff_check=passed

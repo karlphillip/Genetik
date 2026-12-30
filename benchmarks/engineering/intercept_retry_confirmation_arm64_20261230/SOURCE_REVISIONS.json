@@ -1,0 +1,15 @@
+{
+  "handoff": {
+    "branch": "investigation/intercept-retry-confirmation-20261230",
+    "commit": "3f454976bddba07da5ad851b845310e79ac2c4e4"
+  },
+  "production_base": "7f9e845780d1c9442822dccf1d1a2b0dedd38aab",
+  "prior_arm64_confirmation": {
+    "branch": "investigation/intercept-preservation-arm64-20261230",
+    "commit": "e7c9aa42e4e91b9627d916223ecbe9405a28e67e"
+  },
+  "profiled_intercept_source": "96f52b6b03299b4dd7035abe90a74f471785b77e",
+  "restricted_identity_source": "46551de34d3826f9142d9febd0e41a01f8c483fa",
+  "pre_run_results_branch_commit": "9b8ee4624d981068b357c58e135fc4c49491c6ab",
+  "schedule_sha256": "e834481c3bcc1948ee3fa23d270b36898471dc5770c8252d1c23e461c1074a62"
+}

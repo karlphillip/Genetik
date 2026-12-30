@@ -1,0 +1,2543 @@
+{
+  "all": {
+    "S_vs_N_proof": {
+      "exact_two_sided_mcnemar_p": 5.684341886080802e-14,
+      "losses": 0,
+      "net": 45,
+      "ties": 723,
+      "wins": 45
+    },
+    "S_vs_N_returned": {
+      "exact_two_sided_mcnemar_p": 1.1102230246251565e-16,
+      "losses": 0,
+      "net": 54,
+      "ties": 714,
+      "wins": 54
+    },
+    "S_vs_N_strict": {
+      "exact_two_sided_mcnemar_p": 1.1102230246251565e-16,
+      "losses": 0,
+      "net": 54,
+      "ties": 714,
+      "wins": 54
+    },
+    "S_vs_U_proof": {
+      "exact_two_sided_mcnemar_p": 6.938353180885315e-08,
+      "losses": 2,
+      "net": 30,
+      "ties": 734,
+      "wins": 32
+    },
+    "S_vs_U_returned": {
+      "exact_two_sided_mcnemar_p": 7.839844329282641e-10,
+      "losses": 2,
+      "net": 37,
+      "ties": 727,
+      "wins": 39
+    },
+    "S_vs_U_strict": {
+      "exact_two_sided_mcnemar_p": 7.839844329282641e-10,
+      "losses": 2,
+      "net": 37,
+      "ties": 727,
+      "wins": 39
+    },
+    "cases": 768,
+    "counts": {
+      "N": {
+        "proofs": 336,
+        "returns": 467,
+        "strict": 464
+      },
+      "S": {
+        "proofs": 381,
+        "returns": 521,
+        "strict": 518
+      },
+      "U": {
+        "proofs": 351,
+        "returns": 484,
+        "strict": 481
+      }
+    }
+  },
+  "by_family": {
+    "biased_product": {
+      "all": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 5.960464477539063e-08,
+          "losses": 0,
+          "net": 25,
+          "ties": 71,
+          "wins": 25
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 7.450580596923828e-09,
+          "losses": 0,
+          "net": 28,
+          "ties": 68,
+          "wins": 28
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 7.450580596923828e-09,
+          "losses": 0,
+          "net": 28,
+          "ties": 68,
+          "wins": 28
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 7.62939453125e-06,
+          "losses": 0,
+          "net": 18,
+          "ties": 78,
+          "wins": 18
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 9.5367431640625e-07,
+          "losses": 0,
+          "net": 21,
+          "ties": 75,
+          "wins": 21
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 9.5367431640625e-07,
+          "losses": 0,
+          "net": 21,
+          "ties": 75,
+          "wins": 21
+        },
+        "cases": 96,
+        "counts": {
+          "N": {
+            "proofs": 19,
+            "returns": 35,
+            "strict": 35
+          },
+          "S": {
+            "proofs": 44,
+            "returns": 63,
+            "strict": 63
+          },
+          "U": {
+            "proofs": 26,
+            "returns": 42,
+            "strict": 42
+          }
+        }
+      },
+      "continuous": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 0.25,
+          "losses": 0,
+          "net": 3,
+          "ties": 21,
+          "wins": 3
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 0.25,
+          "losses": 0,
+          "net": 3,
+          "ties": 21,
+          "wins": 3
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 0.25,
+          "losses": 0,
+          "net": 3,
+          "ties": 21,
+          "wins": 3
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 0.25,
+          "losses": 0,
+          "net": 3,
+          "ties": 21,
+          "wins": 3
+        },
+        "cases": 24,
+        "counts": {
+          "N": {
+            "proofs": 0,
+            "returns": 16,
+            "strict": 16
+          },
+          "S": {
+            "proofs": 0,
+            "returns": 19,
+            "strict": 19
+          },
+          "U": {
+            "proofs": 0,
+            "returns": 16,
+            "strict": 16
+          }
+        }
+      },
+      "grid": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 5.960464477539063e-08,
+          "losses": 0,
+          "net": 25,
+          "ties": 47,
+          "wins": 25
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 5.960464477539063e-08,
+          "losses": 0,
+          "net": 25,
+          "ties": 47,
+          "wins": 25
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 5.960464477539063e-08,
+          "losses": 0,
+          "net": 25,
+          "ties": 47,
+          "wins": 25
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 7.62939453125e-06,
+          "losses": 0,
+          "net": 18,
+          "ties": 54,
+          "wins": 18
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 7.62939453125e-06,
+          "losses": 0,
+          "net": 18,
+          "ties": 54,
+          "wins": 18
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 7.62939453125e-06,
+          "losses": 0,
+          "net": 18,
+          "ties": 54,
+          "wins": 18
+        },
+        "cases": 72,
+        "counts": {
+          "N": {
+            "proofs": 19,
+            "returns": 19,
+            "strict": 19
+          },
+          "S": {
+            "proofs": 44,
+            "returns": 44,
+            "strict": 44
+          },
+          "U": {
+            "proofs": 26,
+            "returns": 26,
+            "strict": 26
+          }
+        }
+      }
+    },
+    "cos_contrast": {
+      "all": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "cases": 96,
+        "counts": {
+          "N": {
+            "proofs": 71,
+            "returns": 95,
+            "strict": 94
+          },
+          "S": {
+            "proofs": 71,
+            "returns": 95,
+            "strict": 94
+          },
+          "U": {
+            "proofs": 71,
+            "returns": 95,
+            "strict": 94
+          }
+        }
+      },
+      "continuous": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "cases": 24,
+        "counts": {
+          "N": {
+            "proofs": 0,
+            "returns": 24,
+            "strict": 23
+          },
+          "S": {
+            "proofs": 0,
+            "returns": 24,
+            "strict": 23
+          },
+          "U": {
+            "proofs": 0,
+            "returns": 24,
+            "strict": 23
+          }
+        }
+      },
+      "grid": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "cases": 72,
+        "counts": {
+          "N": {
+            "proofs": 71,
+            "returns": 71,
+            "strict": 71
+          },
+          "S": {
+            "proofs": 71,
+            "returns": 71,
+            "strict": 71
+          },
+          "U": {
+            "proofs": 71,
+            "returns": 71,
+            "strict": 71
+          }
+        }
+      }
+    },
+    "mixed_argument": {
+      "all": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "cases": 96,
+        "counts": {
+          "N": {
+            "proofs": 72,
+            "returns": 96,
+            "strict": 96
+          },
+          "S": {
+            "proofs": 72,
+            "returns": 96,
+            "strict": 96
+          },
+          "U": {
+            "proofs": 72,
+            "returns": 96,
+            "strict": 96
+          }
+        }
+      },
+      "continuous": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "cases": 24,
+        "counts": {
+          "N": {
+            "proofs": 0,
+            "returns": 24,
+            "strict": 24
+          },
+          "S": {
+            "proofs": 0,
+            "returns": 24,
+            "strict": 24
+          },
+          "U": {
+            "proofs": 0,
+            "returns": 24,
+            "strict": 24
+          }
+        }
+      },
+      "grid": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "cases": 72,
+        "counts": {
+          "N": {
+            "proofs": 72,
+            "returns": 72,
+            "strict": 72
+          },
+          "S": {
+            "proofs": 72,
+            "returns": 72,
+            "strict": 72
+          },
+          "U": {
+            "proofs": 72,
+            "returns": 72,
+            "strict": 72
+          }
+        }
+      }
+    },
+    "nonlinear_product": {
+      "all": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 0.015625,
+          "losses": 0,
+          "net": 7,
+          "ties": 89,
+          "wins": 7
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 0.015625,
+          "losses": 0,
+          "net": 7,
+          "ties": 89,
+          "wins": 7
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 0.015625,
+          "losses": 0,
+          "net": 7,
+          "ties": 89,
+          "wins": 7
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 0.03125,
+          "losses": 0,
+          "net": 6,
+          "ties": 90,
+          "wins": 6
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 0.03125,
+          "losses": 0,
+          "net": 6,
+          "ties": 90,
+          "wins": 6
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 0.03125,
+          "losses": 0,
+          "net": 6,
+          "ties": 90,
+          "wins": 6
+        },
+        "cases": 96,
+        "counts": {
+          "N": {
+            "proofs": 57,
+            "returns": 80,
+            "strict": 80
+          },
+          "S": {
+            "proofs": 64,
+            "returns": 87,
+            "strict": 87
+          },
+          "U": {
+            "proofs": 58,
+            "returns": 81,
+            "strict": 81
+          }
+        }
+      },
+      "continuous": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "cases": 24,
+        "counts": {
+          "N": {
+            "proofs": 0,
+            "returns": 22,
+            "strict": 22
+          },
+          "S": {
+            "proofs": 0,
+            "returns": 22,
+            "strict": 22
+          },
+          "U": {
+            "proofs": 0,
+            "returns": 22,
+            "strict": 22
+          }
+        }
+      },
+      "grid": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 0.015625,
+          "losses": 0,
+          "net": 7,
+          "ties": 65,
+          "wins": 7
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 0.015625,
+          "losses": 0,
+          "net": 7,
+          "ties": 65,
+          "wins": 7
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 0.015625,
+          "losses": 0,
+          "net": 7,
+          "ties": 65,
+          "wins": 7
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 0.03125,
+          "losses": 0,
+          "net": 6,
+          "ties": 66,
+          "wins": 6
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 0.03125,
+          "losses": 0,
+          "net": 6,
+          "ties": 66,
+          "wins": 6
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 0.03125,
+          "losses": 0,
+          "net": 6,
+          "ties": 66,
+          "wins": 6
+        },
+        "cases": 72,
+        "counts": {
+          "N": {
+            "proofs": 57,
+            "returns": 58,
+            "strict": 58
+          },
+          "S": {
+            "proofs": 64,
+            "returns": 65,
+            "strict": 65
+          },
+          "U": {
+            "proofs": 58,
+            "returns": 59,
+            "strict": 59
+          }
+        }
+      }
+    },
+    "sine_cosine_product": {
+      "all": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "cases": 96,
+        "counts": {
+          "N": {
+            "proofs": 67,
+            "returns": 91,
+            "strict": 89
+          },
+          "S": {
+            "proofs": 67,
+            "returns": 91,
+            "strict": 89
+          },
+          "U": {
+            "proofs": 67,
+            "returns": 91,
+            "strict": 89
+          }
+        }
+      },
+      "continuous": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "cases": 24,
+        "counts": {
+          "N": {
+            "proofs": 0,
+            "returns": 24,
+            "strict": 22
+          },
+          "S": {
+            "proofs": 0,
+            "returns": 24,
+            "strict": 22
+          },
+          "U": {
+            "proofs": 0,
+            "returns": 24,
+            "strict": 22
+          }
+        }
+      },
+      "grid": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "cases": 72,
+        "counts": {
+          "N": {
+            "proofs": 67,
+            "returns": 67,
+            "strict": 67
+          },
+          "S": {
+            "proofs": 67,
+            "returns": 67,
+            "strict": 67
+          },
+          "U": {
+            "proofs": 67,
+            "returns": 67,
+            "strict": 67
+          }
+        }
+      }
+    },
+    "sine_offset": {
+      "all": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 0.000244140625,
+          "losses": 0,
+          "net": 13,
+          "ties": 83,
+          "wins": 13
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 3.814697265625e-06,
+          "losses": 0,
+          "net": 19,
+          "ties": 77,
+          "wins": 19
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 3.814697265625e-06,
+          "losses": 0,
+          "net": 19,
+          "ties": 77,
+          "wins": 19
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 0.109375,
+          "losses": 2,
+          "net": 6,
+          "ties": 86,
+          "wins": 8
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 0.012939453125,
+          "losses": 2,
+          "net": 10,
+          "ties": 82,
+          "wins": 12
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 0.012939453125,
+          "losses": 2,
+          "net": 10,
+          "ties": 82,
+          "wins": 12
+        },
+        "cases": 96,
+        "counts": {
+          "N": {
+            "proofs": 14,
+            "returns": 18,
+            "strict": 18
+          },
+          "S": {
+            "proofs": 27,
+            "returns": 37,
+            "strict": 37
+          },
+          "U": {
+            "proofs": 21,
+            "returns": 27,
+            "strict": 27
+          }
+        }
+      },
+      "continuous": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 0.03125,
+          "losses": 0,
+          "net": 6,
+          "ties": 18,
+          "wins": 6
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 0.03125,
+          "losses": 0,
+          "net": 6,
+          "ties": 18,
+          "wins": 6
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 0.125,
+          "losses": 0,
+          "net": 4,
+          "ties": 20,
+          "wins": 4
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 0.125,
+          "losses": 0,
+          "net": 4,
+          "ties": 20,
+          "wins": 4
+        },
+        "cases": 24,
+        "counts": {
+          "N": {
+            "proofs": 0,
+            "returns": 4,
+            "strict": 4
+          },
+          "S": {
+            "proofs": 0,
+            "returns": 10,
+            "strict": 10
+          },
+          "U": {
+            "proofs": 0,
+            "returns": 6,
+            "strict": 6
+          }
+        }
+      },
+      "grid": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 0.000244140625,
+          "losses": 0,
+          "net": 13,
+          "ties": 59,
+          "wins": 13
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 0.000244140625,
+          "losses": 0,
+          "net": 13,
+          "ties": 59,
+          "wins": 13
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 0.000244140625,
+          "losses": 0,
+          "net": 13,
+          "ties": 59,
+          "wins": 13
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 0.109375,
+          "losses": 2,
+          "net": 6,
+          "ties": 62,
+          "wins": 8
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 0.109375,
+          "losses": 2,
+          "net": 6,
+          "ties": 62,
+          "wins": 8
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 0.109375,
+          "losses": 2,
+          "net": 6,
+          "ties": 62,
+          "wins": 8
+        },
+        "cases": 72,
+        "counts": {
+          "N": {
+            "proofs": 14,
+            "returns": 14,
+            "strict": 14
+          },
+          "S": {
+            "proofs": 27,
+            "returns": 27,
+            "strict": 27
+          },
+          "U": {
+            "proofs": 21,
+            "returns": 21,
+            "strict": 21
+          }
+        }
+      }
+    },
+    "solo": {
+      "all": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "cases": 96,
+        "counts": {
+          "N": {
+            "proofs": 36,
+            "returns": 52,
+            "strict": 52
+          },
+          "S": {
+            "proofs": 36,
+            "returns": 52,
+            "strict": 52
+          },
+          "U": {
+            "proofs": 36,
+            "returns": 52,
+            "strict": 52
+          }
+        }
+      },
+      "continuous": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "cases": 24,
+        "counts": {
+          "N": {
+            "proofs": 0,
+            "returns": 16,
+            "strict": 16
+          },
+          "S": {
+            "proofs": 0,
+            "returns": 16,
+            "strict": 16
+          },
+          "U": {
+            "proofs": 0,
+            "returns": 16,
+            "strict": 16
+          }
+        }
+      },
+      "grid": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "cases": 72,
+        "counts": {
+          "N": {
+            "proofs": 36,
+            "returns": 36,
+            "strict": 36
+          },
+          "S": {
+            "proofs": 36,
+            "returns": 36,
+            "strict": 36
+          },
+          "U": {
+            "proofs": 36,
+            "returns": 36,
+            "strict": 36
+          }
+        }
+      }
+    },
+    "triple_sin": {
+      "all": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 96,
+          "wins": 0
+        },
+        "cases": 96,
+        "counts": {
+          "N": {
+            "proofs": 0,
+            "returns": 0,
+            "strict": 0
+          },
+          "S": {
+            "proofs": 0,
+            "returns": 0,
+            "strict": 0
+          },
+          "U": {
+            "proofs": 0,
+            "returns": 0,
+            "strict": 0
+          }
+        }
+      },
+      "continuous": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "cases": 24,
+        "counts": {
+          "N": {
+            "proofs": 0,
+            "returns": 0,
+            "strict": 0
+          },
+          "S": {
+            "proofs": 0,
+            "returns": 0,
+            "strict": 0
+          },
+          "U": {
+            "proofs": 0,
+            "returns": 0,
+            "strict": 0
+          }
+        }
+      },
+      "grid": {
+        "S_vs_N_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_N_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_N_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_U_proof": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_U_returned": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "S_vs_U_strict": {
+          "exact_two_sided_mcnemar_p": 1.0,
+          "losses": 0,
+          "net": 0,
+          "ties": 72,
+          "wins": 0
+        },
+        "cases": 72,
+        "counts": {
+          "N": {
+            "proofs": 0,
+            "returns": 0,
+            "strict": 0
+          },
+          "S": {
+            "proofs": 0,
+            "returns": 0,
+            "strict": 0
+          },
+          "U": {
+            "proofs": 0,
+            "returns": 0,
+            "strict": 0
+          }
+        }
+      }
+    }
+  },
+  "continuous": {
+    "S_vs_N_proof": {
+      "exact_two_sided_mcnemar_p": 1.0,
+      "losses": 0,
+      "net": 0,
+      "ties": 192,
+      "wins": 0
+    },
+    "S_vs_N_returned": {
+      "exact_two_sided_mcnemar_p": 0.00390625,
+      "losses": 0,
+      "net": 9,
+      "ties": 183,
+      "wins": 9
+    },
+    "S_vs_N_strict": {
+      "exact_two_sided_mcnemar_p": 0.00390625,
+      "losses": 0,
+      "net": 9,
+      "ties": 183,
+      "wins": 9
+    },
+    "S_vs_U_proof": {
+      "exact_two_sided_mcnemar_p": 1.0,
+      "losses": 0,
+      "net": 0,
+      "ties": 192,
+      "wins": 0
+    },
+    "S_vs_U_returned": {
+      "exact_two_sided_mcnemar_p": 0.015625,
+      "losses": 0,
+      "net": 7,
+      "ties": 185,
+      "wins": 7
+    },
+    "S_vs_U_strict": {
+      "exact_two_sided_mcnemar_p": 0.015625,
+      "losses": 0,
+      "net": 7,
+      "ties": 185,
+      "wins": 7
+    },
+    "cases": 192,
+    "counts": {
+      "N": {
+        "proofs": 0,
+        "returns": 130,
+        "strict": 127
+      },
+      "S": {
+        "proofs": 0,
+        "returns": 139,
+        "strict": 136
+      },
+      "U": {
+        "proofs": 0,
+        "returns": 132,
+        "strict": 129
+      }
+    }
+  },
+  "grid": {
+    "S_vs_N_proof": {
+      "exact_two_sided_mcnemar_p": 5.684341886080802e-14,
+      "losses": 0,
+      "net": 45,
+      "ties": 531,
+      "wins": 45
+    },
+    "S_vs_N_returned": {
+      "exact_two_sided_mcnemar_p": 5.684341886080802e-14,
+      "losses": 0,
+      "net": 45,
+      "ties": 531,
+      "wins": 45
+    },
+    "S_vs_N_strict": {
+      "exact_two_sided_mcnemar_p": 5.684341886080802e-14,
+      "losses": 0,
+      "net": 45,
+      "ties": 531,
+      "wins": 45
+    },
+    "S_vs_U_proof": {
+      "exact_two_sided_mcnemar_p": 6.938353180885315e-08,
+      "losses": 2,
+      "net": 30,
+      "ties": 542,
+      "wins": 32
+    },
+    "S_vs_U_returned": {
+      "exact_two_sided_mcnemar_p": 6.938353180885315e-08,
+      "losses": 2,
+      "net": 30,
+      "ties": 542,
+      "wins": 32
+    },
+    "S_vs_U_strict": {
+      "exact_two_sided_mcnemar_p": 6.938353180885315e-08,
+      "losses": 2,
+      "net": 30,
+      "ties": 542,
+      "wins": 32
+    },
+    "cases": 576,
+    "counts": {
+      "N": {
+        "proofs": 336,
+        "returns": 337,
+        "strict": 337
+      },
+      "S": {
+        "proofs": 381,
+        "returns": 382,
+        "strict": 382
+      },
+      "U": {
+        "proofs": 351,
+        "returns": 352,
+        "strict": 352
+      }
+    }
+  },
+  "retry_slots": {
+    "counts": {
+      "S_retry_only": 0,
+      "U_retry_only": 0,
+      "both_retry": 213,
+      "different_slot": 150,
+      "neither_retry": 555,
+      "same_slot": 63
+    },
+    "proof_discordant_cases": [
+      {
+        "S_proof": 1,
+        "S_slot": 3,
+        "U_proof": 0,
+        "U_slot": 7,
+        "case": 140900006,
+        "family": "nonlinear_product",
+        "grid": true,
+        "root_offset": false
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 3,
+        "U_proof": 0,
+        "U_slot": 5,
+        "case": 140900008,
+        "family": "nonlinear_product",
+        "grid": true,
+        "root_offset": false
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 3,
+        "U_proof": 0,
+        "U_slot": 2,
+        "case": 140900020,
+        "family": "nonlinear_product",
+        "grid": true,
+        "root_offset": false
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 5,
+        "U_proof": 0,
+        "U_slot": 4,
+        "case": 140900025,
+        "family": "nonlinear_product",
+        "grid": true,
+        "root_offset": false
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 3,
+        "U_proof": 0,
+        "U_slot": 4,
+        "case": 140900040,
+        "family": "nonlinear_product",
+        "grid": true,
+        "root_offset": false
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 5,
+        "U_proof": 0,
+        "U_slot": 4,
+        "case": 140900064,
+        "family": "nonlinear_product",
+        "grid": true,
+        "root_offset": false
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 2,
+        "U_proof": 0,
+        "U_slot": 7,
+        "case": 140910000,
+        "family": "biased_product",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 2,
+        "U_proof": 0,
+        "U_slot": 7,
+        "case": 140910003,
+        "family": "biased_product",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 3,
+        "U_proof": 0,
+        "U_slot": 4,
+        "case": 140910008,
+        "family": "biased_product",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 2,
+        "U_proof": 0,
+        "U_slot": 7,
+        "case": 140910015,
+        "family": "biased_product",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 5,
+        "U_proof": 0,
+        "U_slot": 0,
+        "case": 140910017,
+        "family": "biased_product",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 2,
+        "U_proof": 0,
+        "U_slot": 4,
+        "case": 140910018,
+        "family": "biased_product",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 2,
+        "U_proof": 0,
+        "U_slot": 4,
+        "case": 140910020,
+        "family": "biased_product",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 3,
+        "U_proof": 0,
+        "U_slot": 7,
+        "case": 140910026,
+        "family": "biased_product",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 2,
+        "U_proof": 0,
+        "U_slot": 3,
+        "case": 140910032,
+        "family": "biased_product",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 2,
+        "U_proof": 0,
+        "U_slot": 3,
+        "case": 140910036,
+        "family": "biased_product",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 2,
+        "U_proof": 0,
+        "U_slot": 7,
+        "case": 140910044,
+        "family": "biased_product",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 2,
+        "U_proof": 0,
+        "U_slot": 0,
+        "case": 140910051,
+        "family": "biased_product",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 2,
+        "U_proof": 0,
+        "U_slot": 4,
+        "case": 140910055,
+        "family": "biased_product",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 2,
+        "U_proof": 0,
+        "U_slot": 7,
+        "case": 140910061,
+        "family": "biased_product",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 5,
+        "U_proof": 0,
+        "U_slot": 4,
+        "case": 140910063,
+        "family": "biased_product",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 5,
+        "U_proof": 0,
+        "U_slot": 3,
+        "case": 140910065,
+        "family": "biased_product",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 2,
+        "U_proof": 0,
+        "U_slot": 5,
+        "case": 140910069,
+        "family": "biased_product",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 2,
+        "U_proof": 0,
+        "U_slot": 3,
+        "case": 140910070,
+        "family": "biased_product",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 5,
+        "U_proof": 0,
+        "U_slot": 4,
+        "case": 140920002,
+        "family": "sine_offset",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 0,
+        "S_slot": 2,
+        "U_proof": 1,
+        "U_slot": 3,
+        "case": 140920016,
+        "family": "sine_offset",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 5,
+        "U_proof": 0,
+        "U_slot": 2,
+        "case": 140920037,
+        "family": "sine_offset",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 0,
+        "S_slot": 2,
+        "U_proof": 1,
+        "U_slot": 3,
+        "case": 140920043,
+        "family": "sine_offset",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 4,
+        "U_proof": 0,
+        "U_slot": 2,
+        "case": 140920049,
+        "family": "sine_offset",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 6,
+        "U_proof": 0,
+        "U_slot": 2,
+        "case": 140920051,
+        "family": "sine_offset",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 7,
+        "U_proof": 0,
+        "U_slot": 5,
+        "case": 140920055,
+        "family": "sine_offset",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 3,
+        "U_proof": 0,
+        "U_slot": 6,
+        "case": 140920059,
+        "family": "sine_offset",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 2,
+        "U_proof": 0,
+        "U_slot": 7,
+        "case": 140920060,
+        "family": "sine_offset",
+        "grid": true,
+        "root_offset": true
+      },
+      {
+        "S_proof": 1,
+        "S_slot": 5,
+        "U_proof": 0,
+        "U_slot": 6,
+        "case": 140920065,
+        "family": "sine_offset",
+        "grid": true,
+        "root_offset": true
+      }
+    ],
+    "strict_discordant_cases": [
+      {
+        "S_slot": 3,
+        "S_strict": 1,
+        "U_slot": 7,
+        "U_strict": 0,
+        "case": 140900006,
+        "family": "nonlinear_product",
+        "grid": true
+      },
+      {
+        "S_slot": 3,
+        "S_strict": 1,
+        "U_slot": 5,
+        "U_strict": 0,
+        "case": 140900008,
+        "family": "nonlinear_product",
+        "grid": true
+      },
+      {
+        "S_slot": 3,
+        "S_strict": 1,
+        "U_slot": 2,
+        "U_strict": 0,
+        "case": 140900020,
+        "family": "nonlinear_product",
+        "grid": true
+      },
+      {
+        "S_slot": 5,
+        "S_strict": 1,
+        "U_slot": 4,
+        "U_strict": 0,
+        "case": 140900025,
+        "family": "nonlinear_product",
+        "grid": true
+      },
+      {
+        "S_slot": 3,
+        "S_strict": 1,
+        "U_slot": 4,
+        "U_strict": 0,
+        "case": 140900040,
+        "family": "nonlinear_product",
+        "grid": true
+      },
+      {
+        "S_slot": 5,
+        "S_strict": 1,
+        "U_slot": 4,
+        "U_strict": 0,
+        "case": 140900064,
+        "family": "nonlinear_product",
+        "grid": true
+      },
+      {
+        "S_slot": 2,
+        "S_strict": 1,
+        "U_slot": 7,
+        "U_strict": 0,
+        "case": 140910000,
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "S_slot": 2,
+        "S_strict": 1,
+        "U_slot": 7,
+        "U_strict": 0,
+        "case": 140910003,
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "S_slot": 3,
+        "S_strict": 1,
+        "U_slot": 4,
+        "U_strict": 0,
+        "case": 140910008,
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "S_slot": 2,
+        "S_strict": 1,
+        "U_slot": 7,
+        "U_strict": 0,
+        "case": 140910015,
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "S_slot": 5,
+        "S_strict": 1,
+        "U_slot": 0,
+        "U_strict": 0,
+        "case": 140910017,
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "S_slot": 2,
+        "S_strict": 1,
+        "U_slot": 4,
+        "U_strict": 0,
+        "case": 140910018,
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "S_slot": 2,
+        "S_strict": 1,
+        "U_slot": 4,
+        "U_strict": 0,
+        "case": 140910020,
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "S_slot": 3,
+        "S_strict": 1,
+        "U_slot": 7,
+        "U_strict": 0,
+        "case": 140910026,
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "S_slot": 2,
+        "S_strict": 1,
+        "U_slot": 3,
+        "U_strict": 0,
+        "case": 140910032,
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "S_slot": 2,
+        "S_strict": 1,
+        "U_slot": 3,
+        "U_strict": 0,
+        "case": 140910036,
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "S_slot": 2,
+        "S_strict": 1,
+        "U_slot": 7,
+        "U_strict": 0,
+        "case": 140910044,
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "S_slot": 2,
+        "S_strict": 1,
+        "U_slot": 0,
+        "U_strict": 0,
+        "case": 140910051,
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "S_slot": 2,
+        "S_strict": 1,
+        "U_slot": 4,
+        "U_strict": 0,
+        "case": 140910055,
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "S_slot": 2,
+        "S_strict": 1,
+        "U_slot": 7,
+        "U_strict": 0,
+        "case": 140910061,
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "S_slot": 5,
+        "S_strict": 1,
+        "U_slot": 4,
+        "U_strict": 0,
+        "case": 140910063,
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "S_slot": 5,
+        "S_strict": 1,
+        "U_slot": 3,
+        "U_strict": 0,
+        "case": 140910065,
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "S_slot": 2,
+        "S_strict": 1,
+        "U_slot": 5,
+        "U_strict": 0,
+        "case": 140910069,
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "S_slot": 2,
+        "S_strict": 1,
+        "U_slot": 3,
+        "U_strict": 0,
+        "case": 140910070,
+        "family": "biased_product",
+        "grid": true
+      },
+      {
+        "S_slot": 2,
+        "S_strict": 1,
+        "U_slot": 3,
+        "U_strict": 0,
+        "case": 140915002,
+        "family": "biased_product",
+        "grid": false
+      },
+      {
+        "S_slot": 2,
+        "S_strict": 1,
+        "U_slot": 0,
+        "U_strict": 0,
+        "case": 140915016,
+        "family": "biased_product",
+        "grid": false
+      },
+      {
+        "S_slot": 2,
+        "S_strict": 1,
+        "U_slot": 3,
+        "U_strict": 0,
+        "case": 140915021,
+        "family": "biased_product",
+        "grid": false
+      },
+      {
+        "S_slot": 5,
+        "S_strict": 1,
+        "U_slot": 4,
+        "U_strict": 0,
+        "case": 140920002,
+        "family": "sine_offset",
+        "grid": true
+      },
+      {
+        "S_slot": 2,
+        "S_strict": 0,
+        "U_slot": 3,
+        "U_strict": 1,
+        "case": 140920016,
+        "family": "sine_offset",
+        "grid": true
+      },
+      {
+        "S_slot": 5,
+        "S_strict": 1,
+        "U_slot": 2,
+        "U_strict": 0,
+        "case": 140920037,
+        "family": "sine_offset",
+        "grid": true
+      },
+      {
+        "S_slot": 2,
+        "S_strict": 0,
+        "U_slot": 3,
+        "U_strict": 1,
+        "case": 140920043,
+        "family": "sine_offset",
+        "grid": true
+      },
+      {
+        "S_slot": 4,
+        "S_strict": 1,
+        "U_slot": 2,
+        "U_strict": 0,
+        "case": 140920049,
+        "family": "sine_offset",
+        "grid": true
+      },
+      {
+        "S_slot": 6,
+        "S_strict": 1,
+        "U_slot": 2,
+        "U_strict": 0,
+        "case": 140920051,
+        "family": "sine_offset",
+        "grid": true
+      },
+      {
+        "S_slot": 7,
+        "S_strict": 1,
+        "U_slot": 5,
+        "U_strict": 0,
+        "case": 140920055,
+        "family": "sine_offset",
+        "grid": true
+      },
+      {
+        "S_slot": 3,
+        "S_strict": 1,
+        "U_slot": 6,
+        "U_strict": 0,
+        "case": 140920059,
+        "family": "sine_offset",
+        "grid": true
+      },
+      {
+        "S_slot": 2,
+        "S_strict": 1,
+        "U_slot": 7,
+        "U_strict": 0,
+        "case": 140920060,
+        "family": "sine_offset",
+        "grid": true
+      },
+      {
+        "S_slot": 5,
+        "S_strict": 1,
+        "U_slot": 6,
+        "U_strict": 0,
+        "case": 140920065,
+        "family": "sine_offset",
+        "grid": true
+      },
+      {
+        "S_slot": 2,
+        "S_strict": 1,
+        "U_slot": 6,
+        "U_strict": 0,
+        "case": 140925004,
+        "family": "sine_offset",
+        "grid": false
+      },
+      {
+        "S_slot": 2,
+        "S_strict": 1,
+        "U_slot": 6,
+        "U_strict": 0,
+        "case": 140925013,
+        "family": "sine_offset",
+        "grid": false
+      },
+      {
+        "S_slot": 4,
+        "S_strict": 1,
+        "U_slot": 5,
+        "U_strict": 0,
+        "case": 140925020,
+        "family": "sine_offset",
+        "grid": false
+      },
+      {
+        "S_slot": 3,
+        "S_strict": 1,
+        "U_slot": 7,
+        "U_strict": 0,
+        "case": 140925021,
+        "family": "sine_offset",
+        "grid": false
+      }
+    ]
+  },
+  "root_offset": {
+    "nonzero": {
+      "S_vs_N_proof": {
+        "exact_two_sided_mcnemar_p": 7.275957614183426e-12,
+        "losses": 0,
+        "net": 38,
+        "ties": 346,
+        "wins": 38
+      },
+      "S_vs_N_returned": {
+        "exact_two_sided_mcnemar_p": 1.4210854715202004e-14,
+        "losses": 0,
+        "net": 47,
+        "ties": 337,
+        "wins": 47
+      },
+      "S_vs_N_strict": {
+        "exact_two_sided_mcnemar_p": 1.4210854715202004e-14,
+        "losses": 0,
+        "net": 47,
+        "ties": 337,
+        "wins": 47
+      },
+      "S_vs_U_proof": {
+        "exact_two_sided_mcnemar_p": 3.032386302947998e-06,
+        "losses": 2,
+        "net": 24,
+        "ties": 356,
+        "wins": 26
+      },
+      "S_vs_U_returned": {
+        "exact_two_sided_mcnemar_p": 3.6729034036397934e-08,
+        "losses": 2,
+        "net": 31,
+        "ties": 349,
+        "wins": 33
+      },
+      "S_vs_U_strict": {
+        "exact_two_sided_mcnemar_p": 3.6729034036397934e-08,
+        "losses": 2,
+        "net": 31,
+        "ties": 349,
+        "wins": 33
+      },
+      "cases": 384,
+      "counts": {
+        "N": {
+          "proofs": 141,
+          "returns": 201,
+          "strict": 201
+        },
+        "S": {
+          "proofs": 179,
+          "returns": 248,
+          "strict": 248
+        },
+        "U": {
+          "proofs": 155,
+          "returns": 217,
+          "strict": 217
+        }
+      }
+    },
+    "zero": {
+      "S_vs_N_proof": {
+        "exact_two_sided_mcnemar_p": 0.015625,
+        "losses": 0,
+        "net": 7,
+        "ties": 377,
+        "wins": 7
+      },
+      "S_vs_N_returned": {
+        "exact_two_sided_mcnemar_p": 0.015625,
+        "losses": 0,
+        "net": 7,
+        "ties": 377,
+        "wins": 7
+      },
+      "S_vs_N_strict": {
+        "exact_two_sided_mcnemar_p": 0.015625,
+        "losses": 0,
+        "net": 7,
+        "ties": 377,
+        "wins": 7
+      },
+      "S_vs_U_proof": {
+        "exact_two_sided_mcnemar_p": 0.03125,
+        "losses": 0,
+        "net": 6,
+        "ties": 378,
+        "wins": 6
+      },
+      "S_vs_U_returned": {
+        "exact_two_sided_mcnemar_p": 0.03125,
+        "losses": 0,
+        "net": 6,
+        "ties": 378,
+        "wins": 6
+      },
+      "S_vs_U_strict": {
+        "exact_two_sided_mcnemar_p": 0.03125,
+        "losses": 0,
+        "net": 6,
+        "ties": 378,
+        "wins": 6
+      },
+      "cases": 384,
+      "counts": {
+        "N": {
+          "proofs": 195,
+          "returns": 266,
+          "strict": 263
+        },
+        "S": {
+          "proofs": 202,
+          "returns": 273,
+          "strict": 270
+        },
+        "U": {
+          "proofs": 196,
+          "returns": 267,
+          "strict": 264
+        }
+      }
+    }
+  }
+}

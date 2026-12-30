@@ -1,0 +1,23 @@
+{
+  "decision": {
+    "checks": {
+      "holm_both": true,
+      "nonzero_offset_strict_gain_vs_N": true,
+      "proof_gain_vs_N": true,
+      "proof_gain_vs_U": true,
+      "worker_CPU": true
+    },
+    "holm": {
+      "S_vs_N": 1.1368683772161603e-13,
+      "S_vs_U": 6.938353180885315e-08
+    },
+    "slots": {
+      "retries": 213,
+      "same_slot": 63
+    },
+    "status": "pass"
+  },
+  "decision_identical": true,
+  "elapsed_seconds": 0.3754725162871182,
+  "process_tree_cpu_seconds": 0.3734430000000001
+}

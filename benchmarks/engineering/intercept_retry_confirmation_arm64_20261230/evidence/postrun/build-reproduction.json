@@ -1,0 +1,14 @@
+{
+  "all_worker_hashes_match": true,
+  "elapsed_seconds": 33.06620377628133,
+  "output_hashes": {
+    "controls.json": "3a2f798ac33ba3b07d5074f23675f519d6c60456415dfad2fbdcd2469b621912",
+    "fixtures.py": "62d8aeebaa5bd1cd23e8284400c5f4ef8eb5aba76f36126c45091ca8c5b0f7cb",
+    "screen.cpp": "58d5b2416551cf07f99ef68f353cce127f71e6e66cb9d0fc34d68f3bfeafcf00",
+    "selector_test": "49393c9f5f52f29663975053b9cb88528481ff6ac4a58967644385caca350bab",
+    "worker": "17e5a6f18f25b6b1611392b62b866df2f7270ceda9373229fbbb46d96c194b59"
+  },
+  "process_tree_cpu_seconds": 32.298839,
+  "selector_test_sha256": "49393c9f5f52f29663975053b9cb88528481ff6ac4a58967644385caca350bab",
+  "worker_sha256": "17e5a6f18f25b6b1611392b62b866df2f7270ceda9373229fbbb46d96c194b59"
+}

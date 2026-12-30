@@ -1,0 +1,1 @@
+One post-panel reproducibility-build command initially failed before compilation because the requested output parent directory did not exist. The scheduled experiment had already completed and no panel output was changed. A new output directory with an existing parent was used for the successful hash-parity rebuild.

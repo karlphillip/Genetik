@@ -1,0 +1,10 @@
+Post-run qualification notes:
+- Full frozen stage and build-source SHA-256 manifests verified.
+- Result-file SHA-256 manifest verified.
+- Ten Python contract tests passed again.
+- Frozen binary64 control passed: target bitwise-equal on 667 rows; incorrect nonlinear replacement has partial equality, nonzero error, and an interval disproof.
+- Independent audit_results.py replay regenerated verification.json byte-for-byte.
+- analyze_strata.py regenerated strata.json byte-for-byte.
+- decision.py's check_summary/check_records passed again. The first helper command pointed to decision.py under frozen/stage, where that file is intentionally not staged; it was rerun from handoff-source, the pinned original location. No result file changed.
+- A rebuild from the published frozen source reproduced the scheduled worker, selector and source hashes exactly; timing is in build-reproduction.json.
+- The original scheduled output was not rerun.

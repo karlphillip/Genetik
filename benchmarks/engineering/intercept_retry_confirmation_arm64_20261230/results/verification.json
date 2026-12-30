@@ -1,0 +1,120 @@
+{
+  "S_over_N_cpu": 1.029876258576159,
+  "all_prefixes_preserved": true,
+  "all_training_and_score_bindings_valid": true,
+  "attempt_cap_violations": 0,
+  "cases": 768,
+  "counts": {
+    "N": {
+      "proof": 336,
+      "returned": 467,
+      "strict": 464
+    },
+    "S": {
+      "proof": 381,
+      "returned": 521,
+      "strict": 518
+    },
+    "U": {
+      "proof": 351,
+      "returned": 484,
+      "strict": 481
+    }
+  },
+  "genuine_nonzero_root_offset": {
+    "S_vs_N_strict": {
+      "exact_two_sided_mcnemar_p": 1.4210854715202004e-14,
+      "losses": 0,
+      "net": 47,
+      "ties": 337,
+      "wins": 47
+    },
+    "cases": 384,
+    "proofs": {
+      "N": 141,
+      "S": 179,
+      "U": 155
+    },
+    "strict": {
+      "N": 201,
+      "S": 248,
+      "U": 217
+    }
+  },
+  "independent_identity_and_witness_rechecks": {
+    "disproved": 514,
+    "proved": 1333,
+    "refused": 1225,
+    "unresolved": 0
+  },
+  "paired": {
+    "S_vs_N_proof": {
+      "exact_two_sided_mcnemar_p": 5.684341886080802e-14,
+      "losses": 0,
+      "net": 45,
+      "ties": 723,
+      "wins": 45
+    },
+    "S_vs_N_returned": {
+      "exact_two_sided_mcnemar_p": 1.1102230246251565e-16,
+      "losses": 0,
+      "net": 54,
+      "ties": 714,
+      "wins": 54
+    },
+    "S_vs_N_strict": {
+      "exact_two_sided_mcnemar_p": 1.1102230246251565e-16,
+      "losses": 0,
+      "net": 54,
+      "ties": 714,
+      "wins": 54
+    },
+    "S_vs_U_proof": {
+      "exact_two_sided_mcnemar_p": 6.938353180885315e-08,
+      "losses": 2,
+      "net": 30,
+      "ties": 734,
+      "wins": 32
+    },
+    "S_vs_U_returned": {
+      "exact_two_sided_mcnemar_p": 7.839844329282641e-10,
+      "losses": 2,
+      "net": 37,
+      "ties": 727,
+      "wins": 39
+    },
+    "S_vs_U_strict": {
+      "exact_two_sided_mcnemar_p": 7.839844329282641e-10,
+      "losses": 2,
+      "net": 37,
+      "ties": 727,
+      "wins": 39
+    }
+  },
+  "retry_counts": {
+    "S": 213,
+    "U": 213
+  },
+  "run_calls": 2304,
+  "schedule_sha256": "e834481c3bcc1948ee3fa23d270b36898471dc5770c8252d1c23e461c1074a62",
+  "score_rows": 3072,
+  "scored_decisions_unchanged_from_pre_root_offset_metadata_pass": null,
+  "worker_process_cpu_seconds": {
+    "N": 171.3477940000007,
+    "S": 176.46702499999913,
+    "U": 176.60784300000017
+  },
+  "zero_root_offset": {
+    "cases": 384,
+    "proofs": {
+      "N": 195,
+      "S": 202,
+      "U": 196
+    },
+    "strict": {
+      "N": 263,
+      "S": 270,
+      "U": 264
+    }
+  }
+}

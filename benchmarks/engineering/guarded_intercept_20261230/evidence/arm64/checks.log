@@ -1,0 +1,7 @@
+build/benchmarks/guarded_intercept/screen_n
+build/benchmarks/guarded_intercept/screen_p
+protected-prefix contracts passed
+protected-prefix contracts passed
+profiled intercept contracts passed
+protected-prefix contracts passed
+profiled intercept contracts passed

@@ -1,0 +1,1100 @@
+{
+  "P_profile_work": {
+    "operations": 119010674,
+    "rows": 21170304
+  },
+  "analysis_resources": {
+    "elapsed_seconds": 20.865071075968444,
+    "process_tree_cpu_seconds": 20.774667695999998,
+    "python_children_peak_rss_kib": 70356
+  },
+  "archived_N_checks": {
+    "exact_scored_MSE_matches": 166,
+    "proofs": 129,
+    "returns": 166,
+    "scored_MSE_comparisons": 166,
+    "strict": 166
+  },
+  "by_group": {
+    "legacy": {
+      "N": {
+        "dispositions": {
+          "proved": 3,
+          "refused": 1
+        },
+        "median_nodes": 20,
+        "n": 4,
+        "nonfinite_returned": 0,
+        "restricted_proofs": 3,
+        "returns": 3,
+        "strict": 3
+      },
+      "N_eight_start": {
+        "dispositions": {
+          "refused": 4
+        },
+        "median_nodes": null,
+        "n": 4,
+        "nonfinite_returned": 0,
+        "restricted_proofs": 0,
+        "returns": 0,
+        "strict": 0
+      },
+      "P": {
+        "dispositions": {
+          "proved": 3,
+          "refused": 1
+        },
+        "median_nodes": 20,
+        "n": 4,
+        "nonfinite_returned": 0,
+        "restricted_proofs": 3,
+        "returns": 3,
+        "strict": 3
+      },
+      "P_eight_start": {
+        "dispositions": {
+          "proved": 2,
+          "refused": 2
+        },
+        "median_nodes": 19.5,
+        "n": 4,
+        "nonfinite_returned": 0,
+        "restricted_proofs": 2,
+        "returns": 2,
+        "strict": 2
+      },
+      "eight_start_proof_pair": {
+        "discordant_ids_N_only": [],
+        "discordant_ids_P_only": [
+          131900332,
+          131900440
+        ],
+        "losses": 0,
+        "net": 2,
+        "ties": 2,
+        "two_sided_exact_sign_p": 0.5,
+        "wins": 2
+      },
+      "eight_start_strict_pair": {
+        "discordant_ids_N_only": [],
+        "discordant_ids_P_only": [
+          131900332,
+          131900440
+        ],
+        "losses": 0,
+        "net": 2,
+        "ties": 2,
+        "two_sided_exact_sign_p": 0.5,
+        "wins": 2
+      },
+      "genuine_offset_cases": 1,
+      "genuine_offset_strict_pair": {
+        "discordant_ids_N_only": [],
+        "discordant_ids_P_only": [],
+        "losses": 0,
+        "net": 0,
+        "ties": 1,
+        "two_sided_exact_sign_p": 1.0,
+        "wins": 0
+      },
+      "proof_pair": {
+        "discordant_ids_N_only": [],
+        "discordant_ids_P_only": [],
+        "losses": 0,
+        "net": 0,
+        "ties": 4,
+        "two_sided_exact_sign_p": 1.0,
+        "wins": 0
+      },
+      "strict_pair": {
+        "discordant_ids_N_only": [],
+        "discordant_ids_P_only": [],
+        "losses": 0,
+        "net": 0,
+        "ties": 4,
+        "two_sided_exact_sign_p": 1.0,
+        "wins": 0
+      },
+      "zero_offset_strict_pair": {
+        "discordant_ids_N_only": [],
+        "discordant_ids_P_only": [],
+        "losses": 0,
+        "net": 0,
+        "ties": 3,
+        "two_sided_exact_sign_p": 1.0,
+        "wins": 0
+      }
+    },
+    "ordinary": {
+      "N": {
+        "dispositions": {
+          "disproved": 37,
+          "proved": 98,
+          "refused": 57
+        },
+        "median_nodes": 20,
+        "n": 192,
+        "nonfinite_returned": 0,
+        "restricted_proofs": 98,
+        "returns": 135,
+        "strict": 135
+      },
+      "N_eight_start": {
+        "dispositions": {
+          "disproved": 24,
+          "proved": 57,
+          "refused": 111
+        },
+        "median_nodes": 20,
+        "n": 192,
+        "nonfinite_returned": 0,
+        "restricted_proofs": 57,
+        "returns": 81,
+        "strict": 81
+      },
+      "P": {
+        "dispositions": {
+          "disproved": 38,
+          "proved": 110,
+          "refused": 44
+        },
+        "median_nodes": 20.0,
+        "n": 192,
+        "nonfinite_returned": 0,
+        "restricted_proofs": 110,
+        "returns": 148,
+        "strict": 146
+      },
+      "P_eight_start": {
+        "dispositions": {
+          "disproved": 33,
+          "proved": 98,
+          "refused": 61
+        },
+        "median_nodes": 20,
+        "n": 192,
+        "nonfinite_returned": 0,
+        "restricted_proofs": 98,
+        "returns": 131,
+        "strict": 129
+      },
+      "eight_start_proof_pair": {
+        "discordant_ids_N_only": [
+          135900410,
+          135900614
+        ],
+        "discordant_ids_P_only": [
+          135900000,
+          135900001,
+          135900005,
+          135900006,
+          135900009,
+          135900013,
+          135900016,
+          135900018,
+          135900020,
+          135900025,
+          135900026,
+          135900028,
+          135900029,
+          135900032,
+          135900037,
+          135900044,
+          135900101,
+          135900102,
+          135900104,
+          135900105,
+          135900106,
+          135900108,
+          135900109,
+          135900110,
+          135900114,
+          135900116,
+          135900120,
+          135900121,
+          135900122,
+          135900130,
+          135900138,
+          135900140,
+          135900142,
+          135900145,
+          135900213,
+          135900301,
+          135900304,
+          135900306,
+          135900402,
+          135900404,
+          135900408,
+          135900414,
+          135900709
+        ],
+        "losses": 2,
+        "net": 41,
+        "ties": 147,
+        "two_sided_exact_sign_p": 5.88897819397971e-11,
+        "wins": 43
+      },
+      "eight_start_strict_pair": {
+        "discordant_ids_N_only": [
+          135900019,
+          135900047,
+          135900410,
+          135900614
+        ],
+        "discordant_ids_P_only": [
+          135900000,
+          135900001,
+          135900005,
+          135900006,
+          135900007,
+          135900009,
+          135900011,
+          135900013,
+          135900016,
+          135900018,
+          135900020,
+          135900025,
+          135900026,
+          135900027,
+          135900028,
+          135900029,
+          135900032,
+          135900035,
+          135900037,
+          135900044,
+          135900101,
+          135900102,
+          135900103,
+          135900104,
+          135900105,
+          135900106,
+          135900108,
+          135900109,
+          135900110,
+          135900111,
+          135900114,
+          135900116,
+          135900120,
+          135900121,
+          135900122,
+          135900130,
+          135900131,
+          135900138,
+          135900140,
+          135900142,
+          135900145,
+          135900213,
+          135900301,
+          135900304,
+          135900306,
+          135900402,
+          135900404,
+          135900408,
+          135900411,
+          135900414,
+          135900415,
+          135900709
+        ],
+        "losses": 4,
+        "net": 48,
+        "ties": 136,
+        "two_sided_exact_sign_p": 1.1008055578187737e-11,
+        "wins": 52
+      },
+      "genuine_offset_cases": 64,
+      "genuine_offset_strict_pair": {
+        "discordant_ids_N_only": [
+          135900410,
+          135900614
+        ],
+        "discordant_ids_P_only": [
+          135900301,
+          135900304,
+          135900306,
+          135900402,
+          135900404,
+          135900408,
+          135900411,
+          135900414,
+          135900415,
+          135900709
+        ],
+        "losses": 2,
+        "net": 8,
+        "ties": 52,
+        "two_sided_exact_sign_p": 0.03857421875,
+        "wins": 10
+      },
+      "proof_pair": {
+        "discordant_ids_N_only": [
+          135900410,
+          135900614
+        ],
+        "discordant_ids_P_only": [
+          135900000,
+          135900006,
+          135900020,
+          135900025,
+          135900029,
+          135900142,
+          135900301,
+          135900304,
+          135900306,
+          135900402,
+          135900404,
+          135900408,
+          135900414,
+          135900709
+        ],
+        "losses": 2,
+        "net": 12,
+        "ties": 176,
+        "two_sided_exact_sign_p": 0.004180908203125,
+        "wins": 14
+      },
+      "strict_pair": {
+        "discordant_ids_N_only": [
+          135900019,
+          135900047,
+          135900410,
+          135900614
+        ],
+        "discordant_ids_P_only": [
+          135900000,
+          135900006,
+          135900020,
+          135900025,
+          135900029,
+          135900301,
+          135900304,
+          135900306,
+          135900402,
+          135900404,
+          135900408,
+          135900411,
+          135900414,
+          135900415,
+          135900709
+        ],
+        "losses": 4,
+        "net": 11,
+        "ties": 173,
+        "two_sided_exact_sign_p": 0.0192108154296875,
+        "wins": 15
+      },
+      "zero_offset_strict_pair": {
+        "discordant_ids_N_only": [
+          135900019,
+          135900047
+        ],
+        "discordant_ids_P_only": [
+          135900000,
+          135900006,
+          135900020,
+          135900025,
+          135900029
+        ],
+        "losses": 2,
+        "net": 3,
+        "ties": 121,
+        "two_sided_exact_sign_p": 0.453125,
+        "wins": 5
+      }
+    },
+    "regression": {
+      "N": {
+        "dispositions": {
+          "proved": 13
+        },
+        "median_nodes": 20,
+        "n": 13,
+        "nonfinite_returned": 0,
+        "restricted_proofs": 13,
+        "returns": 13,
+        "strict": 13
+      },
+      "N_eight_start": {
+        "dispositions": {
+          "proved": 1,
+          "refused": 12
+        },
+        "median_nodes": 21,
+        "n": 13,
+        "nonfinite_returned": 0,
+        "restricted_proofs": 1,
+        "returns": 1,
+        "strict": 1
+      },
+      "P": {
+        "dispositions": {
+          "proved": 13
+        },
+        "median_nodes": 20,
+        "n": 13,
+        "nonfinite_returned": 0,
+        "restricted_proofs": 13,
+        "returns": 13,
+        "strict": 13
+      },
+      "P_eight_start": {
+        "dispositions": {
+          "proved": 2,
+          "refused": 11
+        },
+        "median_nodes": 20.5,
+        "n": 13,
+        "nonfinite_returned": 0,
+        "restricted_proofs": 2,
+        "returns": 2,
+        "strict": 2
+      },
+      "eight_start_proof_pair": {
+        "discordant_ids_N_only": [],
+        "discordant_ids_P_only": [
+          134900125
+        ],
+        "losses": 0,
+        "net": 1,
+        "ties": 12,
+        "two_sided_exact_sign_p": 1.0,
+        "wins": 1
+      },
+      "eight_start_strict_pair": {
+        "discordant_ids_N_only": [],
+        "discordant_ids_P_only": [
+          134900125
+        ],
+        "losses": 0,
+        "net": 1,
+        "ties": 12,
+        "two_sided_exact_sign_p": 1.0,
+        "wins": 1
+      },
+      "genuine_offset_cases": 1,
+      "genuine_offset_strict_pair": {
+        "discordant_ids_N_only": [],
+        "discordant_ids_P_only": [],
+        "losses": 0,
+        "net": 0,
+        "ties": 1,
+        "two_sided_exact_sign_p": 1.0,
+        "wins": 0
+      },
+      "proof_pair": {
+        "discordant_ids_N_only": [],
+        "discordant_ids_P_only": [],
+        "losses": 0,
+        "net": 0,
+        "ties": 13,
+        "two_sided_exact_sign_p": 1.0,
+        "wins": 0
+      },
+      "strict_pair": {
+        "discordant_ids_N_only": [],
+        "discordant_ids_P_only": [],
+        "losses": 0,
+        "net": 0,
+        "ties": 13,
+        "two_sided_exact_sign_p": 1.0,
+        "wins": 0
+      },
+      "zero_offset_strict_pair": {
+        "discordant_ids_N_only": [],
+        "discordant_ids_P_only": [],
+        "losses": 0,
+        "net": 0,
+        "ties": 12,
+        "two_sided_exact_sign_p": 1.0,
+        "wins": 0
+      }
+    },
+    "stress": {
+      "N": {
+        "dispositions": {
+          "proved": 15,
+          "refused": 17
+        },
+        "median_nodes": 15,
+        "n": 32,
+        "nonfinite_returned": 0,
+        "restricted_proofs": 15,
+        "returns": 15,
+        "strict": 15
+      },
+      "N_eight_start": {
+        "dispositions": {
+          "proved": 15,
+          "refused": 17
+        },
+        "median_nodes": 15,
+        "n": 32,
+        "nonfinite_returned": 0,
+        "restricted_proofs": 15,
+        "returns": 15,
+        "strict": 15
+      },
+      "P": {
+        "dispositions": {
+          "proved": 20,
+          "refused": 12
+        },
+        "median_nodes": 14.0,
+        "n": 32,
+        "nonfinite_returned": 0,
+        "restricted_proofs": 20,
+        "returns": 20,
+        "strict": 20
+      },
+      "P_eight_start": {
+        "dispositions": {
+          "proved": 20,
+          "refused": 12
+        },
+        "median_nodes": 14.0,
+        "n": 32,
+        "nonfinite_returned": 0,
+        "restricted_proofs": 20,
+        "returns": 20,
+        "strict": 20
+      },
+      "eight_start_proof_pair": {
+        "discordant_ids_N_only": [],
+        "discordant_ids_P_only": [
+          136900303,
+          136900501,
+          136900545,
+          136900648,
+          136900886
+        ],
+        "losses": 0,
+        "net": 5,
+        "ties": 27,
+        "two_sided_exact_sign_p": 0.0625,
+        "wins": 5
+      },
+      "eight_start_strict_pair": {
+        "discordant_ids_N_only": [],
+        "discordant_ids_P_only": [
+          136900303,
+          136900501,
+          136900545,
+          136900648,
+          136900886
+        ],
+        "losses": 0,
+        "net": 5,
+        "ties": 27,
+        "two_sided_exact_sign_p": 0.0625,
+        "wins": 5
+      },
+      "genuine_offset_cases": 32,
+      "genuine_offset_strict_pair": {
+        "discordant_ids_N_only": [],
+        "discordant_ids_P_only": [
+          136900303,
+          136900501,
+          136900545,
+          136900648,
+          136900886
+        ],
+        "losses": 0,
+        "net": 5,
+        "ties": 27,
+        "two_sided_exact_sign_p": 0.0625,
+        "wins": 5
+      },
+      "proof_pair": {
+        "discordant_ids_N_only": [],
+        "discordant_ids_P_only": [
+          136900303,
+          136900501,
+          136900545,
+          136900648,
+          136900886
+        ],
+        "losses": 0,
+        "net": 5,
+        "ties": 27,
+        "two_sided_exact_sign_p": 0.0625,
+        "wins": 5
+      },
+      "strict_pair": {
+        "discordant_ids_N_only": [],
+        "discordant_ids_P_only": [
+          136900303,
+          136900501,
+          136900545,
+          136900648,
+          136900886
+        ],
+        "losses": 0,
+        "net": 5,
+        "ties": 27,
+        "two_sided_exact_sign_p": 0.0625,
+        "wins": 5
+      },
+      "zero_offset_strict_pair": {
+        "discordant_ids_N_only": [],
+        "discordant_ids_P_only": [],
+        "losses": 0,
+        "net": 0,
+        "ties": 0,
+        "two_sided_exact_sign_p": 1.0,
+        "wins": 0
+      }
+    }
+  },
+  "case_count": 241,
+  "conditional_ninth": {
+    "N": 131,
+    "P": 82
+  },
+  "cpu_ratio_P_over_N": 0.6826327132778145,
+  "exact_fit_candidates": {
+    "N": 166,
+    "P": 162
+  },
+  "input_sources": {
+    "N": "b32cf3ec94bef77b3789f8ce1feb47e22462dcb8",
+    "audit": "75a1887baa50634879120dc8383cfa5177c00b47",
+    "schedule_sha256": "4b776fdf2f8fd040e75dfb15fdcacacc1ddc047b103bcee809bc37401a209880"
+  },
+  "ninth_winners": {
+    "N": 69,
+    "P": 29
+  },
+  "ordinary_offset_subgroups": {
+    "genuine_nonzero_root_offset": {
+      "N": {
+        "dispositions": {
+          "disproved": 10,
+          "proved": 26,
+          "refused": 28
+        },
+        "median_nodes": 17.0,
+        "n": 64,
+        "nonfinite_returned": 0,
+        "restricted_proofs": 26,
+        "returns": 36,
+        "strict": 36
+      },
+      "P": {
+        "dispositions": {
+          "disproved": 12,
+          "proved": 32,
+          "refused": 20
+        },
+        "median_nodes": 18.0,
+        "n": 64,
+        "nonfinite_returned": 0,
+        "restricted_proofs": 32,
+        "returns": 44,
+        "strict": 44
+      },
+      "n": 64,
+      "proof_pair": {
+        "discordant_ids_N_only": [
+          135900410,
+          135900614
+        ],
+        "discordant_ids_P_only": [
+          135900301,
+          135900304,
+          135900306,
+          135900402,
+          135900404,
+          135900408,
+          135900414,
+          135900709
+        ],
+        "losses": 2,
+        "net": 6,
+        "ties": 54,
+        "two_sided_exact_sign_p": 0.109375,
+        "wins": 8
+      },
+      "strict_pair": {
+        "discordant_ids_N_only": [
+          135900410,
+          135900614
+        ],
+        "discordant_ids_P_only": [
+          135900301,
+          135900304,
+          135900306,
+          135900402,
+          135900404,
+          135900408,
+          135900411,
+          135900414,
+          135900415,
+          135900709
+        ],
+        "losses": 2,
+        "net": 8,
+        "ties": 52,
+        "two_sided_exact_sign_p": 0.03857421875,
+        "wins": 10
+      }
+    },
+    "zero_root_offset": {
+      "N": {
+        "dispositions": {
+          "disproved": 27,
+          "proved": 72,
+          "refused": 29
+        },
+        "median_nodes": 20,
+        "n": 128,
+        "nonfinite_returned": 0,
+        "restricted_proofs": 72,
+        "returns": 99,
+        "strict": 99
+      },
+      "P": {
+        "dispositions": {
+          "disproved": 26,
+          "proved": 78,
+          "refused": 24
+        },
+        "median_nodes": 20.0,
+        "n": 128,
+        "nonfinite_returned": 0,
+        "restricted_proofs": 78,
+        "returns": 104,
+        "strict": 102
+      },
+      "n": 128,
+      "proof_pair": {
+        "discordant_ids_N_only": [],
+        "discordant_ids_P_only": [
+          135900000,
+          135900006,
+          135900020,
+          135900025,
+          135900029,
+          135900142
+        ],
+        "losses": 0,
+        "net": 6,
+        "ties": 122,
+        "two_sided_exact_sign_p": 0.03125,
+        "wins": 6
+      },
+      "strict_pair": {
+        "discordant_ids_N_only": [
+          135900019,
+          135900047
+        ],
+        "discordant_ids_P_only": [
+          135900000,
+          135900006,
+          135900020,
+          135900025,
+          135900029
+        ],
+        "losses": 2,
+        "net": 3,
+        "ties": 121,
+        "two_sided_exact_sign_p": 0.453125,
+        "wins": 5
+      }
+    }
+  },
+  "overall": {
+    "N": {
+      "dispositions": {
+        "disproved": 37,
+        "proved": 129,
+        "refused": 75
+      },
+      "median_nodes": 20.0,
+      "n": 241,
+      "nonfinite_returned": 0,
+      "restricted_proofs": 129,
+      "returns": 166,
+      "strict": 166
+    },
+    "N_eight_start": {
+      "dispositions": {
+        "disproved": 24,
+        "proved": 73,
+        "refused": 144
+      },
+      "median_nodes": 20,
+      "n": 241,
+      "nonfinite_returned": 0,
+      "restricted_proofs": 73,
+      "returns": 97,
+      "strict": 97
+    },
+    "P": {
+      "dispositions": {
+        "disproved": 38,
+        "proved": 146,
+        "refused": 57
+      },
+      "median_nodes": 20.0,
+      "n": 241,
+      "nonfinite_returned": 0,
+      "restricted_proofs": 146,
+      "returns": 184,
+      "strict": 182
+    },
+    "P_eight_start": {
+      "dispositions": {
+        "disproved": 33,
+        "proved": 122,
+        "refused": 86
+      },
+      "median_nodes": 20,
+      "n": 241,
+      "nonfinite_returned": 0,
+      "restricted_proofs": 122,
+      "returns": 155,
+      "strict": 153
+    },
+    "eight_start_proof_pair": {
+      "discordant_ids_N_only": [
+        135900410,
+        135900614
+      ],
+      "discordant_ids_P_only": [
+        131900332,
+        131900440,
+        134900125,
+        135900000,
+        135900001,
+        135900005,
+        135900006,
+        135900009,
+        135900013,
+        135900016,
+        135900018,
+        135900020,
+        135900025,
+        135900026,
+        135900028,
+        135900029,
+        135900032,
+        135900037,
+        135900044,
+        135900101,
+        135900102,
+        135900104,
+        135900105,
+        135900106,
+        135900108,
+        135900109,
+        135900110,
+        135900114,
+        135900116,
+        135900120,
+        135900121,
+        135900122,
+        135900130,
+        135900138,
+        135900140,
+        135900142,
+        135900145,
+        135900213,
+        135900301,
+        135900304,
+        135900306,
+        135900402,
+        135900404,
+        135900408,
+        135900414,
+        135900709,
+        136900303,
+        136900501,
+        136900545,
+        136900648,
+        136900886
+      ],
+      "losses": 2,
+      "net": 49,
+      "ties": 188,
+      "two_sided_exact_sign_p": 3.1796787425264483e-13,
+      "wins": 51
+    },
+    "eight_start_strict_pair": {
+      "discordant_ids_N_only": [
+        135900019,
+        135900047,
+        135900410,
+        135900614
+      ],
+      "discordant_ids_P_only": [
+        131900332,
+        131900440,
+        134900125,
+        135900000,
+        135900001,
+        135900005,
+        135900006,
+        135900007,
+        135900009,
+        135900011,
+        135900013,
+        135900016,
+        135900018,
+        135900020,
+        135900025,
+        135900026,
+        135900027,
+        135900028,
+        135900029,
+        135900032,
+        135900035,
+        135900037,
+        135900044,
+        135900101,
+        135900102,
+        135900103,
+        135900104,
+        135900105,
+        135900106,
+        135900108,
+        135900109,
+        135900110,
+        135900111,
+        135900114,
+        135900116,
+        135900120,
+        135900121,
+        135900122,
+        135900130,
+        135900131,
+        135900138,
+        135900140,
+        135900142,
+        135900145,
+        135900213,
+        135900301,
+        135900304,
+        135900306,
+        135900402,
+        135900404,
+        135900408,
+        135900411,
+        135900414,
+        135900415,
+        135900709,
+        136900303,
+        136900501,
+        136900545,
+        136900648,
+        136900886
+      ],
+      "losses": 4,
+      "net": 56,
+      "ties": 177,
+      "two_sided_exact_sign_p": 7.363044635805283e-14,
+      "wins": 60
+    },
+    "proof_pair": {
+      "discordant_ids_N_only": [
+        135900410,
+        135900614
+      ],
+      "discordant_ids_P_only": [
+        135900000,
+        135900006,
+        135900020,
+        135900025,
+        135900029,
+        135900142,
+        135900301,
+        135900304,
+        135900306,
+        135900402,
+        135900404,
+        135900408,
+        135900414,
+        135900709,
+        136900303,
+        136900501,
+        136900545,
+        136900648,
+        136900886
+      ],
+      "losses": 2,
+      "net": 17,
+      "ties": 220,
+      "two_sided_exact_sign_p": 0.00022125244140625,
+      "wins": 19
+    },
+    "strict_pair": {
+      "discordant_ids_N_only": [
+        135900019,
+        135900047,
+        135900410,
+        135900614
+      ],
+      "discordant_ids_P_only": [
+        135900000,
+        135900006,
+        135900020,
+        135900025,
+        135900029,
+        135900301,
+        135900304,
+        135900306,
+        135900402,
+        135900404,
+        135900408,
+        135900411,
+        135900414,
+        135900415,
+        135900709,
+        136900303,
+        136900501,
+        136900545,
+        136900648,
+        136900886
+      ],
+      "losses": 4,
+      "net": 16,
+      "ties": 217,
+      "two_sided_exact_sign_p": 0.001543879508972168,
+      "wins": 20
+    }
+  },
+  "process_cpu_seconds": {
+    "N": 58.47734399999992,
+    "P": 39.91854800000007
+  },
+  "process_elapsed_seconds": {
+    "N": 59.055003575515,
+    "P": 40.408756585326046
+  },
+  "process_peak_rss_kib": {
+    "N": {
+      "parent_children_highwater_kib": 11040,
+      "per_search_native": "unavailable; original N worker has no RSS record"
+    },
+    "P": {
+      "parent_children_highwater_kib": 11040,
+      "per_search_native_maximum": 11040,
+      "per_search_native_median": 11016
+    }
+  },
+  "x86_N_arm64_replay": {
+    "x86_N_archive_baseline_expression_match": 241,
+    "x86_N_expression_text_match": 241,
+    "x86_N_pool_match": 241,
+    "x86_N_return_match": 241,
+    "x86_N_start_identity_match": 241,
+    "x86_N_winner_index_match": 241
+  },
+  "x86_N_discrepancy_ids": {
+    "x86_N_archive_baseline_expression_match": [],
+    "x86_N_expression_text_match": [],
+    "x86_N_pool_match": [],
+    "x86_N_return_match": [],
+    "x86_N_start_identity_match": [],
+    "x86_N_winner_index_match": []
+  }
+}

@@ -45,8 +45,16 @@ def output_fields(raw):
     if len(pools) != 2 or len(finals) != 1:
         raise ValueError("worker output structure")
     final = finals[0]
-    prefix_index = int(final[8])
-    prefix_expr = "." if prefix_index < 0 else final[10]
+    if len(final) >= 11:
+        prefix_index = int(final[8])
+        prefix_expr = "." if prefix_index < 0 else final[10]
+    else:
+        eligible = [(float(row[8]), index, row[12]) for index, row in enumerate(trials[:8])
+                    if float(row[7]) <= 1e-12 and math.isfinite(float(row[8]))]
+        if eligible:
+            _, prefix_index, prefix_expr = min(eligible)
+        else:
+            prefix_index, prefix_expr = -1, "."
     final_index = int(final[4])
     final_expr = "." if final_index < 0 else final[5]
     return {"pools": pools, "trials": trials, "final": final,
@@ -65,8 +73,12 @@ def verify_training_record(record, frozen):
         if not run or run.get("returncode") != 0 or run.get("failure"):
             raise ValueError(f"missing or failed {arm} worker at {record['case']}")
         rss = run.get("native_peak_rss_kib")
-        if not isinstance(rss, int) or rss <= 0 or rss > 512 * 1024:
-            raise ValueError(f"missing or out-of-bound process RSS at {record['case']} {arm}")
+        if arm == "P" and (not isinstance(rss, int) or rss <= 0 or rss > 512 * 1024):
+            raise ValueError(f"missing or out-of-bound native process RSS at {record['case']} {arm}")
+        if arm == "N":
+            highwater = run.get("parent_children_ru_maxrss_kib_so_far")
+            if not isinstance(highwater, int) or highwater <= 0 or highwater > 512 * 1024:
+                raise ValueError(f"missing or out-of-bound parent RSS high-water at {record['case']} {arm}")
         data = output_fields(run["raw"])
         if len(data["trials"]) not in (8, 9):
             raise ValueError(f"wrong start count for {arm} {record['case']}")
@@ -211,6 +223,8 @@ def main():
             row[f"{arm}_cpu_seconds"] = record["runs"][arm]["cpu_seconds"]
             row[f"{arm}_elapsed_seconds"] = record["runs"][arm]["elapsed_seconds"]
             row[f"{arm}_peak_rss_kib"] = record["runs"][arm]["native_peak_rss_kib"]
+            row[f"{arm}_parent_children_rss_highwater_kib"] = record["runs"][arm].get(
+                "parent_children_ru_maxrss_kib_so_far")
             row[f"{arm}_p_profile_rows"] = sum(
                 int(line.split("\t")[10]) for line in record["runs"][arm]["raw"].splitlines()
                 if line.startswith("pwork\t")
@@ -223,9 +237,14 @@ def main():
                 int(algebra.identity(trial[12], target))
                 for trial in parsed[arm]["trials"]
             )
-        row["archived_N_expression"] = key["base"]["expression"]
-        row["archived_N_proof"] = int(algebra.identity(key["base"]["expression"], target))
-        row["archived_N_strict"] = int(max(key["base"]["mse"][:3]) <= 1e-24)
+        archived_base = key.get("base")
+        row["archived_N_expression"] = archived_base["expression"] if archived_base else old_final[5]
+        row["archived_N_proof"] = int(bool(archived_base) and
+                                       algebra.identity(archived_base["expression"], target))
+        row["archived_N_strict"] = int(bool(archived_base) and
+                                        max(archived_base["mse"][:3]) <= 1e-24)
+        row["archived_N_exact_mse_match"] = (
+            int(row["N_final_mse"] == archived_base["mse"]) if archived_base else None)
         row["x86_N_pool_match"] = int(old_pools == current_n["pools"])
         row["x86_N_start_identity_match"] = int(
             len(old_trials) >= 8 and len(current_n["trials"]) >= 8 and
@@ -236,7 +255,7 @@ def main():
         row["x86_N_expression_text_match"] = int(old_final[5] == current_n["final_expression"])
         row["x86_N_return_match"] = int((old_final[5] != ".") == (current_n["final_expression"] != "."))
         row["x86_N_archive_baseline_expression_match"] = int(
-            key["base"]["expression"] == current_n["final_expression"]
+            (archived_base["expression"] if archived_base else ".") == current_n["final_expression"]
         )
         cases.append(row)
 
@@ -295,9 +314,12 @@ def main():
                     "eight_start_strict_pair": paired(cases, "strict", "eight_start")},
         "process_cpu_seconds": {arm: sum(x[f"{arm}_cpu_seconds"] for x in cases) for arm in ("N", "P")},
         "process_elapsed_seconds": {arm: sum(x[f"{arm}_elapsed_seconds"] for x in cases) for arm in ("N", "P")},
-        "process_peak_rss_kib": {arm: {"median": statistics.median(x[f"{arm}_peak_rss_kib"] for x in cases),
-                                       "maximum": max(x[f"{arm}_peak_rss_kib"] for x in cases)}
-                                 for arm in ("N", "P")},
+        "process_peak_rss_kib": {
+            "N": {"per_search_native": "unavailable; original N worker has no RSS record",
+                  "parent_children_highwater_kib": max(x["N_parent_children_rss_highwater_kib"] for x in cases)},
+            "P": {"per_search_native_median": statistics.median(x["P_peak_rss_kib"] for x in cases),
+                  "per_search_native_maximum": max(x["P_peak_rss_kib"] for x in cases),
+                  "parent_children_highwater_kib": max(x["P_parent_children_rss_highwater_kib"] for x in cases)}},
         "cpu_ratio_P_over_N": sum(x["P_cpu_seconds"] for x in cases) / sum(x["N_cpu_seconds"] for x in cases),
         "conditional_ninth": {arm: sum(x[f"{arm}_ninth_ran"] for x in cases) for arm in ("N", "P")},
         "ninth_winners": {arm: sum(x[f"{arm}_winner_start"] == 8 for x in cases) for arm in ("N", "P")},
@@ -306,7 +328,9 @@ def main():
                            "operations": sum(x["P_p_profile_operations"] for x in cases)},
         "archived_N_checks": {"returns": sum(x["archived_N_expression"] != "." for x in cases),
                               "proofs": sum(x["archived_N_proof"] for x in cases),
-                              "strict": sum(x["archived_N_strict"] for x in cases)},
+                              "strict": sum(x["archived_N_strict"] for x in cases),
+                              "exact_scored_MSE_matches": sum(x["archived_N_exact_mse_match"] == 1 for x in cases),
+                              "scored_MSE_comparisons": sum(x["archived_N_exact_mse_match"] is not None for x in cases)},
         "x86_N_arm64_replay": {key: sum(x[key] for x in cases) for key in (
             "x86_N_pool_match", "x86_N_start_identity_match", "x86_N_winner_index_match",
             "x86_N_expression_text_match", "x86_N_return_match",
@@ -331,7 +355,7 @@ def main():
             stream.write(json.dumps({"key": key, **witnesses[key]}, sort_keys=True,
                                     separators=(",", ":")) + "\n")
     print(json.dumps({"overall": summary["overall"], "cpu_ratio": summary["cpu_ratio_P_over_N"],
-                      "groups": {g: {a: (v["proofs"], v["strict"]) for a, v in 
+                      "groups": {g: {a: (v["restricted_proofs"], v["strict"]) for a, v in
                                      (("N", summary["by_group"][g]["N"]),
                                       ("P", summary["by_group"][g]["P"]))}
                                  for g in groups}}, sort_keys=True))

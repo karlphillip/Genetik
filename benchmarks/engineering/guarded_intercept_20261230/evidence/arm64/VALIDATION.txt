@@ -1,0 +1,23 @@
+Platform: Linux ARM64 / aarch64
+Compiler: g++ 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)
+Python: 3.12.3
+Production base: 7f9e845780d1c9442822dccf1d1a2b0dedd38aab
+Frozen schedule: 4b776fdf2f8fd040e75dfb15fdcacacc1ddc047b103bcee809bc37401a209880
+
+Final C++ validation command:
+  bash benchmarks/engineering/guarded_intercept_20261230/checks.sh
+
+The final checks.sh pass compiled N and P using the strict optimized flags
+in build.sh; ran both Release contract suites; compiled the P contract worker
+with ASan/UBSan; and ran its contract suite with halt-on-error enabled.
+The command output is checks.log.
+
+The complete 241-case fit run used train.py once, with alternating order,
+no retries, and the per-child/outer limits recorded in runs.meta.json.
+The scoring and identity analysis were separate commands and their CPU,
+elapsed time and output digests are recorded in scores.meta.json and
+summary.json. No training-row files are included in this evidence directory.
+
+The temporary score/analyzer corrections occurred after the fit artifact was
+closed. They only parse the original N output format, bind archived refusals,
+and fix reporting; no C++ fit was rerun or changed.

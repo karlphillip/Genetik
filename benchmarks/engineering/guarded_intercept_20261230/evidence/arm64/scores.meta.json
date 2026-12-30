@@ -1,0 +1,8 @@
+{
+  "cases": 241,
+  "elapsed_seconds": 6.389622905291617,
+  "process_tree_cpu_seconds": 6.539096656000001,
+  "python_children_peak_rss_kib": 40184,
+  "scores_sha256": "1d79337bf089f5f89137fd0480c7f3e92bcf7df152b882eec617ba2c4ae460f2",
+  "selection": "none; all expressions frozen before scoring"
+}

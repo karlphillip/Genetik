@@ -3,6 +3,7 @@
 import gzip
 import hashlib
 import json
+import math
 import resource
 import subprocess
 import sys
@@ -36,8 +37,17 @@ def prefix(raw):
     for line in raw.splitlines():
         parts = line.split("\t")
         if parts[0] == "final":
-            return parts[10]
-    raise ValueError("missing training prefix record")
+            if len(parts) >= 11:
+                return parts[10]
+    eligible = []
+    for index, line in enumerate(row for row in raw.splitlines() if row.startswith("trial\t")):
+        if index == 8:
+            break
+        parts = line.split("\t")
+        relative, loss = float(parts[7]), float(parts[8])
+        if relative <= 1e-12 and math.isfinite(loss):
+            eligible.append((loss, index, parts[12]))
+    return min(eligible)[2] if eligible else "."
 
 
 def call(binary, expression, splits):
@@ -54,9 +64,9 @@ def call(binary, expression, splits):
 
 
 def main():
-    if len(sys.argv) != 3:
+    if len(sys.argv) != 4:
         raise SystemExit("frozen training results and score output required")
-    training_file, binary = map(Path, sys.argv[1:])
+    training_file, binary, output = map(Path, sys.argv[1:])
     records = [json.loads(line) for line in training_file.read_text().splitlines()]
     archived = [
         json.loads(line)
@@ -65,7 +75,6 @@ def main():
         ).splitlines()
     ]
     targets = {int(item["case"]): item["target"] for item in archived}
-    output = Path(sys.argv[2])
     if output.exists():
         raise SystemExit("refusing to overwrite score output")
     started = time.monotonic()

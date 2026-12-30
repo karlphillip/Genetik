@@ -9,6 +9,7 @@ bool post_search_combination_check();
 bool quadratic_fit_check();
 bool nonlinear_pair_check();
 bool coefficient_reconstruction_check();
+bool guarded_coefficient_refinement_check();
 class Scalar final : public Creature_i<double> {
 public:
     explicit Scalar(std::mt19937& rng):Creature_i<double>({std::uniform_real_distribution<double>(-1,1)(rng)}){}
@@ -121,7 +122,8 @@ int main() {
     return p.bestSeen() && rng.evaluationAttempts() == 32 && mixed_c() == 3 && symbolic_check() &&
                    typed_check() && rational_check() && constructive_recurrence_check() &&
                    multivariate_rational_check() && post_search_combination_check() &&
-                   quadratic_fit_check() && nonlinear_pair_check() && coefficient_reconstruction_check()
+                   quadratic_fit_check() && nonlinear_pair_check() && coefficient_reconstruction_check() &&
+                   guarded_coefficient_refinement_check()
                ? 0
                : 1;
 }

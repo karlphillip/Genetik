@@ -1,0 +1,13 @@
+{
+  "admitted_retries": 0,
+  "calls": 72,
+  "candidate_max_rss_kib": 14788,
+  "candidate_sha256": "46b202a65c319cc351b3a312c02b13e74e7b5906362761d1e57d53828704dfda",
+  "cases": 18,
+  "cpu_seconds": 16.159186,
+  "elapsed_seconds": 16.32942023081705,
+  "extra": false,
+  "matched": 36,
+  "reference_sha256": "17e5a6f18f25b6b1611392b62b866df2f7270ceda9373229fbbb46d96c194b59",
+  "retries": 4
+}

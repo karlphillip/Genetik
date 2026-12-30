@@ -1,0 +1,5 @@
+Preflight: pinned handoff and x86 fixture hashes checked. Archived offline attribution completed.
+Release: selector, protected-prefix and profiled-intercept contracts passed; multi-TU compile/link passed.
+Release parity: smoke 36/36; extra 128/128. Both suites passed independent result verification.
+Sanitizers: ASan/UBSan contracts exceeded supplied 120 s timeout; separate leak-disabled run passed at 262.14 s. Instrumented worker compiled, but the first profiled-retry child exceeded its 120 s timeout; second case not executed.
+No production source or default changed. No scheduled 768-case study was executed.

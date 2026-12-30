@@ -1,0 +1,29 @@
+{
+  "N_refusals": {
+    "insufficient_budget": 58,
+    "no_eligible_start": 30,
+    "tried": 213
+  },
+  "U_proofs_lost_to_S": [
+    140920016,
+    140920043
+  ],
+  "new_S_returns": {
+    "biased_product / continuous / disproved": 3,
+    "biased_product / grid / proved": 25,
+    "nonlinear_product / grid / proved": 7,
+    "sine_offset / continuous / disproved": 6,
+    "sine_offset / grid / proved": 13
+  },
+  "triple_sin": {
+    "cos_degree_1": 377,
+    "cos_degree_2": 108,
+    "exp_degree_1": 2,
+    "exp_degree_2": 136,
+    "sin_degree_1": 689,
+    "sin_degree_2": 928,
+    "targets": 96,
+    "targets_with_cubic_sine": 96,
+    "trials": 880
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "S_over_N_cpu": 1.0257326921316017,
+  "all_prefixes_preserved": true,
+  "all_training_and_score_bindings_valid": true,
+  "attempt_cap_violations": 0,
+  "cases": 256,
+  "counts": {
+    "N": {
+      "proof": 119,
+      "returned": 160,
+      "strict": 159
+    },
+    "S": {
+      "proof": 127,
+      "returned": 176,
+      "strict": 175
+    },
+    "U": {
+      "proof": 121,
+      "returned": 166,
+      "strict": 165
+    }
+  },
+  "genuine_nonzero_root_offset": {
+    "S_vs_N_strict": {
+      "exact_two_sided_mcnemar_p": 0.0001220703125,
+      "losses": 0,
+      "net": 14,
+      "ties": 114,
+      "wins": 14
+    },
+    "cases": 128,
+    "proofs": {
+      "N": 50,
+      "S": 58,
+      "U": 52
+    },
+    "strict": {
+      "N": 70,
+      "S": 84,
+      "U": 74
+    }
+  },
+  "independent_identity_and_witness_rechecks": {
+    "disproved": 169,
+    "proved": 460,
+    "refused": 395,
+    "unresolved": 0
+  },
+  "paired": {
+    "S_vs_N_proof": {
+      "exact_two_sided_mcnemar_p": 0.0078125,
+      "losses": 0,
+      "net": 8,
+      "ties": 248,
+      "wins": 8
+    },
+    "S_vs_N_returned": {
+      "exact_two_sided_mcnemar_p": 3.0517578125e-05,
+      "losses": 0,
+      "net": 16,
+      "ties": 240,
+      "wins": 16
+    },
+    "S_vs_N_strict": {
+      "exact_two_sided_mcnemar_p": 3.0517578125e-05,
+      "losses": 0,
+      "net": 16,
+      "ties": 240,
+      "wins": 16
+    },
+    "S_vs_U_proof": {
+      "exact_two_sided_mcnemar_p": 0.03125,
+      "losses": 0,
+      "net": 6,
+      "ties": 250,
+      "wins": 6
+    },
+    "S_vs_U_returned": {
+      "exact_two_sided_mcnemar_p": 0.001953125,
+      "losses": 0,
+      "net": 10,
+      "ties": 246,
+      "wins": 10
+    },
+    "S_vs_U_strict": {
+      "exact_two_sided_mcnemar_p": 0.001953125,
+      "losses": 0,
+      "net": 10,
+      "ties": 246,
+      "wins": 10
+    }
+  },
+  "retry_counts": {
+    "S": 65,
+    "U": 65
+  },
+  "run_calls": 768,
+  "schedule_sha256": "a12465744f9075d2e33ef9e0eadcc4add0ae1b8f9b3d468bcc343e8ce5fa2b4d",
+  "score_rows": 1024,
+  "scored_decisions_unchanged_from_pre_root_offset_metadata_pass": true,
+  "worker_process_cpu_seconds": {
+    "N": 56.78920000000013,
+    "S": 58.25053900000008,
+    "U": 58.27536399999979
+  },
+  "zero_root_offset": {
+    "cases": 128,
+    "proofs": {
+      "N": 69,
+      "S": 69,
+      "U": 69
+    },
+    "strict": {
+      "N": 89,
+      "S": 91,
+      "U": 91
+    }
+  }
+}

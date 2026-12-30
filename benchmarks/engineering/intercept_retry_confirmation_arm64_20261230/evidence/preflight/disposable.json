@@ -1,0 +1,128 @@
+[
+  {
+    "case": 72000,
+    "draw": 95,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 72001,
+    "draw": 644,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 72002,
+    "draw": 783,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 72003,
+    "draw": 380,
+    "family": "biased_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 72004,
+    "draw": 668,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 72005,
+    "draw": 396,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 72006,
+    "draw": 104,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 72007,
+    "draw": 705,
+    "family": "solo",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 72008,
+    "draw": 165,
+    "family": "trig_times",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 72009,
+    "draw": 614,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 72010,
+    "draw": 238,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 72011,
+    "draw": 588,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 72012,
+    "draw": 549,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 72013,
+    "draw": 118,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 72014,
+    "draw": 365,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 72015,
+    "draw": 520,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 72016,
+    "draw": 694,
+    "family": "solo",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 72017,
+    "draw": 224,
+    "family": "trig_times",
+    "grid": true,
+    "order": "USN"
+  }
+]

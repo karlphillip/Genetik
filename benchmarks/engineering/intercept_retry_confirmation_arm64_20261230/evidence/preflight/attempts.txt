@@ -1,0 +1,4 @@
+Engineering setup notes (no scheduled confirmation fit was consumed):
+1. A preparation invocation from the origin/main worktree initially used a path absent from that checkout and stopped before compiling. The pinned handoff directory was copied unchanged into the results worktree.
+2. The first archival attribution replay attempt supplied an already-existing output directory to a script that requires a new directory. It failed before modifying retained evidence. A fresh output directory completed the replay.
+These are setup-only failures and are not benchmark calls.

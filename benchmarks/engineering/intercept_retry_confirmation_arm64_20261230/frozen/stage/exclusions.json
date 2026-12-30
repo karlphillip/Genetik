@@ -1,0 +1,26 @@
+[
+  {
+    "case": 140900004,
+    "reason": "prior"
+  },
+  {
+    "case": 140930053,
+    "reason": "within"
+  },
+  {
+    "case": 140960007,
+    "reason": "within"
+  },
+  {
+    "case": 140960017,
+    "reason": "prior"
+  },
+  {
+    "case": 140960020,
+    "reason": "prior"
+  },
+  {
+    "case": 140960027,
+    "reason": "within"
+  }
+]

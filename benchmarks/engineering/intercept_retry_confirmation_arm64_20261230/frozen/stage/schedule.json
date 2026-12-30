@@ -1,0 +1,5378 @@
+[
+  {
+    "case": 140950054,
+    "draw": 20,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140970055,
+    "draw": 520,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140920059,
+    "draw": 279,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140900048,
+    "draw": 570,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140900036,
+    "draw": 543,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140915007,
+    "draw": 108,
+    "family": "biased_product",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140930034,
+    "draw": 213,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140935010,
+    "draw": 513,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140960052,
+    "draw": 735,
+    "family": "solo",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140920001,
+    "draw": 661,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140960061,
+    "draw": 319,
+    "family": "solo",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140940026,
+    "draw": 389,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140965006,
+    "draw": 835,
+    "family": "solo",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140920052,
+    "draw": 612,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140950037,
+    "draw": 282,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140920018,
+    "draw": 304,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140940009,
+    "draw": 599,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140970045,
+    "draw": 340,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140950009,
+    "draw": 628,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140940018,
+    "draw": 315,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140900024,
+    "draw": 476,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140960012,
+    "draw": 42,
+    "family": "solo",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140910048,
+    "draw": 364,
+    "family": "biased_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140950060,
+    "draw": 315,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140960010,
+    "draw": 709,
+    "family": "solo",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140910034,
+    "draw": 338,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140945010,
+    "draw": 441,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140950068,
+    "draw": 625,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140970020,
+    "draw": 150,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140955016,
+    "draw": 711,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140975006,
+    "draw": 433,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140900027,
+    "draw": 403,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140950024,
+    "draw": 582,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140920043,
+    "draw": 373,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140910008,
+    "draw": 628,
+    "family": "biased_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140960060,
+    "draw": 564,
+    "family": "solo",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140900041,
+    "draw": 264,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140930026,
+    "draw": 181,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140900067,
+    "draw": 246,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140925014,
+    "draw": 430,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140960009,
+    "draw": 738,
+    "family": "solo",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140920028,
+    "draw": 561,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140930035,
+    "draw": 650,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140910069,
+    "draw": 176,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140950039,
+    "draw": 154,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140975008,
+    "draw": 622,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140910047,
+    "draw": 647,
+    "family": "biased_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140900026,
+    "draw": 273,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140955007,
+    "draw": 62,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140920025,
+    "draw": 163,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140920027,
+    "draw": 439,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140970068,
+    "draw": 439,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140930043,
+    "draw": 633,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140965010,
+    "draw": 578,
+    "family": "solo",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140965014,
+    "draw": 161,
+    "family": "solo",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140920008,
+    "draw": 830,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140960016,
+    "draw": 122,
+    "family": "solo",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140955022,
+    "draw": 716,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140970047,
+    "draw": 134,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140950056,
+    "draw": 347,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140940062,
+    "draw": 740,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140970051,
+    "draw": 182,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140960001,
+    "draw": 559,
+    "family": "solo",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140970002,
+    "draw": 370,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140970021,
+    "draw": 506,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140960014,
+    "draw": 288,
+    "family": "solo",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140935022,
+    "draw": 54,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140940024,
+    "draw": 471,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140900033,
+    "draw": 669,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140950058,
+    "draw": 144,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140950014,
+    "draw": 783,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140920026,
+    "draw": 530,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140910039,
+    "draw": 468,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140975011,
+    "draw": 670,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140930067,
+    "draw": 337,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140900020,
+    "draw": 126,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140970030,
+    "draw": 305,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140930040,
+    "draw": 583,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140970013,
+    "draw": 53,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140930042,
+    "draw": 388,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140960024,
+    "draw": 823,
+    "family": "solo",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140935017,
+    "draw": 169,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140960054,
+    "draw": 146,
+    "family": "solo",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140945014,
+    "draw": 633,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140905011,
+    "draw": 315,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140905002,
+    "draw": 509,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140905021,
+    "draw": 383,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140910007,
+    "draw": 267,
+    "family": "biased_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140950011,
+    "draw": 817,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140920030,
+    "draw": 788,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140940037,
+    "draw": 119,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140910066,
+    "draw": 700,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140950021,
+    "draw": 493,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140930014,
+    "draw": 797,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140900013,
+    "draw": 262,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140920013,
+    "draw": 228,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140935013,
+    "draw": 719,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140975014,
+    "draw": 249,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140920017,
+    "draw": 246,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140905006,
+    "draw": 428,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140945012,
+    "draw": 367,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140940046,
+    "draw": 499,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140920041,
+    "draw": 530,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140950022,
+    "draw": 258,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140960008,
+    "draw": 4,
+    "family": "solo",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140930041,
+    "draw": 139,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140950005,
+    "draw": 266,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140960025,
+    "draw": 15,
+    "family": "solo",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140935023,
+    "draw": 580,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140920029,
+    "draw": 449,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140910013,
+    "draw": 206,
+    "family": "biased_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140925002,
+    "draw": 483,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140900066,
+    "draw": 770,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140905013,
+    "draw": 813,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140950055,
+    "draw": 368,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140955004,
+    "draw": 827,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140945021,
+    "draw": 17,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140960029,
+    "draw": 169,
+    "family": "solo",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140930006,
+    "draw": 298,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140940058,
+    "draw": 515,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140940006,
+    "draw": 347,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140970000,
+    "draw": 264,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140975013,
+    "draw": 688,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140935007,
+    "draw": 601,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140945000,
+    "draw": 11,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140965019,
+    "draw": 252,
+    "family": "solo",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140930032,
+    "draw": 455,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140935002,
+    "draw": 367,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140900016,
+    "draw": 84,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140950069,
+    "draw": 209,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140910037,
+    "draw": 821,
+    "family": "biased_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140910052,
+    "draw": 321,
+    "family": "biased_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140940002,
+    "draw": 13,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140950016,
+    "draw": 792,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140915001,
+    "draw": 746,
+    "family": "biased_product",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140950041,
+    "draw": 588,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140970056,
+    "draw": 556,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140970069,
+    "draw": 681,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140930057,
+    "draw": 288,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140910027,
+    "draw": 484,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140935015,
+    "draw": 317,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140900002,
+    "draw": 412,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140965013,
+    "draw": 16,
+    "family": "solo",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140900069,
+    "draw": 382,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140960073,
+    "draw": 613,
+    "family": "solo",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140930051,
+    "draw": 534,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140970024,
+    "draw": 716,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140930064,
+    "draw": 15,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140945001,
+    "draw": 730,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140960004,
+    "draw": 40,
+    "family": "solo",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140920012,
+    "draw": 465,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140910049,
+    "draw": 586,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140975012,
+    "draw": 638,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140970053,
+    "draw": 573,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140930054,
+    "draw": 129,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140930002,
+    "draw": 550,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140940070,
+    "draw": 158,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140910011,
+    "draw": 717,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140970063,
+    "draw": 115,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140920068,
+    "draw": 127,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140910050,
+    "draw": 756,
+    "family": "biased_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140970033,
+    "draw": 757,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140940031,
+    "draw": 707,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140945011,
+    "draw": 58,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140925022,
+    "draw": 80,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140960043,
+    "draw": 131,
+    "family": "solo",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140975009,
+    "draw": 431,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140900052,
+    "draw": 295,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140920003,
+    "draw": 345,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140940059,
+    "draw": 550,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140930036,
+    "draw": 801,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140930023,
+    "draw": 345,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140970015,
+    "draw": 439,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140960074,
+    "draw": 273,
+    "family": "solo",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140915005,
+    "draw": 566,
+    "family": "biased_product",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140900042,
+    "draw": 563,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140960005,
+    "draw": 752,
+    "family": "solo",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140970046,
+    "draw": 558,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140975000,
+    "draw": 796,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140900057,
+    "draw": 562,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140915013,
+    "draw": 244,
+    "family": "biased_product",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140910020,
+    "draw": 634,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140900043,
+    "draw": 296,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140920014,
+    "draw": 368,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140940036,
+    "draw": 805,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140910023,
+    "draw": 641,
+    "family": "biased_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140900058,
+    "draw": 584,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140960036,
+    "draw": 333,
+    "family": "solo",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140970064,
+    "draw": 442,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140910071,
+    "draw": 714,
+    "family": "biased_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140915022,
+    "draw": 437,
+    "family": "biased_product",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140925023,
+    "draw": 726,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140910029,
+    "draw": 605,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140900059,
+    "draw": 599,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140910058,
+    "draw": 334,
+    "family": "biased_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140940032,
+    "draw": 36,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140910001,
+    "draw": 749,
+    "family": "biased_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140920031,
+    "draw": 750,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140910070,
+    "draw": 694,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140945006,
+    "draw": 161,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140910012,
+    "draw": 14,
+    "family": "biased_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140955021,
+    "draw": 413,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140970006,
+    "draw": 426,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140920034,
+    "draw": 179,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140970008,
+    "draw": 310,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140925018,
+    "draw": 3,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140930018,
+    "draw": 389,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140930028,
+    "draw": 203,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140900047,
+    "draw": 464,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140910002,
+    "draw": 392,
+    "family": "biased_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140975016,
+    "draw": 128,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140935005,
+    "draw": 485,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140950047,
+    "draw": 267,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140940043,
+    "draw": 689,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140930072,
+    "draw": 665,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140940050,
+    "draw": 781,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140945015,
+    "draw": 452,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140960023,
+    "draw": 409,
+    "family": "solo",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140960047,
+    "draw": 750,
+    "family": "solo",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140950050,
+    "draw": 386,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140900008,
+    "draw": 269,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140945016,
+    "draw": 647,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140940061,
+    "draw": 310,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140910028,
+    "draw": 658,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140930069,
+    "draw": 493,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140945023,
+    "draw": 310,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140940039,
+    "draw": 301,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140925020,
+    "draw": 34,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140950034,
+    "draw": 404,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140975005,
+    "draw": 449,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140950000,
+    "draw": 230,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140910031,
+    "draw": 500,
+    "family": "biased_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140950044,
+    "draw": 786,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140930058,
+    "draw": 114,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140930022,
+    "draw": 788,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140900009,
+    "draw": 532,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140940069,
+    "draw": 555,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140960048,
+    "draw": 163,
+    "family": "solo",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140970044,
+    "draw": 817,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140930046,
+    "draw": 108,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140970054,
+    "draw": 80,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140950013,
+    "draw": 150,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140960000,
+    "draw": 207,
+    "family": "solo",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140930033,
+    "draw": 218,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140900006,
+    "draw": 804,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140960046,
+    "draw": 715,
+    "family": "solo",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140910065,
+    "draw": 284,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140920045,
+    "draw": 461,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140900040,
+    "draw": 606,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140910025,
+    "draw": 635,
+    "family": "biased_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140950049,
+    "draw": 52,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140910064,
+    "draw": 296,
+    "family": "biased_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140970004,
+    "draw": 80,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140930009,
+    "draw": 838,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140910057,
+    "draw": 294,
+    "family": "biased_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140975021,
+    "draw": 585,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140965016,
+    "draw": 582,
+    "family": "solo",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140900070,
+    "draw": 536,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140915004,
+    "draw": 825,
+    "family": "biased_product",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140905010,
+    "draw": 752,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140950032,
+    "draw": 365,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140900060,
+    "draw": 412,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140915011,
+    "draw": 455,
+    "family": "biased_product",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140960057,
+    "draw": 515,
+    "family": "solo",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140960038,
+    "draw": 626,
+    "family": "solo",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140940029,
+    "draw": 219,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140935014,
+    "draw": 489,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140970017,
+    "draw": 818,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140940017,
+    "draw": 8,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140960066,
+    "draw": 740,
+    "family": "solo",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140925001,
+    "draw": 39,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140975017,
+    "draw": 598,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140910010,
+    "draw": 194,
+    "family": "biased_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140940028,
+    "draw": 388,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140905019,
+    "draw": 121,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140930066,
+    "draw": 363,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140960011,
+    "draw": 121,
+    "family": "solo",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140930019,
+    "draw": 714,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140910033,
+    "draw": 740,
+    "family": "biased_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140935011,
+    "draw": 516,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140940064,
+    "draw": 324,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140935001,
+    "draw": 446,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140900034,
+    "draw": 145,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140935009,
+    "draw": 435,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140970048,
+    "draw": 388,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140940042,
+    "draw": 187,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140930008,
+    "draw": 496,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140900056,
+    "draw": 566,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140975003,
+    "draw": 174,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140950012,
+    "draw": 662,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140920044,
+    "draw": 2,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140915019,
+    "draw": 674,
+    "family": "biased_product",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140920040,
+    "draw": 389,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140905001,
+    "draw": 168,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140965000,
+    "draw": 727,
+    "family": "solo",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140930007,
+    "draw": 422,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140955010,
+    "draw": 404,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140900037,
+    "draw": 669,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140915000,
+    "draw": 692,
+    "family": "biased_product",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140975020,
+    "draw": 664,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140920035,
+    "draw": 266,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140960056,
+    "draw": 118,
+    "family": "solo",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140925009,
+    "draw": 836,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140960041,
+    "draw": 151,
+    "family": "solo",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140900003,
+    "draw": 82,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140920021,
+    "draw": 492,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140910045,
+    "draw": 118,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140960031,
+    "draw": 225,
+    "family": "solo",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140940023,
+    "draw": 280,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140925019,
+    "draw": 504,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140955003,
+    "draw": 336,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140940021,
+    "draw": 43,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140950035,
+    "draw": 447,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140940051,
+    "draw": 802,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140960002,
+    "draw": 307,
+    "family": "solo",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140905007,
+    "draw": 602,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140930055,
+    "draw": 543,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140950001,
+    "draw": 623,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140970018,
+    "draw": 633,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140955006,
+    "draw": 470,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140925016,
+    "draw": 137,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140910024,
+    "draw": 692,
+    "family": "biased_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140960006,
+    "draw": 373,
+    "family": "solo",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140915008,
+    "draw": 675,
+    "family": "biased_product",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140960013,
+    "draw": 807,
+    "family": "solo",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140955008,
+    "draw": 503,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140915016,
+    "draw": 616,
+    "family": "biased_product",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140915015,
+    "draw": 64,
+    "family": "biased_product",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140965007,
+    "draw": 507,
+    "family": "solo",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140940025,
+    "draw": 519,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140960021,
+    "draw": 21,
+    "family": "solo",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140950002,
+    "draw": 687,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140920006,
+    "draw": 626,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140900001,
+    "draw": 532,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140950019,
+    "draw": 40,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140960068,
+    "draw": 622,
+    "family": "solo",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140915012,
+    "draw": 222,
+    "family": "biased_product",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140915009,
+    "draw": 706,
+    "family": "biased_product",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140950036,
+    "draw": 8,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140965020,
+    "draw": 787,
+    "family": "solo",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140940041,
+    "draw": 223,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140970016,
+    "draw": 525,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140950008,
+    "draw": 587,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140960070,
+    "draw": 742,
+    "family": "solo",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140900051,
+    "draw": 48,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140900017,
+    "draw": 234,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140975019,
+    "draw": 666,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140975015,
+    "draw": 295,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140940071,
+    "draw": 63,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140920049,
+    "draw": 70,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140930003,
+    "draw": 757,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140945020,
+    "draw": 277,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140910041,
+    "draw": 308,
+    "family": "biased_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140910055,
+    "draw": 495,
+    "family": "biased_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140910059,
+    "draw": 357,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140970043,
+    "draw": 491,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140960051,
+    "draw": 181,
+    "family": "solo",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140920056,
+    "draw": 660,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140950062,
+    "draw": 596,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140920067,
+    "draw": 13,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140940012,
+    "draw": 332,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140970031,
+    "draw": 590,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140950020,
+    "draw": 253,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140950015,
+    "draw": 157,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140970009,
+    "draw": 187,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140930016,
+    "draw": 84,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140900054,
+    "draw": 14,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140960065,
+    "draw": 372,
+    "family": "solo",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140900032,
+    "draw": 752,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140960064,
+    "draw": 806,
+    "family": "solo",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140925004,
+    "draw": 776,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140945017,
+    "draw": 589,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140970050,
+    "draw": 659,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140905004,
+    "draw": 517,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140910019,
+    "draw": 438,
+    "family": "biased_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140930063,
+    "draw": 750,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140970025,
+    "draw": 397,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140900039,
+    "draw": 798,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140900062,
+    "draw": 398,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140920010,
+    "draw": 62,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140940022,
+    "draw": 333,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140960034,
+    "draw": 670,
+    "family": "solo",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140920039,
+    "draw": 153,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140930044,
+    "draw": 31,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140940003,
+    "draw": 261,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140970029,
+    "draw": 172,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140940035,
+    "draw": 556,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140970049,
+    "draw": 394,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140940045,
+    "draw": 469,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140970038,
+    "draw": 230,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140960026,
+    "draw": 813,
+    "family": "solo",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140950067,
+    "draw": 313,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140910044,
+    "draw": 374,
+    "family": "biased_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140965018,
+    "draw": 361,
+    "family": "solo",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140960019,
+    "draw": 478,
+    "family": "solo",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140960032,
+    "draw": 802,
+    "family": "solo",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140920032,
+    "draw": 733,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140900005,
+    "draw": 672,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140920024,
+    "draw": 655,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140970019,
+    "draw": 94,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140925012,
+    "draw": 177,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140950065,
+    "draw": 135,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140940056,
+    "draw": 659,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140970028,
+    "draw": 761,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140910009,
+    "draw": 751,
+    "family": "biased_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140900011,
+    "draw": 122,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140930047,
+    "draw": 266,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140940054,
+    "draw": 641,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140900050,
+    "draw": 318,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140910061,
+    "draw": 836,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140970058,
+    "draw": 491,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140925003,
+    "draw": 139,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140940014,
+    "draw": 241,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140940040,
+    "draw": 377,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140930050,
+    "draw": 89,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140950057,
+    "draw": 809,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140950017,
+    "draw": 785,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140900031,
+    "draw": 440,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140920011,
+    "draw": 103,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140960018,
+    "draw": 397,
+    "family": "solo",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140910026,
+    "draw": 603,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140970066,
+    "draw": 43,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140960055,
+    "draw": 353,
+    "family": "solo",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140965017,
+    "draw": 562,
+    "family": "solo",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140930062,
+    "draw": 605,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140940016,
+    "draw": 103,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140930015,
+    "draw": 417,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140940048,
+    "draw": 504,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140950040,
+    "draw": 532,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140960035,
+    "draw": 694,
+    "family": "solo",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140900012,
+    "draw": 545,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140900071,
+    "draw": 749,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140900044,
+    "draw": 353,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140960071,
+    "draw": 617,
+    "family": "solo",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140935020,
+    "draw": 456,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140950030,
+    "draw": 212,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140915023,
+    "draw": 607,
+    "family": "biased_product",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140970003,
+    "draw": 405,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140950029,
+    "draw": 450,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140950010,
+    "draw": 120,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140950061,
+    "draw": 247,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140900030,
+    "draw": 49,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140900061,
+    "draw": 242,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140955023,
+    "draw": 597,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140920050,
+    "draw": 829,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140905009,
+    "draw": 320,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140960069,
+    "draw": 233,
+    "family": "solo",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140930011,
+    "draw": 46,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140970061,
+    "draw": 719,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140975004,
+    "draw": 117,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140960015,
+    "draw": 325,
+    "family": "solo",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140950052,
+    "draw": 211,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140940053,
+    "draw": 247,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140970060,
+    "draw": 21,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140930020,
+    "draw": 769,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140970035,
+    "draw": 556,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140965008,
+    "draw": 478,
+    "family": "solo",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140910056,
+    "draw": 298,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140975018,
+    "draw": 139,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140960030,
+    "draw": 46,
+    "family": "solo",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140965021,
+    "draw": 650,
+    "family": "solo",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140930037,
+    "draw": 46,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140940044,
+    "draw": 544,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140970005,
+    "draw": 269,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140975023,
+    "draw": 269,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140935006,
+    "draw": 33,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140920036,
+    "draw": 506,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140910036,
+    "draw": 583,
+    "family": "biased_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140915014,
+    "draw": 484,
+    "family": "biased_product",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140940007,
+    "draw": 190,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140945002,
+    "draw": 165,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140950033,
+    "draw": 787,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140970041,
+    "draw": 5,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140920057,
+    "draw": 246,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140925008,
+    "draw": 240,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140940049,
+    "draw": 278,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140940030,
+    "draw": 202,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140940063,
+    "draw": 159,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140950004,
+    "draw": 141,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140960050,
+    "draw": 399,
+    "family": "solo",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140915017,
+    "draw": 91,
+    "family": "biased_product",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140965015,
+    "draw": 211,
+    "family": "solo",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140945013,
+    "draw": 565,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140945018,
+    "draw": 53,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140925006,
+    "draw": 805,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140915003,
+    "draw": 443,
+    "family": "biased_product",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140940065,
+    "draw": 335,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140940027,
+    "draw": 563,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140970036,
+    "draw": 404,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140955017,
+    "draw": 478,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140940060,
+    "draw": 371,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140910017,
+    "draw": 715,
+    "family": "biased_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140920002,
+    "draw": 289,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140910016,
+    "draw": 150,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140940015,
+    "draw": 258,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140970052,
+    "draw": 669,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140920020,
+    "draw": 567,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140935021,
+    "draw": 122,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140920015,
+    "draw": 298,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140950048,
+    "draw": 605,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140935012,
+    "draw": 832,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140920071,
+    "draw": 489,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140935008,
+    "draw": 252,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140940068,
+    "draw": 3,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140945022,
+    "draw": 237,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140940052,
+    "draw": 292,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140930060,
+    "draw": 778,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140970040,
+    "draw": 801,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140900028,
+    "draw": 366,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140930029,
+    "draw": 310,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140970062,
+    "draw": 438,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140935004,
+    "draw": 133,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140900049,
+    "draw": 114,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140910032,
+    "draw": 265,
+    "family": "biased_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140920033,
+    "draw": 528,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140960058,
+    "draw": 463,
+    "family": "solo",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140965002,
+    "draw": 104,
+    "family": "solo",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140970012,
+    "draw": 581,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140950028,
+    "draw": 458,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140910015,
+    "draw": 359,
+    "family": "biased_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140910063,
+    "draw": 699,
+    "family": "biased_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140935019,
+    "draw": 188,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140950045,
+    "draw": 194,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140975007,
+    "draw": 519,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140955011,
+    "draw": 684,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140920060,
+    "draw": 335,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140965023,
+    "draw": 816,
+    "family": "solo",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140965001,
+    "draw": 824,
+    "family": "solo",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140930052,
+    "draw": 586,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140915002,
+    "draw": 95,
+    "family": "biased_product",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140900046,
+    "draw": 658,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140955012,
+    "draw": 807,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140900010,
+    "draw": 793,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140950006,
+    "draw": 815,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140950051,
+    "draw": 75,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140920004,
+    "draw": 545,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140970057,
+    "draw": 229,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140935000,
+    "draw": 47,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140930013,
+    "draw": 122,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140900065,
+    "draw": 650,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140925011,
+    "draw": 507,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140945005,
+    "draw": 313,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140930005,
+    "draw": 605,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140970039,
+    "draw": 64,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140975022,
+    "draw": 585,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140945009,
+    "draw": 535,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140920038,
+    "draw": 99,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140910067,
+    "draw": 599,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140900029,
+    "draw": 825,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140910022,
+    "draw": 467,
+    "family": "biased_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140900064,
+    "draw": 286,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140930025,
+    "draw": 352,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140910014,
+    "draw": 219,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140910060,
+    "draw": 687,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140960042,
+    "draw": 113,
+    "family": "solo",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140960033,
+    "draw": 724,
+    "family": "solo",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140910068,
+    "draw": 20,
+    "family": "biased_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140900035,
+    "draw": 300,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140950063,
+    "draw": 211,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140920051,
+    "draw": 556,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140970010,
+    "draw": 40,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140920022,
+    "draw": 405,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140920009,
+    "draw": 717,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140955013,
+    "draw": 255,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140910046,
+    "draw": 695,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140900019,
+    "draw": 81,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140965003,
+    "draw": 368,
+    "family": "solo",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140925010,
+    "draw": 670,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140950007,
+    "draw": 585,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140940038,
+    "draw": 773,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140930061,
+    "draw": 760,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140910003,
+    "draw": 747,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140940055,
+    "draw": 245,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140905023,
+    "draw": 216,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140910053,
+    "draw": 526,
+    "family": "biased_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140970067,
+    "draw": 540,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140970065,
+    "draw": 95,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140920063,
+    "draw": 807,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140900045,
+    "draw": 193,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140935018,
+    "draw": 559,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140950070,
+    "draw": 258,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140965005,
+    "draw": 812,
+    "family": "solo",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140960059,
+    "draw": 807,
+    "family": "solo",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140950003,
+    "draw": 304,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140950026,
+    "draw": 30,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140930001,
+    "draw": 694,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140930065,
+    "draw": 158,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140940047,
+    "draw": 277,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140960028,
+    "draw": 566,
+    "family": "solo",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140920037,
+    "draw": 452,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140910021,
+    "draw": 459,
+    "family": "biased_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140965004,
+    "draw": 794,
+    "family": "solo",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140950025,
+    "draw": 698,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140940000,
+    "draw": 652,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140910040,
+    "draw": 662,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140900000,
+    "draw": 123,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140970059,
+    "draw": 658,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140955002,
+    "draw": 714,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140910043,
+    "draw": 504,
+    "family": "biased_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140900007,
+    "draw": 263,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140920048,
+    "draw": 618,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140940008,
+    "draw": 478,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140920054,
+    "draw": 88,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140905016,
+    "draw": 609,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140970001,
+    "draw": 807,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140910000,
+    "draw": 19,
+    "family": "biased_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140930027,
+    "draw": 343,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140930059,
+    "draw": 584,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140905014,
+    "draw": 198,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140940034,
+    "draw": 343,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140920061,
+    "draw": 762,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140920058,
+    "draw": 445,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140930038,
+    "draw": 471,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140930000,
+    "draw": 617,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140970042,
+    "draw": 723,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140925007,
+    "draw": 742,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140970022,
+    "draw": 365,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140945003,
+    "draw": 607,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140955019,
+    "draw": 709,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140930004,
+    "draw": 188,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140905015,
+    "draw": 442,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140970027,
+    "draw": 684,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140920069,
+    "draw": 246,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140970070,
+    "draw": 544,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140910062,
+    "draw": 332,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140915020,
+    "draw": 11,
+    "family": "biased_product",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140920055,
+    "draw": 789,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140930039,
+    "draw": 49,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140905005,
+    "draw": 624,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140960072,
+    "draw": 569,
+    "family": "solo",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140920005,
+    "draw": 194,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140920042,
+    "draw": 626,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140920066,
+    "draw": 431,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140970071,
+    "draw": 726,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140955001,
+    "draw": 455,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140930056,
+    "draw": 144,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140900063,
+    "draw": 378,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140940011,
+    "draw": 451,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140950043,
+    "draw": 766,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140970034,
+    "draw": 584,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140930049,
+    "draw": 706,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140900038,
+    "draw": 510,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140910005,
+    "draw": 277,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140970023,
+    "draw": 366,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140975001,
+    "draw": 826,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140910038,
+    "draw": 11,
+    "family": "biased_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140920062,
+    "draw": 408,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140960044,
+    "draw": 4,
+    "family": "solo",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140965009,
+    "draw": 485,
+    "family": "solo",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140930021,
+    "draw": 247,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140950071,
+    "draw": 638,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140900023,
+    "draw": 208,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140920053,
+    "draw": 692,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140970011,
+    "draw": 423,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140930010,
+    "draw": 612,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140950059,
+    "draw": 732,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140905012,
+    "draw": 744,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140945004,
+    "draw": 537,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140920065,
+    "draw": 395,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140910018,
+    "draw": 73,
+    "family": "biased_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140905022,
+    "draw": 507,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140900022,
+    "draw": 802,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140960045,
+    "draw": 282,
+    "family": "solo",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140945007,
+    "draw": 467,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140925017,
+    "draw": 185,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140920023,
+    "draw": 666,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140940057,
+    "draw": 755,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140940033,
+    "draw": 507,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140920007,
+    "draw": 526,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140960053,
+    "draw": 344,
+    "family": "solo",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140950046,
+    "draw": 221,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140905008,
+    "draw": 60,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140955009,
+    "draw": 212,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140900068,
+    "draw": 197,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140925005,
+    "draw": 191,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140910030,
+    "draw": 75,
+    "family": "biased_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140900014,
+    "draw": 267,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140960063,
+    "draw": 116,
+    "family": "solo",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140930024,
+    "draw": 89,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140900025,
+    "draw": 467,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140900072,
+    "draw": 691,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140920000,
+    "draw": 703,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140910051,
+    "draw": 248,
+    "family": "biased_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140930068,
+    "draw": 766,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140910042,
+    "draw": 49,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140970037,
+    "draw": 709,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140905018,
+    "draw": 771,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140925000,
+    "draw": 33,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140905000,
+    "draw": 189,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140910006,
+    "draw": 683,
+    "family": "biased_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140925021,
+    "draw": 770,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140920016,
+    "draw": 451,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140920070,
+    "draw": 457,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140900021,
+    "draw": 369,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140960037,
+    "draw": 532,
+    "family": "solo",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140930045,
+    "draw": 734,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140920019,
+    "draw": 561,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140910004,
+    "draw": 833,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140930070,
+    "draw": 186,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140915018,
+    "draw": 610,
+    "family": "biased_product",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140950042,
+    "draw": 612,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140920047,
+    "draw": 496,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140940001,
+    "draw": 462,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140940020,
+    "draw": 175,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140945008,
+    "draw": 645,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140955018,
+    "draw": 309,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140935003,
+    "draw": 327,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140960040,
+    "draw": 165,
+    "family": "solo",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140905020,
+    "draw": 634,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140930012,
+    "draw": 289,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140960067,
+    "draw": 335,
+    "family": "solo",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140930017,
+    "draw": 523,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140950064,
+    "draw": 380,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140960039,
+    "draw": 406,
+    "family": "solo",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140970026,
+    "draw": 92,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140915006,
+    "draw": 108,
+    "family": "biased_product",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140960022,
+    "draw": 67,
+    "family": "solo",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140915010,
+    "draw": 457,
+    "family": "biased_product",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140950066,
+    "draw": 319,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140975010,
+    "draw": 309,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140925013,
+    "draw": 471,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140950018,
+    "draw": 139,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140940005,
+    "draw": 435,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140930048,
+    "draw": 789,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140940019,
+    "draw": 507,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140940004,
+    "draw": 659,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140955005,
+    "draw": 138,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140920064,
+    "draw": 7,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140920046,
+    "draw": 164,
+    "family": "sine_offset",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140900055,
+    "draw": 261,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140960062,
+    "draw": 426,
+    "family": "solo",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140970014,
+    "draw": 423,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140940066,
+    "draw": 15,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140910054,
+    "draw": 705,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140960049,
+    "draw": 723,
+    "family": "solo",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140945019,
+    "draw": 391,
+    "family": "sine_cosine_product",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140960003,
+    "draw": 789,
+    "family": "solo",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140935016,
+    "draw": 657,
+    "family": "mixed_argument",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140915021,
+    "draw": 373,
+    "family": "biased_product",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140950027,
+    "draw": 44,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140965011,
+    "draw": 823,
+    "family": "solo",
+    "grid": false,
+    "order": "SNU"
+  },
+  {
+    "case": 140950038,
+    "draw": 422,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140955020,
+    "draw": 78,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140940067,
+    "draw": 18,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140955015,
+    "draw": 819,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140905017,
+    "draw": 80,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140900053,
+    "draw": 783,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140975002,
+    "draw": 678,
+    "family": "triple_sin",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140940010,
+    "draw": 88,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140965012,
+    "draw": 771,
+    "family": "solo",
+    "grid": false,
+    "order": "USN"
+  },
+  {
+    "case": 140900018,
+    "draw": 206,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140955014,
+    "draw": 685,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "NUS"
+  },
+  {
+    "case": 140930031,
+    "draw": 566,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140905003,
+    "draw": 556,
+    "family": "nonlinear_product",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140970007,
+    "draw": 175,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140970032,
+    "draw": 225,
+    "family": "triple_sin",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140965022,
+    "draw": 574,
+    "family": "solo",
+    "grid": false,
+    "order": "NSU"
+  },
+  {
+    "case": 140900015,
+    "draw": 725,
+    "family": "nonlinear_product",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140950023,
+    "draw": 184,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140930030,
+    "draw": 226,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "SUN"
+  },
+  {
+    "case": 140925015,
+    "draw": 332,
+    "family": "sine_offset",
+    "grid": false,
+    "order": "UNS"
+  },
+  {
+    "case": 140960075,
+    "draw": 429,
+    "family": "solo",
+    "grid": true,
+    "order": "USN"
+  },
+  {
+    "case": 140910035,
+    "draw": 324,
+    "family": "biased_product",
+    "grid": true,
+    "order": "NSU"
+  },
+  {
+    "case": 140930071,
+    "draw": 238,
+    "family": "mixed_argument",
+    "grid": true,
+    "order": "NUS"
+  },
+  {
+    "case": 140950053,
+    "draw": 188,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "SNU"
+  },
+  {
+    "case": 140955000,
+    "draw": 493,
+    "family": "cos_contrast",
+    "grid": false,
+    "order": "SUN"
+  },
+  {
+    "case": 140940013,
+    "draw": 412,
+    "family": "sine_cosine_product",
+    "grid": true,
+    "order": "UNS"
+  },
+  {
+    "case": 140950031,
+    "draw": 52,
+    "family": "cos_contrast",
+    "grid": true,
+    "order": "USN"
+  }
+]

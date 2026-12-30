@@ -1,0 +1,11 @@
+Pinned ARM64 preflight results:
+- Schedule generated: SHA-256 e834481c3bcc1948ee3fa23d270b36898471dc5770c8252d1c23e461c1074a62; 768 cases; six deterministic exclusions; 1,025 prior training hashes.
+- Frozen decision tests: 10/10 passed.
+- Release selector tests: passed.
+- Release worker protected-prefix and profiled-intercept contracts: passed.
+- Exact target binary64 control: 667/667 rows bitwise equal.
+- Deliberately wrong sin(x0*x1) -> x0*x1 negative control: 28 partially equal rows, nonzero MSE, interval-disproved.
+- ASan/UBSan contract run: passed (protected-prefix and profiled-intercept groups).
+- Disposable schedule: 18 cases, 54/54 worker calls, 72/72 independent policy score rows; no invalid rows; four retry routes per hybrid.
+- Retrospective 241-case replay, refusal attribution and 256-case verification: byte-identical to their archived records; see evidence/retrospective/qualification.txt.
+- No scheduled confirmation fitting had run at freeze.

@@ -1,0 +1,29 @@
+outcome criteria subject to separate work verification {'U': {'primary': False, 'net': [41, 24], 'p': [9.094947017729282e-13, 1.1920928955078125e-07], 'holm_within_policy': [1.8189894035458565e-12, 1.1920928955078125e-07], 'lost': {'proof': [], 'strict': []}, 'unverified': [138900012], 'outcome_criteria': False}, 'G': {'primary': True, 'net': [40, 24], 'p': [1.8189894035458565e-12, 1.1920928955078125e-07], 'holm_within_policy': [3.637978807091713e-12, 1.1920928955078125e-07], 'lost': {'proof': [], 'strict': []}, 'unverified': [], 'outcome_criteria': True}, 'H': {'primary': False, 'net': [40, 24], 'p': [1.8189894035458565e-12, 1.1920928955078125e-07], 'holm_within_policy': [3.637978807091713e-12, 1.1920928955078125e-07], 'lost': {'proof': [], 'strict': []}, 'unverified': [], 'outcome_criteria': True}}
+familiar_continuous {'O': (0, 58), 'U': (41, 59), 'G': (40, 59), 'H': (40, 59)}
+transfer_continuous {'O': (0, 62), 'U': (24, 63), 'G': (24, 63), 'H': (24, 63)}
+familiar_grid {'O': (30, 30), 'U': (30, 30), 'G': (30, 30), 'H': (30, 30)}
+transfer_grid {'O': (32, 32), 'U': (32, 32), 'G': (32, 32), 'H': (32, 32)}
+familiar_adjacent {'O': (0, 31), 'U': (16, 31), 'G': (16, 31), 'H': (15, 31)}
+transfer_adjacent {'O': (0, 31), 'U': (20, 31), 'G': (20, 31), 'H': (19, 31)}
+{"candidates": 3062855, "evaluations": 4936623, "matches": 323, "modes": 379}
+{
+  "max": {
+    "checks": 10500,
+    "single_checks": 268,
+    "single_trials": 10,
+    "trials": 2178
+  },
+  "totals": {
+    "G_veto": 3,
+    "H_veto": 6,
+    "checks": 299998,
+    "collisions": 8,
+    "inputs": 256,
+    "refusals": 9,
+    "replacements": 147,
+    "single_checks": 10416,
+    "single_trials": 1386,
+    "trials": 141174
+  }
+}
+elapsed 32.787 user 31.551 system 1.214

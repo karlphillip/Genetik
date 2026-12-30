@@ -1,0 +1,21 @@
+{
+  "cases": 256,
+  "differing_cases": {
+    "assessment": [],
+    "bits": [],
+    "mse": [],
+    "proof": [],
+    "selection": [],
+    "strict": [],
+    "trace": []
+  },
+  "file_differences": {
+    "cases_csv_changed": false,
+    "detail": 0,
+    "guard_scan": 0,
+    "scan": 0,
+    "summary": 0,
+    "witnesses": 0
+  },
+  "same": true
+}

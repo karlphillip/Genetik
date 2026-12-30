@@ -1,0 +1,1389 @@
+{
+  "adjacent": {
+    "G": {
+      "all_bits": 34,
+      "expanded": 36,
+      "outcomes": {
+        "disproved": 26,
+        "proved": 36
+      },
+      "proof": 36,
+      "proof_vs_o": [
+        36,
+        0,
+        28
+      ],
+      "status": {
+        "ambiguous": 1,
+        "keep": 1,
+        "matched": 36,
+        "miss": 24
+      },
+      "strict": 62,
+      "strict_vs_o": [
+        0,
+        0,
+        64
+      ],
+      "support": 61,
+      "train_bits": 37,
+      "wrong_changes": []
+    },
+    "H": {
+      "all_bits": 33,
+      "expanded": 34,
+      "outcomes": {
+        "disproved": 28,
+        "proved": 34
+      },
+      "proof": 34,
+      "proof_vs_o": [
+        34,
+        0,
+        30
+      ],
+      "status": {
+        "ambiguous": 1,
+        "keep": 1,
+        "matched": 34,
+        "miss": 24,
+        "veto": 2
+      },
+      "strict": 62,
+      "strict_vs_o": [
+        0,
+        0,
+        64
+      ],
+      "support": 61,
+      "train_bits": 35,
+      "wrong_changes": []
+    },
+    "O": {
+      "all_bits": 0,
+      "expanded": 0,
+      "outcomes": {
+        "disproved": 62
+      },
+      "proof": 0,
+      "proof_vs_o": [
+        0,
+        0,
+        64
+      ],
+      "status": {
+        "incumbent": 62
+      },
+      "strict": 62,
+      "strict_vs_o": [
+        0,
+        0,
+        64
+      ],
+      "support": 61,
+      "train_bits": 1,
+      "wrong_changes": []
+    },
+    "U": {
+      "all_bits": 34,
+      "expanded": 36,
+      "outcomes": {
+        "disproved": 26,
+        "proved": 36
+      },
+      "proof": 36,
+      "proof_vs_o": [
+        36,
+        0,
+        28
+      ],
+      "status": {
+        "ambiguous": 1,
+        "keep": 1,
+        "matched": 36,
+        "miss": 24
+      },
+      "strict": 62,
+      "strict_vs_o": [
+        0,
+        0,
+        64
+      ],
+      "support": 61,
+      "train_bits": 37,
+      "wrong_changes": []
+    },
+    "n": 64,
+    "returned": 62
+  },
+  "all": {
+    "G": {
+      "all_bits": 140,
+      "expanded": 162,
+      "outcomes": {
+        "disproved": 85,
+        "proved": 162
+      },
+      "proof": 162,
+      "proof_vs_o": [
+        100,
+        0,
+        156
+      ],
+      "status": {
+        "ambiguous": 9,
+        "keep": 14,
+        "matched": 144,
+        "miss": 77,
+        "veto": 3
+      },
+      "strict": 246,
+      "strict_vs_o": [
+        2,
+        0,
+        254
+      ],
+      "support": 239,
+      "train_bits": 158,
+      "wrong_changes": []
+    },
+    "H": {
+      "all_bits": 138,
+      "expanded": 160,
+      "outcomes": {
+        "disproved": 87,
+        "proved": 160
+      },
+      "proof": 160,
+      "proof_vs_o": [
+        98,
+        0,
+        158
+      ],
+      "status": {
+        "ambiguous": 9,
+        "keep": 14,
+        "matched": 141,
+        "miss": 77,
+        "veto": 6
+      },
+      "strict": 246,
+      "strict_vs_o": [
+        2,
+        0,
+        254
+      ],
+      "support": 239,
+      "train_bits": 155,
+      "wrong_changes": []
+    },
+    "O": {
+      "all_bits": 8,
+      "expanded": 62,
+      "outcomes": {
+        "disproved": 185,
+        "proved": 62
+      },
+      "proof": 62,
+      "proof_vs_o": [
+        0,
+        0,
+        256
+      ],
+      "status": {
+        "incumbent": 247
+      },
+      "strict": 244,
+      "strict_vs_o": [
+        0,
+        0,
+        256
+      ],
+      "support": 239,
+      "train_bits": 14,
+      "wrong_changes": []
+    },
+    "U": {
+      "all_bits": 141,
+      "expanded": 163,
+      "outcomes": {
+        "disproved": 84,
+        "proved": 163
+      },
+      "proof": 163,
+      "proof_vs_o": [
+        101,
+        0,
+        155
+      ],
+      "status": {
+        "ambiguous": 9,
+        "keep": 14,
+        "matched": 147,
+        "miss": 77
+      },
+      "strict": 246,
+      "strict_vs_o": [
+        2,
+        0,
+        254
+      ],
+      "support": 239,
+      "train_bits": 161,
+      "wrong_changes": [
+        138900012
+      ]
+    },
+    "n": 256,
+    "returned": 247
+  },
+  "collision_comparisons": {
+    "disproved": 8
+  },
+  "continuous": {
+    "G": {
+      "all_bits": 55,
+      "expanded": 64,
+      "outcomes": {
+        "disproved": 59,
+        "proved": 64
+      },
+      "proof": 64,
+      "proof_vs_o": [
+        64,
+        0,
+        64
+      ],
+      "status": {
+        "ambiguous": 6,
+        "matched": 64,
+        "miss": 51,
+        "veto": 2
+      },
+      "strict": 122,
+      "strict_vs_o": [
+        2,
+        0,
+        126
+      ],
+      "support": 116,
+      "train_bits": 64,
+      "wrong_changes": []
+    },
+    "H": {
+      "all_bits": 55,
+      "expanded": 64,
+      "outcomes": {
+        "disproved": 59,
+        "proved": 64
+      },
+      "proof": 64,
+      "proof_vs_o": [
+        64,
+        0,
+        64
+      ],
+      "status": {
+        "ambiguous": 6,
+        "matched": 64,
+        "miss": 51,
+        "veto": 2
+      },
+      "strict": 122,
+      "strict_vs_o": [
+        2,
+        0,
+        126
+      ],
+      "support": 116,
+      "train_bits": 64,
+      "wrong_changes": []
+    },
+    "O": {
+      "all_bits": 0,
+      "expanded": 0,
+      "outcomes": {
+        "disproved": 123
+      },
+      "proof": 0,
+      "proof_vs_o": [
+        0,
+        0,
+        128
+      ],
+      "status": {
+        "incumbent": 123
+      },
+      "strict": 120,
+      "strict_vs_o": [
+        0,
+        0,
+        128
+      ],
+      "support": 116,
+      "train_bits": 0,
+      "wrong_changes": []
+    },
+    "U": {
+      "all_bits": 55,
+      "expanded": 65,
+      "outcomes": {
+        "disproved": 58,
+        "proved": 65
+      },
+      "proof": 65,
+      "proof_vs_o": [
+        65,
+        0,
+        63
+      ],
+      "status": {
+        "ambiguous": 6,
+        "matched": 66,
+        "miss": 51
+      },
+      "strict": 122,
+      "strict_vs_o": [
+        2,
+        0,
+        126
+      ],
+      "support": 116,
+      "train_bits": 66,
+      "wrong_changes": [
+        138900012
+      ]
+    },
+    "n": 128,
+    "returned": 123
+  },
+  "criteria": {
+    "G": {
+      "holm_within_policy": [
+        3.637978807091713e-12,
+        1.1920928955078125e-07
+      ],
+      "lost": {
+        "proof": [],
+        "strict": []
+      },
+      "net": [
+        40,
+        24
+      ],
+      "outcome_criteria": true,
+      "p": [
+        1.8189894035458565e-12,
+        1.1920928955078125e-07
+      ],
+      "primary": true,
+      "unverified": []
+    },
+    "H": {
+      "holm_within_policy": [
+        3.637978807091713e-12,
+        1.1920928955078125e-07
+      ],
+      "lost": {
+        "proof": [],
+        "strict": []
+      },
+      "net": [
+        40,
+        24
+      ],
+      "outcome_criteria": true,
+      "p": [
+        1.8189894035458565e-12,
+        1.1920928955078125e-07
+      ],
+      "primary": false,
+      "unverified": []
+    },
+    "U": {
+      "holm_within_policy": [
+        1.8189894035458565e-12,
+        1.1920928955078125e-07
+      ],
+      "lost": {
+        "proof": [],
+        "strict": []
+      },
+      "net": [
+        41,
+        24
+      ],
+      "outcome_criteria": false,
+      "p": [
+        9.094947017729282e-13,
+        1.1920928955078125e-07
+      ],
+      "primary": false,
+      "unverified": [
+        138900012
+      ]
+    }
+  },
+  "different_guards": [
+    138900119,
+    138900225,
+    138900529
+  ],
+  "familiar_adjacent": {
+    "G": {
+      "all_bits": 15,
+      "expanded": 16,
+      "outcomes": {
+        "disproved": 15,
+        "proved": 16
+      },
+      "proof": 16,
+      "proof_vs_o": [
+        16,
+        0,
+        16
+      ],
+      "status": {
+        "matched": 16,
+        "miss": 15
+      },
+      "strict": 31,
+      "strict_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "support": 30,
+      "train_bits": 16,
+      "wrong_changes": []
+    },
+    "H": {
+      "all_bits": 14,
+      "expanded": 15,
+      "outcomes": {
+        "disproved": 16,
+        "proved": 15
+      },
+      "proof": 15,
+      "proof_vs_o": [
+        15,
+        0,
+        17
+      ],
+      "status": {
+        "matched": 15,
+        "miss": 15,
+        "veto": 1
+      },
+      "strict": 31,
+      "strict_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "support": 30,
+      "train_bits": 15,
+      "wrong_changes": []
+    },
+    "O": {
+      "all_bits": 0,
+      "expanded": 0,
+      "outcomes": {
+        "disproved": 31
+      },
+      "proof": 0,
+      "proof_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "status": {
+        "incumbent": 31
+      },
+      "strict": 31,
+      "strict_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "support": 30,
+      "train_bits": 0,
+      "wrong_changes": []
+    },
+    "U": {
+      "all_bits": 15,
+      "expanded": 16,
+      "outcomes": {
+        "disproved": 15,
+        "proved": 16
+      },
+      "proof": 16,
+      "proof_vs_o": [
+        16,
+        0,
+        16
+      ],
+      "status": {
+        "matched": 16,
+        "miss": 15
+      },
+      "strict": 31,
+      "strict_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "support": 30,
+      "train_bits": 16,
+      "wrong_changes": []
+    },
+    "n": 32,
+    "returned": 31
+  },
+  "familiar_continuous": {
+    "G": {
+      "all_bits": 36,
+      "expanded": 40,
+      "outcomes": {
+        "disproved": 20,
+        "proved": 40
+      },
+      "proof": 40,
+      "proof_vs_o": [
+        40,
+        0,
+        24
+      ],
+      "status": {
+        "ambiguous": 5,
+        "matched": 40,
+        "miss": 13,
+        "veto": 2
+      },
+      "strict": 59,
+      "strict_vs_o": [
+        1,
+        0,
+        63
+      ],
+      "support": 53,
+      "train_bits": 40,
+      "wrong_changes": []
+    },
+    "H": {
+      "all_bits": 36,
+      "expanded": 40,
+      "outcomes": {
+        "disproved": 20,
+        "proved": 40
+      },
+      "proof": 40,
+      "proof_vs_o": [
+        40,
+        0,
+        24
+      ],
+      "status": {
+        "ambiguous": 5,
+        "matched": 40,
+        "miss": 13,
+        "veto": 2
+      },
+      "strict": 59,
+      "strict_vs_o": [
+        1,
+        0,
+        63
+      ],
+      "support": 53,
+      "train_bits": 40,
+      "wrong_changes": []
+    },
+    "O": {
+      "all_bits": 0,
+      "expanded": 0,
+      "outcomes": {
+        "disproved": 60
+      },
+      "proof": 0,
+      "proof_vs_o": [
+        0,
+        0,
+        64
+      ],
+      "status": {
+        "incumbent": 60
+      },
+      "strict": 58,
+      "strict_vs_o": [
+        0,
+        0,
+        64
+      ],
+      "support": 53,
+      "train_bits": 0,
+      "wrong_changes": []
+    },
+    "U": {
+      "all_bits": 36,
+      "expanded": 41,
+      "outcomes": {
+        "disproved": 19,
+        "proved": 41
+      },
+      "proof": 41,
+      "proof_vs_o": [
+        41,
+        0,
+        23
+      ],
+      "status": {
+        "ambiguous": 5,
+        "matched": 42,
+        "miss": 13
+      },
+      "strict": 59,
+      "strict_vs_o": [
+        1,
+        0,
+        63
+      ],
+      "support": 53,
+      "train_bits": 42,
+      "wrong_changes": [
+        138900012
+      ]
+    },
+    "n": 64,
+    "returned": 60
+  },
+  "familiar_grid": {
+    "G": {
+      "all_bits": 23,
+      "expanded": 30,
+      "outcomes": {
+        "proved": 30
+      },
+      "proof": 30,
+      "proof_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "status": {
+        "ambiguous": 2,
+        "keep": 6,
+        "matched": 20,
+        "miss": 1,
+        "veto": 1
+      },
+      "strict": 30,
+      "strict_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "support": 30,
+      "train_bits": 26,
+      "wrong_changes": []
+    },
+    "H": {
+      "all_bits": 22,
+      "expanded": 30,
+      "outcomes": {
+        "proved": 30
+      },
+      "proof": 30,
+      "proof_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "status": {
+        "ambiguous": 2,
+        "keep": 6,
+        "matched": 19,
+        "miss": 1,
+        "veto": 2
+      },
+      "strict": 30,
+      "strict_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "support": 30,
+      "train_bits": 25,
+      "wrong_changes": []
+    },
+    "O": {
+      "all_bits": 4,
+      "expanded": 30,
+      "outcomes": {
+        "proved": 30
+      },
+      "proof": 30,
+      "proof_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "status": {
+        "incumbent": 30
+      },
+      "strict": 30,
+      "strict_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "support": 30,
+      "train_bits": 6,
+      "wrong_changes": []
+    },
+    "U": {
+      "all_bits": 24,
+      "expanded": 30,
+      "outcomes": {
+        "proved": 30
+      },
+      "proof": 30,
+      "proof_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "status": {
+        "ambiguous": 2,
+        "keep": 6,
+        "matched": 21,
+        "miss": 1
+      },
+      "strict": 30,
+      "strict_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "support": 30,
+      "train_bits": 27,
+      "wrong_changes": []
+    },
+    "n": 32,
+    "returned": 30
+  },
+  "grid": {
+    "G": {
+      "all_bits": 51,
+      "expanded": 62,
+      "outcomes": {
+        "proved": 62
+      },
+      "proof": 62,
+      "proof_vs_o": [
+        0,
+        0,
+        64
+      ],
+      "status": {
+        "ambiguous": 2,
+        "keep": 13,
+        "matched": 44,
+        "miss": 2,
+        "veto": 1
+      },
+      "strict": 62,
+      "strict_vs_o": [
+        0,
+        0,
+        64
+      ],
+      "support": 62,
+      "train_bits": 57,
+      "wrong_changes": []
+    },
+    "H": {
+      "all_bits": 50,
+      "expanded": 62,
+      "outcomes": {
+        "proved": 62
+      },
+      "proof": 62,
+      "proof_vs_o": [
+        0,
+        0,
+        64
+      ],
+      "status": {
+        "ambiguous": 2,
+        "keep": 13,
+        "matched": 43,
+        "miss": 2,
+        "veto": 2
+      },
+      "strict": 62,
+      "strict_vs_o": [
+        0,
+        0,
+        64
+      ],
+      "support": 62,
+      "train_bits": 56,
+      "wrong_changes": []
+    },
+    "O": {
+      "all_bits": 8,
+      "expanded": 62,
+      "outcomes": {
+        "proved": 62
+      },
+      "proof": 62,
+      "proof_vs_o": [
+        0,
+        0,
+        64
+      ],
+      "status": {
+        "incumbent": 62
+      },
+      "strict": 62,
+      "strict_vs_o": [
+        0,
+        0,
+        64
+      ],
+      "support": 62,
+      "train_bits": 13,
+      "wrong_changes": []
+    },
+    "U": {
+      "all_bits": 52,
+      "expanded": 62,
+      "outcomes": {
+        "proved": 62
+      },
+      "proof": 62,
+      "proof_vs_o": [
+        0,
+        0,
+        64
+      ],
+      "status": {
+        "ambiguous": 2,
+        "keep": 13,
+        "matched": 45,
+        "miss": 2
+      },
+      "strict": 62,
+      "strict_vs_o": [
+        0,
+        0,
+        64
+      ],
+      "support": 62,
+      "train_bits": 58,
+      "wrong_changes": []
+    },
+    "n": 64,
+    "returned": 62
+  },
+  "near_grid": {
+    "collisions": [
+      138900024,
+      138900027,
+      138900528
+    ],
+    "n": 64,
+    "selected": {
+      "G": [
+        138900731,
+        138900030,
+        138900524,
+        138900025,
+        138900124,
+        138900629,
+        138900531,
+        138900130,
+        138900625,
+        138900026,
+        138900024,
+        138900624,
+        138900127,
+        138900525,
+        138900029,
+        138900226,
+        138900126,
+        138900231,
+        138900027,
+        138900528,
+        138900031,
+        138900725,
+        138900628,
+        138900726,
+        138900228
+      ],
+      "H": [
+        138900731,
+        138900030,
+        138900524,
+        138900025,
+        138900124,
+        138900629,
+        138900531,
+        138900130,
+        138900625,
+        138900026,
+        138900024,
+        138900225,
+        138900624,
+        138900127,
+        138900525,
+        138900029,
+        138900226,
+        138900126,
+        138900231,
+        138900027,
+        138900528,
+        138900031,
+        138900725,
+        138900628,
+        138900726,
+        138900228,
+        138900529
+      ],
+      "O": [
+        138900731,
+        138900630,
+        138900431,
+        138900430,
+        138900030,
+        138900530,
+        138900328,
+        138900524,
+        138900326,
+        138900025,
+        138900727,
+        138900124,
+        138900629,
+        138900125,
+        138900424,
+        138900531,
+        138900130,
+        138900425,
+        138900729,
+        138900625,
+        138900426,
+        138900128,
+        138900026,
+        138900024,
+        138900728,
+        138900627,
+        138900225,
+        138900730,
+        138900624,
+        138900129,
+        138900127,
+        138900525,
+        138900029,
+        138900028,
+        138900527,
+        138900229,
+        138900226,
+        138900126,
+        138900330,
+        138900230,
+        138900724,
+        138900227,
+        138900231,
+        138900027,
+        138900526,
+        138900626,
+        138900528,
+        138900031,
+        138900725,
+        138900628,
+        138900324,
+        138900327,
+        138900726,
+        138900427,
+        138900224,
+        138900228,
+        138900325,
+        138900631,
+        138900329,
+        138900429,
+        138900529
+      ],
+      "U": [
+        138900731,
+        138900030,
+        138900524,
+        138900025,
+        138900124,
+        138900629,
+        138900531,
+        138900130,
+        138900625,
+        138900026,
+        138900024,
+        138900624,
+        138900127,
+        138900525,
+        138900029,
+        138900226,
+        138900126,
+        138900231,
+        138900027,
+        138900528,
+        138900031,
+        138900725,
+        138900628,
+        138900726,
+        138900228
+      ]
+    }
+  },
+  "transfer_adjacent": {
+    "G": {
+      "all_bits": 19,
+      "expanded": 20,
+      "outcomes": {
+        "disproved": 11,
+        "proved": 20
+      },
+      "proof": 20,
+      "proof_vs_o": [
+        20,
+        0,
+        12
+      ],
+      "status": {
+        "ambiguous": 1,
+        "keep": 1,
+        "matched": 20,
+        "miss": 9
+      },
+      "strict": 31,
+      "strict_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "support": 31,
+      "train_bits": 21,
+      "wrong_changes": []
+    },
+    "H": {
+      "all_bits": 19,
+      "expanded": 19,
+      "outcomes": {
+        "disproved": 12,
+        "proved": 19
+      },
+      "proof": 19,
+      "proof_vs_o": [
+        19,
+        0,
+        13
+      ],
+      "status": {
+        "ambiguous": 1,
+        "keep": 1,
+        "matched": 19,
+        "miss": 9,
+        "veto": 1
+      },
+      "strict": 31,
+      "strict_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "support": 31,
+      "train_bits": 20,
+      "wrong_changes": []
+    },
+    "O": {
+      "all_bits": 0,
+      "expanded": 0,
+      "outcomes": {
+        "disproved": 31
+      },
+      "proof": 0,
+      "proof_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "status": {
+        "incumbent": 31
+      },
+      "strict": 31,
+      "strict_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "support": 31,
+      "train_bits": 1,
+      "wrong_changes": []
+    },
+    "U": {
+      "all_bits": 19,
+      "expanded": 20,
+      "outcomes": {
+        "disproved": 11,
+        "proved": 20
+      },
+      "proof": 20,
+      "proof_vs_o": [
+        20,
+        0,
+        12
+      ],
+      "status": {
+        "ambiguous": 1,
+        "keep": 1,
+        "matched": 20,
+        "miss": 9
+      },
+      "strict": 31,
+      "strict_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "support": 31,
+      "train_bits": 21,
+      "wrong_changes": []
+    },
+    "n": 32,
+    "returned": 31
+  },
+  "transfer_continuous": {
+    "G": {
+      "all_bits": 19,
+      "expanded": 24,
+      "outcomes": {
+        "disproved": 39,
+        "proved": 24
+      },
+      "proof": 24,
+      "proof_vs_o": [
+        24,
+        0,
+        40
+      ],
+      "status": {
+        "ambiguous": 1,
+        "matched": 24,
+        "miss": 38
+      },
+      "strict": 63,
+      "strict_vs_o": [
+        1,
+        0,
+        63
+      ],
+      "support": 63,
+      "train_bits": 24,
+      "wrong_changes": []
+    },
+    "H": {
+      "all_bits": 19,
+      "expanded": 24,
+      "outcomes": {
+        "disproved": 39,
+        "proved": 24
+      },
+      "proof": 24,
+      "proof_vs_o": [
+        24,
+        0,
+        40
+      ],
+      "status": {
+        "ambiguous": 1,
+        "matched": 24,
+        "miss": 38
+      },
+      "strict": 63,
+      "strict_vs_o": [
+        1,
+        0,
+        63
+      ],
+      "support": 63,
+      "train_bits": 24,
+      "wrong_changes": []
+    },
+    "O": {
+      "all_bits": 0,
+      "expanded": 0,
+      "outcomes": {
+        "disproved": 63
+      },
+      "proof": 0,
+      "proof_vs_o": [
+        0,
+        0,
+        64
+      ],
+      "status": {
+        "incumbent": 63
+      },
+      "strict": 62,
+      "strict_vs_o": [
+        0,
+        0,
+        64
+      ],
+      "support": 63,
+      "train_bits": 0,
+      "wrong_changes": []
+    },
+    "U": {
+      "all_bits": 19,
+      "expanded": 24,
+      "outcomes": {
+        "disproved": 39,
+        "proved": 24
+      },
+      "proof": 24,
+      "proof_vs_o": [
+        24,
+        0,
+        40
+      ],
+      "status": {
+        "ambiguous": 1,
+        "matched": 24,
+        "miss": 38
+      },
+      "strict": 63,
+      "strict_vs_o": [
+        1,
+        0,
+        63
+      ],
+      "support": 63,
+      "train_bits": 24,
+      "wrong_changes": []
+    },
+    "n": 64,
+    "returned": 63
+  },
+  "transfer_grid": {
+    "G": {
+      "all_bits": 28,
+      "expanded": 32,
+      "outcomes": {
+        "proved": 32
+      },
+      "proof": 32,
+      "proof_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "status": {
+        "keep": 7,
+        "matched": 24,
+        "miss": 1
+      },
+      "strict": 32,
+      "strict_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "support": 32,
+      "train_bits": 31,
+      "wrong_changes": []
+    },
+    "H": {
+      "all_bits": 28,
+      "expanded": 32,
+      "outcomes": {
+        "proved": 32
+      },
+      "proof": 32,
+      "proof_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "status": {
+        "keep": 7,
+        "matched": 24,
+        "miss": 1
+      },
+      "strict": 32,
+      "strict_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "support": 32,
+      "train_bits": 31,
+      "wrong_changes": []
+    },
+    "O": {
+      "all_bits": 4,
+      "expanded": 32,
+      "outcomes": {
+        "proved": 32
+      },
+      "proof": 32,
+      "proof_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "status": {
+        "incumbent": 32
+      },
+      "strict": 32,
+      "strict_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "support": 32,
+      "train_bits": 7,
+      "wrong_changes": []
+    },
+    "U": {
+      "all_bits": 28,
+      "expanded": 32,
+      "outcomes": {
+        "proved": 32
+      },
+      "proof": 32,
+      "proof_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "status": {
+        "keep": 7,
+        "matched": 24,
+        "miss": 1
+      },
+      "strict": 32,
+      "strict_vs_o": [
+        0,
+        0,
+        32
+      ],
+      "support": 32,
+      "train_bits": 31,
+      "wrong_changes": []
+    },
+    "n": 32,
+    "returned": 32
+  },
+  "witness_records": {
+    "disproved": 340
+  }
+}

@@ -1,0 +1,2 @@
+141900100 {'status': 'failed', 'returncode': -9, 'elapsed': 901.9653677269816, 'cpu': 899.9799999999999, 'training_sha256': 'd38dcc4bf81fc10c001e08b5c906e4557363930fdec3b150f86cc13b27d7d562'}
+141900201 {'status': 'failed', 'returncode': -9, 'elapsed': 901.7506355517544, 'cpu': 899.95, 'training_sha256': 'c6932eab0ef5539cf5de377b0eba7b9aeac0fc1462a53d37557585d00250080b'}

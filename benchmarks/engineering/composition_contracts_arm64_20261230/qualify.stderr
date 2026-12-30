@@ -1,0 +1,1 @@
+benchmarks/engineering/composition_contracts_20261230/qualify.sh: line 63: [child pid redacted] Killed                  ( ulimit -t 900 && timeout -k 10 1200 "$@" ) > "$out/$label.out" 2> "$out/$label.err"

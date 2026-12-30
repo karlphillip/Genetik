@@ -1,0 +1,20 @@
+aarch64
+6d5c250fef8d1a73b0f2fc90fb2b35ee88ab8641
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Python 3.12.3
+df0ee350768b489efc153a8e54ac32176a1e4c34:benchmarks/engineering/intercept_retry_api_bridge_arm64_20261230/results
+dd85e4a54d93f7aa97c4879b9fbf92a7af01e1780c186cc92fc0d1428902c4a3  original/Composition.hpp
+23875ff415be87c641cb2b9ee5ecc0f2cd08878d51fbcfa463fc1abcf4f6adb3  original/contracts.cpp
+0c8a6d857f6dbd420a0609d52f4cd44f2687c285b2f59e8d6fd988fb27126652  original/worker.cpp
+be2e898a75adec66b0eba655d7cdb602fa2a3dce9c09f1cc94f711767b92e52a  Composition.hpp
+b10a8576b5bef3e92b25772ca30c6efeceb57a6662f94b09dc9592738fd64ca5  focused.cpp
+62d8aeebaa5bd1cd23e8284400c5f4ef8eb5aba76f36126c45091ca8c5b0f7cb  fixtures.py
+3a2f798ac33ba3b07d5074f23675f519d6c60456415dfad2fbdcd2469b621912  controls.json
+101af3870c1782260c3097405607f85f7b609f0bc0f07ff960a519318eae2da8  records.jsonl.gz
+d38dcc4bf81fc10c001e08b5c906e4557363930fdec3b150f86cc13b27d7d562  example.in
+94b1cce58821442bb4aa7e67b9c85861421a2d74f78652289b5085717f291218  qualify.sh
+53a8f5895847283af04ffad6808c51203c92b7c6044a70bb6fe4e95419a298dc  retries.py

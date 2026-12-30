@@ -1,0 +1,8 @@
+{
+  "calls": 164,
+  "cases": 82,
+  "elapsed_seconds": 75.75689683202654,
+  "harness_cpu_seconds": 0.42270752,
+  "matched_outputs": 164,
+  "process_tree_cpu_seconds": 75.20515
+}

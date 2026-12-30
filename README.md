@@ -84,6 +84,9 @@ and the required strict floating-point options. Newer C++ standards are allowed.
 - [Coefficient reconstruction](docs/COEFFICIENT_RECONSTRUCTION.md) tries simple fractions
   and hundredths on an existing expression. The [quickstart](examples/quickstarts/coefficient_reconstruction.cpp)
   shows how to keep the original when no proposal improves training L2.
+- [Explicit nonlinear composition fitting](docs/NONLINEAR_COMPOSITION_REGRESSION.md)
+  fits one fixed three-variable model family from exactly 128 training rows;
+  it is separate from evolutionary search and has no automatic fallback.
 - [Guarded coefficient refinement](docs/GUARDED_COEFFICIENT_REFINEMENT.md)
   checks exact training predictions and neighboring literals on noiseless
   three-input data. The [quickstart](examples/quickstarts/guarded_coefficient_refinement.cpp)

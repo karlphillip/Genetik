@@ -11,7 +11,7 @@ import resource
 import subprocess
 import time
 from pathlib import Path
-from contracts import validate_run_bindings, validate_score_bindings
+from contracts import validate_run_bindings, validate_score_bindings, validate_split_hashes
 
 HERE = Path(__file__).resolve().parent
 SCHEDULE_SHA = "a12465744f9075d2e33ef9e0eadcc4add0ae1b8f9b3d468bcc343e8ce5fa2b4d"
@@ -100,17 +100,20 @@ def main():
         raise SystemExit("refusing to overwrite score file")
     output = []
     incomplete = False
-    seen_hashes = set()
+    seen_training_hashes = set()
+    seen_assessment_hashes = set()
     for plan in schedule:
         case = int(plan["case"])
         target = fixtures.law(case, plan["family"], bool(plan["grid"]))
+        root_offset = bool(dict(algebra.canonical(target)).get((), 0))
         split_rows = {split: fixtures.rows(case, target, split) for split in SPLITS}
         hashes = {split: hashlib.sha256(split_rows[split]).hexdigest() for split in SPLITS}
         if hashes["train"] != runs[(case, "N")]["train_sha256"]:
             raise SystemExit(f"training identity changed for {case}")
-        if len(set(hashes.values())) != 4 or any(h in seen_hashes for h in hashes.values()):
-            raise SystemExit(f"dataset split reused for {case}")
-        seen_hashes.update(hashes.values())
+        try:
+            validate_split_hashes(hashes, seen_training_hashes, seen_assessment_hashes)
+        except ValueError as exc:
+            raise SystemExit(f"dataset split binding failure for {case}: {exc}") from exc
         candidates = {policy: runs[(case, policy)]["expression"] for policy in "NSU"}
         candidates["N_prefix8"] = runs[(case, "N")]["prefix_expression"]
         for policy, expression in candidates.items():
@@ -118,19 +121,22 @@ def main():
             if run["returncode"] != 0 or run.get("failure"):
                 output.append({"case": case, "policy": policy, "status": "worker_failure",
                                "failure": run.get("failure"), "train_sha256": hashes["train"],
-                               "split_sha256": hashes})
+                               "split_sha256": hashes, "target": target,
+                               "nonzero_root_offset": root_offset})
                 continue
             if expression == ".":
                 output.append({"case": case, "policy": policy, "status": "refused",
                                "expression": ".", "train_sha256": hashes["train"],
-                               "split_sha256": hashes})
+                               "split_sha256": hashes, "target": target,
+                               "nonzero_root_offset": root_offset})
                 continue
             payload = b"".join(split_rows[s] for s in SPLITS)
             if process_tree_cpu() - started_tree_cpu >= POST_CPU_LIMIT - ANALYSIS_CPU_RESERVE - SCORE_CHILD_CPU_LIMIT or time.monotonic() - started >= POST_ELAPSED_LIMIT - ANALYSIS_ELAPSED_RESERVE - SCORE_CHILD_ELAPSED_LIMIT:
                 incomplete = True
                 output.append({"case": case, "policy": policy, "status": "scoring_budget_exhausted",
                                "expression": expression, "target": target,
-                               "train_sha256": hashes["train"], "split_sha256": hashes})
+                               "train_sha256": hashes["train"], "split_sha256": hashes,
+                               "nonzero_root_offset": root_offset})
                 continue
             code, raw, stderr, cpu, elapsed = invoke(worker, target, expression, payload)
             if code != 0:
@@ -139,6 +145,7 @@ def main():
                                "returncode": code, "stderr": stderr,
                                "target": target, "expression": expression,
                                "train_sha256": hashes["train"], "split_sha256": hashes,
+                               "nonzero_root_offset": root_offset,
                                "scorer_cpu_seconds": cpu, "scorer_elapsed_seconds": elapsed})
                 continue
             fields = raw.strip().split("\t")
@@ -175,7 +182,7 @@ def main():
                            "invalid_rows": dict(zip(SPLITS, invalid, strict=True)),
                            "nodes": nodes, "depth": depth, "strict_numerical_recovery": strict,
                            "restricted_identity": proof, "mathematical_disposition": disposition,
-                           "nonzero_root_offset": bool(dict(algebra.canonical(target)).get((), 0)),
+                           "nonzero_root_offset": root_offset,
                            "interval_witness": witness_record,
                            "scorer_cpu_seconds": cpu, "scorer_elapsed_seconds": elapsed})
     args.output.parent.mkdir(parents=True, exist_ok=True)

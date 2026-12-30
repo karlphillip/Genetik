@@ -1,4 +1,4 @@
-Linux skynet-jr 6.8.12-1021-tegra aarch64
+Linux aarch64; kernel 6.8.12-1021-tegra
 CPU: 8x ARM Cortex-A78AE, little-endian
 GCC: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 Python: 3.12.3

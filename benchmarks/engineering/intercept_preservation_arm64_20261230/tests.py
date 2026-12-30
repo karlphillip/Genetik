@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 import unittest
 from contracts import (exact_records, parse_output, validate_hybrid,
-                       validate_run_bindings, validate_score_bindings, validate_winner)
+                       validate_run_bindings, validate_score_bindings, validate_split_hashes,
+                       validate_winner)
 
 
 def trial(slot, attempts=128, relative=2.0, expression=None):
@@ -96,6 +97,32 @@ class Contracts(unittest.TestCase):
         self.assertEqual(len(validate_score_bindings(schedule,training,scores)),4)
         scores[-1]["expression"]="wrong"
         with self.assertRaises(ValueError): validate_score_bindings(schedule,training,scores)
+
+    def test_repeated_fixed_assessment_is_not_training_leakage(self):
+        train, interp, outside, boundary = (c * 64 for c in "abcd")
+        seen_train, seen_assessment = set(), set()
+        validate_split_hashes({"train": train, "interpolation": interp,
+                               "outside": outside, "boundary": boundary},
+                              seen_train, seen_assessment)
+        # Two cases may share an exact equation and therefore the same
+        # deterministic boundary rows while their random train/test draws differ.
+        validate_split_hashes({"train": "e" * 64, "interpolation": "f" * 64,
+                               "outside": "0" * 64, "boundary": boundary},
+                              seen_train, seen_assessment)
+
+    def test_training_assessment_overlap_and_within_case_duplicate_rejected(self):
+        seen_train, seen_assessment = set(), set()
+        validate_split_hashes({"train": "a" * 64, "interpolation": "b" * 64,
+                               "outside": "c" * 64, "boundary": "d" * 64},
+                              seen_train, seen_assessment)
+        with self.assertRaises(ValueError):
+            validate_split_hashes({"train": "e" * 64, "interpolation": "a" * 64,
+                                   "outside": "f" * 64, "boundary": "0" * 64},
+                                  seen_train, seen_assessment)
+        with self.assertRaises(ValueError):
+            validate_split_hashes({"train": "1" * 64, "interpolation": "2" * 64,
+                                   "outside": "2" * 64, "boundary": "3" * 64},
+                                  seen_train, seen_assessment)
 
 if __name__ == "__main__":
     unittest.main()

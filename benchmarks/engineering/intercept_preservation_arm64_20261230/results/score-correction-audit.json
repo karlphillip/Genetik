@@ -1,0 +1,23 @@
+{
+  "fitting_records_replayed": false,
+  "mse_predictions_proofs_witnesses_and_complexity_unchanged": true,
+  "pre_audit_case_scores": 1024,
+  "root_offset_metadata_added_for_refusals": 395,
+  "scored_targets_unchanged": true,
+  "stable_fields": [
+    "status",
+    "expression",
+    "train_sha256",
+    "split_sha256",
+    "mse",
+    "binary64_equal_rows",
+    "binary64_unequal_valid_rows",
+    "invalid_rows",
+    "nodes",
+    "depth",
+    "strict_numerical_recovery",
+    "restricted_identity",
+    "mathematical_disposition",
+    "interval_witness"
+  ]
+}

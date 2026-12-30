@@ -1,0 +1,15 @@
+Prospective execution and scoring correction chronology
+
+Scheduled fitting
+- Frozen protocol: 8ffef962
+- Two shell-only launch attempts did not start run_training.py or invoke a worker: the results directory was absent; then /usr/bin/time was not installed.
+- The authorized scheduled runner then executed exactly once: 768/768 calls, incomplete=false, 176.378781 process-tree CPU seconds, 176.300385 elapsed seconds. The worker hash is pinned in the runner metadata.
+
+Scoring/analysis
+- First scoring invocation stopped at case 139900708 before writing a score artifact. It rejected a repeated boundary hash shared with case 139900718, which has the identical grid law and deterministic boundary observations. Shell time: 9.789 seconds elapsed, 5.515 user + 4.569 system seconds. It had no finalized process-tree metadata.
+- After correcting only the split-hash guard, a complete initial scoring/analysis output was generated and preserved as scores-pre-audit.jsonl, summary-pre-audit.json, and cases-pre-audit.csv. The initial analysis missed root-offset metadata on refused N cases and its retry_count field read the wrong case-row key.
+- The scorer was corrected to preserve assessment-only repeated boundary artifacts, retain training/assessment separation, and record target root-offset metadata for all statuses. The aggregator was corrected to use the S/U route field and per-split invalid counts.
+- Final scoring completed 1,024/1,024 score rows, process-tree CPU 13.468349 seconds, elapsed 13.028039 seconds. Final analysis used 5.685319 process CPU seconds and 5.701093 elapsed seconds.
+- The independent audit rechecked 460 exact proofs, 169 interval disproofs and 395 refusals across the four views. It compared all stable outputs to the completed pre-root-offset-metadata score pass; candidates, MSE, binary64 counts, proof labels, witnesses and complexity are identical.
+
+All post-processing attempts together remained below the separate 180 CPU-second / 360 elapsed-second allowance. The partial first scorer pass has only shell-reported CPU and is not represented as a process-tree measurement.

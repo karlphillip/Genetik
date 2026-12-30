@@ -2,11 +2,11 @@
 
 This benchmark tests one post-refusal profiled-intercept LM retry while preserving the original N result. It is benchmark-only and does not change Genetik code or defaults.
 
-The supplied handoff is `investigation/intercept-preservation-audit-20261230` at `4a6b3e3d1f994c133735a36064ae89c189d8ab79`. That directory contains its own README, task, derived files, worker patch, selector, smoke and schedule. The six other files named in the handoff request (`inputs.json`, `summary.json`, `refusals.csv`, `attribute.py`, and related README/task) actually belong to its pinned predecessor `investigation/guarded-upstream-attribution-20261230` at `51d63717bf90852e37ee81333d1177252eb7b746`; this branch preserves those files under `attribution_source/` with their original byte hashes. The published task’s first `build.sh` archive command extracted an empty tree when executed from its nested directory. This branch corrects that packaging path to archive `7f9e845…:genetik` from the repository root. No Genetik header or production source is changed.
+The input handoff is `investigation/intercept-preservation-audit-20261230` at `4a6b3e3d1f994c133735a36064ae89c189d8ab79`. Its predecessor refusal-attribution materials are from `investigation/guarded-upstream-attribution-20261230` at `51d63717bf90852e37ee81333d1177252eb7b746`; this branch preserves the full source bundle under `attribution_source/`, retains its original content hashes, and uses a sanitized relative-path checksum file. The exact pre-run protocol and one-shot schedule were frozen in commit `8ffef9621a2950b78ee3240efb28bb1762859725`. The schedule digest is `a12465744f9075d2e33ef9e0eadcc4add0ae1b8f9b3d468bcc343e8ce5fa2b4d`.
 
-The complete frozen protocol is in [PLAN.md](PLAN.md). The scheduled matrix has not been run at this protocol revision. All target, training, scoring and witness behavior is synthetic and documented there.
+The prospective panel has completed once: 256 datasets, 768 fitting calls, with the frozen N/S/U schedule. The authoritative results and the post-fit scoring corrections are documented in [REPORT.md](REPORT.md). No Genetik production header or source was changed.
 
-## Reproduction
+## Reproduction and audit
 
 Fetch the pinned dependencies directly from GitHub. From the repository root:
 
@@ -27,41 +27,43 @@ python3 -B "$d/tests.py"
 python3 -B "$d/smoke.py" "$build"
 python3 -B "$d/verify_binary64.py" "$build/worker"
 python3 -B "$d/replay.py" "$build/selector_test" "$(mktemp -d)/replay"
-ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
-  g++ -std=c++20 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined \
-      -fno-fast-math -ffp-contract=off -pthread -Wall -Wextra -Wpedantic -Werror \
-      -I"$d" -I"$build/genetik" "$build/screen.cpp" -o /tmp/intercept-worker-asan
-ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
-  /tmp/intercept-worker-asan contracts
 ```
 
-Compare the replay output directory with `derived/`. Reproduce the pinned upstream attribution from `attribution_source/` and compare both outputs byte-for-byte. The frozen schedule checksum can be checked with `sha256sum -c` against PLAN.md. Generate the disposable schedule and run the complete production runner, scorer and aggregator on it before any scheduled run:
+Compare the archived replay directory with `derived/`. Reproduce the pinned upstream attribution into a new temporary directory and compare its `summary.json` and `refusals.csv` byte-for-byte with `attribution_source/`. Verify source and artifact hashes with `sha256sum -c` from the directory in which each manifest's relative paths are based.
+
+The scheduled fitting command below is retained for transparency, but its exact 256-case schedule has already been consumed. Do not execute it as part of this qualification again. Fitting was run once, serially, at the pre-run commit. The scorer was run again only to correct post-fit artifact and subgroup metadata; it never sends data back to the fitting worker.
+
+To audit the published outcomes without any searches:
 
 ```bash
-python3 -B "$d/disposable_schedule.py" "$build/fixtures.py" > /tmp/intercept-disposable.json
-python3 -B "$d/run_training.py" "$build/worker" "$build/fixtures.py" /tmp/intercept-disposable.json /tmp/intercept-training.jsonl --disposable
-python3 -B "$d/score.py" "$build/worker" "$build/fixtures.py" /tmp/intercept-disposable.json /tmp/intercept-training.jsonl /tmp/intercept-scores.jsonl --disposable
-python3 -B "$d/analyze.py" /tmp/intercept-training.jsonl /tmp/intercept-scores.jsonl /tmp/intercept-report.json /tmp/intercept-cases.csv --disposable
+d=benchmarks/engineering/intercept_preservation_arm64_20261230
+python3 -B "$d/audit_results.py" \
+  "$d/schedule.json" "$d/results/training.jsonl" \
+  "$d/results/scores.jsonl" "$d/results/verification.json" \
+  --prior-scores "$d/results/scores-pre-audit.jsonl"
+python3 -B "$d/analyze.py" \
+  "$d/results/training.jsonl" "$d/results/scores.jsonl" \
+  /tmp/intercept-summary.json /tmp/intercept-cases.csv
 ```
 
-For the frozen panel, use the committed `schedule.json`, omit `--disposable`, and use new output paths. The scheduled runner and scorer refuse existing output paths. Run only once:
+The initial scoring implementation rejected a legitimate repeated fixed-boundary assessment artifact for two cases with the same generating equation. It also omitted root-offset metadata on refusal rows. Neither issue changed fitting or selection. The final scorer permits assessment-to-assessment duplication while continuing to reject duplicate splits within one case and all training/assessment overlap. It attaches root-offset classification to refused outcomes, so refused N cases are not misclassified as zero-offset. `scores-pre-audit.jsonl`, the initial aggregate outputs and timing logs are retained and labeled as non-authoritative. The final scoring records and summary were regenerated with the corrected checks. A result comparison confirms that all previously scored expressions, MSEs, binary64 counts, proof dispositions and interval witnesses remained unchanged.
 
-```bash
-python3 -B "$d/run_training.py" "$build/worker" "$build/fixtures.py" "$d/schedule.json" results/training.jsonl
-python3 -B "$d/score.py" "$build/worker" "$build/fixtures.py" "$d/schedule.json" results/training.jsonl results/scores.jsonl
-python3 -B "$d/analyze.py" results/training.jsonl results/scores.jsonl results/summary.json results/cases.csv
-```
+## Data flow and limits
 
-The task-listed schedule digest is checked by both production-path scripts. The runner sends only training rows to fitting children; scorer input is not created until training is complete. Any failed worker keeps its record and yields an incomplete panel. No fit retries.
+The runner constructs each synthetic target only to generate the 128 training rows and sends only those rows, the policy and the scheduled draw to its child. It does not send target strings, held-out rows, identity classifications or scores into fitting. After the complete training log is written, the separate scorer creates 128 training, 256 interpolation, 256 outside-box and 27 boundary observations. Training/interpolation/outside strict recovery requires finite MSE `<= 1e-24` on each split; boundary error is reported separately. Mathematical identity uses the pinned exact-rational checker. Non-proven cases are challenged with an outward-rounded interval witness on `[-1.4,1.4]^3`. Binary64 prediction equality is scored separately and is not treated as proof.
 
-`tests.py`, `smoke.py`, and `verify_binary64.py` exercise route, cap, prefix, binding, exact scorer-key, bitwise-equality, negative-control, and refusal behavior on disposable inputs. `attribution_source/attribute.py` is the published offline checker with its pinned source manifest and expected outputs. The original `derived/` is the archived retrospective replay and is never overwritten.
+All three policies use one strict-FP Release worker serially. Each child has 3 CPU seconds, 10 elapsed seconds and 512 MiB address space. The scheduled outer fitting limit is 600 process-tree CPU seconds and 900 elapsed seconds. Scoring plus analysis has a separate 180 CPU / 360 elapsed seconds allowance. The runner refuses output overwrite and makes no fit retry.
 
-## Output files
+## Evidence files
 
-- `results/training.jsonl`: one record per scheduled worker, raw stdout/stderr, per-child CPU/elapsed/RSS, attempts and prefix/route validation. No target string or held-out rows.
-- `results/scores.jsonl`: independent MSE, binary64 prediction equality, restricted identity, interval disposition and exact split digests for N, S, U, and the diagnostic first-eight N winner.
-- `results/cases.csv`: paired per-case results including family, grid/continuous class, work, CPU, MSE, identities, witness status and complexity.
-- `results/summary.json`: total, family and coefficient-class outcomes, exact paired tests with Holm correction, stratified bootstrap, CPU ratios and acceptance assessment.
-- `results/SHA256SUMS`: artifact checksums.
+- `PLAN.md`: pre-run frozen policies, acceptance criteria, statistical methods and resource ceilings.
+- `schedule.json`: fixed 256-case schedule with pinned SHA-256.
+- `results/training.jsonl`: all 768 raw fitting outputs, run bindings, attempts, profiling counters and per-child CPU/elapsed/RSS.
+- `results/scores.jsonl`: final 1,024 N/S/U/N-prefix score rows, independent MSE, mathematical proof/witness and binary64 counts.
+- `results/cases.csv`: paired per-case summary.
+- `results/summary.json`: family/grid results, paired tests, Holm adjustment, bootstrap intervals and acceptance decision.
+- `results/verification.json`: separate audit of identities, witnesses, bindings, caps and paired counts.
+- `results/*pre-audit*`: preserved outputs from the scoring/aggregation correction sequence. These are not final results.
+- `results/SHA256SUMS` and the top-level `SHA256SUMS`: checksums for the complete sanitized package.
 
-The interval witness checker only disproves real-function identity when two outward-rounded enclosures are separated at a point in the declared box. Its unresolved disposition is not proof. Bitwise equality compares the pinned C++ evaluator on the same split points and is not mathematical identity.
+The original archived 241-case replay is under `derived/` and is never overwritten. The upstream refusal inputs and attribution source are kept under `attribution_source/`.

@@ -1,0 +1,6 @@
+Frozen prospective build
+
+Command: bash benchmarks/engineering/intercept_preservation_arm64_20261230/build.sh <fresh-build-directory>
+C++ standard: C++20
+Flags: -O3 -DNDEBUG -fno-fast-math -ffp-contract=off -pthread -Wall -Wextra -Wpedantic -Werror
+Release build and both worker contract suites passed. Exact worker SHA-256 is recorded in results/training-runner.stdout.json and every run metadata binding.

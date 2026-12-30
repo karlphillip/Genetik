@@ -205,7 +205,7 @@ def main():
                           for d in ("proved", "disproved", "unresolved", "refused")}
                       for p in ("N", "S", "U", "N_prefix8")}
     bitwise = {p: {split: {"equal_rows": sum(r[p + "_binary64_equal_rows"].get(split, 0) for r in case_rows),
-                           "invalid_rows": sum(r[p + "_invalid"] for r in case_rows)}
+                           "invalid_rows": sum(r[p + "_invalid_by_split"].get(split, 0) for r in case_rows)}
                    for split in ("train", "interpolation", "outside", "boundary")}
                for p in ("N", "S", "U", "N_prefix8")}
     work = {}
@@ -223,7 +223,8 @@ def main():
             "worker_elapsed_seconds_median": statistics.median(float(r.get("elapsed_seconds",0)) for r in selected),
             "peak_rss_kib_max": max((int(r.get("peakrss_kib",0)) for r in selected), default=0),
             "peak_rss_kib_median": statistics.median(int(r.get("peakrss_kib",0)) for r in selected),
-            "retry_count": sum(bool(r.get("route",{}).get("selected_slot_zero_based",-1)>=0) for r in case_rows) if policy in "SU" else 0,
+            "retry_count": sum(r[policy + "_route"].get("selected_slot_zero_based", -1) >= 0
+                               for r in case_rows) if policy in "SU" else 0,
             "profiled_retry_work": {
                 "objective_evaluations": sum(int(r[2]) for r in profiled),
                 "jacobian_evaluations": sum(int(r[3]) for r in profiled),

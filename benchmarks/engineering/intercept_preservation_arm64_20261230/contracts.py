@@ -133,6 +133,32 @@ def exact_records(expected: set[tuple[int, str]], records: list[dict], key_field
     return found
 
 
+def validate_split_hashes(hashes: dict[str, str], seen_training: set[str],
+                          seen_assessment: set[str]) -> None:
+    """Reject training reuse/leakage while allowing repeated fixed assessment.
+
+    Boundary samples are deliberately the same 27 coordinates for each law.
+    Distinct cases can have the same generating equation, so their serialized
+    boundary rows can legitimately be identical. That is not train/test
+    leakage and does not influence candidate selection.
+    """
+    if set(hashes) != {"train", "interpolation", "outside", "boundary"}:
+        raise ValueError("unexpected split identity set")
+    values = tuple(hashes.values())
+    if any(not isinstance(value, str) or len(value) != 64 for value in values):
+        raise ValueError("missing/malformed split hash")
+    if len(set(values)) != 4:
+        raise ValueError("split artifacts are identical within a case")
+    train = hashes["train"]
+    assessment = {hashes[name] for name in ("interpolation", "outside", "boundary")}
+    if train in seen_training or train in seen_assessment:
+        raise ValueError("training artifact reused or overlaps assessment")
+    if assessment & seen_training:
+        raise ValueError("assessment artifact overlaps training")
+    seen_training.add(train)
+    seen_assessment.update(assessment)
+
+
 def validate_run_bindings(schedule: list[dict], records: list[dict]) -> dict[tuple[int, str], dict]:
     expected = {(int(plan["case"]), policy) for plan in schedule for policy in "NSU"}
     found = exact_records(expected, records)

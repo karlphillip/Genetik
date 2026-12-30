@@ -16,7 +16,60 @@ using InternalStatus = genetik_nonlinear_composition_detail::CompositionStatus;
 using InternalPlan = genetik_nonlinear_composition_detail::CompositionPlan;
 using InternalPolicy = genetik_nonlinear_composition_detail::CompositionPolicy;
 using InternalOptions = genetik_nonlinear_composition_detail::CompositionOptions;
-using InternalObserver = genetik_nonlinear_composition_detail::composition_detail::Observer;
+using NoopObserver = genetik_nonlinear_composition_detail::composition_detail::NoopObserver;
+
+struct ObserverMarker {};
+template <class T>
+concept HasProfileRows = requires(T work) { work.profileRows; };
+template <class T>
+concept HasProfileOperations = requires(T work) { work.profileOperations; };
+template <class T>
+concept HasCenteredProfileFields = requires(T work) { work.centeredRows; work.centeredColumns; };
+template <class T>
+concept HasFeatureConstructionFields = requires(T work) { work.primitivesBuilt; work.columnsBuilt; };
+template <class T>
+concept HasTangentDiagnostic = requires(T work) { work.tangentsScored; };
+template <class T>
+concept HasOrdinaryLossDiagnostics = requires(T work) {
+    work.ordinaryLossRows;
+    work.ordinaryLossOperations;
+};
+template <class T>
+concept HasScreeningInternals = requires(T work) {
+    work.singularPairs;
+    work.peakReconstructionEstimateBytes;
+};
+template <class T>
+concept HasRawLmWork = requires(T work) { work.ordinaryLM; work.profiledLM; };
+template <class T>
+concept HasWinningStartDetail = requires(T result) { result.winningStart; };
+template <class T>
+concept HasObserverTakingPublicOverload = requires(
+    std::shared_ptr<const RegressionProblem> problem, const ExpressionGrammar& grammar,
+    NonlinearCompositionFitConfig config, T& observer) {
+    fitNonlinearComposition(problem, grammar, config, observer);
+};
+static_assert(!HasProfileRows<NonlinearCompositionFitWork>);
+static_assert(!HasProfileOperations<NonlinearCompositionFitWork>);
+static_assert(!HasCenteredProfileFields<NonlinearCompositionFitWork>);
+static_assert(!HasFeatureConstructionFields<NonlinearCompositionFitWork>);
+static_assert(!HasTangentDiagnostic<NonlinearCompositionFitWork>);
+static_assert(!HasOrdinaryLossDiagnostics<NonlinearCompositionFitWork>);
+static_assert(!HasScreeningInternals<NonlinearCompositionFitWork>);
+static_assert(!HasRawLmWork<NonlinearCompositionFitWork>);
+static_assert(!HasWinningStartDetail<NonlinearCompositionFitResult>);
+static_assert(!HasObserverTakingPublicOverload<ObserverMarker>);
+
+struct TraceObserver : NoopObserver {
+    static constexpr bool captureDiagnostics = true;
+};
+
+Internal trace(const std::shared_ptr<const RegressionProblem>& problem, InternalPolicy policy,
+               const InternalOptions& options, const ExpressionGrammar& grammar) {
+    TraceObserver observer;
+    return genetik_nonlinear_composition_detail::composition_detail::invokeWithObserver(
+        problem, policy, options, grammar, observer);
+}
 
 void check(bool value, const char* message) {
     if (!value)
@@ -99,21 +152,35 @@ void audit(const genetik_nonlinear_composition_detail::CompositionWork& work) {
           "LM resource details mismatch");
 }
 
-struct StopBeforeSecondOrdinary final : InternalObserver {
+void verifyPublicWork(const NonlinearCompositionFitWork& publicWork,
+                      const genetik_nonlinear_composition_detail::CompositionWork& internalWork) {
+    check(publicWork.screenVisits == internalWork.visits && publicWork.starts == internalWork.starts &&
+              publicWork.fitLossAttempts == internalWork.fitLossAttempts &&
+              publicWork.reconstructionEvaluations == internalWork.reconstructionEvaluations &&
+              publicWork.reconstructionUnits == internalWork.reconstructionUnits &&
+              publicWork.estimatedScreeningWorkspaceBytes == InternalPlan::estimatedScreenBytes(),
+          "stable public diagnostics differ from internal trace");
+}
+
+struct StopBeforeSecondOrdinary {
+    static constexpr bool captureDiagnostics = true;
     ExecutionContext context;
-    void ordinaryReady(std::size_t slot) noexcept override {
+    void ordinaryReady(std::size_t slot) noexcept {
         if (slot == 1)
             context.requestStop();
     }
+    void profiledEvaluation() noexcept {}
 };
 
-struct ProfileOverlap final : InternalObserver {
+struct ProfileOverlap {
+    static constexpr bool captureDiagnostics = true;
     std::barrier<>& gate;
     ExecutionContext* peer;
     std::size_t calls{};
     ProfileOverlap(std::barrier<>& rendezvous, ExecutionContext* cancellationTarget)
         : gate(rendezvous), peer(cancellationTarget) {}
-    void profiledEvaluation() noexcept override {
+    void ordinaryReady(std::size_t) noexcept {}
+    void profiledEvaluation() noexcept {
         if (++calls == 1) {
             gate.arrive_and_wait();
             if (peer)
@@ -132,10 +199,14 @@ void contracts() {
           "default policy is not residual-ranked");
     const auto fit = fitNonlinearComposition(problem, grammar, config);
     verifyModel(fit, rows);
-    check(fit.work.screenVisits == 52'992 && fit.work.tangentsScored == 160 &&
+    check(fit.work.screenVisits == 52'992 &&
               fit.work.starts <= 10 && fit.work.fitLossAttempts <= 1'152 &&
-              fit.work.estimatedScreenBytes >= 1'360'000,
+              fit.work.estimatedScreeningWorkspaceBytes >= 1'360'000,
           "public resource diagnostics");
+    const auto fitTrace = trace(problem, InternalPolicy::ranked, InternalOptions{}, grammar);
+    verifyPublicWork(fit.work, fitTrace.work);
+    check(fitTrace.succeeded() && fitTrace.expression->sameRepresentation(*fit.expression),
+          "no-op public execution differs from diagnostic trace");
     check(nonlinearCompositionFitReasonName(fit.reason) == std::string_view("accepted"),
           "stable accepted reason name");
 
@@ -144,20 +215,20 @@ void contracts() {
             NonlinearCompositionFitPolicy::original});
     check(original.succeeded() && original.work.fitLossAttempts <= 1'152,
           "original strategy not available");
-    const auto privateOriginal = genetik_nonlinear_composition_detail::composition_detail::invoke(
-        problem, InternalPolicy::original, InternalOptions{}, grammar, nullptr);
+    const auto privateOriginal = trace(problem, InternalPolicy::original, InternalOptions{}, grammar);
     check(privateOriginal.status == original.reason &&
               privateOriginal.expression->sameRepresentation(*original.expression) &&
               privateOriginal.work.visits == original.work.screenVisits &&
               privateOriginal.work.fitLossAttempts == original.work.fitLossAttempts,
           "public wrapper changed original strategy");
+    verifyPublicWork(original.work, privateOriginal.work);
 
     NonlinearCompositionFitConfig shortScreen = config;
-    shortScreen.maxEstimatedScreenBytes = fit.work.estimatedScreenBytes - 1;
+    shortScreen.maxEstimatedScreenBytes = fit.work.estimatedScreeningWorkspaceBytes - 1;
     const auto refusedMemory = fitNonlinearComposition(problem, grammar, shortScreen);
     check(refusedMemory.reason == NonlinearCompositionFitReason::budget &&
               !refusedMemory.expression && refusedMemory.work.starts == 0 &&
-              refusedMemory.work.columnsBuilt == 0,
+              refusedMemory.work.screenVisits == 0,
           "screen workspace preflight did not refuse early");
     NonlinearCompositionFitConfig shortVisits = config;
     shortVisits.maxScreenVisits = NonlinearCompositionFitConfig::maximumScreenVisits - 1;
@@ -179,7 +250,7 @@ void contracts() {
           "zero reconstruction allowance was not refused early");
 
     NonlinearCompositionFitConfig exact = config;
-    exact.maxEstimatedScreenBytes = fit.work.estimatedScreenBytes;
+    exact.maxEstimatedScreenBytes = fit.work.estimatedScreeningWorkspaceBytes;
     exact.maxReconstructionUnits = fit.work.reconstructionUnits;
     exact.maxReconstructionEvaluations = fit.work.reconstructionEvaluations;
     const auto exactFit = fitNonlinearComposition(problem, grammar, exact);
@@ -291,19 +362,25 @@ void contracts() {
     check(cancelledResult.reason == NonlinearCompositionFitReason::cancelled &&
               !cancelledResult.expression && cancelledResult.work.starts == 0,
           "pre-requested cancellation leaked work/result");
+    InternalOptions cancelledTraceOptions;
+    cancelledTraceOptions.cancellation = &cancelled;
+    const auto cancelledTrace = trace(problem, InternalPolicy::ranked, cancelledTraceOptions, grammar);
+    check(cancelledTrace.status == cancelledResult.reason && !cancelledTrace.expression,
+          "preflight cancellation differs from internal trace");
+    verifyPublicWork(cancelledResult.work, cancelledTrace.work);
 
     StopBeforeSecondOrdinary stop;
     InternalOptions internalOptions;
     internalOptions.cancellation = &stop.context;
-    const auto partial = genetik_nonlinear_composition_detail::composition_detail::invoke(
-        problem, InternalPolicy::ranked, internalOptions, grammar, &stop);
+    const auto partial = genetik_nonlinear_composition_detail::composition_detail::invokeWithObserver(
+        problem, InternalPolicy::ranked, internalOptions, grammar, stop);
     check(partial.status == InternalStatus::cancelled && !partial.expression &&
               !partial.work.ordinaryLMComplete && partial.work.starts == 2 &&
               partial.work.fitLossAttempts == partial.work.trials[0].attempts,
           "partial ordinary cancellation accounting");
     audit(partial.work);
     std::cout << "nonlinear composition contracts passed; screen_bytes="
-              << fit.work.estimatedScreenBytes << " attempts=" << fit.work.fitLossAttempts
+              << fit.work.estimatedScreeningWorkspaceBytes << " attempts=" << fit.work.fitLossAttempts
               << " reconstruction_units=" << fit.work.reconstructionUnits
               << " tiny_scale=" << nonlinearCompositionFitReasonName(tinyFit.reason) << '\n';
 }
@@ -315,17 +392,15 @@ void archivedFixture(const std::string& inputPath, std::size_t expectedAttempts,
     const auto grammar = requiredGrammar();
     const auto result = fitNonlinearComposition(problem, grammar);
     verifyModel(result, rows);
-    check(result.winningStart == 9 && result.work.starts == 10 &&
-              result.work.fitLossAttempts == expectedAttempts &&
-              result.work.profiledLM.objectiveEvaluations == expectedProfileEvaluations,
+    check(result.work.starts == 10 && result.work.fitLossAttempts == expectedAttempts,
           "archived profiled-retry output changed");
-    const auto exact = genetik_nonlinear_composition_detail::composition_detail::invoke(
-        problem, InternalPolicy::ranked, InternalOptions{}, grammar, nullptr);
-    check(exact.succeeded() && exact.winner == result.winningStart &&
+    const auto exact = trace(problem, InternalPolicy::ranked, InternalOptions{}, grammar);
+    check(exact.succeeded() && exact.winner == 9 &&
               exact.expression->sameRepresentation(*result.expression) &&
               exact.work.fitLossAttempts == result.work.fitLossAttempts &&
               exact.work.profiledLM.objectiveEvaluations == expectedProfileEvaluations,
           "public API and private qualified execution disagree");
+    verifyPublicWork(result.work, exact.work);
 }
 
 void concurrent(const std::string& inputPath) {
@@ -341,11 +416,11 @@ void concurrent(const std::string& inputPath) {
     rightOptions.cancellation = &right;
     {
         std::jthread worker([&] {
-            interrupted = genetik_nonlinear_composition_detail::composition_detail::invoke(
-                problem, InternalPolicy::ranked, leftOptions, grammar, &stop);
+            interrupted = genetik_nonlinear_composition_detail::composition_detail::invokeWithObserver(
+                problem, InternalPolicy::ranked, leftOptions, grammar, stop);
         });
-        complete = genetik_nonlinear_composition_detail::composition_detail::invoke(
-            problem, InternalPolicy::ranked, rightOptions, grammar, &peer);
+        complete = genetik_nonlinear_composition_detail::composition_detail::invokeWithObserver(
+            problem, InternalPolicy::ranked, rightOptions, grammar, peer);
     }
     check(interrupted.status == InternalStatus::cancelled && !interrupted.expression,
           "interrupted composition returned a provisional expression");
@@ -361,8 +436,9 @@ void concurrent(const std::string& inputPath) {
           "profile cancellation partial work mismatch");
     const auto publicPeer = fitNonlinearComposition(problem, grammar);
     check(publicPeer.succeeded() && publicPeer.work.fitLossAttempts == 948 &&
-              publicPeer.work.profiledLM.objectiveEvaluations == 95,
+              publicPeer.work.reconstructionEvaluations == complete.work.reconstructionEvaluations,
           "public API did not preserve successful profiled retry accounting");
+    verifyPublicWork(publicPeer.work, complete.work);
     std::cout << "profile_cancelled_after=" << stop.calls << " peer_evaluations="
               << peer.calls << " charged_attempts=" << interrupted.work.fitLossAttempts << '\n';
 }

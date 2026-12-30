@@ -82,33 +82,26 @@ struct NonlinearCompositionFitConfig {
 };
 
 struct NonlinearCompositionFitWork {
+    // Number of feature-pair screening visits charged by the fixed search.
     std::size_t screenVisits{};
-    std::size_t singularPairs{};
+    // Fitting starts entered, including a start interrupted before completion.
     std::size_t starts{};
+    // Native training-loss attempts charged by entered starts, including the
+    // last bounded callback of an interrupted fit.
     std::size_t fitLossAttempts{};
+    // Coefficient-reconstruction prediction evaluations and deterministic work
+    // units charged across all entered starts, including partial work.
     std::size_t reconstructionEvaluations{};
     std::size_t reconstructionUnits{};
-    std::size_t profileRows{};
-    std::size_t profileOperations{};
-    std::size_t centeredRows{};
-    std::size_t centeredColumns{};
-    std::size_t primitivesBuilt{};
-    std::size_t columnsBuilt{};
-    std::size_t tangentsScored{};
-    std::size_t ordinaryLossRows{};
-    std::size_t ordinaryLossOperations{};
-    std::size_t estimatedScreenBytes{};
-    std::size_t peakReconstructionEstimateBytes{};
-    bool ordinaryLMComplete = true;
-    LMWork ordinaryLM{};
-    LMWork profiledLM{};
+    // Fixed modeled payload required by the screening phase. This is an
+    // estimate, not a limit on all allocations or process memory.
+    std::size_t estimatedScreeningWorkspaceBytes{};
 };
 
 struct NonlinearCompositionFitResult {
     NonlinearCompositionFitReason reason = NonlinearCompositionFitReason::unsupported;
     NonlinearCompositionFitWork work;
     std::optional<Expression> expression;
-    std::optional<std::size_t> winningStart;
     std::optional<double> trainingMse;
     std::optional<double> relativeResidual;
 
@@ -147,32 +140,17 @@ fitNonlinearComposition(const std::shared_ptr<const RegressionProblem>& problem,
         return result;
     }
 
-    const auto internal = genetik_nonlinear_composition_detail::composition_detail::invoke(problem, policy, options,
-                                                                         grammar, nullptr);
+    const auto internal = genetik_nonlinear_composition_detail::composition_detail::invoke(
+        problem, policy, options, grammar);
     result.reason = internal.status;
     result.work.screenVisits = internal.work.visits;
-    result.work.singularPairs = internal.work.singularPairs;
     result.work.starts = internal.work.starts;
     result.work.fitLossAttempts = internal.work.fitLossAttempts;
     result.work.reconstructionEvaluations = internal.work.reconstructionEvaluations;
     result.work.reconstructionUnits = internal.work.reconstructionUnits;
-    result.work.profileRows = internal.work.profileRows;
-    result.work.profileOperations = internal.work.profileOperations;
-    result.work.centeredRows = internal.work.centeredRows;
-    result.work.centeredColumns = internal.work.centeredColumns;
-    result.work.primitivesBuilt = internal.work.primitivesBuilt;
-    result.work.columnsBuilt = internal.work.columnsBuilt;
-    result.work.tangentsScored = internal.work.tangentsScored;
-    result.work.ordinaryLossRows = internal.work.ordinaryLossRows;
-    result.work.ordinaryLossOperations = internal.work.ordinaryLossOperations;
-    result.work.estimatedScreenBytes =
+    result.work.estimatedScreeningWorkspaceBytes =
         genetik_nonlinear_composition_detail::CompositionPlan::estimatedScreenBytes();
-    result.work.peakReconstructionEstimateBytes = internal.work.peakReconstructionEstimate;
-    result.work.ordinaryLMComplete = internal.work.ordinaryLMComplete;
-    result.work.ordinaryLM = internal.work.ordinaryLM;
-    result.work.profiledLM = internal.work.profiledLM;
     if (internal.winner) {
-        result.winningStart = internal.winner;
         const auto& score = internal.work.trials[*internal.winner].score;
         result.trainingMse = score.mse;
         result.relativeResidual = score.relative;

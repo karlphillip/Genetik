@@ -12,6 +12,7 @@
 #include <span>
 #include <stdexcept>
 #include <tuple>
+#include <type_traits>
 #include <typeinfo>
 #include <utility>
 #include <vector>
@@ -70,11 +71,13 @@ struct CompositionResult {
 };
 namespace composition_detail {
 using std::size_t;
-// Test synchronization only. No global mutable hooks and no public callback.
-struct Observer {
-    virtual ~Observer() = default;
-    virtual void ordinaryReady(size_t) noexcept {}
-    virtual void profiledEvaluation() noexcept {}
+// Test synchronization only. The observer is an internal template parameter,
+// so the production no-op observer is compiled away and no callback surface or
+// global mutable hook is present in the supported API.
+struct NoopObserver {
+    static constexpr bool captureDiagnostics = false;
+    void ordinaryReady(size_t) const noexcept {}
+    void profiledEvaluation() const noexcept {}
 };
 struct Declined {
     CompositionStatus status;
@@ -208,7 +211,9 @@ struct Library {
     Vec y{};
     double avg{}, ss{};
     std::vector<Column> primary, side;
-    Library(const Rows& rows, const CompositionOptions& options, CompositionWork& work) {
+    template <bool CaptureDiagnostics>
+    Library(const Rows& rows, const CompositionOptions& options, CompositionWork& work,
+            std::bool_constant<CaptureDiagnostics>) {
         require(rows.size() == n, "row count");
         for (size_t r = 0; r < n; ++r)
             y[r] = rows[r].target;
@@ -221,7 +226,8 @@ struct Library {
             for (size_t r = 0; r < n; ++r)
                 p.values[r] = e.evaluate(rows[r].inputs).value();
             atoms.push_back(p);
-            ++work.primitivesBuilt;
+            if constexpr (CaptureDiagnostics)
+                ++work.primitivesBuilt;
         };
         for (unsigned i = 0; i < CompositionPlan::variables; i++)
             push(Model::variable(i, 3, limits));
@@ -233,7 +239,8 @@ struct Library {
         auto build = [&](std::vector<Column>& dest, Form form) {
             poll(options);
             dest.emplace_back(form, atoms, y);
-            ++work.columnsBuilt;
+            if constexpr (CaptureDiagnostics)
+                ++work.columnsBuilt;
         };
         for (size_t i = 0; i < atoms.size(); ++i) {
             for (auto a : transforms)
@@ -329,7 +336,9 @@ inline double tangent(const Library& l, const Start& s) {
 struct Pool {
     std::array<std::vector<Start>, 2> group;
 
-    Pool(const Library& l, const CompositionOptions& options, CompositionWork& work) {
+    template <bool CaptureDiagnostics>
+    Pool(const Library& l, const CompositionOptions& options, CompositionWork& work,
+         std::bool_constant<CaptureDiagnostics>) {
         group[0].reserve(33);
         group[1].reserve(129);
         // Keep separate solo and paired slots. An extra column can make the
@@ -346,7 +355,8 @@ struct Pool {
                     double ab = dot(a.value, b.value);
                     const double det = a.norm * b.norm - ab * ab;
                     if (!(det > 1e-10 * a.norm * b.norm)) {
-                        ++work.singularPairs;
+                        if constexpr (CaptureDiagnostics)
+                            ++work.singularPairs;
                         continue;
                     }
                     u = (a.rhs * b.norm - b.rhs * ab) / det;
@@ -376,7 +386,8 @@ struct Pool {
                 poll(options);
                 g[k].rank = k;
                 g[k].tangent = tangent(l, g[k]);
-                ++work.tangentsScored;
+                if constexpr (CaptureDiagnostics)
+                    ++work.tangentsScored;
             }
     }
     std::vector<Start> choose() const {
@@ -501,12 +512,13 @@ inline bool profileResidualAndJacobian(LMResidualEvaluation& evaluation, std::si
 // additive intercept. The public strict-FP evaluator and existing checked
 // parameter Jacobian remain authoritative. The intercept and its Jacobian
 // projection are computed from training rows alone.
+template <class Observer>
 inline ProfiledFit fitWithProfiledIntercept(const Expression& input,
                                             const std::shared_ptr<const RegressionProblem>& problem,
                                             std::size_t maximumLossAttempts, double lowerBound,
                                             double upperBound, double gradientTolerance,
                                             std::size_t maximumMathematicalOperations,
-                                            const ExecutionContext* context, Observer* observer) {
+                                            const ExecutionContext* context, Observer& observer) {
     if (!maximumLossAttempts || !problem || !std::isfinite(lowerBound) ||
         !std::isfinite(upperBound) || lowerBound > upperBound ||
         !std::isfinite(gradientTolerance) || gradientTolerance <= 0 ||
@@ -573,15 +585,18 @@ inline ProfiledFit fitWithProfiledIntercept(const Expression& input,
         InterceptProfileWork profile;
         const bool profiledOk = profileResidualAndJacobian(
             evaluation, jac ? selected.size() : 0, lowerBound, upperBound, allowance, profile);
-        profileOperations += profile.extraOperations;
-        if (profile.extraOperations)
-            profileRows += evaluation.residuals.size();
+        if constexpr (Observer::captureDiagnostics) {
+            profileOperations += profile.extraOperations;
+            if (profile.extraOperations)
+                profileRows += evaluation.residuals.size();
+        }
         if (!profiledOk)
             return evaluation;
-        if (jac && profile.interior) {
-            centeredRows += evaluation.residuals.size();
-            centeredColumns += selected.size();
-        }
+        if constexpr (Observer::captureDiagnostics)
+            if (jac && profile.interior) {
+                centeredRows += evaluation.residuals.size();
+                centeredColumns += selected.size();
+            }
         mostRecentBias = profile.bias;
         mostRecentParameters.assign(theta.begin(), theta.end());
         return evaluation;
@@ -593,8 +608,7 @@ inline ProfiledFit fitWithProfiledIntercept(const Expression& input,
     LMResidualFunction profiled = [&](std::span<const double> theta, bool jac,
                                       std::size_t allowance) {
         auto evaluation = evaluateProfile(theta, jac, allowance);
-        if (observer)
-            observer->profiledEvaluation();
+        observer.profiledEvaluation();
         if (context && context->stopRequested())
             observedStop.store(true, std::memory_order_relaxed);
         return evaluation;
@@ -697,9 +711,10 @@ inline void validate(const std::shared_ptr<const RegressionProblem>& problem,
 }
 
 // The result owns its winner. A failed or interrupted run never exposes a provisional fit.
+template <class Observer>
 inline void run(const std::shared_ptr<const RegressionProblem>& p, CompositionPolicy policy,
                 const CompositionOptions& options, const ExpressionGrammar& callerGrammar,
-                CompositionResult& out, Observer* observer) {
+                CompositionResult& out, Observer& observer) {
     using Status = CompositionStatus;
     validate(p, policy, options, callerGrammar);
     auto& w = out.work;
@@ -707,8 +722,9 @@ inline void run(const std::shared_ptr<const RegressionProblem>& p, CompositionPo
     CoefficientReconstructionConfig recon{CoefficientReconstructionPolicy::combined, g};
     recon.cancellation = options.cancellation;
     recon.maxEstimatedScratchBytes = CompositionPlan::reconstructionScratch;
-    const Library lib(p->trainingRows(), options, w);
-    const Pool pool(lib, options, w);
+    const Library lib(p->trainingRows(), options, w,
+                      std::bool_constant<Observer::captureDiagnostics>{});
+    const Pool pool(lib, options, w, std::bool_constant<Observer::captureDiagnostics>{});
     const auto chosen = pool.choose();
     require(chosen.size() == CompositionPlan::prefix, "ordinary starts");
     ConstantFitConfig cfg;
@@ -753,33 +769,38 @@ inline void run(const std::shared_ptr<const RegressionProblem>& p, CompositionPo
                 cfg.upper, cfg.levenbergMarquardt.gradientTolerance,
                 cfg.levenbergMarquardt.maxMathematicalOperations, options.cancellation, observer);
             t.attempts = f.work.objectiveEvaluations;
-            w.profiledLM = f.work;
-            w.profileRows = f.profileRows;
-            w.profileOperations = f.profileOperations;
-            w.centeredRows = f.centeredRows;
-            w.centeredColumns = f.centeredColumns;
+            if constexpr (Observer::captureDiagnostics) {
+                w.profiledLM = f.work;
+                w.profileRows = f.profileRows;
+                w.profileOperations = f.profileOperations;
+                w.centeredRows = f.centeredRows;
+                w.centeredColumns = f.centeredColumns;
+            }
             if (f.returnedAcceptedBias)
                 model = f.expression;
         } else {
             TrainingObjective objective(p, CompositionPlan::attemptsPerStart);
             objective.setExecutionContext(options.cancellation);
-            if (observer)
-                observer->ordinaryReady(slot);
+            observer.ordinaryReady(slot);
             auto charge = [&] {
                 t.attempts = objective.work().lossAttempts;
-                w.ordinaryLossRows += objective.work().rowAttempts;
-                w.ordinaryLossOperations += objective.supplementalWork().mathematicalOperations;
+                if constexpr (Observer::captureDiagnostics) {
+                    w.ordinaryLossRows += objective.work().rowAttempts;
+                    w.ordinaryLossOperations += objective.supplementalWork().mathematicalOperations;
+                }
             };
             try {
                 auto fitted = fitConstants(model, objective, cfg);
                 charge();
                 require(t.attempts == fitted.lossAttempts, "LM accounting");
-                mergeLMWork(w.ordinaryLM, fitted.optimizerWork);
+                if constexpr (Observer::captureDiagnostics)
+                    mergeLMWork(w.ordinaryLM, fitted.optimizerWork);
                 model = std::move(fitted.expression);
             } catch (const EvaluationCancelled&) {
                 charge();
                 w.fitLossAttempts += t.attempts;
-                w.ordinaryLMComplete = false;
+                if constexpr (Observer::captureDiagnostics)
+                    w.ordinaryLMComplete = false;
                 throw Declined{Status::cancelled};
             }
         }
@@ -787,9 +808,11 @@ inline void run(const std::shared_ptr<const RegressionProblem>& p, CompositionPo
         require(t.attempts <= CompositionPlan::attemptsPerStart, "LM cap");
         poll(options);
         const auto rec = reconstructCoefficients(*p, model, recon);
-        t.reconstruction = rec.work;
-        w.peakReconstructionEstimate =
-            std::max(w.peakReconstructionEstimate, rec.work.estimatedScratchBytes);
+        if constexpr (Observer::captureDiagnostics) {
+            t.reconstruction = rec.work;
+            w.peakReconstructionEstimate =
+                std::max(w.peakReconstructionEstimate, rec.work.estimatedScratchBytes);
+        }
         w.reconstructionEvaluations += rec.work.evaluations();
         w.reconstructionUnits += rec.work.units.total();
         using Reason = CoefficientReconstructionReason;
@@ -821,10 +844,11 @@ inline void run(const std::shared_ptr<const RegressionProblem>& p, CompositionPo
     out.expression = std::move(winner);
     out.status = out.expression ? Status::accepted : Status::residualRejected;
 }
+template <class Observer>
 [[nodiscard]] inline CompositionResult
-invoke(const std::shared_ptr<const RegressionProblem>& training, CompositionPolicy policy,
-       const CompositionOptions& options, const ExpressionGrammar& callerGrammar,
-       Observer* observer) {
+invokeWithObserver(const std::shared_ptr<const RegressionProblem>& training,
+                   CompositionPolicy policy, const CompositionOptions& options,
+                   const ExpressionGrammar& callerGrammar, Observer& observer) {
     CompositionResult result;
     try {
         run(training, policy, options, callerGrammar, result, observer);
@@ -832,6 +856,12 @@ invoke(const std::shared_ptr<const RegressionProblem>& training, CompositionPoli
         result.status = refusal.status;
     }
     return result;
+}
+[[nodiscard]] inline CompositionResult
+invoke(const std::shared_ptr<const RegressionProblem>& training, CompositionPolicy policy,
+       const CompositionOptions& options, const ExpressionGrammar& callerGrammar) {
+    NoopObserver observer;
+    return invokeWithObserver(training, policy, options, callerGrammar, observer);
 }
 } // namespace composition_detail
 

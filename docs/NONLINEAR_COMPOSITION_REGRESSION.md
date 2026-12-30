@@ -77,15 +77,47 @@ allocation failures and unexpected operational exceptions propagate.
 
 ## Work, memory and cancellation
 
-`NonlinearCompositionFitWork` reports screening visits and singular pairs,
-fit loss attempts, reconstruction evaluations and units, profiled-intercept
-rows/operations, centered Jacobian rows/columns, LM records and ordinary loss
-row/operation accounting. The screen estimate is an ABI-dependent modeled
-payload figure. It is not a hard cap on all allocations or process RSS. It
-excludes allocator metadata, implementation-specific excess capacity, input
-and result objects, stack/runtime overhead, native LM storage and other
-unmodeled temporary allocations. Work units are algorithmic accounting, not a
-CPU-time guarantee.
+`NonlinearCompositionFitWork` exposes only stable caller-facing accounting:
+
+- `screenVisits` counts feature-pair screening visits charged by the fixed
+  policy.
+- `starts` counts fitting starts entered, including a start interrupted before
+  it completes.
+- `fitLossAttempts` counts native training-loss attempts charged by entered
+  starts, including the last bounded callback of an interrupted fit.
+- `reconstructionEvaluations` and `reconstructionUnits` are the corresponding
+  cumulative coefficient-reconstruction charges across entered starts; partial
+  work remains reported when cancellation or a resource refusal interrupts a
+  start.
+- `estimatedScreeningWorkspaceBytes` is the fixed modeled payload required by
+  screening. It is reported even when preflight refuses before screening starts.
+
+For preflight refusal, no fitting start or screening visit has begun; the
+workspace estimate still describes the requirement that failed the configured
+ceiling. A cancellation or later budget refusal retains work already charged,
+but the result contains no provisional expression. These counters describe
+algorithmic work, not CPU-time guarantees.
+
+The screening workspace figure is an ABI-dependent modeled payload, not a hard
+cap on all allocations or process RSS. It excludes allocator metadata,
+implementation-specific excess capacity, input and result objects,
+stack/runtime overhead, native LM storage and other unmodeled temporary
+allocations. Detailed LM/profile/Jacobian and feature-construction diagnostics
+used by qualification remain internal and are not part of the supported API.
+The retained 164-call public API differential replay uses the corrected
+`benchmarks/engineering/nonlinear_composition_public_api_20261230/replay_public_api_surface_correction.cpp`
+worker with `replay_164.py`. It opts into the private detailed trace; ordinary
+API calls use the compile-time no-op observer and do not collect those
+profiling counters. From the repository root:
+
+```bash
+g++ -std=c++20 -O2 -ffp-contract=off -fno-fast-math -pthread -Wall -Wextra \
+  -Wpedantic -Werror -Igenetik \
+  benchmarks/engineering/nonlinear_composition_public_api_20261230/replay_public_api_surface_correction.cpp \
+  -o /tmp/nonlinear_composition_replay
+python3 benchmarks/engineering/nonlinear_composition_public_api_20261230/replay_164.py \
+  /tmp/nonlinear_composition_replay /tmp/composition-replay-164
+```
 
 The implementation retains the qualified limits: 52,992 screening visits,
 eight ordinary starts, at most one conditional retry, 128 loss attempts per

@@ -1,0 +1,42 @@
+{
+  "G_disproved": 85,
+  "calls": 247,
+  "cases": 256,
+  "cpu_ratio": 75.80371339449961,
+  "decisions": {
+    "ambiguous": 9,
+    "keep": 14,
+    "matched": 144,
+    "miss": 77,
+    "upstream_refusal": 9,
+    "veto": 3
+  },
+  "differences": {},
+  "input": "a744c066a593c55d43f161bc93871240d7dac679e4586e1e94c7e8f5e083eb8a",
+  "native_cpu": 0.8752099999999999,
+  "passed": true,
+  "reference_cpu": 66.344168,
+  "totals": {
+    "G_all_bits": 140,
+    "G_lost_proofs": 0,
+    "G_lost_strict": 0,
+    "G_proofs": 162,
+    "G_strict": 246,
+    "G_wrong_changes": 0,
+    "O_proofs": 62,
+    "O_strict": 244,
+    "QR_rows": 145536,
+    "U_proofs": 163,
+    "U_strict": 246,
+    "candidates": 3062855,
+    "checks": 4936623,
+    "guard_checks": 10416,
+    "guard_trials": 1386,
+    "hits": 323
+  },
+  "vetoes": [
+    138900012,
+    138900021,
+    138900206
+  ]
+}

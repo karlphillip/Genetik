@@ -1,0 +1,14 @@
+{
+  "calls": 363,
+  "cpu": 1.8022429999999998,
+  "elapsed": 1.850539079401642,
+  "exit": 0,
+  "inner_cpu": 1.644628,
+  "log": "621b2fbe45a790c5d5c4e1c54a046b7d9ed3b62895e95d2910c8c279f4d51613",
+  "maxrss_kib": 17308,
+  "mode": "native",
+  "panel": "audit",
+  "sha": "4174aa56443665f913614bf9ecde3e89a7580a19aa299c3b02eb099402cde682",
+  "worker": "08a0fe55e92fd5ad4dbb2478be47f68cf9a85f684e34e3fcf6ce6886d66dfbb3",
+  "workers": 1
+}

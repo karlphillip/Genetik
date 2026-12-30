@@ -1,0 +1,95 @@
+{
+  "audit": {
+    "calls": 363,
+    "cases": 513,
+    "gains": 75,
+    "incumbent_proofs": 226,
+    "losses": 0,
+    "replacements": 223,
+    "replacements_all_bits": 216,
+    "replacements_proved": 223,
+    "selected_proofs": 301,
+    "strict_losses": 0,
+    "vetoes": [
+      {
+        "case": 134900114,
+        "retained_proof": 1,
+        "unguarded_proof": 1
+      },
+      {
+        "case": 134900138,
+        "retained_proof": 1,
+        "unguarded_proof": 0
+      },
+      {
+        "case": 134900141,
+        "retained_proof": 1,
+        "unguarded_proof": 1
+      },
+      {
+        "case": 134900144,
+        "retained_proof": 1,
+        "unguarded_proof": 1
+      },
+      {
+        "case": 135900003,
+        "retained_proof": 0,
+        "unguarded_proof": 0
+      },
+      {
+        "case": 135900102,
+        "retained_proof": 1,
+        "unguarded_proof": 0
+      },
+      {
+        "case": 135900105,
+        "retained_proof": 1,
+        "unguarded_proof": 1
+      },
+      {
+        "case": 135900114,
+        "retained_proof": 1,
+        "unguarded_proof": 1
+      },
+      {
+        "case": 135900136,
+        "retained_proof": 1,
+        "unguarded_proof": 1
+      },
+      {
+        "case": 130900329,
+        "retained_proof": 0,
+        "unguarded_proof": 1
+      }
+    ]
+  },
+  "confirmation": {
+    "calls": 247,
+    "cases": 256,
+    "gains": 100,
+    "incumbent_proofs": 62,
+    "losses": 0,
+    "replacements": 144,
+    "replacements_all_bits": 132,
+    "replacements_proved": 144,
+    "selected_proofs": 162,
+    "strict_losses": 0,
+    "vetoes": [
+      {
+        "case": 138900206,
+        "retained_proof": 0,
+        "unguarded_proof": 1
+      },
+      {
+        "case": 138900021,
+        "retained_proof": 1,
+        "unguarded_proof": 1
+      },
+      {
+        "case": 138900012,
+        "retained_proof": 0,
+        "unguarded_proof": 0
+      }
+    ]
+  }
+}

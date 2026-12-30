@@ -1,0 +1,17 @@
+{
+  "binary": "cda7ae4e4292449325b465f5e62f69d507838336d9920420f8926b17208d682b",
+  "chunks": [
+    {
+      "calls": 363,
+      "elapsed": 1.5771261930003675,
+      "first": 131900332
+    }
+  ],
+  "cpu": 1.547282,
+  "elapsed": 1.5823987000003399,
+  "input": "4174aa56443665f913614bf9ecde3e89a7580a19aa299c3b02eb099402cde682",
+  "maxrss_kib": 20928,
+  "mode": "release",
+  "output": "fefef7c7878046d2dff002e856ff2716b74ddc147d652ec43407fa4624e768d6",
+  "panel": "audit"
+}

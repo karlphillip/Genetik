@@ -1,0 +1,16 @@
+{
+  "decisions": {
+    "alreadyMatched": 29,
+    "ambiguous": 12,
+    "neighborCollision": 10,
+    "noMatch": 89,
+    "refined": 223
+  },
+  "max_rows": 452343,
+  "observed": 363,
+  "panel": "audit",
+  "record_sha256": "fefef7c7878046d2dff002e856ff2716b74ddc147d652ec43407fa4624e768d6",
+  "reference_proofs": 301,
+  "rows": 12523604,
+  "upstream_refusals": 150
+}

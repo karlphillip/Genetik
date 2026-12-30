@@ -1,0 +1,259 @@
+{
+  "release": {
+    "audit": {
+      "binary": "cda7ae4e4292449325b465f5e62f69d507838336d9920420f8926b17208d682b",
+      "chunks": [
+        {
+          "calls": 363,
+          "elapsed": 1.6350765240003966,
+          "first": 131900332
+        }
+      ],
+      "cpu": 1.572247,
+      "elapsed": 1.6661023780006872,
+      "input": "4174aa56443665f913614bf9ecde3e89a7580a19aa299c3b02eb099402cde682",
+      "maxrss_kib": 21028,
+      "mode": "release",
+      "output": "fefef7c7878046d2dff002e856ff2716b74ddc147d652ec43407fa4624e768d6",
+      "panel": "audit"
+    },
+    "confirmation": {
+      "binary": "cda7ae4e4292449325b465f5e62f69d507838336d9920420f8926b17208d682b",
+      "chunks": [
+        {
+          "calls": 247,
+          "elapsed": 0.8799910609996004,
+          "first": 138900731
+        }
+      ],
+      "cpu": 0.8689839999999999,
+      "elapsed": 0.8881318089997876,
+      "input": "a744c066a593c55d43f161bc93871240d7dac679e4586e1e94c7e8f5e083eb8a",
+      "maxrss_kib": 20728,
+      "mode": "release",
+      "output": "0ca8a1eff7629824eac510b495cefde5297a1df668e91e5dfab26de9d00f3b1a",
+      "panel": "confirmation"
+    }
+  },
+  "sanitize": {
+    "audit": {
+      "binary": "0ff4e6eabd55d8f52b88624a2eb3a85069222d32e7739bc379b18cf3198348df",
+      "chunks": [
+        {
+          "calls": 16,
+          "elapsed": 0.3227592020002703,
+          "first": 131900332
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.6446933839997655,
+          "first": 135900001
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.38386640599946986,
+          "first": 135900019
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.3504033859999254,
+          "first": 135900040
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.3724754109998685,
+          "first": 135900110
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.35508087699963653,
+          "first": 135900127
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.17674358200019924,
+          "first": 135900145
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.7650237449997803,
+          "first": 135900213
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.10885404599957837,
+          "first": 135900602
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.13502845800030627,
+          "first": 135900704
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.11992692900003021,
+          "first": 136900581
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.1952331080001386,
+          "first": 130900128
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.3130771830001322,
+          "first": 130900209
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.15900560799946106,
+          "first": 130900100
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.17090556800030754,
+          "first": 130900028
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.14249163300064538,
+          "first": 130900601
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.16914830099995015,
+          "first": 130900302
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.3369873209994694,
+          "first": 130901005
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.24996721899969998,
+          "first": 130900403
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.22101131900035398,
+          "first": 130900008
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.24390333400060626,
+          "first": 130900501
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.19277457799944386,
+          "first": 130900015
+        },
+        {
+          "calls": 11,
+          "elapsed": 0.16451763699933508,
+          "first": 130900404
+        }
+      ],
+      "cpu": 5.676788999999999,
+      "elapsed": 6.3087208000006285,
+      "input": "4174aa56443665f913614bf9ecde3e89a7580a19aa299c3b02eb099402cde682",
+      "maxrss_kib": 21124,
+      "mode": "sanitize",
+      "output": "fefef7c7878046d2dff002e856ff2716b74ddc147d652ec43407fa4624e768d6",
+      "panel": "audit"
+    },
+    "confirmation": {
+      "binary": "0ff4e6eabd55d8f52b88624a2eb3a85069222d32e7739bc379b18cf3198348df",
+      "chunks": [
+        {
+          "calls": 16,
+          "elapsed": 0.199664157999905,
+          "first": 138900731
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.26816808199964726,
+          "first": 138900314
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.21832787899984396,
+          "first": 138900222
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.19706681800016668,
+          "first": 138900404
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.16334438899957604,
+          "first": 138900316
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.2369968590001008,
+          "first": 138900426
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.21208360200034804,
+          "first": 138900728
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.2693890270002157,
+          "first": 138900127
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.22764508300042507,
+          "first": 138900229
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.2845318870004121,
+          "first": 138900508
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.17610521299957327,
+          "first": 138900006
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.17666173999987222,
+          "first": 138900628
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.25288492099934956,
+          "first": 138900123
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.18556459600040398,
+          "first": 138900515
+        },
+        {
+          "calls": 16,
+          "elapsed": 0.18995295999957307,
+          "first": 138900413
+        },
+        {
+          "calls": 7,
+          "elapsed": 0.13102025900025183,
+          "first": 138900215
+        }
+      ],
+      "cpu": 2.963741,
+      "elapsed": 3.3982960130006177,
+      "input": "a744c066a593c55d43f161bc93871240d7dac679e4586e1e94c7e8f5e083eb8a",
+      "maxrss_kib": 20892,
+      "mode": "sanitize",
+      "output": "0ca8a1eff7629824eac510b495cefde5297a1df668e91e5dfab26de9d00f3b1a",
+      "panel": "confirmation"
+    }
+  }
+}

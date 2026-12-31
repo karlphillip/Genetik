@@ -32,7 +32,7 @@ if(NOT public_links STREQUAL "Threads::Threads" OR public_link_options)
 endif()
 add_executable(installed_consumer main.cpp other.cpp constructive_initializer.cpp quadratic_fit.cpp mixed.c nonlinear_pair.cpp nonlinear_pair_peer.cpp
     coefficient_reconstruction.cpp coefficient_reconstruction_peer.cpp guarded_coefficient_refinement.cpp
-    guarded_coefficient_refinement_peer.cpp)
+    guarded_coefficient_refinement_peer.cpp nonlinear_composition.cpp nonlinear_composition_peer.cpp)
 target_link_libraries(installed_consumer PRIVATE Genetik::Genetik)
 add_subdirectory(quickstarts)
 add_subdirectory(oop_consumer)

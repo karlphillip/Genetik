@@ -64,6 +64,9 @@ PORTABLE = {
     'genetik_coefficient_reconstruction_contracts', 'genetik_coefficient_reconstruction_quickstart',
     'genetik_guarded_coefficient_refinement_contracts', 'genetik_guarded_coefficient_refinement_quickstart',
     'genetik_nonlinear_pair_contracts', 'genetik_nonlinear_pair_quickstart',
+    'genetik_nonlinear_composition_contracts', 'genetik_nonlinear_composition_overlap',
+    'genetik_nonlinear_composition_fixture_141900100', 'genetik_nonlinear_composition_fixture_141900201',
+    'genetik_nonlinear_composition_quickstart',
     'genetik_final_refinement_contracts',
     'genetik_rank_fallback_bounded_pipeline_contracts',
     'genetik_bounded_study_pipeline_contracts',
@@ -88,7 +91,7 @@ PORTABLE = {
     'genetik_scalar_quickstart', 'genetik_symbolic_quickstart', 'genetik_oop_contracts',
     'genetik_concurrency_contracts', 'genetik_oop_parallel', 'genetik_character_parallel',
 }
-TSAN = {'genetik_d6_overlap','genetik_d5_iteration_overlap', 'genetik_d5_recurrence_overlap', 'genetik_d5_scientific_overlap', 'genetik_d5_symbolic_overlap', 'genetik_d5_dimension_overlap','genetik_discrete_overlap','genetik_discrete_iteration_overlap','genetik_discrete_prime_overlap','genetik_checkpoint_overlap','genetik_prime_exact_overlap','genetik_integral_overlap','genetik_derivative_regression_overlap','genetik_derivative_overlap', 'genetik_template_overlap', 'genetik_parsing_overlap', 'genetik_scientific_contracts', 'genetik_typed_preparation_overlap', 'genetik_concurrency_contracts', 'genetik_oop_parallel', 'genetik_typed_overlap'}
+TSAN = {'genetik_d6_overlap','genetik_d5_iteration_overlap', 'genetik_d5_recurrence_overlap', 'genetik_d5_scientific_overlap', 'genetik_d5_symbolic_overlap', 'genetik_d5_dimension_overlap','genetik_discrete_overlap','genetik_discrete_iteration_overlap','genetik_discrete_prime_overlap','genetik_checkpoint_overlap','genetik_prime_exact_overlap','genetik_integral_overlap','genetik_nonlinear_composition_overlap','genetik_derivative_regression_overlap','genetik_derivative_overlap', 'genetik_template_overlap', 'genetik_parsing_overlap', 'genetik_scientific_contracts', 'genetik_typed_preparation_overlap', 'genetik_concurrency_contracts', 'genetik_oop_parallel', 'genetik_typed_overlap'}
 
 
 def main():

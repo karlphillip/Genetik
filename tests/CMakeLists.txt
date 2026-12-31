@@ -27,6 +27,24 @@ add_executable(genetik_nonlinear_pair_tests nonlinear_pair_regression.cpp nonlin
 target_link_libraries(genetik_nonlinear_pair_tests PRIVATE Genetik::Genetik)
 add_test(NAME genetik_nonlinear_pair_contracts COMMAND genetik_nonlinear_pair_tests)
 set_tests_properties(genetik_nonlinear_pair_contracts PROPERTIES TIMEOUT 900)
+add_executable(genetik_nonlinear_composition_tests
+    nonlinear_composition_regression.cpp nonlinear_composition_peer.cpp)
+target_link_libraries(genetik_nonlinear_composition_tests PRIVATE Genetik::Genetik)
+add_test(NAME genetik_nonlinear_composition_contracts
+    COMMAND genetik_nonlinear_composition_tests contracts)
+set_tests_properties(genetik_nonlinear_composition_contracts PROPERTIES TIMEOUT 180)
+add_test(NAME genetik_nonlinear_composition_overlap
+    COMMAND genetik_nonlinear_composition_tests concurrent
+            ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/nonlinear_composition/141900100.tsv)
+set_tests_properties(genetik_nonlinear_composition_overlap PROPERTIES TIMEOUT 180)
+add_test(NAME genetik_nonlinear_composition_fixture_141900100
+    COMMAND genetik_nonlinear_composition_tests fixture 948
+            ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/nonlinear_composition/141900100.tsv)
+add_test(NAME genetik_nonlinear_composition_fixture_141900201
+    COMMAND genetik_nonlinear_composition_tests fixture 903
+            ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/nonlinear_composition/141900201.tsv)
+set_tests_properties(genetik_nonlinear_composition_fixture_141900100
+    genetik_nonlinear_composition_fixture_141900201 PROPERTIES TIMEOUT 180)
 add_executable(genetik_quadratic_polynomial_tests
     quadratic_polynomial_regression.cpp quadratic_polynomial_peer.cpp)
 target_link_libraries(genetik_quadratic_polynomial_tests PRIVATE Genetik::Genetik)
@@ -399,6 +417,9 @@ if(GENETIK_BUILD_EXAMPLES)
     set_tests_properties(genetik_guarded_coefficient_refinement_quickstart PROPERTIES TIMEOUT 30)
     add_test(NAME genetik_nonlinear_pair_quickstart COMMAND genetik_nonlinear_pair_quickstart)
     set_tests_properties(genetik_nonlinear_pair_quickstart PROPERTIES TIMEOUT 90)
+    add_test(NAME genetik_nonlinear_composition_quickstart
+        COMMAND genetik_nonlinear_composition_quickstart)
+    set_tests_properties(genetik_nonlinear_composition_quickstart PROPERTIES TIMEOUT 60)
 endif()
 if(GENETIK_BUILD_EXAMPLES)
     add_test(NAME genetik_character_parallel COMMAND genetik_demo 42 3 --threads 3)

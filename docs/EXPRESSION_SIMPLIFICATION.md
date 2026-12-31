@@ -82,6 +82,25 @@ interval. The grammar's `constants` vector is a source for generated terminal
 choices; as with the existing `ExpressionVariation::grammarAccepts`, derived
 folded constants need only satisfy the expression's constant bound.
 
+`foldedConstantsOutsideBounds` counts each successfully folded constant-only
+operation result that is outside the configured folded-literal interval or the
+expression's `maxAbsConstant`. It counts intermediate results too, even when a
+later parent operation consumes that value and folds to a permitted literal.
+For example, with a magnitude limit of 2, checked folding of `(2 + 2) - 2`
+returns the valid constant `2` and records one out-of-bounds intermediate
+result (`4`). The counter describes fold events, not just out-of-range literals
+in the returned expression.
+
+`inexactArithmeticOperations` reports constant-only arithmetic operations for
+which the exact-arithmetic policy found that the exact real result of the
+stored binary64 operands was not exactly representable by the binary64
+operation result. Exactness classification is performed only by the
+`exactArithmetic` policy; `checkedBinary64` performs evaluator-compatible
+binary64 folding without classifying exactness and leaves this counter at zero.
+For example, exact folding retains `(0.1 + 0.2)` and reports one inexact
+operation, while checked folding replaces it with the same-host rounded binary64
+result and reports zero inexactness classifications.
+
 Defaults cap input trees at 100,000 nodes, reserve at most 1,000,000
 deterministic work units, and admit a modeled workspace up to 64 MiB. A
 preflight refusal returns `resourceLimit` with no expression or source map.

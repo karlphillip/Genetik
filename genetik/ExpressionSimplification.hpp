@@ -68,8 +68,16 @@ struct ExpressionSimplificationWork {
     std::size_t outputNodes{};
     std::size_t visitedInputNodes{};
     std::size_t foldedOperations{};
+    // Under exactArithmetic only, counts constant-only arithmetic operations
+    // whose exact real result is not exactly representable by the evaluated
+    // binary64 result. Other policies do not perform this classification and
+    // leave the counter at zero.
     std::size_t inexactArithmeticOperations{};
     std::size_t invalidConstantOperations{};
+    // Counts successful folded operation results outside the permitted
+    // materialized-literal bounds, including intermediate values later
+    // consumed by a valid parent operation. This is not limited to literals
+    // present in the returned expression.
     std::size_t foldedConstantsOutsideBounds{};
     // Conservative model for simultaneous algorithm-owned vector payloads.
     // This is an admission estimate, not a hard allocator/RSS limit.

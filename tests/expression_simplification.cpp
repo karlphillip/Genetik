@@ -69,7 +69,9 @@ void policiesAndMeaning() {
               conservativeSum.work.inexactArithmeticOperations == 1,
           "exact policy accepted the classic non-exact decimal sum");
     check(numericalSum.expression->nodeCount() == 1 &&
-              numericalSum.expression->nodes()[0].constantValue() == 0.30000000000000004,
+              numericalSum.expression->nodes()[0].constantValue() == 0.30000000000000004 &&
+              numericalSum.work.inexactArithmeticOperations == 0 &&
+              numericalSum.work.foldedOperations == 1,
           "checked policy did not preserve the rounded binary64 sum");
     const auto trigonometric = parse("sin(1.0)");
     auto sineRules = grammar({ExpressionKind::Sin});
@@ -149,12 +151,13 @@ void domainsBoundsAndSignedZero() {
               bits(rounded.expression->nodes()[0].constantValue()) == bits(0.0),
           "checked policy failed to preserve positive underflow zero");
 
-    const auto bounded = parse("((2.0 * 2.0) - 2.0)", {31, 6, 2});
-    auto boundedGrammar = grammar({ExpressionKind::Multiply, ExpressionKind::Subtract});
+    const auto bounded = parse("((2.0 + 2.0) - 2.0)", {31, 6, 2});
+    auto boundedGrammar = grammar({ExpressionKind::Add, ExpressionKind::Subtract});
     boundedGrammar.constants = {0, 1, 2};
     const auto boundedResult = simplifyExpression(bounded, boundedGrammar, checkedConfig);
     check(boundedResult.expression->nodeCount() == 1 &&
-              boundedResult.expression->nodes()[0].constantValue() == 2.0,
+              boundedResult.expression->nodes()[0].constantValue() == 2.0 &&
+              boundedResult.work.foldedConstantsOutsideBounds == 1,
           "a valid parent of an out-of-bound intermediate was not folded");
     checkedConfig.minimumFoldedConstant = 3;
     checkedConfig.maximumFoldedConstant = 4;

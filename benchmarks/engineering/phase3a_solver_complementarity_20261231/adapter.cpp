@@ -8,6 +8,7 @@
 #include "SymbolicRegression.hpp"
 
 #include <algorithm>
+#include <charconv>
 #include <chrono>
 #include <cmath>
 #include <ctime>
@@ -21,7 +22,11 @@
 #include <stdexcept>
 #include <string>
 #include <string_view>
+#include <thread>
 #include <vector>
+#if defined(__linux__)
+#include <sched.h>
+#endif
 
 namespace {
 using Clock = std::chrono::steady_clock;
@@ -54,9 +59,7 @@ ExpressionGrammar sharedGrammar() {
     ExpressionGrammar grammar;
     grammar.operators = {ExpressionKind::Add, ExpressionKind::Subtract,
                          ExpressionKind::Multiply, ExpressionKind::Divide,
-                         ExpressionKind::Sin, ExpressionKind::Cos,
-                         ExpressionKind::Log, ExpressionKind::Sqrt,
-                         ExpressionKind::Exp};
+                         ExpressionKind::Sin, ExpressionKind::Cos, ExpressionKind::Exp};
     grammar.constants = {-2.0, -1.0, 0.0, 1.0, 2.0};
     grammar.initialMaxDepth = 4;
     grammar.mutationMaxDepth = 3;
@@ -105,21 +108,127 @@ bool completeRectangularGrid(const Rows& rows) {
 struct Outcome {
     bool eligible = false;
     bool attempted = false;
+    bool executionCompleted = false;
     bool nativeSuccess = false;
     bool rescoreValid = false;
     bool exportConsistent = false;
+    bool grammarValid = false;
     std::string cancellationContract;
     std::string eligibilityReason;
     std::string nativeStatus;
     std::string nativeDetail;
     std::string failureClass = "none";
     std::optional<Expression> expression;
+    std::optional<bool> nativeAdmitted;
     std::optional<double> nativeTrainingMse;
     std::optional<double> commonTrainingMse;
     std::size_t nodes = 0;
     std::size_t depth = 0;
     std::vector<std::pair<std::string, std::uint64_t>> counters;
 };
+
+std::uint32_t parseSeed(std::string_view text) {
+    if (text.empty()) throw std::invalid_argument("seed must be a uint32 decimal integer");
+    std::uint32_t seed = 0;
+    const auto [end, error] = std::from_chars(text.data(), text.data() + text.size(), seed, 10);
+    if (error != std::errc{} || end != text.data() + text.size())
+        throw std::invalid_argument("seed must be a whole uint32 decimal integer");
+    return seed;
+}
+
+bool validMode(std::string_view solver, std::string_view mode) {
+    if (mode == "normal") return true;
+    if (mode == "low-work" && (solver == "quadratic" || solver == "pair" ||
+                                solver == "composition" || solver == "rational1" || solver == "rational2"))
+        return true;
+    if (solver == "quadratic" && mode == "no-multiply") return true;
+    if (solver == "evolution" && (mode == "fit-calibration" || mode == "cancelled")) return true;
+    if ((solver == "pair" || solver == "composition") && mode == "cancelled") return true;
+    return false;
+}
+
+bool validSha256Claim(std::string_view value) {
+    return value.size() == 64 && std::all_of(value.begin(), value.end(), [](unsigned char ch) {
+        return (ch >= '0' && ch <= '9') || (ch >= 'a' && ch <= 'f');
+    });
+}
+
+std::string effectiveConfiguration(std::string_view solver, std::string_view mode,
+                                   std::size_t dimensions, std::size_t rows) {
+    std::ostringstream out;
+    out << "{\"schema\":2,\"solver\":" << quote(solver)
+        << ",\"mode\":" << quote(mode)
+        << ",\"objective\":\"unweighted_mse\",\"dimensions\":" << dimensions
+        << ",\"training_rows\":" << rows
+        << ",\"expression_limits\":{\"nodes\":" << (solver == "rational2" ? 255 : 31)
+        << ",\"depth\":" << (solver == "rational2" ? 16 : 8)
+        << ",\"max_abs_constant\":2,\"max_stack\":" << (solver == "rational2" ? 4096 : 2048) << "}"
+        << ",\"grammar\":{\"operators\":[\"add\",\"subtract\",\"multiply\",\"divide\",\"sin\",\"cos\",\"exp\"],\"constants\":[-2,-1,0,1,2],\"initial_depth\":4,\"mutation_depth\":3}";
+    if (mode == "no-multiply") {
+        const auto marker = std::string("\"multiply\",");
+        const auto position = out.str().find(marker);
+        if (position != std::string::npos) {
+            auto value = out.str();
+            value.erase(position, marker.size());
+            out.str({});
+            out.clear();
+            out << value;
+        }
+    }
+    if (solver == "quadratic") {
+        out << ",\"fit\":{\"max_work_units\":" << (mode == "low-work" ? 1 : 100000000)
+            << ",\"max_workspace_bytes\":67108864,\"max_rows\":10000,\"max_dimensions\":8,\"minimum_pivot_ratio\":1e-10,\"max_normalized_training_sse\":1e-12}";
+    } else if (solver == "pair") {
+        out << ",\"fit\":{\"max_pair_visits\":" << (mode == "low-work" ? 1 : 599352)
+            << ",\"max_fit_loss_attempts\":1536,\"max_relative_residual\":1e-12}";
+    } else if (solver == "composition") {
+        out << ",\"fit\":{\"policy\":\"residual_ranked_profiled_retry\",\"max_screen_visits\":"
+            << (mode == "low-work" ? 1 : 52992)
+            << ",\"max_fit_loss_attempts\":1152,\"max_estimated_screen_bytes\":2097152,\"max_reconstruction_units\":40000000,\"max_reconstruction_evaluations\":1000000}";
+    } else if (solver == "rational1") {
+        out << ",\"fit\":{\"max_numerator_degree\":3,\"max_denominator_degree\":3,\"max_rows\":10000,\"max_parameters\":8,\"max_workspace_bytes\":33554432,\"max_arithmetic_operations\":"
+            << (mode == "low-work" ? 1 : 1000000) << ",\"max_linear_algebra_operations\":50000000,\"max_abs_coefficient\":2,\"minimum_abs_denominator\":1e-10,\"complexity_weight\":1,\"operators\":[\"add\",\"multiply\",\"divide\",\"powi\"],\"refine_with_lm\":false,\"expression_limits\":[31,8,2,2048]}";
+    } else if (solver == "rational2") {
+        out << ",\"fit\":{\"max_numerator_degree\":2,\"max_denominator_degree\":2,\"max_rows\":10000,\"max_parameters\":11,\"max_workspace_bytes\":33554432,\"max_arithmetic_operations\":"
+            << (mode == "low-work" ? 1 : 10000000) << ",\"max_linear_algebra_operations\":100000000,\"max_abs_coefficient\":2,\"minimum_abs_denominator\":1e-10,\"minimum_pivot_ratio\":1e-12,\"complexity_weight\":1,\"refine_with_lm\":false,\"operators\":[\"add\",\"multiply\",\"divide\",\"powi\"],\"expression_limits\":[255,16,2,4096]}";
+    } else if (solver == "evolution") {
+        const bool fit = mode == "fit-calibration";
+        out << ",\"search\":{\"population\":" << (fit ? 32 : 20)
+            << ",\"generation_attempts\":" << (fit ? 80 : 2)
+            << ",\"candidate_ceiling\":" << (fit ? 2048 : 60)
+            << ",\"training_loss_ceiling\":" << (fit ? 2000 : 1000)
+            << ",\"seed\":\"argv:uint32\",\"elites\":2,\"crossover_rate\":0.9,\"mutation_rate\":0.35,\"selection\":\"prediction_loss\",\"initial_expression_slots\":0,\"max_initializer_work_units\":0,\"training_loss_threshold\":0,\"final_refinement\":false,\"fit_every_generations\":" << (fit ? 4 : 1)
+            << ",\"constant_fit\":";
+        if (fit) out << "{\"method\":\"coordinate\",\"lower\":-2,\"upper\":2,\"initial_step\":0.25,\"minimum_step\":0.0001,\"max_loss_attempts_per_fit\":24,\"max_sweeps\":4,\"max_proposals\":256,\"rank_aware\":false,\"rank_aware_fallback\":false}";
+        else out << "null";
+        out << "}";
+    } else if (solver == "separable") {
+        out << ",\"detector\":{\"shape\":\"complete_two_variable_rectangular_grid\",\"max_observations\":4096,\"max_operations\":1000000,\"max_estimated_memory_bytes\":1048576,\"absolute_tolerance\":1e-10,\"relative_tolerance\":1e-8,\"minimum_pivot_magnitude\":1e-12},\"model_limits\":[31,8,2,2048],\"component_limits\":[[15,5,2,128],[15,5,2,128]],\"component_grammar_depth\":[2,2],\"search_population\":20,\"generation_attempts\":2,\"candidate_ceiling\":60,\"training_loss_ceiling\":1000,\"search_elites\":2,\"crossover_rate\":0.9,\"mutation_rate\":0.35,\"search_initial_expression_slots\":0,\"search_final_refinement\":false";
+    }
+    out << "}";
+    return out.str();
+}
+
+std::string effectiveAffinityJson() {
+#if defined(__linux__)
+    cpu_set_t set;
+    CPU_ZERO(&set);
+    if (sched_getaffinity(0, sizeof(set), &set) != 0) return "[]";
+    std::ostringstream out;
+    out << '[';
+    bool first = true;
+    for (int cpu = 0; cpu < CPU_SETSIZE; ++cpu) {
+        if (!CPU_ISSET(cpu, &set)) continue;
+        if (!first) out << ',';
+        first = false;
+        out << cpu;
+    }
+    out << ']';
+    return out.str();
+#else
+    return "[]";
+#endif
+}
 
 void counter(Outcome& out, std::string name, std::uint64_t value) {
     out.counters.emplace_back(std::move(name), value);
@@ -169,13 +278,28 @@ Outcome invoke(std::string_view solver, std::string_view mode, const Input& inpu
     } else if (solver == "evolution") {
         out.attempted = true;
         auto config = SymbolicRegressionConfig{};
-        config.population = 20;
-        config.maxGenerationAttempts = 2;
-        config.maxEvaluations = 60;
-        config.maxTrainingLossAttempts = 1'000;
+        const bool fitCalibration = mode == "fit-calibration";
+        config.population = fitCalibration ? 32 : 20;
+        config.maxGenerationAttempts = fitCalibration ? 80 : 2;
+        config.maxEvaluations = fitCalibration ? 2'048 : 60;
+        config.maxTrainingLossAttempts = fitCalibration ? 2'000 : 1'000;
         config.grammar = grammar;
+        if (fitCalibration) {
+            ConstantFitConfig fitting;
+            fitting.lower = -2.0;
+            fitting.upper = 2.0;
+            fitting.initialStep = 0.25;
+            fitting.minimumStep = 1e-4;
+            fitting.maxLossAttempts = 24;
+            fitting.maxSweeps = 4;
+            fitting.maxProposals = 256;
+            config.fitting = fitting;
+            config.fitEveryGenerations = 4;
+        }
         RandomContext random(seed);
+        if (mode == "cancelled") random.execution().requestStop();
         const auto result = symbolicRegression(problem, config, random);
+        out.executionCompleted = true;
         out.nativeStatus = searchStopName(result.stoppingReason);
         out.nativeSuccess = result.best.has_value();
         if (result.best) {
@@ -186,6 +310,9 @@ Outcome invoke(std::string_view solver, std::string_view mode, const Input& inpu
         counter(out, "published_generations", result.publishedGenerations);
         counter(out, "training_loss_attempts", result.trainingWork.lossAttempts);
         counter(out, "training_rows_attempted", result.trainingWork.rowAttempts);
+        counter(out, "fitting_invocations", result.trainingWork.fittingInvocations);
+        counter(out, "fitting_loss_attempts", result.trainingWork.fittingLossAttempts);
+        counter(out, "fitting_improved", result.trainingWork.fittingImproved);
         counter(out, "rng_evaluation_attempts", random.evaluationAttempts());
     } else if (solver == "quadratic") {
         if (!mse || dimensions == 0 || dimensions > 8 || rows > 10'000) {
@@ -196,8 +323,10 @@ Outcome invoke(std::string_view solver, std::string_view mode, const Input& inpu
         auto config = QuadraticPolynomialFitConfig{};
         if (mode == "low-work") config.maximumWorkUnits = 1;
         const auto result = fitQuadraticPolynomial(*problem, grammar, config);
+        out.executionCompleted = true;
         out.nativeStatus = quadraticPolynomialFitReasonName(result.reason);
         out.nativeSuccess = result.succeeded();
+        out.nativeAdmitted = result.succeeded();
         out.expression = result.expression;
         counter(out, "estimated_work_units", result.estimatedWorkUnits);
         counter(out, "work_units", result.workUnits);
@@ -219,9 +348,11 @@ Outcome invoke(std::string_view solver, std::string_view mode, const Input& inpu
         config.maximumAbsoluteCoefficient = problem->limits().maxAbsConstant;
         if (mode == "low-work") config.maximumArithmeticOperations = 1;
         const auto result = fitRationalFunction(observations, config);
+        out.executionCompleted = true;
         out.nativeStatus = rationalStatusName(result.status);
         out.nativeDetail = result.detail;
         out.nativeSuccess = result.status == RationalStatus::Success && result.selected.has_value();
+        out.nativeAdmitted = out.nativeSuccess;
         if (out.nativeSuccess) {
             const auto& model = result.models.at(*result.selected);
             out.expression = model.expression;
@@ -248,9 +379,11 @@ Outcome invoke(std::string_view solver, std::string_view mode, const Input& inpu
         config.maximumAbsoluteCoefficient = problem->limits().maxAbsConstant;
         if (mode == "low-work") config.maximumArithmeticOperations = 1;
         const auto result = mr::fit(observations, config);
+        out.executionCompleted = true;
         out.nativeStatus = mr::statusName(result.status);
         out.nativeDetail = result.detail;
         out.nativeSuccess = result.status == mr::Status::Success && result.selected.has_value();
+        out.nativeAdmitted = out.nativeSuccess;
         if (out.nativeSuccess) {
             const auto& model = result.models.at(*result.selected);
             // Model::expression is already the faithful complete quotient.
@@ -273,9 +406,16 @@ Outcome invoke(std::string_view solver, std::string_view mode, const Input& inpu
         out.attempted = true;
         NonlinearPairFitConfig config;
         if (mode == "low-work") config.maxPairVisits = 1;
+        ExecutionContext cancellation;
+        if (mode == "cancelled") {
+            cancellation.requestStop();
+            config.cancellation = &cancellation;
+        }
         const auto result = fitNonlinearPair(problem, grammar, config);
+        out.executionCompleted = true;
         out.nativeStatus = nonlinearPairFitReasonName(result.reason);
         out.nativeSuccess = result.succeeded();
+        out.nativeAdmitted = result.succeeded();
         out.expression = result.expression;
         out.nativeTrainingMse = result.trainingMse;
         counter(out, "pair_visits", result.work.pairVisits);
@@ -292,9 +432,16 @@ Outcome invoke(std::string_view solver, std::string_view mode, const Input& inpu
         out.attempted = true;
         NonlinearCompositionFitConfig config;
         if (mode == "low-work") config.maxScreenVisits = 1;
+        ExecutionContext cancellation;
+        if (mode == "cancelled") {
+            cancellation.requestStop();
+            config.cancellation = &cancellation;
+        }
         const auto result = fitNonlinearComposition(problem, grammar, config);
+        out.executionCompleted = true;
         out.nativeStatus = nonlinearCompositionFitReasonName(result.reason);
         out.nativeSuccess = result.succeeded();
+        out.nativeAdmitted = result.succeeded();
         out.expression = result.expression;
         out.nativeTrainingMse = result.trainingMse;
         counter(out, "screen_visits", result.work.screenVisits);
@@ -322,6 +469,7 @@ Outcome invoke(std::string_view solver, std::string_view mode, const Input& inpu
         config.search.maxTrainingLossAttempts = 1'000;
         RandomContext random(seed);
         const auto result = automaticSeparableRegression(input.rows, config, random);
+        out.executionCompleted = true;
         out.nativeStatus = result.search ? searchStopName(result.search->stoppingReason) : "detector_no_unique_hypothesis";
         if (result.detection.selectedForm)
             out.nativeDetail = *result.detection.selectedForm == SeparableForm::Additive
@@ -349,8 +497,6 @@ Outcome invoke(std::string_view solver, std::string_view mode, const Input& inpu
     }
 
     if (out.eligible && !out.attempted) out.failureClass = "eligibility_refusal";
-    if (out.attempted && !out.nativeSuccess && out.failureClass == "none")
-        out.failureClass = "native_refusal_or_no_candidate";
     if (out.expression) {
         out.nodes = out.expression->nodeCount();
         out.depth = out.expression->depth();
@@ -359,6 +505,12 @@ Outcome invoke(std::string_view solver, std::string_view mode, const Input& inpu
             out.exportConsistent = imported.sameRepresentation(*out.expression);
         } catch (const std::exception&) {
             out.exportConsistent = false;
+        }
+        try {
+            ExpressionVariation variation(problem, grammar);
+            out.grammarValid = variation.grammarAccepts(*out.expression);
+        } catch (const std::exception&) {
+            out.grammarValid = false;
         }
         if (!out.exportConsistent) out.failureClass = "inconsistent_expression_export";
         double sumSquares = 0.0;
@@ -382,6 +534,13 @@ Outcome invoke(std::string_view solver, std::string_view mode, const Input& inpu
         if (valid) out.commonTrainingMse = sumSquares / static_cast<double>(rows);
         else out.failureClass = "invalid_or_nonfinite_common_rescore";
     }
+    if (out.attempted && out.executionCompleted && !out.nativeSuccess &&
+        out.failureClass == "none") {
+        if (out.nativeStatus == "cancelled") out.failureClass = "native_cancelled";
+        else if (out.nativeStatus == "budget" || out.nativeStatus == "resource_limit")
+            out.failureClass = "native_resource_refusal";
+        else out.failureClass = "native_refusal_or_no_candidate";
+    }
     return out;
 }
 
@@ -390,13 +549,17 @@ Outcome invoke(std::string_view solver, std::string_view mode, const Input& inpu
 int main(int argc, char** argv) {
     const auto wallStart = Clock::now();
     const auto cpuStart = processCpuSeconds();
-    std::string solver = "unknown", fixture = "unknown", mode = "normal", digest;
+    std::string solver = "unknown", fixture = "unknown", mode = "normal", digest, runId;
     std::uint32_t seed = 0;
+    std::string configuration;
     Outcome out;
     Input input;
     try {
-        if (argc != 6) throw std::invalid_argument("usage: adapter SOLVER FIXTURE SEED TRAINING_SHA256 MODE");
-        solver = argv[1]; fixture = argv[2]; seed = static_cast<std::uint32_t>(std::stoul(argv[3])); digest = argv[4]; mode = argv[5];
+        if (argc != 7) throw std::invalid_argument("usage: adapter SOLVER FIXTURE SEED TRAINING_SHA256 MODE RUN_ID");
+        solver = argv[1]; fixture = argv[2]; seed = parseSeed(argv[3]); digest = argv[4]; mode = argv[5]; runId = argv[6];
+        if (!validSha256Claim(digest)) throw std::invalid_argument("training identity must be lowercase SHA-256");
+        if (runId.empty() || runId.size() > 160) throw std::invalid_argument("run identity is missing or malformed");
+        if (!validMode(solver, mode)) throw std::invalid_argument("unknown solver mode for adapter invocation");
         input = readInput();
         const auto limits = solver == "rational2" ? ExpressionLimits{255, 16, 2.0, 4096}
                                                    : ExpressionLimits{31, 8, 2.0, 2048};
@@ -405,6 +568,7 @@ int main(int argc, char** argv) {
         if (mode == "no-multiply")
             grammar.operators.erase(std::remove(grammar.operators.begin(), grammar.operators.end(),
                                                 ExpressionKind::Multiply), grammar.operators.end());
+        configuration = effectiveConfiguration(solver, mode, input.dimensions, input.rows.size());
         out = invoke(solver, mode, input, seed, problem, grammar);
     } catch (const std::exception& error) {
         out.failureClass = "operational_exception";
@@ -416,8 +580,10 @@ int main(int argc, char** argv) {
     const auto wallSeconds = std::chrono::duration<double>(Clock::now() - wallStart).count();
     const auto cpuSeconds = std::max(0.0, processCpuSeconds() - cpuStart);
     std::cout << std::setprecision(17)
-              << "{\"schema\":1,\"solver\":" << quote(solver)
-              << ",\"configuration_id\":" << quote(std::string("phase3a-engineering-v1:") + std::string(solver) + ":" + mode)
+              << "{\"schema\":2,\"run_id\":" << quote(runId)
+              << ",\"solver\":" << quote(solver)
+              << ",\"configuration_id\":" << quote(std::string("phase3a-engineering-v2:") + std::string(solver) + ":" + mode)
+              << ",\"effective_configuration\":" << (configuration.empty() ? "null" : configuration)
               << ",\"fixture_id\":" << quote(fixture)
               << ",\"training_sha256\":" << quote(digest)
               << ",\"seed\":" << seed
@@ -425,10 +591,17 @@ int main(int argc, char** argv) {
               << ",\"training_rows\":" << input.rows.size()
               << ",\"eligible\":" << (out.eligible ? "true" : "false")
               << ",\"attempted\":" << (out.attempted ? "true" : "false")
+              << ",\"execution_completed\":" << (out.executionCompleted ? "true" : "false")
+              << ",\"effective_cpu_affinity\":" << effectiveAffinityJson()
               << ",\"eligibility_reason\":" << quote(out.eligibilityReason)
               << ",\"native_status\":" << quote(out.nativeStatus)
               << ",\"native_detail\":" << quote(out.nativeDetail)
-              << ",\"native_success\":" << (out.nativeSuccess ? "true" : "false")
+              << ",\"native_admitted\":";
+    if (out.nativeAdmitted) std::cout << (*out.nativeAdmitted ? "true" : "false");
+    else std::cout << "null";
+    std::cout << ",\"candidate_returned\":" << (out.expression ? "true" : "false")
+              << ",\"candidate_grammar_valid\":" << (out.expression && out.grammarValid ? "true" : "false")
+              << ",\"resource_refusal\":" << ((out.nativeStatus == "resource_limit" || out.nativeStatus == "budget") ? "true" : "false")
               << ",\"failure_class\":" << quote(out.failureClass)
               << ",\"cancellation_contract\":" << quote(out.cancellationContract)
               << ",\"native_training_mse\":";

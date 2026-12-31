@@ -115,8 +115,9 @@ For `rational2`, the complete `model.expression` is exported, not a reconstructe
 numerator/denominator approximation. A `toString()`/`parseExpression()` round
 trip must preserve representation. No solver receives heldout data.
 
-The `qualify.py` suite made 21 records. Positive known controls: quadratic,
-pair, composition, univariate rational, bivariate rational, separable detector
+The original (pre-correction) `qualify.py` suite made 21 records. Positive
+known controls: quadratic, pair, composition, univariate rational, bivariate
+rational, separable detector
 plus short GA, and ordinary GA. The five bounded algebraic/specialized success
 fixtures returned valid, representation-consistent expressions and finite
 common rescoring. Pair, composition, quadratic, and rational2 native/common
@@ -202,19 +203,18 @@ Ranked research options:
    a whole call, preserve valid incumbents, and protect a GA reserve. Do not
    begin with learned/meta-selection.
 
-The recommended first research action is the 24-case, six-family pilot in
-`PROTOCOL.md`, with common adapters and a fixed six-second aggregate CPU cap.
-It estimates whether specialization adds unique strict hits and whether
-training-only routing can be defined without peeking. If it passes feasibility,
-freeze a larger 20-dataset/family confirmation; the 24-case pilot cannot prove
-statistical efficacy. Estimated pilot ceiling is 24 datasets × 2 search seeds
-× 4 arms × 6 CPU seconds = 1,152 process-CPU seconds, plus roughly 60 seconds
-compiler CPU and a small scoring/audit allowance. Serial worst-case elapsed is
-about 20–25 minutes. Expected workers should stay below 512 MiB RSS, but this
-must be measured in the prospective harness and enforced per child rather than
-assumed from API workspace estimates. The larger confirmation at 8 families,
-20 datasets each, 2 seeds and the same four arm caps has a 7,680 process-CPU
-second ceiling plus preparation/analysis.
+The recommended first research action is the revised 24-dataset, six-family
+Phase 3A pilot in `PROTOCOL.md`. Its independent invocations are 24 quadratic,
+24 pair, 24 composition, and 48 evolutionary (two nested seeds per dataset),
+for 120 calls. At a six-second process-CPU cap, the target allowance is 720
+CPU-seconds. With the existing three-second supervisor CPU allowance per call,
+the minimum search-stage reservation is 1,080 CPU-seconds before runner
+coordination, compilation, preflight, verification, scoring, aggregation or
+retries. At a 15-second target wall cap plus three-second supervisor allowance,
+the simple wall reservation is 2,160 seconds before other stages. These are
+prospective arithmetic, not an activated reservation. The larger confirmation
+must be budgeted separately after the feasibility pilot; the previous
+four-arm/1,152-second estimate is superseded.
 
 Do not proceed to an automatic portfolio if it fails to beat fixed-order
 recycling, if per-call startup/screening costs erase its savings, if benefit is
@@ -234,22 +234,125 @@ checks. Those checks found and corrected the bivariate quotient mishandling.
 The resulting harness is small, but this is not a separate sign-off. Before
 using it for the pilot, have a fresh read-only reviewer inspect adapter data
 binding, rational expression export, resource boundaries and the prospective
-protocol; add a CPU-tree/RSS supervisor if the existing runner cannot provide
-one. The current qualification has no fixtures for cancellation requests on
-the two cancellation-aware APIs, no weighted/non-MSE problems, no separate
-assessment files, and no cross-platform check. It verifies contract surfaces,
-not scientific complementarity.
+protocol; keep using the repository process-tree runner. The original
+qualification had no cancellation fixture; the correction adds pre-requested
+cooperative cancellation controls for pair and composition, but not a
+mid-computation stop. It still has no weighted/non-MSE problem, real assessment
+file or cross-platform check. It verifies contract surfaces, not scientific
+complementarity.
 
 `python3 scripts/check_hygiene.py --workspace` was also attempted from the
 primary repository. It exited nonzero because the shared workspace already
 contains unclassified sibling worktrees/output, unexpected root entries, and
 older source-tree `__pycache__` outputs. No such entries were removed or
-relocated. The owned task worktree contains only the seven staged engineering
-files and generated build output under its ignored `build/` directory.
+relocated. A `__pycache__` created in this owned task directory by an early
+test was removed. Subsequent Python cache output is confined to ignored
+`build/`.
 
 As a planning estimate, producing the 24-case supervised pilot and its
-reproducible, reviewed score package is about 2–3 engineer-days using these
-adapters and the existing runner. A future general opt-in production portfolio
-API is likely 5–8 engineer-days because the independent solvers have different
-input/status/work/cancellation contracts; this estimate is not a request to
-build that API as part of this phase.
+reproducible, independently reviewed score package is about 2–3 engineer-days
+using these adapters and the existing runner. A future general opt-in
+production portfolio API is likely 5–8 engineer-days because the independent
+solvers have different input/status/work/cancellation contracts; this is not a
+request to build that API as part of this phase.
+
+## Review correction and current engineering qualification
+
+The prior adapter and qualification record are retained unchanged at
+`results/qualification.jsonl`. This correction addresses the independent
+review findings: the old adapter echoed a caller-supplied digest without
+parent-side comparison to the exact staged bytes, accepted seeds outside the
+intended uint32 domain, allowed unknown modes to fall through, and exposed a
+single ambiguous success bit. The corrected CLI uses strict whole-token
+`from_chars` uint32 parsing, an explicit mode allowlist, complete effective
+configuration JSON, and distinct eligibility, attempted/completed,
+native-admission, candidate-returned, common-rescore, serialization,
+resource, and failure fields. Candidate presence is not mathematical
+recovery.
+
+The corrected parent-side qualification binds the expected artifact identity
+to the bytes passed on stdin and checks that digest, byte count and complete
+delivery against the bounded-run result and adapter output. It binds the
+scheduled run, solver, fixture, seed, row/dimension counts, complete effective
+configuration, configuration label, command, output bytes and limits. Negative
+controls reject `NOT_THE_SHA256`, a well-formed wrong digest, altered staged
+bytes, stale run ID, wrong seed, wrong solver, wrong effective configuration,
+wrong configuration ID, uint32 overflow (`4294967303`), trailing seed junk,
+negative seed, and a mode typo. This disposable qualification wrapper's
+receipt is not itself a ledger-authenticated scientific receipt; scientific
+execution must use the existing manifest/runner/ledger verifier path. Stale or
+malformed outputs are evidence/infrastructure dispositions, not mathematical
+misses.
+
+The corrected prospective protocol removes B1/B2/C operational routing and
+budget recycling from Phase 3A. Those ideas are explicitly deferred to Phase
+3B. It specifies 24 independently generated clean datasets, six structures,
+the common 3-variable/128-row grammar and limits, and 120 independent solver
+invocations. The two GA seeds are nested repetitions. Historical exponential
+argument and trigonometric-product equations are treated as mathematical
+support targets for the current composition dictionary; the triple-variable
+argument remains the unsupported transfer control. `target_contracts.cpp`
+constructs all six exact operation trees and verifies actual grammar, depth,
+node and literal limits before a pilot protocol can proceed. It does not
+assert solver recovery. Coefficient/input seeds and artifact digests must be
+frozen in a later prospective manifest before execution; no pilot rows were
+generated or assessed in this correction.
+
+| Target family (four datasets each) | Quadratic | Pair | Composition | Evolution seeds | Calls/family |
+|---|---:|---:|---:|---:|---:|
+| Quadratic polynomial | 4 | 4 | 4 | 8 | 20 |
+| Nonlinear pair | 4 | 4 | 4 | 8 | 20 |
+| Supported composition | 4 | 4 | 4 | 8 | 20 |
+| Three-variable exponential argument | 4 | 4 | 4 | 8 | 20 |
+| Trigonometric product plus linear term | 4 | 4 | 4 | 8 | 20 |
+| Higher-order transfer | 4 | 4 | 4 | 8 | 20 |
+| **Total** | **24** | **24** | **24** | **48** | **120** |
+
+All three deterministic specialists are eligible on all 24 common 3-variable,
+128-row inputs by their shape/objective bounds. Eligibility does not imply the
+target lies in that solver's mathematical dictionary or that its native
+admission test will return a model. Evolution is run twice per dataset with
+independent predeclared seeds. The table counts scheduled calls, not successful
+returns.
+
+Fitting calibration uses a bounded explicit comparator (population 32, at
+most 80 generation attempts, 2,048 candidate evaluations, 2,000 training-loss
+attempts, coordinate fitting every fourth committed generation, constants in
+[-2,2], 24 loss attempts / 4 sweeps / 256 proposals per fit, final refinement
+off). Three engineering-only calls returned candidates in 0.192, 0.182 and
+0.218 process-tree CPU seconds (0.280, 0.268 and 0.317 wall seconds), with
+fitting counters nonzero. They stopped at their configured training-loss
+budget. These fixtures show the chosen bounded configuration fits well inside
+six seconds on this machine; they are not target-family recovery evidence or
+a timing guarantee on other hosts.
+
+The corrected qualification output has 46 JSONL records and accounts for 60
+bounded invocations. It records 10.935109 seconds of target process-tree CPU,
+7.884426 seconds of isolated supervisor CPU lower bound, 3.431839 seconds
+coordinator process CPU, and 15.626624 seconds wall time; the summed lower
+bound is 22.251374 CPU seconds. The record is preserved at
+`results/corrected-qualification.jsonl` (SHA-256
+`0e83e8006dd672003d67a6cb44582f5f50e1166874e9d76c7c28777f0126356a`). The
+original `results/qualification.jsonl` remains unchanged (SHA-256
+`919eadb0c4d2d4ed310e84e993b76134476faf14a49b1fe12cea2a3f55b7cced`). Maximum
+configured per-process address space was 512 MiB. Sampled process-group RSS is
+an observation, not a hard aggregate memory limit. Fixture execution is
+within the 600 CPU / 1,200 elapsed seconds allowance; the final adapter compile
+was 60.810 seconds wall, separately accounted. Existing production defaults
+remain unchanged.
+
+The qualification distinguishes missing and malformed output, child CPU
+timeout, wall timeout, per-process `RLIMIT_AS` allocation refusal, invalid
+common-domain rescore, native budget refusal, cooperative pre-requested
+cancellation controls, unsupported shape, and training/assessment stage
+association. The filesystem control proves the assessment artifact is not
+passed in stdin, argv, environment or working-directory identity; it is not an
+OS sandbox. A real campaign must omit assessment artifacts from the execution
+stage manifest and dependencies, and must not invoke its assessor until the
+candidate/selection artifact is locked. No concurrent adapter-call test is
+included because the prospective adapter stage runs serially; thread safety is
+not claimed by this qualification.
+
+This corrected engineering artifact is ready for fresh independent review.
+It is not a frozen/activated scientific protocol, and the 24-dataset pilot
+must not run until that review and full resource-stage reconciliation pass.

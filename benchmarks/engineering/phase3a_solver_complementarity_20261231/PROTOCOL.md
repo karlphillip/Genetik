@@ -1,155 +1,191 @@
-# Prospective Phase 3A pilot protocol (not executed)
+# Prospective Phase 3A solver-complementarity pilot (not executed)
 
-## Purpose and frozen scope
+## Question and scope
 
-Measure whether existing independently callable solvers add complementary
-equation recovery under a common process-tree CPU budget, then whether routing
-from training-only diagnostics improves on a simple fixed order. This protocol
-is a proposal, not authorization or results. It starts with 24 clean datasets:
-four independently generated datasets in each of six three-variable families.
-Each has 128 training rows, variables in `[-1,1]`, common unweighted MSE, and
-the shared grammar `Add, Subtract, Multiply, Divide, Sin, Cos, Exp` under model
-limits `{31 nodes, 8 depth, |constant|<=2}`. Coefficients and input/sample
-seeds are independent and recorded. Assessment generation is separate.
+Phase 3A asks only which currently available solvers can independently recover
+which equations, and whether their returned candidates are complementary. It
+has no live routing, portfolio scheduling, reservation recycling, or adaptive
+solver choice. Those are a separate future Phase 3B question and are not part
+of this protocol. The 24-dataset screen is a feasibility pilot, not a powered
+claim of efficacy or statistical significance.
 
-The six family strata are: degree-two polynomial; a nonlinear pair such as
-`a*cos(b*x0*x1)+c*sin(d*x2)`; a supported nonlinear composition such as
-`a*sin(b*cos(c*x0+d*x1))+e*exp(f*x2)`; a three-variable exponential argument;
-a trigonometric product; and a mixed structure selected to be outside the
-current pair/composition dictionaries. Every coefficient is prospectively
-bounded below magnitude 1, so the generated constants are within the shared
-constant interval. Before any search, a deterministic expression validator
-must confirm the target grammar, depth, node and constant limits. The last
-three structures are transfer challenges, not presumed solver-supported.
+The proposed primary panel has 24 clean, independently generated datasets:
+four per family. Every dataset has three variables, 128 training rows sampled
+inside `[-1,1]^3`, unweighted MSE, one common grammar, and common expression
+limits `{31 nodes, 8 depth, |literal| <= 2}`. The grammar is `Add, Subtract,
+Multiply, Divide, Sin, Cos, Exp`; it has no protected operators. Before any
+future target invocation, an independently reviewed protocol revision must
+freeze the coefficient/input seeds, exact target serialization, and training
+row bytes/digests. The proposed coefficient generator samples magnitudes
+independently from `{0.25, 0.4, 0.6, 0.8}` with independent signs. No
+coefficient, seed, or target may be replaced based on solver outcomes. A
+preflight generator must construct and validate each exact target `Expression`
+against the common grammar, node/depth/constant limits before execution is
+admitted. No dataset or coefficient seed is frozen or generated in this
+engineering correction.
 
-Freeze these exact structures before generating coefficients:
+The proposed target families are:
 
-1. `c0+c1*x0+c2*x1+c3*x2*x2+c4*x0*x1+c5*x1*x2` (27 nodes at the listed
-   postfix construction, degree at most two).
-2. `a*cos(b*x0*x1)+c*sin(d*x2)`.
-3. `a*sin(b*cos(c*x0+d*x1))+e*exp(f*x2)`.
-4. `a*exp(b*x0+c*x1+d*x2)` (all three variables occur in the exponential
-   argument).
-5. `a*sin(b*x0*x1)*cos(c*x2)`.
-6. `a*sin(b*x0+c*x1)*exp(d*x2)+e*x0*x2` (nonlinear product plus a distinct
-   polynomial interaction).
+1. Quadratic polynomial: `a*x0*x0 + b*x0*x1 + c*x2 + d`.
+2. Nonlinear pair: `a*sin(b*x0*x1) + c*exp(d*x2)`.
+3. Supported nonlinear composition: `a*sin(b*x0 + c*x1) + d*exp(e*x2)`.
+4. Historical three-variable exponential argument:
+   `a*exp(b*(x0*x1 + x2)) + c*cos(d*x0)`.
+5. Historical trigonometric product plus a linear term:
+   `a*sin(b*x0)*cos(c*x1) + d*x2`.
+6. Unfamiliar higher-order transfer structure:
+   `a*sin(b*x0*x1*x2) + c*exp(d*x0)`.
 
-Draw each magnitude independently from a fixed, published finite list such as
-`{0.25, 0.4, 0.6, 0.8}` and draw signs from independent coefficient seeds.
-Do not postselect a coefficient set using solver outcomes. The generator must
-serialize each target to an `Expression` and reject the *schedule design*
-before execution if any target violates the common grammar/limits; never
-silently replace a difficult scheduled case after seeing solver output.
+The first five are intended to lie in the relevant existing specialist family
+or current composition dictionary; the sixth is deliberately outside the
+current pair/composition feature dictionaries. This is a structural support
+hypothesis, not a guaranteed native admission. All six structures use only
+listed grammar operators and constants inside the literal bound. Their exact
+fully parenthesized operation order is generated as an `Expression` and
+validated; do not infer binary64 tree representability from algebraic
+notation alone. Prospective dataset generation must fail before solver
+execution if any instantiated tree is not representable within the shared
+limits.
 
-For each dataset, training uses a fixed seeded Latin-hypercube draw. Two
-independent evolutionary seeds are nested within each dataset. A separate
-interpolation set is sampled in `[-1,1]^3`; a domain-valid extrapolation set
-is sampled from `[-1.25,1.25]^3` only after a target-domain check. All candidates,
-routing decisions, fitting and final selection receive training rows only.
-The evaluator/scorer receives the held-out rows only after a policy result is
-locked. No noisy cases are in this pilot.
+Training observations are the only data passed to candidate generation,
+fitting, native admission, common rescoring, or winner selection. Separate
+interpolation and domain-valid extrapolation artifacts are sealed from those
+steps and are first opened by the later assessment stage after candidate and
+training-selection records are locked. The target generator is not linked into
+the adapter executable. No historical assessment observations are reused.
 
-## Arms
+## Independent target invocations
 
-All arms have one CPU core and a six-second **total process-tree CPU** ceiling
-per dataset/seed; compilation and fixed input preparation are separately
-reported, while all runtime screening, native refusal, candidate scoring,
-refitting, export and final training-only selection are charged.
+Run every scheduled solver independently on each of the 24 datasets:
 
-* **A — ordinary evolution:** the complete six seconds are available to the
-  ordinary `symbolicRegression()` configuration.
-* **B1 — fixed reserved portfolio:** predeclare metadata-only eligibility;
-  allocate half the budget to equal fixed reservations among eligible
-  specialists and half to evolution. Unused specialist reservations stay
-  unused. This tests solver availability without budget recycling.
-* **B2 — fixed-order recycle:** use the same specialist set and per-call
-  controls in a frozen order, then send unused budget to the next listed
-  specialist and finally evolution. There is no data-dependent reordering.
-* **C — evidence-driven recycle:** same total budget, solver set, and final
-  selection as B2. A deterministic, training-only screen (constant/linear and
-  quadratic rank/residual, input support, separability only on a complete grid,
-  and finite candidate residual shape) chooses the next eligible solver and
-  whether to continue. Fixed thresholds are selected on development fixtures
-  and frozen before confirmation.
-* **D — retrospective oracle (analysis only):** no process call. Once A/B/C
-  outputs are frozen, show (i) best held-out candidate and (ii) best candidate
-  with independently proved identity. D cannot route, fit, score, or tune a
-  live candidate.
+- Quadratic polynomial fitter: 24 calls.
+- Nonlinear pair fitter: 24 calls.
+- Nonlinear composition fitter: 24 calls.
+- Ordinary evolutionary symbolic regression: two independent seeds per
+  dataset, 48 calls.
 
-Each arm's candidate winner is chosen by one independent common training
-rescore: finite predictions first, then training MSE ascending, node count
-ascending, and faithful expression text lexicographically. Native admissions
-are retained as provided; the common rescore does not relax a solver's own
-acceptance gate. If practical, a later comparison may include one predeclared
-common admissibility gate, but it must be reported separately and applied to
-every arm.
+Total: **120 target invocations**. There is no rational or separable solver in
+this three-variable primary panel: their input-shape contracts differ. A later
+matched-dimension stratum may separately cover univariate rational (1D),
+multivariate rational (2D), and automatic separability (2D complete rectangular
+grid), without counting those eligibility differences as primary failures.
 
-## Analysis
+Each specialist call is classified eligible/ineligible before invocation;
+eligible calls preserve native refusal/admission semantics. Evolutionary runs
+retain their native stopping reason and candidate-present status; candidate
+presence is not an admission or recovery claim. Every returned expression is
+independently parsed from faithful serialization, checked against limits, and
+rescored over the exact training rows with the common strict evaluator.
+Numerical recovery, mathematical identity, identity-disproved, identity
+unresolved, invalid-domain output, native refusal, unsupported eligibility,
+resource refusal, cancellation, timeout, infrastructure error, missing output,
+malformed output, failed common rescore, and failed round-trip are separate
+outcomes.
 
-For each applicable solver pair, present the 2x2 both/only/neither table, union,
-each solver's unique contribution, refusals, invalid outputs, timeouts and
-marginal total CPU. Also report the best individual solver, B1/B2/C's
-training-selected winner, the held-out retrospective oracle, the identity
-oracle, and cases where no output meets recovery. Identity is `proved`,
-`disproved`, or `unresolved` from a conservative independent checker; sampled
-numerical agreement alone is never called identity.
+The evolutionary comparator must not inherit the production default of
+disabled fitting. If this proposal is accepted in a future separately reviewed
+protocol, predeclare the following bounded training-only configuration before
+generating its panel:
 
-The archived strict criterion is retained where applicable: MSE `<=1e-24` on
-training/interpolation/domain-valid extrapolation plus finite axis and joint
-corner probes. Report `1e-12` and `1e-8` numerical tiers and scale-normalized
-RMSE as secondary measures. Report held-out and out-of-domain-invalid behavior
-separately. Include nodes/depth, candidate and refusal rates, CPU/hit,
-distribution and per-dataset seed consistency.
+- Population 32; at most 80 generation attempts; at most 2,048 candidate
+  evaluations; at most 2,000 training-loss attempts.
+- Shared grammar and expression limits above; crossover rate 0.9 and mutation
+  rate 0.35; one explicit seed per run; one CPU core.
+- Coordinate constant fitting every fourth committed generation, including
+  generation zero when scheduled. Fitting constants are constrained to
+  `[-2,2]`, matching the expression literal interval. Per fit: at most 24 loss
+  attempts, 4 sweeps, and 256 proposals.
+- Final refinement disabled, so the comparator has one bounded, auditable
+  fitting policy rather than an uncharged second fitting stage.
+- Stop at the first native stop condition or supervisor limit. Cancellation,
+  timeout, resource refusal, and no candidate remain distinct outcomes.
 
-The dataset is the primary sampling unit. Aggregate two search seeds within a
-dataset before paired comparisons; use a paired cluster bootstrap over datasets
-and exact paired tests on dataset-level binary outcomes. Adjust the planned
-primary A-vs-B2, A-vs-C, and B2-vs-C tests with Holm. The 24-case screen is a
-feasibility/pipeline pilot only and cannot claim significance or efficacy.
+This is a proposed pilot policy, not a production-default change. The
+engineering-only calibration in this correction used fixed, already-existing
+synthetic fixtures and showed the fitting-enabled run normally returns well
+inside six process-CPU seconds on this host. That calibration chose only a
+resource-feasible config and did not inspect any scientific-panel outcomes.
+If the policy is later adopted, do not silently shrink or retune it after
+prospective panel generation; a material change requires a new reviewed
+protocol revision.
 
-## Fairness and accounting
+## Independent measurements and analysis
 
-Run serially with balanced/cyclic arm order on the same host, strict-FP build,
-CPU affinity, input bytes, grammar, training objective, runner and supervisor.
-Use the existing bounded-process/research execution facilities (including
-`scripts/bounded_process.py` where suitable) rather than creating a new
-permanent supervisor. The outer supervisor charges process-tree CPU, including descendants. Track
-wall time separately; do not compare a native work unit from one solver with a
-work unit from another. Preserve each native counter in its own named field.
-Record setup, dispatch, conversion, screen, fit, reconstruction, common rescore,
-selection and fallback elapsed/CPU where observable. Record actual CPU,
-unused allowance and supervisor overshoot. Each arm keeps the six-second
-aggregate cap; no arm receives extra budget when a solver refuses.
+For each applicable solver pair, report dataset-level both/only-A/only-B/neither,
+union, unique contributions, leave-one-solver-out recovery, native refusals,
+invalid outputs, timeouts, and marginal process-tree CPU. Report each
+individual evolutionary seed and the predeclared best-of-two result separately;
+the two seeds are nested repetitions, not independent datasets. Do not compare
+a best-of-two total cost to one deterministic call as if budgets were equal.
 
-Specialist APIs have heterogeneous row/dimension contracts. A separate
-expanded protocol must define matched strata rather than encode eligibility as
-a failure: univariate rational (one variable); multivariate rational (two
-variables); automatic separability (two-variable complete rectangular grid);
-and the three-variable primary panel. The separability grid is its own
-sampling-mode stratum. Do not mix their counts into the 24-case three-variable
-primary comparison.
+Report separately:
 
-## Prospective decision gates
+- Native status/admission and candidate returned.
+- Common checked training MSE and strict numerical recovery.
+- Held-out interpolation/extrapolation error and invalid prediction counts,
+  evaluated only after selection is locked.
+- Independently proved, disproved, or unresolved mathematical identity.
+- Training-selected winner under finite prediction, MSE, node count, then
+  faithful text ordering.
+- Retrospective best held-out candidate and retrospective best independently
+  proved identity, both computed only after all live outputs are frozen.
+- Cases where no solver generated a qualifying candidate.
 
-Proceed to a larger confirmation only if the pilot adapters are reproducible,
-all identities and resource records bind, specialist outputs add distinct
-strict recoveries on at least two eligible families, and the total cost can be
-kept within equal process CPU. The pilot itself does not pass production gates.
+The held-out and identity oracles are offline diagnostics. They may not route,
+fit, choose a candidate, alter thresholds, or tune a config. Numerical
+agreement is not proof of identity. Retain the strict numerical criterion
+`MSE <= 1e-24` on training, interpolation, and domain-valid extrapolation plus
+finite axis/joint-corner probes; report the `1e-12` and `1e-8` tiers and
+scale-normalized RMSE secondarily. Keep real-function identity separate from
+binary64 execution equality.
 
-For confirmation, preregister a minimum of 20 independent datasets per family
-and at least two stochastic seeds per dataset. Require the adaptive C arm to
-beat A and B2 on dataset-level strict recovery with multiplicity-adjusted
-support, and improve hit-per-process-CPU on more than one eligible family.
-Require no material family guardrail regression (predeclare a loss tolerance,
-recommended at most 2/20 datasets), no increase in domain-invalid outputs,
-and no meaningful complexity inflation (recommend median at most +2 nodes,
-while publishing the full distribution). Evidence of benefit only on exact
-specialist templates supports narrow dispatch, not a general auto-selector.
+The dataset is the sampling unit. Show both individual seed outcomes and
+best-of-two outcomes. For inferential comparisons, first aggregate nested seed
+results per dataset by the frozen rule, then use dataset-level paired tests and
+a paired bootstrap over datasets. Four datasets per family are only pipeline
+and feasibility evidence, not significance evidence.
 
-Stop or reconsider if C does not beat fixed-order recycling, if screening and
-dispatch overhead erase recovery-per-CPU gains, if routing depends on assessment
-values, if held-out identity evidence is inconsistent, or if noise/rank
-deficiency/domain failures make routing unstable. If only B1/B2 helps, use an
-explicit user-selected portfolio. If neither adds value, retain explicit
-specialists and direct effort to higher-order structural discovery or
-coefficient identification based on the observed residual classes.
+## Resource and data isolation
+
+Use the existing `scripts/bounded_process.py` supervisor and existing research
+artifact/receipt verification path; do not add a new permanent supervisor.
+Pin one available CPU with `taskset -c` and verify the target's inherited
+`effective_cpu_affinity`. The resource reservations for the target stage are
+120 calls * 6 CPU seconds = **720 target process-tree CPU seconds**. With the
+current default 3 CPU-second isolated-supervisor allowance, reserve at least
+another **360 supervisor CPU seconds**, so the minimum search-stage CPU
+reservation is **1,080 seconds**, before runner coordination, compilation,
+preflight, verification, scoring, aggregation, or retries (scheduled retries
+are not allowed in this pilot). At a 15-second per-target wall cap plus three
+seconds of supervisor allowance, the simple per-call reservation sums to
+2,160 elapsed seconds, before the other stages. Freeze actual per-call wall
+limits and include all stage/outer reservations in a reconciled plan; do not
+activate a plan that does not fit.
+
+`RLIMIT_AS` is a hard per-process address-space limit inherited by descendants;
+512 MiB is the proposed cap for each target process. The supervisor's sampled
+process-group RSS is an observed aggregate, not a hard aggregate memory limit.
+Report target process-tree CPU, supervisor CPU lower bound, elapsed/wall time,
+peak sampled process-group RSS, address-space configuration, status, and
+observed overshoot separately. A native work unit is not interchangeable with
+another solver's counter or CPU seconds. Keep each API's named native counters.
+
+The adapter receives only staged training bytes on stdin. The existing
+campaign runner receipt must bind the actual stdin-byte digest, exact
+command/configuration, output digest, process status and resources. A
+separate ledger-backed verifier checks those against the frozen manifest and
+adapter record. Assessment artifacts must not be in the
+execution-stage manifest, argv, environment, cwd, or any dependency available
+to fitting/selection; the later assessment stage gets them only after a locked
+candidate record. Missing or stale receipts, wrong dataset/run IDs, mismatched
+configuration hashes, output hash mismatch, and input digest mismatch reject
+the stage as evidence-integrity failure, never as mathematical failure.
+
+## Phase 3B (separate future proposal, not part of this pilot)
+
+Only after Phase 3A establishes solver complementarity, a new reviewed
+protocol may compare ordinary evolution, fixed reserved portfolios, fixed-order
+budget recycling, and training-evidence-driven routing. It must explicitly
+separate (i) specialist complementarity, (ii) recovery of unused CPU, and (iii)
+value of data-dependent routing. No Phase 3B arm or routing rule is frozen or
+executed here.

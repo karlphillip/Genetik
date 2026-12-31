@@ -139,6 +139,9 @@ def main() -> int:
                 scale = max(1.0, abs(record["common_training_mse"]))
                 require(abs(record["native_training_mse"] - record["common_training_mse"]) <= 2e-10 * scale,
                         f"{solver}/{fixture}: native and common MSE differ")
+        if solver == "separable":
+            require(record["native_detail"] == "detected_additive_separability",
+                    "separability adapter lost its detected native hypothesis")
         records.append(record)
         print(f"positive {solver}/{fixture}: {record['native_status']} success={record['native_success']} "
               f"mse={record['common_training_mse']} cpu={record['process_cpu_seconds']:.6f}s wall={elapsed:.6f}s")

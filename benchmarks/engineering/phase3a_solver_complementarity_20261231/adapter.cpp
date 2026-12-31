@@ -111,6 +111,7 @@ struct Outcome {
     std::string cancellationContract;
     std::string eligibilityReason;
     std::string nativeStatus;
+    std::string nativeDetail;
     std::string failureClass = "none";
     std::optional<Expression> expression;
     std::optional<double> nativeTrainingMse;
@@ -219,6 +220,7 @@ Outcome invoke(std::string_view solver, std::string_view mode, const Input& inpu
         if (mode == "low-work") config.maximumArithmeticOperations = 1;
         const auto result = fitRationalFunction(observations, config);
         out.nativeStatus = rationalStatusName(result.status);
+        out.nativeDetail = result.detail;
         out.nativeSuccess = result.status == RationalStatus::Success && result.selected.has_value();
         if (out.nativeSuccess) {
             const auto& model = result.models.at(*result.selected);
@@ -247,6 +249,7 @@ Outcome invoke(std::string_view solver, std::string_view mode, const Input& inpu
         if (mode == "low-work") config.maximumArithmeticOperations = 1;
         const auto result = mr::fit(observations, config);
         out.nativeStatus = mr::statusName(result.status);
+        out.nativeDetail = result.detail;
         out.nativeSuccess = result.status == mr::Status::Success && result.selected.has_value();
         if (out.nativeSuccess) {
             const auto& model = result.models.at(*result.selected);
@@ -320,6 +323,12 @@ Outcome invoke(std::string_view solver, std::string_view mode, const Input& inpu
         RandomContext random(seed);
         const auto result = automaticSeparableRegression(input.rows, config, random);
         out.nativeStatus = result.search ? searchStopName(result.search->stoppingReason) : "detector_no_unique_hypothesis";
+        if (result.detection.selectedForm)
+            out.nativeDetail = *result.detection.selectedForm == SeparableForm::Additive
+                                   ? "detected_additive_separability"
+                                   : "detected_multiplicative_separability";
+        else
+            out.nativeDetail = result.detection.diagnostic;
         if (!result.search) {
             out.failureClass = "detector_refusal";
         } else {
@@ -418,6 +427,7 @@ int main(int argc, char** argv) {
               << ",\"attempted\":" << (out.attempted ? "true" : "false")
               << ",\"eligibility_reason\":" << quote(out.eligibilityReason)
               << ",\"native_status\":" << quote(out.nativeStatus)
+              << ",\"native_detail\":" << quote(out.nativeDetail)
               << ",\"native_success\":" << (out.nativeSuccess ? "true" : "false")
               << ",\"failure_class\":" << quote(out.failureClass)
               << ",\"cancellation_contract\":" << quote(out.cancellationContract)

@@ -74,7 +74,7 @@ independent structural solver.
 | `genetik::multivariate_rational::fit()` | Independent 2-D rational polynomial fitter, omitted in the earlier inventory. | Exactly two input variables; unweighted MSE; numerator and denominator total degree ≤2, up to 11 parameters, denominator Q(0,0)=1; Add/Multiply/Divide, Powi for degree 2. | Defaults: 10,000 rows, 32 MiB estimated workspace, 10m arithmetic and 100m linear-algebra limits; optional LM. Deterministic Householder QR with pivot/conditioning checks, optional LM and training-only complexity-weighted score. No RNG or cancellation parameter. Returns family failures/work and selected model. Domain assessment can be valid/invalid/uncertain, not an absolute proof if uncertain. | Contract fixtures include linear, full bivariate quadratic, proper/improper rational, rank/conditioning, and independent expression checks. This is a fixed 2-D family, not a generic rational search. |
 | `fitNonlinearPair()` | Independent deterministic dictionary-and-pair fitter for two-term nonlinear forms. | Exactly 128 unweighted-MSE rows; 2–3 variables, inputs `[-2,2]`, finite targets `|y|<=1e8`; expression envelope up to 31 nodes/depth 8/constants magnitude 2; caller grammar must admit the result. | 599,352 max pair visits at 3 variables (106,358 at 2); 768 expanded features, 12 starts, 1,536 loss attempts and 32 QR checks. No RNG; cooperative cancellation through borrowed `ExecutionContext`; typed refusal and partial work, no provisional expression on refusal. No process-wide RSS guarantee. | Prior bounded synthetic results show recoveries on dictionary-covered pair families; full nonlinear cascade found a strong covered-family numerical advantage, while selected candidates were not interval-proved identities. Dictionary coverage remains narrow. |
 | `fitNonlinearComposition()` | Independent deterministic solver for one fixed three-variable composition family. | Exactly 128 unweighted-MSE training rows; finite inputs in `[-1,1]`, targets bounded; fixed Add/Multiply/Sin/Cos/Exp dictionary, supported envelope 31 nodes/depth 8/constants magnitude 2. | 52,992 screen visits; eight ordinary starts and conditional retry policy; up to 1,152 combined fitting attempts; reconstruction ceilings and estimated screen storage in config. No RNG; cooperative cancellation; refusal/cancel returns no provisional expression and keeps stable partial counters. Workspace is an estimate, not total allocation/RSS. | 164-output public API differential replay and exact contracts. Earlier fixed-panel composition-family results do not establish a general solver; outside-dictionary structures still fail. |
-| `automaticSeparableRegression()` | Detector plus constrained two-site evolutionary scaffold; not a deterministic closed-form solver. | Two scalar variables on a complete rectangular grid; additive `f(x)+g(y)` or multiplicative `f(x)g(y)` hypothesis only; configurable components/grammars; common ordinary search objective. | Detection default ≤4,096 observations, 1m mathematical ops, 1 MiB estimated memory. Deterministic detector; search is seeded/stochastic, with caller search budget and `RandomContext`. Detector can refuse/return uncertain/ambiguous; search runs only for a unique supported hypothesis. | Noise and fixed-seed comparisons exist. Strict clean case supported hypotheses need not lead to successful component search; noise may make exact detection refuse true separability. Mixed `x+y+xy`, arbitrary sums of products and general surfaces are out of family. |
+| `automaticSeparableRegression()` | Detector plus constrained two-site evolutionary scaffold; not a deterministic closed-form solver. | Two scalar variables on a complete rectangular grid; additive `f(x)+g(y)` or multiplicative `f(x)g(y)` hypothesis only; configurable components/grammars; common ordinary search objective. | Detection default ≤4,096 observations, 1m mathematical ops, 1 MiB estimated memory. Deterministic detector; search is seeded/stochastic, with caller search budget and `RandomContext`. Detector can refuse/return uncertain/ambiguous; search runs only for a unique supported hypothesis. | In a 72-run clean/noise comparison, automatic search returned 4/10 clean models, with 1 exact canonical training/structure recovery; it returned 0/20 noisy models because strict detection rejected all noisy grids, including true separable ones. In the 6-positive bounded-noise follow-up, hypotheses were detected 6/6, but downstream exact structure recovery was additive 3/12 and multiplicative 0/6. These small suites show noise sensitivity and a downstream assembly limit, not broad superiority. Mixed `x+y+xy`, arbitrary sums of products and general surfaces are out of family. |
 
 Other mechanisms should not be counted as independent solvers:
 
@@ -135,8 +135,8 @@ of all seven positive invocations, and unchanged documented ordinary-search
 defaults. Successful expressions preserve a faithful serialization roundtrip.
 
 The saved result file is `results/qualification.jsonl`. Aggregate child
-process CPU reported there for the completed final qualification is 0.432749
-seconds; Python runner elapsed was 1.436862 seconds. These are engineering
+process CPU reported there for the completed final qualification is 0.432820
+seconds; Python runner elapsed was 1.439702 seconds. These are engineering
 fixture resources, not solver performance estimates. A failed early run
 exposed the adapter's temporary-span iterator bug; after that was fixed, a
 common rescore exposed that the bivariate model's `expression` already
@@ -151,7 +151,9 @@ minute wall/59 seconds user CPU per complete compile on this host. The first
 failed compile was a harness accessor typo. The qualification run itself was
 well below the 600 CPU / 1,200 elapsed seconds engineering execution limits.
 No RSS instrument was added to the adapter; native estimate counters are
-preserved when supplied. This is not a memory guarantee.
+preserved when supplied. This is not a memory guarantee. The separable result
+now preserves its detected additive/multiplicative hypothesis in
+`native_detail`, rather than requiring it to be inferred from the expression.
 
 ## Architecture assessment and recommendation
 
@@ -164,6 +166,15 @@ calls without cancellation. Candidate acceptance can be highly specialized
 assume any API will return a candidate. Native work counters represent
 different logical operations. `InitialExpressionProvider` is a useful
 evolution-seeding seam but does not budget or arbitrate independent solvers.
+There is no shared feature/prediction cache either: quadratic QR builds its
+design internally, the rational fitters build their family-specific designs,
+pair/composition solvers build their fixed feature pools, and separability
+constructs only a grid index before its component search. The adapter can
+share immutable training bytes and cache the common rescore of an identical
+returned representation within one portfolio call, but sharing prediction
+columns across existing solvers would need a new cache contract, accounting,
+and a strict evaluator-key/grammar design. Reuse should be measured before
+adding that memory and semantic surface.
 
 The first selection strategy should be **deterministic metadata eligibility
 plus conservative training diagnostics**, not a trained router. Dimensions,

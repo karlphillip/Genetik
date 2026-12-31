@@ -87,6 +87,9 @@ and the required strict floating-point options. Newer C++ standards are allowed.
 - [Explicit nonlinear composition fitting](docs/NONLINEAR_COMPOSITION_REGRESSION.md)
   fits one fixed three-variable model family from exactly 128 training rows;
   it is separate from evolutionary search and has no automatic fallback.
+- [Deterministic expression simplification](docs/EXPRESSION_SIMPLIFICATION.md)
+  is an explicit output pass with conservative exact arithmetic by default or
+  opt-in checked binary64 folding. It does not change search or checkpoint behavior.
 - [Guarded coefficient refinement](docs/GUARDED_COEFFICIENT_REFINEMENT.md)
   checks exact training predictions and neighboring literals on noiseless
   three-input data. The [quickstart](examples/quickstarts/guarded_coefficient_refinement.cpp)

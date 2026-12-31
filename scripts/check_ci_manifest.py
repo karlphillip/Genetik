@@ -40,6 +40,8 @@ PORTABLE = {
     'genetik_multivariate_rational_contracts',
     'genetik_multivariate_rational_domain_contracts',
     'genetik_multivariate_rational_quickstart',
+    'genetik_expression_simplification_contracts',
+    'genetik_expression_simplification_quickstart',
     'genetik_rational_function_contracts',
     'genetik_rational_symbolic_initialization_contracts',
     'genetik_first_search_quickstart',

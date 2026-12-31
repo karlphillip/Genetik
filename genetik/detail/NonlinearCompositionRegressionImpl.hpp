@@ -608,7 +608,8 @@ inline ProfiledFit fitWithProfiledIntercept(const Expression& input,
     LMResidualFunction profiled = [&](std::span<const double> theta, bool jac,
                                       std::size_t allowance) {
         auto evaluation = evaluateProfile(theta, jac, allowance);
-        observer.profiledEvaluation();
+        if constexpr (Observer::captureDiagnostics)
+            observer.profiledEvaluation();
         if (context && context->stopRequested())
             observedStop.store(true, std::memory_order_relaxed);
         return evaluation;
@@ -781,7 +782,8 @@ inline void run(const std::shared_ptr<const RegressionProblem>& p, CompositionPo
         } else {
             TrainingObjective objective(p, CompositionPlan::attemptsPerStart);
             objective.setExecutionContext(options.cancellation);
-            observer.ordinaryReady(slot);
+            if constexpr (Observer::captureDiagnostics)
+                observer.ordinaryReady(slot);
             auto charge = [&] {
                 t.attempts = objective.work().lossAttempts;
                 if constexpr (Observer::captureDiagnostics) {

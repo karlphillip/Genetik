@@ -42,6 +42,10 @@ concept HasScreeningInternals = requires(T work) {
 template <class T>
 concept HasRawLmWork = requires(T work) { work.ordinaryLM; work.profiledLM; };
 template <class T>
+concept HasLmCompletionDetail = requires(T work) { work.ordinaryLMComplete; };
+template <class T>
+concept HasLegacyScreenEstimateName = requires(T work) { work.estimatedScreenBytes; };
+template <class T>
 concept HasWinningStartDetail = requires(T result) { result.winningStart; };
 template <class T>
 concept HasObserverTakingPublicOverload = requires(
@@ -57,6 +61,8 @@ static_assert(!HasTangentDiagnostic<NonlinearCompositionFitWork>);
 static_assert(!HasOrdinaryLossDiagnostics<NonlinearCompositionFitWork>);
 static_assert(!HasScreeningInternals<NonlinearCompositionFitWork>);
 static_assert(!HasRawLmWork<NonlinearCompositionFitWork>);
+static_assert(!HasLmCompletionDetail<NonlinearCompositionFitWork>);
+static_assert(!HasLegacyScreenEstimateName<NonlinearCompositionFitWork>);
 static_assert(!HasWinningStartDetail<NonlinearCompositionFitResult>);
 static_assert(!HasObserverTakingPublicOverload<ObserverMarker>);
 
@@ -228,7 +234,9 @@ void contracts() {
     const auto refusedMemory = fitNonlinearComposition(problem, grammar, shortScreen);
     check(refusedMemory.reason == NonlinearCompositionFitReason::budget &&
               !refusedMemory.expression && refusedMemory.work.starts == 0 &&
-              refusedMemory.work.screenVisits == 0,
+              refusedMemory.work.screenVisits == 0 &&
+              refusedMemory.work.estimatedScreeningWorkspaceBytes ==
+                  fit.work.estimatedScreeningWorkspaceBytes,
           "screen workspace preflight did not refuse early");
     NonlinearCompositionFitConfig shortVisits = config;
     shortVisits.maxScreenVisits = NonlinearCompositionFitConfig::maximumScreenVisits - 1;
@@ -287,7 +295,9 @@ void contracts() {
     const auto invalidPolicy = fitNonlinearComposition(
         problem, grammar,
         NonlinearCompositionFitConfig{.policy = static_cast<NonlinearCompositionFitPolicy>(99)});
-    check(invalidPolicy.reason == NonlinearCompositionFitReason::invalidPolicy,
+    check(invalidPolicy.reason == NonlinearCompositionFitReason::invalidPolicy &&
+              invalidPolicy.work.estimatedScreeningWorkspaceBytes ==
+                  InternalPlan::estimatedScreenBytes(),
           "invalid policy was not rejected");
 
     auto lowNodeProblem = RegressionProblem::create(rows, {30, 8, 2.0});

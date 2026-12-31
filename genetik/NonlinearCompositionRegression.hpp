@@ -119,6 +119,8 @@ fitNonlinearComposition(const std::shared_ptr<const RegressionProblem>& problem,
                         const ExpressionGrammar& grammar,
                         NonlinearCompositionFitConfig config = {}) {
     NonlinearCompositionFitResult result;
+    result.work.estimatedScreeningWorkspaceBytes =
+        genetik_nonlinear_composition_detail::CompositionPlan::estimatedScreenBytes();
     genetik_nonlinear_composition_detail::CompositionOptions options;
     options.maxScreenVisits = config.maxScreenVisits;
     options.maxFitLossAttempts = config.maxFitLossAttempts;
@@ -148,8 +150,6 @@ fitNonlinearComposition(const std::shared_ptr<const RegressionProblem>& problem,
     result.work.fitLossAttempts = internal.work.fitLossAttempts;
     result.work.reconstructionEvaluations = internal.work.reconstructionEvaluations;
     result.work.reconstructionUnits = internal.work.reconstructionUnits;
-    result.work.estimatedScreeningWorkspaceBytes =
-        genetik_nonlinear_composition_detail::CompositionPlan::estimatedScreenBytes();
     if (internal.winner) {
         const auto& score = internal.work.trials[*internal.winner].score;
         result.trainingMse = score.mse;

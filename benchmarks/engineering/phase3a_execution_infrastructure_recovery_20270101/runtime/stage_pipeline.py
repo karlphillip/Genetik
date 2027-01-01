@@ -10,7 +10,6 @@ import json
 import math
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import struct
@@ -20,6 +19,94 @@ from typing import Any
 def canonical(value: Any) -> bytes:
     return json.dumps(value, sort_keys=True, separators=(",", ":"),
                       ensure_ascii=False, allow_nan=False).encode()
+
+
+def same_json(left: Any, right: Any) -> bool:
+    """Compare JSON values without Python's bool/int/float coercions."""
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, dict):
+        return (left.keys() == right.keys()
+                and all(same_json(left[key], right[key]) for key in left))
+    if isinstance(left, list):
+        return (len(left) == len(right)
+                and all(same_json(a, b) for a, b in zip(left, right)))
+    return left == right
+
+
+def finite_json_number(value: Any) -> bool:
+    if type(value) not in (int, float):
+        return False
+    try:
+        return math.isfinite(float(value))
+    except OverflowError:
+        return False
+
+
+def adapter_export_matches(parsed: dict[str, Any], run: dict[str, Any],
+                           training_digest: str, cpu: int | None) -> bool:
+    """Validate the native C++ adapter's complete JSON export contract."""
+    expected_method = run.get("method", run.get("solver"))
+    expected_seed = run.get("seed", run.get("protocol_seed", 0))
+    expected_dimensions = run.get("dimensions", 3)
+    expected_rows = run.get("training_rows", 128)
+    expected_fixture = run.get("dataset_id", run.get("fixture_id"))
+    expected_config_id = run.get("configuration_id")
+    expected_config = run.get("adapter_effective_configuration")
+    mandatory = {
+        "schema", "run_id", "solver", "configuration_id", "effective_configuration",
+        "fixture_id", "training_sha256", "seed", "dimensions", "training_rows",
+        "eligible", "attempted", "execution_completed", "effective_cpu_affinity",
+        "eligibility_reason", "native_status", "native_detail", "native_admitted",
+        "candidate_returned", "candidate_grammar_valid", "resource_refusal",
+        "failure_class", "cancellation_contract", "native_training_mse",
+        "export_consistent", "common_rescore_valid", "common_training_mse",
+        "nodes", "depth", "expression", "native_work", "process_cpu_seconds",
+        "elapsed_seconds",
+    }
+    if not mandatory.issubset(parsed):
+        return False
+    identity = (("schema", 2), ("run_id", run["run_id"]), ("solver", expected_method),
+                ("configuration_id", expected_config_id), ("fixture_id", expected_fixture),
+                ("training_sha256", training_digest), ("seed", expected_seed),
+                ("dimensions", expected_dimensions), ("training_rows", expected_rows))
+    if not all(same_json(parsed[key], expected) for key, expected in identity):
+        return False
+    if type(expected_config) is not dict or not same_json(parsed["effective_configuration"], expected_config):
+        return False
+    expected_config_digest = run.get("adapter_effective_configuration_sha256")
+    if (expected_config_digest is not None
+            and expected_config_digest != digest(canonical(parsed["effective_configuration"]))):
+        return False
+    if cpu is not None and not same_json(parsed["effective_cpu_affinity"], [cpu]):
+        return False
+    for key in ("eligible", "attempted", "execution_completed", "candidate_grammar_valid",
+                "resource_refusal", "export_consistent", "common_rescore_valid", "candidate_returned"):
+        if type(parsed[key]) is not bool:
+            return False
+    if parsed["native_admitted"] is not None and type(parsed["native_admitted"]) is not bool:
+        return False
+    for key in ("eligibility_reason", "native_status", "native_detail", "failure_class",
+                "cancellation_contract"):
+        if type(parsed[key]) is not str:
+            return False
+    for key in ("native_training_mse", "common_training_mse"):
+        if parsed[key] is not None and not finite_json_number(parsed[key]):
+            return False
+    if (type(parsed["nodes"]) is not int or parsed["nodes"] < 0
+            or type(parsed["depth"]) is not int or parsed["depth"] < 0):
+        return False
+    if not isinstance(parsed["native_work"], dict) or any(
+            type(key) is not str or type(value) is not int or value < 0
+            for key, value in parsed["native_work"].items()):
+        return False
+    if not finite_json_number(parsed["process_cpu_seconds"]) or parsed["process_cpu_seconds"] < 0:
+        return False
+    if not finite_json_number(parsed["elapsed_seconds"]) or parsed["elapsed_seconds"] < 0:
+        return False
+    if parsed["candidate_returned"]:
+        return type(parsed["expression"]) is str
+    return parsed["expression"] is None
 
 
 def digest(value: bytes) -> str:
@@ -81,7 +168,8 @@ def train_bytes(run: dict[str, Any], controls: dict[str, Any]) -> bytes:
     return raw
 
 
-def decode_training_bundle(raw: bytes, runs: list[dict[str, Any]]) -> dict[str, bytes]:
+def decode_training_bundle(raw: bytes, runs: list[dict[str, Any]],
+                           controls: dict[str, Any] | None = None) -> dict[str, bytes]:
     value = json.loads(raw)
     if not isinstance(value, dict) or value.get("schema") != "genetik-fdi-training-bundle-v1":
         raise ValueError("runner training bundle has an unknown schema")
@@ -107,14 +195,23 @@ def decode_training_bundle(raw: bytes, runs: list[dict[str, Any]]) -> dict[str, 
         raise ValueError("runner training bundle artifact identity set differs from scheduled runs")
     for run in runs:
         artifact_id = run.get("training_artifact", run.get("training_artifact_id"))
+        if "control_id" in run:
+            control = controls.get(run["control_id"]) if controls is not None else None
+            training = control.get("training") if isinstance(control, dict) else None
+            if not isinstance(training, dict):
+                raise ValueError(f"run {run['run_id']} has no authenticated training control")
+            if (not same_json(artifact_id, training.get("id"))
+                    or not same_json(run.get("training_sha256"), training.get("sha256"))):
+                raise ValueError(f"run {run['run_id']} training artifact differs from its control association")
         expected = run.get("training_sha256")
         if expected is not None and digest(decoded[artifact_id]) != expected:
             raise ValueError("runner training bundle differs from scheduled training digest")
     return decoded
 
 
-def training_bundle_bytes(path: Path, runs: list[dict[str, Any]]) -> dict[str, bytes]:
-    return decode_training_bundle(path.read_bytes(), runs)
+def training_bundle_bytes(path: Path, runs: list[dict[str, Any]],
+                          controls: dict[str, Any] | None = None) -> dict[str, bytes]:
+    return decode_training_bundle(path.read_bytes(), runs, controls)
 
 
 def runner(manifest: dict[str, Any], work: Path, fake: Path | None,
@@ -127,7 +224,7 @@ def runner(manifest: dict[str, Any], work: Path, fake: Path | None,
     output_rows, receipts = [], []
     if training_input is not None and len(runs) != 1:
         raise ValueError("stdin-bound target runner requires exactly one scheduled run")
-    bundled_training = training_bundle_bytes(training_bundle, runs) if training_bundle is not None else None
+    bundled_training = training_bundle_bytes(training_bundle, runs, controls) if training_bundle is not None else None
     for run in runs:
         artifact_id = run.get("training_artifact", run.get("training_artifact_id"))
         if bundled_training is not None:
@@ -170,17 +267,16 @@ def runner(manifest: dict[str, Any], work: Path, fake: Path | None,
                              "harness_diagnostic": None,
                              "target_launch_status": "confirmed_launched"}
         else:
-            if adapter is None or cpu is None or shutil.which("taskset") is None:
-                raise ValueError("production runner requires adapter, assigned CPU, and taskset")
+            if adapter is None or cpu is None:
+                raise ValueError("production runner requires adapter and assigned CPU")
             from bounded_process import run_bounded_process
-            taskset = shutil.which("taskset")
             solver = run["method"]
-            command = [taskset, "-c", str(cpu), str(adapter), solver, run["dataset_id"],
+            command = [str(Path(adapter).resolve()), solver, run["dataset_id"],
                        str(run["protocol_seed"]), training_digest, run["solver_mode"], run["run_id"]]
             limits = run["process_limits"]
             measured = run_bounded_process(command, raw,
                 {"PATH": os.defpath, "LANG": "C", "LC_ALL": "C", "TZ": "UTC", "PYTHONHASHSEED": "0"},
-                work, limits)
+                work, limits, cpu_affinity=cpu)
             rc, stdout, stderr = measured.get("returncode"), measured.get("stdout", b""), measured.get("stderr", b"")
             child_receipt = {key: measured.get(key) for key in (
                 "status", "returncode", "wall_seconds", "cpu_seconds", "waited_child_cpu_seconds",
@@ -188,7 +284,7 @@ def runner(manifest: dict[str, Any], work: Path, fake: Path | None,
                 "timed_out", "cpu_limit_reached", "memory_limit_reached", "output_limit_reached",
                 "orphaned_process_group", "stdin_bytes_sent", "stdin_bytes_total", "stdin_delivery_complete",
                 # Preserve the nested supervisor's explanation and its
-                # evidence-based launch classification in the immutable row.
+                # evidence-based adapter-launch classification in the immutable row.
                 "harness_diagnostic", "target_launch_status")}
         parsed, parse_error = None, None
         try:
@@ -199,39 +295,15 @@ def runner(manifest: dict[str, Any], work: Path, fake: Path | None,
             parse_error = "missing_output" if not stdout else "malformed_output"
         binding_status = "not_parseable"
         if parsed is not None:
-            binding_status = "verified"
-            expected_method = run.get("method", run.get("solver"))
-            reported_method = parsed.get("method", parsed.get("solver"))
-            expected_seed = run.get("seed", run.get("protocol_seed", 0))
-            for field, expected in (("run_id", run["run_id"]), ("seed", expected_seed),
-                                    ("training_sha256", training_digest)):
-                if parsed.get(field) != expected:
-                    binding_status = "identity_mismatch"
-            if reported_method != expected_method:
-                binding_status = "configuration_mismatch"
-            if "control_id" in run and parsed.get("control_id") != run["control_id"]:
-                binding_status = "identity_mismatch"
-            if parsed.get("dimensions") is not None and parsed.get("dimensions") != run.get("dimensions", 3):
-                binding_status = "training_shape_mismatch"
-            if parsed.get("training_rows") is not None and parsed.get("training_rows") != run.get("training_rows", 128):
-                binding_status = "training_shape_mismatch"
-            if not synthetic_preflight:
-                if parsed.get("fixture_id") != run.get("dataset_id"):
-                    binding_status = "identity_mismatch"
-                if parsed.get("configuration_id") != run.get("configuration_id"):
-                    binding_status = "configuration_mismatch"
-                if parsed.get("effective_cpu_affinity") != [cpu]:
-                    binding_status = "configuration_mismatch"
-                try:
-                    actual_config = json.loads(parsed["effective_configuration"])
-                except (KeyError, json.JSONDecodeError, TypeError):
-                    binding_status = "configuration_mismatch"
-                else:
-                    if actual_config != run.get("adapter_effective_configuration"):
-                        binding_status = "configuration_mismatch"
+            binding_status = ("verified" if adapter_export_matches(parsed, run, training_digest, cpu)
+                              else "malformed_or_mismatched_adapter_export")
+            if not synthetic_preflight and "control_id" in run:
+                binding_status = (binding_status if run.get("control_id") in controls
+                                  else "malformed_or_mismatched_adapter_export")
         row = dict(parsed or {})
         row.update({"run_id": run["run_id"],
                     "scheduled_method": run.get("method", run.get("solver")),
+                    "scheduled_control_id": run.get("control_id"),
                     "scheduled_seed": run.get("seed", run.get("protocol_seed", 0)),
                     "scheduled_dataset_id": run.get("dataset_id", ""),
                     "scheduled_training_artifact": run.get("training_artifact", run.get("training_artifact_id", "")),
@@ -298,17 +370,44 @@ def verifier(manifest: dict[str, Any], work: Path, rescorer: Path,
         receipt = receipt_by_id.get(run["run_id"])
         raw = (Path(run["training_path"]).read_bytes() if "training_path" in run
                else train_bytes(run, controls))
-        if receipt is not None and (receipt.get("candidate_sha256") != digest(canonical(candidate)) or
+        if receipt is not None and (not same_json(receipt.get("candidate_sha256"), digest(canonical(candidate))) or
                                     receipt.get("status") != "completed"):
             raise ValueError("stale or mismatched execution receipt")
         expected_train = controls[run["control_id"]]["training"]["sha256"] if run.get("control_id") in controls else run.get("training_sha256")
-        if digest(raw) != expected_train or candidate.get("training_sha256") != digest(raw):
+        if (digest(raw) != expected_train
+                or not same_json(candidate.get("training_sha256"), digest(raw))):
             raise ValueError("training identity is not bound to staged bytes")
         disposition = candidate.get("runner_disposition", {})
+        # A scientific campaign may proceed past a target's mathematical
+        # refusal or declared target resource outcome, but never past a
+        # broken execution harness. The execution gate also enforces this at
+        # reservation time; keeping the stage fail-closed protects direct
+        # qualification/replay callers and prevents assessment bytes from
+        # being opened after an infrastructure failure.
+        if manifest.get("require_execution_receipts") is True:
+            allowed_target_statuses = {"completed", "timed_out", "cpu_limit", "memory_limit", "output_limit"}
+            status_value = disposition.get("status") if isinstance(disposition, dict) else None
+            if type(status_value) is not str or status_value not in allowed_target_statuses:
+                diagnostic = disposition.get("harness_diagnostic") if isinstance(disposition, dict) else None
+                raise ValueError(f"campaign target has fatal or unknown runner disposition: {status_value!r}; {diagnostic or 'no diagnostic'}")
+            if (type(disposition.get("returncode")) is not int
+                    or disposition.get("stdin_delivery_complete") is not True
+                    or disposition.get("target_launch_status") != "confirmed_launched"):
+                raise ValueError("campaign target has incomplete launch, exit, or input-delivery evidence")
+            if status_value == "completed":
+                if disposition.get("returncode") != 0:
+                    raise ValueError("campaign target has inconsistent completed runner disposition")
+                if candidate.get("export_parse_error") is not None:
+                    raise ValueError("campaign target has missing or malformed adapter export")
+                if candidate.get("binding_status") != "verified":
+                    raise ValueError("campaign target has an unbound adapter export")
         if (not isinstance(disposition, dict) or disposition.get("status") != "completed"
-                or disposition.get("returncode") != 0
+                or type(disposition.get("returncode")) is not int or disposition.get("returncode") != 0
                 or disposition.get("stdin_delivery_complete") is not True):
-            verified.append({"run_id": run["run_id"], "status": "execution_failed",
+            resource_statuses = {"timed_out", "cpu_limit", "memory_limit", "output_limit"}
+            runner_status = disposition.get("status") if isinstance(disposition, dict) else None
+            classified = "target_resource_limit" if runner_status in resource_statuses else "execution_failed"
+            verified.append({"run_id": run["run_id"], "status": classified,
                              "native_status": candidate.get("native_status"),
                              "runner_disposition": disposition if isinstance(disposition, dict) else {}})
             continue
@@ -337,15 +436,31 @@ def verifier(manifest: dict[str, Any], work: Path, rescorer: Path,
             continue
         internals = {"stdout_sha256", "stdout_base64", "stderr_sha256", "stderr_base64",
                      "runner_disposition", "export_parse_error", "binding_status", "scheduled_method",
-                     "scheduled_seed", "scheduled_dataset_id", "scheduled_training_artifact",
+                     "scheduled_control_id", "scheduled_seed", "scheduled_dataset_id", "scheduled_training_artifact",
                      "scheduled_configuration_sha256"}
-        if parsed_stdout != {key: value for key, value in candidate.items() if key not in internals}:
+        if not same_json(parsed_stdout, {key: value for key, value in candidate.items() if key not in internals}):
             raise ValueError("raw stdout and parsed adapter record differ")
         if candidate.get("binding_status") != "verified":
             verified.append({"run_id": run["run_id"], "status": "identity_or_configuration_failure",
                              "binding_status": candidate.get("binding_status")})
             continue
-        if candidate.get("candidate_returned") is not True:
+        scheduled_binding = {
+            "scheduled_control_id": run.get("control_id"),
+            "scheduled_method": run.get("method", run.get("solver")),
+            "scheduled_seed": run.get("seed", run.get("protocol_seed", 0)),
+            "scheduled_dataset_id": run.get("dataset_id", ""),
+            "scheduled_training_artifact": run.get("training_artifact", run.get("training_artifact_id", "")),
+            "scheduled_configuration_sha256": run.get("adapter_effective_configuration_sha256", ""),
+        }
+        if any(not same_json(candidate.get(field), expected) for field, expected in scheduled_binding.items()):
+            verified.append({"run_id": run["run_id"], "status": "identity_or_configuration_failure",
+                             "binding_status": "scheduled_association_mismatch"})
+            continue
+        if type(candidate.get("candidate_returned")) is not bool:
+            verified.append({"run_id": run["run_id"], "status": "malformed_candidate_export",
+                             "failure": "candidate_returned must be a JSON boolean"})
+            continue
+        if candidate.get("candidate_returned") is False:
             verified.append({"run_id": run["run_id"], "status": "verified_no_candidate",
                              "native_status": candidate.get("native_status"),
                              "native_admitted": candidate.get("native_admitted"),
@@ -448,8 +563,8 @@ def authenticate_execution_receipts(manifest: dict[str, Any],
         # Descriptor pipeline mode has no stdin artifact; its top-level stdin
         # is deliberately empty. Bind the actual target bytes through the
         # gate-authenticated run_manifest and training_bundle input slots.
-        if (receipt.get("run_id") != run["run_id"] or receipt.get("stage_id") != "runner" or
-                receipt.get("stdin_sha256") != digest(b"") or
+        if (not same_json(receipt.get("run_id"), run["run_id"]) or receipt.get("stage_id") != "runner" or
+                not same_json(receipt.get("stdin_sha256"), digest(b"")) or
                 receipt.get("stdin_delivery_complete") is not True):
             raise ValueError("pipeline execution receipt has invalid empty-stdin accounting")
         slot_hashes = receipt.get("input_slot_hashes")
@@ -475,16 +590,16 @@ def authenticate_execution_receipts(manifest: dict[str, Any],
                 except (json.JSONDecodeError, UnicodeDecodeError) as error:
                     raise ValueError("authenticated runner manifest is malformed") from error
                 if (not isinstance(bound_manifest, dict) or
-                        bound_manifest.get("protocol_id") != manifest.get("protocol_id") or
+                        not same_json(bound_manifest.get("protocol_id"), manifest.get("protocol_id")) or
                         not isinstance(bound_manifest.get("runs"), list) or
                         len(bound_manifest["runs"]) != 1):
                     raise ValueError("authenticated runner manifest does not bind exactly one campaign run")
                 bound_run = bound_manifest["runs"][0]
-                for field in ("run_id", "dataset_id", "method", "protocol_seed", "solver_mode",
+                for field in ("run_id", "control_id", "dataset_id", "method", "protocol_seed", "solver_mode",
                               "configuration_id", "configuration_sha256",
                               "adapter_effective_configuration_sha256", "training_artifact_id",
                               "training_sha256"):
-                    if bound_run.get(field) != run.get(field):
+                    if not same_json(bound_run.get(field), run.get(field)):
                         raise ValueError(f"authenticated runner manifest {field} differs from scorer binding")
             else:
                 try:
@@ -506,18 +621,19 @@ def authenticate_execution_receipts(manifest: dict[str, Any],
             output_bytes = output_path.read_bytes()
         except OSError as error:
             raise ValueError("authenticated candidate output slot is unavailable") from error
-        if digest(output_bytes) != output_slot.get("sha256"):
+        if not same_json(digest(output_bytes), output_slot.get("sha256")):
             raise ValueError("authenticated candidate output slot hash mismatch")
         try:
             bound_output = json.loads(output_bytes)
         except (json.JSONDecodeError, UnicodeDecodeError) as error:
             raise ValueError("authenticated candidate output slot is malformed") from error
-        if bound_output != [output]:
+        if not same_json(bound_output, [output]):
             raise ValueError("authenticated candidate output slot differs from the scored run record")
         # The authenticated outer stage must complete to publish its output
         # slot. A nested target timeout/refusal is a scored outcome carried by
         # runner_disposition, not an outer infrastructure failure.
-        if receipt.get("status") != "completed" or receipt.get("returncode") != 0:
+        if (receipt.get("status") != "completed"
+                or type(receipt.get("returncode")) is not int or receipt.get("returncode") != 0):
             raise ValueError("campaign pipeline stage did not complete successfully")
         if not isinstance(receipt.get("invocation_id"), str) or not receipt["invocation_id"]:
             raise ValueError("execution receipt lacks authenticated invocation identity")
@@ -526,8 +642,6 @@ def authenticate_execution_receipts(manifest: dict[str, Any],
         invocation_ids.add(receipt["invocation_id"])
         if receipt.get("phase_id") != run.get("execution_phase_id"):
             raise ValueError("execution receipt phase differs from the frozen run binding")
-        if receipt.get("status") == "completed" and receipt.get("returncode") != 0:
-            raise ValueError("completed execution receipt has a nonzero process status")
         # Failure receipts are valid evidence and remain scored as failed
         # outcomes. They must still carry complete resource accounting.
         receipt_metrics(receipt)
@@ -837,6 +951,12 @@ def aggregator(manifest: dict[str, Any], work: Path, scores_input: Path | None =
         scores = score_payload
     expected_ids = {row["run_id"] for row in runs}
     score_by_run = keyed_records(scores, "aggregate scores", expected_ids)
+    if manifest.get("require_execution_receipts") is True:
+        qualified_statuses = {"scored", "invalid_prediction", "verified_no_candidate",
+                              "common_rescore_invalid", "target_resource_limit"}
+        for score in scores:
+            if type(score.get("status")) is not str or score.get("status") not in qualified_statuses:
+                raise ValueError("campaign aggregate refuses an infrastructure or evidence-integrity failure")
     if selection_lock is not None:
         expected_datasets = {row.get("dataset_id", row.get("control_id")) for row in runs}
         decisions = selection_lock.get("decisions")

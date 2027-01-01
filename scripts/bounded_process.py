@@ -31,7 +31,9 @@ DEFAULT_ISOLATED_SUPERVISOR_CPU_SECONDS = 3
 PROCESS_POLL_INTERVAL_SECONDS = 0.05
 
 
-def _set_child_limits(limits: dict[str, Any]) -> None:
+def _set_child_limits(limits: dict[str, Any], cpu_affinity: int | None = None) -> None:
+    if cpu_affinity is not None:
+        os.sched_setaffinity(0, {cpu_affinity})
     memory = int(limits["max_address_space_bytes"])
     # Never attempt to raise an inherited hard limit.  The supervisor performs
     # the same checks before Popen so an incompatible frozen request is
@@ -379,6 +381,7 @@ def _run_bounded_process_locked(
     limits: dict[str, Any],
     target_pid_path: Path | None = None,
     launch_state: dict[str, str] | None = None,
+    cpu_affinity: int | None = None,
 ) -> dict[str, Any]:
     """Run one exact command with nonblocking pipe I/O and process-group limits.
 
@@ -396,6 +399,13 @@ def _run_bounded_process_locked(
         raise ValueError("argv must be a nonempty string array")
     if not isinstance(stdin_bytes, bytes):
         raise TypeError("stdin_bytes must be bytes")
+    if cpu_affinity is not None:
+        if type(cpu_affinity) is not int or cpu_affinity < 0:
+            raise ValueError("cpu_affinity must be a nonnegative integer CPU id")
+        if not hasattr(os, "sched_getaffinity") or not hasattr(os, "sched_setaffinity"):
+            raise RuntimeError("per-process CPU affinity is unavailable on this platform")
+        if cpu_affinity not in os.sched_getaffinity(0):
+            raise ValueError(f"assigned CPU {cpu_affinity} is outside the inherited CPU affinity")
     if len(stdin_bytes) > int(limits["max_stdin_bytes"]):
         return {"status": "input_limit", "returncode": None, "wall_seconds": 0.0,
                 "cpu_seconds": 0.0, "stdout": b"", "stderr": b"", "peak_rss_bytes": None,
@@ -440,7 +450,7 @@ def _run_bounded_process_locked(
             close_fds=True,
             bufsize=0,
             start_new_session=True,
-            preexec_fn=lambda: _set_child_limits(limits),
+            preexec_fn=lambda: _set_child_limits(limits, cpu_affinity),
         )
         launch_state["status"] = "confirmed_launched"
         if target_pid_path is not None:
@@ -618,6 +628,10 @@ def _run_bounded_process_locked(
                 waited = _wait4_nonblocking(proc.pid)
             returncode, usage = waited
             proc.returncode = returncode
+        else:
+            # Popen reports fork, preexec, and exec setup errors through its
+            # close-on-exec error pipe. No target process was returned.
+            launch_state["status"] = "confirmed_not_launched"
     except BaseException as error:
         launch_error = f"supervisor_error: {type(error).__name__}: {error}"
         if proc is not None:
@@ -713,7 +727,8 @@ def _isolated_worker(result_path: Path, target_pid_path: Path, request_path: Pat
             request = pickle.load(stream)
         result = _run_bounded_process_locked(
             request["argv"], request["stdin_bytes"], request["environment"],
-            Path(request["cwd"]), request["limits"], target_pid_path, launch_state)
+            Path(request["cwd"]), request["limits"], target_pid_path, launch_state,
+            request.get("cpu_affinity"))
     except BaseException as error:
         result = {"status": "harness_error", "returncode": None, "wall_seconds": 0.0,
                   "cpu_seconds": 0.0, "stdout": b"", "stderr": b"",
@@ -734,7 +749,7 @@ def _isolated_worker(result_path: Path, target_pid_path: Path, request_path: Pat
 
 def run_bounded_process(
     argv: list[str], stdin_bytes: bytes, environment: dict[str, str], cwd: Path,
-    limits: dict[str, Any],
+    limits: dict[str, Any], *, cpu_affinity: int | None = None,
 ) -> dict[str, Any]:
     # The isolated worker is the invocation's subreaper and owns no unrelated
     # children. Result transfer uses an atomic file so a partial framed read
@@ -751,7 +766,8 @@ def run_bounded_process(
             request_path = temp_dir / "request.pickle"
             with request_path.open("wb") as stream:
                 pickle.dump({"argv": argv, "stdin_bytes": stdin_bytes, "environment": environment,
-                             "cwd": str(cwd), "limits": limits}, stream, protocol=pickle.HIGHEST_PROTOCOL)
+                         "cwd": str(cwd), "limits": limits, "cpu_affinity": cpu_affinity},
+                        stream, protocol=pickle.HIGHEST_PROTOCOL)
             worker_environment = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"),
                                   "LANG": "C", "LC_ALL": "C", "PYTHONHASHSEED": "0"}
             started = time.monotonic()

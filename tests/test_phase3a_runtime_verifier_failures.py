@@ -59,6 +59,9 @@ print(json.dumps({"valid":True,"round_trip":True,"grammar_valid":True,
             row = {}
         row.update({"run_id":"run-one", "control_id":"control-1", "method":"pair", "seed":9,
                "training_sha256":self.run["training_sha256"],
+               "scheduled_control_id":"control-1", "scheduled_method":"pair",
+               "scheduled_seed":9, "scheduled_dataset_id":"",
+               "scheduled_training_artifact":"", "scheduled_configuration_sha256":"",
                "runner_disposition":{"status":status,"returncode":returncode,
                    "stdin_delivery_complete":input_complete},
                "stdout_base64":base64.b64encode(stdout).decode("ascii"),
@@ -96,6 +99,22 @@ print(json.dumps({"valid":True,"round_trip":True,"grammar_valid":True,
         records = json.loads(self.verified.read_text())
         self.assertEqual(records[0]["status"], "execution_failed")
         self.assertIs(records[0]["runner_disposition"]["stdin_delivery_complete"], False)
+
+    def test_boolean_return_code_is_not_accepted_as_integer_zero(self):
+        result = self.invoke(returncode=False)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        records = json.loads(self.verified.read_text())
+        self.assertEqual(records[0]["status"], "execution_failed")
+
+    def test_integer_candidate_returned_flag_is_not_accepted_as_boolean(self):
+        malformed = json.dumps({"run_id":"run-one", "control_id":"control-1", "method":"pair", "seed":9,
+            "expression":"x0", "predictions":[0.0,1.0], "candidate_returned":1,
+            "training_sha256":self.run["training_sha256"]}, separators=(",", ":")).encode()
+        result = self.invoke(stdout=malformed)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        records = json.loads(self.verified.read_text())
+        self.assertEqual(records[0]["status"], "malformed_candidate_export")
+        self.assertIn("JSON boolean", records[0]["failure"])
 
     def test_missing_export_with_completed_wrapper_is_structured(self):
         result = self.invoke(stdout=b"", parse_error="missing_output", binding="not_parseable")

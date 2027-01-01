@@ -7,6 +7,10 @@ from pathlib import Path
 PORTABLE = {
     "genetik_research_execution_contracts",
     "genetik_research_program_execution_contracts",
+    "genetik_bounded_process_nested_limits",
+    "genetik_phase3a_runtime_verifier_failures",
+    "genetik_research_pipeline_fail_fast",
+    "genetik_phase3a_execution_hardening",
     "genetik_completed_synthetic_preflight_recovery",
     "genetik_durable_benchmark_successor",
     "genetik_charged_preflight_contracts",

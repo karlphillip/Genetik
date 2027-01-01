@@ -53,6 +53,61 @@ raises those hard limits. Target CPU grace is capped by the inherited hard
 ceiling. `RLIMIT_CORE` is lowered to zero. Other inherited resource limits
 are left unchanged; this patch does not attempt to enlarge them.
 
+## PR #150 review corrections
+
+The follow-up review identified a final-target fail-stop gap, an adapter
+configuration-object mismatch, JSON type coercion, and ambiguous launch
+evidence. The corrections are in this existing draft PR. The gate now checks
+all authenticated target-runner outputs before admitting the next target and
+before admitting verification, scoring, or aggregation. A fatal harness,
+unknown runner status, incomplete stdin, unconfirmed target launch, malformed
+export, nonzero completed return code, or unbound completed export prevents
+the next stage reservation. The campaign verifier independently rejects those
+fatal conditions before it can read assessment artifacts; the aggregator
+refuses any non-qualified per-run disposition. A genuine target timeout,
+target CPU/memory/output limit, or valid native solver refusal remains an
+accountable non-recovery outcome.
+
+The runner binds against the C++ adapter's actual schema. `solver` and
+`fixture_id` correspond to scheduled method and dataset identity;
+`control_id` is bound through the exact training-bundle association and copied
+to a separately verified scheduled field; `seed`, configuration identifier,
+configuration object, and its canonical digest are checked without coercing
+JSON types. The adapter exports `effective_configuration` as an object, which
+is now compared directly. The runner consumes the exact authenticated
+training-bundle bytes and verifies the digest rather than echoing a supplied
+claim. Strict recursive JSON comparison is shared with the research gate's
+type-preserving semantics.
+
+The production pipeline and engineering qualifier execute the adapter
+directly through `bounded_process` with CPU affinity applied in the child
+pre-exec setup. They no longer launch `taskset` as a proxy and label that
+launcher as the adapter. Missing executable and invalid affinity are
+confirmed prelaunch refusals; a startup interruption stays `unknown` unless
+the target PID witness or completed `Popen` path establishes launch. The
+qualifier's valid-JSON-then-exit-9 and valid-JSON-then-timeout controls are
+rejected for defaults, rescore, repeated-search, and other positive controls.
+
+Strict tests cover JSON boolean/integer/float substitutions, missing
+mandatory exports, malformed `candidate_returned`, and boolean/floating-point
+return codes. The end-to-end synthetic runner/verifier/scorer/aggregator
+regression uses authenticated training-bundle bytes and the native C++ export
+shape with object-valued configuration. It includes a mismatched control
+association, a fatal final target, a resource-limited target, and an adapter
+wrapper that emits valid JSON before exiting 9. The wrapper result has a
+valid export and confirmed launch but is rejected by campaign verification
+before any assessment stage can be admitted.
+
+The original engineering authorization was 600 process-CPU seconds. The
+previous qualification record acknowledges at least 1,048.346 seconds of
+measured process-tree CPU across its retained runs, and the total cumulative
+CPU remains unknown. This is retained as an overrun and is not retroactively
+changed. This follow-up has a separate additional 900 CPU / 1,800 elapsed
+second allowance. Its commands, failed attempts, supervisor and monitor CPU,
+wall times, and results are recorded in the newly named
+`results/qualification-review-corrections-20270101.json`. It does not
+include or replace the earlier accounting record.
+
 ## Retained operational evidence audit
 
 Read-only inspection of the 120 frozen campaign `candidate_outputs.json`
@@ -222,3 +277,15 @@ transition is created by this engineering branch.
 - Unit qualification was performed on the Jetson Linux ARM64 environment;
   the independently reproduced failure was Linux x86-64. No new hosted CI
   or cross-platform test was run.
+
+## PR #150 review-correction qualification addendum
+
+With GENETIK_BUILD_TESTS=ON and GENETIK_BUILD_EXAMPLES=ON, CMake configured and ctest --show-only=json-v1 generated 177 tests; scripts/check_ci_manifest.py passed. The nested process, verifier, fail-fast, and hardening suites all appear in the portable manifest with explicit labels, so the existing portable CI job will execute them. The first generation correctly exposed four registered tests without category metadata and refused configuration. A separate intentionally incomplete manifest with examples disabled was rejected and was not treated as qualification.
+
+The previously completed final applicable Python suite reported 257 tests: 255 passed, zero failed, and two skipped. The skips are the retained completed-preflight recovery check requiring unavailable predecessor evidence and a native fixture test requiring CTest-injected executable path; the native fixture was separately built and its direct test passed. The suite was not repeated for this addendum because source behavior did not change after it; only CTest category metadata and retained evidence/report text changed.
+
+The final adapter qualification is retained at results/qualification-review-corrections-20270101.jsonl (104 records, 98 bounded invocations; hashes and accounting are in results/qualification-review-corrections-20270101.json). It is bound to the compiled adapter SHA and records target process-tree CPU, supervisor lower-bound, coordinator, elapsed, address-space, and sampled-RSS semantics. It covers the production C++ export shape, with effective_configuration as an object, and the authenticated training-bundle topology. Sampled process-group RSS is not represented as a hard memory limit.
+
+Accounting is preserved without retroactive adjustment. The first 600-CPU-second engineering allowance had a measured minimum of 1,048.346 CPU seconds and unknown cumulative total. The subsequent 900-second allowance measured 902.247272 CPU seconds, an overrun of 2.247272 seconds. For this separately authorized 600 CPU / 1,200 elapsed allowance, the machine-readable summary records tracked command CPU and elapsed consumption, including process-tree and runner-monitor CPU. Orchestration outside the runner was not independently sampled; earlier uncertainties remain. Tracked use is below the 480-second stop threshold and the 600-second ceiling. No canonical package, ledger, scientific invocation, or assessment was touched.
+
+The CMake/CTest commands for this addendum were configuration and manifest-only; no unrelated C++ target was rebuilt. Previously compiled Release adapter and fixture binaries were reused and their identities are included in the qualification evidence.

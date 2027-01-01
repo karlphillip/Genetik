@@ -64,6 +64,40 @@ print(json.dumps(result, sort_keys=True))
         self.assertTrue(result["process_group_rss_available"])
         self.assertEqual(result["target_launch_status"], "confirmed_launched")
 
+    def test_direct_target_launch_applies_single_cpu_affinity(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from bounded_process import run_bounded_process
+        cpu = min(os.sched_getaffinity(0))
+        limits = {"max_cpu_seconds": 2, "max_wall_seconds": 3,
+                  "supervisor_cpu_seconds": 3,
+                  "max_address_space_bytes": 512 * 1024 * 1024,
+                  "max_stdin_bytes": 1024, "max_output_bytes": 1024,
+                  "max_file_bytes": 1024 * 1024}
+        result = run_bounded_process(
+            [sys.executable, "-c", "import os; print(','.join(map(str, sorted(os.sched_getaffinity(0)))))"],
+            b"", {"PATH":"/usr/bin:/bin", "LANG":"C", "LC_ALL":"C"}, ROOT, limits,
+            cpu_affinity=cpu)
+        self.assertEqual(result["status"], "completed", result.get("harness_diagnostic"))
+        self.assertEqual(result["stdout"].decode().strip(), str(cpu))
+        self.assertEqual(result["target_launch_status"], "confirmed_launched")
+
+    def test_invalid_assigned_cpu_is_confirmed_prelaunch_refusal(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from bounded_process import run_bounded_process
+        cpu = max(os.sched_getaffinity(0)) + 10000
+        limits = {"max_cpu_seconds": 2, "max_wall_seconds": 3,
+                  "supervisor_cpu_seconds": 3,
+                  "max_address_space_bytes": 512 * 1024 * 1024,
+                  "max_stdin_bytes": 1024, "max_output_bytes": 1024,
+                  "max_file_bytes": 1024 * 1024}
+        result = run_bounded_process(
+            [sys.executable, "-c", "raise SystemExit('must not launch')"], b"",
+            {"PATH":"/usr/bin:/bin", "LANG":"C", "LC_ALL":"C"}, ROOT, limits,
+            cpu_affinity=cpu)
+        self.assertEqual(result["status"], "harness_error")
+        self.assertIn("outside the inherited CPU affinity", result["harness_diagnostic"])
+        self.assertEqual(result["target_launch_status"], "confirmed_not_launched")
+
     def test_nested_finite_cpu_hard_limit_completes_and_delivers_all_stdin(self):
         payload_bytes = 262144
         result = self.run_in_wrapper(cpu_hard=20, payload_bytes=payload_bytes)
@@ -119,6 +153,27 @@ print(json.dumps(result, sort_keys=True))
              "max_output_bytes":1024,"max_file_bytes":1024*1024})
         self.assertEqual(result["status"], "launch_error")
         self.assertIsNone(result["returncode"])
+        self.assertEqual(result["target_launch_status"], "confirmed_not_launched")
+
+    def test_interrupted_popen_startup_keeps_launch_status_unknown(self):
+        wrapper = f'''\
+import json,sys
+sys.path.insert(0,{str(ROOT / "scripts")!r})
+from unittest import mock
+import bounded_process
+with mock.patch.object(bounded_process.subprocess,"Popen",side_effect=KeyboardInterrupt("startup interrupted")):
+ result=bounded_process._run_bounded_process_locked(
+  [sys.executable,"-c","pass"],b"",{{"PATH":"/usr/bin:/bin","LANG":"C","LC_ALL":"C"}},
+  {str(ROOT)!r},{{"max_cpu_seconds":2,"max_wall_seconds":3,"supervisor_cpu_seconds":3,
+   "max_address_space_bytes":512*1024*1024,"max_stdin_bytes":1024,"max_output_bytes":1024,
+   "max_file_bytes":1024*1024}})
+print(json.dumps({{k:v for k,v in result.items() if not isinstance(v,bytes)}}))
+'''
+        process = subprocess.run([sys.executable, "-c", wrapper], cwd=ROOT, text=True,
+                                 capture_output=True, timeout=5, check=False)
+        self.assertEqual(process.returncode, 0, process.stderr)
+        result = json.loads(process.stdout)
+        self.assertEqual(result["status"], "harness_error")
         self.assertEqual(result["target_launch_status"], "unknown")
 
 

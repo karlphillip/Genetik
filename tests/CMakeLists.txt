@@ -294,6 +294,22 @@ add_test(NAME genetik_research_program_execution_contracts COMMAND ${CMAKE_COMMA
 set_tests_properties(genetik_research_program_execution_contracts PROPERTIES
     TIMEOUT 300
     ENVIRONMENT "PYTHONDONTWRITEBYTECODE=1")
+add_test(NAME genetik_bounded_process_nested_limits COMMAND ${CMAKE_COMMAND} -E env
+    "PYTHONDONTWRITEBYTECODE=1"
+    ${Python3_EXECUTABLE} -B ${PROJECT_SOURCE_DIR}/tests/test_bounded_process_nested_limits.py)
+set_tests_properties(genetik_bounded_process_nested_limits PROPERTIES TIMEOUT 120)
+add_test(NAME genetik_phase3a_runtime_verifier_failures COMMAND ${CMAKE_COMMAND} -E env
+    "PYTHONDONTWRITEBYTECODE=1"
+    ${Python3_EXECUTABLE} -B ${PROJECT_SOURCE_DIR}/tests/test_phase3a_runtime_verifier_failures.py)
+set_tests_properties(genetik_phase3a_runtime_verifier_failures PROPERTIES TIMEOUT 120)
+add_test(NAME genetik_research_pipeline_fail_fast COMMAND ${CMAKE_COMMAND} -E env
+    "PYTHONDONTWRITEBYTECODE=1"
+    ${Python3_EXECUTABLE} -B ${PROJECT_SOURCE_DIR}/tests/test_research_pipeline_fail_fast.py)
+set_tests_properties(genetik_research_pipeline_fail_fast PROPERTIES TIMEOUT 30)
+add_test(NAME genetik_phase3a_execution_hardening COMMAND ${CMAKE_COMMAND} -E env
+    "PYTHONDONTWRITEBYTECODE=1"
+    ${Python3_EXECUTABLE} -B ${PROJECT_SOURCE_DIR}/tests/test_phase3a_execution_hardening.py)
+set_tests_properties(genetik_phase3a_execution_hardening PROPERTIES TIMEOUT 90)
 add_test(NAME genetik_completed_synthetic_preflight_recovery COMMAND ${CMAKE_COMMAND} -E env
     "PYTHONDONTWRITEBYTECODE=1"
     "PYTHONPYCACHEPREFIX=${CMAKE_CURRENT_BINARY_DIR}/python-cache"

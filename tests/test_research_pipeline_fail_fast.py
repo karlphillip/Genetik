@@ -25,12 +25,21 @@ class PipelineFailFastTests(unittest.TestCase):
         self.protocol_sha = "a" * 64
         self.config = {
             "pipeline_descriptor": {"stages": {"runner": {}}},
-            "phase_plan": [{"phase_id":"campaign", "run_ids":["runner-1", "runner-2"]}],
+            "phase_plan": [{"phase_id":"campaign", "run_ids":["runner-1", "runner-2"]},
+                           {"phase_id":"verification", "run_ids":["verify-1"]},
+                           {"phase_id":"scoring", "run_ids":["score-1"]},
+                           {"phase_id":"aggregation", "run_ids":["aggregate-1"]}],
             "run_by_id": {
                 "runner-1": {"run_id":"runner-1", "stage_id":"runner", "phase_id":"campaign",
                              "slot_bindings":{"training_bundle":{}}},
                 "runner-2": {"run_id":"runner-2", "stage_id":"runner", "phase_id":"campaign",
                              "slot_bindings":{"training_bundle":{}}},
+                "verify-1": {"run_id":"verify-1", "stage_id":"verifier", "phase_id":"verification",
+                             "slot_bindings":{}},
+                "score-1": {"run_id":"score-1", "stage_id":"scorer", "phase_id":"scoring",
+                            "slot_bindings":{}},
+                "aggregate-1": {"run_id":"aggregate-1", "stage_id":"aggregator", "phase_id":"aggregation",
+                                "slot_bindings":{}},
             },
         }
         self.current = self.config["run_by_id"]["runner-2"]
@@ -38,27 +47,30 @@ class PipelineFailFastTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
-    def add_prior(self, *, status="harness_error", returncode=None, input_complete=False,
-                  parse_error="missing_output", binding="not_parseable"):
-        run_dir = self.root / "runs/runner-1"
+    def add_prior(self, run_id="runner-1", *, status="harness_error", returncode=None, input_complete=False,
+                  parse_error="missing_output", binding="not_parseable", launch_status=None):
+        run_dir = self.root / "runs" / run_id
         output_dir = run_dir / "outputs"
         output_dir.mkdir(parents=True)
-        output = [{"run_id":"runner-1", "runner_disposition":{
+        output = [{"run_id":run_id, "runner_disposition":{
             "status":status,"returncode":returncode,
-            "stdin_delivery_complete":input_complete},
-            "export_parse_error":parse_error, "binding_status":binding}]
+            "stdin_delivery_complete":input_complete,
+            "target_launch_status": (launch_status if launch_status is not None else
+                "confirmed_launched" if status in {"completed", "timed_out", "cpu_limit", "memory_limit", "output_limit"} else "unknown")},
+            "export_parse_error":parse_error, "binding_status":binding,
+            "candidate_returned": False}]
         output_raw = (json.dumps(output, sort_keys=True, separators=(",", ":")) + "\n").encode()
         output_path = output_dir / "candidate_outputs.json"
         output_path.write_bytes(output_raw)
-        receipt = {"protocol_sha256":self.protocol_sha, "run_id":"runner-1",
-                   "invocation_id":"000010-test", "status":"completed",
+        receipt = {"protocol_sha256":self.protocol_sha, "run_id":run_id,
+                   "invocation_id":f"000010-{run_id}", "status":"completed",
                    "output_slots":{"candidate_outputs":{"path":str(output_path),
                        "sha256":digest(output_raw)}}}
         receipt_path = run_dir / "receipt.json"
         receipt_raw = (json.dumps(receipt, sort_keys=True, separators=(",", ":")) + "\n").encode()
         receipt_path.write_bytes(receipt_raw)
         event = {"event":"completed", "protocol_sha256":self.protocol_sha,
-                 "run_id":"runner-1", "invocation_id":"000010-test", "status":"completed",
+                 "run_id":run_id, "invocation_id":f"000010-{run_id}", "status":"completed",
                  "receipt_path":str(receipt_path), "receipt_sha256":digest(receipt_raw)}
         return [event]
 
@@ -67,6 +79,38 @@ class PipelineFailFastTests(unittest.TestCase):
         with self.assertRaisesRegex(GateError, r"failed infrastructure \(harness_error"):
             _assert_prior_campaign_runners_have_no_fatal_infrastructure_failure(
                 self.root, self.config, self.protocol_sha, events, self.current)
+
+    def test_middle_target_failure_blocks_the_next_target(self):
+        self.config["phase_plan"][0]["run_ids"] = ["runner-1", "runner-2", "runner-3"]
+        self.config["run_by_id"]["runner-3"] = {
+            "run_id":"runner-3", "stage_id":"runner", "phase_id":"campaign",
+            "slot_bindings":{"training_bundle":{}}}
+        events = self.add_prior("runner-1", status="completed", returncode=0,
+                                input_complete=True, parse_error=None, binding="verified")
+        events += self.add_prior("runner-2")
+        with self.assertRaisesRegex(GateError, "runner-2 failed infrastructure"):
+            _assert_prior_campaign_runners_have_no_fatal_infrastructure_failure(
+                self.root, self.config, self.protocol_sha, events,
+                self.config["run_by_id"]["runner-3"])
+
+    def test_last_target_failure_blocks_verification_scoring_and_aggregation(self):
+        events = self.add_prior("runner-1", status="completed", returncode=0,
+                                input_complete=True, parse_error=None, binding="verified")
+        events += self.add_prior("runner-2")
+        for run_id in ("verify-1", "score-1", "aggregate-1"):
+            with self.subTest(stage=run_id), self.assertRaisesRegex(GateError, "runner-2 failed infrastructure"):
+                _assert_prior_campaign_runners_have_no_fatal_infrastructure_failure(
+                    self.root, self.config, self.protocol_sha, events,
+                    self.config["run_by_id"][run_id])
+
+    def test_single_target_failure_blocks_all_downstream_scientific_stages(self):
+        self.config["phase_plan"][0]["run_ids"] = ["runner-1"]
+        events = self.add_prior("runner-1")
+        for run_id in ("verify-1", "score-1", "aggregate-1"):
+            with self.subTest(stage=run_id), self.assertRaisesRegex(GateError, "runner-1 failed infrastructure"):
+                _assert_prior_campaign_runners_have_no_fatal_infrastructure_failure(
+                    self.root, self.config, self.protocol_sha, events,
+                    self.config["run_by_id"][run_id])
 
     def test_valid_native_refusal_does_not_block_next_runner(self):
         events = self.add_prior(status="completed", returncode=0,
@@ -87,6 +131,24 @@ class PipelineFailFastTests(unittest.TestCase):
             _assert_prior_campaign_runners_have_no_fatal_infrastructure_failure(
                 self.root, self.config, self.protocol_sha, events, self.current)
 
+    def test_unknown_adapter_launch_status_blocks_downstream_admission(self):
+        events = self.add_prior("runner-1", status="timed_out", returncode=-15,
+                                input_complete=True, parse_error="missing_output", binding="not_parseable",
+                                launch_status="unknown")
+        with self.assertRaisesRegex(GateError, "lacks confirmed target launch or integer exit evidence"):
+            _assert_prior_campaign_runners_have_no_fatal_infrastructure_failure(
+                self.root, self.config, self.protocol_sha, events, self.current)
+
+    def test_legitimate_last_target_resource_outcome_does_not_block_assessment(self):
+        events = self.add_prior("runner-1", status="completed", returncode=0,
+                                input_complete=True, parse_error=None, binding="verified")
+        events += self.add_prior("runner-2", status="timed_out", returncode=-15,
+                                 input_complete=True, parse_error="missing_output", binding="not_parseable")
+        for run_id in ("verify-1", "score-1", "aggregate-1"):
+            _assert_prior_campaign_runners_have_no_fatal_infrastructure_failure(
+                self.root, self.config, self.protocol_sha, events,
+                self.config["run_by_id"][run_id])
+
     def test_missing_authenticated_receipt_blocks_next_admission(self):
         with self.assertRaisesRegex(GateError, "lacks a unique completed receipt"):
             _assert_prior_campaign_runners_have_no_fatal_infrastructure_failure(
@@ -97,9 +159,12 @@ class PipelineFailFastTests(unittest.TestCase):
         preflight = dict(self.current, phase_id="preflight")
         _assert_prior_campaign_runners_have_no_fatal_infrastructure_failure(
             self.root, self.config, self.protocol_sha, events, preflight)
-        scorer = dict(self.current, stage_id="scorer")
-        _assert_prior_campaign_runners_have_no_fatal_infrastructure_failure(
-            self.root, self.config, self.protocol_sha, events, scorer)
+        # A scorer is a downstream scientific stage, so the fatal campaign
+        # runner must block it just like verification and aggregation.
+        scorer = self.config["run_by_id"]["score-1"]
+        with self.assertRaisesRegex(GateError, "runner-1 failed infrastructure"):
+            _assert_prior_campaign_runners_have_no_fatal_infrastructure_failure(
+                self.root, self.config, self.protocol_sha, events, scorer)
 
     def test_unrelated_current_runner_schema_does_not_inherit_phase3a_fail_fast(self):
         events = self.add_prior()

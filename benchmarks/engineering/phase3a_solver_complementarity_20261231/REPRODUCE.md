@@ -6,9 +6,8 @@ production target.
 
 ```bash
 set -eu
-build_dir=build/benchmarks/phase3a-review-followup-complete-20270101
-test ! -e "$build_dir"
-mkdir -p "$build_dir"
+mkdir -p build/benchmarks
+build_dir=$(mktemp -d build/benchmarks/phase3a-review-XXXXXXXX)
 time g++ -std=c++20 -O2 -DNDEBUG -fno-fast-math -ffp-contract=off -pthread \
   -I genetik \
   benchmarks/engineering/phase3a_solver_complementarity_20261231/adapter.cpp \
@@ -21,7 +20,7 @@ time g++ -std=c++20 -O2 -DNDEBUG -fno-fast-math -ffp-contract=off -pthread \
 PYTHONPYCACHEPREFIX="$build_dir/pycache" \
   python3 benchmarks/engineering/phase3a_solver_complementarity_20261231/qualify.py \
   "$build_dir/adapter" \
-  benchmarks/engineering/phase3a_solver_complementarity_20261231/results/review-followup-qualification-complete-20270101.jsonl
+  "$build_dir/qualification.jsonl"
 ```
 
 `target-contracts` validates six concrete expression trees against the actual
@@ -59,8 +58,12 @@ evolution `cancelled` mode is explicitly unsupported because the ordinary
 search serial scope clears a pre-requested stop; pair and composition controls
 request a stop through their documented per-call execution context before
 fitting starts. The qualification also runs three fitting-enabled timing
-controls under six seconds of child process CPU each. The new record is written
-under `results/`; historical result files remain unchanged.
+controls under six seconds of child process CPU each. Each run writes
+`qualification.jsonl` in a fresh build directory. The runner prints its path.
+The files under `results/` retain the historical Jetson runs. The current
+suite adds five in-memory controls to the archived 99-record run. Three
+check type changes in parsed output and two reject boolean and floating-point
+exit codes. Expect 104 records from the same 98 bounded invocations.
 
 These are engineering contracts, not solver recovery rates. A returned
 candidate is not itself a mathematical recovery, and a training-only score

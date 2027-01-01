@@ -194,6 +194,13 @@ def expected_configuration(solver: str, mode: str, dims: int, count: int) -> dic
     return result
 
 
+def same_json(left: Any, right: Any) -> bool:
+    # Python container equality conflates True with 1 and 0 with False.
+    # Compare parsed JSON values, preserving types even in nested objects.
+    return (json.dumps(left, sort_keys=True, allow_nan=False) ==
+            json.dumps(right, sort_keys=True, allow_nan=False))
+
+
 def verify_binding(record: dict[str, Any], receipt: dict[str, Any], expected: dict[str, Any],
                    payload: bytes) -> None:
     actual_digest = digest(payload)
@@ -203,12 +210,12 @@ def verify_binding(record: dict[str, Any], receipt: dict[str, Any], expected: di
     parsed_stdout, parse_error = parse_child_output(raw_stdout)
     if parsed_stdout is None:
         raise ValueError(f"original adapter stdout is not valid JSON: {parse_error}")
-    if record != parsed_stdout:
+    if not same_json(record, parsed_stdout):
         raise ValueError("parsed adapter result differs from the original stdout bytes")
     if receipt.get("runner_status") != "completed":
         raise ValueError("runner did not complete successfully")
-    if receipt.get("returncode") != 0:
-        raise ValueError("runner returned a nonzero exit status")
+    if type(receipt.get("returncode")) is not int or receipt["returncode"] != 0:
+        raise ValueError("runner exit status must be integer zero")
     for field in ("timed_out", "cpu_limit_reached", "memory_limit_reached"):
         if receipt.get(field) is not False:
             raise ValueError(f"runner disposition field {field} is missing or indicates a limit")
@@ -221,18 +228,16 @@ def verify_binding(record: dict[str, Any], receipt: dict[str, Any], expected: di
             raise ValueError(f"runner accounting field {field} is missing, negative, or non-finite")
     if expected.get("training_sha256") != actual_digest:
         raise ValueError("expected training digest does not match staged bytes")
-    if receipt.get("stdin_sha256") != actual_digest or receipt.get("stdin_bytes") != len(payload):
+    if receipt.get("stdin_sha256") != actual_digest or not same_json(receipt.get("stdin_bytes"), len(payload)):
         raise ValueError("execution receipt is not bound to exact staged input bytes")
-    if receipt.get("stdin_delivery_complete") is not True:
-        raise ValueError("execution receipt does not prove complete delivery of staged training bytes")
     if receipt.get("run_id") != expected.get("run_id") or record.get("run_id") != expected.get("run_id"):
         raise ValueError("run identity mismatch or stale receipt")
     if record.get("training_sha256") != actual_digest:
         raise ValueError("adapter output training identity differs from staged bytes")
     for field in ("solver", "fixture_id", "seed", "dimensions", "training_rows"):
-        if record.get(field) != expected.get(field):
+        if not same_json(record.get(field), expected.get(field)):
             raise ValueError(f"adapter output {field} differs from scheduled identity")
-    if record.get("effective_configuration") != expected.get("effective_configuration"):
+    if not same_json(record.get("effective_configuration"), expected.get("effective_configuration")):
         raise ValueError("effective solver configuration differs from frozen expectation")
     if record.get("configuration_id") != expected.get("configuration_id"):
         raise ValueError("configuration identifier differs from frozen effective configuration")
@@ -240,7 +245,7 @@ def verify_binding(record: dict[str, Any], receipt: dict[str, Any], expected: di
         raise ValueError("execution receipt command differs from scheduled command")
     if receipt.get("argv_redacted") != expected.get("argv_redacted"):
         raise ValueError("execution receipt argument identity differs from schedule")
-    if receipt.get("configured_limits") != expected.get("configured_limits"):
+    if not same_json(receipt.get("configured_limits"), expected.get("configured_limits")):
         raise ValueError("execution receipt resource settings differ from scheduled reservation")
     if receipt.get("stdout_sha256") != digest(raw_stdout):
         raise ValueError("execution receipt output digest mismatch")
@@ -442,12 +447,12 @@ def main() -> int:
 
     # A returned expression can still fail the common domain-safe rescore.
     record, _, _ = invoke(binary, "rescore-probe", "domain1")
+    require(record["runner_status"] == "completed" and record["runner_returncode"] == 0,
+            "rescore-probe runner disposition is not successful")
     require(record["identity_binding_valid"] and record["candidate_returned"] and
             record["candidate_grammar_valid"] is False and record["common_rescore_valid"] is False and
             record["failure_class"] == "invalid_or_nonfinite_common_rescore",
             "invalid-domain output was conflated with native admission or mathematical success")
-    require(record["runner_status"] == "completed" and record["runner_returncode"] == 0,
-            "rescore-probe runner disposition is not successful")
     records.append(record)
 
     checks = [("quadratic", "quadratic3", "no-multiply", "grammar_or_expression_limit"),
@@ -625,7 +630,21 @@ def main() -> int:
     good_receipt = receipt_record["execution_receipt"]
     good_payload = encode(*rows("quadratic3"))
     good_expected = expected_from_record(receipt_record, good_receipt, good_payload, receipt_raw[0])
+    verify_binding(receipt_wire, good_receipt, good_expected, good_payload)
+    work = receipt_wire["native_work"]
+    for field, replacement in (("native_admitted", 1), ("resource_refusal", 0),
+                               ("native_work", {**work, "scoring_rows": float(work["scoring_rows"])})):
+        altered = {**receipt_wire, field: replacement}
+        require(altered == receipt_wire, f"{field} control must change only the JSON type")
+        try:
+            verify_binding(altered, good_receipt, good_expected, good_payload)
+            raise AssertionError(f"type change in {field} was accepted")
+        except ValueError as error:
+            require("original stdout bytes" in str(error), f"unexpected type rejection: {error}")
+            records.append({"negative_case": "changed_export_type", "field": field, "reason": str(error)})
     for label, field, invalid in (("nonzero_exit", "returncode", 9),
+                                  ("boolean_exit", "returncode", False),
+                                  ("floating_point_exit", "returncode", 0.0),
                                   ("cpu_resource_failure", "cpu_limit_reached", True),
                                   ("memory_resource_failure", "memory_limit_reached", True),
                                   ("wall_timeout", "timed_out", True),

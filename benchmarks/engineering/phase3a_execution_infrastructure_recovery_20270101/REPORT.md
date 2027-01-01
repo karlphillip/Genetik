@@ -38,8 +38,12 @@ CPU hard limit, a target that reads stdin, and a 262,144-byte input. Before
 the change it returned `harness_error` with
 `supervisor_error: ValueError: not allowed to raise maximum limit`, no inner
 return code, zero stdin bytes sent, incomplete input delivery, and no target
-output. The regression now demonstrates successful nested execution when the
-requested limits fit, plus explicit prelaunch refusal when they do not.
+output. This was rerun on Jetson from the exact base-commit module: wrapper
+exit 0; nested status `harness_error`; exact diagnostic above; `returncode`
+null; `stdin_bytes_sent=0`, `stdin_bytes_total=262144`; target CPU 0; no
+stdout. The corrected implementation's nested test succeeds with full
+262,144-byte delivery under an inherited finite CPU hard limit. Separate
+tests verify explicit prelaunch refusal when a request does not fit.
 
 The corrected supervisor keeps the inherited CPU hard limit and changes only
 the soft limit after checking that the requested allowance fits. Before
@@ -130,7 +134,7 @@ python3 -m unittest -v \
   tests/test_bounded_process_nested_limits.py \
   tests/test_phase3a_runtime_verifier_failures.py \
   tests/test_research_pipeline_fail_fast.py
-  20 tests passed
+  20 tests passed in 2.706 seconds
 
 python3 -m unittest -v \
   tests/test_research_execution.py \
@@ -138,7 +142,8 @@ python3 -m unittest -v \
   tests/test_bounded_process_nested_limits.py \
   tests/test_phase3a_runtime_verifier_failures.py \
   tests/test_research_pipeline_fail_fast.py
-  161 tests passed, 1 skipped
+  160 tests passed, 1 skipped (before the final production-boundary
+  regression was added)
 
 python3 scripts/test_branch_lifecycle.py
   10 tests passed
@@ -148,15 +153,15 @@ git diff --check
 ```
 
 The combined execution-gate suite reported 303.635 seconds of test elapsed
-time. The earlier `test_research_program_execution.py` run reported 102.463
-seconds; the focused new regression run reported 2.701 seconds (before the
-production-boundary case was added). The later focused fail-fast rerun took
-0.016 seconds. These timings overlap in the combined run and must not be
-added together. The test runner did not capture aggregate process-tree CPU,
-so this report does not present a fabricated CPU total. No C++ compilation
-or scientific process occurred. The authorized engineering ceilings were
-600 CPU seconds and 1,200 elapsed seconds; observed test wall time was well
-below the elapsed ceiling.
+time and completed before the final test-only admission regression was
+added. The final focused three-file regression run reported 2.706 seconds.
+The earlier `test_research_program_execution.py` run reported 102.463
+seconds and is a subset of the combined suite, so timings are not summed.
+The branch-lifecycle checks took 2.079 seconds. The test runner did not
+capture aggregate process-tree CPU, so this report does not present a
+fabricated CPU total. No C++ compilation or scientific process occurred.
+The authorized engineering ceilings were 600 CPU seconds and 1,200 elapsed
+seconds; observed elapsed duration was well below the elapsed ceiling.
 
 ## Evidence and recovery path
 

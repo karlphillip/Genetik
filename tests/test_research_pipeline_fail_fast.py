@@ -27,8 +27,10 @@ class PipelineFailFastTests(unittest.TestCase):
             "pipeline_descriptor": {"stages": {"runner": {}}},
             "phase_plan": [{"phase_id":"campaign", "run_ids":["runner-1", "runner-2"]}],
             "run_by_id": {
-                "runner-1": {"run_id":"runner-1", "stage_id":"runner", "phase_id":"campaign"},
-                "runner-2": {"run_id":"runner-2", "stage_id":"runner", "phase_id":"campaign"},
+                "runner-1": {"run_id":"runner-1", "stage_id":"runner", "phase_id":"campaign",
+                             "slot_bindings":{"training_bundle":{}}},
+                "runner-2": {"run_id":"runner-2", "stage_id":"runner", "phase_id":"campaign",
+                             "slot_bindings":{"training_bundle":{}}},
             },
         }
         self.current = self.config["run_by_id"]["runner-2"]
@@ -99,6 +101,12 @@ class PipelineFailFastTests(unittest.TestCase):
         _assert_prior_campaign_runners_have_no_fatal_infrastructure_failure(
             self.root, self.config, self.protocol_sha, events, scorer)
 
+    def test_unrelated_current_runner_schema_does_not_inherit_phase3a_fail_fast(self):
+        events = self.add_prior()
+        unrelated = dict(self.current, slot_bindings={"run_manifest":{}})
+        _assert_prior_campaign_runners_have_no_fatal_infrastructure_failure(
+            self.root, self.config, self.protocol_sha, events, unrelated)
+
     def test_run_program_blocks_next_reservation_after_authenticated_fatal_runner(self):
         """Exercise the production admission boundary, not just its helper."""
         import research_execution
@@ -140,10 +148,13 @@ class PipelineFailFastTests(unittest.TestCase):
             "commands_by_stage":{"runner":{}},
             "phase_plan":[{"phase_id":"campaign", "run_ids":["runner-1", "runner-2"]}],
             "run_by_id":{
-                "runner-1":{"run_id":"runner-1", "stage_id":"runner", "phase_id":"campaign"},
-                "runner-2":{"run_id":"runner-2", "stage_id":"runner", "phase_id":"campaign"}},
+                "runner-1":{"run_id":"runner-1", "stage_id":"runner", "phase_id":"campaign",
+                            "slot_bindings":{"training_bundle":{}}},
+                "runner-2":{"run_id":"runner-2", "stage_id":"runner", "phase_id":"campaign",
+                            "slot_bindings":{"training_bundle":{}}}},
             "runs":[{"run_id":"runner-2", "stage_id":"runner", "phase_id":"campaign",
-                     "stdin_artifact":None}],
+                     "stdin_artifact":None,
+                     "slot_bindings":{"training_bundle":{}}}],
         }
         with (mock.patch.object(research_execution, "read_frozen_program",
                                 return_value=({}, config, self.protocol_sha)),

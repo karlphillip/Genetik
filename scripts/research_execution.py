@@ -6342,8 +6342,11 @@ def _assert_prior_campaign_runners_have_no_fatal_infrastructure_failure(
     supervisor/accounting failure is different: no next target may be
     reserved until the campaign owner resolves it through a governed recovery.
     """
+    current_bindings = run.get("slot_bindings")
     if (config.get("pipeline_descriptor") is None or run.get("stage_id") != "runner"
-            or run.get("phase_id") != "campaign"):
+            or run.get("phase_id") != "campaign"
+            or not isinstance(current_bindings, dict)
+            or "training_bundle" not in current_bindings):
         return
     phase_run_ids = [run_id for phase in config["phase_plan"]
                      if phase.get("phase_id") == "campaign"
@@ -6355,7 +6358,13 @@ def _assert_prior_campaign_runners_have_no_fatal_infrastructure_failure(
     run_by_id = config["run_by_id"]
     for predecessor_id in phase_run_ids[:current_index]:
         predecessor = run_by_id.get(predecessor_id, {})
-        if predecessor.get("stage_id") != "runner":
+        # Phase 3A target runners bind one manifest plus one training bundle
+        # and emit exactly one per-target candidate disposition. Other
+        # pipeline descriptors may use a runner stage for a different output
+        # schema; leave their existing admission contracts untouched.
+        if (predecessor.get("stage_id") != "runner"
+                or not isinstance(predecessor.get("slot_bindings"), dict)
+                or "training_bundle" not in predecessor["slot_bindings"]):
             continue
         completion_events = [event for event in ledger_events
                              if event.get("event") == "completed"
@@ -6767,6 +6776,9 @@ def run_program(directory: Path, run_id: str) -> dict:
                        "wall_seconds": max_cpu * 0.0, "cpu_seconds": 0.0,
                        "stdout": b"", "stderr": f"{type(error).__name__}: {error}".encode(),
                        "process_group_rss_available": False, "peak_process_group_rss_bytes": None,
+                       # The bounded call raised before returning authenticated
+                       # launch evidence, so do not infer that the target ran.
+                       "target_launch_status": "unknown",
                        "waited_child_peak_rss_bytes": None, "harness_diagnostic": str(error)}
         stdout = outcome.pop("stdout", b"")
         stderr = outcome.pop("stderr", b"")

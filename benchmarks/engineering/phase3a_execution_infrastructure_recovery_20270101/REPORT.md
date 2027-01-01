@@ -101,67 +101,93 @@ recorded field.
 1. `scripts/bounded_process.py` now preserves finite inherited CPU hard
    ceilings, checks supervisor and target requests before launch, and
    rejects incompatible AS/CPU/FSIZE requests with a clear harness error.
+   Every result reports `target_launch_status` as `confirmed_not_launched`,
+   `confirmed_launched`, or `unknown`. An explicit inherited-limit refusal
+   before `Popen` is confirmed not launched. A failed `Popen` attempt is
+   conservatively unknown. Outer supervisor failure preserves this status
+   from its worker result or PID witness, and uses unknown when launch cannot
+   be established.
 2. The benchmark-local copy of the frozen stage implementation classifies
    failed/incomplete execution and missing or malformed stdout into
    structured verifier dispositions before attempting JSON parsing.
    Completed exports still require digest and identity verification;
-   integrity mismatch remains fatal. A valid completed native refusal
-   remains a non-candidate result.
+   integrity mismatch remains fatal. Future runner records preserve the
+   nested bounded-process `harness_diagnostic` and launch status inside the
+   immutable `runner_disposition`. Synthetic adapter records use the same
+   fields. A valid completed native refusal remains a non-candidate result.
 3. `scripts/research_execution.py` checks authenticated outputs from prior
    campaign runner stages while holding the same ledger lock used for
-   reservation. Unknown, incomplete, unbound, or infrastructure-failed
-   runner output prevents the next runner reservation. Completed native
-   refusals and target-level timeout/resource outcomes remain outcomes and
-   are not mislabeled as infrastructure failures.
+   reservation. This fail-fast check applies only when both the previous and
+   current runner bind a `training_bundle`, which is the Phase 3A per-target
+   runner contract. Unknown, incomplete, unbound, or infrastructure-failed
+   runner output prevents the next target reservation. Other runner schemas
+   retain their previous admission contract. Completed native refusals and
+   target-level timeout/resource outcomes remain outcomes and are not
+   mislabeled as infrastructure failures.
 
 ## Qualification
 
-The bounded-process regressions cover direct execution, nested execution
-under a finite inherited CPU hard limit, full stdin delivery, and
-incompatible supervisor CPU, target CPU, address-space, and file-size
-ceilings. Verifier CLI tests cover valid rescore, supervisor failure,
-incomplete input, missing output, malformed JSON, native refusal, and stdout
-digest mismatch. Fail-fast tests cover authenticated fatal output, missing
-receipt, malformed or missing output, valid refusal, target timeout, and
-non-campaign calls. The production `run_program()` test creates a
-receipt-bound prior fatal runner output, calls the real gate entry point,
-and asserts the next reservation count is unchanged.
+The bounded-process regressions cover direct and nested execution under
+finite inherited CPU hard limits, complete stdin delivery, incompatible
+supervisor CPU, target CPU, address-space, and file-size limits, and the
+three launch classifications. A disposable synthetic runner executes the
+outer bounded stage CLI, production stage runner, and inner bounded harmless
+adapter. It checks a successful launch and a nested prelaunch refusal with
+the exact diagnostic preserved in candidate output. Verifier CLI tests cover
+valid rescore, supervisor failure, incomplete input, missing output,
+malformed JSON, native refusal, and stdout digest mismatch. Fail-fast tests
+cover authenticated fatal output, missing receipt, malformed or missing
+output, valid refusal, target timeout, mixed-schema compatibility, and the
+production `run_program()` reservation boundary.
 
-Validation run on ARM64:
+Final applicable suite on ARM64:
 
 ```text
 python3 -m unittest -v \
+  tests/test_bounded_interactive_session.py \
   tests/test_bounded_process_nested_limits.py \
+  tests/test_charged_preflight.py \
+  tests/test_completed_synthetic_preflight_recovery.py \
   tests/test_phase3a_runtime_verifier_failures.py \
-  tests/test_research_pipeline_fail_fast.py
-  20 tests passed in 2.706 seconds
+  tests/test_research_execution.py \
+  tests/test_research_pipeline_fail_fast.py \
+  tests/test_research_program_execution.py \
+  tests/test_scientific_pipeline_preflight.py
+  239 tests, 2 skips, all non-skipped tests passed
 
 python3 -m unittest -v \
-  tests/test_research_execution.py \
-  tests/test_research_program_execution.py \
-  tests/test_bounded_process_nested_limits.py \
-  tests/test_phase3a_runtime_verifier_failures.py \
-  tests/test_research_pipeline_fail_fast.py
-  160 tests passed, 1 skipped (before the final production-boundary
-  regression was added)
+  tests.test_research_program_execution.BoundedProgramExecutionTests.test_pinned_native_cpp_process_uses_the_same_bounded_contract
+  1 passed (fixture built with CMake target genetik_research_process_fixture)
 
 python3 scripts/test_branch_lifecycle.py
-  10 tests passed
+  10 passed
 
 git diff --check
   passed
 ```
 
-The combined execution-gate suite reported 303.635 seconds of test elapsed
-time and completed before the final test-only admission regression was
-added. The final focused three-file regression run reported 2.706 seconds.
-The earlier `test_research_program_execution.py` run reported 102.463
-seconds and is a subset of the combined suite, so timings are not summed.
-The branch-lifecycle checks took 2.079 seconds. The test runner did not
-capture aggregate process-tree CPU, so this report does not present a
-fabricated CPU total. No C++ compilation or scientific process occurred.
-The authorized engineering ceilings were 600 CPU seconds and 1,200 elapsed
-seconds; observed elapsed duration was well below the elapsed ceiling.
+The native C++ fixture was skipped in the Python-only suite because CTest
+normally injects its executable path. It was built locally and that test
+passed directly. The remaining skipped test requires a retained predecessor
+package for an older three-framework completed-preflight recovery. Pointing
+it at the current Phase 3A package stops at the expected predecessor
+source-identity check before copying or activating a ledger; these are
+different programs. This recovery test is relevant to that older transition,
+not the nested runner telemetry. The separate disposable outer-stage/inner-
+adapter test exercises the nested topology. No canonical files were changed.
+
+The final full suite test runner reported 382.962 seconds. A separate `/proc`
+sampler (100 ms interval) measured 300.600 seconds aggregate process-tree CPU
+and 383.945 seconds elapsed. The sampler itself consumed 95.727 CPU seconds;
+suite plus sampler therefore used 396.327 CPU seconds as observed. The first
+full attempt took 366.172 seconds and had one failure from the over-broad
+generic-runner check. Its sampler did not traverse descendants; its aggregate
+process-tree CPU remains unknown. Earlier focused runs and the native fixture
+build/check also did not capture process-tree CPU. This uncertainty is
+retained rather than backfilled. The final passing suite alone fits the
+900 CPU-second and 1,800 elapsed-second limits; exact cumulative CPU across
+every attempt cannot be certified from the earlier measurements. No C++
+solver or scientific process ran.
 
 ## Evidence and recovery path
 
@@ -186,9 +212,10 @@ transition is created by this engineering branch.
 
 ## Remaining limitations
 
-- The historical target executable-start event is not explicitly recorded.
-- The nested diagnostic string was dropped from the historical candidate
-  output, preventing exact per-run exception attribution.
+- Historical records do not contain the new explicit target launch state or
+  nested diagnostic. The retained per-run values must stay absent/unknown;
+  this change preserves those values only for future runs. Do not edit
+  historical records to backfill them.
 - Full recovery of the original 120-case matrix requires a separately
   governed decision; the existing frozen protocol has no permission to
   retry consumed calls.

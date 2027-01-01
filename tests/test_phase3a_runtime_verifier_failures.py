@@ -4,6 +4,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -131,6 +132,71 @@ print(json.dumps({"valid":True,"round_trip":True,"grammar_valid":True,
             cwd=ROOT, text=True, capture_output=True, timeout=5, check=False)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("raw stdout digest differs", result.stderr)
+
+    def run_nested_runner(self, *, nested_supervisor_cpu=3):
+        """Exercise bounded outer stage -> production runner -> bounded adapter."""
+        from shutil import which
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from bounded_process import run_bounded_process
+
+        taskset = which("taskset")
+        self.assertIsNotNone(taskset, "nested production runner needs taskset")
+        cpu = min(os.sched_getaffinity(0))
+        config = {"fit_policy": "bounded-test"}
+        self.adapter.write_text("""#!/usr/bin/env python3
+import json,os,sys
+cfg={"fit_policy":"bounded-test"}
+print(json.dumps({"run_id":sys.argv[6],"method":sys.argv[1],"seed":int(sys.argv[3]),
+ "training_sha256":sys.argv[4],"fixture_id":sys.argv[2],"configuration_id":"config-1",
+ "effective_cpu_affinity":[min(os.sched_getaffinity(0))],
+ "effective_configuration":json.dumps(cfg,sort_keys=True,separators=(",",":")),
+ "candidate_returned":True,"expression":"x0","predictions":[0.0,1.0]}))
+""")
+        self.adapter.chmod(0o755)
+        training = b"1 2\n0 0\n1 1\n"
+        manifest = {"protocol_id":"nested-topology-test-v1", "runs":[{
+            "run_id":"nested-run", "method":"pair", "protocol_seed":9,
+            "dataset_id":"synthetic-only", "solver_mode":"test",
+            "configuration_id":"config-1", "adapter_effective_configuration":config,
+            "training_artifact":"training-1", "training_sha256":digest(training),
+            "process_limits":{"max_cpu_seconds":2,"max_wall_seconds":8,
+                "supervisor_cpu_seconds":nested_supervisor_cpu,
+                "max_address_space_bytes":512*1024*1024,"max_stdin_bytes":1024,
+                "max_output_bytes":4096,"max_file_bytes":1024*1024}}]}
+        manifest_path = self.root / "nested-manifest.json"
+        output_path = self.root / "nested-candidates.json"
+        manifest_path.write_text(json.dumps(manifest))
+        outer_limits = {"max_cpu_seconds":8,"max_wall_seconds":18,
+            "supervisor_cpu_seconds":3,"max_address_space_bytes":512*1024*1024,
+            "max_stdin_bytes":1024,"max_output_bytes":4096,"max_file_bytes":1024*1024}
+        result = run_bounded_process([sys.executable,str(STAGE),"--stage","runner",
+            "--manifest",str(manifest_path),"--candidate-output",str(output_path),
+            "--adapter",str(self.adapter),"--cpu",str(cpu),"--training-stdin"],
+            training,{"PATH":"/usr/bin:/bin","PYTHONPATH":str(ROOT / "scripts"),
+                      "LANG":"C","LC_ALL":"C",
+                      "PYTHONHASHSEED":"0"},self.root,outer_limits)
+        self.assertEqual(result["status"],"completed",
+                         result.get("harness_diagnostic") or result.get("stderr"))
+        return json.loads(output_path.read_text())[0]["runner_disposition"]
+
+    def test_synthetic_runner_uses_real_nested_bounded_topology_and_preserves_launch_evidence(self):
+        self.adapter = self.root / "synthetic-adapter"
+        disposition = self.run_nested_runner()
+        self.assertEqual(disposition["status"],"completed")
+        self.assertEqual(disposition["target_launch_status"],"confirmed_launched")
+        self.assertIsNone(disposition["harness_diagnostic"])
+        self.assertTrue(disposition["stdin_delivery_complete"])
+
+    def test_nested_supervisor_prelaunch_failure_survives_runner_export(self):
+        self.adapter = self.root / "synthetic-adapter"
+        # The outer stage target gets a hard CPU limit of ceil(8)+1 = 9.
+        # A nested supervisor request of ten is rejected before adapter Popen.
+        disposition = self.run_nested_runner(nested_supervisor_cpu=10)
+        self.assertEqual(disposition["status"],"harness_error")
+        self.assertEqual(disposition["target_launch_status"],"confirmed_not_launched")
+        self.assertIn("supervisor RLIMIT_CPU request 10 seconds exceeds inherited hard limit 9",
+                      disposition["harness_diagnostic"])
+        self.assertFalse(disposition["stdin_delivery_complete"])
 
 
 if __name__ == "__main__":

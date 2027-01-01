@@ -62,6 +62,7 @@ print(json.dumps(result, sort_keys=True))
         self.assertTrue(result["stdin_delivery_complete"])
         self.assertEqual(result["stdout"], b"direct-input\n")
         self.assertTrue(result["process_group_rss_available"])
+        self.assertEqual(result["target_launch_status"], "confirmed_launched")
 
     def test_nested_finite_cpu_hard_limit_completes_and_delivers_all_stdin(self):
         payload_bytes = 262144
@@ -74,6 +75,7 @@ print(json.dumps(result, sort_keys=True))
         self.assertTrue(result["process_group_rss_available"])
         self.assertGreaterEqual(result["cpu_seconds"], result["target_cpu_seconds"])
         self.assertGreaterEqual(result["total_invocation_wall_seconds"], result["target_wall_seconds"])
+        self.assertEqual(result["target_launch_status"], "confirmed_launched")
 
     def test_incompatible_supervisor_cpu_hard_limit_refuses_before_launch(self):
         result = self.run_in_wrapper(cpu_hard=2, supervisor_cpu=3)
@@ -82,12 +84,14 @@ print(json.dumps(result, sort_keys=True))
         self.assertIsNone(result["returncode"])
         self.assertEqual(result["stdin_bytes_sent"], 0)
         self.assertFalse(result["stdin_delivery_complete"])
+        self.assertEqual(result["target_launch_status"], "confirmed_not_launched")
 
     def test_incompatible_target_cpu_hard_limit_refuses_before_launch(self):
         result = self.run_in_wrapper(cpu_hard=4, max_cpu=5)
         self.assertEqual(result["status"], "harness_error")
         self.assertIn("requested target RLIMIT_CPU 5 exceeds inherited hard limit 4", result["harness_diagnostic"])
         self.assertIsNone(result["returncode"])
+        self.assertEqual(result["target_launch_status"], "confirmed_not_launched")
         self.assertEqual(result["stdin_bytes_sent"], 0)
 
     def test_incompatible_address_space_limit_refuses_before_launch(self):
@@ -95,12 +99,27 @@ print(json.dumps(result, sort_keys=True))
         self.assertEqual(result["status"], "harness_error")
         self.assertIn("requested target RLIMIT_AS 536870912 exceeds inherited hard limit 268435456", result["harness_diagnostic"])
         self.assertIsNone(result["returncode"])
+        self.assertEqual(result["target_launch_status"], "confirmed_not_launched")
 
     def test_incompatible_file_size_limit_refuses_before_launch(self):
         result = self.run_in_wrapper(cpu_hard=20, file_hard=4096, requested_file_bytes=1024 * 1024, payload_bytes=0)
         self.assertEqual(result["status"], "harness_error")
         self.assertIn("requested target RLIMIT_FSIZE 1048576 exceeds inherited hard limit 4096", result["harness_diagnostic"])
         self.assertIsNone(result["returncode"])
+        self.assertEqual(result["target_launch_status"], "confirmed_not_launched")
+
+    def test_popen_failure_is_recorded_with_unknown_launch_status(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from bounded_process import run_bounded_process
+        result = run_bounded_process(
+            [str(ROOT / "missing-disposable-target")], b"",
+            {"PATH":"/usr/bin:/bin","LANG":"C","LC_ALL":"C"}, ROOT,
+            {"max_cpu_seconds":2,"max_wall_seconds":3,"supervisor_cpu_seconds":3,
+             "max_address_space_bytes":512*1024*1024,"max_stdin_bytes":1024,
+             "max_output_bytes":1024,"max_file_bytes":1024*1024})
+        self.assertEqual(result["status"], "launch_error")
+        self.assertIsNone(result["returncode"])
+        self.assertEqual(result["target_launch_status"], "unknown")
 
 
 if __name__ == "__main__":

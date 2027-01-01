@@ -378,6 +378,7 @@ def _run_bounded_process_locked(
     cwd: Path,
     limits: dict[str, Any],
     target_pid_path: Path | None = None,
+    launch_state: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Run one exact command with nonblocking pipe I/O and process-group limits.
 
@@ -386,6 +387,11 @@ def _run_bounded_process_locked(
     from sampled process-group lower bounds. A successful status is not issued
     when process-group RSS accounting is unavailable.
     """
+    if launch_state is None:
+        launch_state = {}
+    # "unknown" is used while Popen is in progress: a failed fork/exec setup
+    # can leave the caller unable to prove whether a target process existed.
+    launch_state["status"] = "confirmed_not_launched"
     if not argv or not all(isinstance(arg, str) for arg in argv):
         raise ValueError("argv must be a nonempty string array")
     if not isinstance(stdin_bytes, bytes):
@@ -393,7 +399,8 @@ def _run_bounded_process_locked(
     if len(stdin_bytes) > int(limits["max_stdin_bytes"]):
         return {"status": "input_limit", "returncode": None, "wall_seconds": 0.0,
                 "cpu_seconds": 0.0, "stdout": b"", "stderr": b"", "peak_rss_bytes": None,
-                "process_group_rss_available": False, "process_group_cpu_seconds": None}
+                "process_group_rss_available": False, "process_group_cpu_seconds": None,
+                "target_launch_status": launch_state["status"]}
 
     started = time.monotonic()
     deadline = started + float(limits["max_wall_seconds"])
@@ -422,6 +429,7 @@ def _run_bounded_process_locked(
             "supervisor_cpu_seconds", DEFAULT_ISOLATED_SUPERVISOR_CPU_SECONDS)))
         _validate_target_limits_against_inherited(limits)
         baseline_children = _direct_children(os.getpid())
+        launch_state["status"] = "unknown"
         proc = subprocess.Popen(
             argv,
             stdin=subprocess.PIPE,
@@ -434,6 +442,7 @@ def _run_bounded_process_locked(
             start_new_session=True,
             preexec_fn=lambda: _set_child_limits(limits),
         )
+        launch_state["status"] = "confirmed_launched"
         if target_pid_path is not None:
             pid_tmp = target_pid_path.with_suffix(".partial")
             pid_tmp.write_text(str(proc.pid))
@@ -692,22 +701,25 @@ def _run_bounded_process_locked(
         "stdin_bytes_sent": input_offset,
         "stdin_bytes_total": len(stdin_bytes),
         "stdin_delivery_complete": input_offset == len(stdin_bytes),
+        "target_launch_status": launch_state["status"],
     }
 
 
 def _isolated_worker(result_path: Path, target_pid_path: Path, request_path: Path) -> None:
     """Run one invocation in a process that owns no unrelated children."""
+    launch_state = {"status": "confirmed_not_launched"}
     try:
         with request_path.open("rb") as stream:
             request = pickle.load(stream)
         result = _run_bounded_process_locked(
             request["argv"], request["stdin_bytes"], request["environment"],
-            Path(request["cwd"]), request["limits"], target_pid_path)
+            Path(request["cwd"]), request["limits"], target_pid_path, launch_state)
     except BaseException as error:
         result = {"status": "harness_error", "returncode": None, "wall_seconds": 0.0,
                   "cpu_seconds": 0.0, "stdout": b"", "stderr": b"",
                   "peak_rss_bytes": None, "process_group_rss_available": False,
-                  "harness_diagnostic": f"isolated supervisor: {type(error).__name__}: {error}"}
+                  "harness_diagnostic": f"isolated supervisor: {type(error).__name__}: {error}",
+                  "target_launch_status": launch_state.get("status", "unknown")}
     supervisor_usage = resource.getrusage(resource.RUSAGE_SELF)
     result["supervisor_cpu_seconds"] = float(supervisor_usage.ru_utime + supervisor_usage.ru_stime)
     result["supervisor_cpu_is_lower_bound"] = True
@@ -772,7 +784,9 @@ def run_bounded_process(
                 max_record_bytes = int(limits["max_output_bytes"]) + 1024 * 1024
                 if result_path.stat().st_size > max_record_bytes:
                     result = {"status": "harness_error", "returncode": None,
-                              "harness_diagnostic": "bounded supervisor result exceeded its transfer cap"}
+                              "harness_diagnostic": "bounded supervisor result exceeded its transfer cap",
+                              "target_launch_status": ("confirmed_launched" if target_pid_path.is_file()
+                                                       else "unknown")}
                 else:
                     with result_path.open("rb") as stream:
                         result = pickle.load(stream)
@@ -809,6 +823,8 @@ def run_bounded_process(
                     result["status"] = ("supervisor_cpu_limit" if cpu_exhausted else
                                          "supervisor_timeout" if timed_out else "harness_error")
                     result["harness_diagnostic"] = "worker failed after atomically publishing its result"
+                result.setdefault("target_launch_status", ("confirmed_launched" if target_pid_path.is_file()
+                                                             else "unknown"))
                 total_wall = time.monotonic() - started
                 target_wall = float(result.get("wall_seconds", 0.0))
                 target_cpu = float(result.get("cpu_seconds", 0.0))
@@ -873,6 +889,8 @@ def run_bounded_process(
                     "target_wall_seconds": None, "supervisor_wall_seconds": None,
                     "stdout": b"", "stderr": b"", "peak_rss_bytes": None,
                     "process_group_rss_available": False,
+                    "target_launch_status": ("confirmed_launched" if target_pid_path.is_file()
+                                             else "unknown"),
                     "harness_diagnostic": "isolated supervisor failed before writing a complete result"}
 
 

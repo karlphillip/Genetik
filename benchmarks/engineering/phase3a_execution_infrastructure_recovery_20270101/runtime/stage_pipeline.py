@@ -166,7 +166,9 @@ def runner(manifest: dict[str, Any], work: Path, fake: Path | None,
             rc, stdout, stderr = proc.returncode, proc.stdout, proc.stderr
             child_receipt = {"status": "completed" if rc == 0 else "nonzero_exit", "returncode": rc,
                              "wall_seconds": None, "cpu_seconds": None, "peak_process_group_rss_bytes": None,
-                             "stdin_delivery_complete": True}
+                             "stdin_delivery_complete": True,
+                             "harness_diagnostic": None,
+                             "target_launch_status": "confirmed_launched"}
         else:
             if adapter is None or cpu is None or shutil.which("taskset") is None:
                 raise ValueError("production runner requires adapter, assigned CPU, and taskset")
@@ -184,7 +186,10 @@ def runner(manifest: dict[str, Any], work: Path, fake: Path | None,
                 "status", "returncode", "wall_seconds", "cpu_seconds", "waited_child_cpu_seconds",
                 "process_group_cpu_seconds", "peak_process_group_rss_bytes", "process_group_rss_available",
                 "timed_out", "cpu_limit_reached", "memory_limit_reached", "output_limit_reached",
-                "orphaned_process_group", "stdin_bytes_sent", "stdin_bytes_total", "stdin_delivery_complete")}
+                "orphaned_process_group", "stdin_bytes_sent", "stdin_bytes_total", "stdin_delivery_complete",
+                # Preserve the nested supervisor's explanation and its
+                # evidence-based launch classification in the immutable row.
+                "harness_diagnostic", "target_launch_status")}
         parsed, parse_error = None, None
         try:
             value = json.loads(stdout)

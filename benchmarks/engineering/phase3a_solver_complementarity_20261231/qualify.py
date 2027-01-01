@@ -7,6 +7,7 @@ import json
 import math
 import os
 import pathlib
+import shlex
 import shutil
 import sys
 import tempfile
@@ -117,14 +118,15 @@ def parse_child_output(raw: bytes) -> tuple[dict[str, Any] | None, str | None]:
 
 
 def expected_configuration(solver: str, mode: str, dims: int, count: int) -> dict[str, Any]:
-    nodes, depth, stack = (255, 16, 4096) if solver == "rational2" else (31, 8, 2048)
+    nodes, depth, arithmetic_ops = (255, 16, 4096) if solver == "rational2" else (31, 8, 2048)
     operators = ["add", "subtract", "multiply", "divide", "sin", "cos", "exp"]
     if mode == "no-multiply":
         operators.remove("multiply")
     result: dict[str, Any] = {
         "schema": 2, "solver": solver, "mode": mode, "objective": "unweighted_mse",
         "dimensions": dims, "training_rows": count,
-        "expression_limits": {"nodes": nodes, "depth": depth, "max_abs_constant": 2, "max_stack": stack},
+        "expression_limits": {"nodes": nodes, "depth": depth, "max_abs_constant": 2,
+                              "max_arithmetic_operations": arithmetic_ops},
         "grammar": {"operators": operators, "constants": [-2, -1, 0, 1, 2],
                     "initial_depth": 4, "mutation_depth": 3},
     }
@@ -195,6 +197,28 @@ def expected_configuration(solver: str, mode: str, dims: int, count: int) -> dic
 def verify_binding(record: dict[str, Any], receipt: dict[str, Any], expected: dict[str, Any],
                    payload: bytes) -> None:
     actual_digest = digest(payload)
+    raw_stdout = expected.get("stdout_bytes")
+    if not isinstance(raw_stdout, bytes):
+        raise ValueError("original stdout bytes are required to verify the adapter result")
+    parsed_stdout, parse_error = parse_child_output(raw_stdout)
+    if parsed_stdout is None:
+        raise ValueError(f"original adapter stdout is not valid JSON: {parse_error}")
+    if record != parsed_stdout:
+        raise ValueError("parsed adapter result differs from the original stdout bytes")
+    if receipt.get("runner_status") != "completed":
+        raise ValueError("runner did not complete successfully")
+    if receipt.get("returncode") != 0:
+        raise ValueError("runner returned a nonzero exit status")
+    for field in ("timed_out", "cpu_limit_reached", "memory_limit_reached"):
+        if receipt.get(field) is not False:
+            raise ValueError(f"runner disposition field {field} is missing or indicates a limit")
+    if receipt.get("stdin_delivery_complete") is not True:
+        raise ValueError("runner did not deliver the complete training input")
+    for field in ("process_tree_cpu_seconds", "supervisor_cpu_seconds_lower_bound", "elapsed_seconds"):
+        value = receipt.get(field)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or \
+                not math.isfinite(float(value)) or value < 0:
+            raise ValueError(f"runner accounting field {field} is missing, negative, or non-finite")
     if expected.get("training_sha256") != actual_digest:
         raise ValueError("expected training digest does not match staged bytes")
     if receipt.get("stdin_sha256") != actual_digest or receipt.get("stdin_bytes") != len(payload):
@@ -218,7 +242,7 @@ def verify_binding(record: dict[str, Any], receipt: dict[str, Any], expected: di
         raise ValueError("execution receipt argument identity differs from schedule")
     if receipt.get("configured_limits") != expected.get("configured_limits"):
         raise ValueError("execution receipt resource settings differ from scheduled reservation")
-    if receipt.get("stdout_sha256") != digest(expected["stdout_bytes"]):
+    if receipt.get("stdout_sha256") != digest(raw_stdout):
         raise ValueError("execution receipt output digest mismatch")
     receipt_copy = dict(receipt)
     claimed_receipt_sha = receipt_copy.pop("receipt_sha256", None)
@@ -226,12 +250,35 @@ def verify_binding(record: dict[str, Any], receipt: dict[str, Any], expected: di
         raise ValueError("execution receipt self-binding mismatch")
 
 
+def reseal_receipt(receipt: dict[str, Any]) -> dict[str, Any]:
+    value = dict(receipt)
+    value.pop("receipt_sha256", None)
+    value["receipt_sha256"] = canonical_hash(value)
+    return value
+
+
+def expected_from_record(record: dict[str, Any], receipt: dict[str, Any], payload: bytes,
+                         stdout_bytes: bytes) -> dict[str, Any]:
+    return {"run_id": record["run_id"], "training_sha256": digest(payload),
+            "solver": record["solver"], "fixture_id": record["fixture_id"],
+            "seed": record["seed"], "dimensions": record["dimensions"],
+            "training_rows": record["training_rows"],
+            "configuration_id": record["configuration_id"],
+            "effective_configuration": record["effective_configuration"],
+            "argv_sha256": receipt["argv_sha256"],
+            "argv_redacted": receipt["argv_redacted"],
+            "configured_limits": receipt["configured_limits"],
+            "stdout_bytes": stdout_bytes}
+
+
 def invoke(binary: pathlib.Path, solver: str, fixture: str, seed: int = 1729,
            mode: str = "normal", *, rows_override: int | None = None,
            claimed_digest: str | None = None,
            override_payload: bytes | None = None, run_id_override: str | None = None,
            output_mutator=None, cwd_override: pathlib.Path | None = None,
-           address_space: int = 512 * 1024 * 1024) -> tuple[dict, float, int]:
+           address_space: int = 512 * 1024 * 1024,
+           limits_override: dict[str, Any] | None = None,
+           raw_output_sink: list[bytes] | None = None) -> tuple[dict, float, int]:
     dims, observations = rows(fixture)
     if rows_override is not None:
         observations = observations[:rows_override]
@@ -250,10 +297,14 @@ def invoke(binary: pathlib.Path, solver: str, fixture: str, seed: int = 1729,
               "max_wall_seconds": 20.0, "max_address_space_bytes": address_space,
               "max_stdin_bytes": 1024 * 1024, "max_output_bytes": 1024 * 1024,
               "max_file_bytes": 1024 * 1024, "supervisor_cpu_seconds": 3}
+    if limits_override:
+        limits.update(limits_override)
     started = time.monotonic()
     result = supervised(argv, payload, env, cwd_override or ROOT, limits)
     elapsed = time.monotonic() - started
     out_bytes = result.get("stdout", b"")
+    if raw_output_sink is not None:
+        raw_output_sink.append(out_bytes)
     record, output_error = parse_child_output(out_bytes)
     if record is None:
         record = {"schema": 2, "run_id": run_id, "solver": solver, "fixture_id": fixture,
@@ -395,6 +446,8 @@ def main() -> int:
             record["candidate_grammar_valid"] is False and record["common_rescore_valid"] is False and
             record["failure_class"] == "invalid_or_nonfinite_common_rescore",
             "invalid-domain output was conflated with native admission or mathematical success")
+    require(record["runner_status"] == "completed" and record["runner_returncode"] == 0,
+            "rescore-probe runner disposition is not successful")
     records.append(record)
 
     checks = [("quadratic", "quadratic3", "no-multiply", "grammar_or_expression_limit"),
@@ -421,13 +474,19 @@ def main() -> int:
         if expected_status in {"budget", "resource_limit", "cancelled"}:
             require(record["native_admitted"] is False and not record["candidate_returned"],
                     f"{solver}/{fixture}/{mode}: refusal leaked candidate/admission")
+        if expected_status == "cancelled":
+            require("requests cancellation before fitting starts" in record["cancellation_contract"],
+                    f"{solver}: cancellation description does not match the pre-requested stop")
         if expected_status in {"budget", "resource_limit"}:
             require(record["resource_refusal"] is True,
                     f"{solver}/{fixture}/{mode}: resource refusal flag is missing")
         records.append(record)
 
     # Input bytes, claimed digest, run id, command receipt, output and config all bind independently.
-    base, _, _ = invoke(binary, "quadratic", "quadratic3")
+    base_raw: list[bytes] = []
+    base, _, _ = invoke(binary, "quadratic", "quadratic3", raw_output_sink=base_raw)
+    base_wire, base_wire_error = parse_child_output(base_raw[0])
+    require(base_wire is not None, f"base adapter output is malformed: {base_wire_error}")
     payload = encode(*rows("quadratic3"))
     good_digest = digest(payload)
     for name, bad in [("NOT_THE_SHA256", "NOT_THE_SHA256"),
@@ -461,17 +520,51 @@ def main() -> int:
                           output_mutator=lambda value: value.__setitem__("solver", "pair") or value)
     require(not record["identity_binding_valid"], "mismatched solver identity was accepted")
     records.append(record)
+    exported_fields = ["schema", "configuration_id", "effective_configuration", "fixture_id",
+                       "training_sha256", "seed", "dimensions", "training_rows", "eligible",
+                       "attempted", "execution_completed", "effective_cpu_affinity",
+                       "eligibility_reason", "native_status", "native_detail", "native_admitted",
+                       "candidate_returned", "candidate_grammar_valid", "resource_refusal",
+                       "failure_class", "cancellation_contract", "native_training_mse",
+                       "export_consistent", "common_rescore_valid", "common_training_mse",
+                       "nodes", "depth", "expression", "native_work", "process_cpu_seconds",
+                       "elapsed_seconds"]
+    for field in exported_fields:
+        value = base[field]
+        if isinstance(value, bool):
+            wrong = not value
+        elif isinstance(value, int):
+            wrong = value + 1
+        elif isinstance(value, float):
+            wrong = value + 0.125
+        elif isinstance(value, str):
+            wrong = value + ".tampered"
+        elif isinstance(value, dict):
+            wrong = {"tampered": True}
+        elif isinstance(value, list):
+            wrong = value + [-1]
+        else:
+            wrong = "tampered"
+        mutated_record, _, _ = invoke(binary, "quadratic", "quadratic3",
+            output_mutator=lambda parsed, f=field, v=wrong: parsed.__setitem__(f, v) or parsed)
+        require(not mutated_record["identity_binding_valid"] and
+                "original stdout bytes" in mutated_record["identity_binding_error"],
+                f"independent mutation of exported field {field} was accepted")
+        records.append({"negative_case": "mutated_export_field", "field": field,
+                        "identity_binding_error": mutated_record["identity_binding_error"]})
     # Reusing a receipt while changing the bytes/run ID must fail independently of adapter output.
     stale_receipt = dict(base["execution_receipt"])
     stale_payload = payload + b"\n"
     try:
-        verify_binding(base, stale_receipt,
-                       {"run_id": base["run_id"], "training_sha256": digest(stale_payload)}, stale_payload)
+        verify_binding(base_wire, stale_receipt,
+                       {"run_id": base["run_id"], "training_sha256": digest(stale_payload),
+                        "stdout_bytes": base_raw[0]}, stale_payload)
         raise AssertionError("stale receipt bound to altered input was accepted")
     except ValueError:
         pass
 
-    for seed, mode in [("4294967303", "normal"), ("7junk", "normal"), ("-1", "normal"), ("7", "typo")]:
+    for seed, mode in [("4294967303", "normal"), ("7junk", "normal"), ("-1", "normal"),
+                       ("7", "typo"), ("1729", "cancelled")]:
         payload = encode(*rows("quadratic3"))
         run_id = f"negative-seed-{seed}-{mode}"
         argv = [shutil.which("taskset"), "-c", str(min(os.sched_getaffinity(0))), str(binary),
@@ -485,6 +578,89 @@ def main() -> int:
                 f"invalid seed/mode accepted: {seed}/{mode}")
         records.append({"negative_cli_case": seed + "/" + mode, "runner_status": result["status"],
                         "adapter_output": rec, "process_tree_cpu_seconds": result["cpu_seconds"]})
+
+    # A successfully parsed adapter JSON is still invalid if the runner did
+    # not complete the exact invocation successfully.
+    wrapper_root = pathlib.Path(tempfile.mkdtemp(prefix="phase3a-runner-wrapper-"))
+    try:
+        exit_wrapper = wrapper_root / "adapter-exit-9"
+        exit_wrapper.write_text("#!/bin/sh\n" + shlex.quote(str(binary)) + " \"$@\"\nexit 9\n", encoding="ascii")
+        exit_wrapper.chmod(0o755)
+        timeout_wrapper = wrapper_root / "adapter-timeout-after-json"
+        timeout_wrapper.write_text("#!/bin/sh\n" + shlex.quote(str(binary)) + " \"$@\"\nsleep 3\n", encoding="ascii")
+        timeout_wrapper.chmod(0o755)
+        wrapped_controls = [("defaults", "quadratic3"), ("rescore-probe", "domain1"),
+                            ("evolution", "quadratic3"), ("evolution", "quadratic3")]
+        for index, (solver, fixture) in enumerate(wrapped_controls):
+            captured: list[bytes] = []
+            rec, _, code = invoke(exit_wrapper, solver, fixture, seed=18000 + index,
+                                  raw_output_sink=captured)
+            parsed, parse_error = parse_child_output(captured[0])
+            require(parsed is not None, f"exit-9 wrapper did not emit valid adapter JSON: {parse_error}")
+            require(code == 9 and rec["runner_status"] == "nonzero_exit" and
+                    rec["runner_returncode"] == 9 and not rec["identity_binding_valid"] and
+                    rec["identity_binding_error"] == "runner did not complete successfully",
+                    f"valid JSON followed by wrapper exit 9 was accepted for {solver}/{fixture}")
+            records.append({"negative_case": "valid_json_wrapper_exit_9", "solver": solver,
+                            "fixture": fixture, "identity_binding_error": rec["identity_binding_error"]})
+        timed_raw: list[bytes] = []
+        timed, _, _ = invoke(timeout_wrapper, "rescore-probe", "domain1",
+                             raw_output_sink=timed_raw,
+                             limits_override={"max_wall_seconds": 0.25})
+        timed_json, timeout_parse_error = parse_child_output(timed_raw[0])
+        require(timed_json is not None, f"timeout wrapper did not emit valid JSON before timeout: {timeout_parse_error}")
+        require(timed["runner_status"] == "timed_out" and not timed["identity_binding_valid"] and
+                "runner did not complete successfully" in timed["identity_binding_error"],
+                "valid JSON followed by a runner timeout was accepted")
+        records.append({"negative_case": "valid_json_runner_timeout",
+                        "runner_status": timed["runner_status"],
+                        "identity_binding_error": timed["identity_binding_error"]})
+    finally:
+        shutil.rmtree(wrapper_root)
+
+    receipt_raw: list[bytes] = []
+    receipt_record, _, _ = invoke(binary, "quadratic", "quadratic3", raw_output_sink=receipt_raw)
+    receipt_wire, receipt_wire_error = parse_child_output(receipt_raw[0])
+    require(receipt_wire is not None, f"receipt control adapter output malformed: {receipt_wire_error}")
+    good_receipt = receipt_record["execution_receipt"]
+    good_payload = encode(*rows("quadratic3"))
+    good_expected = expected_from_record(receipt_record, good_receipt, good_payload, receipt_raw[0])
+    for label, field, invalid in (("nonzero_exit", "returncode", 9),
+                                  ("cpu_resource_failure", "cpu_limit_reached", True),
+                                  ("memory_resource_failure", "memory_limit_reached", True),
+                                  ("wall_timeout", "timed_out", True),
+                                  ("missing_cpu_flag", "cpu_limit_reached", None),
+                                  ("missing_memory_flag", "memory_limit_reached", None),
+                                  ("missing_timeout_flag", "timed_out", None),
+                                  ("incomplete_stdin", "stdin_delivery_complete", False),
+                                  ("runner_failure", "runner_status", "launch_error")):
+        altered_receipt = dict(good_receipt)
+        altered_receipt[field] = invalid
+        altered_receipt = reseal_receipt(altered_receipt)
+        try:
+            verify_binding(receipt_wire, altered_receipt, good_expected, good_payload)
+            raise AssertionError(f"runner disposition {label} was accepted as positive qualification")
+        except ValueError as error:
+            records.append({"negative_case": "runner_disposition_rejected", "disposition": label,
+                            "reason": str(error)})
+    for field, invalid in (("process_tree_cpu_seconds", None),
+                           ("process_tree_cpu_seconds", -0.01),
+                           ("process_tree_cpu_seconds", float("nan")),
+                           ("supervisor_cpu_seconds_lower_bound", None),
+                           ("supervisor_cpu_seconds_lower_bound", -0.01),
+                           ("elapsed_seconds", None),
+                           ("elapsed_seconds", float("inf"))):
+        altered_receipt = dict(good_receipt)
+        altered_receipt[field] = invalid
+        altered_receipt = reseal_receipt(altered_receipt)
+        try:
+            verify_binding(receipt_wire, altered_receipt, good_expected, good_payload)
+            raise AssertionError(f"incomplete timing/accounting field {field} was accepted")
+        except ValueError as error:
+            require(f"runner accounting field {field}" in str(error),
+                    f"invalid timing/accounting rejected for unintended reason: {error}")
+            records.append({"negative_case": "runner_accounting_rejected", "field": field,
+                            "value": str(invalid), "reason": str(error)})
 
     # Malformed training bytes produce an accountable child failure rather than a mathematical miss.
     malformed = b"3 128\nnot a training row\n"
@@ -509,26 +685,27 @@ def main() -> int:
         assessment_path = stage_dir.parent / (stage_dir.name + "-assessment.txt")
         assessment_path.write_text("SYNTHETIC ASSESSMENT SENTINEL\n", encoding="ascii")
         try:
-            rec, _, _ = invoke(binary, "quadratic", "quadratic3", cwd_override=stage_dir)
+            positive_stdout: list[bytes] = []
+            rec, _, _ = invoke(binary, "quadratic", "quadratic3", cwd_override=stage_dir,
+                               raw_output_sink=positive_stdout)
             receipt = rec["execution_receipt"]
             require(digest(training_path.read_bytes()) == receipt["stdin_sha256"] and
                     str(assessment_path) not in json.dumps(receipt) and
                     digest(assessment_path.read_bytes()) not in json.dumps(receipt),
                     "assessment artifact leaked into invocation receipt")
-            wrong_association = {
-                "run_id": rec["run_id"], "training_sha256": digest(assessment_path.read_bytes()),
-                "solver": rec["solver"], "fixture_id": rec["fixture_id"], "seed": rec["seed"],
-                "dimensions": rec["dimensions"], "training_rows": rec["training_rows"],
-                "configuration_id": rec["configuration_id"],
-                "effective_configuration": rec["effective_configuration"],
-                "argv_sha256": receipt["argv_sha256"], "argv_redacted": receipt["argv_redacted"],
-                "configured_limits": receipt["configured_limits"], "stdout_bytes": b"",
-            }
+            positive_association = expected_from_record(rec, receipt, training_path.read_bytes(),
+                                                        positive_stdout[0])
+            positive_wire, positive_error = parse_child_output(positive_stdout[0])
+            require(positive_wire is not None, f"positive association control output malformed: {positive_error}")
+            verify_binding(positive_wire, receipt, positive_association, training_path.read_bytes())
+            wrong_association = dict(positive_association)
+            wrong_association["training_sha256"] = digest(assessment_path.read_bytes())
             try:
-                verify_binding(rec, receipt, wrong_association, training_path.read_bytes())
+                verify_binding(positive_wire, receipt, wrong_association, training_path.read_bytes())
                 raise AssertionError("assessment digest was accepted as the associated training identity")
-            except ValueError:
-                pass
+            except ValueError as error:
+                require(str(error) == "expected training digest does not match staged bytes",
+                        f"wrong training/assessment association rejected for unintended reason: {error}")
             records.append({"negative_case": "training_assessment_separation", "passed": True,
                             "assessment_digest_exposed": False, "wrong_association_rejected": True,
                             "run_id": rec["run_id"]})
@@ -577,6 +754,10 @@ def main() -> int:
     for solver, fixture in positive:
         first, _, _ = invoke(binary, solver, fixture)
         second, _, _ = invoke(binary, solver, fixture)
+        require(first["identity_binding_valid"] and second["identity_binding_valid"] and
+                first["runner_status"] == second["runner_status"] == "completed" and
+                first["runner_returncode"] == second["runner_returncode"] == 0,
+                f"deterministic repeat had an unsuccessful runner disposition: {solver}/{fixture}")
         require(stable_record(first) == stable_record(second), f"deterministic replay mismatch {solver}/{fixture}")
     print("same-seed deterministic repeatability: seven of seven fixture invocations")
 
@@ -586,6 +767,10 @@ def main() -> int:
                          "default_initial_expression_slots": 0, "default_fitting_enabled": 0,
                          "default_final_refinement_enabled": 0}
     require(defaults["native_work"] == expected_defaults, "production defaults changed")
+    require(defaults["identity_binding_valid"] and defaults["runner_status"] == "completed" and
+            defaults["runner_returncode"] == 0 and defaults["failure_class"] == "none" and
+            defaults["eligible"] is True and defaults["attempted"] is False,
+            "successful defaults inspection was misclassified or had an unsuccessful runner disposition")
     records.append(defaults)
 
     # Separate engineering timing calibration, not target-family selection.

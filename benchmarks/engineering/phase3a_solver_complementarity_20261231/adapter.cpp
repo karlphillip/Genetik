@@ -142,7 +142,9 @@ bool validMode(std::string_view solver, std::string_view mode) {
                                 solver == "composition" || solver == "rational1" || solver == "rational2"))
         return true;
     if (solver == "quadratic" && mode == "no-multiply") return true;
-    if (solver == "evolution" && (mode == "fit-calibration" || mode == "cancelled")) return true;
+    // A pre-requested stop is reset by the search's serial scope; do not
+    // expose a misleading evolution/cancelled qualification mode.
+    if (solver == "evolution" && mode == "fit-calibration") return true;
     if ((solver == "pair" || solver == "composition") && mode == "cancelled") return true;
     return false;
 }
@@ -162,7 +164,7 @@ std::string effectiveConfiguration(std::string_view solver, std::string_view mod
         << ",\"training_rows\":" << rows
         << ",\"expression_limits\":{\"nodes\":" << (solver == "rational2" ? 255 : 31)
         << ",\"depth\":" << (solver == "rational2" ? 16 : 8)
-        << ",\"max_abs_constant\":2,\"max_stack\":" << (solver == "rational2" ? 4096 : 2048) << "}"
+        << ",\"max_abs_constant\":2,\"max_arithmetic_operations\":" << (solver == "rational2" ? 4096 : 2048) << "}"
         << ",\"grammar\":{\"operators\":[\"add\",\"subtract\",\"multiply\",\"divide\",\"sin\",\"cos\",\"exp\"],\"constants\":[-2,-1,0,1,2],\"initial_depth\":4,\"mutation_depth\":3}";
     if (mode == "no-multiply") {
         const auto marker = std::string("\"multiply\",");
@@ -239,7 +241,9 @@ Outcome invoke(std::string_view solver, std::string_view mode, const Input& inpu
                const ExpressionGrammar& grammar) {
     Outcome out;
     if (solver == "pair" || solver == "composition")
-        out.cancellationContract = "cooperative per-call ExecutionContext polling is supported by the native API; this fixture run does not request stop";
+        out.cancellationContract = mode == "cancelled"
+            ? "native API accepts a caller-owned ExecutionContext and polls it cooperatively; this fixture requests cancellation before fitting starts"
+            : "native API accepts a caller-owned ExecutionContext and polls it cooperatively; this fixture does not request stop";
     else if (solver == "evolution")
         out.cancellationContract = "native search borrows the RandomContext execution coordinator; adapter qualification runs serially without stop";
     else if (solver == "separable")
@@ -261,6 +265,7 @@ Outcome invoke(std::string_view solver, std::string_view mode, const Input& inpu
         out.eligible = true;
         out.attempted = false;
         out.nativeStatus = "ordinary_symbolic_defaults_inspected";
+        out.failureClass = "none";
         counter(out, "default_population", config.population);
         counter(out, "default_generation_attempts", config.maxGenerationAttempts);
         counter(out, "default_evaluations", config.maxEvaluations);
@@ -297,7 +302,6 @@ Outcome invoke(std::string_view solver, std::string_view mode, const Input& inpu
             config.fitEveryGenerations = 4;
         }
         RandomContext random(seed);
-        if (mode == "cancelled") random.execution().requestStop();
         const auto result = symbolicRegression(problem, config, random);
         out.executionCompleted = true;
         out.nativeStatus = searchStopName(result.stoppingReason);
@@ -496,7 +500,9 @@ Outcome invoke(std::string_view solver, std::string_view mode, const Input& inpu
         reject("unknown_solver_id");
     }
 
-    if (out.eligible && !out.attempted) out.failureClass = "eligibility_refusal";
+    // Inspection-only controls can be eligible without invoking a solver.
+    // Eligibility refusal is reserved for an actually ineligible request.
+    if (!out.eligible && out.failureClass == "none") out.failureClass = "ineligibility_refusal";
     if (out.expression) {
         out.nodes = out.expression->nodeCount();
         out.depth = out.expression->depth();

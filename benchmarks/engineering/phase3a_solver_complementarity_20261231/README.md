@@ -31,6 +31,18 @@ The Python qualification runner is a deterministic contract test. Its fixtures
 are checked-in code, not a scientific dataset panel. Their scores must not be
 interpreted as solver recovery rates or used to select portfolio parameters.
 
+The review-follow-up qualification additionally binds the full parsed JSON
+object to the captured stdout and receipt, requires a completed zero-exit
+runner with complete stdin delivery, and rejects timeout/resource dispositions.
+It also tests valid adapter output followed by a wrapper exit 9, and rejects the
+ordinary evolution `cancelled` mode because a pre-requested stop is reset by
+the serial search scope. Pair and composition cancellation controls use their
+per-call execution context and explicitly describe their pre-requested stop.
+Runner timing fields must also be present, finite and nonnegative; missing or
+invalid process-tree CPU, supervisor CPU lower-bound, or elapsed accounting
+invalidates the result. Runner timeout, CPU-limit and memory-limit flags must
+be present and explicitly false for a positive result.
+
 Phase 3A is the fixed 24-dataset, 120-invocation complementarity pilot. It does
 not include operational routing, budget recycling or an adaptive portfolio;
 those are reserved for a future Phase 3B comparison. See

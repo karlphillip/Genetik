@@ -356,3 +356,125 @@ not claimed by this qualification.
 This corrected engineering artifact is ready for fresh independent review.
 It is not a frozen/activated scientific protocol, and the 24-dataset pilot
 must not run until that review and full resource-stage reconciliation pass.
+
+## Draft PR #149 follow-up review correction
+
+The earlier adapter checked the receipt's stdout hash, but did not check that
+the dictionary subsequently consumed by the verifier was still the dictionary
+parsed from those bytes. The follow-up now reparses the original captured
+stdout, requires exact parsed-object equality, verifies the receipt hash against
+those same bytes, and then checks schedule identity. Qualification mutates each
+exported field independently, including expression, common training MSE, native
+status, native work counters and configuration/identity/runner fields; every
+mutation is rejected at the stdout binding step.
+
+Positive qualification now requires a completed runner, exit status zero,
+complete stdin delivery, and no timeout, CPU-limit or address-space-limit
+signal. A real shell wrapper that runs the actual adapter, emits its valid JSON,
+and exits 9 is exercised against defaults inspection, the invalid-domain
+rescore probe and both calls in a deterministic-repeat pair; all are rejected.
+A second wrapper emits valid JSON then times out and is also rejected.
+Receipt-level negative controls separately cover nonzero exit, runner failure,
+CPU and memory limits, timeout and incomplete stdin. The assessment-association
+control first verifies the actual stdout/receipt/training association, then
+changes only the expected training digest to the assessment digest and requires
+the specific staged-training-digest mismatch.
+
+The `evolution/cancelled` CLI mode is now rejected as unsupported: a stop
+requested before `symbolicRegression()` enters its serial scope is cleared, so
+the old mode did not demonstrate cancellation. Nonlinear pair and composition
+retain their real cooperative cancellation controls, and their output
+description now states that the execution context is stopped before fitting
+starts. Defaults inspection reports eligible, not attempted, and `failure_class`
+`none`; it no longer looks like an eligibility refusal. Expression-limit
+configuration output names the actual `max_arithmetic_operations` field.
+
+The exact clean-build commands are in `REPRODUCE.md`. The first run after the
+stdout/runner correction compiled the strict-FP adapter in 60.824 seconds
+(59.483 user, 1.062 system); `target-contracts` compiled in 6.782 seconds
+(6.445 user, 0.306 system). All six declared equation trees passed 27
+finite-domain probes each. That run passed with 89 JSONL records and 98
+bounded invocations; its accounting and calibration numbers are retained as
+intermediate evidence below and superseded by the final accounting-check run.
+
+The first successful follow-up output (before two comment/identifier-only
+clarifications) is `results/review-followup-qualification-20270101.jsonl`
+(SHA-256 `2473361808fbaa7c6a10065b5e0c73aa883f68425e31da2e07d82b1d082e058e`).
+It is retained. The second pre-accounting-review output is
+`results/review-followup-qualification-final-20270101.jsonl` (SHA-256
+`84b55f6bacba411ee926173485d160e6d8d5a38f49b6464a07165a21baa89de7`). It
+contains 89 qualification records and 98 bounded invocations, including 31
+independent parsed-export-field mutations, four valid-JSON/exit-9
+wrapper rejections, one valid-JSON timeout rejection, and receipt controls for
+nonzero exit, CPU limit, memory limit, timeout, incomplete stdin and runner
+failure. The assessment association positive control passes with the actual
+captured stdout; changing only its expected training digest to the assessment
+digest is rejected specifically as a staged-training digest mismatch. The
+successful defaults inspection has `failure_class=none`, `eligible=true`, and
+`attempted=false`. Evolution's unsupported pre-requested-cancellation mode is
+rejected by the CLI; pair/composition descriptions agree with their cooperative
+pre-requested-stop controls.
+
+Both earlier files remain unchanged:
+`results/qualification.jsonl` SHA-256
+`919eadb0c4d2d4ed310e84e993b76134476faf14a49b1fe12cea2a3f55b7cced`, and
+`results/corrected-qualification.jsonl` SHA-256
+`0e83e8006dd672003d67a6cb44582f5f50e1166874e9d76c7c28777f0126356a`. An
+initial follow-up attempt stopped at the exit-9 test because the runner labels
+that result `nonzero_exit` rather than `completed`; the assertion was corrected
+to the observed runner contract and the complete suite then passed. That
+incomplete attempt wrote no result artifact. A subsequent independent review
+found that the verifier accepted missing process-tree CPU and elapsed receipt
+values; this was a concrete incomplete-execution defect, not merely a
+documentation issue. The corrected verifier and added regressions are reported
+next.
+
+## Final timing-accounting qualification
+
+`verify_binding()` now requires process-tree CPU, supervisor CPU lower-bound,
+and elapsed seconds in every positive runner receipt. Each value must be a
+finite, nonnegative JSON number (booleans are not accepted as numbers). Seven
+negative controls reseal receipts with missing and invalid values: absent,
+negative and non-finite process-tree CPU; absent and negative supervisor CPU;
+and absent and infinite elapsed time. All are rejected for the specific
+accounting field. Since every positive mode uses this common binding path, the
+rule covers defaults inspection, the rescore probe and deterministic repeats.
+
+The exact-source run after this correction again compiled from a new empty
+build directory: adapter 60.936 seconds elapsed (59.507 user, 1.165 system),
+target contracts 6.724 elapsed (6.296 user, 0.397 system). Six equation-tree
+contracts again passed 27 finite-domain probes each. The complete suite passed
+with 96 JSONL records and 98 bounded invocations. Its accounting is 16.480535
+seconds target process-tree CPU, 12.674737 supervisor CPU lower bound, 5.990446
+coordinator process CPU, and 24.475644 elapsed; summed accounted CPU lower
+bound is 35.145718 seconds. The fitting calibration remains under six seconds
+per call (quadratic 0.191847, pair 0.179067, composition 0.217111 process CPU
+seconds). The intermediate accounting artifact is
+`results/review-followup-qualification-accounting-20270101.jsonl`, SHA-256
+`f4da98f1f33d5c007ccc7b7813c32522f1468fafcda859958e4ecf007290d347`.
+The final runner-disposition qualification and its independent review follow.
+No scientific pilot was run.
+
+## Final runner-disposition qualification and review
+
+Timeout, CPU-limit, and memory-limit receipt flags must be present and
+explicitly `false`; missing flags cannot be mistaken for successful execution.
+The final suite has nine runner-disposition controls (including the three
+missing-flag cases) and seven timing/accounting controls. It again passed from
+a clean build: adapter compilation took 62.635 seconds elapsed (61.041 user,
+1.289 system), and target-contract compilation took 6.933 seconds elapsed
+(6.527 user, 0.374 system). The six tree contracts passed their 27 probes each.
+The final JSONL has 99 records across 98 bounded invocations. Process-tree CPU
+was 16.779815 seconds, supervisor CPU lower bound 12.974671 seconds, coordinator
+process CPU 5.300620 seconds, and elapsed time 24.761038 seconds; summed
+accounted CPU lower bound is 35.055106 seconds. Fitting calibration process CPU
+was 0.194183, 0.182095, and 0.218562 seconds for quadratic, pair, and composition.
+The final evidence is
+`results/review-followup-qualification-complete-20270101.jsonl`, SHA-256
+`0066dc7962b3a6eba7d84ce6841cc4776bc8f58c5b41e4632cc3d6d3b63e3f9f`.
+
+A fresh independent read-only review of the final delta checked the timing
+gate, mutation/runner/association regressions, cancellation and diagnostic
+semantics, the reproduction command, the complete five-file diff, and the final
+artifact binding. It returned READY with no remaining findings. No scientific
+pilot was run.

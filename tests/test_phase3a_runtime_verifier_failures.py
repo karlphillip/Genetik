@@ -193,7 +193,8 @@ print(json.dumps({"run_id":sys.argv[6],"method":sys.argv[1],"seed":int(sys.argv[
             "--adapter",str(self.adapter),"--cpu",str(cpu),"--training-stdin"],
             training,{"PATH":"/usr/bin:/bin","PYTHONPATH":str(ROOT / "scripts"),
                       "LANG":"C","LC_ALL":"C",
-                      "PYTHONHASHSEED":"0"},self.root,outer_limits)
+                      "PYTHONHASHSEED":"0",
+                      "PYTHONDONTWRITEBYTECODE":"1"},self.root,outer_limits)
         self.assertEqual(result["status"],"completed",
                          result.get("harness_diagnostic") or result.get("stderr"))
         return json.loads(output_path.read_text())[0]["runner_disposition"]

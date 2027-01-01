@@ -34,6 +34,23 @@
     "second_overrun_cpu_seconds": 2.247272,
     "uncertainty_preserved": true
   },
+  "hosted_ci_first_head_result": {
+    "affected_jobs": [
+      "gcc13-x64-minimum",
+      "clang18-x64-sanitizers"
+    ],
+    "cause": "synthetic nested runner invoked stage_pipeline.py under an explicit sanitized environment without PYTHONDONTWRITEBYTECODE",
+    "ctest": "176/177 passed; genetik_repository_hygiene failed",
+    "diagnostic": "generated scripts/__pycache__/bounded_process.cpython-312.pyc",
+    "job": "clang18-x64-sanitizers",
+    "outcome_per_job": "176/177 CTest passed; only genetik_repository_hygiene failed",
+    "result": "failed",
+    "workflow_run": "53206976170",
+    "workflow_runs": [
+      "53206976170",
+      "53206981043"
+    ]
+  },
   "review_findings_coverage": {
     "final_target_failure": [
       "first",
@@ -52,13 +69,22 @@
     ]
   },
   "scope": "synthetic engineering qualification for PR 150 review corrections; no scientific solver invocations or assessment",
+  "targeted_hygiene_correction": {
+    "change": "include PYTHONDONTWRITEBYTECODE=1 in sanitized child environment for nested synthetic runner",
+    "command": "ctest -R genetik_phase3a_runtime_verifier_failures and genetik_repository_hygiene",
+    "production_behavior_changed": false,
+    "result": "2/2 passed after removing generated local cache directories; no source-tree Python caches remained",
+    "source": "tests/test_phase3a_runtime_verifier_failures.py",
+    "source_sha256": "5eeeaee5bfa62122d5b98c3d424157d983fee7de8b1b66fbc1c8d5f5cbf87271"
+  },
   "this_followup_allowance": {
     "authorized_cpu_seconds": 600,
     "authorized_elapsed_seconds": 1200,
     "measurement": "per-command process-tree sampler plus runner self CPU; orchestration outside runner was not independently sampled",
-    "tracked_cpu_seconds": 5.965602,
-    "tracked_elapsed_seconds": 4.403722
+    "tracked_cpu_seconds": 106.550669,
+    "tracked_elapsed_seconds": 96.495935
   },
+  "tracked_followup_accounting_status": "per-command process-tree sampler plus runner self CPU; exact total excludes unmetered orchestration and artifact-download overhead, retained as an explicit limitation",
   "unit_suite": {
     "basis": "completed final applicable unittest suite from the prior authorization; not rerun because this addendum changed only CTest categories and evidence",
     "failed": 0,

@@ -6321,6 +6321,93 @@ def _resolve_authenticated_run_output(directory: Path, protocol_sha: str,
     return path.resolve(), actual
 
 
+_FATAL_PIPELINE_RUNNER_STATUSES = {
+    "harness_error", "supervisor_timeout", "supervisor_cpu_limit",
+    "resource_accounting_unavailable", "launch_error", "orphaned_process_group",
+    "stdin_closed_early", "input_limit", "signaled", "nonzero_exit",
+}
+_KNOWN_PIPELINE_RUNNER_STATUSES = _FATAL_PIPELINE_RUNNER_STATUSES | {
+    "completed", "timed_out", "cpu_limit", "memory_limit", "output_limit",
+}
+
+
+def _assert_prior_campaign_runners_have_no_fatal_infrastructure_failure(
+    directory: Path, config: dict, protocol_sha: str,
+    ledger_events: list[dict], run: dict,
+) -> None:
+    """Stop campaign admission after an authenticated runner infrastructure failure.
+
+    Solver refusals and target resource exhaustion remain result records. A
+    missing/unparseable output, failed wrapper, incomplete input delivery, or
+    supervisor/accounting failure is different: no next target may be
+    reserved until the campaign owner resolves it through a governed recovery.
+    """
+    if (config.get("pipeline_descriptor") is None or run.get("stage_id") != "runner"
+            or run.get("phase_id") != "campaign"):
+        return
+    phase_run_ids = [run_id for phase in config["phase_plan"]
+                     if phase.get("phase_id") == "campaign"
+                     for run_id in phase.get("run_ids", [])]
+    try:
+        current_index = phase_run_ids.index(run["run_id"])
+    except ValueError as error:
+        raise GateError("campaign runner is absent from the frozen phase order") from error
+    run_by_id = config["run_by_id"]
+    for predecessor_id in phase_run_ids[:current_index]:
+        predecessor = run_by_id.get(predecessor_id, {})
+        if predecessor.get("stage_id") != "runner":
+            continue
+        completion_events = [event for event in ledger_events
+                             if event.get("event") == "completed"
+                             and event.get("protocol_sha256") == protocol_sha
+                             and event.get("run_id") == predecessor_id]
+        if len(completion_events) != 1:
+            raise GateError(
+                f"prior campaign runner {predecessor_id} lacks a unique completed receipt; "
+                "next invocation was not reserved")
+        output_path, _ = _resolve_authenticated_run_output(
+            directory, protocol_sha, ledger_events,
+            {"run_id": predecessor_id, "slot": "candidate_outputs"})
+        try:
+            records = json.loads(output_path.read_bytes())
+        except (OSError, json.JSONDecodeError, UnicodeDecodeError) as error:
+            raise GateError(
+                f"prior campaign runner {predecessor_id} has unreadable candidate output; "
+                "next invocation was not reserved") from error
+        if (not isinstance(records, list) or len(records) != 1
+                or not isinstance(records[0], dict)
+                or records[0].get("run_id") != predecessor_id):
+            raise GateError(
+                f"prior campaign runner {predecessor_id} has missing, extra, or mismatched output; "
+                "next invocation was not reserved")
+        record = records[0]
+        disposition = record.get("runner_disposition")
+        status = disposition.get("status") if isinstance(disposition, dict) else None
+        if status not in _KNOWN_PIPELINE_RUNNER_STATUSES:
+            raise GateError(
+                f"prior campaign runner {predecessor_id} has an unknown or missing runner disposition; "
+                "next invocation was not reserved")
+        if status in _FATAL_PIPELINE_RUNNER_STATUSES:
+            diagnostic = (disposition.get("harness_diagnostic")
+                          if isinstance(disposition, dict) else None)
+            raise GateError(
+                f"prior campaign runner {predecessor_id} failed infrastructure ({status}; "
+                f"{diagnostic or 'no diagnostic retained'}); next invocation was not reserved")
+        if not isinstance(disposition, dict) or disposition.get("stdin_delivery_complete") is not True:
+            raise GateError(
+                f"prior campaign runner {predecessor_id} did not receive complete input; "
+                "next invocation was not reserved")
+        if status == "completed":
+            if disposition.get("returncode") != 0:
+                raise GateError(
+                    f"prior campaign runner {predecessor_id} completed with an inconsistent return code; "
+                    "next invocation was not reserved")
+            if record.get("export_parse_error") is not None or record.get("binding_status") != "verified":
+                raise GateError(
+                    f"prior campaign runner {predecessor_id} has missing/malformed/unbound adapter output; "
+                    "next invocation was not reserved")
+
+
 def _resolve_authenticated_run_receipt(directory: Path, protocol_sha: str,
                                        ledger_events: list[dict], binding: dict) -> tuple[Path, str]:
     """Resolve a runner receipt only through its immutable completion event."""
@@ -6534,6 +6621,8 @@ def run_program(directory: Path, run_id: str) -> dict:
             if pipeline_mode and run["phase_id"] != "preflight" and not qualified:
                 raise GateError("campaign and later phases require successful preflight qualification")
         if pipeline_mode:
+            _assert_prior_campaign_runners_have_no_fatal_infrastructure_failure(
+                directory, config, protocol_sha, events, run)
             # Authenticate predecessor receipts and resolve their output slots
             # while holding the same lock that protects the invocation
             # reservation. This closes the check-to-reservation mutation gap.

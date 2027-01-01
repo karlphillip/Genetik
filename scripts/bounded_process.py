@@ -33,10 +33,31 @@ PROCESS_POLL_INTERVAL_SECONDS = 0.05
 
 def _set_child_limits(limits: dict[str, Any]) -> None:
     memory = int(limits["max_address_space_bytes"])
+    # Never attempt to raise an inherited hard limit.  The supervisor performs
+    # the same checks before Popen so an incompatible frozen request is
+    # reported as a harness refusal instead of an opaque preexec failure.
+    _, inherited_as_hard = resource.getrlimit(resource.RLIMIT_AS)
+    if inherited_as_hard != resource.RLIM_INFINITY and memory > inherited_as_hard:
+        raise RuntimeError(
+            f"requested RLIMIT_AS {memory} bytes exceeds inherited hard limit "
+            f"{inherited_as_hard} bytes")
     resource.setrlimit(resource.RLIMIT_AS, (memory, memory))
     cpu_seconds = max(1, int(float(limits["max_cpu_seconds"]) + 0.999999))
-    resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, cpu_seconds + 1))
+    _, inherited_cpu_hard = resource.getrlimit(resource.RLIMIT_CPU)
+    if inherited_cpu_hard != resource.RLIM_INFINITY and cpu_seconds > inherited_cpu_hard:
+        raise RuntimeError(
+            f"requested target RLIMIT_CPU {cpu_seconds} seconds exceeds inherited hard limit "
+            f"{inherited_cpu_hard} seconds")
+    target_cpu_hard = cpu_seconds + 1
+    if inherited_cpu_hard != resource.RLIM_INFINITY:
+        target_cpu_hard = min(target_cpu_hard, inherited_cpu_hard)
+    resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, target_cpu_hard))
     file_size = int(limits.get("max_file_bytes", limits["max_output_bytes"]))
+    _, inherited_fsize_hard = resource.getrlimit(resource.RLIMIT_FSIZE)
+    if inherited_fsize_hard != resource.RLIM_INFINITY and file_size > inherited_fsize_hard:
+        raise RuntimeError(
+            f"requested RLIMIT_FSIZE {file_size} bytes exceeds inherited hard limit "
+            f"{inherited_fsize_hard} bytes")
     resource.setrlimit(resource.RLIMIT_FSIZE, (file_size, file_size))
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
 
@@ -265,9 +286,35 @@ def _enable_child_subreaper(cpu_seconds: int) -> None:
     if libc.prctl(36, 1, 0, 0, 0) != 0:  # PR_SET_CHILD_SUBREAPER
         error = ctypes.get_errno()
         raise OSError(error, os.strerror(error))
-    # The parent reserves this exact supervisor CPU envelope and resets child
-    # limits to their separately declared target allowance before exec.
-    resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, resource.RLIM_INFINITY))
+    # The outer execution gate may have installed a finite hard CPU limit.
+    # Keep it: raising it to infinity is forbidden for an unprivileged nested
+    # supervisor and would otherwise fail before the target starts.  Raising
+    # only the soft limit is valid when the requested supervisor allowance is
+    # below the inherited hard ceiling.
+    _, inherited_hard = resource.getrlimit(resource.RLIMIT_CPU)
+    if inherited_hard != resource.RLIM_INFINITY and cpu_seconds > inherited_hard:
+        raise RuntimeError(
+            f"supervisor RLIMIT_CPU request {cpu_seconds} seconds exceeds inherited hard limit "
+            f"{inherited_hard} seconds")
+    resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, inherited_hard))
+
+
+def _validate_target_limits_against_inherited(limits: dict[str, Any]) -> None:
+    """Fail before launch if the declared child envelope exceeds a hard limit."""
+    memory = int(limits["max_address_space_bytes"])
+    cpu_seconds = max(1, int(float(limits["max_cpu_seconds"]) + 0.999999))
+    file_size = int(limits.get("max_file_bytes", limits["max_output_bytes"]))
+    checks = (
+        (resource.RLIMIT_AS, memory, "RLIMIT_AS"),
+        (resource.RLIMIT_CPU, cpu_seconds, "RLIMIT_CPU"),
+        (resource.RLIMIT_FSIZE, file_size, "RLIMIT_FSIZE"),
+    )
+    for kind, requested, label in checks:
+        _, inherited_hard = resource.getrlimit(kind)
+        if inherited_hard != resource.RLIM_INFINITY and requested > inherited_hard:
+            raise RuntimeError(
+                f"requested target {label} {requested} exceeds inherited hard limit "
+                f"{inherited_hard}")
 
 
 def _direct_children(parent_pid: int) -> set[int]:
@@ -373,6 +420,7 @@ def _run_bounded_process_locked(
     try:
         _enable_child_subreaper(int(limits.get(
             "supervisor_cpu_seconds", DEFAULT_ISOLATED_SUPERVISOR_CPU_SECONDS)))
+        _validate_target_limits_against_inherited(limits)
         baseline_children = _direct_children(os.getpid())
         proc = subprocess.Popen(
             argv,

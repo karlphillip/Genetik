@@ -22,8 +22,8 @@ ACCOUNTING: list[dict[str, float | str]] = []
 
 
 def supervised(argv: list[str], payload: bytes, env: dict[str, str], cwd: pathlib.Path,
-               limits: dict[str, Any]) -> dict[str, Any]:
-    result = run_bounded_process(argv, payload, env, cwd, limits)
+               limits: dict[str, Any], *, cpu_affinity: int | None = None) -> dict[str, Any]:
+    result = run_bounded_process(argv, payload, env, cwd, limits, cpu_affinity=cpu_affinity)
     ACCOUNTING.append({"status": str(result.get("status")),
                        "target_tree_cpu": float(result.get("cpu_seconds") or 0),
                        "supervisor_cpu_lower_bound": float(result.get("supervisor_cpu_seconds") or 0),
@@ -221,6 +221,8 @@ def verify_binding(record: dict[str, Any], receipt: dict[str, Any], expected: di
             raise ValueError(f"runner disposition field {field} is missing or indicates a limit")
     if receipt.get("stdin_delivery_complete") is not True:
         raise ValueError("runner did not deliver the complete training input")
+    if receipt.get("target_launch_status") != "confirmed_launched":
+        raise ValueError("adapter launch was not independently confirmed")
     for field in ("process_tree_cpu_seconds", "supervisor_cpu_seconds_lower_bound", "elapsed_seconds"):
         value = receipt.get(field)
         if isinstance(value, bool) or not isinstance(value, (int, float)) or \
@@ -270,6 +272,7 @@ def expected_from_record(record: dict[str, Any], receipt: dict[str, Any], payloa
             "training_rows": record["training_rows"],
             "configuration_id": record["configuration_id"],
             "effective_configuration": record["effective_configuration"],
+            "target_launch_status": receipt["target_launch_status"],
             "argv_sha256": receipt["argv_sha256"],
             "argv_redacted": receipt["argv_redacted"],
             "configured_limits": receipt["configured_limits"],
@@ -292,10 +295,10 @@ def invoke(binary: pathlib.Path, solver: str, fixture: str, seed: int = 1729,
     claim = claimed_digest if claimed_digest is not None else input_digest
     run_id = run_id_override or f"eng3a-{solver}-{fixture}-{seed}-{mode}-{input_digest[:12]}"
     allowed = sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else []
-    if not allowed or not shutil.which("taskset"):
-        raise RuntimeError("qualification requires taskset and a nonempty inherited CPU affinity set")
+    if not allowed or not hasattr(os, "sched_getaffinity"):
+        raise RuntimeError("qualification requires a nonempty inherited CPU affinity set")
     cpu = allowed[0]
-    argv = [shutil.which("taskset"), "-c", str(cpu), str(binary), solver, fixture,
+    argv = [str(binary), solver, fixture,
             str(seed), claim, mode, run_id]
     env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LANG": "C", "LC_ALL": "C"}
     limits = {"max_cpu_seconds": 6.0 if mode == "fit-calibration" else 10.0,
@@ -305,7 +308,7 @@ def invoke(binary: pathlib.Path, solver: str, fixture: str, seed: int = 1729,
     if limits_override:
         limits.update(limits_override)
     started = time.monotonic()
-    result = supervised(argv, payload, env, cwd_override or ROOT, limits)
+    result = supervised(argv, payload, env, cwd_override or ROOT, limits, cpu_affinity=cpu)
     elapsed = time.monotonic() - started
     out_bytes = result.get("stdout", b"")
     if raw_output_sink is not None:
@@ -322,7 +325,7 @@ def invoke(binary: pathlib.Path, solver: str, fixture: str, seed: int = 1729,
         record = output_mutator(dict(record))
     argv_sha = digest(json.dumps(argv, separators=(",", ":")).encode())
     receipt = {"run_id": run_id, "argv_sha256": argv_sha, "stdin_sha256": input_digest,
-               "argv_redacted": ["taskset", "-c", str(cpu), "<adapter>", solver, fixture,
+               "argv_redacted": ["<adapter>", solver, fixture,
                                  str(seed), claim, mode, run_id],
                "stdin_bytes": len(payload), "stdout_sha256": digest(out_bytes),
                "runner_status": result.get("status"), "returncode": result.get("returncode"),
@@ -331,9 +334,11 @@ def invoke(binary: pathlib.Path, solver: str, fixture: str, seed: int = 1729,
                "elapsed_seconds": result.get("wall_seconds"),
                "peak_sampled_process_group_rss_bytes": result.get("peak_process_group_rss_bytes"),
                "process_group_rss_available": result.get("process_group_rss_available"),
+               "output_limit_reached": result.get("output_limit_reached"),
                "memory_limit_reached": result.get("memory_limit_reached"),
                "cpu_limit_reached": result.get("cpu_limit_reached"),
-               "timed_out": result.get("timed_out"), "stdin_delivery_complete": result.get("stdin_delivery_complete")}
+               "timed_out": result.get("timed_out"), "stdin_delivery_complete": result.get("stdin_delivery_complete"),
+               "target_launch_status": result.get("target_launch_status", "unknown")}
     receipt["configured_limits"] = limits
     receipt["receipt_sha256"] = canonical_hash(receipt)
     expected = {"run_id": run_id, "training_sha256": input_digest, "solver": solver,
@@ -341,7 +346,7 @@ def invoke(binary: pathlib.Path, solver: str, fixture: str, seed: int = 1729,
                 "training_rows": len(observations), "configuration_id": f"phase3a-engineering-v2:{solver}:{mode}",
                 "effective_configuration": expected_configuration(solver, mode, dims, len(observations)),
                 "argv_sha256": argv_sha,
-                "argv_redacted": ["taskset", "-c", str(cpu), "<adapter>", solver, fixture,
+                "argv_redacted": ["<adapter>", solver, fixture,
                                   str(seed), claim, mode, run_id],
                 "configured_limits": limits, "stdout_bytes": out_bytes}
     binding_error = None
@@ -365,6 +370,21 @@ def invoke(binary: pathlib.Path, solver: str, fixture: str, seed: int = 1729,
 def require(condition: bool, message: str) -> None:
     if not condition:
         raise AssertionError(message)
+
+
+def require_positive_runner(record: dict[str, Any], label: str) -> None:
+    """Apply one fail-closed runner contract to every positive control."""
+    require(record.get("runner_status") == "completed" and
+            type(record.get("runner_returncode")) is int and record["runner_returncode"] == 0,
+            f"{label}: bounded runner did not complete successfully")
+    require(record.get("identity_binding_valid") is True,
+            f"{label}: runner receipt/output identity was not authenticated")
+    receipt = record.get("execution_receipt")
+    require(isinstance(receipt, dict) and receipt.get("stdin_delivery_complete") is True and
+            receipt.get("timed_out") is False and receipt.get("cpu_limit_reached") is False and
+            receipt.get("memory_limit_reached") is False and receipt.get("output_limit_reached") is False and
+            receipt.get("process_group_rss_available") is True,
+            f"{label}: runner receipt is incomplete or records a resource failure")
 
 
 def stable_record(record: dict) -> dict:
@@ -395,6 +415,7 @@ def main() -> int:
                 ("evolution", "quadratic3")]
     for solver, fixture in positive:
         record, elapsed, _ = invoke(binary, solver, fixture)
+        require_positive_runner(record, f"positive {solver}/{fixture}")
         require(record["runner_status"] == "completed" and record["identity_binding_valid"],
                 f"{solver}/{fixture}: runner or identity binding failed: {record['identity_binding_error']}")
         require(record["eligible"] and record["attempted"] and record["execution_completed"],
@@ -447,6 +468,7 @@ def main() -> int:
 
     # A returned expression can still fail the common domain-safe rescore.
     record, _, _ = invoke(binary, "rescore-probe", "domain1")
+    require_positive_runner(record, "rescore-probe")
     require(record["runner_status"] == "completed" and record["runner_returncode"] == 0,
             "rescore-probe runner disposition is not successful")
     require(record["identity_binding_valid"] and record["candidate_returned"] and
@@ -572,12 +594,13 @@ def main() -> int:
                        ("7", "typo"), ("1729", "cancelled")]:
         payload = encode(*rows("quadratic3"))
         run_id = f"negative-seed-{seed}-{mode}"
-        argv = [shutil.which("taskset"), "-c", str(min(os.sched_getaffinity(0))), str(binary),
+        assigned_cpu = min(os.sched_getaffinity(0))
+        argv = [str(binary),
                 "evolution", "quadratic3", seed, digest(payload), mode, run_id]
         result = supervised(argv, payload, {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LANG": "C", "LC_ALL": "C"}, ROOT,
             {"max_cpu_seconds": 3.0, "max_wall_seconds": 10.0, "max_address_space_bytes": 512 * 1024 * 1024,
              "max_stdin_bytes": 1024 * 1024, "max_output_bytes": 1024 * 1024, "max_file_bytes": 1024 * 1024,
-             "supervisor_cpu_seconds": 3})
+             "supervisor_cpu_seconds": 3}, cpu_affinity=assigned_cpu)
         rec = json.loads(result["stdout"])
         require(result["returncode"] == 2 and rec["failure_class"] == "operational_exception",
                 f"invalid seed/mode accepted: {seed}/{mode}")
@@ -594,9 +617,11 @@ def main() -> int:
         timeout_wrapper = wrapper_root / "adapter-timeout-after-json"
         timeout_wrapper.write_text("#!/bin/sh\n" + shlex.quote(str(binary)) + " \"$@\"\nsleep 3\n", encoding="ascii")
         timeout_wrapper.chmod(0o755)
-        wrapped_controls = [("defaults", "quadratic3"), ("rescore-probe", "domain1"),
-                            ("evolution", "quadratic3"), ("evolution", "quadratic3")]
-        for index, (solver, fixture) in enumerate(wrapped_controls):
+        wrapped_controls = [("defaults", "quadratic3", "defaults inspection"),
+                            ("rescore-probe", "domain1", "rescore probe"),
+                            ("evolution", "quadratic3", "deterministic first run"),
+                            ("evolution", "quadratic3", "deterministic repeat")]
+        for index, (solver, fixture, control_name) in enumerate(wrapped_controls):
             captured: list[bytes] = []
             rec, _, code = invoke(exit_wrapper, solver, fixture, seed=18000 + index,
                                   raw_output_sink=captured)
@@ -606,8 +631,15 @@ def main() -> int:
                     rec["runner_returncode"] == 9 and not rec["identity_binding_valid"] and
                     rec["identity_binding_error"] == "runner did not complete successfully",
                     f"valid JSON followed by wrapper exit 9 was accepted for {solver}/{fixture}")
+            try:
+                require_positive_runner(rec, control_name)
+                raise AssertionError(f"wrapper exit 9 qualified positive control {control_name}")
+            except AssertionError as error:
+                require("bounded runner did not complete successfully" in str(error),
+                        f"positive control {control_name} failed for an unrelated reason: {error}")
             records.append({"negative_case": "valid_json_wrapper_exit_9", "solver": solver,
-                            "fixture": fixture, "identity_binding_error": rec["identity_binding_error"]})
+                            "fixture": fixture, "positive_control": control_name,
+                            "identity_binding_error": rec["identity_binding_error"]})
         timed_raw: list[bytes] = []
         timed, _, _ = invoke(timeout_wrapper, "rescore-probe", "domain1",
                              raw_output_sink=timed_raw,
@@ -617,6 +649,12 @@ def main() -> int:
         require(timed["runner_status"] == "timed_out" and not timed["identity_binding_valid"] and
                 "runner did not complete successfully" in timed["identity_binding_error"],
                 "valid JSON followed by a runner timeout was accepted")
+        try:
+            require_positive_runner(timed, "timed-out positive control")
+            raise AssertionError("runner timeout qualified a positive control")
+        except AssertionError as error:
+            require("bounded runner did not complete successfully" in str(error),
+                    f"timed-out positive control failed for an unrelated reason: {error}")
         records.append({"negative_case": "valid_json_runner_timeout",
                         "runner_status": timed["runner_status"],
                         "identity_binding_error": timed["identity_binding_error"]})
@@ -683,13 +721,12 @@ def main() -> int:
 
     # Malformed training bytes produce an accountable child failure rather than a mathematical miss.
     malformed = b"3 128\nnot a training row\n"
-    result = supervised([shutil.which("taskset"), "-c", str(min(os.sched_getaffinity(0))),
-                                  str(binary), "evolution", "quadratic3", "1729", digest(malformed),
+    result = supervised([str(binary), "evolution", "quadratic3", "1729", digest(malformed),
                                   "normal", "malformed-input"], malformed,
         {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LANG": "C", "LC_ALL": "C"}, ROOT,
         {"max_cpu_seconds": 3.0, "max_wall_seconds": 10.0, "max_address_space_bytes": 512 * 1024 * 1024,
          "max_stdin_bytes": 1024 * 1024, "max_output_bytes": 1024 * 1024, "max_file_bytes": 1024 * 1024,
-         "supervisor_cpu_seconds": 3})
+         "supervisor_cpu_seconds": 3}, cpu_affinity=min(os.sched_getaffinity(0)))
     malformed_record = json.loads(result["stdout"])
     require(result["returncode"] == 2 and malformed_record["failure_class"] == "operational_exception" and
             not malformed_record["execution_completed"], "malformed input was not an infrastructure/input failure")
@@ -755,10 +792,13 @@ def main() -> int:
         {"max_cpu_seconds": 2.0, "max_wall_seconds": 5.0, "max_address_space_bytes": 512 * 1024 * 1024,
          "max_stdin_bytes": 1024, "max_output_bytes": 1024, "max_file_bytes": 1024, "supervisor_cpu_seconds": 3})
     require(missing_result["status"] == "launch_error", f"missing binary classification: {missing_result['status']}")
+    require(missing_result["target_launch_status"] == "confirmed_not_launched",
+            "missing executable was incorrectly reported as a launched adapter")
     missing_value, missing_class = parse_child_output(missing_result["stdout"])
     require(missing_value is None and missing_class == "missing_output", "missing child export was not classified")
     controls.append({"external_control": "missing_executable", "status": missing_result["status"],
-                     "disposition": missing_class})
+                     "disposition": missing_class,
+                     "target_launch_status": missing_result["target_launch_status"]})
     malformed_output_result = supervised([python, "-c", "print('not-json')"], b"",
         {"PATH": os.environ.get("PATH", "/usr/bin:/bin")}, ROOT,
         {"max_cpu_seconds": 2.0, "max_wall_seconds": 5.0, "max_address_space_bytes": 512 * 1024 * 1024,
@@ -773,6 +813,8 @@ def main() -> int:
     for solver, fixture in positive:
         first, _, _ = invoke(binary, solver, fixture)
         second, _, _ = invoke(binary, solver, fixture)
+        require_positive_runner(first, f"deterministic first {solver}/{fixture}")
+        require_positive_runner(second, f"deterministic repeat {solver}/{fixture}")
         require(first["identity_binding_valid"] and second["identity_binding_valid"] and
                 first["runner_status"] == second["runner_status"] == "completed" and
                 first["runner_returncode"] == second["runner_returncode"] == 0,
@@ -781,6 +823,7 @@ def main() -> int:
     print("same-seed deterministic repeatability: seven of seven fixture invocations")
 
     defaults, _, _ = invoke(binary, "defaults", "quadratic3")
+    require_positive_runner(defaults, "defaults inspection")
     expected_defaults = {"default_population": 128, "default_generation_attempts": 250,
                          "default_evaluations": 32128, "default_elites": 2,
                          "default_initial_expression_slots": 0, "default_fitting_enabled": 0,
@@ -796,6 +839,7 @@ def main() -> int:
     calibrations = []
     for index, fixture in enumerate(("quadratic3", "pair3", "composition3")):
         record, _, _ = invoke(binary, "evolution", fixture, seed=9100 + index, mode="fit-calibration")
+        require_positive_runner(record, f"fitting-enabled calibration {fixture}")
         require(record["identity_binding_valid"] and record["runner_status"] == "completed",
                 "fitting-enabled calibration did not complete under six-second child CPU limit")
         require(record["execution_completed"] and record["native_status"] != "cancelled",

@@ -31,12 +31,35 @@ DEFAULT_ISOLATED_SUPERVISOR_CPU_SECONDS = 3
 PROCESS_POLL_INTERVAL_SECONDS = 0.05
 
 
-def _set_child_limits(limits: dict[str, Any]) -> None:
+def _set_child_limits(limits: dict[str, Any], cpu_affinity: int | None = None) -> None:
+    if cpu_affinity is not None:
+        os.sched_setaffinity(0, {cpu_affinity})
     memory = int(limits["max_address_space_bytes"])
+    # Never attempt to raise an inherited hard limit.  The supervisor performs
+    # the same checks before Popen so an incompatible frozen request is
+    # reported as a harness refusal instead of an opaque preexec failure.
+    _, inherited_as_hard = resource.getrlimit(resource.RLIMIT_AS)
+    if inherited_as_hard != resource.RLIM_INFINITY and memory > inherited_as_hard:
+        raise RuntimeError(
+            f"requested RLIMIT_AS {memory} bytes exceeds inherited hard limit "
+            f"{inherited_as_hard} bytes")
     resource.setrlimit(resource.RLIMIT_AS, (memory, memory))
     cpu_seconds = max(1, int(float(limits["max_cpu_seconds"]) + 0.999999))
-    resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, cpu_seconds + 1))
+    _, inherited_cpu_hard = resource.getrlimit(resource.RLIMIT_CPU)
+    if inherited_cpu_hard != resource.RLIM_INFINITY and cpu_seconds > inherited_cpu_hard:
+        raise RuntimeError(
+            f"requested target RLIMIT_CPU {cpu_seconds} seconds exceeds inherited hard limit "
+            f"{inherited_cpu_hard} seconds")
+    target_cpu_hard = cpu_seconds + 1
+    if inherited_cpu_hard != resource.RLIM_INFINITY:
+        target_cpu_hard = min(target_cpu_hard, inherited_cpu_hard)
+    resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, target_cpu_hard))
     file_size = int(limits.get("max_file_bytes", limits["max_output_bytes"]))
+    _, inherited_fsize_hard = resource.getrlimit(resource.RLIMIT_FSIZE)
+    if inherited_fsize_hard != resource.RLIM_INFINITY and file_size > inherited_fsize_hard:
+        raise RuntimeError(
+            f"requested RLIMIT_FSIZE {file_size} bytes exceeds inherited hard limit "
+            f"{inherited_fsize_hard} bytes")
     resource.setrlimit(resource.RLIMIT_FSIZE, (file_size, file_size))
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
 
@@ -265,9 +288,35 @@ def _enable_child_subreaper(cpu_seconds: int) -> None:
     if libc.prctl(36, 1, 0, 0, 0) != 0:  # PR_SET_CHILD_SUBREAPER
         error = ctypes.get_errno()
         raise OSError(error, os.strerror(error))
-    # The parent reserves this exact supervisor CPU envelope and resets child
-    # limits to their separately declared target allowance before exec.
-    resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, resource.RLIM_INFINITY))
+    # The outer execution gate may have installed a finite hard CPU limit.
+    # Keep it: raising it to infinity is forbidden for an unprivileged nested
+    # supervisor and would otherwise fail before the target starts.  Raising
+    # only the soft limit is valid when the requested supervisor allowance is
+    # below the inherited hard ceiling.
+    _, inherited_hard = resource.getrlimit(resource.RLIMIT_CPU)
+    if inherited_hard != resource.RLIM_INFINITY and cpu_seconds > inherited_hard:
+        raise RuntimeError(
+            f"supervisor RLIMIT_CPU request {cpu_seconds} seconds exceeds inherited hard limit "
+            f"{inherited_hard} seconds")
+    resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, inherited_hard))
+
+
+def _validate_target_limits_against_inherited(limits: dict[str, Any]) -> None:
+    """Fail before launch if the declared child envelope exceeds a hard limit."""
+    memory = int(limits["max_address_space_bytes"])
+    cpu_seconds = max(1, int(float(limits["max_cpu_seconds"]) + 0.999999))
+    file_size = int(limits.get("max_file_bytes", limits["max_output_bytes"]))
+    checks = (
+        (resource.RLIMIT_AS, memory, "RLIMIT_AS"),
+        (resource.RLIMIT_CPU, cpu_seconds, "RLIMIT_CPU"),
+        (resource.RLIMIT_FSIZE, file_size, "RLIMIT_FSIZE"),
+    )
+    for kind, requested, label in checks:
+        _, inherited_hard = resource.getrlimit(kind)
+        if inherited_hard != resource.RLIM_INFINITY and requested > inherited_hard:
+            raise RuntimeError(
+                f"requested target {label} {requested} exceeds inherited hard limit "
+                f"{inherited_hard}")
 
 
 def _direct_children(parent_pid: int) -> set[int]:
@@ -331,6 +380,8 @@ def _run_bounded_process_locked(
     cwd: Path,
     limits: dict[str, Any],
     target_pid_path: Path | None = None,
+    launch_state: dict[str, str] | None = None,
+    cpu_affinity: int | None = None,
 ) -> dict[str, Any]:
     """Run one exact command with nonblocking pipe I/O and process-group limits.
 
@@ -339,14 +390,27 @@ def _run_bounded_process_locked(
     from sampled process-group lower bounds. A successful status is not issued
     when process-group RSS accounting is unavailable.
     """
+    if launch_state is None:
+        launch_state = {}
+    # "unknown" is used while Popen is in progress: a failed fork/exec setup
+    # can leave the caller unable to prove whether a target process existed.
+    launch_state["status"] = "confirmed_not_launched"
     if not argv or not all(isinstance(arg, str) for arg in argv):
         raise ValueError("argv must be a nonempty string array")
     if not isinstance(stdin_bytes, bytes):
         raise TypeError("stdin_bytes must be bytes")
+    if cpu_affinity is not None:
+        if type(cpu_affinity) is not int or cpu_affinity < 0:
+            raise ValueError("cpu_affinity must be a nonnegative integer CPU id")
+        if not hasattr(os, "sched_getaffinity") or not hasattr(os, "sched_setaffinity"):
+            raise RuntimeError("per-process CPU affinity is unavailable on this platform")
+        if cpu_affinity not in os.sched_getaffinity(0):
+            raise ValueError(f"assigned CPU {cpu_affinity} is outside the inherited CPU affinity")
     if len(stdin_bytes) > int(limits["max_stdin_bytes"]):
         return {"status": "input_limit", "returncode": None, "wall_seconds": 0.0,
                 "cpu_seconds": 0.0, "stdout": b"", "stderr": b"", "peak_rss_bytes": None,
-                "process_group_rss_available": False, "process_group_cpu_seconds": None}
+                "process_group_rss_available": False, "process_group_cpu_seconds": None,
+                "target_launch_status": launch_state["status"]}
 
     started = time.monotonic()
     deadline = started + float(limits["max_wall_seconds"])
@@ -373,7 +437,9 @@ def _run_bounded_process_locked(
     try:
         _enable_child_subreaper(int(limits.get(
             "supervisor_cpu_seconds", DEFAULT_ISOLATED_SUPERVISOR_CPU_SECONDS)))
+        _validate_target_limits_against_inherited(limits)
         baseline_children = _direct_children(os.getpid())
+        launch_state["status"] = "unknown"
         proc = subprocess.Popen(
             argv,
             stdin=subprocess.PIPE,
@@ -384,8 +450,9 @@ def _run_bounded_process_locked(
             close_fds=True,
             bufsize=0,
             start_new_session=True,
-            preexec_fn=lambda: _set_child_limits(limits),
+            preexec_fn=lambda: _set_child_limits(limits, cpu_affinity),
         )
+        launch_state["status"] = "confirmed_launched"
         if target_pid_path is not None:
             pid_tmp = target_pid_path.with_suffix(".partial")
             pid_tmp.write_text(str(proc.pid))
@@ -561,6 +628,10 @@ def _run_bounded_process_locked(
                 waited = _wait4_nonblocking(proc.pid)
             returncode, usage = waited
             proc.returncode = returncode
+        else:
+            # Popen reports fork, preexec, and exec setup errors through its
+            # close-on-exec error pipe. No target process was returned.
+            launch_state["status"] = "confirmed_not_launched"
     except BaseException as error:
         launch_error = f"supervisor_error: {type(error).__name__}: {error}"
         if proc is not None:
@@ -644,22 +715,26 @@ def _run_bounded_process_locked(
         "stdin_bytes_sent": input_offset,
         "stdin_bytes_total": len(stdin_bytes),
         "stdin_delivery_complete": input_offset == len(stdin_bytes),
+        "target_launch_status": launch_state["status"],
     }
 
 
 def _isolated_worker(result_path: Path, target_pid_path: Path, request_path: Path) -> None:
     """Run one invocation in a process that owns no unrelated children."""
+    launch_state = {"status": "confirmed_not_launched"}
     try:
         with request_path.open("rb") as stream:
             request = pickle.load(stream)
         result = _run_bounded_process_locked(
             request["argv"], request["stdin_bytes"], request["environment"],
-            Path(request["cwd"]), request["limits"], target_pid_path)
+            Path(request["cwd"]), request["limits"], target_pid_path, launch_state,
+            request.get("cpu_affinity"))
     except BaseException as error:
         result = {"status": "harness_error", "returncode": None, "wall_seconds": 0.0,
                   "cpu_seconds": 0.0, "stdout": b"", "stderr": b"",
                   "peak_rss_bytes": None, "process_group_rss_available": False,
-                  "harness_diagnostic": f"isolated supervisor: {type(error).__name__}: {error}"}
+                  "harness_diagnostic": f"isolated supervisor: {type(error).__name__}: {error}",
+                  "target_launch_status": launch_state.get("status", "unknown")}
     supervisor_usage = resource.getrusage(resource.RUSAGE_SELF)
     result["supervisor_cpu_seconds"] = float(supervisor_usage.ru_utime + supervisor_usage.ru_stime)
     result["supervisor_cpu_is_lower_bound"] = True
@@ -674,7 +749,7 @@ def _isolated_worker(result_path: Path, target_pid_path: Path, request_path: Pat
 
 def run_bounded_process(
     argv: list[str], stdin_bytes: bytes, environment: dict[str, str], cwd: Path,
-    limits: dict[str, Any],
+    limits: dict[str, Any], *, cpu_affinity: int | None = None,
 ) -> dict[str, Any]:
     # The isolated worker is the invocation's subreaper and owns no unrelated
     # children. Result transfer uses an atomic file so a partial framed read
@@ -691,7 +766,8 @@ def run_bounded_process(
             request_path = temp_dir / "request.pickle"
             with request_path.open("wb") as stream:
                 pickle.dump({"argv": argv, "stdin_bytes": stdin_bytes, "environment": environment,
-                             "cwd": str(cwd), "limits": limits}, stream, protocol=pickle.HIGHEST_PROTOCOL)
+                         "cwd": str(cwd), "limits": limits, "cpu_affinity": cpu_affinity},
+                        stream, protocol=pickle.HIGHEST_PROTOCOL)
             worker_environment = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"),
                                   "LANG": "C", "LC_ALL": "C", "PYTHONHASHSEED": "0"}
             started = time.monotonic()
@@ -724,7 +800,9 @@ def run_bounded_process(
                 max_record_bytes = int(limits["max_output_bytes"]) + 1024 * 1024
                 if result_path.stat().st_size > max_record_bytes:
                     result = {"status": "harness_error", "returncode": None,
-                              "harness_diagnostic": "bounded supervisor result exceeded its transfer cap"}
+                              "harness_diagnostic": "bounded supervisor result exceeded its transfer cap",
+                              "target_launch_status": ("confirmed_launched" if target_pid_path.is_file()
+                                                       else "unknown")}
                 else:
                     with result_path.open("rb") as stream:
                         result = pickle.load(stream)
@@ -761,6 +839,8 @@ def run_bounded_process(
                     result["status"] = ("supervisor_cpu_limit" if cpu_exhausted else
                                          "supervisor_timeout" if timed_out else "harness_error")
                     result["harness_diagnostic"] = "worker failed after atomically publishing its result"
+                result.setdefault("target_launch_status", ("confirmed_launched" if target_pid_path.is_file()
+                                                             else "unknown"))
                 total_wall = time.monotonic() - started
                 target_wall = float(result.get("wall_seconds", 0.0))
                 target_cpu = float(result.get("cpu_seconds", 0.0))
@@ -825,6 +905,8 @@ def run_bounded_process(
                     "target_wall_seconds": None, "supervisor_wall_seconds": None,
                     "stdout": b"", "stderr": b"", "peak_rss_bytes": None,
                     "process_group_rss_available": False,
+                    "target_launch_status": ("confirmed_launched" if target_pid_path.is_file()
+                                             else "unknown"),
                     "harness_diagnostic": "isolated supervisor failed before writing a complete result"}
 
 

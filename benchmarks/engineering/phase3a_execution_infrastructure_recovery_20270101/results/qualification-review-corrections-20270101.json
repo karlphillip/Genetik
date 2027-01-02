@@ -1,0 +1,95 @@
+{
+  "adapter_qualification": {
+    "adapter_executable_sha256": "f89e24386b3205d731d6257775234153d45bbae263d30bb7af9cfe871ba0fd3f",
+    "address_space_limit_bytes": 536870912,
+    "bounded_invocations": 98,
+    "coordinator_process_cpu_seconds": 4.822153184,
+    "elapsed_seconds": 25.015807249117643,
+    "raw_file": "qualification-review-corrections-20270101.jsonl",
+    "raw_sha256": "99a52137e837f5c640974917bb6ee6beb7c4ae4964465d2b31b0c7316d848fda",
+    "record_count": 104,
+    "sampled_rss_is_hard_limit": false,
+    "supervisor_cpu_seconds_lower_bound": 13.12913,
+    "target_process_tree_cpu_seconds": 16.872571999999998
+  },
+  "ctest_manifest": {
+    "command": "ctest --show-only=json-v1",
+    "count": 177,
+    "ctest_version": "3.28.3",
+    "new_and_corrected_regressions_registered": [
+      "genetik_bounded_process_nested_limits",
+      "genetik_phase3a_execution_hardening",
+      "genetik_phase3a_runtime_verifier_failures",
+      "genetik_research_pipeline_fail_fast"
+    ],
+    "portable_manifest_check": "passed",
+    "test_names_check": "passed via scripts/check_ci_manifest.py"
+  },
+  "historical_accounting": {
+    "first_allowance_cpu_seconds": 600,
+    "first_measured_minimum_cpu_seconds": 1048.346,
+    "first_total_cpu_seconds": "unknown",
+    "second_allowance_cpu_seconds": 900,
+    "second_measured_cpu_seconds": 902.247272,
+    "second_overrun_cpu_seconds": 2.247272,
+    "uncertainty_preserved": true
+  },
+  "hosted_ci_first_head_result": {
+    "affected_jobs": [
+      "gcc13-x64-minimum",
+      "clang18-x64-sanitizers"
+    ],
+    "cause": "synthetic nested runner invoked stage_pipeline.py under an explicit sanitized environment without PYTHONDONTWRITEBYTECODE",
+    "ctest": "176/177 passed; genetik_repository_hygiene failed",
+    "diagnostic": "generated scripts/__pycache__/bounded_process.cpython-312.pyc",
+    "job": "clang18-x64-sanitizers",
+    "outcome_per_job": "176/177 CTest passed; only genetik_repository_hygiene failed",
+    "result": "failed",
+    "workflow_run": "53206976170",
+    "workflow_runs": [
+      "53206976170",
+      "53206981043"
+    ]
+  },
+  "review_findings_coverage": {
+    "final_target_failure": [
+      "first",
+      "middle",
+      "last",
+      "single target; fatal infrastructure output prevents assessment/aggregation"
+    ],
+    "launch_evidence": [
+      "missing executable, invalid affinity, confirmed launch, prelaunch failure, interrupted startup"
+    ],
+    "native_adapter_schema": [
+      "C++ effective_configuration object plus authenticated training bundle and association checks"
+    ],
+    "strict_json_identity": [
+      "bool/integer/float substitutions, missing mandatory values, malformed candidate_returned, malformed return code"
+    ]
+  },
+  "scope": "synthetic engineering qualification for PR 150 review corrections; no scientific solver invocations or assessment",
+  "targeted_hygiene_correction": {
+    "change": "include PYTHONDONTWRITEBYTECODE=1 in sanitized child environment for nested synthetic runner",
+    "command": "ctest -R genetik_phase3a_runtime_verifier_failures and genetik_repository_hygiene",
+    "production_behavior_changed": false,
+    "result": "2/2 passed after removing generated local cache directories; no source-tree Python caches remained",
+    "source": "tests/test_phase3a_runtime_verifier_failures.py",
+    "source_sha256": "5eeeaee5bfa62122d5b98c3d424157d983fee7de8b1b66fbc1c8d5f5cbf87271"
+  },
+  "this_followup_allowance": {
+    "authorized_cpu_seconds": 600,
+    "authorized_elapsed_seconds": 1200,
+    "measurement": "per-command process-tree sampler plus runner self CPU; orchestration outside runner was not independently sampled",
+    "tracked_cpu_seconds": 106.550669,
+    "tracked_elapsed_seconds": 96.495935
+  },
+  "tracked_followup_accounting_status": "per-command process-tree sampler plus runner self CPU; exact total excludes unmetered orchestration and artifact-download overhead, retained as an explicit limitation",
+  "unit_suite": {
+    "basis": "completed final applicable unittest suite from the prior authorization; not rerun because this addendum changed only CTest categories and evidence",
+    "failed": 0,
+    "passed": 255,
+    "skipped": 2,
+    "total": 257
+  }
+}
